@@ -8,10 +8,10 @@ export function rebuildTriviaTypescriptGenerated() {
 				.expressionStatement(
 					ts.build.callExpressionCall({
 						callee: ts.build.identifier('f'),
-						arguments: ts.build.arguments().$trivia.inner(ts.build.commentBlock(' b '))
+						arguments: ts.build.arguments().$trivia.with({ inner: [ts.build.commentBlock(' b ')] })
 					})
 				)
-				.$trivia.leading(ts.build.commentBlock(' a ')),
+				.$trivia.with({ leading: [ts.build.commentBlock(' a ')] }),
 			ts.build
 				.lexicalDeclaration({
 					kind: ts.kinds.LetKeyword,
@@ -19,7 +19,7 @@ export function rebuildTriviaTypescriptGenerated() {
 						ts.build.variableDeclaratorPlain({ name: ts.build.identifier('x'), value: ts.build.number.decimal('1') })
 					]
 				})
-				.$trivia.trailing(ts.build.commentLine(' c'))
+				.$trivia.with({ trailing: [ts.build.commentLine(' c')] })
 		]
 	});
 }

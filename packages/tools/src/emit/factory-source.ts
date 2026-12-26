@@ -1,4 +1,4 @@
-import { buildFactoryNodeFromReference, type FactoryDispatchArtifacts, type FactoryEntry, type FactoryDispatchOpts, type IrEntry, type IrSurface, type ReadNodeLike, seatKindOf, type SeatTable } from '../validate/common.ts';
+import { type BuiltSided, buildFactoryNodeFromReference, type FactoryDispatchArtifacts, type FactoryEntry, type FactoryDispatchOpts, type IrEntry, type IrSurface, type ReadNodeLike, seatKindOf, type SeatTable, type SidedDraft } from '../validate/common.ts';
 import { type Seat } from '@sittir/model/node-model-members';
 import type { FactoryShape } from '@sittir/model/node-model-members';
 import type { NodeTrivia as ReadTrivia, TriviaEntry } from '@sittir/types';
@@ -59,7 +59,7 @@ export interface PrintedFacts {
 	readonly ownsList?: boolean;
 }
 
-export class Printed {
+export class Printed implements BuiltSided {
 	$_layout?: { trivia?: ReadTrivia };
 	constructor(
 		readonly $type: number,
@@ -68,6 +68,16 @@ export class Printed {
 		readonly args?: readonly ValueExpression[],
 		readonly facts?: PrintedFacts
 	) {}
+
+	$update(edit: (draft: SidedDraft) => void): void {
+		const side = (name: 'leading' | 'trailing') => (): readonly unknown[] => this.$_layout?.trivia?.[name] ?? [];
+		const $trivia = {
+			leading: side('leading'),
+			trailing: side('trailing'),
+			with: (sides: object): void => void (this.$_layout = { trivia: { ...this.$_layout?.trivia, ...sides } })
+		};
+		edit({ $trivia });
+	}
 }
 
 function kindIdOf(kind: string, kindIdOfName: (kind: string) => number | undefined): number {
@@ -101,10 +111,11 @@ function holdsTrivia(value: Printed): boolean {
 }
 
 function withTrivia(value: ValueExpression, trivia: ReadTrivia | undefined, ctx: PrintContext): ValueExpression {
-	return TRIVIA_SIDES.reduce((held, side) => {
+	const sides = TRIVIA_SIDES.flatMap((side) => {
 		const entries: readonly unknown[] = trivia?.[side] ?? [];
-		return entries.length === 0 ? held : callValue(memberValue(memberValue(held, '$trivia'), side), ...entries.map((entry) => rebuildValue(entry, ctx)));
-	}, value);
+		return entries.length === 0 ? [] : [{ key: side, value: arrayValue(entries.map((entry) => rebuildValue(entry, ctx))) }];
+	});
+	return sides.length === 0 ? value : callValue(memberValue(memberValue(value, '$trivia'), 'with'), objectValue(sides, false));
 }
 
 function leafWrites(kind: string, shape: FactoryShape, args: readonly unknown[], ctx: PrintContext): ValueExpression[] {
@@ -122,7 +133,7 @@ function leafWrites(kind: string, shape: FactoryShape, args: readonly unknown[],
 		if (Array.isArray(value)) return value.flatMap((item, index) => reach(subscriptValue(read, numberValue(index)), item));
 		return isTextLeaf(value) && holdsTrivia(value) ? [withTrivia(read, value.$_layout?.trivia, ctx)] : [];
 	};
-	const readOf = (accessor: string): ValueExpression => callValue(memberValue(nameValue('node'), accessor));
+	const readOf = (accessor: string): ValueExpression => memberValue(nameValue('draft'), accessor);
 	const slots = Object.keys(ctx.slotKinds?.[kind] ?? {});
 	const only = (): ValueExpression => readOf(ctx.slotNameOf(kind, slots[0]!));
 	const writes =
@@ -143,7 +154,7 @@ function withLeafWrites(printed: Printed | string, kind: string, shape: FactoryS
 	if (!(printed instanceof Printed)) return printed;
 	const writes = leafWrites(kind, shape, args, ctx);
 	if (writes.length === 0) return printed;
-	return new Printed(printed.$type, callValue(arrowValue([{ name: 'node' }], sequenceValue([...writes, nameValue('node')])), printed.value), printed.kind);
+	return new Printed(printed.$type, callValue(memberValue(printed.value, '$withEdits'), arrowValue([{ name: 'draft' }], writes.length === 1 ? writes[0]! : sequenceValue(writes))), printed.kind);
 }
 
 function rawNodeValue(node: Record<string, unknown>, ctx: PrintContext): ValueExpression | undefined {

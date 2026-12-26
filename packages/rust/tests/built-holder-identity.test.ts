@@ -45,7 +45,7 @@ describe.each(constructions)('a built node read through its holder (%s)', (_, rs
 
 	it('keeps a node a side holds, and reads it back as that node', () => {
 		const comment = b.blockComment(b.blockCommentRegular(' c '));
-		const statement = b.expressionStatement(b.identifier('x')).$trivia.leading(comment);
+		const statement = b.expressionStatement(b.identifier('x')).$trivia.with({ leading: [comment] });
 		expectGiven(statement.$trivia.leading()[0], comment);
 		expect(rs.render(statement).toString()).toBe('/* c */ x;');
 	});

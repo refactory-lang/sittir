@@ -253,16 +253,14 @@ describe('the route a view carries, in arena storage', () => {
 		const root = engine.parse('fn f(a: i32) {\n    // c\n    g();\n}\n');
 		const arena = arenaOf(root);
 		const { read } = routeOf(root).$link!;
-		const methods = ['snapshotLayouts', 'slotLayouts', 'slotSeparator', 'writeTriviaSide', 'writeUnitSides'] as const;
+		const methods = ['snapshotLayouts', 'slotLayouts', 'slotSeparator'] as const;
 		const spies = methods.map((method) => vi.spyOn(arena.tree, method));
 		const reads = (): unknown[] => spies.flatMap((spy) => spy.mock.calls.map((call) => call[1]));
 		try {
 			const [item] = root.statements();
 			if (item === undefined || !engine.is.functionItem(item)) throw new Error('expected a function');
 			item.$snapshot();
-			const [statement] = item.body().statements();
-			if (statement === undefined || !engine.is.expressionStatement(statement)) throw new Error('expected a statement');
-			statement.$trivia.leading(engine.build.lineComment(' w'));
+			item.body().$snapshot();
 			expect(reads().length).toBeGreaterThan(1);
 			expect(reads().every((each) => each === read)).toBe(true);
 			for (const spy of spies) spy.mockClear();
@@ -299,20 +297,28 @@ describe('the route a view carries, in arena storage', () => {
 		expect(String(item.$render())).toBe('fn f() { g(); }');
 	});
 
-	it("a side entry holds its side's step and index, one its parse left there its holder's read, and one placed there none", () => {
+	it("a side entry holds its side's step and index, one its parse left there its holder's read, and one an edit gave none", () => {
 		const source = 'fn f() {\n    let a = b; // x\n}\n';
-		const letOf = (root: ReturnType<typeof engine.parse>) => root.$query().$descendants.ofType(rust.kinds.LetDeclaration).at(0)!;
+		const letOf = (root: ReturnType<typeof engine.parse>) => {
+			const [item] = root.statements();
+			if (item === undefined || !engine.is.functionItem(item)) throw new Error('expected a function');
+			const [statement] = item.body().statements();
+			if (statement === undefined || !engine.is.letDeclaration(statement)) throw new Error('expected a declaration');
+			return statement;
+		};
 		const one = engine.parse(source);
 		const other = engine.parse(source);
 		const [own] = letOf(one).$trivia.trailing();
+		expect([routeOf(own).$link!.read, routeOf(own).$cellWord! < -1, routeOf(own).$item]).toEqual([routeOf(one).$link!.read, true, 0]);
 		const [foreign] = letOf(other).$trivia.trailing();
-		letOf(one).$trivia.trailing(own!, foreign!);
-		letOf(one).$trivia.leading(own!);
+		letOf(one).$update((draft) => {
+			draft.$trivia.with({ trailing: [own!, foreign!], leading: [own!] });
+		});
 		const [left, placed] = letOf(one).$trivia.trailing();
 		const [copied] = letOf(one).$trivia.leading();
-		const { root, read } = routeOf(one).$link!;
+		const { root } = routeOf(one).$link!;
 		expect([left, placed, copied].map((entry) => routeOf(entry).$link!.root === root)).toEqual([true, true, true]);
-		expect([left, placed, copied].map((entry) => routeOf(entry).$link!.read)).toEqual([read, NO_READ_ROUTES[1], NO_READ_ROUTES[1]]);
+		expect([left, placed, copied].map((entry) => routeOf(entry).$link!.read)).toEqual([NO_READ_ROUTES[0], NO_READ_ROUTES[0], NO_READ_ROUTES[0]]);
 		expect([routeOf(left).$cellWord! < -1, routeOf(left).$cellWord === routeOf(placed).$cellWord, routeOf(left).$item, routeOf(placed).$item]).toEqual([true, true, 0, 1]);
 	});
 
@@ -458,7 +464,11 @@ describe("the check of a view's route, in arena storage", () => {
 		const root = engine.parse(source);
 		const item = functionIn(root);
 		const shared = item.$with.name(engine.build.identifier('g'));
-		for (const owner of [item, shared]) owner.name().$trivia.trailing(engine.build.lineComment(' n'));
+		const edited = engine.parse(source);
+		for (const owner of [functionIn(edited), shared])
+			owner.name().$update((draft) => {
+				draft.$trivia.with({ trailing: [engine.build.lineComment(' n')] });
+			});
 		const sided = new Set<string>();
 		let checked = 0;
 		const visit = (view: object): void => {
@@ -473,6 +483,7 @@ describe("the check of a view's route, in arena storage", () => {
 			}
 		};
 		visit(root);
+		visit(edited);
 		visit(shared);
 		for (const hit of [...nodesOf(root.$query().$descendants), ...nodesOf(shared.body().$query().$descendants)]) visit(hit);
 		expect(checked).toBeGreaterThan(400);
@@ -535,12 +546,16 @@ describe("the check of a view's route, in arena storage", () => {
 
 	it('refuses an entry a write took out of its side, and passes it where a write placed it', () => {
 		const root = engine.parse('fn f() {\n    let a = b; // x\n}\n');
-		const holder = letIn(root);
-		const [comment] = holder.$trivia.trailing();
+		const [comment] = letIn(root).$trivia.trailing();
 		expect(() => check(comment)).not.toThrow();
-		holder.$trivia.leading(comment!);
-		holder.$trivia.trailing(engine.build.lineComment(' y'));
-		expect(() => check(comment)).toThrow(/no longer holds/);
+		letIn(root).$update((draft) => {
+			draft.$trivia.with({ leading: [comment!], trailing: [engine.build.lineComment(' y')] });
+		});
+		expect(() => check(comment)).toThrow(/read before an edit changed its tree/);
+		const [item] = root.statements();
+		if (item === undefined || !engine.is.functionItem(item)) throw new Error('expected a function');
+		const [holder] = item.body().statements();
+		if (holder === undefined || !engine.is.letDeclaration(holder)) throw new Error('expected a declaration');
 		for (const placed of [...holder.$trivia.leading(), ...holder.$trivia.trailing()]) expect(() => check(placed)).not.toThrow();
 	});
 
@@ -639,31 +654,36 @@ describe('the read a native entry is given, in arena storage', async () => {
 		const reads = readsGiven(() => {
 			walk(root);
 			for (const hit of root.$query().$descendants) if (typeof hit === 'object' && routeOf(hit).$at !== undefined) askEach(hit);
-			letIn(root).$trivia.leading(engine.build.lineComment(' w'));
+			letIn(root).$update((draft) => {
+				draft.$trivia.with({ leading: [engine.build.lineComment(' w')] });
+			});
 		});
 		expect(asked).toBeGreaterThan(10);
 		expect(reads.length).toBeGreaterThan(asked * 2);
 		expect(reads.filter((given) => given !== read)).toEqual([]);
 	});
 
-	it("goes on with a query's routes after a write to its start and to a node ahead, between two batches", () => {
+	it("goes on with a query's routes from batch to batch, and no further once an edit changed its tree", () => {
 		const lines = Array.from({ length: 90 }, (_, n) => `    let v${n} = [g(${n}), h(${n}, x)];\n`).join('');
-		const { item } = functionIn(`fn f() {\n${lines}}\n`);
+		const { root, item } = functionIn(`fn f() {\n${lines}}\n`);
 		const whole = nodesOf(item.$query().$descendants).map((hit) => [nameOf(hit), routeTo(hit)]);
-		const lets = Array.from(item.$query().$descendants.ofType(rust.kinds.LetDeclaration));
 		const batches = vi.mocked(addon.arenaDescendants!);
 		batches.mockClear();
 		const hits: object[] = [];
-		let before = 0;
-		for (const hit of item.$query().$descendants) {
-			if (!isNode(hit) || hits.push(hit) !== 3) continue;
-			before = batches.mock.calls.length;
-			item.$trivia.leading(engine.build.lineComment(' start'));
-			lets[40]!.$trivia.trailing(engine.build.lineComment(' ahead'));
-		}
-		expect([before > 0, batches.mock.calls.length > before + 1]).toEqual([true, true]);
+		for (const hit of item.$query().$descendants) if (isNode(hit)) hits.push(hit);
+		expect(batches.mock.calls.length).toBeGreaterThan(2);
 		expect(hits.map((hit) => [nameOf(hit), routeTo(hit)])).toEqual(whole);
-		expect([String(item).startsWith('// start\n'), String(lets[40])]).toEqual([true, 'let v40 = [g(40), h(40, x)]; // ahead\n']);
+		const walk = (): void => {
+			let hits = 0;
+			for (const hit of item.$query().$descendants) {
+				if (!isNode(hit) || ++hits !== 3) continue;
+				item.$update((draft) => {
+					draft.$trivia.with({ leading: [engine.build.lineComment(' start')] });
+				});
+			}
+		};
+		expect(walk).toThrow(/read before an edit changed its tree/);
+		expect(String(root).startsWith('// start\nfn f() {')).toBe(true);
 	});
 
 	it('refuses a batch that names a node with no route to it', () => {
@@ -734,7 +754,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 		const donor = engine.parse(Array.from({ length: 1200 }, (_, n) => `// c${n}\nfn v${n}() { w(); }\n`).join(''));
 		const last = donor.statements().at(-1)!;
 		if (!engine.is.functionItem(last)) throw new Error('expected a function');
-		const holder = letIn(engine.parse('fn f() {\n    let a = b;\n}\n'));
+		const holder = engine.parse('let a = b;\n');
 		const arena = arenaOf(donor);
 		const read = readOf(donor);
 		const answers = (view: unknown): (() => unknown) => {
@@ -745,30 +765,37 @@ describe('the read a native entry is given, in arena storage', async () => {
 		return { donor, last, holder, answers };
 	};
 
-	it('keeps a read alive while a node a side holds has a record of it, for as long as the side does', () => {
+	it('keeps a read alive while a node a slot holds has a record of it, for as long as the slot does', () => {
 		const { donor, last, holder, answers } = farFromItsRead();
 		const asked = answers(last.body());
-		writeTrivia(holder as object, { leading: [last.$with.name(engine.build.identifier('z'))] } as never);
+		holder.$update((draft) => {
+			draft.statements.push(last.$with.name(engine.build.identifier('z')));
+		});
 		engine.release(donor);
 		expect(() => donor.statements()).toThrow(/released/);
 		expect(asked).not.toThrow();
-		const [placed] = holder.$trivia.leading();
-		expect(String((placed as unknown as typeof last).body())).toBe('{ w(); }');
-		holder.$trivia.leading(engine.build.lineComment(' own'));
+		expect(String((holder.statements()[1] as unknown as typeof last).body())).toBe('{ w(); }');
+		holder.$update((draft) => {
+			draft.statements.pop();
+		});
 		expect(asked).toThrow(/released/);
-		expect(String(holder)).toBe('// own\nlet a = b;');
+		expect(String(holder)).toBe('let a = b;\n');
 	});
 
 	it("lets a read go whose comment a side holds: the side's is a copy, which reads as one a builder made", () => {
 		const { donor, last, holder, answers } = farFromItsRead();
 		const comment = last.$trivia.leading().find((entry) => typeof entry === 'object');
 		const asked = answers(comment);
-		holder.$trivia.leading(comment!);
+		const [first] = holder.statements();
+		if (first === undefined || !engine.is.letDeclaration(first)) throw new Error('expected a declaration');
+		first.$update((draft) => {
+			draft.$trivia.with({ leading: [comment!] });
+		});
 		engine.release(donor);
 		expect(asked).toThrow(/released/);
-		const [placed] = holder.$trivia.leading();
+		const [placed] = (holder.statements()[0] as typeof first).$trivia.leading();
 		const built = engine.build.lineComment(' c1199');
-		expect([String(holder), String((placed as unknown as { $render(): unknown }).$render())]).toEqual(['// c1199\nlet a = b;', '// c1199\n']);
+		expect([String(holder), String((placed as unknown as { $render(): unknown }).$render())]).toEqual(['// c1199\nlet a = b;\n', '// c1199\n']);
 		const reads = (entry: unknown): string[] => ['$snapshot', '$query'].filter((name) => typeof (entry as Record<string, unknown>)[name] === 'function');
 		expect([comment, placed, built].map(reads)).toEqual([['$snapshot', '$query'], [], []]);
 	});

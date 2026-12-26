@@ -8,7 +8,6 @@ import { createEngine } from '@sittir/common';
 import { isNode } from '@sittir/common/utils';
 import { allGrammars } from '@sittir/codegen/grammars';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
-import { withDraft } from '../../common/src/with-draft.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
 
@@ -65,7 +64,7 @@ describe('a guard answers about a part of a draft as about its node', () => {
 				if (count === EXAMPLES) continue;
 				examples.set(view.$type, count + 1);
 				const kindName = engine.trivia.kindName(view.$type as never);
-				withDraft(node as never, (edited) => {
+				(node as any).$update((edited: unknown) => {
 					const draft = edited as Readonly<Record<string, unknown>>;
 					answers.compare(`${kindName}`, draft, node);
 					for (const [name, value] of slots) {

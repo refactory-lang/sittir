@@ -36,6 +36,7 @@ const COMMENT = '// c';
 const nameOf = (many, i) => (many ? `x${i}` : 'x');
 const editedNameOf = (many, i) => (many ? `y${i}` : 'g');
 const textOf = (n, nameAt, commented) => Array.from({ length: n }, (_, i) => `${commented ? `${COMMENT}\n` : ''}fn ${nameAt(i)}() {}`).join('\n');
+const withComment = ({ $trivia }) => ($trivia.with === undefined ? $trivia.leading(COMMENT) : $trivia.with({ leading: [COMMENT] }));
 export const sha = (text) => createHash('sha256').update(text).digest('hex');
 
 function sameText(actual, expected) {
@@ -50,7 +51,7 @@ export function constructionCases(engine) {
     const name = reuse ? b.identifier('x') : undefined;
     const roots = Array.from({ length: n }, (_, i) => {
       const root = b.functionItem({ name: name ?? b.identifier(nameOf(many, i)), parameters: b.parameters(), body: b.block({ statements: [] }) });
-      return commented ? root.$trivia.leading(COMMENT) : root;
+      return commented ? withComment(root) : root;
     });
     return { roots, name, many };
   }

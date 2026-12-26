@@ -2,13 +2,12 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
-import { updateDraft, withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Edit = (draft: any, build: any) => void;
 type Give = (held: any, build: any, other: (source: string) => any) => unknown;
-const edited = withDraft as (node: any, edit: Edit) => any;
-const update = updateDraft as (node: any, edit: Edit) => void;
+const edited = (node: any, edit: Edit): any => node.$withEdits(edit);
+const update = (node: any, edit: Edit): void => node.$update(edit);
 
 const flat = (node: unknown): string => String(node).replace(/\s+/g, ' ').replace(/([([]) \/\*/g, '$1/*').trim();
 
@@ -89,7 +88,9 @@ describe.each(['object', 'arena'] as const)('a node put in the place of another,
 		it.each(built)('has them alone where the holder was built: %s', (_title, give, text) => {
 			const engine = engines.typescript;
 			const held = call(engine.build, 'f');
-			held.$trivia.leading(expression(engine.parse(awaited)).expression().$trivia.leading().find((entry: unknown) => typeof entry === 'object'));
+			held.$update((draft: any) => {
+				draft.$trivia.with({ leading: [expression(engine.parse(awaited)).expression().$trivia.leading().find((entry: unknown) => typeof entry === 'object')] });
+			});
 			expect(printed(engine, engine.build.awaitExpression(held), (node) => node, 'expression', give)).toBe(text);
 		});
 

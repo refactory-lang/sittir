@@ -40,8 +40,8 @@ describe.each(Object.entries(engines))("C#'s unbound type argument list holds it
 	});
 
 	it('prints a comment written inside it, and keeps one through an edit of its commas', () => {
-		const written = unboundIn(engine, 'var t = typeof(D<,>);') as unknown as { readonly $trivia: { inner(comment: string): unknown } };
-		expect(tokens(rendered(engine, written.$trivia.inner('/* c */')))).toBe('</*c*/,>');
+		const written = unboundIn(engine, 'var t = typeof(D<,>);') as unknown as { readonly $trivia: { with(sides: { readonly inner: readonly string[] }): unknown } };
+		expect(tokens(rendered(engine, written.$trivia.with({ inner: ['/* c */'] })))).toBe('</*c*/,>');
 		const held = unboundIn(engine, 'var t = typeof(D</* c */>);') as unknown as { readonly $with: { commas(count: number): unknown } };
 		expect(tokens(rendered(engine, held.$with.commas(2)))).toBe('</*c*/,,>');
 	});

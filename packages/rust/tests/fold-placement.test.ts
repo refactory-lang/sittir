@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { withDraft } from '../../common/src/with-draft.ts';
 import rust from '../src/index.ts';
 
 type Loose = Record<string, (...args: unknown[]) => unknown>;
@@ -9,7 +8,7 @@ type Loose = Record<string, (...args: unknown[]) => unknown>;
 const parsedPlaces: readonly (readonly [title: string, put: (build: any, field: any, path: unknown) => unknown])[] = [
 	['a builder', (build, _, path) => build.fieldDeclaration({ name: 'a', type: path })],
 	['a `$with` setter', (_, field, path) => field.$with.type(path)],
-	["a draft's slot", (_, field, path) => withDraft(field, (draft: any) => void (draft.type = path))]
+	["a draft's slot", (_, field, path) => field.$withEdits((draft: any) => void (draft.type = path))]
 ];
 
 describe.each(['arena', 'object'] as const)('a fold placed at a slot, %s storage', (nodeStorage) => {

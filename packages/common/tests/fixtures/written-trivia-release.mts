@@ -37,7 +37,9 @@ async function rendered(engine: Engine, make: (engine: Engine) => Target): Promi
 	await settle();
 	const base = native.liveTreeCount();
 	const { root, item } = make(engine);
-	item.$trivia.leading(commentOf(engine) as never);
+	item.$update((draft) => {
+		draft.$trivia.with({ leading: [commentOf(engine) as never] });
+	});
 	const before = root.$render();
 	await settle();
 	let after: unknown;

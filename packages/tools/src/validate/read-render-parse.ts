@@ -25,7 +25,6 @@ import {
 	spanOf,
 	recordOf,
 	isArenaNode,
-	writeTrivia,
 	toDetachedNodeData,
 	type KindView,
 	type NodeDataLayout
@@ -35,6 +34,7 @@ import { load } from '../codegen-surface.ts';
 
 const { loadRawEntries } = await load('nodeTypesLoader');
 import {
+	type BuiltSided,
 	loadCorpusEntries,
 	loadLanguageForGrammar,
 	treeParser,
@@ -788,7 +788,7 @@ export function candidateData(data: AnyUntypedNode, triviaOf: (node: object) => 
 	const trivia = triviaOf(data);
 	if (trivia?.leading === undefined && trivia?.trailing === undefined) return data;
 	if (record) {
-		writeTrivia(data, { leading: [], trailing: [] });
+		(data as unknown as BuiltSided).$update((draft) => void draft.$trivia.with({ leading: [], trailing: [] }));
 		return data;
 	}
 	const stored = dataOf(data) as AnyUntypedNode;

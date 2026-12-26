@@ -5,7 +5,6 @@
 // edit that replaces it is refused as well. The node stays as it was.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { withDraft } from '../../common/src/with-draft.ts';
 import { languageByName } from '../src/languages.ts';
 
 const items = (value: unknown): readonly unknown[] => (typeof value === 'object' && value !== null && !('$type' in value) && Symbol.iterator in value ? [...(value as Iterable<unknown>)] : [value]);
@@ -20,7 +19,7 @@ describe.each(['object', 'arena'] as const)('an edit of a node with something in
 		const refusal = /trivia: \w+ holds inner comments; move them to leading\/trailing on the new child$/;
 		const given = found(other)[slot]();
 		for (const value of itself ? [node[slot](), given] : [given]) expect(() => node.$with[slot](...items(value))).toThrow(refusal);
-		expect(() => withDraft(node, (draft: any) => void (draft[slot] = given))).toThrow(refusal);
+		expect(() => node.$withEdits((draft: any) => void (draft[slot] = given))).toThrow(refusal);
 		expect(String(engine.render(node))).toBe(printed);
 	};
 

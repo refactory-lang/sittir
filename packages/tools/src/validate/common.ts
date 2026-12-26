@@ -22,7 +22,6 @@ import {
 	slotValuesOf as readSlotValues,
 	storedSlotValues as readStoredSlotValues,
 	spelledMember,
-	writeTrivia,
 	writtenSides,
 	type RefusedSlot
 } from '@sittir/common/utils';
@@ -1330,12 +1329,11 @@ function carryGroupTrivia(group: ReadNodeLike, seat: string, container: Record<s
 	const move = (at: { holder: Record<string, unknown>; key: string } | undefined, side: 'leading' | 'trailing', entries: readonly unknown[] | undefined): void => {
 		if (entries === undefined || entries.length === 0) return;
 		const child = at?.holder[at.key];
-		if (at === undefined || typeof child !== 'object' || child === null) {
-			seatedTriviaEdges.push({ seat, group: String(group.$type), children: at === undefined ? 'none' : typeof child });
+		if (at === undefined || isLeafLiteral(child) || typeof (child as Partial<BuiltSided> | null | undefined)?.$update !== 'function') {
+			seatedTriviaEdges.push({ seat, group: String(group.$type), children: at === undefined ? 'none' : isLeafLiteral(child) ? 'leaf' : typeof child });
 			return;
 		}
-		const existing = writtenSides(child);
-		writeTrivia(child, { [side]: side === 'leading' ? [...entries, ...(existing?.leading ?? [])] : [...(existing?.trailing ?? []), ...entries] } as NodeTrivia);
+		(child as BuiltSided).$update((draft) => void draft.$trivia.with({ [side]: side === 'leading' ? [...entries, ...draft.$trivia.leading()] : [...draft.$trivia.trailing(), ...entries] }));
 	};
 	const nodes = (entries: readonly unknown[] | undefined) => entries?.filter((entry) => typeof entry !== 'number');
 	move(holders[0], 'leading', nodes(resolved.leading));
@@ -1552,7 +1550,6 @@ function buildWithFactory(
 		} else {
 			const config = nodeToConfig(referenceData, tracked);
 			built = (irStrictFor(kind, config, opts) ?? factory)(...factoryArgs(kind, shape, config, referenceData, opts));
-			writePlacedLeafSides(referenceData, built, tracked);
 			writeSides(referenceData, built, tracked);
 		}
 	} catch (error) {
@@ -1581,7 +1578,11 @@ const leafSources = new WeakMap<object, ReadNodeLike>();
 
 const builtNodes = new WeakSet<object>();
 
-function writePlacedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): void {
+export type SidedDraft = { readonly $trivia: { leading(): readonly unknown[]; trailing(): readonly unknown[]; with(sides: object): unknown } };
+export type BuiltSided = { $update(callback: (draft: SidedDraft) => void): void };
+type LeafSides = { readonly path: readonly (string | number)[]; readonly sides: NodeTrivia };
+
+function* placedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts, path: readonly (string | number)[] = []): Generator<LeafSides> {
 	if (built === null || typeof built !== 'object') return;
 	const kind = (built as { readonly $type?: unknown }).$type;
 	if (typeof kind !== 'number' || kind !== source.$type) return;
@@ -1591,17 +1592,19 @@ function writePlacedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeTo
 		if (typeof held !== 'object' || held === null) continue;
 		const value = reads.get(storage);
 		const sources = [value].flat();
-		const items = [storedSlotRead(built, opts.accessorOf(kind).accessors[storage] ?? storage.slice(1), storage, Array.isArray(held))].flat();
+		const accessor = opts.accessorOf(kind).accessors[storage] ?? storage.slice(1);
+		const items = [storedSlotRead(built, accessor, storage, Array.isArray(held))].flat();
 		for (let index = 0; index < items.length && index < sources.length; index++) {
 			const read = hydrateForConfig(sources[index] as ReadNodeLike, opts);
 			if (typeof read !== 'object' || read === null) continue;
+			const at = [...path, accessor, ...(Array.isArray(held) ? [index] : [])];
 			if (!isTextKind(items[index], opts)) {
-				if (parentKind !== undefined && seatProjects(parentKind, storage.slice(1), value, read, opts)) writePlacedLeafSides(read, items[index], opts);
+				if (parentKind !== undefined && seatProjects(parentKind, storage.slice(1), value, read, opts)) yield* placedLeafSides(read, items[index], opts, at);
 				continue;
 			}
 			const from = isLeafLiteral(read) ? leafSources.get(read) : read;
-			const trivia = from === undefined ? undefined : groupSides(from, opts);
-			if (trivia !== undefined) writeTrivia(items[index] as object, trivia);
+			const sides = from === undefined ? undefined : groupSides(from, opts);
+			if (sides !== undefined) yield { path: at, sides };
 		}
 	}
 }
@@ -1633,8 +1636,13 @@ function commentOf(entry: unknown, accessorOf: SlotAccessorOf): AnyUntypedNode {
 
 function writeSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): void {
 	if (built === null || typeof built !== 'object') return;
-	const trivia = groupSides(source, opts);
-	if (trivia !== undefined) writeTrivia(built, trivia);
+	const leaves = [...placedLeafSides(source, built, opts)];
+	const own = groupSides(source, opts);
+	if (own === undefined && leaves.length === 0) return;
+	(built as BuiltSided).$update((draft) => {
+		for (const { path, sides } of leaves) (path.reduce<unknown>((part, step) => (part as Readonly<Record<string | number, unknown>>)[step], draft) as SidedDraft).$trivia.with(sides);
+		if (own !== undefined) draft.$trivia.with(own);
+	});
 }
 
 function directFactoryValue(

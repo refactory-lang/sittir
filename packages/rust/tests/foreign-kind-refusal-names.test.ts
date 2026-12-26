@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { updateDraft, withDraft } from '../../common/src/with-draft.ts';
 import rust from '../src/index.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -8,10 +7,10 @@ const places: readonly (readonly [title: string, put: (build: any, fn: any) => u
 	['an item of a list builder', (build, fn) => build.parametersElements(fn.body())],
 	['a slot of a config', (build, fn) => build.functionItem({ name: 'g', parameters: fn.parameters(), body: fn.parameters() })],
 	['a `$with` setter', (_, fn) => fn.$with.body(fn.parameters())],
-	["a draft's slot", (_, fn) => withDraft(fn, (draft: any) => void (draft.body = fn.parameters()))],
-	["an item of a draft's list", (_, fn) => withDraft(fn, (draft: any) => void draft.parameters.push(fn.body()))],
-	["the slot of a draft a tree's update opened", (_, fn) => updateDraft(fn, (draft: any) => void (draft.body = fn.parameters()))],
-	["a config of a draft's builder", (_, fn) => updateDraft(fn, (draft: any, build: any) => void (draft.body = build.block({ statements: [build.functionItem({ name: 'g', parameters: fn.parameters(), body: fn.parameters() })] })))]
+	["a draft's slot", (_, fn) => fn.$withEdits((draft: any) => void (draft.body = fn.parameters()))],
+	["an item of a draft's list", (_, fn) => fn.$withEdits((draft: any) => void draft.parameters.push(fn.body()))],
+	["the slot of a draft a tree's update opened", (_, fn) => fn.$update((draft: any) => void (draft.body = fn.parameters()))],
+	["a config of a draft's builder", (_, fn) => fn.$update((draft: any, build: any) => void (draft.body = build.block({ statements: [build.functionItem({ name: 'g', parameters: fn.parameters(), body: fn.parameters() })] })))]
 ];
 
 describe.each(['arena', 'object'] as const)('a foreign-kind refusal under verifyStructure runtime, %s storage', (nodeStorage) => {

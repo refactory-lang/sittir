@@ -5,7 +5,6 @@ import java from '../../java/src/index.ts';
 import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
-import { updateDraft, withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const GRAMMARS: Readonly<Record<string, any>> = { csharp, go, java, python, rust, typescript };
@@ -69,13 +68,13 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			using found = await find(grammar, source, kind);
 			const { node } = found;
 			const items = node[slot]();
-			expect(String(withDraft(node, (draft: any) => void (draft[slot] = items)))).toBe(printed);
+			expect(String(node.$withEdits((draft: any) => void (draft[slot] = items)))).toBe(printed);
 		});
 
 		it('keeps them through a draft given its own', async () => {
 			using found = await find(grammar, source, kind);
 			const { node } = found;
-			expect(String(withDraft(node, (draft: any) => void (draft[slot] = Array.isArray(draft[slot]) ? [...draft[slot]] : draft[slot])))).toBe(printed);
+			expect(String(node.$withEdits((draft: any) => void (draft[slot] = Array.isArray(draft[slot]) ? [...draft[slot]] : draft[slot])))).toBe(printed);
 		});
 	});
 
@@ -90,7 +89,7 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 		it('is edited in place by a draft', async () => {
 			using found = await find(grammar, source, kind);
 			const { node } = found;
-			expect(String(withDraft(node, (draft: any) => void (draft[slot] = [...node[slot]()])))).toBe(printed);
+			expect(String(node.$withEdits((draft: any) => void (draft[slot] = [...node[slot]()])))).toBe(printed);
 		});
 	});
 
@@ -116,7 +115,7 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 	const types = async (): Promise<Found> => find('python', TYPES, 'GenericType');
 	const EDITORS: Readonly<Record<string, (node: any, items: readonly unknown[]) => unknown>> = {
 		setter: (node, items) => node.$with.typeParameter(...items),
-		draft: (node, items) => withDraft(node, (draft: any) => void (draft.typeParameter = items))
+		draft: (node, items) => node.$withEdits((draft: any) => void (draft.typeParameter = items))
 	};
 
 	describe.each(Object.keys(EDITORS))('by its %s', (editor) => {
@@ -181,7 +180,7 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 		const { node } = found;
 		const own = node.parameters();
 		expect(String(node.$with.parameters(own))).toBe('new <T>( p,   q ) => R');
-		expect(String(withDraft(node, (draft: any) => void (draft.parameters = own)))).toBe('new <T>( p,   q ) => R');
+		expect(String(node.$withEdits((draft: any) => void (draft.parameters = own)))).toBe('new <T>( p,   q ) => R');
 		expect(String(node.$with.parameters(...own))).toBe('new <T>(p, q) => R');
 	});
 
@@ -198,12 +197,12 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 		const { node } = found;
 		const printed = 'if /* c */ ((x)) y();';
 		expect(String(node.$with.condition(node.condition()))).toBe(printed);
-		expect(String(withDraft(node, (draft: any) => void (draft.condition = node.condition())))).toBe(printed);
+		expect(String(node.$withEdits((draft: any) => void (draft.condition = node.condition())))).toBe(printed);
 		const assignsItsOwn = (draft: any): void => {
 			const held = draft.condition;
 			draft.condition = held;
 		};
-		expect(String(withDraft(node, assignsItsOwn))).toBe(printed);
+		expect(String(node.$withEdits(assignsItsOwn))).toBe(printed);
 	});
 
 	describe('by iterating it', () => {
@@ -282,7 +281,7 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 				const values = given(own, engine.build);
 				expect(`(${String(items.$with.items(...values))})`).toBe(printed);
 				expect(String(node.$with.elements(...values))).toBe(printed);
-				expect(String(withDraft(node, (draft: any) => void (draft.elements = values)))).toBe(printed);
+				expect(String(node.$withEdits((draft: any) => void (draft.elements = values)))).toBe(printed);
 			}
 		});
 
@@ -314,8 +313,8 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			const array = (items: string): string => `[${items}];\n`;
 			const itemsOf = (node: any): readonly any[] => [...node];
 			const elementsOf = (node: any): readonly any[] => node.elements();
-			const assigned = (node: any, items: readonly unknown[]): unknown => withDraft(node, (draft: any) => void (draft.elements = items));
-			const updated = (root: any, change: (draft: any) => void): unknown => (updateDraft(root, change), root);
+			const assigned = (node: any, items: readonly unknown[]): unknown => node.$withEdits((draft: any) => void (draft.elements = items));
+			const updated = (root: any, change: (draft: any) => void): unknown => (root.$update(change), root);
 			const LISTS = {
 				'a list with wrappers': ['rust', call, 'ArgumentsElements', itemsOf, (node: any, items: readonly unknown[]) => node.$with.items(...items)],
 				'a list with wrappers, set in a draft,': ['rust', call, 'Arguments', itemsOf, assigned],

@@ -22,7 +22,6 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { isNode, snapshotOf } from '@sittir/common/utils';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
-import { withDraft } from '../../common/src/with-draft.ts';
 import { structureOf } from '../../../examples/helpers.ts';
 
 vi.mock('@sittir/common', async (original) => {
@@ -41,7 +40,7 @@ const UNRENDERED = 'does not render';
 type Call = (...args: unknown[]) => unknown;
 type View = { readonly $type: number; readonly $with?: Readonly<Record<string, Call>> } & Readonly<Record<string, unknown>>;
 
-type Sided = { readonly $trivia: { leading(...entries: unknown[]): readonly unknown[]; with(sides: object): void } };
+type Sided = { readonly $trivia: { leading(): readonly unknown[]; with(sides: object): unknown }; $update(callback: (draft: Pick<Sided, '$trivia'>) => void): void };
 
 const items = (value: unknown): readonly unknown[] | undefined => (typeof value === 'object' && value !== null && Symbol.iterator in value ? [...(value as Iterable<unknown>)] : undefined);
 
@@ -65,7 +64,7 @@ type Donor = (view: View, name: string, own: unknown) => unknown;
 const itself: Donor = (_view, _name, own) => own;
 
 const inCopy: Donor = (view, name, own) => {
-	const copy = withDraft(view as never, (draft) => void Object.assign(draft as object, { [name]: own })) as unknown as View;
+	const copy = (view as any).$withEdits((draft: any) => void Object.assign(draft as object, { [name]: own })) as unknown as View;
 	expect(copy).not.toBe(view);
 	const read = copy[name];
 	return typeof read === 'function' ? (read as () => unknown).call(copy) : read;
@@ -124,7 +123,7 @@ class Edits {
 		const list = items(own);
 		const before = this.#made(view);
 		let read = 'nothing';
-		withDraft(view as never, (draft) => void (read = shape((draft as Record<string, unknown>)[name])));
+		(view as any).$withEdits((draft: any) => void (read = shape((draft as Record<string, unknown>)[name])));
 		const [ids, objects] = [shape(own), shape(own, 'as objects')];
 		if (read !== ids && read !== objects) this.#differs(`${slot} read`, at, read, ids);
 		if (ids !== objects) this.#kindIdsRead.set(slot, (this.#kindIdsRead.get(slot) ?? new Set()).add(read === ids ? 'ids' : 'objects'));
@@ -133,7 +132,7 @@ class Edits {
 		if (own !== undefined) this.#donors.set(slot, [...(this.#donors.get(slot) ?? []), this.#donor(view, name, own)]);
 		if (list !== undefined && list.length > 0) {
 			const again = this.#outcome(() =>
-				withDraft(view as never, (draft) => {
+				(view as any).$withEdits((draft: any) => {
 					const held = (draft as Record<string, unknown[]>)[name]!;
 					const taken = held.splice(0);
 					for (const item of taken) held.push(item);
@@ -151,11 +150,15 @@ class Edits {
 		const before = this.#made(view);
 		const madeWithComment = (edit: () => unknown): string =>
 			this.#outcome(edit, (node) => `${JSON.stringify([structureOf(snapshotOf(node as object)), (node as Record<string, () => Sided>)[name]!().$trivia.leading().map(String)], withoutComments)}\n${this.#render(node)}`);
-		const sided = madeWithComment(() => withDraft(view as never, (draft) => (draft as Record<string, Sided>)[name]!.$trivia.with({ leading: [comment] })));
+		const sided = madeWithComment(() => (view as any).$withEdits((draft: any) => (draft as Record<string, Sided>)[name]!.$trivia.with({ leading: [comment] })));
 		if (this.#made(view) !== before) this.differ.set(`${slot} input`, at);
 		const direct = madeWithComment(() => {
+			const { $trivia } = own as Partial<Sided>;
+			if ($trivia?.with !== undefined) return set.call(view.$with, $trivia.with({ leading: [comment] }));
 			const copy = set.call(view.$with, own) as Record<string, () => Sided>;
-			copy[name]!().$trivia.leading(comment);
+			copy[name]!().$update((draft: any) => {
+				draft.$trivia.with({ leading: [comment] });
+			});
 			return copy;
 		});
 		if (unspaced(sided) !== unspaced(direct) && !(sided.startsWith(REFUSED) && direct.startsWith(REFUSED))) this.#differs(`${slot} comment`, at, sided, direct);
@@ -169,7 +172,7 @@ class Edits {
 		const list = items(value);
 		const whole = list === undefined || isNode(value) ? this.#outcome(() => set.call(view.$with, value)) : REFUSED;
 		const direct = whole.startsWith(REFUSED) && list !== undefined ? this.#outcome(() => set.apply(view.$with, [...list])) : whole;
-		const assigned = this.#outcome(() => withDraft(view as never, (draft) => void Object.assign(draft as object, { [name]: value })));
+		const assigned = this.#outcome(() => (view as any).$withEdits((draft: any) => void Object.assign(draft as object, { [name]: value })));
 		if (assigned !== direct && !(assigned.startsWith(REFUSED) && direct.startsWith(REFUSED))) this.#differs(label, at, assigned, direct);
 		return direct;
 	}

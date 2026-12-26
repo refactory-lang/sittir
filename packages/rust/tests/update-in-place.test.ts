@@ -6,7 +6,6 @@ import { Arena } from '../../common/src/built-arena.ts';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { decodeSideRows } from '../../common/src/record-cell.ts';
 import { snapshotOf } from '../../common/src/snapshot.ts';
-import { updateDraft, withDraft } from '../../common/src/with-draft.ts';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
 
@@ -18,8 +17,8 @@ if (backend.name !== 'native') throw new Error(`native backend unavailable: ${ba
 const format = cellFormatOf(backend.native)!;
 
 const opened = async (verifyStructure?: 'runtime'): Promise<any> => createEngine(rust, { nodeStorage: 'arena', verifyStructure });
-const update = (node: unknown, callback: Callback): void => updateDraft(node as never, callback);
-const edited = (node: unknown, callback: Callback): any => withDraft(node as never, callback);
+const update = (node: unknown, callback: Callback): void => (node as any).$update(callback);
+const edited = (node: unknown, callback: Callback): any => (node as any).$withEdits(callback);
 const arenaOf = (node: object) => arenaRefOf(node)!.arena;
 const addressOf = (node: object): number => arenaRefOf(node)!.at!;
 const runOf = (node: any): number => {
@@ -575,14 +574,18 @@ const commentedFile = (b: any, first: string, order: readonly number[] = [0, 1, 
 	const fns = [named(first), named('b', ['b0']), named(third), named('d')];
 	const made = (n: number): any => {
 		const fn = fnOf(b, fns[n]!);
-		if (n === 1) fn.$trivia.leading(b.lineComment(' about b'));
+		if (n === 1) fn.$update((draft: any) => {
+			draft.$trivia.with({ leading: [b.lineComment(' about b')] });
+		});
 		return fn;
 	};
 	return b.sourceFile({ statements: order.map(made) });
 };
 const tupleFile = (b: any, first: string, items: readonly (readonly [name: string, commented: boolean])[]): any => {
 	const tuple = b.tupleExpression({ elements: b.tupleExpressionElements({ delimiter: Delimiter.Trailing }, ...items.map(([name]) => b.identifier(name))) });
-	for (const [n, [name, commented]] of items.entries()) if (commented) tuple.elements()[n].$trivia.leading(b.blockComment(b.blockCommentRegular(` ${name} `)));
+	tuple.$update((draft: any) => {
+		for (const [n, [name, commented]] of items.entries()) if (commented) draft[n].$trivia.with({ leading: [b.blockComment(b.blockCommentRegular(` ${name} `))] });
+	});
 	const statements = [b.expressionStatement.terminated(b.callExpression({ function: b.identifier('g'), arguments: b.arguments() })), b.expressionStatement.terminated(tuple)];
 	return b.sourceFile({ statements: [b.functionItem({ name: b.identifier(first), parameters: [], body: b.block({ statements }) })] });
 };

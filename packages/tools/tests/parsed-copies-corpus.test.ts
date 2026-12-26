@@ -13,20 +13,26 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { allGrammars } from '@sittir/codegen/grammars';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
-import { updateDraft, withDraft } from '../../common/src/with-draft.ts';
 import { loadCorpusEntries, loadStorageKindNameFromId } from '../src/validate/common.ts';
 import { languageByName } from '../src/languages.ts';
 
 type Read = () => unknown;
 type Entries = (...entries: readonly unknown[]) => readonly unknown[];
-type Node = { readonly $type: number; readonly $with?: object; readonly $trivia?: { readonly leading?: Entries; readonly inner?: Entries } } & Readonly<Record<string, unknown>>;
+type SidedDraft = { readonly $trivia: { leading(): readonly unknown[]; with(sides: { readonly leading: readonly unknown[] }): unknown } };
+type Node = {
+	readonly $type: number;
+	readonly $with?: object;
+	readonly $trivia?: { readonly leading?: Entries; readonly inner?: Entries };
+	readonly $update: (callback: (draft: SidedDraft) => void) => void;
+} & Readonly<Record<string, unknown>>;
 type Edit = (node: Node, callback: (draft: Record<string, unknown>) => void) => unknown;
 type Path = readonly (readonly [slot: string, item: number | undefined])[];
 
-const copied = withDraft as unknown as Edit;
-const updated = updateDraft as unknown as Edit;
+const copied: Edit = (node, callback) => (node.$withEdits as (callback: unknown) => unknown)(callback);
+const updated: Edit = (node, callback) => node.$update(callback as never);
 
 const EXAMPLES = 2;
+const LONE_LIST = '$update: this list stands alone';
 const COMMENTS: Readonly<Record<string, string>> = { csharp: '/* n */', go: '/* n */', java: '/* n */', python: '# n', rust: '/* n */', scm: '; n', typescript: '/* n */' };
 
 const FORMS: readonly ((note: unknown, own: readonly unknown[]) => readonly unknown[])[] = [
@@ -93,7 +99,7 @@ describe.each(allGrammars())('the %s corpus', (grammar) => {
 			const kindName = await loadStorageKindNameFromId(grammar);
 			const comment = COMMENTS[grammar];
 			const noteOf = (): unknown => (engine.parse(comment!) as unknown as Node).$trivia!.inner!()[0];
-			const written = (node: Node, note: unknown, form: number): string | undefined => refusal(() => node.$trivia!.leading!(...FORMS[form % FORMS.length]!(note, node.$trivia!.leading!())));
+			const written = (node: Node, note: unknown, form: number): string | undefined => refusal(() => node.$update((draft) => void draft.$trivia.with({ leading: FORMS[form % FORMS.length]!(note, draft.$trivia.leading()) })));
 			const shown = (node: Node): string => [String(node), ...node.$trivia!.leading!().map(String)].join('\n--\n');
 			const parsed = ({ text, notes }: Source, at: number): Node | undefined => {
 				let root: Node;
@@ -104,26 +110,29 @@ describe.each(allGrammars())('the %s corpus', (grammar) => {
 				}
 				if (!notes || comment === undefined) return root;
 				const note = noteOf();
-				for (const [n, [node]] of [...nodesOf(root)].entries()) if (n % 5 === at % 5) written(node, note, n);
+				for (const [n, [, path]] of [...nodesOf(root)].entries()) if (n % 5 === at % 5) written(nodeAt(root, path), note, n);
 				return root;
 			};
 			const differ = new Map<string, string>();
 			const seen = new Map<string, number>();
 			const counts = { parts: 0, edits: 0, written: 0 };
-			const compareWritten = (node: Node, slot: string, label: string): void => {
+			const compareWritten = (tree: Node, path: Path, slot: string, label: string): void => {
 				if (comment === undefined) return;
+				const node = nodeAt(tree, path);
 				const copy = copied(node, assign(slot, heldIn(node, slot))) as Node;
-				const [own, made] = [[...partsOf(node)], [...partsOf(copy)]];
+				const partAt = (holder: Node, at: number): Node => [...partsOf(holder)][at]![2];
 				const note = noteOf();
-				for (const [at, [, , part]] of own.entries()) {
-					const [before, other] = [String(copy), made[at]![2]];
+				for (const at of [...partsOf(node)].keys()) {
+					const part = (): Node => partAt(nodeAt(tree, path), at);
+					const before = String(copy);
 					const form = counts.written;
-					if (written(part, note, form) !== undefined) continue;
+					if (written(part(), note, form) !== undefined) continue;
 					counts.written++;
 					const after = String(copy);
 					if (after !== before) differ.set(`copy after a comment on its original, ${label}`, `${JSON.stringify(after)}, was ${JSON.stringify(before)}`);
-					const refused = written(other, note, form);
-					const [one, two] = [refused ?? shown(other), shown(part)];
+					const refused = written(partAt(copy, at), note, form);
+					if (refused?.startsWith(LONE_LIST) === true) continue;
+					const [one, two] = [refused ?? shown(partAt(copy, at)), shown(part())];
 					if (one !== two) differ.set(`copy given the comment of its original, ${label}`, `${JSON.stringify(one)}, not ${JSON.stringify(two)}`);
 				}
 			};
@@ -152,7 +161,7 @@ describe.each(allGrammars())('the %s corpus', (grammar) => {
 							}
 							if (copy === undefined) continue;
 							compared = true;
-							if (example < EXAMPLES) compareWritten(nodeAt(parsed(source, n)!, path), slot, label);
+							if (example < EXAMPLES) compareWritten(parsed(source, n)!, path, slot, label);
 							const made = [...partsOf(copy)];
 							for (const [at, [name, , part]] of [...partsOf(node)].entries()) {
 								counts.parts++;

@@ -349,7 +349,9 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 	it('reads a built comment back from a word of what was placed, in a tree and in a list that stands alone', () => {
 		const commented = (): any => {
 			const item = build.parameter({ name: 'n', type: 'N' });
-			item.name().$trivia.leading(build.blockComment(build.blockCommentRegular(' c ')));
+			item.name().$update((draft: any) => {
+				draft.$trivia.with({ leading: [build.blockComment(build.blockCommentRegular(' c '))] });
+			});
 			return item;
 		};
 		const comments = (item: any): readonly string[] => item.name().$trivia.leading().map((entry: any) => String(entry.$render()));
@@ -357,7 +359,9 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		expect([comments(fn.parameters()[0]), text(fn)]).toEqual([['/* c */'], 'fn f(/* c */ n: N) {}']);
 		const found = parse('fn f() { g(a, b); }').$query().$descendants.ofType(rust.kinds.Arguments).at(0);
 		const call = build.callExpression({ function: build.identifier('k'), arguments: build.arguments() });
-		call.function().$trivia.leading(build.blockComment(build.blockCommentRegular(' c ')));
+		call.function().$update((draft: any) => {
+			draft.$trivia.with({ leading: [build.blockComment(build.blockCommentRegular(' c '))] });
+		});
 		const list = edited(found, (draft) => draft.push(call));
 		expect([list[2].function().$trivia.leading().map((entry: any) => String(entry.$render())), text(list)]).toEqual([['/* c */'], '(a, b, /* c */ k())']);
 	});

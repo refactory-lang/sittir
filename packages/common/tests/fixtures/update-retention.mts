@@ -13,7 +13,6 @@ import rust, { type RustAPI } from '../../../rust/src/index.ts';
 import type { Engine } from '@sittir/types';
 import { recordOf } from '../../src/record-view.ts';
 import { treeTokenOf } from '../../src/tree-token.ts';
-import { updateDraft } from '../../src/with-draft.ts';
 
 if (typeof globalThis.gc !== 'function') throw new Error('run with --expose-gc');
 const collect = globalThis.gc;
@@ -23,7 +22,7 @@ type Case = (root: any) => { readonly kept: unknown; readonly dropped: object };
 
 const TREES = 4;
 const ROUNDS = 12;
-const rename = (node: any, name: string): void => updateDraft(node, (draft: any) => void (draft.name = name));
+const rename = (node: any, name: string): void => node.$update((draft: any) => void (draft.name = name));
 
 const CASES: Readonly<Record<string, Case>> = {
 	control: (root) => ({ kept: root, dropped: root.statements()[1] }),
@@ -58,7 +57,7 @@ function replacedRead(root: any, keep: boolean): { readonly kept: unknown; reado
 	const { arena } = root.$tree ?? {};
 	const at = recordOf(root);
 	const token = arena === undefined ? new WeakRef(treeTokenOf(root)!) : undefined;
-	updateDraft(root, (draft: any, build: any) => void (draft.statements = [build.functionItem({ name: 'n' })]));
+	root.$update((draft: any, build: any) => void (draft.statements = [build.functionItem({ name: 'n' })]));
 	if (String(root) !== 'fn n() {}\n') throw new Error(`the updated tree rendered ${String(root)}`);
 	const held = (): boolean => {
 		try {

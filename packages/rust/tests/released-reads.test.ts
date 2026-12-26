@@ -72,7 +72,7 @@ describe('a view after its file is released, arena storage, a copy of one of the
 		await nextTurn();
 		expect(() => released[0]!.$trivia.leading()).toThrow(RELEASED);
 		expect(() => released[0]!.body().$trivia.inner()).toThrow(RELEASED);
-		expect(() => released[1]!.$trivia.trailing('// c')).toThrow(RELEASED);
+		expect(() => released[1]!.$trivia.with({ trailing: ['// c'] })).toThrow(RELEASED);
 	});
 
 	it("a released leaf's trivia, render and query refuse, its trivia read or written", async () => {
@@ -82,7 +82,7 @@ describe('a view after its file is released, arena storage, a copy of one of the
 		root[Symbol.dispose]();
 		await nextTurn();
 		expect(() => name.$trivia.leading()).toThrow(RELEASED);
-		expect(() => name.$trivia.trailing('// c')).toThrow(RELEASED);
+		expect(() => name.$update((draft: Node) => void draft.$trivia.with({ trailing: ['// c'] }))).toThrow(RELEASED);
 		expect(() => String(name.$render())).toThrow(RELEASED);
 		expect(() => rs.query(name)).toThrow(RELEASED);
 	});
@@ -136,7 +136,7 @@ describe('a view after its chunk is freed, arena storage', () => {
 		await nextTurn();
 		expect(() => name.$text()).toThrow(RELEASED);
 		expect(() => name.$trivia.leading()).toThrow(RELEASED);
-		expect(() => name.$trivia.leading('// c')).toThrow(RELEASED);
+		expect(() => name.$update((draft: Node) => void draft.$trivia.with({ leading: ['// c'] }))).toThrow(RELEASED);
 	});
 
 	it.each([
@@ -229,12 +229,13 @@ describe('the release count across a side written over, arena storage', () => {
 
 	it('a side written over that keeps every row it held leaves the count', async () => {
 		using rs = await arenaEngine();
-		const fn = builtFn(rs, 'f').$trivia.leading(rs.build.comment(' a'));
+		const fn = builtFn(rs, 'f').$trivia.with({ leading: [rs.build.comment(' a')] });
 		const name = fn.name();
 		expect(name.$text()).toBe('f');
-		const { arena } = arenaRefOf(fn)! as unknown as { arena: SideWriter };
+		const { arena, at } = arenaRefOf(fn)! as unknown as { arena: SideWriter; at: number };
 		const count = arena.releaseCount;
-		fn.$trivia.trailing(rs.build.comment(' b'));
+		const held = builtFn(rs, 'g');
+		arena.writeSide(at, 'trailing', [{ $record: arenaRefOf(held)!.at, $handle: held, $type: rs.kinds.FunctionItem }]);
 		expect(arena.releaseCount).toBe(count);
 		expect([name.$text(), fn.$trivia.leading().length, fn.$trivia.trailing().length]).toEqual(['f', 1, 1]);
 	});
@@ -247,7 +248,8 @@ describe('the release count across a side written over, arena storage', () => {
 		const { arena, at } = arenaRefOf(fn)! as unknown as { arena: SideWriter; at: number };
 		arena.writeSide(at, 'leading', [{ $record: arenaRefOf(held)!.at, $handle: held, $type: rs.kinds.FunctionItem }]);
 		expect(name.$text()).toBe('g');
-		fn.$trivia.trailing(rs.build.comment(' b'));
+		const other = builtFn(rs, 'h');
+		arena.writeSide(at, 'trailing', [{ $record: arenaRefOf(other)!.at, $handle: other, $type: rs.kinds.FunctionItem }]);
 		arena.writeSide(at, 'leading', []);
 		expect(() => name.$text()).toThrow(RELEASED);
 		expect(fn.$trivia.trailing()).toHaveLength(1);

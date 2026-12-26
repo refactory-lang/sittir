@@ -36,7 +36,7 @@ interface Built {
 	next: string;
 }
 
-const trailed = (node: any, trailing: readonly unknown[]): unknown => (trailing.length === 0 ? node : node.$trivia.trailing(...trailing));
+const trailed = (node: any, trailing: readonly unknown[]): unknown => (trailing.length === 0 ? node : node.$trivia.with({ trailing: trailing }));
 
 const BUILT: Partial<Record<Name, Built>> = {
 	python: {

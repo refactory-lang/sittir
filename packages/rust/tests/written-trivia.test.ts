@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine, snapshotOf } from '@sittir/common';
 import rust from '../src/index.ts';
 
 const engine = await createEngine(rust);
@@ -30,12 +30,14 @@ describe('a parsed comment written into another tree is held there as data of it
 	}, 60_000);
 
 	it('renders the written comment in its tree, and snapshots it without a coordinate, rendering alike after a JSON round trip', () => {
-		const root = engine.parse('// c\nfn a() {}\nfn b() {}\n');
+		const root = engine.parse('// c\nfn a() {}\n\nfn b() {}\n');
 		const [a, b] = root.statements();
 		if (a === undefined || b === undefined || typeof a === 'number' || typeof b === 'number') throw new Error('expected two items');
-		b.$trivia.leading(commentOf(a) as never);
-		expect(root.$render()).toBe('// c\nfn a() {}\n// c\nfn b() {}\n');
-		const snapshot = root.$snapshot();
+		b.$update((draft) => {
+			draft.$trivia.with({ leading: [commentOf(a) as never] });
+		});
+		expect(root.$render()).toBe('// c\nfn a() {}\n\n// c\nfn b() {}\n');
+		const snapshot = snapshotOf(root);
 		const json = JSON.stringify(snapshot);
 		expect(json).not.toContain('$treeHandle');
 		expect(engine.render(JSON.parse(json)).toString()).toBe(engine.render(snapshot).toString());

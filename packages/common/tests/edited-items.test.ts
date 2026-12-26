@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import rust from '../../rust/src/index.ts';
-import { updateDraft, withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const SOURCE = 'type A = (V<u8>, i32 /* i */, W<u8>, i32 /* j */);\n';
@@ -13,7 +12,7 @@ const TREES: Readonly<Record<string, (engine: any) => any>> = {
 		const { build } = engine;
 		const generic = (type: string): unknown => build.genericType({ type, typeArguments: build.typeArguments('u8') });
 		const int = tupleOf(engine.parse('type A = (V, i32);\n')).elements()[1];
-		const noted = withDraft(build.tupleType(generic('V'), int, generic('W'), int), (draft: any) => {
+		const noted = build.tupleType(generic('V'), int, generic('W'), int).$withEdits((draft: any) => {
 			draft.elements[1].$trivia.with({ trailing: ['/* i */'] });
 			draft.elements[3].$trivia.with({ trailing: ['/* j */'] });
 		});
@@ -33,7 +32,7 @@ describe.each(['object', 'arena'] as const)('a keyword beside an edited item kee
 
 		const SETTERS: Readonly<Record<string, (tuple: any, items: readonly unknown[]) => unknown>> = {
 			'its setter': (tuple, items) => tuple.$with.elements(...items),
-			'a draft': (tuple, items) => withDraft(tuple, (draft: any) => void (draft.elements = items))
+			'a draft': (tuple, items) => tuple.$withEdits((draft: any) => void (draft.elements = items))
 		};
 
 		it.each(Object.entries(SETTERS))('when edited items are given in another order to %s', async (_, set) => {
@@ -68,7 +67,7 @@ describe.each(['object', 'arena'] as const)('a keyword beside an edited item kee
 		it.runIf(made === 'built')('when the item an edit was made from was changed in the meantime', async () => {
 			const root = await open();
 			const y = named(tupleOf(root).elements()[2], 'Y');
-			updateDraft(root, (draft: any, build: any) => void (draft.statements[0].value.elements[2].type = build.identifier('X')));
+			root.$update((draft: any, build: any) => void (draft.statements[0].value.elements[2].type = build.identifier('X')));
 			const tuple = tupleOf(root);
 			expect(String(tuple.$with.elements(y, tuple.elements()[3]))).toBe('(Y<u8>, i32 /* j */)');
 		});
@@ -82,15 +81,15 @@ describe.each(['object', 'arena'] as const)('a keyword beside an edited item kee
 				draft.elements = [w, j, v, i];
 			};
 			const printed = '(Y<u8>, i32 /* j */, X<u8>, i32 /* i */)';
-			expect(String(withDraft(tupleOf(root), move))).toBe(printed);
-			updateDraft(root, (draft: any, build: any) => move(draft.statements[0].value, build));
+			expect(String(tupleOf(root).$withEdits(move))).toBe(printed);
+			root.$update((draft: any, build: any) => move(draft.statements[0].value, build));
 			expect(String(root).trim()).toBe(`type A = ${printed};`);
 		});
 
 		it('when a draft puts the same keyword in the place of one', async () => {
 			const tuple = tupleOf(await open());
 			const int = tuple.elements()[1];
-			const change = (edit: (elements: any) => void): string => String(withDraft(tuple, (draft: any) => edit(draft.elements)));
+			const change = (edit: (elements: any) => void): string => String(tuple.$withEdits((draft: any) => edit(draft.elements)));
 			expect(change((elements) => void (elements[3] = int))).toBe('(V<u8>, i32 /* i */, W<u8>, i32 /* j */)');
 			expect(change((elements) => void elements.splice(0, 2, int))).toBe('(i32 /* i */, W<u8>, i32 /* j */)');
 			expect(change((elements) => void elements.push(elements[1]))).toBe('(V<u8>, i32 /* i */, W<u8>, i32 /* j */, i32 /* i */)');

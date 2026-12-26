@@ -49,7 +49,9 @@ describe.each(STORAGES)('a side write on a parsed node (%s storage)', (nodeStora
 	it('renders the node it is written to from its entries and leaves every other node as its source', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage });
 		const root = rs.parse('fn f() {\n    g(/* inside */);\n    h();\n}\n\nfn k() {}\n');
-		statement(root, 1).$trivia.leading(rs.build.lineComment(' written'));
+		statement(root, 1).$update((draft: any) => {
+			draft.$trivia.with({ leading: [rs.build.lineComment(' written')] });
+		});
 		expect(String(root.$render())).toBe('fn f() {\n    g(/* inside */);\n    // written\n    h();\n}\n\nfn k() {}\n');
 	});
 
@@ -80,7 +82,7 @@ describe('a side write on a parsed node, in arena storage', () => {
 		using ts: any = await createEngine(typescript, { nodeStorage: 'arena' });
 		const root = ts.parse('x([/* A */ a, /* B */ b]);\n');
 		const array = root.$query().$descendants.ofType(typescript.kinds.Array).at(0);
-		expect(() => array.$trivia.inner(ts.build.comment('/* c */'))).toThrow('trivia: array is not empty; attach to a child with leading/trailing');
+		expect(() => array.$trivia.with({ inner: [ts.build.comment('/* c */')] })).toThrow('trivia: array is not empty; attach to a child with leading/trailing');
 		expect(() => writeTrivia(array, { inner: [ts.build.comment('/* c */')] })).toThrow('trivia: array is not empty; attach to a child with leading/trailing');
 		expect(String(root.$render())).toBe('x([/* A */ a, /* B */ b]);\n');
 	});

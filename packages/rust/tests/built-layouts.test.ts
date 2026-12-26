@@ -9,18 +9,23 @@ if (onV8) setFlagsFromString('--allow-natives-syntax');
 const haveSameMap = (onV8 ? new Function('a', 'b', 'return %HaveSameMap(a, b);') : undefined) as (a: object, b: object) => boolean;
 
 const rs = await createEngine(rust, { nodeStorage: 'object' });
-const placedIn = (engine: typeof rs, name: string) => engine.build.functionItem({ name: engine.build.identifier(name), parameters: engine.build.parameters(), body: engine.build.block() }).name();
+const holding = (engine: typeof rs, name: string) => engine.build.functionItem({ name: engine.build.identifier(name), parameters: engine.build.parameters(), body: engine.build.block() });
+const placedIn = (engine: typeof rs, name: string) => holding(engine, name).name();
 
 // A hidden class is V8's: no other engine has one to keep.
 describe.skipIf(!onV8)('a built object node keeps the layout of its kind', () => {
 	it('when trivia is written on it', () => {
 		const statement = () => rs.build.expressionStatement.terminated(rs.build.identifier('x'));
 		const commented = statement();
-		commented.$trivia.leading(rs.build.lineComment(' c'));
+		commented.$update((draft) => {
+			draft.$trivia.with({ leading: [rs.build.lineComment(' c')] });
+		});
 		expect(haveSameMap(statement(), commented)).toBe(true);
-		const leaf = placedIn(rs, 'y');
-		leaf.$trivia.trailing(rs.build.lineComment(' d'));
-		expect(haveSameMap(placedIn(rs, 'z'), leaf)).toBe(true);
+		const holder = holding(rs, 'y');
+		holder.name().$update((draft) => {
+			draft.$trivia.with({ trailing: [rs.build.lineComment(' d')] });
+		});
+		expect(haveSameMap(placedIn(rs, 'z'), holder.name())).toBe(true);
 	});
 
 	it('when unit sides are written on it', () => {
@@ -41,7 +46,9 @@ describe.skipIf(!onV8)('a built arena leaf keeps the layout of its kind', async 
 
 	it('when trivia is written through it, read from its holder', () => {
 		const commented = placedIn(ra, 'z');
-		commented.$trivia.leading(ra.build.lineComment(' c'));
+		commented.$update((draft) => {
+			draft.$trivia.with({ leading: [ra.build.lineComment(' c')] });
+		});
 		expect(haveSameMap(placedIn(ra, 'w'), commented)).toBe(true);
 	});
 });

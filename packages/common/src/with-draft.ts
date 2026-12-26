@@ -6,11 +6,12 @@ import { Delimiter } from './delimiter.ts';
 import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
 import type { DraftKind, DraftProperty, DraftStep, DraftSteps } from './draft-kinds.ts';
 import { draftArray, DraftList, isKeptRun, ListChange, UNREAD, type DraftPlace, type ListPiece } from './draft-list.ts';
+import { ERROR_KIND_ID } from './error-kind.ts';
 import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
 import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
 import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
-import { CopyTokens, couldHold, inOwnWrappers, isSameItem, joinedUnits, nodeIdentity, nodeText, realignedUnits, unitSidesOf, type KnownOrigins } from './node-data.ts';
+import { CopyTokens, couldHold, ENTRY_HOLDS_NO_SIDES, inOwnWrappers, isSameItem, joinedUnits, nodeIdentity, nodeText, realignedUnits, refuseErrorEntry, unitSidesOf, type KnownOrigins } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
 import type { TriviaSideName } from './read.ts';
 import { listSettingsOf } from './record-view.ts';
@@ -307,6 +308,7 @@ export class DraftEdit implements PartEdit {
 			if (!isSide(side)) throw new TypeError(`${this.#kindName(item.kind)} has no side ${side}`);
 			if (items === undefined) continue;
 			if (!Array.isArray(items)) throw new TypeError(`${this.#kindName(item.kind)}: a side takes an array of its entries`);
+			if (item.kind === ERROR_KIND_ID && item !== this.#root) throw new Error(ENTRY_HOLDS_NO_SIDES);
 			if (this.#session.triviaInterior(item.kind)) throw new TypeError(`trivia: ${this.#kindName(item.kind)} holds no comments: a comment and the nodes it is made of hold none`);
 			if (side === 'inner') refuseInnerSide(this.#handle.current.trivia, this.#kindName(item.kind));
 			const entries = Object.freeze([...(items as readonly unknown[])]);
@@ -361,7 +363,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#isLeaf({ kind }: DraftItem): boolean {
-		return this.#rows(kind).length === 0 && this.#kindOf(kind) === undefined;
+		return kind !== ERROR_KIND_ID && this.#rows(kind).length === 0 && this.#kindOf(kind) === undefined;
 	}
 
 	#sideOf(item: DraftItem, side: TriviaSideName): readonly unknown[] {
@@ -1075,7 +1077,11 @@ export class DraftEdit implements PartEdit {
 
 	#setLeafSides(leaf: DraftItem, placed: unknown): void {
 		if (!isNode(placed) || placed.$type !== leaf.kind) throw new TypeError(`${this.#kindName(leaf.kind)}: its place holds no comments`);
-		const kept = Object.fromEntries(LEAF_SIDES.map((side) => [side, leaf.sides?.[side] ?? this.#storedSide(leaf, side)]));
+		const kept: Partial<Record<TriviaSideName, readonly unknown[]>> = {};
+		for (const side of LEAF_SIDES) {
+			const entries = leaf.sides?.[side] ?? this.#storedSide(leaf, side);
+			if (entries.length > 0 || leaf.sides?.[side] !== undefined) kept[side] = entries;
+		}
 		setSides(placed, this.#handle, this.#sideEntries(kept));
 	}
 
@@ -1318,6 +1324,7 @@ interface HeldTree {
 }
 
 function heldTree(storage: TreeStorage, node: AnyUntypedNode): HeldTree {
+	refuseErrorEntry(node);
 	const route = storage.routeTo(node);
 	return routedTree(storage, route, () => storage.refuseStaleRoute(node), route.steps.length === 0 ? node : undefined);
 }

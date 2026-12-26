@@ -1,4 +1,5 @@
 import type { AnyUntypedNode, ByteSpan, ErrorRegion, NodeLayout, NodeTrivia, NodeCoordinate, TriviaEntry, UnitSidesWire } from '@sittir/types';
+import { ERROR_KIND_ID } from './error-kind.ts';
 import { packedSite, type CellSite, type NodeIdFormat } from './record-cell.ts';
 import { decodeIndex, isCoordinate, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { assertHoldsTree, copyTreeToken, holdsTree, holdTreeOn, namesTree, nativeHandleOf, nodeNameOf, releaseTreeOn, treeOf, treeOfToken, treeTokenOf, type TreeToken } from './tree-token.ts';
@@ -400,6 +401,12 @@ export function placeOf(node: object): SourceIdentity | undefined {
 	const at = coordinateOf(node);
 	if (token === undefined || at === undefined) return undefined;
 	return { token, index: coordinateIndex(at, treeOf(node)?.arena?.format.nodeId), treeHandle: at.$treeHandle, end: at.$end, span: at.$span, kind: at.$type };
+}
+
+export const ENTRY_HOLDS_NO_SIDES = 'an ERROR read as a side entry holds no sides: a side entry never holds sides of its own';
+
+export function refuseErrorEntry(node: object): void {
+	if ((node as { readonly $type?: unknown }).$type === ERROR_KIND_ID && placeOf(node) === undefined) throw new Error(ENTRY_HOLDS_NO_SIDES);
 }
 
 /** Make `to` keep the source identity `from` has: the node an edit rebuilt from it. */

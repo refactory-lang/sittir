@@ -95,7 +95,9 @@ const copies = async (dropped: 'original' | 'copy'): Promise<readonly number[]> 
 		counts.push(native.liveTreeCount() - others);
 	};
 	(() => {
-		pair.copy!.body().$trivia.leading(engine.build.blockComment(engine.build.blockCommentRegular(' c ')));
+		pair.copy!.body().$update((draft) => {
+			draft.$trivia.with({ leading: [engine.build.blockComment(engine.build.blockCommentRegular(' c '))] });
+		});
 	})();
 	counts.push(native.liveTreeCount() - others);
 	delete pair[dropped];

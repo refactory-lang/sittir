@@ -125,7 +125,7 @@ function copyStep(value: Record<string, unknown>, { work, path }: SnapshotWalk, 
 			continue;
 		}
 		if (isStorageKey(key) || !isDataKey(key) || key === '$_layout' || typeof raw === 'function') continue;
-		if (parsed !== undefined && key === '$errors') continue;
+		if (key === '$errors') continue;
 		out[key] = raw;
 	}
 	if (parsed !== undefined) out.$_layout = parsed.layout;

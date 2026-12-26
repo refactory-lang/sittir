@@ -74,7 +74,7 @@ describe('a slot that splices a hidden rule admits that rule\'s envelope and sto
 	});
 
 	it('refuses an envelope that holds trivia of its own, naming the envelope', () => {
-		const commented = negativeOne().$trivia.leading(py.build.comment('# c'));
+		const commented = negativeOne().$trivia.with({ leading: [py.build.comment('# c')] });
 		expect(() => pyStrict.build.unionPattern(commented, two())).toThrow(
 			/UnionPattern\.patterns: takes a simple_pattern's content, and this simple_pattern holds leading trivia of its own/
 		);

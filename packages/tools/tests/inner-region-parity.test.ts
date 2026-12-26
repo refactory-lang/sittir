@@ -7,7 +7,6 @@ import { describe, expect, it } from 'vitest';
 import type { AnyUntypedNode, TriviaFacts } from '@sittir/types';
 import { createEngine } from '@sittir/common';
 import { isCoordinate, storesNothingIn } from '@sittir/common/utils';
-import { withDraft } from '../../common/src/with-draft.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries, loadKindIdFromName, loadLanguageForGrammar, loadNodeModel, loadSlotAccessorOf, walkWrappedTree } from '../src/validate/common.ts';
 
@@ -43,7 +42,7 @@ describe.each(['python', 'rust', 'scm', 'typescript'])('%s: one rule for an empt
 				const empty = storesNothingIn(node as AnyUntypedNode, region, namedUnits);
 				seen[empty ? 'empty' : 'full']++;
 				if (engine.isEmptyNode(node as never) !== empty) wrong.push(`${at}: empty by its slots is ${empty}, the guard says ${!empty}`);
-				const printed = outcome(() => (withDraft(node as AnyUntypedNode, (draft) => void (draft as unknown as Sided).$trivia.with({ inner: [comment] })) as unknown as Rendered).$render());
+				const printed = outcome(() => ((node as any).$withEdits((draft: any) => void (draft as unknown as Sided).$trivia.with({ inner: [comment] })) as unknown as Rendered).$render());
 				const refusal = `refused: trivia: ${hooks.trivia.kindName(node.$type)} is not empty; attach to a child with leading/trailing`;
 				if (empty ? printed.startsWith('refused: ') || !printed.includes(comment) : printed !== refusal) wrong.push(`${at}: empty by its slots is ${empty}, the comment gives ${printed.slice(0, 160)}`);
 			});

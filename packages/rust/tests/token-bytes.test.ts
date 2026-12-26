@@ -75,7 +75,9 @@ describe.each(['object', 'arena'] as const)('a token holding a lone CR, an LF an
 			const literal = build.stringLiteral({ stringOpen: '"', elements: [build.stringContent(content)] });
 			expect(engine.render(literal, { layout: { newline } }).toString()).toBe(`"${content}"`);
 			const host = build.expressionStatement.terminated(build.identifier('y'));
-			host.$trivia.leading(build.blockComment(build.blockCommentRegular(` ${content} `)));
+			host.$update((draft: any) => {
+				draft.$trivia.with({ leading: [build.blockComment(build.blockCommentRegular(` ${content} `))] });
+			});
 			expect(engine.render(host, { layout: { newline } }).toString()).toContain(`/* ${content} */`);
 		}
 	});
@@ -130,7 +132,9 @@ describe.each(['object', 'arena'] as const)('a line comment whose token holds th
 		}
 		const { build } = engine as any;
 		const host = build.expressionStatement.terminated(build.identifier('y'));
-		host.$trivia.leading(build.lineComment(build.lineCommentRegular(' a\rb')));
+		host.$update((draft: any) => {
+			draft.$trivia.with({ leading: [build.lineComment(build.lineCommentRegular(' a\rb'))] });
+		});
 		expect(engine.render(host).toString()).toBe(lines(newline, '// a\rb', 'y;'));
 	});
 
@@ -149,7 +153,9 @@ describe.each(['object', 'arena'] as const)('a line comment whose token holds th
 		using engine = await open();
 		const { build } = engine as any;
 		const host = build.expressionStatement.terminated(build.identifier('y'));
-		host.$trivia.leading(build.lineComment.docOuter(' doc\r\n'));
+		host.$update((draft: any) => {
+			draft.$trivia.with({ leading: [build.lineComment.docOuter(' doc\r\n')] });
+		});
 		expect(engine.render(host, { layout: { newline } }).toString()).toBe(lines(newline, '/// doc', 'y;'));
 	});
 });

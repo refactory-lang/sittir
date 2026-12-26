@@ -30,7 +30,7 @@ interface Placed {
 interface Holder {
 	name(): Placed;
 	readonly $with: Record<string, (...args: unknown[]) => Holder>;
-	readonly $trivia: { leading(...items: unknown[]): unknown };
+	readonly $trivia: { with(sides: { readonly leading: readonly unknown[] }): Holder };
 }
 
 const SOURCES = ['fn /* n */ f /* m */ () /* b */ {}\nfn g() {}\n', 'fn h() {}\nfn g() {}\n', 'fn k() { /* i */ }\nfn g() {}\n'];
@@ -107,8 +107,7 @@ const PATHS: readonly Path[] = [
 		place: (rs, slot, value) => {
 			const holder = hollow(rs, slot, value);
 			const comment = rs.build.blockComment(rs.build.blockCommentRegular(' c '));
-			const written = holder.$trivia.leading(comment) as Holder | undefined;
-			return written !== undefined && 'name' in written ? written : holder;
+			return holder.$trivia.with({ leading: [comment] });
 		}
 	}
 ];

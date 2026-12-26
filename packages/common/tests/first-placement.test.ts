@@ -556,7 +556,7 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 			expect(() =>
 				edit(f, (draft) => {
 					draft.$trivia.with({ leading: [comment] });
-					g.$trivia.leading(comment);
+					update(g, (other) => void other.$trivia.with({ leading: [comment] }));
 				})
 			).toThrow(CHANGED);
 			expect([f.$trivia.leading(), isAt(comment, g.$trivia.leading()[0])]).toEqual([[], [true, true]]);
@@ -707,7 +707,7 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 	const sum = (left: unknown, right: unknown): any => build.binaryExpression({ left, operator: '+', right });
 	const wrapped = (expression: unknown): any => build.parenthesizedExpression({ expression });
 	const note = (text: string): any => build.blockComment(build.blockCommentRegular(text));
-	const noted = (node: any, text: string): void => void node.$trivia.leading(note(text));
+	const noted = (node: any, ...entries: readonly unknown[]): void => update(node, (draft) => void draft.$trivia.with({ leading: entries.map((entry) => (typeof entry === 'string' ? note(entry) : entry)) }));
 	const apart = (nodes: readonly any[]): void => expect(nodes.map((node) => nodes.map((other) => node.$equals(other)))).toEqual(nodes.map((_, at) => nodes.map((_other, to) => at === to)));
 
 	describe('beside an entry that is refused', () => {
@@ -719,25 +719,29 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 			return old;
 		};
 
-		it.each<[tree: string, make: () => readonly [root: any, node: any]]>([
-			['a node built alone', () => Array(2).fill(call('f')) as [any, any]],
+		it.each<[tree: string, make: () => readonly [root: any, node: () => any]]>([
+			['a node built alone', () => {
+				const root = call('f');
+				return [root, () => root];
+			}],
 			['a node in a tree', () => {
 				const root = wrapped(call('f'));
-				return [root, root.expression()];
+				return [root, () => root.expression()];
 			}],
 			['a node of a parsed file with an edit in it', () => {
 				const root = file('fn a() {}\nfn b() {}\n');
 				update(root, (draft) => void (draft.statements[1].name = 'c'));
-				return [root, root.statements()[1]];
+				return [root, () => root.statements()[1]];
 			}]
 		])('leaves %s as it was, and is still the root it was', (_tree, make) => {
-			const [root, node] = make();
+			const [root, again] = make();
+			const node = again();
 			const [before, fresh] = [flat(root), note('n')];
-			expect(() => node.$trivia.leading(fresh, outOfDate())).toThrow(EXPIRED);
+			expect(() => noted(node, fresh, outOfDate())).toThrow(EXPIRED);
 			expect([flat(root), node.$trivia.leading()]).toEqual([before, []]);
-			node.$trivia.leading(fresh);
-			expect([flat(root) === before, isAt(fresh, node.$trivia.leading()[0])]).toEqual([false, [true, true]]);
-			update(node, () => {});
+			noted(node, fresh);
+			expect([flat(root) === before, isAt(fresh, again().$trivia.leading()[0])]).toEqual([false, [true, true]]);
+			update(again(), () => {});
 		});
 	});
 
@@ -966,8 +970,7 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 	it('is the comment on the first side it is placed on', () => {
 		const comment = blockComment();
 		const [f, g] = [functionOf('f'), functionOf('g')];
-		f.$trivia.leading(comment);
-		g.$trivia.leading(comment);
+		for (const fn of [f, g]) update(fn, (draft) => void draft.$trivia.with({ leading: [comment] }));
 		const [[onF], [onG]] = [f.$trivia.leading(), g.$trivia.leading()];
 		expect([isAt(comment, onF), isAt(comment, onG)]).toEqual([[true, true], [false, false]]);
 	});
@@ -1023,47 +1026,53 @@ describe.each(['object', 'arena'] as const)('a parsed node and the places it is 
 
 	const comment = (text: string): any => build.blockComment(build.blockCommentRegular(text));
 	const comments = (node: any): string[] => node.$trivia.leading().filter((entry: unknown) => typeof entry === 'object').map(String);
-	const read = (): any => engine.parse('fn k(a: T) {}\n').statements()[0];
+	const read = (): any => engine.parse('fn k(a: T) {}\n');
 
-	const placements: readonly (readonly [title: string, make: () => readonly any[]])[] = [
+	const placements: readonly (readonly [title: string, make: () => () => readonly any[]])[] = [
 		[
 			'twice in a tree a builder makes',
 			() => {
-				const node = read();
-				return [node, ...build.sourceFile({ statements: [node, node] }).statements()];
+				const root = read();
+				const node = root.statements()[0];
+				const made = build.sourceFile({ statements: [node, node] });
+				return () => [root.statements()[0], ...made.statements()];
 			}
 		],
 		[
 			'from inside its tree in one a builder makes',
 			() => {
-				const node = engine.parse('mod m { fn k(a: T) {} }\n').statements()[0].body()[0];
-				return [node, ...build.sourceFile({ statements: [node] }).statements()];
+				const root = engine.parse('mod m { fn k(a: T) {} }\n');
+				const node = (): any => root.statements()[0].body()[0];
+				const made = build.sourceFile({ statements: [node()] });
+				return () => [node(), ...made.statements()];
 			}
 		],
 		[
 			'in what a setter makes of the node that holds it',
 			() => {
-				const holder = read();
-				return [holder, holder.$with.name(build.identifier('g'))].map((made) => made.parameters()[0]);
+				const root = read();
+				const made = root.statements()[0].$with.name(build.identifier('g'));
+				return () => [root.statements()[0], made].map((holder) => holder.parameters()[0]);
 			}
 		],
 		[
 			'in what a draft makes of the node that holds it',
 			() => {
-				const holder = read();
-				return [holder, edited(holder, renamed('g'))].map((made) => made.parameters()[0]);
+				const root = read();
+				const made = edited(root.statements()[0], renamed('g'));
+				return () => [root.statements()[0], made].map((holder) => holder.parameters()[0]);
 			}
 		]
 	];
 
 	it.each(placements)('are nodes of their own: %s', (_, make) => {
-		const nodes = make();
+		const nodes = make()();
 		expect(nodes.map((node) => nodes.map((other) => node.$equals(other)))).toEqual(nodes.map((_node, at) => nodes.map((_other, to) => at === to)));
 	});
 
 	it.each(placements)('each hold the comments set on it, and none of another: %s', (_, make) => {
 		const nodes = make();
-		nodes.forEach((node, at) => node.$trivia.leading(comment(` ${at} `)));
-		expect(nodes.map(comments)).toEqual(nodes.map((_node, at) => [`/* ${at} */`]));
+		nodes().forEach((_node, at) => update(nodes()[at], (draft) => void draft.$trivia.with({ leading: [comment(` ${at} `)] })));
+		expect(nodes().map(comments)).toEqual(nodes().map((_node, at) => [`/* ${at} */`]));
 	});
 });

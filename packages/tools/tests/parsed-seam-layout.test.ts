@@ -75,12 +75,18 @@ describe("a template line break at a parsed node's seam obeys the options", () =
 	});
 
 	it('a tight entry written on a side holds its gap tight', () => {
-		const [item] = rs.parse('fn f() {\n    x;\n}\n').statements();
-		if (item === undefined || !rs.is.functionItem(item)) throw new Error('expected a function item');
-		const body = item.body();
-		const [statement] = body.statements();
+		const root = rs.parse('fn f() {\n    x;\n}\n');
+		const bodyOf = () => {
+			const [item] = root.statements();
+			if (item === undefined || !rs.is.functionItem(item)) throw new Error('expected a function item');
+			return item.body();
+		};
+		const [statement] = bodyOf().statements();
 		if (statement === undefined || !rs.is.expressionStatement(statement)) throw new Error('expected an expression statement');
-		statement.$trivia.leading(rs.kinds.Tight);
+		statement.$update((draft) => {
+			draft.$trivia.with({ leading: [rs.kinds.Tight] });
+		});
+		const body = bodyOf();
 		expect(body.$with.statements(...body.statements()).$render()).toBe('{x;\n}');
 	});
 

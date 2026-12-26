@@ -25,7 +25,9 @@ describe.each(['object', 'arena'] as const)('an html comment, in %s storage', (n
 			'a();\n<!-- foo\nb();\nc();\n',
 			(engine, root) => {
 				const [, second, third] = nodesOf(root);
-				third!.$trivia.leading(...second!.$trivia.leading());
+				third!.$update((draft) => {
+					draft.$trivia.with({ leading: [...second!.$trivia.leading()] });
+				});
 				return engine.render(root);
 			},
 			'a();\n<!-- foo\nb();\n<!-- foo\nc();\n'
@@ -43,8 +45,8 @@ describe.each(['object', 'arena'] as const)('an html comment, in %s storage', (n
 		using engine = await open(newline);
 		const { build } = engine;
 		const statement = () => build.expressionStatement(build.identifier('x'));
-		expect(String(engine.render(statement().$trivia.leading(build.htmlComment('<!-- foo -->'))))).toBe(`<!-- foo -->${newline}x;`);
-		expect(String(engine.render(build.program({ statements: [statement().$trivia.trailing(build.htmlComment('--> foo')), statement()] })))).toBe(`x; --> foo${newline}x;${newline}`);
+		expect(String(engine.render(statement().$trivia.with({ leading: [build.htmlComment('<!-- foo -->')] })))).toBe(`<!-- foo -->${newline}x;`);
+		expect(String(engine.render(build.program({ statements: [statement().$trivia.with({ trailing: [build.htmlComment('--> foo')] }), statement()] })))).toBe(`x; --> foo${newline}x;${newline}`);
 	});
 
 	it('holds what stands after its end on its line', async () => {

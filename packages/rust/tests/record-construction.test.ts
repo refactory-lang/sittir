@@ -362,22 +362,6 @@ describe('record construction', () => {
 		expect(arena.textOf(other)).toBe('f');
 	});
 
-	it("places a read leaf's side written after another leaf of the same holder was placed in the same record", async () => {
-		using rs = await rust.createEngine();
-		const root = rs.parse('const A: [u8; 2] = [/* c */ a, b];\n');
-		const [a, b] = [...(root.statements()[0] as unknown as { value(): { elements(): Iterable<{ readonly $type: number; readonly $trivia: { leading(text: string): unknown } }> } }).value().elements()];
-		const { arena } = arenaRefOf(rs.build.block())!;
-		const at = (leaf: object) => coordinateOf(leaf as never) as unknown as { readonly $node: number; readonly $site: readonly [number, number] };
-		const record = arena.draft(TSKindId.Arguments, 3);
-		arena.leafTextRef(record, 2, 0, at(a!).$node, at(a!).$site, a!.$type);
-		b!.$trivia.leading('/* w */');
-		arena.leafTextRef(record, 2, 1, at(b!).$node, at(b!).$site, b!.$type);
-		expect(record.placedSides?.map(({ key, cells }) => [key, cells.map((cell) => decodeCell(arena, cell)?.form)])).toEqual([
-			[siteKey(2, 0, 'leading', arena.format), ['child']],
-			[siteKey(2, 1, 'leading', arena.format), ['child']]
-		]);
-	});
-
 	it("reads a holder's facts once for a list of its leaves placed in one record", async () => {
 		using rs = await rust.createEngine();
 		const root = rs.parse('const A: [u8; 3] = [/* c */ a, /* d */ b, e];\n');
@@ -399,15 +383,6 @@ describe('record construction', () => {
 		const [x, y, z] = elements('const B: [u8; 3] = [x, /* y */ y, /* z */ z];\n');
 		const list = rs.build.arrayExpressionList({ elements: [z, a, y, b, x, c] as never });
 		expect((list as unknown as { $render(): string }).$render().replace(/\s/g, '')).toBe('[/*z*/z,/*a*/a,/*y*/y,b,x,/*c*/c]');
-	});
-
-	it("places a list's leaf with the side written while an earlier leaf of its holder was being placed", async () => {
-		using rs = await rust.createEngine();
-		const root = rs.parse('const A: [u8; 2] = [/* c */ a, b];\n');
-		const [a, b] = [...(root.statements()[0] as unknown as { value(): { elements(): Iterable<{ readonly $type: number; readonly $trivia: { leading(text: string): unknown } }> } }).value().elements()];
-		actOnceAfterFirstPlacement(arenaRefOf(rs.build.block())!.arena, b!, () => b!.$trivia.leading('/* w */'));
-		const list = rs.build.arrayExpressionList({ elements: [a, b] as never });
-		expect((list as unknown as { $render(): string }).$render().replace(/\s/g, '')).toBe('[/*c*/a,/*w*/b]');
 	});
 
 	it("refuses a list's leaf whose read was released while an earlier leaf of its holder was being placed", async () => {

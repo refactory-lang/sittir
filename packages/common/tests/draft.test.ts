@@ -248,7 +248,7 @@ describe.each(storages)("a callback's builders, in %s storage", (nodeStorage) =>
 
 	it('hold the comments of the node an option was set on, and none of their own', () => {
 		const { build, session } = draftOf(engine);
-		const commented = engine.build.enumVariantListElements([engine.build.enumVariant({ name: 'A' })]).$trivia.leading('/* c */');
+		const commented = engine.build.enumVariantListElements([engine.build.enumVariant({ name: 'A' })]).$trivia.with({ leading: ['/* c */'] });
 		const trailing = build.enumVariantListElements({ delimiter: Delimiter.Trailing }, commented);
 		for (const value of [commented, trailing]) expect(Object.keys(session.sidesOf(value as object) ?? {})).toEqual(['leading']);
 		for (const value of [build.identifier('x'), build.parameter({ name: 'x', type: 'X' })]) expect(session.sidesOf(value as object)).toBeUndefined();

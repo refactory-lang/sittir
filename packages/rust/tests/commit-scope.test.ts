@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { updateDraft, withDraft } from '../../common/src/with-draft.ts';
 import rust from '../src/index.ts';
 import { constructions, records, type Engine } from './constructions.mts';
 
@@ -15,7 +14,7 @@ const rebuilt = (block: Block): Block => block.$with.statements(...block.stateme
 const rendered = (engine: Engine, node: unknown): string => engine.render(node as never).toString();
 const dispose = (node: unknown): void => (node as Disposable)[Symbol.dispose]();
 const fnOf = (engine: Engine, name: string) => engine.build.functionItem({ name: engine.build.identifier(name), parameters: engine.build.parameters(), body: engine.build.block() });
-const update = (node: unknown, callback: (draft: any) => void): void => updateDraft(node as never, (draft) => callback(draft));
+const update = (node: unknown, callback: (draft: any) => void): void => (node as any).$update((draft: any) => callback(draft));
 const emptied = (node: unknown): void => update(node, (draft) => void (draft.statements = []));
 const renamed =
 	(name: string) =>
@@ -124,7 +123,7 @@ describe.each(constructions)('a commit scope of an engine building %s', (constru
 			using _scope = engine.scope();
 			const items = new Proxy([fnOf(engine, 'i')], {
 				get: (target, key, receiver) => {
-					if (key === '0') made.push(outer.$with.name(engine.build.identifier('x')), withDraft(outer as never, renamed('y')));
+					if (key === '0') made.push(outer.$with.name(engine.build.identifier('x')), (outer as any).$withEdits(renamed('y')));
 					return Reflect.get(target, key, receiver);
 				}
 			});
@@ -149,9 +148,9 @@ describe.each(constructions)('a commit scope of an engine building %s', (constru
 			using _scope = engine.scope();
 			comment = engine.build.blockComment(engine.build.blockCommentRegular(' c '));
 		}
-		const holder = holderOf() as { readonly $trivia: { leading(...entries: unknown[]): unknown } };
+		const holder = holderOf();
 		const printed = rendered(engine, holder);
-		expect(() => holder.$trivia.leading(comment)).toThrow(/was released/);
+		expect(() => update(holder, (draft) => draft.$trivia.with({ leading: [comment] }))).toThrow(/was released/);
 		expect(rendered(engine, holder)).toBe(printed);
 	});
 
@@ -159,7 +158,9 @@ describe.each(constructions)('a commit scope of an engine building %s', (constru
 		const before = live(engine);
 		{
 			using _scope = engine.scope();
-			fnOf(engine, 'x').name().$trivia.trailing(engine.build.blockComment('/* c */'));
+			fnOf(engine, 'x').name().$update((draft) => {
+				draft.$trivia.with({ trailing: [engine.build.blockComment('/* c */')] });
+			});
 		}
 		expect(live(engine)).toBe(before);
 	});
@@ -311,10 +312,10 @@ describe('a node that can only be read, in object storage', () => {
 	const edits: Readonly<Record<string, (file: File, engine: Engine) => unknown>> = {
 		'its own children in another order': (file) => file.$with.statements(...file.statements().toReversed()),
 		'one of them, and a changed copy of the other': (file, engine) => file.$with.statements(file.statements()[1], file.statements()[0].$with.name(engine.build.identifier('z'))),
-		'a draft of a child': (file) => withDraft(file as never, (draft: any) => void (draft.statements[0].name = 'z')),
-		'a draft of a child of a child': (file) => withDraft(file as never, (draft: any) => void draft.statements[0].body.statements.pop()),
-		'a draft that takes one out': (file) => withDraft(file as never, (draft: any) => void draft.statements.shift()),
-		"a draft of a child's side": (file, engine) => withDraft(file as never, (draft: any) => draft.statements[1].$trivia.with({ leading: [engine.build.blockComment(engine.build.blockCommentRegular(' c '))] }))
+		'a draft of a child': (file) => (file as any).$withEdits((draft: any) => void (draft.statements[0].name = 'z')),
+		'a draft of a child of a child': (file) => (file as any).$withEdits((draft: any) => void draft.statements[0].body.statements.pop()),
+		'a draft that takes one out': (file) => (file as any).$withEdits((draft: any) => void draft.statements.shift()),
+		"a draft of a child's side": (file, engine) => (file as any).$withEdits((draft: any) => draft.statements[1].$trivia.with({ leading: [engine.build.blockComment(engine.build.blockCommentRegular(' c '))] }))
 	};
 
 	it.each(Object.entries(pasts))('gives a changed copy of itself like any other, when it %s', async (_, pastOf) => {

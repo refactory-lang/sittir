@@ -36,10 +36,11 @@ describe.each(['object', 'arena'] as const)("a read's text, sliced from its sour
 });
 
 describe.each(['object', 'arena'] as const)("a read leaf's text after writes around it (%s storage)", (nodeStorage) => {
-	it('answers what it answered before each edit and side write of it or its holder, and refuses once its read is freed only in arena storage', async () => {
+	it('answers what it answered before each edit of a copy of its holder, and once an update changed its tree or its read is freed, refuses in arena storage only', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage });
 		const root = rs.parse('fn f() {\n    let a = b;\n}\n');
-		const holder = root.$query().$descendants.ofType(rust.kinds.LetDeclaration).at(0);
+		const holderOf = () => root.statements()[0].body().statements()[0];
+		const holder = holderOf();
 		const leaf = holder.name();
 		const comment = (text: string) => rs.build.lineComment(` ${text}`);
 		expect(leaf.$text()).toBe('a');
@@ -47,14 +48,21 @@ describe.each(['object', 'arena'] as const)("a read leaf's text after writes aro
 		expect(leaf.$text()).toBe('a');
 		const named = holder.$with.name(rs.build.identifier('q'));
 		expect(leaf.$text()).toBe('a');
-		holder.$trivia.leading(comment('h'));
-		expect(leaf.$text()).toBe('a');
-		leaf.$trivia.trailing(comment('l'));
-		expect(leaf.$text()).toBe('a');
+		holder.$update((draft: any) => {
+			draft.$trivia.with({ leading: [comment('h')] });
+		});
+		if (nodeStorage === 'arena') expect(() => leaf.$text()).toThrow(/read it again/);
+		else expect(leaf.$text()).toBe('a');
+		const again = holderOf().name();
+		expect(again.$text()).toBe('a');
+		again.$update((draft: any) => {
+			draft.$trivia.with({ trailing: [comment('l')] });
+		});
+		expect(holderOf().name().$text()).toBe('a');
 		expect(String(root.$render())).toBe('fn f() {\n    // h\n    let a // l\n    = b;\n}\n');
 		for (const node of [valued, named, root]) node[Symbol.dispose]();
 		rs.parse('fn g() {}\n');
-		if (nodeStorage === 'arena') expect(() => leaf.$text()).toThrow(/released/);
+		if (nodeStorage === 'arena') expect(() => leaf.$text()).toThrow(/read it again|released/);
 		else expect(leaf.$text()).toBe('a');
 	});
 });

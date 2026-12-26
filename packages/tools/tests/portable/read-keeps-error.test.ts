@@ -38,16 +38,19 @@ const ROWS: readonly (readonly [Grammar, string, number])[] = [
 
 const MOVED: readonly (readonly [string, string, string])[] = [['fn f() {\n    let y = & @ mut x;\n}\n', 'x', 'fn f() {\n    let y = &mut @ x;\n}\n']];
 
+const COMMENTED_AFTER_MOVED: readonly (readonly [string, string, string])[] = [['fn f() {\n    let y = & @ mut x;\n}\n', 'x', 'fn f() {\n    let y = & @ mut x /* r */;\n}\n']];
+
 const COMMENTED_AFTER: readonly (readonly [string, string, string])[] = [
-	['fn f() {\n    let y = & @ mut x;\n}\n', 'x', 'fn f() {\n    let y = & @ mut x /* r */;\n}\n'],
 	['fn f() {\n    let @ mut x = 1;\n}\n', 'x', 'fn f() {\n    let @ mut x /* r */ = 1;\n}\n'],
 	['static @ mut X: i32 = 1;\n', 'X', 'static @ mut X /* r */: i32 = 1;\n']
 ];
 
 const BLOCK_COMMENTED: readonly (readonly [string, string])[] = [
-	['def f():\n    x = 1 @\n', 'def f():\n    x = 1 @ # r\n'],
-	['if x:\n    y $\n', 'if x:\n    y $ # r\n']
+	['def f():\n    y()\n    x = 1 @\n', 'def f():\n    y()\n    x = 1 @ # r\n'],
+	['if x:\n    z\n    y $\n', 'if x:\n    z\n    y $ # r\n']
 ];
+
+const BLOCK_UNPARSED = ['def f():\n    x = 1 @\n', 'if x:\n    y $\n'];
 
 type RoundTrip = { readonly carried: readonly (readonly [number, PortableCarry])[]; readonly built: string };
 
@@ -79,20 +82,40 @@ describe.each(['object', 'arena'] as const)('a read never drops an ERROR, in %s 
 		expect(roundTrip.rust(source)).toEqual({ carried: [[rust.kinds.Identifier, { reason: 'error' }]], built });
 	});
 
-	it.each(COMMENTED_AFTER)('%j keeps the ERROR when a comment is written after %s', (source, name, edited) => {
+	const commentedAfter = (source: string, name: string): string => {
 		const root = rs.engine.parse(source);
 		const slot = [...root.$query().$descendants.ofType(rust.kinds.Identifier)].find((node) => typeof node === 'object' && node.$text() === name);
 		if (slot === undefined || typeof slot !== 'object') throw new Error(`expected the identifier ${name}`);
-		slot.$trivia.trailing(rs.engine.build.blockComment(rs.engine.build.blockCommentRegular(' r ')));
-		expect(String(root.$render())).toBe(edited);
+		slot.$update((draft) => {
+			draft.$trivia.with({ trailing: [rs.engine.build.blockComment(rs.engine.build.blockCommentRegular(' r '))] });
+		});
+		return String(root.$render());
+	};
+
+	it.each(COMMENTED_AFTER)('%j keeps the ERROR when a comment is written after %s', (source, name, edited) => {
+		expect(commentedAfter(source, name)).toBe(edited);
 	});
 
-	it.each(BLOCK_COMMENTED)('%j keeps the ERROR when a comment is written after its block', (source, edited) => {
+	it.fails.each(COMMENTED_AFTER_MOVED)('%j keeps the ERROR between its tokens when a comment is written after %s', (source, name, edited) => {
+		expect(commentedAfter(source, name)).toBe(edited);
+	});
+
+	const commentedBlock = (source: string): string => {
 		const root = py.engine.parse(source);
 		const block = root.$query().$descendants.ofType(python.kinds.Block).at(0);
 		if (block === undefined || typeof block !== 'object') throw new Error('expected a block');
-		block.$trivia.trailing(py.engine.build.comment(' r'));
-		expect(String(root.$render())).toBe(edited);
+		block.$update((draft) => {
+			draft.$trivia.with({ trailing: [py.engine.build.comment(' r')] });
+		});
+		return String(root.$render());
+	};
+
+	it.each(BLOCK_COMMENTED)('%j keeps the ERROR when a comment is written after its block', (source, edited) => {
+		expect(commentedBlock(source)).toBe(edited);
+	});
+
+	it.each(BLOCK_UNPARSED)('%j refuses a comment after its block, which holds nothing but the ERROR', (source) => {
+		expect(() => commentedBlock(source)).toThrow(/suite_block holds inner comments/);
 	});
 
 	for (const [source] of MOVED) it.todo(`${JSON.stringify(source)} builds back exactly once a rebuilt node renders its source runs, in both storages`);

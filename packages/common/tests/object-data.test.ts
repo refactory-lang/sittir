@@ -1,7 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import rust from '../../rust/src/index.ts';
 import { dataOf } from '../src/handle.ts';
-import { withDraft } from '../src/with-draft.ts';
 import { repeatedUnder, storedUnder } from './support/stored-data.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -11,11 +10,11 @@ describe('the data object storage keeps for a root', () => {
 	afterAll(() => engine.dispose());
 
 	const call = (name: string, ...args: any[]): any => engine.build.callExpression({ function: engine.build.identifier(name), arguments: engine.build.arguments(...args) });
-	const commented = (node: any): any => node.$trivia.leading(engine.build.blockComment(' c '));
+	const commented = (node: any): any => node.$trivia.with({ leading: [engine.build.blockComment(' c ')] });
 
 	it.each([
 		['a setter', (node: any) => node.$with.function(engine.build.identifier('g'))],
-		['a draft', (node: any) => withDraft(node, (draft: any, build: any) => (draft.function = build.identifier('g')))]
+		['a draft', (node: any) => node.$withEdits((draft: any, build: any) => (draft.function = build.identifier('g')))]
 	])('is its own in the copy %s makes, and so is that of every part the copy keeps', (_, edit) => {
 		const node = commented(call('f', commented(call('a')), call('b')));
 		const made = edit(node);

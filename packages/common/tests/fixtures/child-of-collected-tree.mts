@@ -8,7 +8,6 @@
 // `--expose-gc`.
 import rust from '../../../rust/src/index.ts';
 import { dataOf } from '../../src/handle.ts';
-import { updateDraft } from '../../src/with-draft.ts';
 
 if (typeof globalThis.gc !== 'function') throw new Error('run with --expose-gc');
 const collect = globalThis.gc;
@@ -37,7 +36,7 @@ const trees: Readonly<Record<string, () => { readonly root: any; readonly child:
 	}
 };
 
-const change = (child: any): void => updateDraft(child, (draft: any, builders: any) => void draft.statements.push(builders.expressionStatement.terminated(builders.identifier('three'))));
+const change = (child: any): void => child.$update((draft: any, builders: any) => void draft.statements.push(builders.expressionStatement.terminated(builders.identifier('three'))));
 const refusal = (child: any): string => {
 	try {
 		change(child);

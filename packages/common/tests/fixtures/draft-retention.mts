@@ -7,7 +7,6 @@
 import rust, { type RustAPI } from '../../../rust/src/index.ts';
 import type { Engine } from '@sittir/types';
 import { Delimiter } from '../../src/delimiter.ts';
-import { withDraft } from '../../src/with-draft.ts';
 
 if (typeof globalThis.gc !== 'function') throw new Error('run with --expose-gc');
 const collect = globalThis.gc;
@@ -54,7 +53,7 @@ const tick = (): Promise<unknown> => new Promise((resolve) => setTimeout(resolve
 async function edited(nodeStorage: 'object' | 'arena', keep: Keep, kept: unknown[]): Promise<WeakRef<object>> {
 	const engine: Engine<RustAPI> = await rust.createEngine({ nodeStorage });
 	const node = engine.parse('fn f(a: A) {}').statements()[0];
-	withDraft(node as never, (draft, build) => void kept.push(keep(draft, build, engine)));
+	(node as any).$withEdits((draft: any, build: any) => void kept.push(keep(draft, build, engine)));
 	return new WeakRef(engine);
 }
 

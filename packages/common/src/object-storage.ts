@@ -721,7 +721,7 @@ export class ObjectStorage {
 	#refresh(view: Writable<Held>): void {
 		const fresh = this.#handle!.view(view[INPUT], this.#handle, view.$link ?? null) as Held;
 		takeMembers(view, fresh);
-		view.$cache = fresh.$cache;
+		if (view.$cache !== fresh.$cache) view.$cache = fresh.$cache;
 		(view as unknown as NodeData)[SOURCE] = (fresh as unknown as NodeData)[SOURCE];
 	}
 

@@ -777,6 +777,14 @@ An entry with a coordinate is its own evidence. Adjacency is judged on these nod
 
 Where a node sits in its source: a read node's own tree token, tree handle, end, span and stamped kind, or, for a node an edit rebuilt, the identity the edit carried forward from the node it replaced (`carryPlace`). It is evidence of layout only: an edited node never slices, but the render finds through it whether the list ended with a separator and where its lines began (`$_layout.sides`), and it can be judged adjacent to its neighbours. Its comments are its own (`rebuilt`). The identity is kept beside the node's data and not in it, so it never reaches the wire and a spread copy never inherits it; `$span` stays the public fact of a node whose text is its source's.
 
+### `packages/common/src/node-data.ts::refuseErrorEntry`
+
+Refuses an `ERROR` that stands in no place of its own: a view of one read as a side entry. It is asked before its sides are written (`writeTrivia`) and before an update looks for its route (`heldTree`), so both answer with the reason (`ENTRY_HOLDS_NO_SIDES`) and not with a missing route. An `ERROR` that is a whole parse has a place, and takes sides as any root does.
+
+### `packages/common/src/node-data.ts::ENTRY_HOLDS_NO_SIDES`
+
+The text of the refusal of sides for an `ERROR` that is a side entry, shared by `refuseErrorEntry` and a draft's `DraftEdit::setSides`, whose part of that kind has no node to ask about.
+
 ### `packages/common/src/node-data.ts::copiedData`
 
 A copy of one node's stored data that shares its children. A copy of parsed data counts as parsed and has the same place in its source, neither of which a spread carries over. With `tokens` that place is named by the token the edit's copies hold (`CopyTokens`), so the copy's own sides are looked up where its children's are.
@@ -1927,7 +1935,7 @@ A view of the root a route starts at. For a built root the view also stands for 
 
 ### `packages/common/src/built-arena.ts::Arena::replaceRoot`
 
-Makes `made`, the root an edit rebuilt, what its owner holds: the owner takes its address and start, and the old root is released. Every view of the old tree is thereby out of date, and the release count moves so that each finds out at its next read; no list of views is kept. A scope that would have released the old root releases the new one. What the new tree took from the old one is then its own (`updating`).
+Makes `made`, the root an edit rebuilt, what its owner holds: the owner takes its address and start, and the old root is released. A root that is an `ERROR` holds no record: the update wrote its sides where they are held, so only the change is noted. Every view of the old tree is thereby out of date, and the release count moves so that each finds out at its next read; no list of views is kept. A scope that would have released the old root releases the new one. What the new tree took from the old one is then its own (`updating`).
 
 When `made` stands for the live root (`BuiltDraft.live`), nothing is released yet: the start gets an owner if it has none, the placements still open settle, the cells the items left are found, the words the commit writes in the live side records are noted, and the release queue is reserved for every record the update writes over (`ArenaRecords::reserve`). The commit follows when the update's scope ends (`updating`).
 
@@ -3361,7 +3369,7 @@ The entries of one side of a view: the ones set in the callback, else the stored
 
 ### `packages/common/src/with-draft.ts::DraftEdit::setSides`
 
-Sets the sides it is given and leaves the others; an empty array clears one. A side that is absent or `undefined` is not given, and a call that gives none writes nothing, so `$trivia.with({})` leaves an edit without writes one without writes. A part of a kind that holds no comments, a comment and the nodes it is made of (`DraftSession.triviaInterior`), refuses every side it is given: put on the text of a doc comment, a comment would become part of that text. The entries become comments when the node is made. In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
+Sets the sides it is given and leaves the others; an empty array clears one. A side that is absent or `undefined` is not given, and a call that gives none writes nothing, so `$trivia.with({})` leaves an edit without writes one without writes. A part of a kind that holds no comments, a comment and the nodes it is made of (`DraftSession.triviaInterior`), refuses every side it is given: put on the text of a doc comment, a comment would become part of that text. So does an `ERROR` below the node being edited (`ENTRY_HOLDS_NO_SIDES`). The entries become comments when the node is made. In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::published`
 

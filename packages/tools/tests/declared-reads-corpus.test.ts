@@ -12,7 +12,6 @@ import { createEngine } from '@sittir/common';
 import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
 import type { GrammarName } from '@sittir/model/grammars';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
-import { withDraft } from '../../common/src/with-draft.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
 
@@ -156,7 +155,7 @@ function compareReads({ nodes, drafts }: Declarations, kindName: (kind: number) 
 			pending.push(value, ...itemsOf(value));
 			return shapesOf(value);
 		});
-		withDraft(view as never, (edited) => {
+		(view as any).$update((edited: unknown) => {
 			const draft = edited as View;
 			reads.drafts.compare(draft, (name) => (name in draft ? shapesOf(draft[name]) : [ABSENT]), propertiesOf(draft));
 		});

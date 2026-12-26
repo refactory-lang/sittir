@@ -559,7 +559,7 @@ The text between a full form's `open` and `close` delimiters, over each pair of 
 
 ### `packages/tools/src/emit/factory-source.ts::withTrivia`
 
-A value with the `$trivia` calls of a printed node after it: leading and trailing entries, then the inner entries through `.$trivia.inner(…)`. Whitespace entries print as the member they name; `seatTableSides` decides which of them reach the print.
+A value with the sides of a printed node after it, in one call that names each side holding entries: `.$trivia.with({ leading: […], inner: […] })`. Whitespace entries print as the member they name; `seatTableSides` decides which of them reach the print.
 
 ### `packages/tools/src/emit/factory-source.ts::seatTableSides`
 
@@ -619,7 +619,7 @@ The names a generated file uses for its engine and for the language descriptor i
 
 ### `packages/tools/src/emit/factory-source.ts::Printed`
 
-A builder call standing in for the node it builds: the call as a value expression (`value`), its arguments (`args`), the model `kind` it builds and, as `$type`, that kind's parser id. Every kind the printer builds has one; `kindIdOf` resolves it and throws, naming the kind, when the id is missing, so a broken id table stops the emit instead of printing a node no reader recognizes.
+A builder call standing in for the node it builds: the call as a value expression (`value`), its arguments (`args`), the model `kind` it builds and, as `$type`, that kind's parser id. Every kind the printer builds has one; `kindIdOf` resolves it and throws, naming the kind, when the id is missing, so a broken id table stops the emit instead of printing a node no reader recognizes. The validator writes the sides of what it builds by an update (`BuiltSided`), so a printed call answers `$update` too, and keeps the sides it is given in `$_layout.trivia` for `withTrivia`.
 
 ### `packages/tools/src/emit/factory-source.ts::kindIdOf`
 
@@ -651,11 +651,11 @@ The kinds that are units in the model.
 
 ### `packages/tools/src/emit/factory-source.ts::leafWrites`
 
-A leaf builder's call takes no trivia, so a holder writes its leaves' trivia through its accessors: one `node.<accessor>().$trivia.<side>(…)` per leaf carrying trivia, the accessor by config key, or by the kind's one slot (with the item's index for spread and elements shapes, counted over the elements the printer prints: every argument but the options `listArgs` sets apart, a seated config element included). The slot names are looked up only when a leaf carries trivia. A leaf with trivia that no accessor reaches (one inside a seated config) is refused rather than printed as code that cannot run.
+A leaf builder's call takes no trivia, so a holder writes its leaves' trivia in a draft: one `draft.<accessor>.$trivia.with({…})` per leaf carrying trivia, the accessor by config key, or by the kind's one slot (with the item's index for spread and elements shapes, counted over the elements the printer prints: every argument but the options `listArgs` sets apart, a seated config element included). The slot names are looked up only when a leaf carries trivia. A leaf with trivia that no accessor reaches (one inside a seated config) is refused rather than printed as code that cannot run.
 
 ### `packages/tools/src/emit/factory-source.ts::withLeafWrites`
 
-A holder's printed call with its leaves' trivia written (`leafWrites`), still one expression: `((node) => (node.name().$trivia.leading(…), node))(ir.functionItem({…}))`, which returns the holder. The wrapped call keeps its kind but none of the call's arguments or facts, so no owner takes its list's arguments (`ownedListArgs`) and no loosening rebuilds the call from them (`loosenValue`): either would print the holder without the writes. A holder with no such leaf prints as it did.
+A holder's printed call with its leaves' trivia written (`leafWrites`), still one expression: `ir.functionItem({…}).$withEdits((draft) => draft.name.$trivia.with({…}))`, which returns the holder with its comments. The wrapped call keeps its kind but none of the call's arguments or facts, so no owner takes its list's arguments (`ownedListArgs`) and no loosening rebuilds the call from them (`loosenValue`): either would print the holder without the writes. A holder with no such leaf prints as it did.
 
 ### `packages/tools/src/emit/factory-source.ts::isTextLeaf`
 

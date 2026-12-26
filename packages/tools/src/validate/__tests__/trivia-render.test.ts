@@ -123,10 +123,10 @@ describe('built and read trivia render alike', () => {
 		const todo = () => ir.lineComment(' TODO');
 		const f = (body: unknown) => ir.functionItem({ name: 'f', parameters: ir.parameters(), body });
 		const pairs: [unknown, string][] = [
-			[f(ir.block().$trivia.inner(todo())), 'fn f() {\n    // TODO\n}\n'],
-			[ir.expressionStatement(ir.callExpression({ function: 'f', arguments: ir.arguments().$trivia.inner(ir.blockComment(' a ')) })), 'f(/* a */);\n'],
+			[f(ir.block().$trivia.with({ inner: [todo()] })), 'fn f() {\n    // TODO\n}\n'],
+			[ir.expressionStatement(ir.callExpression({ function: 'f', arguments: ir.arguments().$trivia.with({ inner: [ir.blockComment(' a ')] }) })), 'f(/* a */);\n'],
 			[
-				f(ir.block({ statements: [ir.expressionStatement(ir.identifier('a')).$trivia.trailing('\n', ir.lineComment(' c'))] })),
+				f(ir.block({ statements: [ir.expressionStatement(ir.identifier('a')).$trivia.with({ trailing: ['\n', ir.lineComment(' c')] })] })),
 				'fn f() {\n    a;\n    // c\n}\n'
 			]
 		];

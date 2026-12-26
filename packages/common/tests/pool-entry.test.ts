@@ -10,7 +10,7 @@ type ReadArena = {
 
 const arenaOf = (root: unknown): ReadArena => (root as { $tree: { arena: ReadArena } }).$tree.arena;
 
-const MALFORMED = 'fn f() {} @@ fn g() {}';
+const MALFORMED = 'fn f() {} @@\n\nfn g() {}\n';
 const REGIONS = [{ start: 10, end: 12 }];
 
 const regionsOf = (root: any) => root.$errors.map((region: { span: unknown }) => region.span);
@@ -31,9 +31,13 @@ describe('two reads of one text share its pool entry and nothing else', () => {
 	] as const)("leaves the survivor's errors, trivia and rendering as they were when %s is released first", async (_, released) => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const reads = [rs.parse(MALFORMED), rs.parse(MALFORMED)];
-		reads[0].statements()[0].$trivia.leading(rs.build.lineComment(' one'));
-		reads[1].statements()[1].$trivia.leading(rs.build.lineComment(' other'));
-		const rendered = ['// one\nfn f() {} @@ fn g() {}', 'fn f() {} @@ // other\nfn g() {}'];
+		reads[0].statements()[0].$update((draft: any) => {
+			draft.$trivia.with({ leading: [rs.build.lineComment(' one')] });
+		});
+		reads[1].statements()[1].$update((draft: any) => {
+			draft.$trivia.with({ leading: [rs.build.lineComment(' other')] });
+		});
+		const rendered = ['// one\nfn f() {} @@\n\nfn g() {}\n', 'fn f() {} @@\n\n// other\nfn g() {}\n'];
 		expect(reads.map((read) => read.$render().toString()), 'an edit on one read never shows in the other').toEqual(rendered);
 		reads[released][Symbol.dispose]();
 		const survivor = reads[1 - released];

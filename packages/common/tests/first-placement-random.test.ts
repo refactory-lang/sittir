@@ -1,14 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import rust from '../../rust/src/index.ts';
-import { updateDraft, withDraft } from '../src/with-draft.ts';
 import { repeatedUnder } from './support/stored-data.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Callback = (draft: any, build: any) => unknown;
 type Random = (below: number) => number;
 type Own = <N>(node: N) => N;
-const update = updateDraft as (node: any, callback: Callback) => void;
-const edited = withDraft as (node: any, callback: Callback) => any;
+const update = (node: any, callback: Callback): void => node.$update(callback);
+const edited = (node: any, callback: Callback): any => node.$withEdits(callback);
 
 const ROUNDS = 150;
 const CHANGED = /given a node that was then updated or placed elsewhere/;
@@ -112,7 +111,9 @@ describe.each(['object', 'arena'] as const)('random drafts that place built node
 		if (kind === 'comment') return comment(name);
 		const inner = call(engine.build.identifier(name));
 		const node = kind === 'call' ? call(inner) : engine.build.arrayExpression.list([inner]);
-		if (commented) node.$trivia.leading(comment(`own ${name}`));
+		if (commented) node.$update((draft: any) => {
+			draft.$trivia.with({ leading: [comment(`own ${name}`)] });
+		});
 		return node;
 	};
 
@@ -230,7 +231,9 @@ describe.each(['object', 'arena'] as const)('random drafts that place built node
 					return () => holder.arguments()[0].expression();
 				}
 				const holder = own(call(engine.build.identifier('h')));
-				holder.$trivia.leading(given[root]);
+				holder.$update((draft: any) => {
+					draft.$trivia.with({ leading: [given[root]] });
+				});
 				return () => commentOf(holder);
 			};
 			const taken = random(roots.length);

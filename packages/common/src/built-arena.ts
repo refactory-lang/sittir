@@ -2924,6 +2924,7 @@ export class Arena {
 	}
 
 	replaceRoot({ start }: OwnerRoute, made: RecordHandle): void {
+		if (!isRecordPosition(made)) return noteChange(start);
 		const { at } = start;
 		const next = this.#ownStart(made, made.$link as RouteRoot);
 		const pair = this.#pairOf.get(made.$at);

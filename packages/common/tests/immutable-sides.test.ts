@@ -4,7 +4,6 @@ import csharp from '../../csharp/src/index.ts';
 import go from '../../go/src/index.ts';
 import java from '../../java/src/index.ts';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
-import { updateDraft, withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Side = 'leading' | 'trailing';
@@ -22,10 +21,10 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 	const g = (): any => engine.build.identifier('g');
 	const nine = (): any => engine.build.integerLiteral(9);
 	const comment = (body: string): any => engine.build.blockComment(body);
-	const cleared = (node: any, side: Side): any => withDraft(node, (draft: any) => draft.$trivia.with({ [side]: [] }));
+	const cleared = (node: any, side: Side): any => node.$withEdits((draft: any) => draft.$trivia.with({ [side]: [] }));
 	const byBoth = (edit: (node: any) => unknown, draftEdit: (draft: any) => void): readonly (readonly [string, (node: any) => any])[] => [
 		['a setter', edit],
-		['a draft', (node) => withDraft(node, draftEdit)]
+		['a draft', (node) => node.$withEdits(draftEdit)]
 	];
 	const editsOfArray = byBoth((node) => node.$with.elements(nine()), (draft) => void draft.elements.splice(0, 2, nine()));
 
@@ -35,7 +34,7 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 
 	const inHolder: readonly (readonly [string, () => any])[] = [
 		['by a setter', () => { const node = block(); return node.$with.trailingExpression(node.trailingExpression().$with.function(g())); }],
-		['by a draft', () => withDraft(block(), (draft: any) => (draft.trailingExpression.function = g()))]
+		['by a draft', () => block().$withEdits((draft: any) => (draft.trailingExpression.function = g()))]
 	];
 
 	it.each(inHolder)('are printed where %s placed it in another node', (_, place) => {
@@ -63,13 +62,18 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 
 	it.each(['leading', 'trailing'] as const)('are its own: a comment then set on the %s side of the node it was edited from is not on it, nor one set on it on that node', (side) => {
 		for (const source of ['/* 1 */ [1, 2] /* 7 */', '[1, 2]']) {
-			const input = letOf(source).value();
-			const made = input.$with.elements(nine());
+			const root: any = engine.parse(`fn f() { let a = ${source}; }`);
+			const input = (): any => root.statements()[0].body().statements()[0].value();
+			const made = input().$with.elements(nine());
 			const before = [comments(made, side), String(made)];
-			input.$trivia[side](comment(' input '));
+			input().$update((draft: any) => {
+				draft.$trivia.with({ [side]: [comment(' input ')] });
+			});
 			expect([comments(made, side), String(made)]).toEqual(before);
-			made.$trivia[side](comment(' made '));
-			expect([comments(input, side), comments(made, side)]).toEqual([['/* input */'], ['/* made */']]);
+			made.$update((draft: any) => {
+				draft.$trivia.with({ [side]: [comment(' made ')] });
+			});
+			expect([comments(input(), side), comments(made, side)]).toEqual([['/* input */'], ['/* made */']]);
 		}
 	});
 
@@ -83,7 +87,7 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 	});
 
 	it('stay with the second of two equal tokens when the first goes', () => {
-		const made: any = withDraft(statement('fn f() {\n    /* a */ ;\n    /* b */ ;\n    x();\n}\n').body(), (draft: any) => void draft.statements.shift());
+		const made: any = statement('fn f() {\n    /* a */ ;\n    /* b */ ;\n    x();\n}\n').body().$withEdits((draft: any) => void draft.statements.shift());
 		const again = made.$with.trailingExpression(g());
 		expect([String(made), String(again)]).toEqual(['{\n    /* b */ ;\n    x();\n}', '{\n    /* b */ ;\n    x();\n    g\n}']);
 	});
@@ -92,22 +96,23 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 		['read from source', () => letOf('[a /* x */, /* y */ b, c]').value().$with.elements(nine(), nine()).$with.elements(...letOf('[a /* x */, /* y */ b, c]').value().elements())],
 		['built', () => {
 			const made = engine.build.arrayExpression.list(...['a', 'b', 'c'].map((name) => engine.build.identifier(name) as never)) as any;
-			const [a, b] = [...made.elements()];
-			a.$trivia.trailing(comment(' x '));
-			b.$trivia.leading(comment(' y '));
+			made.$update(({ elements: [a, b] }: any) => {
+				a.$trivia.with({ trailing: [comment(' x ')] });
+				b.$trivia.with({ leading: [comment(' y ')] });
+			});
 			return made;
 		}]
 	])('go with the leaves of a list %s when it is put in another order, by a setter or a draft', (_, listed) => {
 		const reversed = (made: any): string => String(made).replace(/\s+/g, ' ');
 		const node = listed();
-		expect([reversed(node.$with.elements(...[...node.elements()].reverse())), reversed(withDraft(node, (draft: any) => void draft.elements.reverse()))]).toEqual(Array(2).fill('[c, /* y */ b, a /* x */]'));
+		expect([reversed(node.$with.elements(...[...node.elements()].reverse())), reversed(node.$withEdits((draft: any) => void draft.elements.reverse()))]).toEqual(Array(2).fill('[c, /* y */ b, a /* x */]'));
 	});
 
 	it('go with a leaf placed in another node, once for each place', () => {
 		const { build } = engine as any;
 		const call = build.callExpression({ function: build.identifier('x'), arguments: build.arguments() });
+		call.$update((draft: any) => void draft.function.$trivia.with({ leading: [comment(' c ')] }));
 		const leaf = call.function();
-		leaf.$trivia.leading(comment(' c '));
 		expect(String(build.callExpression({ function: g(), arguments: build.arguments(leaf, leaf) }))).toBe('g(/* c */ x, /* c */ x)');
 	});
 
@@ -142,7 +147,7 @@ describe.each(['object', 'arena'] as const)('what a parse could not read between
 
 	it.each([
 		['a setter', (node: any, value: any) => node.$with.expression(value)],
-		['a draft', (node: any, value: any) => withDraft(node, (draft: any) => (draft.expression = value))]
+		['a draft', (node: any, value: any) => node.$withEdits((draft: any) => (draft.expression = value))]
 	] as const)('stays in the node through %s, and through a second one', async (_, edit) => {
 		using engine: any = await csharp.createEngine({ nodeStorage });
 		const once = edit(nodeOf(engine, 'class A { IEnumerable<int> M() { yield $$$ return x; } }', csharp.kinds.YieldStatement), engine.build.identifier('y'));
@@ -166,7 +171,7 @@ describe.each(['object', 'arena'] as const)('what a parse could not read between
 describe.each(['object', 'arena'] as const)('the comments of a text between delimiters in %s storage', (nodeStorage) => {
 	it.each([
 		['a setter', (node: any) => node.$with.elements(...node.elements(), ...node.elements())],
-		['a draft', (node: any) => withDraft(node, (draft: any) => void draft.elements.push(...node.elements()))]
+		['a draft', (node: any) => node.$withEdits((draft: any) => void draft.elements.push(...node.elements()))]
 	] as const)('stay beside it through %s, which its content is checked without', async (_, edit) => {
 		using engine: any = await java.createEngine({ nodeStorage });
 		const source = 'class A { String s = f(/* 1 */ """\na "b" c\n""" /* 2 */, x); }';
@@ -184,7 +189,9 @@ describe('a comment of a read that is placed on another node or carried by an ed
 	};
 	const placed = (engine: any, comment: unknown): any => {
 		const host = engine.build.expressionStatement.terminated(engine.build.identifier('y'));
-		host.$trivia.leading(comment);
+		host.$update((draft: any) => {
+			draft.$trivia.with({ leading: [comment] });
+		});
 		return host;
 	};
 	const forms = ['// line', '//', '////', '/// outer', '///', '//! inner', '/* block */', '/**/', '/***/', '/** outer */', '/*! inner */', '/* two\n   lines */', '/** é 😀 */', '/// a\r', '/* a\r\nb */'];
@@ -219,46 +226,44 @@ describe('a comment of a read that is placed on another node or carried by an ed
 
 	describe('when a write of its own side gives it back beside a new one', () => {
 		const source = 'fn a() {}\n/// one\n// two\nfn /* three */ f(b: /* four */ T) {}\n';
-		const parsed = (engine: any): any => engine.parse(source).statements()[1];
-		const edited = (engine: any): any => parsed(engine).$with.body(engine.build.block({ statements: [] }));
+		const parsed = (engine: any): (() => any) => {
+			const root = engine.parse(source);
+			return () => root.statements()[1];
+		};
+		const edited = (engine: any): (() => any) => {
+			const made = parsed(engine)().$with.body(engine.build.block({ statements: [] }));
+			return () => made;
+		};
+		const within = (node: () => any, part: (node: any) => any): (() => any) => () => part(node());
 		const comments = (node: any): any[] => node.$trivia.leading().filter((entry: unknown) => typeof entry === 'object');
-		const nodes: readonly (readonly [string, (engine: any) => any, number])[] = [
+		const nodes: readonly (readonly [string, (engine: any) => () => any, number])[] = [
 			['a parsed node', parsed, 2],
 			['an edited node', edited, 2],
-			['a leaf of a parsed node', (engine) => parsed(engine).name(), 1],
-			['a leaf of an edited node', (engine) => edited(engine).name(), 1],
-			['a type of an edited node', (engine) => edited(engine).parameters()[0].type(), 1]
+			['a leaf of a parsed node', (engine) => within(parsed(engine), (fn) => fn.name()), 1],
+			['a leaf of an edited node', (engine) => within(edited(engine), (fn) => fn.name()), 1],
+			['a type of an edited node', (engine) => within(edited(engine), (fn) => fn.parameters()[0].type()), 1]
 		];
 
 		describe.each(['object', 'arena'] as const)('in %s storage', (nodeStorage) => {
 			it.each(nodes)('stays the comment it was, on %s', async (_, make, held) => {
 				using engine: any = await rust.createEngine({ nodeStorage });
 				const node = make(engine);
-				const was = comments(node);
-				node.$trivia.leading(engine.build.blockComment(' new '), ...node.$trivia.leading());
-				const now = comments(node);
-				expect([was.length, now.map(String), now.slice(1).map((comment, n) => comment.$equals(was[n]))]).toEqual([held, ['/* new */', ...was.map(String)], was.map(() => true)]);
-			});
-
-			it.each(nodes.filter(([on]) => on.includes('parsed')))('is that comment again when a second write gives back what the first took away, on %s', async (_, make) => {
-				using engine: any = await rust.createEngine({ nodeStorage });
-				const node = make(engine);
-				const was = comments(node);
-				node.$trivia.leading(engine.build.blockComment(' new '));
-				node.$trivia.leading(...was);
-				expect(comments(node).map((comment, n) => comment.$equals(was[n]))).toEqual(was.map(() => true));
+				const was = comments(node()).map(read);
+				node().$update((draft: any) => void draft.$trivia.with({ leading: [engine.build.blockComment(' new '), ...node().$trivia.leading()] }));
+				const now = comments(node());
+				expect([was.length, String(now[0]), now.slice(1).map(read)]).toEqual([held, '/* new */', was]);
 			});
 		});
 
 		it('is not copied in arena storage: the new one is all the write adds', async () => {
 			using engine: any = await rust.createEngine({ nodeStorage: 'arena' });
 			const live = (): number => engine.diagnostics.arenaMemory().live;
-			const node = edited(engine);
+			const node = edited(engine)();
 			const given = node.$trivia.leading();
 			const before = live();
 			const added = engine.build.blockComment(' new ');
 			const made = live() - before;
-			node.$trivia.leading(added, ...given);
+			node.$update((draft: any) => void draft.$trivia.with({ leading: [added, ...given] }));
 			expect([made > 0, live() - before]).toEqual([true, made]);
 		});
 	});
@@ -300,9 +305,9 @@ describe.each(['object', 'arena'] as const)('a directive of a C# file, whose spa
 		const body = bodyOf(root);
 		const was = read(body);
 		const edited = body.$with.statements();
-		const other = bodyOf(engine.parse(file('')));
-		other.$trivia.inner(...body.$trivia.inner());
-		const made = [edited, edited.$with.statements(), other];
+		const into = engine.parse(file(''));
+		bodyOf(into).$update((draft: any) => void draft.$trivia.with({ inner: body.$trivia.inner() }));
+		const made = [edited, edited.$with.statements(), bodyOf(into)];
 		engine.release(root);
 		const printed = `{\n${directives.replace(/^/gm, '    ')}\n}`;
 		expect([made.map(String), made.map(read)]).toEqual([[printed, printed, printed], [was, was, was]]);
@@ -330,7 +335,7 @@ describe.each(['object', 'arena'] as const)('the blank start and the last line b
 	it.each(picks)('stay at an end whose comment is given back, unless a new one is given: %s', async (_, pick, printed) => {
 		using engine: any = await rust.createEngine({ nodeStorage });
 		const read = (): any => engine.parse(source);
-		const given = (document: any): any => document.$trivia.inner(...pick(document.$trivia.inner(), engine));
+		const given = (document: any): any => document.$trivia.with({ inner: [...pick(document.$trivia.inner(), engine)] });
 		expect([given(read()), edit(given(read())), given(edit(read())), edit(given(edit(read())))].map(String)).toEqual([printed, printed, printed, printed]);
 	});
 
@@ -338,14 +343,16 @@ describe.each(['object', 'arena'] as const)('the blank start and the last line b
 		using engine: any = await rust.createEngine({ nodeStorage });
 		const give = (draft: any): void => draft.$trivia.with({ inner: pick(draft.$trivia.inner(), engine) });
 		const [read, edited, updated] = [engine.parse(source), edit(engine.parse(source)), engine.parse(source)];
-		updateDraft(updated, give);
-		expect([withDraft(read, give), withDraft(edited, give), updated, read, edited].map(String)).toEqual([printed, printed, printed, source, source]);
+		updated.$update(give);
+		expect([read.$withEdits(give), edited.$withEdits(give), updated, read, edited].map(String)).toEqual([printed, printed, printed, source, source]);
 	});
 
 	it("are the document's own, so a comment of it placed in another brings none", async () => {
 		using engine: any = await rust.createEngine({ nodeStorage });
 		const made = engine.build.sourceFile({ statements: [] });
-		made.$trivia.inner(...engine.parse('\n\n/* a */').$trivia.inner());
+		made.$update((draft: any) => {
+			draft.$trivia.with({ inner: [...engine.parse('\n\n/* a */').$trivia.inner()] });
+		});
 		expect(String(made)).toBe('/* a */\n');
 	});
 });
@@ -373,7 +380,7 @@ describe('the records an edit writes in arena storage', () => {
 			items: leftBy(engine, () => statement.value().$with.elements(nine())),
 			list: leftBy(engine, () => given(build.arrayExpressionListElements(nine()), (list) => statement.value().$with.elements(list))),
 			value: leftBy(engine, () => given(build.arrayExpression.list(nine()), (array) => statement.$with.value(array))),
-			draft: leftBy(engine, () => withDraft(statement.value(), (draft: any) => (draft.elements[0] = nine())))
+			draft: leftBy(engine, () => statement.value().$withEdits((draft: any) => (draft.elements[0] = nine())))
 		}).toEqual({ items: 0, list: 0, value: 0, draft: 0 });
 	});
 

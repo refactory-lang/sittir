@@ -6,7 +6,6 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import rust, { type RustAPI } from '@sittir/rust';
 import type { BuildSurface, Engine, EngineOptions, FileChange, Pending } from '@sittir/types';
 import { createEngine } from '../src/create-engine.ts';
-import { updateDraft } from '../src/with-draft.ts';
 
 const engines: { dispose(): void }[] = [];
 let directory = '';
@@ -84,7 +83,9 @@ describe.each(['object', 'arena'] as const)('engine.write and engine.create (%s)
 		const engine = await engineOf();
 		const root = engine.parse('fn a() {}\n');
 		const written = engine.write(at('a.rs'), root);
-		root.$trivia.leading('// note');
+		root.$update((draft) => {
+			draft.$trivia.with({ leading: ['// note'] });
+		});
 		await written;
 		const text = engine.render(root).toString();
 		expect(text).toContain('// note');
@@ -368,7 +369,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 	const live = (engine: Engine<RustAPI>): number => engine.diagnostics.arenaMemory?.()?.live ?? 0;
 	const at = (name: string): string => join(directory, name);
 	const text = (engine: Engine<RustAPI>, node: unknown): string => String(engine.render(node as never));
-	const changed = (node: unknown): void => updateDraft(node as never, (draft: any) => void draft.statements.pop());
+	const changed = (node: unknown): void => (node as any).$update((draft: any) => void draft.statements.pop());
 
 	// What a callback kept of its result is out of date once the callback has returned; in object storage it reads on.
 	function expectOutOfDate(engine: Engine<RustAPI>, kept: unknown): void {
@@ -462,7 +463,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 			return kept as never;
 		});
 		expectOutOfDate(engine, kept);
-		expect(() => updateDraft(child, () => {})).toThrow(/belongs to what a callback of render or create returned/);
+		expect(() => child.$update(() => {})).toThrow(/belongs to what a callback of render or create returned/);
 		expect(() => engine.build.sourceFile({ statements: [child] } as never)).toThrow(/belongs to what a callback of render or create returned/);
 		(kept as Disposable)[Symbol.dispose]();
 		expect(rendered.toString()).toBe('fn a() {}\n');
@@ -502,10 +503,10 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		const engine = await engineOf();
 		const root = engine.parse(SOURCE);
 		const rendered = engine.render(() => pick(root));
-		updateDraft(root, (draft: any) => void draft.statements.pop());
+		root.$update((draft: any) => void draft.statements.pop());
 		expect(rendered.toString()).toBe(printed);
 		rendered[Symbol.dispose]();
-		updateDraft((root as any).statements()[0], (draft: any) => void (draft.name = 'z'));
+		(root as any).statements()[0].$update((draft: any) => void (draft.name = 'z'));
 		expect(text(engine, root)).toContain('z(  x: T  ) { x(); }');
 	});
 

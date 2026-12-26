@@ -27,28 +27,33 @@ describe('$snapshot()', () => {
 		using own = await createEngine(language, { nodeStorage });
 		expect(own.render(own.parse('let x = (/* c */);\n').$snapshot()).toString()).toMatch(/^let x = \(.*\);\n$/);
 	});
-	it('keeps an edit, and the edited node its geometry', () => {
+	it('is refused of an edited tree, whose data a snapshot of the node keeps with the edit', () => {
 		const root = engine.parse('fn f() {\n    let x = 1; // keep\n}\n', WHOLE);
 		const fn = root.statements()[0]!;
 		if (!engine.is.functionItem(fn)) throw new Error('expected a function');
 		const stmt = fn.body().statements()[0];
 		if (stmt === undefined || !engine.is.letDeclaration(stmt)) throw new Error('expected a let declaration');
-		stmt.$trivia.leading('// new');
-		const snapped = JSON.stringify(root.$snapshot());
+		stmt.$update((draft) => {
+			draft.$trivia.with({ leading: ['// new'] });
+		});
+		expect(() => root.$snapshot()).toThrow('$snapshot: this node holds no parsed tree: it was changed after it was read');
+		const snapped = JSON.stringify(snapshotOf(root));
 		expect(namesATree(JSON.parse(snapped))).toBe(false);
 		expect(snapped).toContain(`"leading":[{"$type":${engine.kinds.LineComment},"_content":{"$type":${engine.kinds.LineCommentRegular},"$text":" new"}}]`);
-		expect(snapped).toContain('"$text":"// keep"');
-		expect(snapped).toContain('"span":{"start":{"row":1,"column":4},"end":{"row":1,"column":14}}');
+		expect(snapped).toContain(`"trailing":[{"$type":${engine.kinds.LineComment},"_content":{"$type":${engine.kinds.LineCommentRegular},"$text":" keep"}}]`);
 	});
-	it('writes a built node the same under every construction', () => {
+	it('writes a built node and an edited tree the same under every construction, but for the spans of the leaves an edit kept', () => {
+		const withoutSpans = (snapshot: object): string => JSON.stringify(snapshot, (key, value: unknown) => (key === 'span' ? undefined : value)).replaceAll(',"$_layout":{}', '');
 		const snapshots = (engine: Engine) => {
 			const root = engine.parse('fn f() {\n    let x = 1;\n}\n', WHOLE);
 			const fn = root.statements()[0]!;
 			if (!engine.is.functionItem(fn)) throw new Error('expected a function');
 			const stmt = fn.body().statements()[0];
 			if (stmt === undefined || !engine.is.letDeclaration(stmt)) throw new Error('expected a let declaration');
-			stmt.$trivia.leading('// new');
-			return { side: JSON.stringify(root.$snapshot()), built: JSON.stringify(snapshotOf(engine.build.lineComment('// c'))) };
+			stmt.$update((draft) => {
+				draft.$trivia.with({ leading: ['// new'] });
+			});
+			return { side: withoutSpans(snapshotOf(root)), built: JSON.stringify(snapshotOf(engine.build.lineComment('// c'))) };
 		};
 		const each = constructions.map(([name, engine]) => [name, snapshots(engine)] as const);
 		const first = each[0]![1];

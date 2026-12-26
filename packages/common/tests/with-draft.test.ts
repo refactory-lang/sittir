@@ -1090,7 +1090,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			const pattern = (): any => readIn(py, 'match x:\n    case -1:\n        pass\n', (statement) => statement.body()[0].pattern());
 			const lost = /UnionPattern\.patterns: takes a simple_pattern's content, and this simple_pattern holds leading trivia of its own/;
 			const union = (first: unknown, build: any): unknown => build.unionPattern(first, build.integerDecimal.plain('2'));
-			expect(() => union(pattern().content().$trivia.leading((py.build as any).comment('# c')), py.build)).toThrow(lost);
+			expect(() => union(pattern().content().$trivia.with({ leading: [(py.build as any).comment('# c')] }), py.build)).toThrow(lost);
 			edit(pattern(), (draft, build) => {
 				expect(union(draft.content, build)).toBeDefined();
 				draft.content.$trivia.with({ leading: ['# c'] });
@@ -1321,7 +1321,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		const { build } = engine as any;
 		const commented = (name: string): any => {
 			const item = build.parameter({ name, type: 'T' });
-			return item.$trivia.leading(`/* ${name} */`);
+			return item.$trivia.with({ leading: [`/* ${name} */`] });
 		};
 		const node = origin === 'built' ? build.functionItem({ name: 'f', parameters: [commented('a'), commented('b')] }) : read('fn f(/* a */ a: T, /* b */ b: T) {}');
 		const reversed = edit(node, (draft) => draft.parameters.reverse());

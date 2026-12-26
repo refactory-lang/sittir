@@ -8,12 +8,12 @@ export function rebuildTriviaRustGenerated() {
 				.functionItem({
 					name: rs.build.identifier('f'),
 					parameters: rs.build.parameters(),
-					body: rs.build.block().$trivia.inner(rs.build.lineComment(rs.build.lineCommentRegular(' TODO')))
+					body: rs.build.block().$trivia.with({ inner: [rs.build.lineComment(rs.build.lineCommentRegular(' TODO'))] })
 				})
-				.$trivia.leading(rs.build.blockComment(rs.build.blockCommentRegular(' a '))),
+				.$trivia.with({ leading: [rs.build.blockComment(rs.build.blockCommentRegular(' a '))] }),
 			rs.build
 				.functionItem({ name: rs.build.identifier('g'), parameters: rs.build.parameters(), body: rs.build.block({}) })
-				.$trivia.trailing(rs.build.blockComment(rs.build.blockCommentRegular(' t ')), rs.kinds.Blankline),
+				.$trivia.with({ trailing: [rs.build.blockComment(rs.build.blockCommentRegular(' t ')), rs.kinds.Blankline] }),
 			rs.build.functionItem({
 				name: rs.build.identifier('h'),
 				parameters: rs.build.parameters(),
@@ -24,7 +24,7 @@ export function rebuildTriviaRustGenerated() {
 								function: rs.build.identifier('f'),
 								arguments: rs.build
 									.arguments()
-									.$trivia.inner(rs.build.blockComment(rs.build.blockCommentRegular(' a ')))
+									.$trivia.with({ inner: [rs.build.blockComment(rs.build.blockCommentRegular(' a '))] })
 							})
 						)
 					]

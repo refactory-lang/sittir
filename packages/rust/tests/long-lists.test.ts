@@ -4,7 +4,6 @@ import { cellFormatOf, wordOf } from '@sittir/common/engine';
 import { builtRecordOf } from '@sittir/common/utils';
 import { Arena } from '../../common/src/built-arena.ts';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
-import { updateDraft } from '../../common/src/with-draft.ts';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
 
@@ -42,7 +41,7 @@ describe.each(['arena', 'object'] as const)('a list longer than an arena chunk, 
 		const copy = fn.$with.name(build.identifier('h'));
 		const text = `fn h() {\n${Array.from({ length: items }, (_, at) => `    g${at}(x);\n`).join('')}}`;
 		expect(render(copy).toString()).toBe(text);
-		updateDraft(fn, (draft: any) => void draft.body.statements.splice(1, items - 2));
+		fn.$update((draft: any) => void draft.body.statements.splice(1, items - 2));
 		expect(render(fn).toString()).toBe(`fn f() {\n    g0(x);\n    g${items - 1}(x);\n}`);
 		expect(render(copy).toString()).toBe(text);
 	});
@@ -163,8 +162,8 @@ describe('a long run, in arena storage', () => {
 		return arena.words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
 	};
 	const updated = (root: any, inOne: boolean, change: (draft: any, build: any, n: number) => void): void => {
-		if (inOne) updateDraft(root, (draft: any, build: any) => EIGHT.forEach((n) => change(draft, build, n)));
-		else for (const n of EIGHT) updateDraft(root, (draft: any, build: any) => change(draft, build, n));
+		if (inOne) root.$update((draft: any, build: any) => EIGHT.forEach((n) => change(draft, build, n)));
+		else for (const n of EIGHT) root.$update((draft: any, build: any) => change(draft, build, n));
 	};
 	const WAYS = [['eight updates', false], ['one update', true]] as const;
 

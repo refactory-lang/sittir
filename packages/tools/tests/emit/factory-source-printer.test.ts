@@ -129,7 +129,7 @@ describe('rebuildValue', () => {
 	it('appends a node trivia call from the trivia the value carries', () => {
 		const printed = printedAs(2, 'rs.build.functionItem({  })', 'function_item');
 		printed.$_layout = { trivia: { leading: [printedAs(3, "rs.build.lineComment(' a')", 'line_comment')] } } as never;
-		expect(rebuiltText(printed, ctx)).toBe("rs.build.functionItem({  }).$trivia.leading(rs.build.lineComment(' a'))");
+		expect(rebuiltText(printed, ctx)).toBe("rs.build.functionItem({  }).$trivia.with({ leading: [rs.build.lineComment(' a')] })");
 	});
 });
 

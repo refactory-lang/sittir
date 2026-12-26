@@ -35,12 +35,6 @@ describe('@sittir/common/utils runtime surface', () => {
 		const node = inEngine(liveHandle({ render, trivia }), () => withMethods(factoryNode({ $type: 1, _name: 'x' })));
 
 		expect(node.$render()).toBe('rendered');
-		expect(node.$trivia.trailing(node)).toBe(node);
-		expect((node as unknown as { $_layout?: { trivia?: unknown } }).$_layout?.trivia).toEqual({ trailing: [node] });
-		const triviaNodeA: AnyUntypedNode = factoryNode({ $type: 2, $text: 'a' });
-		const triviaNodeB: AnyUntypedNode = factoryNode({ $type: 3, $text: 'b' });
-		expect(node.$trivia.leading(triviaNodeA, triviaNodeB)).toBe(node);
-		expect((node as unknown as { $_layout?: { trivia?: unknown } }).$_layout?.trivia).toEqual({ trailing: [node], leading: [triviaNodeA, triviaNodeB] });
 		expect(render).toHaveBeenCalledTimes(1);
 		expect(render).toHaveBeenCalledWith(node);
 	});

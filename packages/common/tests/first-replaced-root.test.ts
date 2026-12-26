@@ -13,7 +13,7 @@ describe.each(['object', 'arena'] as const)('the first root a process replaces, 
 	beforeEach(async () => {
 		vi.resetModules();
 		const { default: rust } = await import('../../rust/src/index.ts');
-		({ updateDraft: update } = (await import('../src/with-draft.ts')) as any);
+		update = (node, edit) => node.$update(edit);
 		engine = await rust.createEngine({ nodeStorage });
 		({ build } = engine);
 	});

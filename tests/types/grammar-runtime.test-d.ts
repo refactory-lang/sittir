@@ -29,4 +29,6 @@ if (runtime.isNode(value)) value satisfies AnyUntypedNode;
 
 declare const built: Leaf & NodeMethods & HoldsTrivia<Comment>;
 built.$trivia.leading() satisfies readonly (Comment | ErrorNode)[];
-built.$trivia.leading('// note') satisfies typeof built;
+built.$update((draft) => {
+	draft.$trivia.with({ leading: ['// note'] });
+});

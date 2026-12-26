@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { portableOn } from '@sittir/common/testing';
-import { updateDraft, withDraft } from '../../common/src/with-draft.ts';
 import python from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
 
@@ -42,7 +41,7 @@ describe.each([
 		const string = [...root.$query().$descendants.ofType(engine.kinds.String)][0] as any;
 		return { engine, root, string, start: string.stringStart() };
 	};
-	const edited = (node: unknown, edit: Edit): any => withDraft(node as never, edit);
+	const edited = (node: unknown, edit: Edit): any => (node as any).$withEdits(edit);
 
 	it('refuses to read a required slot, naming its text, and answers undefined for an optional one', async () => {
 		const { engine, start } = await opened();
@@ -80,7 +79,7 @@ describe.each([
 		expect([String(made), made.prefix(), made.quote()]).toEqual(["r'", 'r', "'"]);
 		expect(String(made.$with.quote('"'))).toBe('r"');
 		expect(String(start)).toBe('bf"');
-		updateDraft(start, (draft: any) => {
+		start.$update((draft: any) => {
 			draft.prefix = 'r';
 			draft.quote = "'";
 		});
@@ -93,7 +92,7 @@ describe.each([
 		expect(String(edited(start, COMMENTED))).toBe('# c\nbf"');
 		expect(String(edited(string, (draft) => COMMENTED(draft.stringStart)))).toBe('# c\nbf"a"');
 		expect(String(edited(edited(start, COMMENTED), (draft) => void draft.$trivia.with({ leading: [] })))).toBe('bf"');
-		updateDraft(start, COMMENTED as never);
+		start.$update(COMMENTED as never);
 		expect(String(engine.render(root))).toBe('x = # c\nbf"a"\n');
 	});
 
