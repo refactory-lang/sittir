@@ -1436,3 +1436,96 @@ x = a.new <A> B<C>();
             (type_arguments
               (identifier)))
           (argument_list))))))
+
+================================================================================
+Module imports
+================================================================================
+
+import module java.base;
+import module m;
+import java.util.List;
+
+--------------------------------------------------------------------------------
+
+(program
+  (module_import_declaration
+    (scoped_identifier
+      (identifier)
+      (identifier)))
+  (module_import_declaration
+    (identifier))
+  (import_declaration
+    (scoped_identifier
+      (scoped_identifier
+        (identifier)
+        (identifier))
+      (identifier))))
+
+================================================================================
+Assignments to a variable in parentheses
+================================================================================
+
+(x) = 1;
+((x)) += 1;
+(this.a) = null;
+(a[0]) = 1;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (parenthesized_expression
+        (identifier))
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (parenthesized_expression
+        (parenthesized_expression
+          (identifier)))
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (parenthesized_expression
+        (field_access
+          (this)
+          (identifier)))
+      (null_literal)))
+  (expression_statement
+    (assignment_expression
+      (parenthesized_expression
+        (array_access
+          (identifier)
+          (decimal_integer_literal)))
+      (decimal_integer_literal))))
+
+================================================================================
+A module named transitive
+================================================================================
+
+module m {
+  requires transitive;
+  requires transitive transitive;
+  requires static transitive;
+  requires transitive a.b;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (module_declaration
+    (identifier)
+    (module_body
+      (requires_module_directive
+        (identifier))
+      (requires_module_directive
+        (requires_modifier)
+        (identifier))
+      (requires_module_directive
+        (requires_modifier)
+        (identifier))
+      (requires_module_directive
+        (requires_modifier)
+        (scoped_identifier
+          (identifier)
+          (identifier))))))

@@ -6,7 +6,7 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type AnnotatedType$339 = { readonly $type: TSKindId.AnnotatedType; readonly type: () => T.Identifier };
+export type AnnotatedType$340 = { readonly $type: TSKindId.AnnotatedType; readonly type: () => T.Identifier };
 
 export interface JavaMap extends V.GrammarMap {
 	readonly features: V.JavaFeatures;
@@ -403,6 +403,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -718,6 +719,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -803,6 +805,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -1019,6 +1022,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -1114,6 +1118,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -1188,6 +1193,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -1262,6 +1268,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -1336,6 +1343,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -1418,6 +1426,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -1521,6 +1530,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -1624,6 +1634,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -2006,6 +2017,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -2134,6 +2146,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -2262,6 +2275,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -2390,6 +2404,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -2601,6 +2616,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -2840,6 +2856,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -2997,6 +3014,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -3208,6 +3226,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -3365,6 +3384,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -3494,6 +3514,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -3705,6 +3726,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -3862,6 +3884,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -3991,6 +4014,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -4120,6 +4144,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -4249,6 +4274,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -4377,6 +4403,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -4505,6 +4532,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -4633,6 +4661,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -4761,6 +4790,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -4854,6 +4884,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -7272,6 +7303,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -7359,6 +7391,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment.compound.add': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -7446,6 +7479,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment.compound.bitwise_and': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -7533,6 +7567,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment.compound.bitwise_or': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -7620,6 +7655,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment.compound.bitwise_xor': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -7707,6 +7743,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment.compound.divide': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -7794,6 +7831,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment.compound.modulo': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -7881,6 +7919,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment.compound.multiply': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -7968,6 +8007,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment.compound.shift_left': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -8055,6 +8095,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment.compound.shift_right': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -8142,6 +8183,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment.compound.shift_right_unsigned': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -8229,6 +8271,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.assignment.compound.subtract': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -13202,6 +13245,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -14539,6 +14583,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -14565,7 +14610,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'identifier.qualified': {
-			readonly name: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'type.element.attributed', 'annotated_type$339'>;
+			readonly name: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'type.element.attributed', 'annotated_type$340'>;
 			readonly qualifier:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -14965,6 +15010,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -15124,6 +15170,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -15192,6 +15239,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -15218,6 +15266,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'clause.import.wildcard'>
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
+			readonly $forms: V.Form<'argument'>;
+		};
+		readonly 'statement.import.module': {
+			readonly argument: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'statement.labeled': {
@@ -15269,6 +15321,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -15340,6 +15393,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -15609,6 +15663,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -15719,6 +15774,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -15869,6 +15925,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -15944,6 +16001,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -16014,6 +16072,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -16088,6 +16147,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -16409,6 +16469,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -16477,6 +16538,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
 				| V.Read<JavaMap, 'statement.labeled'>
 				| V.Read<JavaMap, 'statement.lock'>
 				| V.Read<JavaMap, 'statement.loop.counted'>
@@ -16523,7 +16585,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly $forms: V.Form<'type', never, {}, 'attributes'>;
 			readonly $arms: {
-				readonly annotated_type$339: V.Form<
+				readonly annotated_type$340: V.Form<
 					never,
 					never,
 					{ readonly type: V.Read<JavaMap, 'identifier'> },
@@ -17020,6 +17082,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'statement.empty': TSKindId.EmptyStatement;
 			readonly 'statement.if': TSKindId.IfStatement;
 			readonly 'statement.import': TSKindId.ImportDeclaration;
+			readonly 'statement.import.module': TSKindId.ModuleImportDeclaration;
 			readonly 'statement.labeled': TSKindId.LabeledStatement;
 			readonly 'statement.lock': TSKindId.SynchronizedStatement;
 			readonly 'statement.loop.counted': TSKindId.ForStatement;
@@ -17225,6 +17288,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'statement.empty': never;
 		readonly 'statement.if': never;
 		readonly 'statement.import': 'static';
+		readonly 'statement.import.module': never;
 		readonly 'statement.labeled': never;
 		readonly 'statement.lock': never;
 		readonly 'statement.loop.counted': never;
@@ -17532,6 +17596,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'literal.string.multiline': { readonly elements: 'expression.interpolation' };
 		readonly 'pattern.expression.call.construct': { readonly type: 'type.expression.instantiation' };
 		readonly 'statement.if': { readonly condition: 'expression.parenthesized' };
+		readonly 'statement.import.module': { readonly argument: 'identifier.qualified' };
 		readonly 'statement.loop.do_while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.loop.while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.resource': { readonly handlers: 'clause.catch' };
@@ -17546,9 +17611,9 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'identifier.qualified': {
 			readonly name: {
 				readonly 'type.element.attributed':
-					| Exclude<JavaMap['nodes']['type.element.attributed'], { readonly $type: AnnotatedType$339['$type'] }>
-					| SupertypeSurface<AnnotatedType$339, T.BoundByKindId>
-					| SupertypeSurface<AnnotatedType$339, T.ParsedByKindId>;
+					| Exclude<JavaMap['nodes']['type.element.attributed'], { readonly $type: AnnotatedType$340['$type'] }>
+					| SupertypeSurface<AnnotatedType$340, T.BoundByKindId>
+					| SupertypeSurface<AnnotatedType$340, T.ParsedByKindId>;
 			};
 		};
 	};
@@ -17830,7 +17895,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'pattern.declaration.variable.constant': 'constant';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -17876,6 +17940,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -18093,7 +18158,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'pattern.declaration.variable.constant': 'constant';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -18139,6 +18203,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -18154,7 +18219,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'clause.catch': {
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -18200,6 +18264,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -18263,7 +18328,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -18309,6 +18373,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -18330,7 +18395,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.constructor.compact': {
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -18376,6 +18440,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -18391,7 +18456,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.constructor.compact.private': {
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -18437,6 +18501,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -18452,7 +18517,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.constructor.compact.protected': {
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -18498,6 +18562,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -18513,7 +18578,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.constructor.compact.public': {
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -18559,6 +18623,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -18580,7 +18645,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -18626,6 +18690,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -18653,7 +18718,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -18699,6 +18763,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -18726,7 +18791,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -18772,6 +18836,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -18956,7 +19021,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -19002,6 +19066,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -19034,7 +19099,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -19080,6 +19144,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -19112,7 +19177,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -19158,6 +19222,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -19190,7 +19255,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -19236,6 +19300,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -19335,7 +19400,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -19381,6 +19445,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -19480,7 +19545,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -19526,6 +19590,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -19558,7 +19623,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -19604,6 +19668,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -19703,7 +19768,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -19749,6 +19813,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -19781,7 +19846,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -19827,6 +19891,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -19859,7 +19924,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -19905,6 +19969,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -20004,7 +20069,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -20050,6 +20114,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -20082,7 +20147,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -20128,6 +20192,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -20160,7 +20225,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -20206,6 +20270,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -20238,7 +20303,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -20284,6 +20348,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -20316,7 +20381,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -20362,6 +20426,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -20394,7 +20459,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -20440,6 +20504,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -20472,7 +20537,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -20518,6 +20582,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -20550,7 +20615,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -20596,6 +20660,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -20628,7 +20693,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -20674,6 +20738,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -20695,7 +20760,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.static_block': {
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -20741,6 +20805,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -22129,7 +22194,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22199,7 +22268,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment.compound.add': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22269,7 +22342,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment.compound.bitwise_and': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22339,7 +22416,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment.compound.bitwise_or': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22409,7 +22490,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment.compound.bitwise_xor': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22479,7 +22564,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment.compound.divide': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22549,7 +22638,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment.compound.modulo': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22619,7 +22712,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment.compound.multiply': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22689,7 +22786,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment.compound.shift_left': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22759,7 +22860,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment.compound.shift_right': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22829,7 +22934,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment.compound.shift_right_unsigned': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22899,7 +23008,11 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.assignment.compound.subtract': {
-			readonly left: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly left: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -26637,7 +26750,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -26683,6 +26795,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -27567,7 +27680,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.static.private': 'method.static.private';
 				readonly 'declaration.member.method.static.protected': 'method.static.protected';
 				readonly 'declaration.member.method.static.public': 'method.static.public';
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -27613,6 +27725,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -27816,7 +27929,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'statement.block': {
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -27862,6 +27974,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -27946,7 +28059,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'statement.if': {
 			readonly alternative: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -27992,6 +28104,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -28005,7 +28118,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.try': 'try';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -28051,6 +28163,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -28070,9 +28183,9 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 			};
 		};
+		readonly 'statement.import.module': { readonly argument: { readonly 'identifier.qualified': 'qualified' } };
 		readonly 'statement.labeled': {
 			readonly body: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -28118,6 +28231,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -28133,7 +28247,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'statement.lock': {
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -28179,6 +28292,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -28368,7 +28482,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -28414,6 +28527,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -28429,7 +28543,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'statement.loop.do_while': {
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -28475,6 +28588,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -28557,7 +28671,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string.multiline': 'multiline';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -28603,6 +28716,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -28622,7 +28736,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'statement.loop.while': {
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -28668,6 +28781,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -28683,7 +28797,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'statement.resource': {
 			readonly finalizer: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -28729,6 +28842,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -28747,7 +28861,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -28793,6 +28906,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -29016,7 +29130,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'statement.try': {
 			readonly finalizer: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -29062,6 +29175,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';
@@ -29075,7 +29189,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.try': 'try';
 			};
 			readonly statements: {
-				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
 				readonly 'declaration.type.class.protected': 'class.protected';
@@ -29121,6 +29234,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.lock': 'lock';
 				readonly 'statement.loop.counted': 'counted';

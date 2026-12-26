@@ -130,6 +130,7 @@ export interface KindMembers {
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.AnnotationTypeDeclaration
 		| TSKindId.EnumDeclaration
+		| TSKindId.ModuleImportDeclaration
 		| TSKindId.ExpressionStatement
 		| TSKindId.LabeledStatement
 		| TSKindId.IfStatement
@@ -173,7 +174,8 @@ export interface KindMembers {
 		| TSKindId.RecordDeclaration
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.AnnotationTypeDeclaration
-		| TSKindId.EnumDeclaration;
+		| TSKindId.EnumDeclaration
+		| TSKindId.ModuleImportDeclaration;
 	[TSKindId.ModuleDirective]:
 		| TSKindId.RequiresModuleDirective
 		| TSKindId.ExportsModuleDirective
@@ -2340,6 +2342,22 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.SwitchStatementRule;
 	};
+	moduleImportDeclaration<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ModuleImportDeclaration;
+	};
 	wildcardBound<
 		T extends
 			| {
@@ -4329,6 +4347,22 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.EnumDeclaration;
 		};
+		moduleImport<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ModuleImportDeclaration;
+		};
 	};
 	readonly moduleDirective: {
 		<
@@ -4909,37 +4943,37 @@ export interface IsGuards {
 }
 
 const _supertype_literal_ids = new Set<number>([
-	2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 333, 334, 16
+	2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 334, 335, 16
 ]);
 const _supertype_decimalFloatingPointLiteral_ids = new Set<number>([138, 139, 140, 141]);
 const _supertype_characterLiteral_ids = new Set<number>([134, 135, 136, 137]);
-const _supertype_stringLiteral_ids = new Set<number>([333, 334]);
+const _supertype_stringLiteral_ids = new Set<number>([334, 335]);
 const _supertype_escapeSequence_ids = new Set<number>([142, 143, 144, 145]);
 const _supertype_expression_ids = new Set<number>([
-	169, 170, 171, 172, 174, 337, 338, 2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 333, 334, 16, 181,
-	115, 320, 1, 180, 182, 184, 186, 187, 189, 322, 323, 185, 175, 168, 193
+	169, 170, 171, 172, 174, 338, 339, 2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 334, 335, 16, 181,
+	115, 321, 1, 180, 182, 184, 186, 187, 189, 323, 324, 185, 175, 168, 193
 ]);
-const _supertype_updateExpression_ids = new Set<number>([337, 338]);
+const _supertype_updateExpression_ids = new Set<number>([338, 339]);
 const _supertype_primaryExpression_ids = new Set<number>([
-	2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 333, 334, 16, 181, 115, 320, 1, 180, 182, 184, 186, 187,
-	189, 322, 323, 185
+	2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 334, 335, 16, 181, 115, 321, 1, 180, 182, 184, 186, 187,
+	189, 323, 324, 185
 ]);
-const _supertype_arrayCreationExpression_ids = new Set<number>([322, 323]);
-const _supertype_switchLabel_ids = new Set<number>([324, 325, 310]);
+const _supertype_arrayCreationExpression_ids = new Set<number>([323, 324]);
+const _supertype_switchLabel_ids = new Set<number>([325, 326, 310]);
 const _supertype_statement_ids = new Set<number>([
-	234, 244, 250, 267, 272, 268, 246, 204, 205, 222, 223, 224, 225, 203, 305, 206, 207, 208, 209, 210, 211, 341, 212,
-	295, 213, 335, 336, 219
+	234, 244, 250, 267, 272, 268, 246, 311, 204, 205, 222, 223, 224, 225, 203, 305, 206, 207, 208, 209, 210, 211, 342,
+	212, 295, 213, 336, 337, 219
 ]);
-const _supertype_tryStatement_ids = new Set<number>([335, 336]);
-const _supertype_catchType_ids = new Set<number>([102, 103, 104, 105, 106, 107, 108, 109, 1, 283, 284, 285, 318]);
-const _supertype_declaration_ids = new Set<number>([234, 244, 250, 267, 272, 268, 246]);
+const _supertype_tryStatement_ids = new Set<number>([336, 337]);
+const _supertype_catchType_ids = new Set<number>([102, 103, 104, 105, 106, 107, 108, 109, 1, 283, 284, 285, 319]);
+const _supertype_declaration_ids = new Set<number>([234, 244, 250, 267, 272, 268, 246, 311]);
 const _supertype_moduleDirective_ids = new Set<number>([237, 239, 240, 241, 242]);
-const _supertype_explicitConstructorInvocation_ids = new Set<number>([328, 329]);
+const _supertype_explicitConstructorInvocation_ids = new Set<number>([329, 330]);
 const _supertype_type_ids = new Set<number>([102, 103, 104, 105, 106, 107, 108, 109, 1, 283, 284, 285, 282]);
 const _supertype_unannotatedType_ids = new Set<number>([102, 103, 104, 105, 106, 107, 108, 109, 1, 283, 284, 285]);
 const _supertype_simpleType_ids = new Set<number>([102, 103, 104, 105, 106, 107, 108, 109, 1, 283, 284]);
-const _supertype_statementExpression_ids = new Set<number>([187, 182, 169, 337, 338]);
-const _supertype_caseLabel_ids = new Set<number>([324, 325]);
+const _supertype_statementExpression_ids = new Set<number>([187, 182, 169, 338, 339]);
+const _supertype_caseLabel_ids = new Set<number>([325, 326]);
 const _supertype_characterLiteralEscaped_ids = new Set<number>([135, 136, 137]);
 const _supertype_layout_ids = new Set<number>([148, 149, 150, 151, 152, 153, 154, 155]);
 const _members = new Map<number, ReadonlySet<number>>([
@@ -5100,6 +5134,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_InterfaceDeclaration_guard = _g(TSKindId.InterfaceDeclaration);
 	const _kind_AnnotationTypeDeclaration_guard = _g(TSKindId.AnnotationTypeDeclaration);
 	const _kind_EnumDeclaration_guard = _g(TSKindId.EnumDeclaration);
+	const _kind_ModuleImportDeclaration_guard = _g(TSKindId.ModuleImportDeclaration);
 	const _kind_RequiresModuleDirective_guard = _g(TSKindId.RequiresModuleDirective);
 	const _kind_ExportsModuleDirective_guard = _g(TSKindId.ExportsModuleDirective);
 	const _kind_OpensModuleDirective_guard = _g(TSKindId.OpensModuleDirective);
@@ -5283,7 +5318,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		record: _kind_RecordDeclaration_guard,
 		interface: _kind_InterfaceDeclaration_guard,
 		annotationType: _kind_AnnotationTypeDeclaration_guard,
-		enum: _kind_EnumDeclaration_guard
+		enum: _kind_EnumDeclaration_guard,
+		moduleImport: _kind_ModuleImportDeclaration_guard
 	});
 	const _supertype_moduleDirective_guard = _vg(_mg(236), {
 		requires: _kind_RequiresModuleDirective_guard,
@@ -5306,7 +5342,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		constant: _kind_CaseLabelConstant_guard,
 		pattern: _kind_CaseLabelPattern_guard
 	});
-	const _supertype_characterLiteralEscaped_guard = _vg(_mg(326), {
+	const _supertype_characterLiteralEscaped_guard = _vg(_mg(327), {
 		simple: _kind_CharacterLiteralEscapedSimple_guard,
 		octal: _kind_CharacterLiteralEscapedOctal_guard,
 		unicodeFixed: _kind_CharacterLiteralEscapedUnicodeFixed_guard
@@ -5505,6 +5541,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		variableInitializers: _kind_VariableInitializers_guard,
 		switchExpressionRule: _kind_SwitchExpressionRule_guard,
 		switchStatementRule: _kind_SwitchStatementRule_guard,
+		moduleImportDeclaration: _kind_ModuleImportDeclaration_guard,
 		wildcardBound: _kind_WildcardBound_guard,
 		qualifiedSuperConstructor: _kind_QualifiedSuperConstructor_guard,
 		formalParametersElements: _kind_FormalParametersElements_guard,

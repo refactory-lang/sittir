@@ -5999,6 +5999,10 @@ declare module './statement.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'statement.import.future'> = 'statement.import.future'
 			> extends fromImports.Statement.Import.Future<G, K> {}
+			interface Module<
+				G extends GrammarMap,
+				K extends gate.Under<'statement.import.module'> = 'statement.import.module'
+			> extends javaModules.Statement.Import.Module<G, K> {}
 			interface Private<
 				G extends GrammarMap,
 				K extends gate.Under<'statement.import.private'> = 'statement.import.private'
@@ -6030,6 +6034,7 @@ declare module './statement.ts' {
 				| V.Statement.Import<G>
 				| V.Statement.Import.From<G>
 				| V.Statement.Import.Future<G>
+				| V.Statement.Import.Module<G>
 				| V.Statement.Import.Private<G>
 				| V.Statement.Import.Public<G>
 				| V.Statement.Import.Public.Internal<G>
@@ -6197,6 +6202,7 @@ declare module './statement.ts' {
 			| V.Statement.Import<G>
 			| V.Statement.Import.From<G>
 			| V.Statement.Import.Future<G>
+			| V.Statement.Import.Module<G>
 			| V.Statement.Import.Private<G>
 			| V.Statement.Import.Public<G>
 			| V.Statement.Import.Public.Internal<G>
@@ -8537,6 +8543,7 @@ declare module './map.ts' {
 		readonly 'statement.import': gate.In<G, features.Modules, V.Statement.Import<G>>;
 		readonly 'statement.import.from': gate.In<G, features.FromImports, V.Statement.Import.From<G>>;
 		readonly 'statement.import.future': gate.In<G, features.FromImports, V.Statement.Import.Future<G>>;
+		readonly 'statement.import.module': gate.In<G, features.JavaModules, V.Statement.Import.Module<G>>;
 		readonly 'statement.import.private': gate.In<G, features.ModuleVisibility, V.Statement.Import.Private<G>>;
 		readonly 'statement.import.public': gate.In<G, features.ModuleVisibility, V.Statement.Import.Public<G>>;
 		readonly 'statement.import.public.internal': gate.In<
@@ -10223,6 +10230,11 @@ declare module './utils.ts' {
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.future': {
+			readonly lazy: features.LazyImports;
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.module': {
 			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;

@@ -3112,7 +3112,11 @@ The `Module` namespace of Java's modules, beneath `clause.module`: the directive
 
 ### `packages/types/src/vocabulary/features/modules/java-modules/index.ts::JavaModules`
 
-The java-modules feature: the directives of Java's module declarations. It extends modules and gates the paths `clause.module.requires`, `.exports`, `.opens`, `.uses` and `.provides`.
+The java-modules feature: the directives of Java's module declarations, and the import of a whole module. It extends modules and gates the paths `clause.module.requires`, `.exports`, `.opens`, `.uses` and `.provides`, and `statement.import.module`.
+
+### `packages/types/src/vocabulary/features/modules/java-modules/statement.ts::Statement`
+
+The java-modules statement of the vocabulary: `Import.Module`, Java's `import module java.base;`, which imports every package the module named in `argument` exports.
 
 ### `packages/types/src/vocabulary/features/package-clauses/file.ts::File`
 

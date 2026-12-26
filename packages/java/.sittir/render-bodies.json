@@ -3839,6 +3839,48 @@
 			"field": "module_declaration_after"
 		}
 	],
+	"module_import_declaration": [
+		{
+			"kind": "seam",
+			"field": "module_import_declaration_before"
+		},
+		{
+			"kind": "text",
+			"text": "import"
+		},
+		{
+			"kind": "seam",
+			"field": "import_keyword_after"
+		},
+		{
+			"kind": "seam",
+			"field": "module_keyword_before"
+		},
+		{
+			"kind": "text",
+			"text": "module"
+		},
+		{
+			"kind": "seam",
+			"field": "module_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "argument"
+		},
+		{
+			"kind": "seam",
+			"field": "semi_before"
+		},
+		{
+			"kind": "text",
+			"text": ";"
+		},
+		{
+			"kind": "seam",
+			"field": "module_import_declaration_after"
+		}
+	],
 	"object_creation_expression": [
 		{
 			"kind": "slot",

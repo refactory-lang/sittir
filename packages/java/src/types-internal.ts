@@ -110,6 +110,7 @@ export interface SubBuilderRowKind {
 	'declaration.import': TSKindId.ImportDeclaration;
 	'declaration.interface': TSKindId.InterfaceDeclaration;
 	'declaration.module': TSKindId.ModuleDeclaration;
+	'declaration.moduleImport': TSKindId.ModuleImportDeclaration;
 	'declaration.record': TSKindId.RecordDeclaration;
 	escapeSequence: TSKindId.EscapeSequenceSimple;
 	'escapeSequence.lineBreak': TSKindId.EscapeSequenceLineBreak;
@@ -237,6 +238,7 @@ export interface SubBuilderRowKind {
 	'statement.declaration.import': TSKindId.ImportDeclaration;
 	'statement.declaration.interface': TSKindId.InterfaceDeclaration;
 	'statement.declaration.module': TSKindId.ModuleDeclaration;
+	'statement.declaration.moduleImport': TSKindId.ModuleImportDeclaration;
 	'statement.declaration.record': TSKindId.RecordDeclaration;
 	'statement.do': TSKindId.DoStatement;
 	'statement.empty': TSKindId.EmptyStatement;
