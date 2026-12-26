@@ -815,7 +815,7 @@ Whether a node can hold inner trivia: nothing in it owns sides, since a comment 
 - A built node answers from what it stores (`storesNothingIn`), over its kind's inner region (`TriviaFacts.innerRegions`) with the named units (`TriviaFacts.namedUnits`), read through the node's engine (`engineOf`). A slot outside the gap does not count, so a typescript block whose only stored value is its automatic-semicolon terminator after `}` is empty, though the terminator still renders. A stored token of an anonymous kind (rust's `$` in `a!($)`) does not count either, while a named one (an empty statement's `;`) does.
 - A node with no engine, or of a kind with no inner region, is judged over every `_`-keyed slot, every unit counting.
 
-The two rules are held to one answer by `inner-region-parity.test.ts`. The one disagreement is scm `missing_node` in `(MISSING) @cap`, where the tree counts the capture after `)`; it is named there until the tree's rule reads the same gaps. `rebuilt` and `$trivia.inner` (`triviaWriter`) ask it, and so does `engine.isEmptyNode`, which also requires a kind with an inner side.
+The two rules are held to one answer by `inner-region-parity.test.ts`. They disagree at two places, where the tree counts a named child outside the gap: the capture after `)` in scm's `(MISSING) @cap`, and the value before `{` in go's `switch x {}`. Both are named there until the tree's rule reads the same gaps. `rebuilt` and `$trivia.inner` (`triviaWriter`) ask it, and so does `engine.isEmptyNode`, which also requires a kind with an inner side.
 
 ### `packages/common/src/utils.ts::storesNothingIn`
 

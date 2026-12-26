@@ -4,7 +4,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { continuationTriviaKinds, depthTriviaKinds, emptyForms, layoutTriviaKinds, triviaKinds, whitespaceTriviaKinds, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { AssembledAlias, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { AbstractAssembledCompound, AssembledList, AssembledNonterminal, isAuthoredCompound, isNodeRef, spelledReadOf, storageKindOfRef, storageNodeOf, storesNodes } from '../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledNonterminal, isAuthoredCompound, isNodeRef, spelledReadOf, storageKindOfRef, storageNodeOf, storesNodes } from '../compiler/model/node-map.ts';
 import { envelopeListOf, envelopesOverList } from './node-projection.ts';
 import type { AssembledNode } from '../compiler/model/node-map.ts';
 import { storedTextKinds } from './built-from-text.ts';
@@ -39,8 +39,14 @@ export function unitKindIds(nodeMap: NodeMap): number[] {
 	return unitKindIdsWhere(nodeMap, () => true);
 }
 
+const isNamedByParser = (node: AssembledNode): boolean => node.kindEntry?.anon !== true && node.kindEntry?.hidden !== true;
+
 export function namedUnitKindIds(nodeMap: NodeMap): number[] {
-	return unitKindIdsWhere(nodeMap, (node) => node.kindEntry?.anon !== true && node.kindEntry?.hidden !== true);
+	const members = [...nodeMap.nodes.values()].flatMap((node) => {
+		const storage = storageNodeOf(node);
+		return storage instanceof AssembledEnum && isNamedByParser(node) ? storage.resolvedKindIds : [];
+	});
+	return [...new Set([...unitKindIdsWhere(nodeMap, isNamedByParser), ...members])].sort((a, b) => a - b);
 }
 
 export function layoutMemberKindIds(nodeMap: NodeMap): number[] {

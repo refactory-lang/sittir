@@ -41,8 +41,9 @@ export interface TriviaFacts<Kind extends number = number> {
 	 */
 	readonly innerRegions: ReadonlyMap<number, readonly string[]>;
 	/**
-	 * Engine plumbing, not for callers: the kind ids a node stores as a bare
-	 * kind id whose kind the parser names, such as an empty statement's `;`.
+	 * Engine plumbing, not for callers: the kind ids a slot stores as a bare
+	 * kind id for a node the parser names, such as an empty statement's `;`
+	 * and the `true` of a boolean literal.
 	 * Inside an inner gap such a unit owns sides; an anonymous token does not.
 	 */
 	readonly namedUnits: ReadonlySet<number>;

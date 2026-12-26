@@ -244,6 +244,12 @@
 				"declaration.member.enum_member.tuple, a read": [
 					"declaration.member.enum_member.tuple has no slot attributes"
 				],
+				"declaration.parameter.receiver, a read": [
+					"declaration.parameter.receiver has no slot attributes"
+				],
+				"declaration.parameter.variadic, a read": [
+					"declaration.parameter.variadic has no slot attributes"
+				],
 				"declaration.type_parameter, a read": [
 					"declaration.type_parameter has no slot attributes"
 				]
@@ -453,7 +459,6 @@
 			"macro.group",
 			"macro.identifier.metavariable.block",
 			"macro.identifier.metavariable.expression.edition_2021",
-			"macro.identifier.metavariable.identifier",
 			"macro.identifier.metavariable.item",
 			"macro.identifier.metavariable.lifetime",
 			"macro.identifier.metavariable.literal",
@@ -972,6 +977,9 @@
 					"expression.update.increment.argument, expression.assignment": [
 						"expression.update.increment.argument takes no expression.assignment"
 					],
+					"expression.update.increment.argument, expression.assignment.compound.add": [
+						"expression.update.increment.argument takes no expression.assignment.compound.add"
+					],
 					"expression.update.increment.argument, expression.binary.arithmetic.add": [
 						"expression.update.increment.argument takes no expression.binary.arithmetic.add"
 					],
@@ -1460,6 +1468,9 @@
 					"statement.loop.for_each.key, literal.character": [
 						"statement.loop.for_each.key takes no literal.character"
 					],
+					"statement.loop.for_each.key, literal.null": [
+						"statement.loop.for_each.key takes no literal.null"
+					],
 					"statement.loop.for_each.key, literal.number.float": [
 						"statement.loop.for_each.key takes no literal.number.float"
 					],
@@ -1552,6 +1563,9 @@
 					],
 					"statement.loop.for_each.value, literal.character": [
 						"statement.loop.for_each.value takes no literal.character"
+					],
+					"statement.loop.for_each.value, literal.null": [
+						"statement.loop.for_each.value takes no literal.null"
 					],
 					"statement.loop.for_each.value, literal.number.float": [
 						"statement.loop.for_each.value takes no literal.number.float"

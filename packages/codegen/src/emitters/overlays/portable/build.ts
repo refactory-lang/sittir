@@ -2025,7 +2025,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const covering = covers.length === 1 ? covers : covers.filter((arm) => !covers.some((other) => modelNode(model, arm.kind)?.aliasStorage === other.kind));
 		const onlyWordsBeside = live.every((arm) => arm === covering[0] || arm.text !== undefined);
 		const shown = live.find((arm) => live.some((other) => shows(other, arm)) && live.every((other) => other === arm || other.text !== undefined || shows(other, arm)));
-		const rooted = covering.length === 1 && (unpicked.size > 0 || onlyWordsBeside) ? covering[0] : shown;
+		const rooted = covering.length === 1 && (unpicked.has(covering[0]!) || onlyWordsBeside) ? covering[0] : shown;
 		if (rooted !== undefined && live.every((arm) => holders.has(arm))) {
 			holders.delete(rooted);
 			unpicked.clear();

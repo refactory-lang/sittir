@@ -986,7 +986,7 @@ type KeySetter<G, K, Result> = K extends keyof SlotHintsOf<G>
 	? SlotRest<G, K> extends true
 		? SlotInput<G, K> extends infer Rest extends readonly unknown[]
 			? Admit<WidenElements<Rest, PlacedItemAt<G, K>>> extends infer Admitted extends readonly unknown[]
-				? AdmitsEach<Admitted, Result, SetterWordsAt<G, K>>
+				? AdmitsEach<Admitted, Result, SetterWordsAt<G, K>> & AdmitsList<ListItems<Admitted>, Result, SetterWordsAt<G, K>>
 				: never
 			: never
 		: SlotOptional<G, K> extends true

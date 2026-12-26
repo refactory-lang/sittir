@@ -3,16 +3,16 @@
   "argument": 1,
   "arguments": 1,
   "arguments_elements": 1,
-  "block": 1,
+  "block": 2,
   "call_expression": 1,
   "closure_expression_block": 1,
-  "closure_expression_expr": 6,
-  "closure_parameters": 7,
+  "closure_expression_expr": 7,
+  "closure_parameters": 8,
   "expression_statement": 4,
   "expression_statement_terminated": 2,
-  "function_item": 1,
+  "function_item": 2,
   "if_expression": 2,
   "let_condition": 2,
-  "let_declaration": 3,
-  "source_file": 6
+  "let_declaration": 4,
+  "source_file": 7
 }

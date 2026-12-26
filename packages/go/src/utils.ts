@@ -46,7 +46,9 @@ export const triviaFacts = Object.freeze({
 		[295, ['_elements']],
 		[298, ['_elements']]
 	]),
-	namedUnits: new Set<number>([7, 89, 149, 189, 200, 246, 247, 248, 249, 279]),
+	namedUnits: new Set<number>([
+		7, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 89, 149, 189, 200, 246, 247, 248, 249, 279
+	]),
 	whitespace: Object.freeze({
 		run: /^(?:(?:(?:[\x09-\x0D\x20]))+)$/u,
 		kindIdByText: Object.freeze({ '': 136, ' ': 137, '\t': 138, '\n': 139, '\n\n': 140, '\n\n\n': 141 })

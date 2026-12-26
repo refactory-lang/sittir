@@ -53585,7 +53585,7 @@
 			]
 		},
 		"declaration.parameter": {
-			"root": true,
+			"root": false,
 			"arms": [
 				{
 					"kind": 457,
@@ -54025,6 +54025,20 @@
 								"type"
 							]
 						}
+					],
+					"holders": [
+						[
+							371,
+							"items"
+						],
+						[
+							376,
+							"content"
+						],
+						[
+							448,
+							"content"
+						]
 					],
 					"valueless": true
 				},

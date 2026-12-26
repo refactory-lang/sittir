@@ -2279,7 +2279,7 @@ type _I20 =
 	| Text<RustMap, 'type.primitive.string'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>,
-			declaration_parameter$Slots
+			declaration_parameter$234$Slots
 	  >
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>,
@@ -2287,7 +2287,7 @@ type _I20 =
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.parameter', 'parameter', 'attributed_parameter' | 'parameter'>,
-			declaration_parameter$Slots
+			declaration_parameter$234$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.parameter', 'parameter', 'attributed_parameter' | 'parameter'>,
@@ -6526,7 +6526,7 @@ type _I50 =
 	| string
 	| ArmInput<
 			PathInput<RustMap, 'declaration.parameter', never, 'closure_parameter' | 'parameter'>,
-			declaration_parameter$Slots
+			declaration_parameter$234$Slots
 	  >
 	| ArmInput<
 			PathInput<RustMap, 'declaration.parameter', never, 'closure_parameter' | 'parameter'>,
@@ -7798,7 +7798,7 @@ type _I74 =
 	| Text<RustMap, 'type.primitive.string'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.parameter', 'attributed_parameter$448' | 'parameter'>,
-			declaration_parameter$Slots
+			declaration_parameter$234$Slots
 	  >
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.parameter', 'attributed_parameter$448' | 'parameter'>,
@@ -7806,7 +7806,7 @@ type _I74 =
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.parameter', 'parameter', 'attributed_parameter$448' | 'parameter'>,
-			declaration_parameter$Slots
+			declaration_parameter$234$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.parameter', 'parameter', 'attributed_parameter$448' | 'parameter'>,
@@ -8652,7 +8652,7 @@ type declaration_module_public_restricted$Slots = {
 		| declaration_module_public_restricted$396_path$Item;
 	readonly statements: declaration_module_public_restricted$396_statements$item$Item;
 };
-type declaration_parameter$Slots = {
+type declaration_parameter$234$Slots = {
 	readonly attributes: declaration_parameter$234_attributes$Item | declaration_parameter$234_attributes$1$Item;
 	readonly name: declaration_parameter$234_name$Item;
 	readonly type: declaration_parameter$234_type$Item;
@@ -178759,15 +178759,6 @@ const declaration_module_public_restricted = (
 		{ absent: [], required: ['name', 'path', 'statements'] }
 	]);
 };
-const declaration_parameter = (
-	input: ArmInput<PathInput<RustMap, 'declaration.parameter'>, declaration_parameter$Slots>
-): ReturnType<typeof b.parameter> => {
-	refuseOtherPath('declaration.parameter', input);
-	if (spelledValueIs(input.name, 'self', false))
-		throw new Error('portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot');
-	if (input.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
-	return declaration_parameter$234(input);
-};
 const declaration_parameter_receiver = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.receiverParameterDeclaration> | ReturnType<typeof b.selfParameter> => {
@@ -180770,10 +180761,7 @@ export const portableBuild = {
 				restricted: declaration_module_public_restricted
 			})
 		}),
-		parameter: Object.assign(declaration_parameter, {
-			receiver: declaration_parameter_receiver,
-			variadic: declaration_parameter_variadic
-		}),
+		parameter: { receiver: declaration_parameter_receiver, variadic: declaration_parameter_variadic },
 		type: {
 			enum: Object.assign(declaration_type_enum, {
 				private: declaration_type_enum_private,

@@ -10,16 +10,16 @@ import type { AnyUntypedNode, TriviaFacts } from '@sittir/types';
 import { createEngine } from '@sittir/common';
 import { isCoordinate, isEmptyNode, storesNothingIn } from '@sittir/common/utils';
 import { languageByName } from '../src/languages.ts';
-import { loadCorpusEntries, loadKindIdFromName, loadLanguageForGrammar, loadNodeModel, loadSlotAccessorOf, walkWrappedTree } from '../src/validate/common.ts';
+import { loadCorpusEntries, loadKindIdFromName, loadLanguageForGrammar, loadNodeModel, loadSlotAccessorOf, readNodeModelFile, walkWrappedTree } from '../src/validate/common.ts';
 
-const NATIVE_COUNTS_ANYWHERE =
-	'the tree counts a named child anywhere in the node, here a capture after the closing paren, where the inner gap holds nothing';
+const nativeCountsAnywhere = (child: string): string => `the tree counts a named child anywhere in the node, here ${child}, where the inner gap holds nothing`;
 
 const KNOWN: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-	scm: { 'Missing keyword: missing_node': NATIVE_COUNTS_ANYWHERE }
+	go: { 'Switch statements: expression_switch_statement': nativeCountsAnywhere('the value before the opening brace') },
+	scm: { 'Missing keyword: missing_node': nativeCountsAnywhere('a capture after the closing paren') }
 };
 
-describe.each(['python', 'rust', 'scm', 'typescript'])('%s: inner-gap emptiness agrees with the parsed rule', (grammar) => {
+describe.each(['go', 'java', 'python', 'rust', 'scm', 'typescript'])('%s: inner-gap emptiness agrees with the parsed rule', (grammar) => {
 	it('gives every parsed node of an inner kind in the corpus the answer its tree gives', async () => {
 		const language = await languageByName(grammar);
 		using engine = await createEngine(language, { nodeStorage: 'object' });
@@ -54,13 +54,25 @@ describe('regex: no kind has an inner side', () => {
 	});
 });
 
-describe.each(['python', 'regex', 'rust', 'scm', 'typescript'])('%s: the named units are the units the parser names', (grammar) => {
-	it('holds exactly the unit kind ids the parser marks named and visible', async () => {
+interface EnumNode {
+	readonly kind: string;
+	readonly modelType?: string;
+	readonly members?: readonly { readonly kind: string }[];
+}
+
+const enumNodes = (grammar: string): readonly EnumNode[] => {
+	const { nodes } = JSON.parse(readNodeModelFile(grammar)!) as { readonly nodes: readonly EnumNode[] | Readonly<Record<string, EnumNode>> };
+	return Object.values(nodes).filter(({ modelType }) => modelType === 'enum');
+};
+
+describe.each(['go', 'java', 'python', 'regex', 'rust', 'scm', 'typescript'])('%s: the named units stand for the nodes the parser names', (grammar) => {
+	it('holds exactly the unit kind ids the parser marks named and visible, and the members of the enum kinds it marks so', async () => {
 		const { language } = await loadLanguageForGrammar(grammar);
 		const { hooks } = (await import(`@sittir/${grammar}/api`)) as { hooks: { trivia: TriviaFacts } };
 		const kindId = await loadKindIdFromName(grammar);
-		const units = [...(await loadNodeModel(grammar)).unitKinds].map(kindId);
-		const parserNamed = units.filter((id) => language.nodeTypeIsNamed(id) && language.nodeTypeIsVisible(id)).sort((a, b) => a - b);
-		expect([...hooks.trivia.namedUnits].sort((a, b) => a - b)).toEqual(parserNamed);
+		const isNamed = (id: number): boolean => language.nodeTypeIsNamed(id) && language.nodeTypeIsVisible(id);
+		const units = [...(await loadNodeModel(grammar)).unitKinds].map(kindId).filter(isNamed);
+		const members = enumNodes(grammar).flatMap((node) => (isNamed(kindId(node.kind)) ? (node.members ?? []).map((member) => kindId(member.kind)) : []));
+		expect([...hooks.trivia.namedUnits].sort((a, b) => a - b)).toEqual([...new Set([...units, ...members])].sort((a, b) => a - b));
 	});
 });
