@@ -1126,24 +1126,30 @@ export interface IsGuards {
 	};
 }
 
-const _supertype_inlineFlagsGroup_ids = new Set<number>([84, 85, 86]);
-const _supertype_layout_ids = new Set<number>([47, 48, 49, 50]);
-const _members = new Map<number, ReadonlySet<number>>([[TSKindId.InlineFlagsGroup, _supertype_inlineFlagsGroup_ids]]);
-const _single = new Map<number, ReadonlySet<number>>();
-function _kinds(kind: number): ReadonlySet<number> {
-	const members = _members.get(kind);
-	if (members !== undefined) return members;
-	let single = _single.get(kind);
-	if (single === undefined) _single.set(kind, (single = new Set([kind])));
-	return single;
+function _holds_inlineFlagsGroup(kind: number): boolean {
+	return kind >= 84 && kind <= 86;
+}
+
+function _holds_layout(kind: number): boolean {
+	return kind >= 47 && kind <= 50;
 }
 
 export function isMember(kind: number, type: number): boolean {
-	return _kinds(kind).has(type);
+	switch (kind) {
+		case TSKindId.InlineFlagsGroup:
+			return _holds_inlineFlagsGroup(type);
+		default:
+			return kind === type;
+	}
 }
 
 export function membersOf(kind: number): readonly number[] {
-	return [..._kinds(kind)];
+	switch (kind) {
+		case TSKindId.InlineFlagsGroup:
+			return [84, 85, 86];
+		default:
+			return [kind];
+	}
 }
 
 function _vg<G extends object>(guard: G, variants: object): G {
@@ -1173,18 +1179,16 @@ function _at<G extends object>(
 
 // Runtime: every guard holds through the one kind test it is built with; an engine's `ofType` reads the same test.
 export function guardsWith(test: KindTest): IsGuards {
-	const _g = (id: number) => {
-		const kinds = _kinds(id);
-		return (v: unknown): boolean => typeof v !== 'number' && test(v, kinds);
-	};
-	const _mg = (kind: number) => {
-		const kinds = _kinds(kind);
-		return (v: unknown): boolean => test(v, kinds);
-	};
-	const _sg =
-		(kinds: ReadonlySet<number>) =>
+	const _ng =
+		(holds: (kind: number) => boolean) =>
 		(v: unknown): boolean =>
-			test(v, kinds);
+			typeof v !== 'number' && test(v, holds);
+	const _sg =
+		(holds: (kind: number) => boolean) =>
+		(v: unknown): boolean =>
+			test(v, holds);
+	const _g = (id: number) => _ng((kind: number): boolean => kind === id);
+	const _mg = (id: number) => _sg((kind: number): boolean => kind === id);
 	const _kind_InlineFlagsGroupEnable_guard = _g(TSKindId.InlineFlagsGroupEnable);
 	const _kind_InlineFlagsGroupToggle_guard = _g(TSKindId.InlineFlagsGroupToggle);
 	const _kind_InlineFlagsGroupDisable_guard = _g(TSKindId.InlineFlagsGroupDisable);
@@ -1300,7 +1304,7 @@ export function guardsWith(test: KindTest): IsGuards {
 			_kind_UnicodePropertyValueExpressionGroup_guard
 		)
 	});
-	const _supertype_inlineFlagsGroup_guard = _vg(_mg(65), {
+	const _supertype_inlineFlagsGroup_guard = _vg(_sg(_holds_inlineFlagsGroup), {
 		enable: _kind_InlineFlagsGroupEnable_guard,
 		toggle: _kind_InlineFlagsGroupToggle_guard,
 		disable: _kind_InlineFlagsGroupDisable_guard
@@ -1339,9 +1343,9 @@ export function guardsWith(test: KindTest): IsGuards {
 				readonly $type: number;
 			},
 			k: number
-		): boolean => typeof v !== 'number' && test(v, _kinds(k)),
+		): boolean => typeof v !== 'number' && test(v, (type: number): boolean => isMember(k, type)),
 		inlineFlagsGroup: _supertype_inlineFlagsGroup_guard,
-		layout: _sg(_supertype_layout_ids),
+		layout: _sg(_holds_layout),
 		anyCharacter: _kind_AnyCharacter_guard,
 		startAssertion: _kind_StartAssertion_guard,
 		endAssertion: _kind_EndAssertion_guard,

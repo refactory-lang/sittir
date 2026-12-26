@@ -1,0 +1,25 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
+import type { KindMembership } from '@sittir/types';
+
+const ERROR_KIND = 0xffff;
+
+describe.each(allGrammars())('the kind guards of %s', (grammar) => {
+	const file = join(grammarPackageDir(grammar), 'src/is.ts');
+
+	it('search no set and no map', () => {
+		expect(readFileSync(file, 'utf8').match(/new (?:Set|Map)\b.*/g)).toBeNull();
+	});
+
+	it('hold for exactly the kinds they list', async () => {
+		const { isMember, membersOf } = (await import(file)) as KindMembership;
+		const { TSKindId } = (await import(join(grammarPackageDir(grammar), 'src/kinds.ts'))) as { TSKindId: Readonly<Record<string, string | number>> };
+		const ids = Array.from({ length: Math.max(...Object.values(TSKindId).filter((id): id is number => typeof id === 'number' && id !== ERROR_KIND)) + 50 }, (_, id) => id);
+		const lists = ids.map((kind) => [kind, membersOf(kind)] as const);
+
+		expect(lists.filter(([, members]) => members.length > 1)).not.toEqual([]);
+		expect(lists.flatMap(([kind, members]) => ids.filter((type) => isMember(kind, type) !== members.includes(type)).map((type) => [kind, type]))).toEqual([]);
+	});
+});

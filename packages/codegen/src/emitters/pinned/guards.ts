@@ -4,6 +4,7 @@ import type {
 	GuardEntryInput,
 	GuardMemberTypeInput,
 	GuardValueInput,
+	IdSetInput,
 	IsEmitInput,
 	KindRefInput,
 	MemberRowInput,
@@ -15,10 +16,24 @@ import type { EmitBuilt } from './index.ts';
 
 type AsType = Extract<Parameters<B['asExpression']>[0], { readonly expression: unknown }>['type'];
 
+type IdRun = readonly [first: number, last: number];
+
+const UNSPLIT_RUNS = 3;
+
+function runsOf(ids: readonly number[]): readonly IdRun[] {
+	const runs: [number, number][] = [];
+	for (const id of [...new Set(ids)].sort((left, right) => left - right)) {
+		const open = runs.at(-1);
+		if (open !== undefined && open[1] === id - 1) open[1] = id;
+		else runs.push([id, id]);
+	}
+	return runs;
+}
+
 export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
 	const kit = codeKit(t, kinds);
-	const { id, dot, call, str, num, block, ret, header, specifier, typeSpecifier, imported, values, types, typeRef, union, shaped, binary, paren, constant, freeze, when, objectOf: objectLiteral } = kit;
+	const { id, dot, call, str, num, block, ret, header, specifier, typeSpecifier, imported, values, types, typeRef, union, shaped, binary, ternary, paren, constant, freeze, switched, objectOf: objectLiteral } = kit;
 
 	const refExpr = (ref: KindRefInput) => ('id' in ref ? num(ref.id) : dot(id('TSKindId'), ref.member));
 	const refType = (ref: KindRefInput) => ('id' in ref ? t.literalType(num(ref.id)) : t.qualifiedIdentifier({ qualifier: 'TSKindId', name: ref.member }));
@@ -81,27 +96,19 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: Pinn
 	};
 	const fn = (name: string, params: Built<B['formalParameters']>, returns: Annotated, statements: readonly Statement[], typeParameters?: Built<B['typeParameters']>) =>
 		t.functionDeclaration({ name, ...(typeParameters === undefined ? {} : { typeParameters }), parameters: params, returnType: t.typeAnnotation(returns), body: block(...statements) });
-	const newSet = (...items: Expression[]) => t.newExpression({ callee: 'Set', typeArguments: t.typeArguments(kinds.NumberKeyword), arguments: t.arguments(t.array(...items)) });
-	const setOfIds = (ids: readonly number[]) => newSet(...ids.map(num));
-	const readonlyNumbers = typeRef('ReadonlySet', 'number');
-	const mapOfNumbers = (rows?: readonly (readonly [Expression, Expression])[]) =>
-		t.newExpression({
-			callee: 'Map',
-			typeArguments: t.typeArguments(kinds.NumberKeyword, readonlyNumbers),
-			arguments: rows === undefined ? t.arguments() : t.arguments(t.array(...rows.map(([key, value]) => t.array(key, value))))
-		});
+	const unknown = kinds.UnknownKeyword;
+	const boolean = kinds.BooleanKeyword;
+	const holdsType = t.functionType({ parameters: parameters(parameter('kind', 'number')), returnType: boolean });
 	const valueOf = (value: GuardValueInput): Expression => {
 		switch (value.form) {
 			case 'name':
 				return id(value.name);
 			case 'kind':
 				return call(id(`_${value.test}`), refExpr(value.ref));
-			case 'id':
-				return call(id('_mg'), num(value.id));
-			case 'set':
-				return call(id('_sg'), id(value.set));
+			case 'members':
+				return call(id(value.nodesOnly === true ? '_ng' : '_sg'), id(value.holds));
 			case 'empty':
-				return call(id('_sg'), t.newExpression({ callee: 'Set', typeArguments: t.typeArguments(kinds.NumberKeyword), arguments: t.arguments() }));
+				return call(id('_sg'), t.arrowFunction.callSignature({ parameters: parameters(), returnType: t.typeAnnotation(boolean), body: t.false }));
 			case 'tree':
 				return call(id('_vg'), valueOf(value.base), objectLiteral(value.members.map(({ name, value: member }) => t.pair({ key: key(name), value: valueOf(member) }))));
 			case 'seat':
@@ -117,34 +124,39 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: Pinn
 	const key = (name: string) => (/^\d+$/.test(name) ? num(Number(name)) : kit.key(name));
 	const declared = (list: readonly GuardConstInput[]) => list.map(({ name, value }) => constant(name, valueOf(value)));
 	const tableOf = (list: readonly { readonly key: string; readonly value: GuardValueInput }[]) => list.map((entry) => t.pair({ key: key(entry.key), value: valueOf(entry.value) }));
-	const unknown = kinds.UnknownKeyword;
-	const boolean = kinds.BooleanKeyword;
 	const asUnknown = (value: Expression, type: AsType) =>
 		t.asExpression({ expression: t.asExpression({ expression: value, type: unknown }), type });
 	const predicateType = t.functionType({ parameters: parameters(parameter('v', unknown)), returnType: boolean });
 	const checker = (expression: Expression) => t.arrowFunction.callSignature({ parameters: parameters(parameter('v', unknown)), returnType: t.typeAnnotation(boolean), body: expression });
 	const notNumber = binary(t.unaryExpression({ operator: 'typeof', argument: id('v') }), '!==', str('number'));
-	const testing = (kinds: Expression) => call(id('test'), id('v'), kinds);
-	const cached = (name: string, parameterName: string, tested: Expression) =>
-		constant(name, t.arrowFunction.callSignature({ parameters: parameters(parameter(parameterName, 'number')), body: block(constant('kinds', call(id('_kinds'), id(parameterName))), ret(checker(tested))) }));
-	const setGuard = constant(
-		'_sg',
-		t.arrowFunction.callSignature({ parameters: parameters(parameter('kinds', readonlyNumbers)), body: checker(testing(id('kinds'))) })
-	);
+	const testing = (holds: Expression) => call(id('test'), id('v'), holds);
+	const holding = (name: string, tested: Expression) =>
+		constant(name, t.arrowFunction.callSignature({ parameters: parameters(parameter('holds', holdsType)), body: checker(tested) }));
+	const only = (name: string, over: string) =>
+		constant(
+			name,
+			t.arrowFunction.callSignature({
+				parameters: parameters(parameter('id', 'number')),
+				body: call(id(over), t.arrowFunction.callSignature({ parameters: parameters(parameter('kind', 'number')), returnType: t.typeAnnotation(boolean), body: binary(id('kind'), '===', id('id')) }))
+			})
+		);
 	const undefinedId = id('undefined');
-	const lookup = constant('members', call(dot(id('_members'), 'get'), id('kind')));
-	const kindsFn = fn('_kinds', parameters(parameter('kind', 'number')), readonlyNumbers, [
-		lookup,
-		when(binary(id('members'), '!==', undefinedId), ret(id('members'))),
-		t.lexicalDeclaration({ kind: 'let', declarators: [t.variableDeclaratorPlain({ name: 'single', value: call(dot(id('_single'), 'get'), id('kind')) })] }),
-		when(
-			binary(id('single'), '===', undefinedId),
-			t.expressionStatement(call(dot(id('_single'), 'set'), id('kind'), paren(t.assignmentExpression({ left: id('single'), right: t.newExpression({ callee: 'Set', arguments: t.arguments(t.array(id('kind'))) }) }))))
-		),
-		ret(id('single'))
-	]);
-	const isMember = exported(fn('isMember', parameters(parameter('kind', 'number'), parameter('type', 'number')), boolean, [ret(call(dot(call(id('_kinds'), id('kind')), 'has'), id('type')))]));
-	const membersOf = exported(fn('membersOf', parameters(parameter('kind', 'number')), t.readonlyType(t.arrayType(kinds.NumberKeyword)), [ret(t.array(t.spreadElement(call(id('_kinds'), id('kind')))))]));
+	const numbers = t.readonlyType(t.arrayType(kinds.NumberKeyword));
+	const inRun = ([first, last]: IdRun): Expression => {
+		if (first === last) return binary(id('kind'), '===', num(first));
+		if (last === first + 1) return binary(inRun([first, first]), '||', inRun([last, last]));
+		return binary(binary(id('kind'), '>=', num(first)), '&&', binary(id('kind'), '<=', num(last)));
+	};
+	const inRuns = (runs: readonly IdRun[]): Expression => {
+		if (runs.length <= UNSPLIT_RUNS) return runs.map(inRun).reduce((left, right) => binary(left, '||', right));
+		const middle = runs.length >> 1;
+		return ternary(binary(id('kind'), '<', num(runs[middle]![0])), inRuns(runs.slice(0, middle)), inRuns(runs.slice(middle)));
+	};
+	const holdsFn = ({ name, ids }: IdSetInput) => fn(name, parameters(parameter('kind', 'number')), boolean, [ret(inRuns(runsOf(ids)))]);
+	const byKind = (answer: (row: MemberRowInput) => Expression, otherwise: Expression): readonly Statement[] =>
+		input.memberRows.length === 0 ? [ret(otherwise)] : [switched('kind', input.memberRows.map((row) => [[row.key], ret(answer(row))] as const), refExpr, otherwise)];
+	const isMember = exported(fn('isMember', parameters(parameter('kind', 'number'), parameter('type', 'number')), boolean, byKind((row) => call(id(row.holds), id('type')), binary(id('kind'), '===', id('type')))));
+	const membersOf = exported(fn('membersOf', parameters(parameter('kind', 'number')), numbers, byKind((row) => t.array(...row.ids.map(num)), t.array(id('kind')))));
 	const generic = (name: string, constraint: Parameters<typeof t.constraint.extends>[0]) => t.typeParameters(t.typeParameter({ name, constraint: t.constraint.extends(constraint) }));
 	const variantFn = fn(
 		'_vg',
@@ -222,9 +234,10 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: Pinn
 		generic('G', 'object')
 	);
 	const bodyOf = [
-		cached('_g', 'id', binary(notNumber, '&&', testing(id('kinds')))),
-		cached('_mg', 'kind', testing(id('kinds'))),
-		setGuard,
+		holding('_ng', binary(notNumber, '&&', testing(id('holds')))),
+		holding('_sg', testing(id('holds'))),
+		only('_g', '_ng'),
+		only('_mg', '_sg'),
 		...declared(input.kindConsts),
 		...declared(input.formConsts),
 		...declared(input.supertypeConsts),
@@ -238,7 +251,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: Pinn
 							value: t.arrowFunction.callSignature({
 								parameters: parameters(parameter('v', tagged), parameter('k', 'number')),
 								returnType: t.typeAnnotation(boolean),
-								body: binary(notNumber, '&&', testing(call(id('_kinds'), id('k'))))
+								body: binary(notNumber, '&&', testing(t.arrowFunction.callSignature({ parameters: parameters(parameter('type', 'number')), returnType: t.typeAnnotation(boolean), body: call(id('isMember'), id('k'), id('type')) })))
 							})
 						}),
 						...tableOf(input.otherTable)
@@ -266,10 +279,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: Pinn
 			...otherImports,
 			interfaceOf('KindMembers', input.memberRows.map(rowOf)).$trivia.leading(note('KindMembers: each supertype and enum kind, mapped to the kind ids it holds for.'), '\n'),
 			interfaceOf('IsGuards', entries).$trivia.leading(note('IsGuards: per-kind + supertype type-narrowing guards.'), '\n'),
-			...input.idSets.map(({ name, ids }) => constant(name, setOfIds(ids))),
-			constant('_members', mapOfNumbers(input.memberRows.map((row) => [refExpr(row.key), row.set.form === 'name' ? id(row.set.name) : setOfIds(row.set.ids)] as const))),
-			constant('_single', mapOfNumbers()),
-			kindsFn,
+			...input.idSets.map(holdsFn),
 			isMember,
 			membersOf,
 			...(input.varied ? [variantFn] : []),

@@ -6768,131 +6768,493 @@ export interface IsGuards {
 	): v is NarrowTo<T, TSKindId.ThisType>;
 }
 
-const _supertype_exportStatement_ids = new Set<number>([429, 430, 417, 418]);
-const _supertype_declaration_ids = new Set<number>([
-	247, 249, 244, 206, 205, 207, 300, 309, 310, 311, 320, 317, 315, 475, 476, 308
-]);
-const _supertype_importSpecifier_ids = new Set<number>([414, 415]);
-const _supertype_statement_ids = new Set<number>([
-	429, 430, 417, 418, 196, 222, 204, 247, 249, 244, 206, 205, 207, 300, 309, 310, 311, 320, 317, 315, 475, 476, 308,
-	209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226
-]);
-const _supertype_variableDeclarator_ids = new Set<number>([436, 437]);
-const _supertype_expression_ids = new Set<number>([
-	302, 303, 304, 301, 258, 257, 232, 112, 1, 277, 278, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 422,
-	423, 272, 274, 279, 280, 281, 236, 240, 246, 248, 243, 438, 439, 419, 420, 421, 297, 260, 262, 256, 268, 404, 403,
-	266, 424, 425, 255, 235, 250
-]);
-const _supertype_primaryExpression_ids = new Set<number>([
-	258, 257, 232, 112, 1, 277, 278, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 422, 423, 272, 274, 279,
-	280, 281, 236, 240, 246, 248, 243, 438, 439, 419, 420, 421, 297
-]);
-const _supertype_callExpression_ids = new Set<number>([419, 420, 421]);
-const _supertype_binaryExpression_ids = new Set<number>([404, 403]);
-const _supertype_updateExpression_ids = new Set<number>([424, 425]);
-const _supertype_string_ids = new Set<number>([422, 423]);
-const _supertype_comment_ids = new Set<number>([129, 130]);
-const _supertype_number_ids = new Set<number>([131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142]);
-const _supertype_metaProperty_ids = new Set<number>([438, 439]);
-const _supertype_pattern_ids = new Set<number>([259, 289]);
-const _supertype_methodDefinition_ids = new Set<number>([469, 470, 471]);
-const _supertype_publicFieldDefinition_ids = new Set<number>([480, 481, 482]);
-const _supertype_methodSignature_ids = new Set<number>([472, 473, 474]);
-const _supertype_abstractMethodSignature_ids = new Set<number>([477, 478, 479]);
-const _supertype_importAlias_ids = new Set<number>([475, 476]);
-const _supertype_type_ids = new Set<number>([
-	446, 448, 242, 529, 352, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 341, 355, 364, 365, 347, 348, 350, 349, 338,
-	12, 396, 391, 366, 339, 340, 369, 335
-]);
-const _supertype_primaryType_ids = new Set<number>([
-	242, 529, 352, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 341, 355, 364, 365, 347, 348, 350, 349, 338, 12, 396, 391
-]);
-const _supertype_unionType_ids = new Set<number>([446]);
-const _supertype_intersectionType_ids = new Set<number>([448]);
-const _supertype_classBodyMember_ids = new Set<number>([407, 408, 287, 409, 406]);
-const _supertype_enumBodyElement_ids = new Set<number>([374, 319]);
-const _supertype_forInitializer_ids = new Set<number>([443, 444, 445]);
-const _supertype_forDeclaration_ids = new Set<number>([440, 441, 442]);
-const _supertype_numberBigint_ids = new Set<number>([139, 140, 141, 142]);
-const _supertype_exportStatementDefault_ids = new Set<number>([429, 430]);
-const _supertype_456_ids = new Set<number>([
-	222, 204, 247, 249, 244, 206, 205, 300, 309, 310, 311, 320, 317, 315, 308, 209, 211, 212, 213, 214, 216, 217, 218,
-	219, 220, 221, 223, 224, 225, 226
-]);
-const _supertype_457_ids = new Set<number>([247, 249, 244, 206, 205, 300, 309, 310, 311, 320, 317, 315, 308]);
-const _supertype_458_ids = new Set<number>([247, 249, 244, 206, 205, 300, 309, 310, 311, 320, 317, 315, 475, 476, 308]);
-const _supertype_459_ids = new Set<number>([247, 249, 244, 206, 205, 300, 309, 310, 311, 320, 317, 315, 475, 476]);
-const _supertype_460_ids = new Set<number>([247, 249, 244, 300, 309, 315]);
-const _supertype_461_ids = new Set<number>([
-	222, 204, 247, 249, 244, 205, 300, 309, 317, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226
-]);
-const _supertype_462_ids = new Set<number>([
-	222, 204, 247, 249, 244, 205, 300, 309, 317, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 226
-]);
-const _supertype_463_ids = new Set<number>([247, 249, 244, 205, 300, 309, 317]);
-const _supertype_464_ids = new Set<number>([
-	222, 204, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226
-]);
-const _supertype_layout_ids = new Set<number>([178, 179, 180, 181, 182, 183, 184, 185]);
-const _supertype_491_ids = new Set<number>([469, 489, 470, 471]);
-const _members = new Map<number, ReadonlySet<number>>([
-	[TSKindId.ExportStatement, _supertype_exportStatement_ids],
-	[TSKindId.Declaration, _supertype_declaration_ids],
-	[TSKindId.ImportSpecifier, _supertype_importSpecifier_ids],
-	[TSKindId.Statement, _supertype_statement_ids],
-	[TSKindId.VariableDeclarator, _supertype_variableDeclarator_ids],
-	[TSKindId.Expression, _supertype_expression_ids],
-	[TSKindId.PrimaryExpression, _supertype_primaryExpression_ids],
-	[TSKindId.CallExpression, _supertype_callExpression_ids],
-	[TSKindId.BinaryExpression, _supertype_binaryExpression_ids],
-	[TSKindId.UpdateExpression, _supertype_updateExpression_ids],
-	[TSKindId.String, _supertype_string_ids],
-	[TSKindId.Number, _supertype_number_ids],
-	[TSKindId.MetaProperty, _supertype_metaProperty_ids],
-	[TSKindId.Pattern, _supertype_pattern_ids],
-	[TSKindId.MethodDefinition, _supertype_methodDefinition_ids],
-	[TSKindId.PublicFieldDefinition, _supertype_publicFieldDefinition_ids],
-	[TSKindId.MethodSignature, _supertype_methodSignature_ids],
-	[TSKindId.AbstractMethodSignature, _supertype_abstractMethodSignature_ids],
-	[TSKindId.ImportAlias, _supertype_importAlias_ids],
-	[TSKindId.Type, _supertype_type_ids],
-	[TSKindId.PrimaryType, _supertype_primaryType_ids],
-	[TSKindId.UnionType, _supertype_unionType_ids],
-	[TSKindId.IntersectionType, _supertype_intersectionType_ids],
-	[TSKindId.ClassBodyMember, _supertype_classBodyMember_ids],
-	[TSKindId.EnumBodyElement, _supertype_enumBodyElement_ids],
-	[TSKindId.ForInitializer, _supertype_forInitializer_ids],
-	[TSKindId.ForDeclaration, _supertype_forDeclaration_ids],
-	[TSKindId.NumberBigint, _supertype_numberBigint_ids],
-	[TSKindId.ExportStatementDefault, _supertype_exportStatementDefault_ids],
-	[456, _supertype_456_ids],
-	[457, _supertype_457_ids],
-	[458, _supertype_458_ids],
-	[459, _supertype_459_ids],
-	[460, _supertype_460_ids],
-	[461, _supertype_461_ids],
-	[462, _supertype_462_ids],
-	[463, _supertype_463_ids],
-	[464, _supertype_464_ids],
-	[491, _supertype_491_ids],
-	[TSKindId.AccessibilityModifier, new Set<number>([52, 53, 54])],
-	[TSKindId.PredefinedType, new Set<number>([58, 59, 60, 61, 62, 123, 39, 124, 125, 63])]
-]);
-const _single = new Map<number, ReadonlySet<number>>();
-function _kinds(kind: number): ReadonlySet<number> {
-	const members = _members.get(kind);
-	if (members !== undefined) return members;
-	let single = _single.get(kind);
-	if (single === undefined) _single.set(kind, (single = new Set([kind])));
-	return single;
+function _holds_exportStatement(kind: number): boolean {
+	return kind === 417 || kind === 418 || kind === 429 || kind === 430;
+}
+
+function _holds_declaration(kind: number): boolean {
+	return kind < 308
+		? kind < 247
+			? (kind >= 205 && kind <= 207) || kind === 244
+			: kind === 247 || kind === 249 || kind === 300
+		: kind < 317
+			? (kind >= 308 && kind <= 311) || kind === 315
+			: kind === 317 || kind === 320 || kind === 475 || kind === 476;
+}
+
+function _holds_importSpecifier(kind: number): boolean {
+	return kind === 414 || kind === 415;
+}
+
+function _holds_statement(kind: number): boolean {
+	return kind < 300
+		? kind < 216
+			? kind < 209
+				? kind === 196 || (kind >= 204 && kind <= 207)
+				: kind === 209 || (kind >= 211 && kind <= 214)
+			: kind < 247
+				? (kind >= 216 && kind <= 226) || kind === 244
+				: kind === 247 || kind === 249
+		: kind < 320
+			? kind < 315
+				? kind === 300 || (kind >= 308 && kind <= 311)
+				: kind === 315 || kind === 317
+			: kind < 429
+				? kind === 320 || kind === 417 || kind === 418
+				: kind === 429 || kind === 430 || kind === 475 || kind === 476;
+}
+
+function _holds_variableDeclarator(kind: number): boolean {
+	return kind === 436 || kind === 437;
+}
+
+function _holds_expression(kind: number): boolean {
+	return kind < 260
+		? kind < 240
+			? kind < 131
+				? kind === 1 || kind === 112
+				: (kind >= 131 && kind <= 142) || kind === 232 || kind === 235 || kind === 236
+			: kind < 248
+				? kind === 240 || kind === 243 || kind === 246
+				: kind === 248 || kind === 250 || (kind >= 255 && kind <= 258)
+		: kind < 277
+			? kind < 268
+				? kind === 260 || kind === 262 || kind === 266
+				: kind === 268 || kind === 272 || kind === 274
+			: kind < 403
+				? (kind >= 277 && kind <= 281) || kind === 297 || (kind >= 301 && kind <= 304)
+				: kind === 403 || kind === 404 || (kind >= 419 && kind <= 425) || kind === 438 || kind === 439;
+}
+
+function _holds_primaryExpression(kind: number): boolean {
+	return kind < 248
+		? kind < 236
+			? kind < 131
+				? kind === 1 || kind === 112
+				: (kind >= 131 && kind <= 142) || kind === 232
+			: kind < 243
+				? kind === 236 || kind === 240
+				: kind === 243 || kind === 246
+		: kind < 277
+			? kind < 272
+				? kind === 248 || kind === 257 || kind === 258
+				: kind === 272 || kind === 274
+			: kind < 419
+				? (kind >= 277 && kind <= 281) || kind === 297
+				: (kind >= 419 && kind <= 423) || kind === 438 || kind === 439;
+}
+
+function _holds_callExpression(kind: number): boolean {
+	return kind >= 419 && kind <= 421;
+}
+
+function _holds_binaryExpression(kind: number): boolean {
+	return kind === 403 || kind === 404;
+}
+
+function _holds_updateExpression(kind: number): boolean {
+	return kind === 424 || kind === 425;
+}
+
+function _holds_string(kind: number): boolean {
+	return kind === 422 || kind === 423;
+}
+
+function _holds_comment(kind: number): boolean {
+	return kind === 129 || kind === 130;
+}
+
+function _holds_number(kind: number): boolean {
+	return kind >= 131 && kind <= 142;
+}
+
+function _holds_metaProperty(kind: number): boolean {
+	return kind === 438 || kind === 439;
+}
+
+function _holds_pattern(kind: number): boolean {
+	return kind === 259 || kind === 289;
+}
+
+function _holds_methodDefinition(kind: number): boolean {
+	return kind >= 469 && kind <= 471;
+}
+
+function _holds_publicFieldDefinition(kind: number): boolean {
+	return kind >= 480 && kind <= 482;
+}
+
+function _holds_methodSignature(kind: number): boolean {
+	return kind >= 472 && kind <= 474;
+}
+
+function _holds_abstractMethodSignature(kind: number): boolean {
+	return kind >= 477 && kind <= 479;
+}
+
+function _holds_importAlias(kind: number): boolean {
+	return kind === 475 || kind === 476;
+}
+
+function _holds_type(kind: number): boolean {
+	return kind < 352
+		? kind < 123
+			? kind < 39
+				? kind === 1 || kind === 12
+				: kind === 39 || (kind >= 58 && kind <= 63)
+			: kind < 335
+				? (kind >= 123 && kind <= 125) || kind === 242
+				: kind === 335 || (kind >= 338 && kind <= 341) || (kind >= 347 && kind <= 350)
+		: kind < 391
+			? kind < 364
+				? kind === 352 || kind === 355
+				: (kind >= 364 && kind <= 366) || kind === 369
+			: kind < 446
+				? kind === 391 || kind === 396
+				: kind === 446 || kind === 448 || kind === 529;
+}
+
+function _holds_primaryType(kind: number): boolean {
+	return kind < 341
+		? kind < 58
+			? kind === 1 || kind === 12 || kind === 39
+			: kind < 242
+				? (kind >= 58 && kind <= 63) || (kind >= 123 && kind <= 125)
+				: kind === 242 || kind === 338
+		: kind < 364
+			? kind < 352
+				? kind === 341 || (kind >= 347 && kind <= 350)
+				: kind === 352 || kind === 355
+			: kind < 396
+				? kind === 364 || kind === 365 || kind === 391
+				: kind === 396 || kind === 529;
+}
+
+function _holds_unionType(kind: number): boolean {
+	return kind === 446;
+}
+
+function _holds_intersectionType(kind: number): boolean {
+	return kind === 448;
+}
+
+function _holds_classBodyMember(kind: number): boolean {
+	return kind === 287 || (kind >= 406 && kind <= 409);
+}
+
+function _holds_enumBodyElement(kind: number): boolean {
+	return kind === 319 || kind === 374;
+}
+
+function _holds_forInitializer(kind: number): boolean {
+	return kind >= 443 && kind <= 445;
+}
+
+function _holds_forDeclaration(kind: number): boolean {
+	return kind >= 440 && kind <= 442;
+}
+
+function _holds_numberBigint(kind: number): boolean {
+	return kind >= 139 && kind <= 142;
+}
+
+function _holds_exportStatementDefault(kind: number): boolean {
+	return kind === 429 || kind === 430;
+}
+
+function _holds_456(kind: number): boolean {
+	return kind < 249
+		? kind < 216
+			? (kind >= 204 && kind <= 206) || kind === 209 || (kind >= 211 && kind <= 214)
+			: (kind >= 216 && kind <= 226) || kind === 244 || kind === 247
+		: kind < 315
+			? kind === 249 || kind === 300 || (kind >= 308 && kind <= 311)
+			: kind === 315 || kind === 317 || kind === 320;
+}
+
+function _holds_457(kind: number): boolean {
+	return kind < 300
+		? kind < 247
+			? kind === 205 || kind === 206 || kind === 244
+			: kind === 247 || kind === 249
+		: kind < 315
+			? kind === 300 || (kind >= 308 && kind <= 311)
+			: kind === 315 || kind === 317 || kind === 320;
+}
+
+function _holds_458(kind: number): boolean {
+	return kind < 308
+		? kind < 247
+			? kind === 205 || kind === 206 || kind === 244
+			: kind === 247 || kind === 249 || kind === 300
+		: kind < 317
+			? (kind >= 308 && kind <= 311) || kind === 315
+			: kind === 317 || kind === 320 || kind === 475 || kind === 476;
+}
+
+function _holds_459(kind: number): boolean {
+	return kind < 309
+		? kind < 247
+			? kind === 205 || kind === 206 || kind === 244
+			: kind === 247 || kind === 249 || kind === 300
+		: kind < 317
+			? (kind >= 309 && kind <= 311) || kind === 315
+			: kind === 317 || kind === 320 || kind === 475 || kind === 476;
+}
+
+function _holds_460(kind: number): boolean {
+	return kind < 300 ? kind === 244 || kind === 247 || kind === 249 : kind === 300 || kind === 309 || kind === 315;
+}
+
+function _holds_461(kind: number): boolean {
+	return kind < 247
+		? kind < 211
+			? kind === 204 || kind === 205 || kind === 209
+			: (kind >= 211 && kind <= 214) || (kind >= 216 && kind <= 226) || kind === 244
+		: kind < 300
+			? kind === 247 || kind === 249
+			: kind === 300 || kind === 309 || kind === 317;
+}
+
+function _holds_462(kind: number): boolean {
+	return kind < 244
+		? kind < 211
+			? kind === 204 || kind === 205 || kind === 209
+			: (kind >= 211 && kind <= 214) || (kind >= 216 && kind <= 224) || kind === 226
+		: kind < 300
+			? kind === 244 || kind === 247 || kind === 249
+			: kind === 300 || kind === 309 || kind === 317;
+}
+
+function _holds_463(kind: number): boolean {
+	return kind < 249
+		? kind === 205 || kind === 244 || kind === 247
+		: kind < 309
+			? kind === 249 || kind === 300
+			: kind === 309 || kind === 317;
+}
+
+function _holds_464(kind: number): boolean {
+	return kind < 211 ? kind === 204 || kind === 209 : (kind >= 211 && kind <= 214) || (kind >= 216 && kind <= 226);
+}
+
+function _holds_layout(kind: number): boolean {
+	return kind >= 178 && kind <= 185;
+}
+
+function _holds_491(kind: number): boolean {
+	return (kind >= 469 && kind <= 471) || kind === 489;
+}
+
+function _holds_accessibilityModifier(kind: number): boolean {
+	return kind >= 52 && kind <= 54;
+}
+
+function _holds_predefinedType(kind: number): boolean {
+	return kind === 39 || (kind >= 58 && kind <= 63) || (kind >= 123 && kind <= 125);
 }
 
 export function isMember(kind: number, type: number): boolean {
-	return _kinds(kind).has(type);
+	switch (kind) {
+		case TSKindId.ExportStatement:
+			return _holds_exportStatement(type);
+		case TSKindId.Declaration:
+			return _holds_declaration(type);
+		case TSKindId.ImportSpecifier:
+			return _holds_importSpecifier(type);
+		case TSKindId.Statement:
+			return _holds_statement(type);
+		case TSKindId.VariableDeclarator:
+			return _holds_variableDeclarator(type);
+		case TSKindId.Expression:
+			return _holds_expression(type);
+		case TSKindId.PrimaryExpression:
+			return _holds_primaryExpression(type);
+		case TSKindId.CallExpression:
+			return _holds_callExpression(type);
+		case TSKindId.BinaryExpression:
+			return _holds_binaryExpression(type);
+		case TSKindId.UpdateExpression:
+			return _holds_updateExpression(type);
+		case TSKindId.String:
+			return _holds_string(type);
+		case TSKindId.Number:
+			return _holds_number(type);
+		case TSKindId.MetaProperty:
+			return _holds_metaProperty(type);
+		case TSKindId.Pattern:
+			return _holds_pattern(type);
+		case TSKindId.MethodDefinition:
+			return _holds_methodDefinition(type);
+		case TSKindId.PublicFieldDefinition:
+			return _holds_publicFieldDefinition(type);
+		case TSKindId.MethodSignature:
+			return _holds_methodSignature(type);
+		case TSKindId.AbstractMethodSignature:
+			return _holds_abstractMethodSignature(type);
+		case TSKindId.ImportAlias:
+			return _holds_importAlias(type);
+		case TSKindId.Type:
+			return _holds_type(type);
+		case TSKindId.PrimaryType:
+			return _holds_primaryType(type);
+		case TSKindId.UnionType:
+			return _holds_unionType(type);
+		case TSKindId.IntersectionType:
+			return _holds_intersectionType(type);
+		case TSKindId.ClassBodyMember:
+			return _holds_classBodyMember(type);
+		case TSKindId.EnumBodyElement:
+			return _holds_enumBodyElement(type);
+		case TSKindId.ForInitializer:
+			return _holds_forInitializer(type);
+		case TSKindId.ForDeclaration:
+			return _holds_forDeclaration(type);
+		case TSKindId.NumberBigint:
+			return _holds_numberBigint(type);
+		case TSKindId.ExportStatementDefault:
+			return _holds_exportStatementDefault(type);
+		case 456:
+			return _holds_456(type);
+		case 457:
+			return _holds_457(type);
+		case 458:
+			return _holds_458(type);
+		case 459:
+			return _holds_459(type);
+		case 460:
+			return _holds_460(type);
+		case 461:
+			return _holds_461(type);
+		case 462:
+			return _holds_462(type);
+		case 463:
+			return _holds_463(type);
+		case 464:
+			return _holds_464(type);
+		case 491:
+			return _holds_491(type);
+		case TSKindId.AccessibilityModifier:
+			return _holds_accessibilityModifier(type);
+		case TSKindId.PredefinedType:
+			return _holds_predefinedType(type);
+		default:
+			return kind === type;
+	}
 }
 
 export function membersOf(kind: number): readonly number[] {
-	return [..._kinds(kind)];
+	switch (kind) {
+		case TSKindId.ExportStatement:
+			return [429, 430, 417, 418];
+		case TSKindId.Declaration:
+			return [247, 249, 244, 206, 205, 207, 300, 309, 310, 311, 320, 317, 315, 475, 476, 308];
+		case TSKindId.ImportSpecifier:
+			return [414, 415];
+		case TSKindId.Statement:
+			return [
+				429, 430, 417, 418, 196, 222, 204, 247, 249, 244, 206, 205, 207, 300, 309, 310, 311, 320, 317, 315, 475, 476,
+				308, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226
+			];
+		case TSKindId.VariableDeclarator:
+			return [436, 437];
+		case TSKindId.Expression:
+			return [
+				302, 303, 304, 301, 258, 257, 232, 112, 1, 277, 278, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142,
+				422, 423, 272, 274, 279, 280, 281, 236, 240, 246, 248, 243, 438, 439, 419, 420, 421, 297, 260, 262, 256, 268,
+				404, 403, 266, 424, 425, 255, 235, 250
+			];
+		case TSKindId.PrimaryExpression:
+			return [
+				258, 257, 232, 112, 1, 277, 278, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 422, 423, 272, 274,
+				279, 280, 281, 236, 240, 246, 248, 243, 438, 439, 419, 420, 421, 297
+			];
+		case TSKindId.CallExpression:
+			return [419, 420, 421];
+		case TSKindId.BinaryExpression:
+			return [404, 403];
+		case TSKindId.UpdateExpression:
+			return [424, 425];
+		case TSKindId.String:
+			return [422, 423];
+		case TSKindId.Number:
+			return [131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142];
+		case TSKindId.MetaProperty:
+			return [438, 439];
+		case TSKindId.Pattern:
+			return [259, 289];
+		case TSKindId.MethodDefinition:
+			return [469, 470, 471];
+		case TSKindId.PublicFieldDefinition:
+			return [480, 481, 482];
+		case TSKindId.MethodSignature:
+			return [472, 473, 474];
+		case TSKindId.AbstractMethodSignature:
+			return [477, 478, 479];
+		case TSKindId.ImportAlias:
+			return [475, 476];
+		case TSKindId.Type:
+			return [
+				446, 448, 242, 529, 352, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 341, 355, 364, 365, 347, 348, 350, 349,
+				338, 12, 396, 391, 366, 339, 340, 369, 335
+			];
+		case TSKindId.PrimaryType:
+			return [
+				242, 529, 352, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 341, 355, 364, 365, 347, 348, 350, 349, 338, 12,
+				396, 391
+			];
+		case TSKindId.UnionType:
+			return [446];
+		case TSKindId.IntersectionType:
+			return [448];
+		case TSKindId.ClassBodyMember:
+			return [407, 408, 287, 409, 406];
+		case TSKindId.EnumBodyElement:
+			return [374, 319];
+		case TSKindId.ForInitializer:
+			return [443, 444, 445];
+		case TSKindId.ForDeclaration:
+			return [440, 441, 442];
+		case TSKindId.NumberBigint:
+			return [139, 140, 141, 142];
+		case TSKindId.ExportStatementDefault:
+			return [429, 430];
+		case 456:
+			return [
+				222, 204, 247, 249, 244, 206, 205, 300, 309, 310, 311, 320, 317, 315, 308, 209, 211, 212, 213, 214, 216, 217,
+				218, 219, 220, 221, 223, 224, 225, 226
+			];
+		case 457:
+			return [247, 249, 244, 206, 205, 300, 309, 310, 311, 320, 317, 315, 308];
+		case 458:
+			return [247, 249, 244, 206, 205, 300, 309, 310, 311, 320, 317, 315, 475, 476, 308];
+		case 459:
+			return [247, 249, 244, 206, 205, 300, 309, 310, 311, 320, 317, 315, 475, 476];
+		case 460:
+			return [247, 249, 244, 300, 309, 315];
+		case 461:
+			return [
+				222, 204, 247, 249, 244, 205, 300, 309, 317, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224,
+				225, 226
+			];
+		case 462:
+			return [
+				222, 204, 247, 249, 244, 205, 300, 309, 317, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224,
+				226
+			];
+		case 463:
+			return [247, 249, 244, 205, 300, 309, 317];
+		case 464:
+			return [222, 204, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226];
+		case 491:
+			return [469, 489, 470, 471];
+		case TSKindId.AccessibilityModifier:
+			return [52, 53, 54];
+		case TSKindId.PredefinedType:
+			return [58, 59, 60, 61, 62, 123, 39, 124, 125, 63];
+		default:
+			return [kind];
+	}
 }
 
 function _vg<G extends object>(guard: G, variants: object): G {
@@ -6922,18 +7284,16 @@ function _at<G extends object>(
 
 // Runtime: every guard holds through the one kind test it is built with; an engine's `ofType` reads the same test.
 export function guardsWith(test: KindTest): IsGuards {
-	const _g = (id: number) => {
-		const kinds = _kinds(id);
-		return (v: unknown): boolean => typeof v !== 'number' && test(v, kinds);
-	};
-	const _mg = (kind: number) => {
-		const kinds = _kinds(kind);
-		return (v: unknown): boolean => test(v, kinds);
-	};
-	const _sg =
-		(kinds: ReadonlySet<number>) =>
+	const _ng =
+		(holds: (kind: number) => boolean) =>
 		(v: unknown): boolean =>
-			test(v, kinds);
+			typeof v !== 'number' && test(v, holds);
+	const _sg =
+		(holds: (kind: number) => boolean) =>
+		(v: unknown): boolean =>
+			test(v, holds);
+	const _g = (id: number) => _ng((kind: number): boolean => kind === id);
+	const _mg = (id: number) => _sg((kind: number): boolean => kind === id);
 	const _kind_ExportStatementAssignment_guard = _g(TSKindId.ExportStatementAssignment);
 	const _kind_ExportStatementNamespaceExport_guard = _g(TSKindId.ExportStatementNamespaceExport);
 	const _kind_FunctionDeclaration_guard = _g(TSKindId.FunctionDeclaration);
@@ -7189,9 +7549,9 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_RegexPattern_guard = _g(TSKindId.RegexPattern);
 	const _kind_RegexFlags_guard = _g(TSKindId.RegexFlags);
 	const _kind_Super_guard = _mg(TSKindId.Super);
-	const _kind_AccessibilityModifier_guard = _mg(TSKindId.AccessibilityModifier);
+	const _kind_AccessibilityModifier_guard = _sg(_holds_accessibilityModifier);
 	const _kind_OverrideModifier_guard = _mg(TSKindId.OverrideModifier);
-	const _kind_PredefinedType_guard = _mg(TSKindId.PredefinedType);
+	const _kind_PredefinedType_guard = _sg(_holds_predefinedType);
 	const _kind_DefaultCaseLabel_guard = _mg(TSKindId.DefaultCaseLabel);
 	const _kind_OptionalChainMarker_guard = _mg(TSKindId.OptionalChainMarker);
 	const _kind_HtmlComment_guard = _g(TSKindId.HtmlComment);
@@ -7275,95 +7635,101 @@ export function guardsWith(test: KindTest): IsGuards {
 		null: _at(_kind_LiteralType_guard, 'content', _kind_Null_guard),
 		undefined: _at(_kind_LiteralType_guard, 'content', _kind_Undefined_guard)
 	});
-	const _supertype_importSpecifier_guard = _vg(_mg(201), {
+	const _supertype_importSpecifier_guard = _vg(_sg(_holds_importSpecifier), {
 		name: _kind_ImportSpecifierName_guard,
 		renamed: _kind_ImportSpecifierRenamed_guard
 	});
-	const _supertype_variableDeclarator_guard = _vg(_mg(208), {
+	const _supertype_variableDeclarator_guard = _vg(_sg(_holds_variableDeclarator), {
 		plain: _kind_VariableDeclaratorPlain_guard,
 		definite: _kind_VariableDeclaratorDefinite_guard
 	});
-	const _supertype_callExpression_guard = _vg(_mg(254), {
+	const _supertype_callExpression_guard = _vg(_sg(_holds_callExpression), {
 		call: _kind_CallExpressionCall_guard,
 		templateCall: _kind_CallExpressionTemplateCall_guard,
 		member: _kind_CallExpressionMember_guard
 	});
-	const _supertype_binaryExpression_guard = _vg(_mg(267), { in: _kind_BinaryExpressionIn_guard });
-	const _supertype_updateExpression_guard = _vg(_mg(269), {
+	const _supertype_binaryExpression_guard = _vg(_sg(_holds_binaryExpression), { in: _kind_BinaryExpressionIn_guard });
+	const _supertype_updateExpression_guard = _vg(_sg(_holds_updateExpression), {
 		postfix: _kind_UpdateExpressionPostfix_guard,
 		prefix: _kind_UpdateExpressionPrefix_guard
 	});
-	const _supertype_string_guard = _vg(_mg(271), { double: _kind_StringDouble_guard, single: _kind_StringSingle_guard });
-	const _supertype_comment_guard = _vg(_sg(_supertype_comment_ids), {
+	const _supertype_string_guard = _vg(_sg(_holds_string), {
+		double: _kind_StringDouble_guard,
+		single: _kind_StringSingle_guard
+	});
+	const _supertype_comment_guard = _vg(_sg(_holds_comment), {
 		line: _kind_CommentLine_guard,
 		block: _kind_CommentBlock_guard
 	});
-	const _supertype_metaProperty_guard = _vg(_mg(276), {
+	const _supertype_metaProperty_guard = _vg(_sg(_holds_metaProperty), {
 		newTarget: _kind_MetaPropertyNewTarget_guard,
 		importMeta: _kind_MetaPropertyImportMeta_guard
 	});
-	const _supertype_pattern_guard = _vg(_mg(288), { lhs: _form_LhsExpression_guard, rest: _kind_RestPattern_guard });
-	const _supertype_methodDefinition_guard = _vg(_mg(290), {
+	const _supertype_pattern_guard = _vg(_sg(_holds_pattern), {
+		lhs: _form_LhsExpression_guard,
+		rest: _kind_RestPattern_guard
+	});
+	const _supertype_methodDefinition_guard = _vg(_sg(_holds_methodDefinition), {
 		plain: _kind_MethodDefinitionPlain_guard,
 		getter: _kind_MethodDefinitionGetter_guard,
 		setter: _kind_MethodDefinitionSetter_guard
 	});
-	const _supertype_publicFieldDefinition_guard = _vg(_mg(295), {
+	const _supertype_publicFieldDefinition_guard = _vg(_sg(_holds_publicFieldDefinition), {
 		plain: _kind_PublicFieldDefinitionPlain_guard,
 		accessor: _kind_PublicFieldDefinitionAccessor_guard,
 		accessorDefinite: _kind_PublicFieldDefinitionAccessorDefinite_guard
 	});
-	const _supertype_methodSignature_guard = _vg(_mg(298), {
+	const _supertype_methodSignature_guard = _vg(_sg(_holds_methodSignature), {
 		plain: _kind_MethodSignaturePlain_guard,
 		getter: _kind_MethodSignatureGetter_guard,
 		setter: _kind_MethodSignatureSetter_guard
 	});
-	const _supertype_abstractMethodSignature_guard = _vg(_mg(299), {
+	const _supertype_abstractMethodSignature_guard = _vg(_sg(_holds_abstractMethodSignature), {
 		plain: _kind_AbstractMethodSignaturePlain_guard,
 		getter: _kind_AbstractMethodSignatureGetter_guard,
 		setter: _kind_AbstractMethodSignatureSetter_guard
 	});
-	const _supertype_importAlias_guard = _vg(_mg(313), {
+	const _supertype_importAlias_guard = _vg(_sg(_holds_importAlias), {
 		entityName: _kind_ImportAliasEntityName_guard,
 		externalModuleReference: _kind_ImportAliasExternalModuleReference_guard
 	});
-	const _supertype_classBodyMember_guard = _vg(_mg(372), {
+	const _supertype_classBodyMember_guard = _vg(_sg(_holds_classBodyMember), {
 		method: _kind_ClassBodyMemberMethod_guard,
 		methodSig: _kind_ClassBodyMemberMethodSig_guard,
 		staticBlock: _kind_ClassStaticBlock_guard,
 		declaration: _kind_ClassBodyMemberDeclaration_guard,
 		empty: _kind_EmptyMember_guard
 	});
-	const _supertype_enumBodyElement_guard = _vg(_mg(375), {
+	const _supertype_enumBodyElement_guard = _vg(_sg(_holds_enumBodyElement), {
 		name: _kind_EnumBodyElementName_guard,
 		assignment: _kind_EnumAssignment_guard
 	});
-	const _supertype_forInitializer_guard = _vg(_mg(384), {
+	const _supertype_forInitializer_guard = _vg(_sg(_holds_forInitializer), {
 		blockScoped: _kind_ForInitializerBlockScoped_guard,
 		functionScoped: _kind_ForInitializerFunctionScoped_guard,
 		disposable: _kind_ForInitializerDisposable_guard
 	});
-	const _supertype_forDeclaration_guard = _vg(_mg(398), {
+	const _supertype_forDeclaration_guard = _vg(_sg(_holds_forDeclaration), {
 		functionScoped: _kind_ForDeclarationFunctionScoped_guard,
 		blockScoped: _kind_ForDeclarationBlockScoped_guard,
 		disposable: _kind_ForDeclarationDisposable_guard
 	});
-	const _supertype_numberBigint_guard = _vg(_mg(402), {
+	const _supertype_numberBigint_guard = _vg(_sg(_holds_numberBigint), {
 		hex: _kind_NumberBigintHex_guard,
 		binary: _kind_NumberBigintBinary_guard,
 		octal: _kind_NumberBigintOctal_guard,
 		decimal: _kind_NumberBigintDecimal_guard
 	});
-	const _supertype_exportStatementDefault_guard = _vg(_mg(416), {
+	const _supertype_exportStatementDefault_guard = _vg(_sg(_holds_exportStatementDefault), {
 		from: _form_ExportStatementDefaultFrom_guard,
 		declaration: _form_ExportStatementDefaultDeclaration_guard
 	});
-	const _supertype_exportStatement_guard = _vg(_mg(189), {
+	const _supertype_exportStatement_guard = _vg(_sg(_holds_exportStatement), {
 		default: _supertype_exportStatementDefault_guard,
 		assignment: _kind_ExportStatementAssignment_guard,
 		namespaceExport: _kind_ExportStatementNamespaceExport_guard
 	});
-	const _supertype_declaration_guard = _vg(_mg(194), {
+	const _supertype_declaration_guard = _vg(_sg(_holds_declaration), {
 		function: _kind_FunctionDeclaration_guard,
 		generatorFunction: _kind_GeneratorFunctionDeclaration_guard,
 		class: _kind_ClassDeclaration_guard,
@@ -7380,7 +7746,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		importAlias: _supertype_importAlias_guard,
 		ambient: _form_AmbientDeclaration_guard
 	});
-	const _supertype_statement_guard = _vg(_mg(203), {
+	const _supertype_statement_guard = _vg(_sg(_holds_statement), {
 		export: _supertype_exportStatement_guard,
 		import: _form_ImportStatement_guard,
 		debugger: _kind_DebuggerStatement_guard,
@@ -7402,7 +7768,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		empty: _kind_EmptyStatement_guard,
 		labeled: _kind_LabeledStatement_guard
 	});
-	const _supertype_number_guard = _vg(_mg(275), {
+	const _supertype_number_guard = _vg(_sg(_holds_number), {
 		hex: _kind_NumberHex_guard,
 		floatPoint: _kind_NumberFloatPoint_guard,
 		floatLeadingPoint: _kind_NumberFloatLeadingPoint_guard,
@@ -7654,14 +8020,14 @@ export function guardsWith(test: KindTest): IsGuards {
 				readonly $type: number;
 			},
 			k: number
-		): boolean => typeof v !== 'number' && test(v, _kinds(k)),
+		): boolean => typeof v !== 'number' && test(v, (type: number): boolean => isMember(k, type)),
 		exportStatement: _supertype_exportStatement_guard,
 		declaration: _supertype_declaration_guard,
 		importSpecifier: _supertype_importSpecifier_guard,
 		statement: _supertype_statement_guard,
 		variableDeclarator: _supertype_variableDeclarator_guard,
-		expression: _mg(233),
-		primaryExpression: _mg(234),
+		expression: _sg(_holds_expression),
+		primaryExpression: _sg(_holds_primaryExpression),
 		callExpression: _supertype_callExpression_guard,
 		binaryExpression: _supertype_binaryExpression_guard,
 		updateExpression: _supertype_updateExpression_guard,
@@ -7675,17 +8041,17 @@ export function guardsWith(test: KindTest): IsGuards {
 		methodSignature: _supertype_methodSignature_guard,
 		abstractMethodSignature: _supertype_abstractMethodSignature_guard,
 		importAlias: _supertype_importAlias_guard,
-		type: _mg(329),
-		primaryType: _mg(336),
-		unionType: _mg(367),
-		intersectionType: _mg(368),
+		type: _sg(_holds_type),
+		primaryType: _sg(_holds_primaryType),
+		unionType: _sg(_holds_unionType),
+		intersectionType: _sg(_holds_intersectionType),
 		classBodyMember: _supertype_classBodyMember_guard,
 		enumBodyElement: _supertype_enumBodyElement_guard,
 		forInitializer: _supertype_forInitializer_guard,
 		forDeclaration: _supertype_forDeclaration_guard,
 		numberBigint: _supertype_numberBigint_guard,
 		exportStatementDefault: _supertype_exportStatementDefault_guard,
-		layout: _sg(_supertype_layout_ids),
+		layout: _sg(_holds_layout),
 		import: _kind_Import_guard,
 		emptyStatement: _kind_EmptyStatement_guard,
 		optionalChain: _kind_OptionalChain_guard,
