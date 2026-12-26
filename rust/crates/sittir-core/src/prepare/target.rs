@@ -9,7 +9,7 @@
 
 use std::borrow::Cow;
 
-use super::{fill_runs, fill_seated_gaps, fill_slot_gaps, EdgeItem, EdgeItems, Prepare, RenderContext, SeatTarget, SnapshotEdge};
+use super::{fill_runs, fill_seated_gaps, fill_slot_gaps, Prepare, RenderContext, SeatTarget};
 use crate::layout::{Layout, NodeLayout, SlotLayout};
 use crate::options::Edges;
 use crate::render::{Render, RenderError, RenderResult, RenderSink};
@@ -42,10 +42,6 @@ pub trait LayoutTarget<O> {
     ///
     /// What reading a record's side record refuses.
     fn chosen_delimiter(&self, overlay: &O, default: Delimiter) -> Result<Delimiter, RenderError>;
-    /// `Layout::snapshot_edge`.
-    fn snapshot_edge(&self, overlay: &O) -> Option<SnapshotEdge>;
-    /// `Layout::inner_item`.
-    fn inner_item(&self, overlay: &O) -> Option<EdgeItem<'_>>;
     /// `Layout::flanks`.
     fn flanks(&self, overlay: &O) -> crate::layout_kinds::Flanks;
 }
@@ -65,14 +61,6 @@ impl<T: Prepare + TriviaSeam + 'static> LayoutTarget<()> for Option<Box<NodeLayo
 
     fn chosen_delimiter(&self, (): &(), default: Delimiter) -> Result<Delimiter, RenderError> {
         Ok(default.chosen(Layout::trailing(self)))
-    }
-
-    fn snapshot_edge(&self, (): &()) -> Option<SnapshotEdge> {
-        Layout::snapshot_edge(self)
-    }
-
-    fn inner_item(&self, (): &()) -> Option<EdgeItem<'_>> {
-        Layout::inner_item(self)
     }
 
     fn flanks(&self, (): &()) -> crate::layout_kinds::Flanks {
@@ -97,14 +85,6 @@ impl<O, L: LayoutTarget<O> + ?Sized> LayoutTarget<O> for &mut L {
         (**self).chosen_delimiter(overlay, default)
     }
 
-    fn snapshot_edge(&self, overlay: &O) -> Option<SnapshotEdge> {
-        (**self).snapshot_edge(overlay)
-    }
-
-    fn inner_item(&self, overlay: &O) -> Option<EdgeItem<'_>> {
-        (**self).inner_item(overlay)
-    }
-
     fn flanks(&self, overlay: &O) -> crate::layout_kinds::Flanks {
         (**self).flanks(overlay)
     }
@@ -112,7 +92,7 @@ impl<O, L: LayoutTarget<O> + ?Sized> LayoutTarget<O> for &mut L {
 
 /// A slot as its holder's prepare writes it: its values prepared, the gaps
 /// between its present items given its stored layout. A single slot is a slot of at most one item.
-pub trait SlotTarget<O>: EdgeItems<O> {
+pub trait SlotTarget<O> {
     /// Prepare every value the slot holds.
     ///
     /// # Errors

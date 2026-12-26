@@ -45,7 +45,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 	it('changes the tree its root holds, and returns nothing', () => {
 		const root = parse('fn foo(a: i32, b: i32) {}');
 		const returned = root.statements()[0].$update((draft: any) => draft.parameters.reverse());
-		expect([returned, text(root)]).toEqual([undefined, 'fn foo(b: i32, a: i32) {}\n']);
+		expect([returned, text(root)]).toEqual([undefined, 'fn foo(b: i32, a: i32) {}']);
 	});
 
 	const selections: readonly (readonly [title: string, pick: (root: any) => any, callback: Callback, file: string])[] = [
@@ -200,7 +200,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 			refuses();
 		});
 		expect(nested).not.toHaveBeenCalled();
-		expect([text(root), text(second), String(away.render(third))]).toEqual([FILE.replace('fn f', 'fn z'), 'fn near() {}\n', 'fn far() {}\n']);
+		expect([text(root), text(second), String(away.render(third))]).toEqual([FILE.replace('fn f', 'fn z'), 'fn near() {}', 'fn far() {}']);
 	});
 
 	it('leaves a result of $with made before it, comments beside its keywords included', () => {
@@ -343,7 +343,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		expect(text(list)).toBe('(c, b, a)');
 		const root = parse('fn f() { g(a, b); }');
 		update(root.statements()[0].body().statements()[0].content().expression().arguments()[1], comment);
-		expect(text(root)).toBe('fn f() {\n    g(a, /* n */ b);\n}\n');
+		expect(text(root)).toBe('fn f() {\n    g(a, /* n */ b);\n}');
 	});
 
 	it('reads a built comment back from a word of what was placed, in a tree and in a list that stands alone', () => {

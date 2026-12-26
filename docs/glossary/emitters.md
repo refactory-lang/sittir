@@ -10598,12 +10598,9 @@ fields for that slot (`before`, `after`) and the sites of its flanks (`head`,
 
 ### `packages/codegen/src/emitters/render-module.ts::rootFlanksOf`
 
-The facts that give an edited grammar root its source flanks, ahead of its edges:
-the child fields in declaration order, whose first and last present items bound
-the content, and the site of each edge. A field order that put a non-edge item
-first only costs evidence: the bytes before it are not whitespace and classify to
-nothing. A side with no edge site (a root whose edge is tight there) admits no
-class, so none is ever set on it. None for every other kind.
+The sites of the grammar root's two edges, which take its flanks ahead of its own
+base edges. A side with no edge site (a root whose edge is tight there) admits no
+gap kind, so its flank is never written. None for every other kind.
 
 ### `packages/codegen/src/emitters/render-module.ts::slotGapsOf`
 
@@ -14319,9 +14316,9 @@ each from its own input shape.
   leaf enum writes its variant's text, with one write for the whole match when no
   variant has sites.
 - `Prepare` has one signature; an impl that never reads the context names it
-  `_ctx`. An enum with nodes or edges also answers `gap_edges`, `snapshot_edge`
-  and `source_coordinate` from the variant held, so a list's gap fill reaches the
-  edges and the geometry of whichever kind the item is. Every type the reader
+  `_ctx`. An enum with nodes or edges also answers `gap_edges` and
+  `source_coordinate` from the variant held, so a list's gap fill reaches the
+  edges of whichever kind the item is. Every type the reader
   reads into also reads a coordinate (`read_coordinate`), `AnyNode` among them: a
   render root is a coordinate of it, read when a write lies in its range. A type
   no read produces (`codecOnly`) reads none.
@@ -14349,8 +14346,8 @@ The steps stand in one order, and a kind has only the ones its input names:
 
 1. The layout, leaves included: a trivia entry that is a source coordinate takes
    its kind's edges there, as a coordinate in a slot does.
-2. The grammar root's source flanks, from the tree bytes around its first and last
-   present items (`root_flanks`), on the sides the wire left unset.
+2. The grammar root's flanks, from its layout or its side record (`root_flanks`),
+   on the sides the wire left unset.
 3. The kind's own base edges, from its edge row.
 4. Each repeated slot's separator gaps, from the classes its stored layout holds.
 5. The seats: each seated element's gap into that element's own `after` edge. The

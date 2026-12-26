@@ -621,16 +621,6 @@ macro_rules! napi_engine {
             with_live_node(&env, tree_id, $crate::types::NodeIndex::ROOT, |parsed, _| Ok(parsed.layout_work()))
         }
 
-        /// The bytes the node at `index` of the live tree `treeId` renders
-        /// between as its source (`ParsedTree::framed_span_at`): `{ start,
-        /// end }`. A diagnostic. Refuses as `read` does.
-        #[::napi_derive::napi(ts_return_type = "{ start: number; end: number }")]
-        pub fn framed_span(env: ::napi::Env, tree_id: $crate::types::TreeId, index: $crate::types::NodeIndex) -> ::napi::Result<$crate::types::Span> {
-            with_live_node(&env, tree_id, index, |parsed, index| {
-                parsed.framed_span_at(index).ok_or_else(|| ::napi::Error::from_reason(format!("tree {tree_id} has no node {index}")))
-            })
-        }
-
         /// One batch of a pre-order walk of the named descendants under
         /// the node `from` names (JSON, see `query::Address`), filtered to
         /// `kinds` when given and to the `where` plan (JSON, see
@@ -2381,10 +2371,6 @@ where
 
     fn slot_layouts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<crate::layout::SlotLayout> {
         self.table(at).slot_layouts(at)
-    }
-
-    fn framed_span(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::Span> {
-        self.table(at).framed_span(at)
     }
 
     fn renders_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {

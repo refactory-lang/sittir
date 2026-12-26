@@ -1,6 +1,6 @@
 import type { AnyUntypedNode, CommitScope, UnitSidesWire } from '@sittir/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
-import { ListChange } from './draft-list.ts';
+import { ListChange, type DraftPlace } from './draft-list.ts';
 import { admitChild, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import {
 	CALLBACK_IN_BUILD,
@@ -49,7 +49,8 @@ import {
 	type CarriedLayout,
 	type NodeDataLayout
 } from './node-data.ts';
-import { flanksBeside, isCoordinate, type TriviaSideName } from './read.ts';
+import { flanksLeft } from './flanks.ts';
+import { isCoordinate, type TriviaSideName } from './read.ts';
 import { memberIn } from './spelled.ts';
 import { ObjectNode } from './stored-node.ts';
 import { linked } from './stored-slot.ts';
@@ -67,6 +68,7 @@ export interface SlotChange {
 	readonly at: number;
 	readonly key: string;
 	readonly value: unknown;
+	readonly ends?: () => readonly [first: DraftPlace | undefined, last: DraftPlace | undefined];
 }
 
 export type ListOptions = readonly [delimiter: number | undefined, separator: number | undefined];
@@ -550,7 +552,8 @@ export class ObjectStorage {
 		const start = startOf(handle);
 		const tokens = keeps ? undefined : new CopyTokens();
 		const made = { ...from };
-		const layout = storedLayoutOf(source);
+		const stored = storedLayoutOf(source);
+		const layout = stored.flanks === undefined || changes.length === 0 ? stored : { ...stored, flanks: flanksLeft(stored.flanks, source, changes) };
 		made.$type = kind;
 		made.$_layout = undefined;
 		if (!isBuilt(from)) for (const key of GIVEN_BY_READ) if (made[key] !== undefined) made[key] = undefined;
@@ -599,7 +602,7 @@ export class ObjectStorage {
 			const own = data.$_layout?.trivia as TriviaSides<unknown> | undefined;
 			const written = mapTriviaEntries(trivia, (entries, side) => this.#entriesAt(holder, side, entries, heldEntries([{ [side]: own?.[side] }]), stays));
 			const layout: NodeDataLayout = { ...data.$_layout, trivia: { ...own, ...written } };
-			if (layout.flanks !== undefined && written.inner !== undefined) layout.flanks = flanksBeside(layout.flanks, (own?.inner ?? []).filter(isObject), new Set(written.inner.filter(isObject)));
+			if (written.inner !== undefined) delete layout.flanks;
 			data.$_layout = layout;
 		});
 	}

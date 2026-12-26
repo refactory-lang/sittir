@@ -12,7 +12,7 @@ import type {
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
 import { bindTree, engineOf, isLive, sameLanguage, treeArena, type TreeEngineHandle } from './engine-scope.ts';
 import { asReadOutput, cellNameOf, coordinateIndex, coordinateOf, forEachReadObject, holdParsedCoordinate, holdParsedTree, type KindView, keyName, namesIn, type ReadOutput, refuseReleasedCoordinate, isUnitItem, toDetachedNodeData, unitPlaces } from './node-data.ts';
-import { decodeTree, flanksBeside, isCoordinate } from './read.ts';
+import { decodeTree, isCoordinate } from './read.ts';
 import { mintTreeToken, nameInTree, nativeTreeOf, registerTree, treeOf, treeTokenOf, type NativeTree, type TreeToken } from './tree-token.ts';
 import type { ChunkWords, ReadIdentity, TreeHandle, TriviaSideName } from './read.ts';
 import type { NamedLeaf, TreeQuery } from './query.ts';
@@ -488,7 +488,7 @@ const isPatched = ({ patched }: BuiltDraft, word: number): boolean => patched !=
 
 const sameCell = (cell: number): number => cell;
 
-function isCellPlace(row: BuiltPlaceRow): row is CellPlace {
+export function isCellPlace(row: BuiltPlaceRow): row is CellPlace {
 	return row.length === 3 && typeof row[0] === 'number' && typeof row[1] === 'boolean';
 }
 
@@ -1578,20 +1578,17 @@ export class Arena {
 		if (under === 0) return NO_BUILT_SIDE;
 		const side = decodeBuiltSide(this.words(under, 1), wordOf(under, this.format), this.format);
 		if (!this.parsed(at)) return side;
-		const written = side.flanks === undefined ? undefined : this.#writtenRow(this.#replacedOf(this.readOf(at), at), at, 0, 'inner');
-		return { ...side, flanks: written === undefined ? side.flanks : this.#flanksBeside(side.flanks!, this.#placedRow(this.#sideWordOf(at), 0, 'inner'), this.#rowCells(written)) };
+		const written = side.flanks !== undefined && this.#writtenRow(this.#replacedOf(this.readOf(at), at), at, 0, 'inner') !== undefined;
+		return written ? { ...side, flanks: undefined } : side;
 	}
 
-	#flanksBeside(flanks: number, row: number | undefined, given: ArrayLike<number>): number | undefined {
-		const comments = (cells: ArrayLike<number>): number[] => Array.from(cells).filter((cell) => chunkOf(cell >>> 2, this.format) !== 0);
-		return flanksBeside(flanks, comments(row === undefined ? NO_WORDS : this.#rowCells(row)), new Set(comments(given)));
+	flanksAt(at: number): number | undefined {
+		return this.#builtSideOf(at).flanks;
 	}
 
-	#keepFlanks(at: number, row: number | undefined, given: readonly number[]): void {
+	setFlanks(at: number, flanks: number | undefined): void {
 		const side = this.#builtSideOf(at);
-		if (side.flanks === undefined) return;
-		const flanks = this.#flanksBeside(side.flanks, row, given);
-		if (flanks === side.flanks) return;
+		if (side.flanks === flanks) return;
 		const before = this.#sideWordOf(at);
 		const under = this.#sideOf({ ...side, flanks });
 		this.#setSideWord(at, under);
@@ -1908,7 +1905,7 @@ export class Arena {
 		if (site !== 0 || this.parsed(node)) return this.#writeReplaced(at, node, site, side, entries, read, holder);
 		const row = this.#placedRow(this.#sideWordOf(at), site, side);
 		const kept = this.#keptEntries(entries, this.#heldOrPlaced(row));
-		if (side === 'inner') this.#keepFlanks(at, row, kept.map((entry) => entry.cell));
+		if (side === 'inner') this.setFlanks(at, undefined);
 		this.#setRow(at, side, this.#uncodedRow(at, side, kept));
 		this.#placeEntries(kept, holder, this.#sideStep(at, side));
 	}

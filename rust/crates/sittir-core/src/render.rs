@@ -295,18 +295,6 @@ pub trait SourceTable {
         Vec::new()
     }
 
-    /// The bytes the node a coordinate names renders over with its sides: its
-    /// span, widened to the outermost extra or `ERROR` of its leading and
-    /// trailing sides. A layout run is the gap beside them, and a written
-    /// entry has no bytes. A table of bare sources knows no sides and answers
-    /// the span.
-    fn framed_span(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::Span> {
-        match coord {
-            crate::slot::NodeIdOrCoordinate::Coordinate(at) => Some(at.span),
-            at @ crate::slot::NodeIdOrCoordinate::NodeId { .. } => self.span_of(at),
-        }
-    }
-
     /// Whether the parsed node a coordinate names renders through its
     /// template: its read's list of replaced ranges replaces its own inner
     /// side. A table that holds no tree answers no.
@@ -486,10 +474,6 @@ impl SourceTable for ThroughTemplates<'_> {
 
     fn slot_layouts(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<crate::layout::SlotLayout> {
         self.0.slot_layouts(coord)
-    }
-
-    fn framed_span(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::Span> {
-        self.0.framed_span(coord)
     }
 
     fn renders_through_template(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {

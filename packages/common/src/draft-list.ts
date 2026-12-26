@@ -219,6 +219,10 @@ export class DraftList {
 		return this.#valueOf(this.#entry(index));
 	}
 
+	place(index: number): DraftPlace | undefined {
+		return this.#placeOf(this.#entry(index));
+	}
+
 	set(index: number, value: unknown): void {
 		const entry = this.#entry(index);
 		if (typeof entry === 'number') this.#replaced.set(entry, value);

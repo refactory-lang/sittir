@@ -15,22 +15,11 @@ export const prepareFunctionOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 	const set = (name: string, value: RustItem) => done(target('Setting', 'fill', mutRef(part(name)), 'overlay', value));
 	const armAt = (site: string) => at(on(options, 'site_arm', option(site)), 'arm');
 
-	const rootFlanks = ({ fields, before, after }: NonNullable<PrepareFunctionInput['rootFlanks']>): readonly RustStatement[] => {
+	const rootFlanks = ({ before, after }: NonNullable<PrepareFunctionInput['rootFlanks']>): readonly RustStatement[] => {
 		const allowed = (site: string | undefined) => (site === undefined ? ref(array([])) : call(option('allowed'), option(site)));
-		const outermost = (end: 'first_item' | 'last_item', names: readonly string[], inner: RustItem, of: 'Before' | 'After') =>
-			call(
-				inCore('prepare', 'outermost'),
-				on(on(on(array(names.map((name) => target('EdgeItems', end, ref(part(name)), 'overlay'))), 'into_iter'), 'flatten'), 'next'),
-				inner,
-				side(of)
-			);
 		return [
-			bind('inner', target('LayoutTarget', 'inner_item', ref(layout()), 'overlay')),
-			bind('first', outermost('first_item', fields, on('inner', 'clone'), 'Before')),
-			bind('last', outermost('last_item', [...fields].reverse(), 'inner', 'After')),
-			bind('stamped', target('LayoutTarget', 'flanks', ref(layout()), 'overlay')),
-			bind('flanks', call(inCore('prepare', 'root_flanks'), 'first', 'last', 'stamped', allowed(before), allowed(after), ref(option('WHITESPACE')), 'ctx')),
-			done(call(inCore('prepare', 'fill_edges'), edgesOf(), 'flanks'))
+			bind('flanks', target('LayoutTarget', 'flanks', ref(layout()), 'overlay')),
+			done(call(inCore('prepare', 'root_flanks'), edgesOf(), 'flanks', allowed(before), allowed(after), ref(option('WHITESPACE'))))
 		];
 	};
 

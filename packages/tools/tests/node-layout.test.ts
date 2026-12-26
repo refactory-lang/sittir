@@ -36,7 +36,7 @@ describe.each(allGrammars())('%s: what a parsed node holds beside its slots', (g
 				for (let index = 0; namesNode(engine, treeId, index); index++) {
 					const { flanks, trailing, ...parts } = engine.nodeLayout(treeId, index);
 					expect(parts, `${name}, node ${index}`).toStrictEqual(byParts(engine, treeId, index));
-					expect(flanks !== undefined, `flanks of ${name}, node ${index}`).toBe(index === 0 && parts.trivia?.inner !== undefined);
+					expect(flanks !== undefined, `flanks of ${name}, node ${index}`).toBe(index === 0);
 					met.nodes++;
 					if (trailing !== undefined) met.lists++;
 					if (Object.keys(parts).length === 0) met.nothing++;

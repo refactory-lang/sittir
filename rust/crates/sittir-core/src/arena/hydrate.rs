@@ -544,6 +544,16 @@ impl OpenRun {
         matches!(self.entries[entry], RunEntry::Row { inner, .. } if (entry + 1..entry + 1 + inner as usize).any(|inside| self.writes(inside)))
     }
 
+    /// The flanks of the record's node, the root of `text`: the gap kinds
+    /// beside the first and the last child it was met with that is an item,
+    /// an extra or an `ERROR`, a separator and a fixed token being none, as a
+    /// tree's root has them (`Backing::flanks`).
+    fn flanks(&self, text: &[u8]) -> crate::layout_kinds::Flanks {
+        let mut standing = self.tops.iter().map(|&(entry, _)| entry).filter(|&entry| self.writes(entry) || self.dropped_unit(entry)).map(|entry| self.beside[entry].span);
+        let Some(first) = standing.next() else { return crate::layout_kinds::Flanks::default() };
+        crate::layout_kinds::Flanks::beside(text, first.start, standing.next_back().unwrap_or(first).end)
+    }
+
     /// Counts the words of the written entries before each entry, once the
     /// entries it counts are met.
     fn number(&mut self) {
@@ -1405,7 +1415,7 @@ impl<'a> Hydration<'a> {
                 }
                 let flanks = if parent.is_none() && self.read.is_some() {
                     self.tree.keep_starts(self.starts.take().map(sorted));
-                    inner_flanks(&self.placed[from..], draft.at, self.text)
+                    run.flanks(self.text)
                 } else {
                     crate::layout_kinds::Flanks::default()
                 };
@@ -1435,19 +1445,6 @@ impl<'a> Hydration<'a> {
         }
         Ok(Hydrated::Record { kind, at: draft.at })
     }
-}
-
-/// The flanks of the root whose record is at `at`: the gap kind before the
-/// first inner entry of `placed`, those its walk placed in document order,
-/// and after the last, on each side where nothing but whitespace lies
-/// between it and the end of `text`. A root with no inner entry has none: its
-/// edges are read beside its items. An edit copies the entries out of the
-/// source and the stamp with them (`EdgeItem::Stamped`).
-fn inner_flanks(placed: &[Placed], at: Address, text: &[u8]) -> crate::layout_kinds::Flanks {
-    let mut inner = placed.iter().filter(|placed| placed.side == crate::trivia_table::TriviaSide::Inner && placed.site == super::NodeSite::Record(at)).map(|placed| placed.span);
-    let Some(first) = inner.next() else { return crate::layout_kinds::Flanks::default() };
-    let last = inner.next_back().unwrap_or(first);
-    crate::layout_kinds::Flanks::beside(text, first.start, last.end)
 }
 
 /// `starts` in order, each once.

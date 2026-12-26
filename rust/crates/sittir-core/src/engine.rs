@@ -747,17 +747,6 @@ pub trait Backing<G: EngineGrammar>: Sized {
         crate::read::ReadCtx::new(self.source(), self.handle_tree(), self.grammar().decided_kind()).with_names(self.node_names()).over_records(Self::OVER_RECORDS)
     }
 
-    /// The bytes the node at `index` renders between as its source: its span
-    /// widened by the extras and `ERROR`s its frames hold
-    /// (`SourceTable::framed_span`). A diagnostic; `None` past the last node.
-    #[must_use]
-    fn framed_span_at(&self, index: crate::types::NodeIndex) -> Option<Span> {
-        let mut lookups = lookups(self);
-        let kid = lookups.kid(index)?;
-        let span = self.read_ctx().span_at(index, kid.span());
-        Some(lookups.framed_span(Named { index, span, stamp: None, changed: crate::slot::ChangedEdges::default() }))
-    }
-
     /// What a snapshot of the node at `index` measures with: from the byte
     /// `holder`, or, when it has none, from `from`, the first byte the
     /// snapshot measures. The root has no holder and starts the source.
@@ -1064,6 +1053,29 @@ pub trait Backing<G: EngineGrammar>: Sized {
         let replaced = locked(&self.caches().items).insert(index, Arc::clone(&routed));
         self.count_cached(&routed, replaced.as_ref());
         routed
+    }
+
+    /// The flanks of the source's root (`layout_kinds::Flanks`), beside its
+    /// first and its last child, found through `nodes`, that is an item, an
+    /// extra or an `ERROR`: a separator and a token its own template writes
+    /// are none. None for a root a write gave its inner side, whose entries no
+    /// gap of the source lies beside.
+    fn flanks(&self, nodes: &mut Navigation<'_>) -> crate::layout_kinds::Flanks {
+        if self.written_side(NodeIndex::ROOT, TriviaSide::Inner).is_some() {
+            return crate::layout_kinds::Flanks::default();
+        }
+        let routed = self.routed(nodes, NodeIndex::ROOT);
+        let unrouted;
+        let children: &[Kid] = if let Some(routed) = routed.as_ref() {
+            &routed.children
+        } else {
+            unrouted = nodes.kids(NodeIndex::ROOT);
+            &unrouted
+        };
+        let of_template = |at: usize| routed.as_ref().as_ref().is_some_and(|routed| matches!(routed.routes[at], crate::read::Route::Separator { .. }) || routed.routes[at].keeps_as_fixed_token_or_presence(routed.slots.presences));
+        let mut standing = children.iter().enumerate().filter(|&(at, _)| !of_template(at)).map(|(_, kid)| kid);
+        let Some(first) = standing.next() else { return crate::layout_kinds::Flanks::default() };
+        crate::layout_kinds::Flanks::beside(self.source().as_bytes(), first.start, standing.next_back().unwrap_or(first).end)
     }
 
     /// The grammar's whitespace member of the gap kind `gap`, with its own
@@ -1474,6 +1486,17 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
         let record = shape(crate::arena::ArenaRead::header_kind(self.built, at).ok()?)?;
         let side = crate::arena::SideRecord::read_slots(self.built, crate::arena::side_of(self.built, at).ok()?).ok()?;
         Some(side.slots.iter().filter(|slot| slot.separator.is_some()).filter_map(|slot| Some(crate::layout::SlotLayout { slot: record.cells.iter().find(|cell| cell.word == slot.word)?.key.to_string(), separator: slot.separator, ..crate::layout::SlotLayout::default() })).collect())
+    }
+
+    /// The root's side record holds them as its read stamped them, but for a
+    /// root a write gave its inner side.
+    fn flanks(&self, _: &mut Navigation<'_>) -> crate::layout_kinds::Flanks {
+        let stamped = || {
+            let crate::arena::NodeSite::Record(at) = self.table.site(NodeIndex::ROOT)? else { return None };
+            Some(crate::arena::SideRecord::read_slots(self.built, crate::arena::side_of(self.built, at).ok()?).ok()?.flanks)
+        };
+        let written = self.replaced_sides().iter().any(|(index, unit, side, _)| *index == NodeIndex::ROOT && unit.is_none() && *side == TriviaSide::Inner);
+        if written { crate::layout_kinds::Flanks::default() } else { stamped().unwrap_or_default() }
     }
 
     /// A record's units are named by their sites, which keep their items
@@ -2099,8 +2122,8 @@ impl<G: EngineGrammar> ParsedTree<G> {
     /// over: each side with entries (`trivia_side`), its units' sides
     /// (`unit_sides`), its list slots' stored layouts (`slot_layouts`), a
     /// list's trailing choice (`NodeLayout::trailing`) and, for the source's
-    /// root, the flanks beside its inner entries (`inner_flanks`), found
-    /// through one set of lookups.
+    /// root, its flanks (`Backing::flanks`), found through one set of
+    /// lookups.
     #[must_use]
     pub fn node_layout(&self, index: crate::types::NodeIndex) -> crate::layout::NodeLayout<G::Trivia> {
         let seating = self.seating();
@@ -2108,7 +2131,7 @@ impl<G: EngineGrammar> ParsedTree<G> {
         let inner = side(TriviaSide::Inner);
         let trailing = seating.lookups.borrow_mut().trailing_choice(index);
         crate::layout::NodeLayout {
-            flanks: if index == NodeIndex::ROOT { inner_flanks(&inner, self.source().as_bytes()) } else { crate::layout_kinds::Flanks::default() },
+            flanks: if index == NodeIndex::ROOT { crate::read::SideLookup::flanks(&seating) } else { crate::layout_kinds::Flanks::default() },
             trailing,
             trivia: trivia_of([side(TriviaSide::Leading), side(TriviaSide::Trailing), inner]),
             units: seating.unit_sides(index),
@@ -2576,22 +2599,6 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         std::iter::once(index).chain(passed).flat_map(|node| self.seated(node, TriviaSide::Leading, false)).filter_map(starts).min()
     }
 
-    /// The first and last child of the node at `index`, extras and `ERROR`s
-    /// included, a fixed token or unit its render body writes at an edge
-    /// standing at that edge of its bytes (`SideLookup::end_children`).
-    fn end_children(&mut self, index: NodeIndex) -> Option<[Kid; 2]> {
-        let holder = self.kid(index)?;
-        let options = self.tree.options();
-        let mut at = |side: crate::options::Side| {
-            if self.nodes.edge_token(&holder, side, &|kind| options.separator_of(kind)).is_none() {
-                return self.nodes.edge(index, side);
-            }
-            let edge = if side == crate::options::Side::Before { holder.start } else { holder.end };
-            Some(Kid { start: edge, end: edge, count: 1, extra: false, ..holder })
-        };
-        Some([at(crate::options::Side::Before)?, at(crate::options::Side::After)?])
-    }
-
     /// The sides a coordinate of the node at `index` renders between, as
     /// `entries` gives each node's, outermost first, each frame's leading,
     /// trailing and inner sides: the node's own, then a frame for each item
@@ -2643,23 +2650,6 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     fn side_levels(&mut self, at: Named) -> Vec<[Vec<SideEntry<G::Trivia>>; 3]> {
         let changed = at.changed;
         self.frame_levels(at.index, |lookups, node, side| lookups.side_entries(node, side, changed.on(side)))
-    }
-
-    /// What `SourceTable::framed_span` answers for `at`: the extras and
-    /// `ERROR`s of its sides as `side_levels` seats them, which their layout
-    /// does not move.
-    fn framed_span(&mut self, at: Named) -> Span {
-        let levels = self.frame_levels(at.index, |lookups, node, side| lookups.seated(node, side, false));
-        let spans = |side: usize| {
-            levels.iter().flat_map(move |level| &level[side]).filter_map(|entry| match entry {
-                SideEntry::Source { span, .. } => Some(*span),
-                SideEntry::Layout(_) | SideEntry::Written(_) => None,
-            })
-        };
-        Span {
-            start: spans(0).map(|span| span.start).min().map_or(at.span.start, |start| start.min(at.span.start)),
-            end: spans(1).map(|span| span.end).max().map_or(at.span.end, |end| end.max(at.span.end)),
-        }
     }
 
     /// Whether the node at `index` renders through its template: the read's
@@ -3049,8 +3039,10 @@ impl<G: EngineGrammar, B: Backing<G>> crate::read::SideLookup for Seating<'_, G,
         self.lookups.borrow_mut().slot_layouts(index)
     }
 
-    fn end_children(&self, index: NodeIndex) -> Option<[Kid; 2]> {
-        self.lookups.borrow_mut().end_children(index)
+    fn flanks(&self) -> crate::layout_kinds::Flanks {
+        let mut lookups = self.lookups.borrow_mut();
+        let tree = lookups.tree;
+        tree.flanks(&mut lookups.nodes)
     }
 
     fn leading_start(&self, index: NodeIndex) -> Option<u32> {
@@ -3063,21 +3055,6 @@ impl<G: EngineGrammar, B: Backing<G>> crate::read::SideLookup for Seating<'_, G,
 fn trivia_of<T: crate::trivia::TriviaItem>(sides: [Vec<SideEntry<T>>; 3]) -> Option<crate::trivia::NodeTrivia<T>> {
     let [leading, trailing, inner] = sides.map(|entries| (!entries.is_empty()).then(|| entries.into_iter().map(SideEntry::into_entry).collect()));
     (leading.is_some() || trailing.is_some() || inner.is_some()).then_some(crate::trivia::NodeTrivia { leading, trailing, inner })
-}
-
-/// The flanks beside the entries the source itself has on `inner`, the inner
-/// side of the root of `text` (`Flanks::beside`); none where a write gave the
-/// side an entry of its own, or where it holds no entry.
-fn inner_flanks<T: crate::trivia::TriviaItem>(inner: &[SideEntry<T>], text: &[u8]) -> crate::layout_kinds::Flanks {
-    let mut extent: Option<Span> = None;
-    for entry in inner {
-        match entry {
-            SideEntry::Source { span, .. } => extent = Some(extent.map_or(*span, |held| Span { start: held.start.min(span.start), end: held.end.max(span.end) })),
-            SideEntry::Written(entry) if !entry.is_layout() => return crate::layout_kinds::Flanks::default(),
-            SideEntry::Layout(_) | SideEntry::Written(_) => {}
-        }
-    }
-    extent.map_or_else(crate::layout_kinds::Flanks::default, |held| crate::layout_kinds::Flanks::beside(text, held.start, held.end))
 }
 
 /// The frames of `levels` that hold any side, outermost first.
@@ -3146,16 +3123,6 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for Seating<'_, G, B> {
             return Ok(Vec::new());
         }
         Ok(self.own(at).map_or_else(Vec::new, |(mut lookups, named)| lookups.holes(named)))
-    }
-
-    fn framed_span(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<Span> {
-        match self.own(at) {
-            Some((mut lookups, named)) => Some(lookups.framed_span(named)),
-            None => match at {
-                crate::slot::NodeIdOrCoordinate::Coordinate(coord) => Some(coord.span),
-                crate::slot::NodeIdOrCoordinate::NodeId { .. } => None,
-            },
-        }
     }
 
     fn renders_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -3889,16 +3856,6 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
         self.seating(at).map_or_else(Vec::new, |seating| seating.slot_layouts(at))
     }
 
-    fn framed_span(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<Span> {
-        match self.seating(at) {
-            Some(seating) => seating.framed_span(at),
-            None => match at {
-                crate::slot::NodeIdOrCoordinate::Coordinate(coord) => Some(coord.span),
-                crate::slot::NodeIdOrCoordinate::NodeId { .. } => None,
-            },
-        }
-    }
-
     fn renders_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
         self.seating(at).is_some_and(|seating| seating.renders_through_template(at))
     }
@@ -4575,7 +4532,7 @@ mod tests {
     }
 
     #[test]
-    fn a_root_s_layout_holds_the_gaps_beside_its_inner_entries_until_a_write_gives_it_another() {
+    fn a_root_s_layout_holds_the_blank_space_at_the_ends_of_its_source_until_a_write_gives_its_inner_side() {
         use crate::layout_kinds::{Flanks, LayoutKinds};
         let layout = |tree: &ParsedTree<TestGrammar>| tree.node_layout(NodeIndex::ROOT).flanks;
         for source in ["\n\n// c\n", "\n\n#\n", "\n\n// a\n#\n"] {
@@ -4585,8 +4542,11 @@ mod tests {
             tree.write_trivia_side(NodeIndex::ROOT, TriviaSide::Inner, vec![note]).expect("a side write");
             assert_eq!(layout(&tree), Flanks::default(), "{source:?}, written");
         }
-        let (tree, _) = parsed("\n// c\nfn f() {}\n");
-        assert_eq!(layout(&tree), Flanks::default(), "a root with an item reads its gaps beside that");
+        for source in ["\n\nfn f() {}\n", "\n\n// c\nfn f() {}\n", "\n\nfn f() {} // c\n"] {
+            assert_eq!(layout(&parsed(source).0), Flanks { before: LayoutKinds::BLANKLINE, after: LayoutKinds::NEWLINE }, "{source:?}, beside its items and their comments");
+        }
+        assert_eq!(layout(&parsed("\tfn f() {}").0), Flanks { before: LayoutKinds::TAB, after: LayoutKinds::TIGHT }, "one tab is its own kind");
+        assert_eq!(layout(&parsed("\n\n").0), Flanks::default(), "nothing stands in a blank file");
         let block = index_of_kind(&parsed("fn f() { /* c */ }\n").0, "block", 0);
         assert_eq!(parsed("fn f() { /* c */ }\n").0.node_layout(block).flanks, Flanks::default(), "no other node has any");
     }

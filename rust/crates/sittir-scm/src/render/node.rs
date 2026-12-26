@@ -250,64 +250,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            AnyNode::Program(t) => t.snapshot_edge(),
-            AnyNode::EscapeSequence(t) => t.snapshot_edge(),
-            AnyNode::Quantifier(t) => t.snapshot_edge(),
-            AnyNode::Identifier(t) => t.snapshot_edge(),
-            AnyNode::ImmediateIdentifier(t) => t.snapshot_edge(),
-            AnyNode::Capture(t) => t.snapshot_edge(),
-            AnyNode::String(t) => t.snapshot_edge(),
-            AnyNode::ImmediateString(t) => t.snapshot_edge(),
-            AnyNode::StringContent(t) => t.snapshot_edge(),
-            AnyNode::StringContentText(t) => t.snapshot_edge(),
-            AnyNode::Parameters(t) => t.snapshot_edge(),
-            AnyNode::Comment(t) => t.snapshot_edge(),
-            AnyNode::List(t) => t.snapshot_edge(),
-            AnyNode::Grouping(t) => t.snapshot_edge(),
-            AnyNode::MissingNode(t) => t.snapshot_edge(),
-            AnyNode::AnonymousNode(t) => t.snapshot_edge(),
-            AnyNode::FieldDefinition(t) => t.snapshot_edge(),
-            AnyNode::NegatedField(t) => t.snapshot_edge(),
-            AnyNode::Predicate(t) => t.snapshot_edge(),
-            AnyNode::PredicateType(t) => t.snapshot_edge(),
-            AnyNode::ListElementQuantifier(t) => t.snapshot_edge(),
-            AnyNode::GroupExpressionArm(t) => t.snapshot_edge(),
-            AnyNode::NamedNodeExpressionArm(t) => t.snapshot_edge(),
-            AnyNode::GroupingGroup(t) => t.snapshot_edge(),
-            AnyNode::NamedNodePlain(t) => t.snapshot_edge(),
-            AnyNode::NamedNodeSupertyped(t) => t.snapshot_edge(),
-            AnyNode::NamedNodeGroupChildren(t) => t.snapshot_edge(),
-            AnyNode::NamedNodeGroupAnchoredLast(t) => t.snapshot_edge(),
-            AnyNode::Anchor => None,
-            AnyNode::Tight => None,
-            AnyNode::Space => None,
-            AnyNode::Tab => None,
-            AnyNode::Newline => None,
-            AnyNode::Blankline => None,
-            AnyNode::DoubleBlankline => None,
-            AnyNode::Indent => None,
-            AnyNode::Dedent => None,
-            AnyNode::Star => None,
-            AnyNode::Plus => None,
-            AnyNode::Qmark => None,
-            AnyNode::At => None,
-            AnyNode::Dquote => None,
-            AnyNode::Lbrack => None,
-            AnyNode::Rbrack => None,
-            AnyNode::Lparen => None,
-            AnyNode::Rparen => None,
-            AnyNode::MissingKeyword => None,
-            AnyNode::Underscore => None,
-            AnyNode::Colon => None,
-            AnyNode::Bang => None,
-            AnyNode::Pound => None,
-            AnyNode::Dot => None,
-            AnyNode::Slash => None,
-            AnyNode::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             AnyNode::Program(t) => t.source_coordinate(),
@@ -431,21 +373,6 @@ impl ::sittir_core::prepare::Prepare for TriviaNode {
             TriviaNode::Dedent => None,
             TriviaNode::Verbatim(t) => t.gap_edges(),
             TriviaNode::Text(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TriviaNode::Comment(t) => t.snapshot_edge(),
-            TriviaNode::Tight => None,
-            TriviaNode::Space => None,
-            TriviaNode::Tab => None,
-            TriviaNode::Newline => None,
-            TriviaNode::Blankline => None,
-            TriviaNode::DoubleBlankline => None,
-            TriviaNode::Indent => None,
-            TriviaNode::Dedent => None,
-            TriviaNode::Verbatim(t) => t.snapshot_edge(),
-            TriviaNode::Text(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -594,17 +521,6 @@ impl ::sittir_core::prepare::Prepare for DefinitionNode {
             DefinitionNode::FieldDefinition(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            DefinitionNode::NamedNode(t) => t.snapshot_edge(),
-            DefinitionNode::AnonymousNode(t) => t.snapshot_edge(),
-            DefinitionNode::MissingNode(t) => t.snapshot_edge(),
-            DefinitionNode::Grouping(t) => t.snapshot_edge(),
-            DefinitionNode::Predicate(t) => t.snapshot_edge(),
-            DefinitionNode::List(t) => t.snapshot_edge(),
-            DefinitionNode::FieldDefinition(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             DefinitionNode::NamedNode(t) => t.source_coordinate(),
@@ -688,12 +604,6 @@ impl ::sittir_core::prepare::Prepare for NamedNodeNode {
             NamedNodeNode::NamedNodeSupertyped(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            NamedNodeNode::NamedNodePlain(t) => t.snapshot_edge(),
-            NamedNodeNode::NamedNodeSupertyped(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             NamedNodeNode::NamedNodePlain(t) => t.source_coordinate(),
@@ -762,12 +672,6 @@ impl ::sittir_core::prepare::Prepare for ListElementNode {
             ListElementNode::ListElementQuantifier(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ListElementNode::Capture(t) => t.snapshot_edge(),
-            ListElementNode::ListElementQuantifier(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ListElementNode::Capture(t) => t.source_coordinate(),
@@ -834,12 +738,6 @@ impl ::sittir_core::prepare::Prepare for NamedNodeGroupNode {
         match self {
             NamedNodeGroupNode::NamedNodeGroupChildren(t) => t.gap_edges(),
             NamedNodeGroupNode::NamedNodeGroupAnchoredLast(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            NamedNodeGroupNode::NamedNodeGroupChildren(t) => t.snapshot_edge(),
-            NamedNodeGroupNode::NamedNodeGroupAnchoredLast(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -912,13 +810,6 @@ impl ::sittir_core::prepare::Prepare for StringContentContentNodeSlot {
             StringContentContentNodeSlot::StringContentText(t) => t.gap_edges(),
             StringContentContentNodeSlot::EscapeSequence(t) => t.gap_edges(),
             StringContentContentNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            StringContentContentNodeSlot::StringContentText(t) => t.snapshot_edge(),
-            StringContentContentNodeSlot::EscapeSequence(t) => t.snapshot_edge(),
-            StringContentContentNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -1020,14 +911,6 @@ impl ::sittir_core::prepare::Prepare for ParametersElementsNodeSlot {
             ParametersElementsNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ParametersElementsNodeSlot::Capture(t) => t.snapshot_edge(),
-            ParametersElementsNodeSlot::String(t) => t.snapshot_edge(),
-            ParametersElementsNodeSlot::Identifier(t) => t.snapshot_edge(),
-            ParametersElementsNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ParametersElementsNodeSlot::Capture(t) => t.source_coordinate(),
@@ -1116,13 +999,6 @@ impl ::sittir_core::prepare::Prepare for MissingNodeNameNodeSlot {
             MissingNodeNameNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            MissingNodeNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            MissingNodeNameNodeSlot::String(t) => t.snapshot_edge(),
-            MissingNodeNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             MissingNodeNameNodeSlot::Identifier(t) => t.source_coordinate(),
@@ -1199,12 +1075,6 @@ impl ::sittir_core::prepare::Prepare for AnonymousNodeNameNodeSlot {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             AnonymousNodeNameNodeSlot::String(t) => t.gap_edges(),
-            AnonymousNodeNameNodeSlot::Underscore => None,
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            AnonymousNodeNameNodeSlot::String(t) => t.snapshot_edge(),
             AnonymousNodeNameNodeSlot::Underscore => None,
         }
     }
@@ -1352,19 +1222,6 @@ impl ::sittir_core::prepare::Prepare for GroupExpressionArmLeftNodeSlot {
             GroupExpressionArmLeftNodeSlot::GroupExpressionArm(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            GroupExpressionArmLeftNodeSlot::NamedNodePlain(t) => t.snapshot_edge(),
-            GroupExpressionArmLeftNodeSlot::NamedNodeSupertyped(t) => t.snapshot_edge(),
-            GroupExpressionArmLeftNodeSlot::AnonymousNode(t) => t.snapshot_edge(),
-            GroupExpressionArmLeftNodeSlot::MissingNode(t) => t.snapshot_edge(),
-            GroupExpressionArmLeftNodeSlot::Grouping(t) => t.snapshot_edge(),
-            GroupExpressionArmLeftNodeSlot::Predicate(t) => t.snapshot_edge(),
-            GroupExpressionArmLeftNodeSlot::List(t) => t.snapshot_edge(),
-            GroupExpressionArmLeftNodeSlot::FieldDefinition(t) => t.snapshot_edge(),
-            GroupExpressionArmLeftNodeSlot::GroupExpressionArm(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             GroupExpressionArmLeftNodeSlot::NamedNodePlain(t) => t.source_coordinate(),
@@ -1506,20 +1363,6 @@ impl ::sittir_core::prepare::Prepare for NamedNodeExpressionArmLeftNodeSlot {
             NamedNodeExpressionArmLeftNodeSlot::NamedNodeExpressionArm(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            NamedNodeExpressionArmLeftNodeSlot::NamedNodePlain(t) => t.snapshot_edge(),
-            NamedNodeExpressionArmLeftNodeSlot::NamedNodeSupertyped(t) => t.snapshot_edge(),
-            NamedNodeExpressionArmLeftNodeSlot::AnonymousNode(t) => t.snapshot_edge(),
-            NamedNodeExpressionArmLeftNodeSlot::MissingNode(t) => t.snapshot_edge(),
-            NamedNodeExpressionArmLeftNodeSlot::Grouping(t) => t.snapshot_edge(),
-            NamedNodeExpressionArmLeftNodeSlot::Predicate(t) => t.snapshot_edge(),
-            NamedNodeExpressionArmLeftNodeSlot::List(t) => t.snapshot_edge(),
-            NamedNodeExpressionArmLeftNodeSlot::FieldDefinition(t) => t.snapshot_edge(),
-            NamedNodeExpressionArmLeftNodeSlot::NegatedField(t) => t.snapshot_edge(),
-            NamedNodeExpressionArmLeftNodeSlot::NamedNodeExpressionArm(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             NamedNodeExpressionArmLeftNodeSlot::NamedNodePlain(t) => t.source_coordinate(),
@@ -1638,13 +1481,6 @@ impl ::sittir_core::prepare::Prepare for NamedNodePlainNameNodeSlot {
             NamedNodePlainNameNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            NamedNodePlainNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            NamedNodePlainNameNodeSlot::Underscore => None,
-            NamedNodePlainNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             NamedNodePlainNameNodeSlot::Identifier(t) => t.source_coordinate(),
@@ -1726,13 +1562,6 @@ impl ::sittir_core::prepare::Prepare for NamedNodeSupertypedNameNodeSlot {
             NamedNodeSupertypedNameNodeSlot::ImmediateIdentifier(t) => t.gap_edges(),
             NamedNodeSupertypedNameNodeSlot::ImmediateString(t) => t.gap_edges(),
             NamedNodeSupertypedNameNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            NamedNodeSupertypedNameNodeSlot::ImmediateIdentifier(t) => t.snapshot_edge(),
-            NamedNodeSupertypedNameNodeSlot::ImmediateString(t) => t.snapshot_edge(),
-            NamedNodeSupertypedNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -1859,9 +1688,6 @@ impl ::sittir_core::prepare::Prepare for ProgramNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -1876,12 +1702,8 @@ impl ::sittir_core::prepare::Prepare for ProgramNode {
 fn prepare_program<N: ProgramPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    let inner = ::sittir_core::prepare::LayoutTarget::inner_item(&parts.layout, overlay);
-    let first = ::sittir_core::prepare::outermost([::sittir_core::prepare::EdgeItems::first_item(&parts.definitions, overlay)].into_iter().flatten().next(), inner.clone(), ::sittir_core::options::Side::Before);
-    let last = ::sittir_core::prepare::outermost([::sittir_core::prepare::EdgeItems::last_item(&parts.definitions, overlay)].into_iter().flatten().next(), inner, ::sittir_core::options::Side::After);
-    let stamped = ::sittir_core::prepare::LayoutTarget::flanks(&parts.layout, overlay);
-    let flanks = ::sittir_core::prepare::root_flanks(first, last, stamped, options::allowed(options::SITE_PROGRAM_PROGRAM_BEFORE), options::allowed(options::SITE_PROGRAM_PROGRAM_AFTER), &options::WHITESPACE, ctx);
-    ::sittir_core::prepare::fill_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), flanks);
+    let flanks = ::sittir_core::prepare::LayoutTarget::flanks(&parts.layout, overlay);
+    ::sittir_core::prepare::root_flanks(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), flanks, options::allowed(options::SITE_PROGRAM_PROGRAM_BEFORE), options::allowed(options::SITE_PROGRAM_PROGRAM_AFTER), &options::WHITESPACE);
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(33), (None, None), ctx);
     {
         let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_definitions");
@@ -1956,9 +1778,6 @@ impl ::sittir_core::prepare::Prepare for EscapeSequenceNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -2091,9 +1910,6 @@ impl ::sittir_core::prepare::Prepare for IdentifierNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -2166,9 +1982,6 @@ impl ::sittir_core::prepare::Prepare for ImmediateIdentifierNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -2244,9 +2057,6 @@ impl ::sittir_core::prepare::Prepare for CaptureNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -2325,9 +2135,6 @@ impl ::sittir_core::prepare::Prepare for StringNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -2405,9 +2212,6 @@ impl ::sittir_core::prepare::Prepare for ImmediateStringNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -2484,9 +2288,6 @@ impl ::sittir_core::prepare::Prepare for StringContentNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -2566,9 +2367,6 @@ impl ::sittir_core::prepare::Prepare for StringContentTextNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -2646,9 +2444,6 @@ impl ::sittir_core::prepare::Prepare for ParametersNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -2739,9 +2534,6 @@ impl ::sittir_core::prepare::Prepare for CommentNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -2825,9 +2617,6 @@ impl ::sittir_core::prepare::Prepare for ListNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -2926,9 +2715,6 @@ impl ::sittir_core::prepare::Prepare for GroupingNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -3023,9 +2809,6 @@ impl ::sittir_core::prepare::Prepare for MissingNodeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -3115,9 +2898,6 @@ impl ::sittir_core::prepare::Prepare for AnonymousNodeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -3204,9 +2984,6 @@ impl ::sittir_core::prepare::Prepare for FieldDefinitionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -3284,9 +3061,6 @@ impl ::sittir_core::prepare::Prepare for NegatedFieldNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -3373,9 +3147,6 @@ impl ::sittir_core::prepare::Prepare for PredicateNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -3496,9 +3267,6 @@ impl ::sittir_core::prepare::Prepare for ListElementQuantifierNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -3577,9 +3345,6 @@ impl ::sittir_core::prepare::Prepare for GroupExpressionArmNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -3662,9 +3427,6 @@ impl ::sittir_core::prepare::Prepare for NamedNodeExpressionArmNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -3745,9 +3507,6 @@ impl ::sittir_core::prepare::Prepare for GroupingGroupNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -3866,9 +3625,6 @@ impl ::sittir_core::prepare::Prepare for NamedNodePlainNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -3965,9 +3721,6 @@ impl ::sittir_core::prepare::Prepare for NamedNodeSupertypedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -4059,9 +3812,6 @@ impl ::sittir_core::prepare::Prepare for NamedNodeGroupChildrenNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -4152,9 +3902,6 @@ impl ::sittir_core::prepare::Prepare for NamedNodeGroupAnchoredLastNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)

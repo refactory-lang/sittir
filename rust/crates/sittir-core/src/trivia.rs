@@ -149,21 +149,6 @@ pub trait TriviaSeam: 'static {
     }
 }
 
-impl<T> TriviaEntry<T> {
-    /// The node an entry renders as its source names, which source it is
-    /// (a tree's id, or a read's own side record) and the bytes it spans;
-    /// none for an entry that renders any other way.
-    #[must_use]
-    pub fn source_bytes(&self) -> Option<(crate::slot::NodeIdOrOwnedCoordinate, (bool, u32), crate::types::Span)> {
-        match self {
-            Self::Value(SlotValue::Coord(coord)) if coord.name().is_none() => Some((crate::slot::NodeIdOrOwnedCoordinate::Coordinate(coord.clone()), (false, coord.tree.0), coord.span)),
-            #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record, as_source: Some(source), .. }) => Some((crate::slot::NodeIdOrOwnedCoordinate::NodeId(crate::types::NodeId::record(record.at.0)), (true, source.read.0), source.span)),
-            _ => None,
-        }
-    }
-}
-
 impl<T: TriviaSeam> TriviaEntry<T> {
     fn seam_gap(&self) -> Option<LayoutKinds> {
         match self.value() {
@@ -351,11 +336,6 @@ impl Render for TriviaText {
 impl crate::prepare::Prepare for TriviaText {
     fn prepare(&mut self, _ctx: &crate::prepare::RenderContext<'_>) -> Result<(), crate::render::RenderError> {
         Ok(())
-    }
-
-    fn snapshot_edge(&self) -> Option<crate::prepare::SnapshotEdge> {
-        let bare = crate::prepare::TriviaReach::Bare;
-        self.span.map(|span| crate::prepare::SnapshotEdge { span, leading: bare, trailing: bare })
     }
 }
 

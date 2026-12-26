@@ -650,10 +650,6 @@ impl crate::render::SourceTable for MeasuringTable<'_> {
         self.sources.slot_layouts(coord)
     }
 
-    fn framed_span(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::Span> {
-        self.sources.framed_span(coord)
-    }
-
     fn renders_through_template(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
         self.holds(coord)
     }

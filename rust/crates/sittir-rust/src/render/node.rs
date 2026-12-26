@@ -1681,419 +1681,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            AnyNode::SourceFile(t) => t.snapshot_edge(),
-            AnyNode::ExpressionStatement(t) => t.snapshot_edge(),
-            AnyNode::MacroRule(t) => t.snapshot_edge(),
-            AnyNode::TokenBindingPattern(t) => t.snapshot_edge(),
-            AnyNode::TokenRepetitionPattern(t) => t.snapshot_edge(),
-            AnyNode::TokenRepetitionPatternText(t) => t.snapshot_edge(),
-            AnyNode::FragmentSpecifier(t) => t.snapshot_edge(),
-            AnyNode::TokenRepetition(t) => t.snapshot_edge(),
-            AnyNode::NonSpecialToken(t) => t.snapshot_edge(),
-            AnyNode::AttributeItem(t) => t.snapshot_edge(),
-            AnyNode::InnerAttributeItem(t) => t.snapshot_edge(),
-            AnyNode::Attribute(t) => t.snapshot_edge(),
-            AnyNode::ForeignModItem(t) => t.snapshot_edge(),
-            AnyNode::DeclarationList(t) => t.snapshot_edge(),
-            AnyNode::UnionItem(t) => t.snapshot_edge(),
-            AnyNode::EnumItem(t) => t.snapshot_edge(),
-            AnyNode::EnumVariantList(t) => t.snapshot_edge(),
-            AnyNode::EnumVariant(t) => t.snapshot_edge(),
-            AnyNode::FieldDeclarationList(t) => t.snapshot_edge(),
-            AnyNode::FieldDeclaration(t) => t.snapshot_edge(),
-            AnyNode::OrderedFieldDeclarationList(t) => t.snapshot_edge(),
-            AnyNode::ExternCrateDeclaration(t) => t.snapshot_edge(),
-            AnyNode::ConstItem(t) => t.snapshot_edge(),
-            AnyNode::StaticItem(t) => t.snapshot_edge(),
-            AnyNode::TypeItem(t) => t.snapshot_edge(),
-            AnyNode::FunctionItem(t) => t.snapshot_edge(),
-            AnyNode::FunctionSignatureItem(t) => t.snapshot_edge(),
-            AnyNode::WhereClause(t) => t.snapshot_edge(),
-            AnyNode::ImplItem(t) => t.snapshot_edge(),
-            AnyNode::TraitItem(t) => t.snapshot_edge(),
-            AnyNode::AssociatedType(t) => t.snapshot_edge(),
-            AnyNode::TraitBounds(t) => t.snapshot_edge(),
-            AnyNode::HigherRankedTraitBound(t) => t.snapshot_edge(),
-            AnyNode::RemovedTraitBound(t) => t.snapshot_edge(),
-            AnyNode::TypeParameters(t) => t.snapshot_edge(),
-            AnyNode::ConstParameter(t) => t.snapshot_edge(),
-            AnyNode::TypeParameter(t) => t.snapshot_edge(),
-            AnyNode::LifetimeParameter(t) => t.snapshot_edge(),
-            AnyNode::LetDeclaration(t) => t.snapshot_edge(),
-            AnyNode::UseDeclaration(t) => t.snapshot_edge(),
-            AnyNode::ScopedUseList(t) => t.snapshot_edge(),
-            AnyNode::UseList(t) => t.snapshot_edge(),
-            AnyNode::UseAsClause(t) => t.snapshot_edge(),
-            AnyNode::UseWildcard(t) => t.snapshot_edge(),
-            AnyNode::Parameters(t) => t.snapshot_edge(),
-            AnyNode::SelfParameter(t) => t.snapshot_edge(),
-            AnyNode::VariadicParameter(t) => t.snapshot_edge(),
-            AnyNode::Parameter(t) => t.snapshot_edge(),
-            AnyNode::ExternModifier(t) => t.snapshot_edge(),
-            AnyNode::VisibilityModifier(t) => t.snapshot_edge(),
-            AnyNode::BracketedType(t) => t.snapshot_edge(),
-            AnyNode::Lifetime(t) => t.snapshot_edge(),
-            AnyNode::ArrayType(t) => t.snapshot_edge(),
-            AnyNode::TupleType(t) => t.snapshot_edge(),
-            AnyNode::GenericFunction(t) => t.snapshot_edge(),
-            AnyNode::GenericType(t) => t.snapshot_edge(),
-            AnyNode::GenericTypeWithTurbofish(t) => t.snapshot_edge(),
-            AnyNode::BoundedType(t) => t.snapshot_edge(),
-            AnyNode::UseBounds(t) => t.snapshot_edge(),
-            AnyNode::TypeArguments(t) => t.snapshot_edge(),
-            AnyNode::TypeBinding(t) => t.snapshot_edge(),
-            AnyNode::ReferenceType(t) => t.snapshot_edge(),
-            AnyNode::AbstractType(t) => t.snapshot_edge(),
-            AnyNode::DynamicType(t) => t.snapshot_edge(),
-            AnyNode::MacroInvocation(t) => t.snapshot_edge(),
-            AnyNode::UnaryExpression(t) => t.snapshot_edge(),
-            AnyNode::TryExpression(t) => t.snapshot_edge(),
-            AnyNode::BinaryExpression(t) => t.snapshot_edge(),
-            AnyNode::AssignmentExpression(t) => t.snapshot_edge(),
-            AnyNode::CompoundAssignmentExpr(t) => t.snapshot_edge(),
-            AnyNode::TypeCastExpression(t) => t.snapshot_edge(),
-            AnyNode::ReturnExpression(t) => t.snapshot_edge(),
-            AnyNode::YieldExpression(t) => t.snapshot_edge(),
-            AnyNode::CallExpression(t) => t.snapshot_edge(),
-            AnyNode::Arguments(t) => t.snapshot_edge(),
-            AnyNode::ParenthesizedExpression(t) => t.snapshot_edge(),
-            AnyNode::TupleExpression(t) => t.snapshot_edge(),
-            AnyNode::StructExpression(t) => t.snapshot_edge(),
-            AnyNode::FieldInitializerList(t) => t.snapshot_edge(),
-            AnyNode::ShorthandFieldInitializer(t) => t.snapshot_edge(),
-            AnyNode::FieldInitializer(t) => t.snapshot_edge(),
-            AnyNode::BaseFieldInitializer(t) => t.snapshot_edge(),
-            AnyNode::IfExpression(t) => t.snapshot_edge(),
-            AnyNode::LetCondition(t) => t.snapshot_edge(),
-            AnyNode::LetChain(t) => t.snapshot_edge(),
-            AnyNode::ElseClause(t) => t.snapshot_edge(),
-            AnyNode::MatchExpression(t) => t.snapshot_edge(),
-            AnyNode::MatchBlock(t) => t.snapshot_edge(),
-            AnyNode::LastMatchArm(t) => t.snapshot_edge(),
-            AnyNode::MatchPattern(t) => t.snapshot_edge(),
-            AnyNode::WhileExpression(t) => t.snapshot_edge(),
-            AnyNode::LoopExpression(t) => t.snapshot_edge(),
-            AnyNode::ForExpression(t) => t.snapshot_edge(),
-            AnyNode::ConstBlock(t) => t.snapshot_edge(),
-            AnyNode::ClosureParameters(t) => t.snapshot_edge(),
-            AnyNode::Label(t) => t.snapshot_edge(),
-            AnyNode::BreakExpression(t) => t.snapshot_edge(),
-            AnyNode::ContinueExpression(t) => t.snapshot_edge(),
-            AnyNode::IndexExpression(t) => t.snapshot_edge(),
-            AnyNode::AwaitExpression(t) => t.snapshot_edge(),
-            AnyNode::FieldExpression(t) => t.snapshot_edge(),
-            AnyNode::UnsafeBlock(t) => t.snapshot_edge(),
-            AnyNode::AsyncBlock(t) => t.snapshot_edge(),
-            AnyNode::GenBlock(t) => t.snapshot_edge(),
-            AnyNode::TryBlock(t) => t.snapshot_edge(),
-            AnyNode::Block(t) => t.snapshot_edge(),
-            AnyNode::GenericPattern(t) => t.snapshot_edge(),
-            AnyNode::TuplePattern(t) => t.snapshot_edge(),
-            AnyNode::SlicePattern(t) => t.snapshot_edge(),
-            AnyNode::TupleStructPattern(t) => t.snapshot_edge(),
-            AnyNode::StructPattern(t) => t.snapshot_edge(),
-            AnyNode::MutPattern(t) => t.snapshot_edge(),
-            AnyNode::RefPattern(t) => t.snapshot_edge(),
-            AnyNode::CapturedPattern(t) => t.snapshot_edge(),
-            AnyNode::ReferencePattern(t) => t.snapshot_edge(),
-            AnyNode::NegativeLiteral(t) => t.snapshot_edge(),
-            AnyNode::StringLiteral(t) => t.snapshot_edge(),
-            AnyNode::StringOpen(t) => t.snapshot_edge(),
-            AnyNode::RawStringLiteral(t) => t.snapshot_edge(),
-            AnyNode::BooleanLiteral(t) => t.snapshot_edge(),
-            AnyNode::LineComment(t) => t.snapshot_edge(),
-            AnyNode::BlockComment(t) => t.snapshot_edge(),
-            AnyNode::Identifier(t) => t.snapshot_edge(),
-            AnyNode::Shebang(t) => t.snapshot_edge(),
-            AnyNode::Metavariable(t) => t.snapshot_edge(),
-            AnyNode::PrimitiveType(t) => t.snapshot_edge(),
-            AnyNode::MacroRules(t) => t.snapshot_edge(),
-            AnyNode::EnumVariantListElements(t) => t.snapshot_edge(),
-            AnyNode::FieldDeclarationListElements(t) => t.snapshot_edge(),
-            AnyNode::OrderedFieldDeclarationListElements(t) => t.snapshot_edge(),
-            AnyNode::WherePredicates(t) => t.snapshot_edge(),
-            AnyNode::TypeParametersElements(t) => t.snapshot_edge(),
-            AnyNode::UseClauses(t) => t.snapshot_edge(),
-            AnyNode::ParametersElements(t) => t.snapshot_edge(),
-            AnyNode::UseBoundsElements(t) => t.snapshot_edge(),
-            AnyNode::TypeArgumentsElements(t) => t.snapshot_edge(),
-            AnyNode::ArgumentsElements(t) => t.snapshot_edge(),
-            AnyNode::FieldInitializerListElements(t) => t.snapshot_edge(),
-            AnyNode::Patterns(t) => t.snapshot_edge(),
-            AnyNode::StructPatternElements(t) => t.snapshot_edge(),
-            AnyNode::UseWildcardGroup(t) => t.snapshot_edge(),
-            AnyNode::OrPatternElements(t) => t.snapshot_edge(),
-            AnyNode::DynamicTypeElements(t) => t.snapshot_edge(),
-            AnyNode::AbstractTypeElements(t) => t.snapshot_edge(),
-            AnyNode::BoundedTypeElements(t) => t.snapshot_edge(),
-            AnyNode::ParenthesizedType(t) => t.snapshot_edge(),
-            AnyNode::TupleTypeElements(t) => t.snapshot_edge(),
-            AnyNode::SliceType(t) => t.snapshot_edge(),
-            AnyNode::TokenTreePunctuation(t) => t.snapshot_edge(),
-            AnyNode::TokenKeywords(t) => t.snapshot_edge(),
-            AnyNode::AttributedElement(t) => t.snapshot_edge(),
-            AnyNode::ArrayExpressionListElements(t) => t.snapshot_edge(),
-            AnyNode::TupleExpressionElements(t) => t.snapshot_edge(),
-            AnyNode::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            AnyNode::IntegerLiteralHex(t) => t.snapshot_edge(),
-            AnyNode::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            AnyNode::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            AnyNode::CharLiteralPlain(t) => t.snapshot_edge(),
-            AnyNode::CharLiteralEmpty(t) => t.snapshot_edge(),
-            AnyNode::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            AnyNode::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            AnyNode::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            AnyNode::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            AnyNode::EscapeSequenceSimple(t) => t.snapshot_edge(),
-            AnyNode::EscapeSequenceUnicodeFixed(t) => t.snapshot_edge(),
-            AnyNode::EscapeSequenceUnicodeBraced(t) => t.snapshot_edge(),
-            AnyNode::EscapeSequenceHex(t) => t.snapshot_edge(),
-            AnyNode::AttributeInput(t) => t.snapshot_edge(),
-            AnyNode::ClosureExpressionBlock(t) => t.snapshot_edge(),
-            AnyNode::ClosureExpressionExpr(t) => t.snapshot_edge(),
-            AnyNode::ReferenceExpressionRaw(t) => t.snapshot_edge(),
-            AnyNode::ReferenceExpressionRawMutable(t) => t.snapshot_edge(),
-            AnyNode::ReferenceExpressionMutable(t) => t.snapshot_edge(),
-            AnyNode::ReferenceExpressionBare(t) => t.snapshot_edge(),
-            AnyNode::ImplItemPositiveClause(t) => t.snapshot_edge(),
-            AnyNode::ImplItemNegativeClause(t) => t.snapshot_edge(),
-            AnyNode::VisibilityModifierPublicScopePath(t) => t.snapshot_edge(),
-            AnyNode::VisibilityModifierPublicScope(t) => t.snapshot_edge(),
-            AnyNode::VisibilityModifierPublic(t) => t.snapshot_edge(),
-            AnyNode::FunctionTypeTrait(t) => t.snapshot_edge(),
-            AnyNode::FunctionTypePointer(t) => t.snapshot_edge(),
-            AnyNode::WherePredicateLifetime(t) => t.snapshot_edge(),
-            AnyNode::WherePredicateTypeBound(t) => t.snapshot_edge(),
-            AnyNode::ModItemExternal(t) => t.snapshot_edge(),
-            AnyNode::ModItemInline(t) => t.snapshot_edge(),
-            AnyNode::PointerTypeImmutable(t) => t.snapshot_edge(),
-            AnyNode::PointerTypeMutable(t) => t.snapshot_edge(),
-            AnyNode::RangeExpressionBounded(t) => t.snapshot_edge(),
-            AnyNode::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
-            AnyNode::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
-            AnyNode::RangeExpressionUnbounded(t) => t.snapshot_edge(),
-            AnyNode::ExpressionStatementTerminated(t) => t.snapshot_edge(),
-            AnyNode::MatchArmExpression(t) => t.snapshot_edge(),
-            AnyNode::MatchArmBlock(t) => t.snapshot_edge(),
-            AnyNode::LineCommentExtraSlashes(t) => t.snapshot_edge(),
-            AnyNode::LineCommentDocOuter(t) => t.snapshot_edge(),
-            AnyNode::LineCommentDocInner(t) => t.snapshot_edge(),
-            AnyNode::LineCommentRegular(t) => t.snapshot_edge(),
-            AnyNode::BlockCommentDocOuter(t) => t.snapshot_edge(),
-            AnyNode::BlockCommentDocInner(t) => t.snapshot_edge(),
-            AnyNode::BlockCommentRegular(t) => t.snapshot_edge(),
-            AnyNode::DelimTokenTreeParen(t) => t.snapshot_edge(),
-            AnyNode::DelimTokenTreeBracket(t) => t.snapshot_edge(),
-            AnyNode::DelimTokenTreeBrace(t) => t.snapshot_edge(),
-            AnyNode::FieldPatternShorthand(t) => t.snapshot_edge(),
-            AnyNode::FieldPatternNamed(t) => t.snapshot_edge(),
-            AnyNode::MacroDefinitionParen(t) => t.snapshot_edge(),
-            AnyNode::MacroDefinitionBracket(t) => t.snapshot_edge(),
-            AnyNode::MacroDefinitionBrace(t) => t.snapshot_edge(),
-            AnyNode::RangePatternUpperBounded(t) => t.snapshot_edge(),
-            AnyNode::RangePatternBounded(t) => t.snapshot_edge(),
-            AnyNode::RangePatternLowerBounded(t) => t.snapshot_edge(),
-            AnyNode::StructItemNamed(t) => t.snapshot_edge(),
-            AnyNode::StructItemTuple(t) => t.snapshot_edge(),
-            AnyNode::StructItemUnit(t) => t.snapshot_edge(),
-            AnyNode::AttributedFieldDeclaration(t) => t.snapshot_edge(),
-            AnyNode::AttributedEnumVariant(t) => t.snapshot_edge(),
-            AnyNode::AttributedParameter(t) => t.snapshot_edge(),
-            AnyNode::Argument(t) => t.snapshot_edge(),
-            AnyNode::AttributedOrderedField(t) => t.snapshot_edge(),
-            AnyNode::TypeArgument(t) => t.snapshot_edge(),
-            AnyNode::MatchBlockArms(t) => t.snapshot_edge(),
-            AnyNode::ParenthesizedTraitBound(t) => t.snapshot_edge(),
-            AnyNode::ParenthesizedPattern(t) => t.snapshot_edge(),
-            AnyNode::OrPatternList(t) => t.snapshot_edge(),
-            AnyNode::OrPatternPrefix(t) => t.snapshot_edge(),
-            AnyNode::TuplePatternElements(t) => t.snapshot_edge(),
-            AnyNode::ArrayExpressionRepeat(t) => t.snapshot_edge(),
-            AnyNode::ArrayExpressionList(t) => t.snapshot_edge(),
-            AnyNode::AttributedTypeParameter(t) => t.snapshot_edge(),
-            AnyNode::FloatLiteral(t) => t.snapshot_edge(),
-            AnyNode::StringContent(t) => t.snapshot_edge(),
-            AnyNode::RawStringLiteralContent(t) => t.snapshot_edge(),
-            AnyNode::RawStringLiteralStart(t) => t.snapshot_edge(),
-            AnyNode::RawStringLiteralEnd(t) => t.snapshot_edge(),
-            AnyNode::DocComment(t) => t.snapshot_edge(),
-            AnyNode::BlockCommentContent(t) => t.snapshot_edge(),
-            AnyNode::TraitInterfaceDeclarationBody(t) => t.snapshot_edge(),
-            AnyNode::ExtensionDeclarationBody(t) => t.snapshot_edge(),
-            AnyNode::ReceiverParameterDeclaration(t) => t.snapshot_edge(),
-            AnyNode::AttributedParameterReceiver(t) => t.snapshot_edge(),
-            AnyNode::ParametersElementsReceiver(t) => t.snapshot_edge(),
-            AnyNode::ParametersElementsReceiverGroup(t) => t.snapshot_edge(),
-            AnyNode::ErrorSentinel(t) => t.snapshot_edge(),
-            AnyNode::ParenTokenTreeMacro(t) => t.snapshot_edge(),
-            AnyNode::BracketTokenTreeMacro(t) => t.snapshot_edge(),
-            AnyNode::BraceTokenTreeMacro(t) => t.snapshot_edge(),
-            AnyNode::QualifiedIdentifier(t) => t.snapshot_edge(),
-            AnyNode::MacroType(t) => t.snapshot_edge(),
-            AnyNode::ClosureParameter(t) => t.snapshot_edge(),
-            AnyNode::ConstPattern(t) => t.snapshot_edge(),
-            AnyNode::MacroPattern(t) => t.snapshot_edge(),
-            AnyNode::MethodDeclaration(t) => t.snapshot_edge(),
-            AnyNode::SignatureMethodDeclaration(t) => t.snapshot_edge(),
-            AnyNode::EmptyStatement(_) => None,
-            AnyNode::UnitType(_) => None,
-            AnyNode::NeverType(_) => None,
-            AnyNode::MutableSpecifier => None,
-            AnyNode::UnitExpression(_) => None,
-            AnyNode::RemainingFieldPattern(_) => None,
-            AnyNode::InnerLineDocCommentMarker => None,
-            AnyNode::OuterLineDocCommentMarker => None,
-            AnyNode::Self_(_) => None,
-            AnyNode::Super(_) => None,
-            AnyNode::Crate(_) => None,
-            AnyNode::ImplItemUnsafeMarker => None,
-            AnyNode::_RangeExpressionUnbounded => None,
-            AnyNode::WildcardPattern(_) => None,
-            AnyNode::OuterDocCommentMarker => None,
-            AnyNode::InnerDocCommentMarker => None,
-            AnyNode::Tight => None,
-            AnyNode::Space => None,
-            AnyNode::Tab => None,
-            AnyNode::Newline => None,
-            AnyNode::Blankline => None,
-            AnyNode::DoubleBlankline => None,
-            AnyNode::Indent => None,
-            AnyNode::Dedent => None,
-            AnyNode::Semi => None,
-            AnyNode::EqGt => None,
-            AnyNode::Colon => None,
-            AnyNode::Dollar => None,
-            AnyNode::Lparen => None,
-            AnyNode::Rparen => None,
-            AnyNode::Plus => None,
-            AnyNode::Star => None,
-            AnyNode::Qmark => None,
-            AnyNode::BlockKeyword => None,
-            AnyNode::ExprKeyword => None,
-            AnyNode::Expr2021Keyword => None,
-            AnyNode::IdentKeyword => None,
-            AnyNode::ItemKeyword => None,
-            AnyNode::LifetimeKeyword => None,
-            AnyNode::LiteralKeyword => None,
-            AnyNode::MetaKeyword => None,
-            AnyNode::PatKeyword => None,
-            AnyNode::PatParamKeyword => None,
-            AnyNode::PathKeyword => None,
-            AnyNode::StmtKeyword => None,
-            AnyNode::TtKeyword => None,
-            AnyNode::TyKeyword => None,
-            AnyNode::VisKeyword => None,
-            AnyNode::Pound => None,
-            AnyNode::Lbrack => None,
-            AnyNode::Rbrack => None,
-            AnyNode::Bang => None,
-            AnyNode::UnsafeKeyword => None,
-            AnyNode::Lbrace => None,
-            AnyNode::Rbrace => None,
-            AnyNode::UnionKeyword => None,
-            AnyNode::EnumKeyword => None,
-            AnyNode::Eq => None,
-            AnyNode::ExternKeyword => None,
-            AnyNode::AsKeyword => None,
-            AnyNode::ConstKeyword => None,
-            AnyNode::StaticKeyword => None,
-            AnyNode::RefKeyword => None,
-            AnyNode::TypeKeyword => None,
-            AnyNode::DefaultKeyword => None,
-            AnyNode::AsyncKeyword => None,
-            AnyNode::FnKeyword => None,
-            AnyNode::DashGt => None,
-            AnyNode::WhereKeyword => None,
-            AnyNode::ImplKeyword => None,
-            AnyNode::TraitKeyword => None,
-            AnyNode::ForKeyword => None,
-            AnyNode::Lt => None,
-            AnyNode::Gt => None,
-            AnyNode::LetKeyword => None,
-            AnyNode::ElseKeyword => None,
-            AnyNode::UseKeyword => None,
-            AnyNode::ColonColon => None,
-            AnyNode::Amp => None,
-            AnyNode::DotDotDot => None,
-            AnyNode::Squote => None,
-            AnyNode::DynKeyword => None,
-            AnyNode::Dash => None,
-            AnyNode::AmpAmp => None,
-            AnyNode::PipePipe => None,
-            AnyNode::Pipe => None,
-            AnyNode::Caret => None,
-            AnyNode::EqEq => None,
-            AnyNode::BangEq => None,
-            AnyNode::LtEq => None,
-            AnyNode::GtEq => None,
-            AnyNode::LtLt => None,
-            AnyNode::GtGt => None,
-            AnyNode::Slash => None,
-            AnyNode::Percent => None,
-            AnyNode::PlusEq => None,
-            AnyNode::DashEq => None,
-            AnyNode::StarEq => None,
-            AnyNode::SlashEq => None,
-            AnyNode::PercentEq => None,
-            AnyNode::AmpEq => None,
-            AnyNode::PipeEq => None,
-            AnyNode::CaretEq => None,
-            AnyNode::LtLtEq => None,
-            AnyNode::GtGtEq => None,
-            AnyNode::ReturnKeyword => None,
-            AnyNode::YieldKeyword => None,
-            AnyNode::DotDot => None,
-            AnyNode::IfKeyword => None,
-            AnyNode::MatchKeyword => None,
-            AnyNode::Comma => None,
-            AnyNode::WhileKeyword => None,
-            AnyNode::LoopKeyword => None,
-            AnyNode::InKeyword => None,
-            AnyNode::BreakKeyword => None,
-            AnyNode::ContinueKeyword => None,
-            AnyNode::Dot => None,
-            AnyNode::AwaitKeyword => None,
-            AnyNode::MoveKeyword => None,
-            AnyNode::GenKeyword => None,
-            AnyNode::TryKeyword => None,
-            AnyNode::At => None,
-            AnyNode::StringClose => None,
-            AnyNode::TrueKeyword => None,
-            AnyNode::FalseKeyword => None,
-            AnyNode::SlashSlash => None,
-            AnyNode::SlashStar => None,
-            AnyNode::StarSlash => None,
-            AnyNode::U8Keyword => None,
-            AnyNode::I8Keyword => None,
-            AnyNode::U16Keyword => None,
-            AnyNode::I16Keyword => None,
-            AnyNode::U32Keyword => None,
-            AnyNode::I32Keyword => None,
-            AnyNode::U64Keyword => None,
-            AnyNode::I64Keyword => None,
-            AnyNode::U128Keyword => None,
-            AnyNode::I128Keyword => None,
-            AnyNode::IsizeKeyword => None,
-            AnyNode::UsizeKeyword => None,
-            AnyNode::F32Keyword => None,
-            AnyNode::F64Keyword => None,
-            AnyNode::BoolKeyword => None,
-            AnyNode::StrKeyword => None,
-            AnyNode::CharKeyword => None,
-            AnyNode::Underscore => None,
-            AnyNode::DotDotEq => None,
-            AnyNode::ModKeyword => None,
-            AnyNode::PubKeyword => None,
-            AnyNode::StructKeyword => None,
-            AnyNode::RawKeyword => None,
-            AnyNode::MacroRulesBang => None,
-            AnyNode::SelfModule(_) => None,
-            AnyNode::CrateVisibilityModifier(_) => None,
-            AnyNode::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             AnyNode::SourceFile(t) => t.source_coordinate(),
@@ -2578,22 +2165,6 @@ impl ::sittir_core::prepare::Prepare for TriviaNode {
             TriviaNode::Text(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TriviaNode::LineComment(t) => t.snapshot_edge(),
-            TriviaNode::BlockComment(t) => t.snapshot_edge(),
-            TriviaNode::Tight => None,
-            TriviaNode::Space => None,
-            TriviaNode::Tab => None,
-            TriviaNode::Newline => None,
-            TriviaNode::Blankline => None,
-            TriviaNode::DoubleBlankline => None,
-            TriviaNode::Indent => None,
-            TriviaNode::Dedent => None,
-            TriviaNode::Verbatim(t) => t.snapshot_edge(),
-            TriviaNode::Text(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             TriviaNode::LineComment(t) => t.source_coordinate(),
@@ -2785,33 +2356,6 @@ impl ::sittir_core::prepare::Prepare for StatementNode {
             StatementNode::UseDeclaration(t) => t.gap_edges(),
             StatementNode::ExternCrateDeclaration(t) => t.gap_edges(),
             StatementNode::StaticItem(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            StatementNode::ExpressionStatement(t) => t.snapshot_edge(),
-            StatementNode::DeclarationStatement(t) => t.snapshot_edge(),
-            StatementNode::ConstItem(t) => t.snapshot_edge(),
-            StatementNode::MacroInvocation(t) => t.snapshot_edge(),
-            StatementNode::MacroDefinition(t) => t.snapshot_edge(),
-            StatementNode::EmptyStatement(_) => None,
-            StatementNode::AttributeItem(t) => t.snapshot_edge(),
-            StatementNode::InnerAttributeItem(t) => t.snapshot_edge(),
-            StatementNode::ModItem(t) => t.snapshot_edge(),
-            StatementNode::ForeignModItem(t) => t.snapshot_edge(),
-            StatementNode::StructItem(t) => t.snapshot_edge(),
-            StatementNode::UnionItem(t) => t.snapshot_edge(),
-            StatementNode::EnumItem(t) => t.snapshot_edge(),
-            StatementNode::TypeItem(t) => t.snapshot_edge(),
-            StatementNode::FunctionItem(t) => t.snapshot_edge(),
-            StatementNode::FunctionSignatureItem(t) => t.snapshot_edge(),
-            StatementNode::ImplItem(t) => t.snapshot_edge(),
-            StatementNode::TraitItem(t) => t.snapshot_edge(),
-            StatementNode::AssociatedType(t) => t.snapshot_edge(),
-            StatementNode::LetDeclaration(t) => t.snapshot_edge(),
-            StatementNode::UseDeclaration(t) => t.snapshot_edge(),
-            StatementNode::ExternCrateDeclaration(t) => t.snapshot_edge(),
-            StatementNode::StaticItem(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -3022,31 +2566,6 @@ impl ::sittir_core::prepare::Prepare for DeclarationStatementNode {
             DeclarationStatementNode::StaticItem(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            DeclarationStatementNode::ConstItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::MacroInvocation(t) => t.snapshot_edge(),
-            DeclarationStatementNode::MacroDefinition(t) => t.snapshot_edge(),
-            DeclarationStatementNode::EmptyStatement(_) => None,
-            DeclarationStatementNode::AttributeItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::InnerAttributeItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::ModItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::ForeignModItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::StructItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::UnionItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::EnumItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::TypeItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::FunctionItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::FunctionSignatureItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::ImplItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::TraitItem(t) => t.snapshot_edge(),
-            DeclarationStatementNode::AssociatedType(t) => t.snapshot_edge(),
-            DeclarationStatementNode::LetDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementNode::UseDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementNode::ExternCrateDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementNode::StaticItem(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             DeclarationStatementNode::ConstItem(t) => t.source_coordinate(),
@@ -3176,13 +2695,6 @@ impl ::sittir_core::prepare::Prepare for MacroDefinitionNode {
             MacroDefinitionNode::MacroDefinitionBrace(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            MacroDefinitionNode::MacroDefinitionParen(t) => t.snapshot_edge(),
-            MacroDefinitionNode::MacroDefinitionBracket(t) => t.snapshot_edge(),
-            MacroDefinitionNode::MacroDefinitionBrace(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             MacroDefinitionNode::MacroDefinitionParen(t) => t.source_coordinate(),
@@ -3256,13 +2768,6 @@ impl ::sittir_core::prepare::Prepare for TokenTreePatternNode {
             TokenTreePatternNode::ParenTokenTreeMacro(t) => t.gap_edges(),
             TokenTreePatternNode::BracketTokenTreeMacro(t) => t.gap_edges(),
             TokenTreePatternNode::BraceTokenTreeMacro(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TokenTreePatternNode::ParenTokenTreeMacro(t) => t.snapshot_edge(),
-            TokenTreePatternNode::BracketTokenTreeMacro(t) => t.snapshot_edge(),
-            TokenTreePatternNode::BraceTokenTreeMacro(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -3340,13 +2845,6 @@ impl ::sittir_core::prepare::Prepare for TokenTreeNode {
             TokenTreeNode::BraceTokenTreeMacro(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TokenTreeNode::ParenTokenTreeMacro(t) => t.snapshot_edge(),
-            TokenTreeNode::BracketTokenTreeMacro(t) => t.snapshot_edge(),
-            TokenTreeNode::BraceTokenTreeMacro(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             TokenTreeNode::ParenTokenTreeMacro(t) => t.source_coordinate(),
@@ -3416,12 +2914,6 @@ impl ::sittir_core::prepare::Prepare for ModItemNode {
         match self {
             ModItemNode::ModItemExternal(t) => t.gap_edges(),
             ModItemNode::ModItemInline(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ModItemNode::ModItemExternal(t) => t.snapshot_edge(),
-            ModItemNode::ModItemInline(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -3496,13 +2988,6 @@ impl ::sittir_core::prepare::Prepare for StructItemNode {
             StructItemNode::StructItemUnit(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            StructItemNode::StructItemNamed(t) => t.snapshot_edge(),
-            StructItemNode::StructItemTuple(t) => t.snapshot_edge(),
-            StructItemNode::StructItemUnit(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             StructItemNode::StructItemNamed(t) => t.source_coordinate(),
@@ -3572,12 +3057,6 @@ impl ::sittir_core::prepare::Prepare for WherePredicateNode {
         match self {
             WherePredicateNode::WherePredicateLifetime(t) => t.gap_edges(),
             WherePredicateNode::WherePredicateTypeBound(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            WherePredicateNode::WherePredicateLifetime(t) => t.snapshot_edge(),
-            WherePredicateNode::WherePredicateTypeBound(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -3714,28 +3193,6 @@ impl ::sittir_core::prepare::Prepare for TypeNode {
             TypeNode::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TypeNode::AbstractType(t) => t.snapshot_edge(),
-            TypeNode::ReferenceType(t) => t.snapshot_edge(),
-            TypeNode::PointerType(t) => t.snapshot_edge(),
-            TypeNode::GenericType(t) => t.snapshot_edge(),
-            TypeNode::QualifiedIdentifier(t) => t.snapshot_edge(),
-            TypeNode::TupleType(t) => t.snapshot_edge(),
-            TypeNode::UnitType(_) => None,
-            TypeNode::ArrayType(t) => t.snapshot_edge(),
-            TypeNode::FunctionType(t) => t.snapshot_edge(),
-            TypeNode::Identifier(t) => t.snapshot_edge(),
-            TypeNode::MacroType(t) => t.snapshot_edge(),
-            TypeNode::NeverType(_) => None,
-            TypeNode::DynamicType(t) => t.snapshot_edge(),
-            TypeNode::BoundedType(t) => t.snapshot_edge(),
-            TypeNode::PrimitiveType(t) => t.snapshot_edge(),
-            TypeNode::SliceType(t) => t.snapshot_edge(),
-            TypeNode::ParenthesizedType(t) => t.snapshot_edge(),
-            TypeNode::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             TypeNode::AbstractType(t) => t.source_coordinate(),
@@ -3852,12 +3309,6 @@ impl ::sittir_core::prepare::Prepare for FunctionTypeNode {
             FunctionTypeNode::FunctionTypePointer(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            FunctionTypeNode::FunctionTypeTrait(t) => t.snapshot_edge(),
-            FunctionTypeNode::FunctionTypePointer(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             FunctionTypeNode::FunctionTypeTrait(t) => t.source_coordinate(),
@@ -3924,12 +3375,6 @@ impl ::sittir_core::prepare::Prepare for PointerTypeNode {
         match self {
             PointerTypeNode::PointerTypeImmutable(t) => t.gap_edges(),
             PointerTypeNode::PointerTypeMutable(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            PointerTypeNode::PointerTypeImmutable(t) => t.snapshot_edge(),
-            PointerTypeNode::PointerTypeMutable(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -4174,55 +3619,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ExpressionNode::UnaryExpression(t) => t.snapshot_edge(),
-            ExpressionNode::ReferenceExpression(t) => t.snapshot_edge(),
-            ExpressionNode::TryExpression(t) => t.snapshot_edge(),
-            ExpressionNode::BinaryExpression(t) => t.snapshot_edge(),
-            ExpressionNode::AssignmentExpression(t) => t.snapshot_edge(),
-            ExpressionNode::CompoundAssignmentExpr(t) => t.snapshot_edge(),
-            ExpressionNode::TypeCastExpression(t) => t.snapshot_edge(),
-            ExpressionNode::CallExpression(t) => t.snapshot_edge(),
-            ExpressionNode::ReturnExpression(t) => t.snapshot_edge(),
-            ExpressionNode::YieldExpression(t) => t.snapshot_edge(),
-            ExpressionNode::StringLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::RawStringLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::CharLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::BooleanLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::IntegerLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::FloatLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::Identifier(t) => t.snapshot_edge(),
-            ExpressionNode::Self_(_) => None,
-            ExpressionNode::QualifiedIdentifier(t) => t.snapshot_edge(),
-            ExpressionNode::GenericFunction(t) => t.snapshot_edge(),
-            ExpressionNode::AwaitExpression(t) => t.snapshot_edge(),
-            ExpressionNode::FieldExpression(t) => t.snapshot_edge(),
-            ExpressionNode::ArrayExpression(t) => t.snapshot_edge(),
-            ExpressionNode::TupleExpression(t) => t.snapshot_edge(),
-            ExpressionNode::MacroInvocation(t) => t.snapshot_edge(),
-            ExpressionNode::UnitExpression(_) => None,
-            ExpressionNode::BreakExpression(t) => t.snapshot_edge(),
-            ExpressionNode::ContinueExpression(t) => t.snapshot_edge(),
-            ExpressionNode::IndexExpression(t) => t.snapshot_edge(),
-            ExpressionNode::ClosureExpression(t) => t.snapshot_edge(),
-            ExpressionNode::ParenthesizedExpression(t) => t.snapshot_edge(),
-            ExpressionNode::StructExpression(t) => t.snapshot_edge(),
-            ExpressionNode::UnsafeBlock(t) => t.snapshot_edge(),
-            ExpressionNode::AsyncBlock(t) => t.snapshot_edge(),
-            ExpressionNode::GenBlock(t) => t.snapshot_edge(),
-            ExpressionNode::TryBlock(t) => t.snapshot_edge(),
-            ExpressionNode::Block(t) => t.snapshot_edge(),
-            ExpressionNode::IfExpression(t) => t.snapshot_edge(),
-            ExpressionNode::MatchExpression(t) => t.snapshot_edge(),
-            ExpressionNode::WhileExpression(t) => t.snapshot_edge(),
-            ExpressionNode::LoopExpression(t) => t.snapshot_edge(),
-            ExpressionNode::ForExpression(t) => t.snapshot_edge(),
-            ExpressionNode::ConstBlock(t) => t.snapshot_edge(),
-            ExpressionNode::RangeExpression(t) => t.snapshot_edge(),
-            ExpressionNode::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ExpressionNode::UnaryExpression(t) => t.source_coordinate(),
@@ -4424,13 +3820,6 @@ impl ::sittir_core::prepare::Prepare for DelimTokenTreeNode {
             DelimTokenTreeNode::DelimTokenTreeBrace(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            DelimTokenTreeNode::DelimTokenTreeParen(t) => t.snapshot_edge(),
-            DelimTokenTreeNode::DelimTokenTreeBracket(t) => t.snapshot_edge(),
-            DelimTokenTreeNode::DelimTokenTreeBrace(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             DelimTokenTreeNode::DelimTokenTreeParen(t) => t.source_coordinate(),
@@ -4508,14 +3897,6 @@ impl ::sittir_core::prepare::Prepare for RangeExpressionNode {
             RangeExpressionNode::RangeExpressionLowerBounded(t) => t.gap_edges(),
             RangeExpressionNode::RangeExpressionUpperBounded(t) => t.gap_edges(),
             RangeExpressionNode::RangeExpressionUnbounded(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            RangeExpressionNode::RangeExpressionBounded(t) => t.snapshot_edge(),
-            RangeExpressionNode::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
-            RangeExpressionNode::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
-            RangeExpressionNode::RangeExpressionUnbounded(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -4600,14 +3981,6 @@ impl ::sittir_core::prepare::Prepare for ReferenceExpressionNode {
             ReferenceExpressionNode::ReferenceExpressionBare(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ReferenceExpressionNode::ReferenceExpressionRaw(t) => t.snapshot_edge(),
-            ReferenceExpressionNode::ReferenceExpressionRawMutable(t) => t.snapshot_edge(),
-            ReferenceExpressionNode::ReferenceExpressionMutable(t) => t.snapshot_edge(),
-            ReferenceExpressionNode::ReferenceExpressionBare(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ReferenceExpressionNode::ReferenceExpressionRaw(t) => t.source_coordinate(),
@@ -4682,12 +4055,6 @@ impl ::sittir_core::prepare::Prepare for ArrayExpressionNode {
             ArrayExpressionNode::ArrayExpressionList(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ArrayExpressionNode::ArrayExpressionRepeat(t) => t.snapshot_edge(),
-            ArrayExpressionNode::ArrayExpressionList(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ArrayExpressionNode::ArrayExpressionRepeat(t) => t.source_coordinate(),
@@ -4754,12 +4121,6 @@ impl ::sittir_core::prepare::Prepare for ClosureExpressionNode {
         match self {
             ClosureExpressionNode::ClosureExpressionBlock(t) => t.gap_edges(),
             ClosureExpressionNode::ClosureExpressionExpr(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ClosureExpressionNode::ClosureExpressionBlock(t) => t.snapshot_edge(),
-            ClosureExpressionNode::ClosureExpressionExpr(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -4832,13 +4193,6 @@ impl ::sittir_core::prepare::Prepare for PatternNode {
             PatternNode::PatternNoTopAlt(t) => t.gap_edges(),
             PatternNode::OrPattern(t) => t.gap_edges(),
             PatternNode::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            PatternNode::PatternNoTopAlt(t) => t.snapshot_edge(),
-            PatternNode::OrPattern(t) => t.snapshot_edge(),
-            PatternNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -4916,13 +4270,6 @@ impl ::sittir_core::prepare::Prepare for RangePatternNode {
             RangePatternNode::RangePatternUpperBounded(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            RangePatternNode::RangePatternBounded(t) => t.snapshot_edge(),
-            RangePatternNode::RangePatternLowerBounded(t) => t.snapshot_edge(),
-            RangePatternNode::RangePatternUpperBounded(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             RangePatternNode::RangePatternBounded(t) => t.source_coordinate(),
@@ -4992,12 +4339,6 @@ impl ::sittir_core::prepare::Prepare for OrPatternNode {
         match self {
             OrPatternNode::OrPatternList(t) => t.gap_edges(),
             OrPatternNode::OrPatternPrefix(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            OrPatternNode::OrPatternList(t) => t.snapshot_edge(),
-            OrPatternNode::OrPatternPrefix(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -5090,18 +4431,6 @@ impl ::sittir_core::prepare::Prepare for LiteralPatternNode {
             LiteralPatternNode::FloatLiteral(t) => t.gap_edges(),
             LiteralPatternNode::NegativeLiteral(t) => t.gap_edges(),
             LiteralPatternNode::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            LiteralPatternNode::StringLiteral(t) => t.snapshot_edge(),
-            LiteralPatternNode::RawStringLiteral(t) => t.snapshot_edge(),
-            LiteralPatternNode::CharLiteral(t) => t.snapshot_edge(),
-            LiteralPatternNode::BooleanLiteral(t) => t.snapshot_edge(),
-            LiteralPatternNode::IntegerLiteral(t) => t.snapshot_edge(),
-            LiteralPatternNode::FloatLiteral(t) => t.snapshot_edge(),
-            LiteralPatternNode::NegativeLiteral(t) => t.snapshot_edge(),
-            LiteralPatternNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -5198,14 +4527,6 @@ impl ::sittir_core::prepare::Prepare for IntegerLiteralNode {
             IntegerLiteralNode::IntegerLiteralOctal(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            IntegerLiteralNode::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            IntegerLiteralNode::IntegerLiteralHex(t) => t.snapshot_edge(),
-            IntegerLiteralNode::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            IntegerLiteralNode::IntegerLiteralOctal(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             IntegerLiteralNode::IntegerLiteralDecimal(t) => t.source_coordinate(),
@@ -5288,14 +4609,6 @@ impl ::sittir_core::prepare::Prepare for CharLiteralNode {
             CharLiteralNode::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            CharLiteralNode::CharLiteralEscaped(t) => t.snapshot_edge(),
-            CharLiteralNode::CharLiteralPlain(t) => t.snapshot_edge(),
-            CharLiteralNode::CharLiteralEmpty(t) => t.snapshot_edge(),
-            CharLiteralNode::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             CharLiteralNode::CharLiteralEscaped(t) => t.source_coordinate(),
@@ -5372,13 +4685,6 @@ impl ::sittir_core::prepare::Prepare for PatternNoTopAltNode {
             PatternNoTopAltNode::PatternWithoutRange(t) => t.gap_edges(),
             PatternNoTopAltNode::RangePattern(t) => t.gap_edges(),
             PatternNoTopAltNode::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            PatternNoTopAltNode::PatternWithoutRange(t) => t.snapshot_edge(),
-            PatternNoTopAltNode::RangePattern(t) => t.snapshot_edge(),
-            PatternNoTopAltNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -5458,14 +4764,6 @@ impl ::sittir_core::prepare::Prepare for CharLiteralEscapedNode {
             CharLiteralEscapedNode::CharLiteralEscapedUnicodeFixed(t) => t.gap_edges(),
             CharLiteralEscapedNode::CharLiteralEscapedUnicodeBraced(t) => t.gap_edges(),
             CharLiteralEscapedNode::CharLiteralEscapedHex(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            CharLiteralEscapedNode::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            CharLiteralEscapedNode::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            CharLiteralEscapedNode::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            CharLiteralEscapedNode::CharLiteralEscapedHex(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -5602,27 +4900,6 @@ impl ::sittir_core::prepare::Prepare for BoundTypeNode {
             BoundTypeNode::SliceType(t) => t.gap_edges(),
             BoundTypeNode::ParenthesizedType(t) => t.gap_edges(),
             BoundTypeNode::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            BoundTypeNode::AbstractType(t) => t.snapshot_edge(),
-            BoundTypeNode::ReferenceType(t) => t.snapshot_edge(),
-            BoundTypeNode::PointerType(t) => t.snapshot_edge(),
-            BoundTypeNode::GenericType(t) => t.snapshot_edge(),
-            BoundTypeNode::QualifiedIdentifier(t) => t.snapshot_edge(),
-            BoundTypeNode::TupleType(t) => t.snapshot_edge(),
-            BoundTypeNode::UnitType(_) => None,
-            BoundTypeNode::ArrayType(t) => t.snapshot_edge(),
-            BoundTypeNode::FunctionTypeTrait(t) => t.snapshot_edge(),
-            BoundTypeNode::Identifier(t) => t.snapshot_edge(),
-            BoundTypeNode::MacroType(t) => t.snapshot_edge(),
-            BoundTypeNode::NeverType(_) => None,
-            BoundTypeNode::DynamicType(t) => t.snapshot_edge(),
-            BoundTypeNode::PrimitiveType(t) => t.snapshot_edge(),
-            BoundTypeNode::SliceType(t) => t.snapshot_edge(),
-            BoundTypeNode::ParenthesizedType(t) => t.snapshot_edge(),
-            BoundTypeNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -5802,28 +5079,6 @@ impl ::sittir_core::prepare::Prepare for PatternWithoutRangeNode {
             PatternWithoutRangeNode::WildcardPattern(edges) => Some(edges),
             PatternWithoutRangeNode::ParenthesizedPattern(t) => t.gap_edges(),
             PatternWithoutRangeNode::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            PatternWithoutRangeNode::LiteralPattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::Identifier(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::QualifiedIdentifier(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::GenericPattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::TuplePattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::TupleStructPattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::StructPattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::RefPattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::SlicePattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::CapturedPattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::ReferencePattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::RemainingFieldPattern(_) => None,
-            PatternWithoutRangeNode::MutPattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::ConstPattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::MacroPattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::WildcardPattern(_) => None,
-            PatternWithoutRangeNode::ParenthesizedPattern(t) => t.snapshot_edge(),
-            PatternWithoutRangeNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -6017,31 +5272,6 @@ impl ::sittir_core::prepare::Prepare for DeclarationStatementTraitItemNode {
             DeclarationStatementTraitItemNode::UseDeclaration(t) => t.gap_edges(),
             DeclarationStatementTraitItemNode::ExternCrateDeclaration(t) => t.gap_edges(),
             DeclarationStatementTraitItemNode::StaticItem(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            DeclarationStatementTraitItemNode::ConstItem(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::MacroInvocation(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::MacroDefinition(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::EmptyStatement(_) => None,
-            DeclarationStatementTraitItemNode::AttributeItem(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::InnerAttributeItem(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::ModItem(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::ForeignModItem(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::StructItem(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::UnionItem(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::EnumItem(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::TypeItem(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::MethodDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::SignatureMethodDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::ImplItem(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::TraitItem(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::AssociatedType(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::LetDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::UseDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::ExternCrateDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementTraitItemNode::StaticItem(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -6246,31 +5476,6 @@ impl ::sittir_core::prepare::Prepare for DeclarationStatementImplItemNode {
             DeclarationStatementImplItemNode::StaticItem(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            DeclarationStatementImplItemNode::ConstItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::MacroInvocation(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::MacroDefinition(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::EmptyStatement(_) => None,
-            DeclarationStatementImplItemNode::AttributeItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::InnerAttributeItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::ModItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::ForeignModItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::StructItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::UnionItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::EnumItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::TypeItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::MethodDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::FunctionSignatureItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::ImplItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::TraitItem(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::AssociatedType(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::LetDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::UseDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::ExternCrateDeclaration(t) => t.snapshot_edge(),
-            DeclarationStatementImplItemNode::StaticItem(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             DeclarationStatementImplItemNode::ConstItem(t) => t.source_coordinate(),
@@ -6436,22 +5641,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::ConstBlock(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ExpressionStatementContentNodeSlot::ExpressionStatementTerminated(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::UnsafeBlock(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::AsyncBlock(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::GenBlock(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::TryBlock(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::Block(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::IfExpression(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::MatchExpression(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::WhileExpression(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::LoopExpression(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::ForExpression(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ExpressionStatementContentNodeSlot::ExpressionStatementTerminated(t) => t.source_coordinate(),
@@ -6594,17 +5783,6 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionPatternTokensNodeSlot {
             TokenRepetitionPatternTokensNodeSlot::TokenBindingPattern(t) => t.gap_edges(),
             TokenRepetitionPatternTokensNodeSlot::Metavariable(t) => t.gap_edges(),
             TokenRepetitionPatternTokensNodeSlot::NonSpecialToken(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TokenRepetitionPatternTokensNodeSlot::ParenTokenTreeMacro(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokensNodeSlot::BracketTokenTreeMacro(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokensNodeSlot::BraceTokenTreeMacro(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokensNodeSlot::TokenRepetitionPattern(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokensNodeSlot::TokenBindingPattern(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokensNodeSlot::Metavariable(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokensNodeSlot::NonSpecialToken(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -6767,16 +5945,6 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionTokensNodeSlot {
             TokenRepetitionTokensNodeSlot::TokenRepetition(t) => t.gap_edges(),
             TokenRepetitionTokensNodeSlot::Metavariable(t) => t.gap_edges(),
             TokenRepetitionTokensNodeSlot::NonSpecialToken(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TokenRepetitionTokensNodeSlot::ParenTokenTreeMacro(t) => t.snapshot_edge(),
-            TokenRepetitionTokensNodeSlot::BracketTokenTreeMacro(t) => t.snapshot_edge(),
-            TokenRepetitionTokensNodeSlot::BraceTokenTreeMacro(t) => t.snapshot_edge(),
-            TokenRepetitionTokensNodeSlot::TokenRepetition(t) => t.snapshot_edge(),
-            TokenRepetitionTokensNodeSlot::Metavariable(t) => t.snapshot_edge(),
-            TokenRepetitionTokensNodeSlot::NonSpecialToken(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -6954,32 +6122,6 @@ impl ::sittir_core::prepare::Prepare for NonSpecialTokenContentNodeSlot {
             NonSpecialTokenContentNodeSlot::Super(edges) => Some(edges),
             NonSpecialTokenContentNodeSlot::Crate(edges) => Some(edges),
             NonSpecialTokenContentNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            NonSpecialTokenContentNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::Identifier(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::TokenTreePunctuation(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::TokenKeywords(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::MutableSpecifier => None,
-            NonSpecialTokenContentNodeSlot::Self_(_) => None,
-            NonSpecialTokenContentNodeSlot::Super(_) => None,
-            NonSpecialTokenContentNodeSlot::Crate(_) => None,
-            NonSpecialTokenContentNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -7175,16 +6317,6 @@ impl ::sittir_core::prepare::Prepare for AttributePathNodeSlot {
             AttributePathNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            AttributePathNodeSlot::Identifier(t) => t.snapshot_edge(),
-            AttributePathNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            AttributePathNodeSlot::Self_(_) => None,
-            AttributePathNodeSlot::Super(_) => None,
-            AttributePathNodeSlot::Crate(_) => None,
-            AttributePathNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             AttributePathNodeSlot::Identifier(t) => t.source_coordinate(),
@@ -7279,12 +6411,6 @@ impl ::sittir_core::prepare::Prepare for EnumVariantBodyNodeSlot {
             EnumVariantBodyNodeSlot::OrderedFieldDeclarationList(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            EnumVariantBodyNodeSlot::FieldDeclarationList(t) => t.snapshot_edge(),
-            EnumVariantBodyNodeSlot::OrderedFieldDeclarationList(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             EnumVariantBodyNodeSlot::FieldDeclarationList(t) => t.source_coordinate(),
@@ -7364,13 +6490,6 @@ impl ::sittir_core::prepare::Prepare for ExternCrateDeclarationModuleNodeSlot {
             ExternCrateDeclarationModuleNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ExternCrateDeclarationModuleNodeSlot::Identifier(t) => t.snapshot_edge(),
-            ExternCrateDeclarationModuleNodeSlot::Self_(_) => None,
-            ExternCrateDeclarationModuleNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ExternCrateDeclarationModuleNodeSlot::Identifier(t) => t.source_coordinate(),
@@ -7448,12 +6567,6 @@ impl ::sittir_core::prepare::Prepare for ImplItemTraitNodeSlot {
         match self {
             ImplItemTraitNodeSlot::ImplItemPositiveClause(t) => t.gap_edges(),
             ImplItemTraitNodeSlot::ImplItemNegativeClause(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ImplItemTraitNodeSlot::ImplItemPositiveClause(t) => t.snapshot_edge(),
-            ImplItemTraitNodeSlot::ImplItemNegativeClause(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -7606,31 +6719,6 @@ impl ::sittir_core::prepare::Prepare for TraitBoundsBoundsNodeSlot {
             TraitBoundsBoundsNodeSlot::UnitType(edges) => Some(edges),
             TraitBoundsBoundsNodeSlot::NeverType(edges) => Some(edges),
             TraitBoundsBoundsNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TraitBoundsBoundsNodeSlot::AbstractType(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::ReferenceType(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::PointerTypeImmutable(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::PointerTypeMutable(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::GenericType(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::TupleType(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::ArrayType(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::FunctionTypeTrait(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::Identifier(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::MacroType(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::DynamicType(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::PrimitiveType(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::SliceType(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::ParenthesizedType(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::Lifetime(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::HigherRankedTraitBound(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::RemovedTraitBound(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::UnitType(_) => None,
-            TraitBoundsBoundsNodeSlot::NeverType(_) => None,
-            TraitBoundsBoundsNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -7814,15 +6902,6 @@ impl ::sittir_core::prepare::Prepare for HigherRankedTraitBoundTypeNodeSlot {
             HigherRankedTraitBoundTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            HigherRankedTraitBoundTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            HigherRankedTraitBoundTypeNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            HigherRankedTraitBoundTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
-            HigherRankedTraitBoundTypeNodeSlot::FunctionTypeTrait(t) => t.snapshot_edge(),
-            HigherRankedTraitBoundTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             HigherRankedTraitBoundTypeNodeSlot::Identifier(t) => t.source_coordinate(),
@@ -7974,28 +7053,6 @@ impl ::sittir_core::prepare::Prepare for ConstParameterDefaultNodeSlot {
             ConstParameterDefaultNodeSlot::FloatLiteral(t) => t.gap_edges(),
             ConstParameterDefaultNodeSlot::NegativeLiteral(t) => t.gap_edges(),
             ConstParameterDefaultNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ConstParameterDefaultNodeSlot::Block(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::Identifier(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::NegativeLiteral(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -8187,20 +7244,6 @@ impl ::sittir_core::prepare::Prepare for UseDeclarationArgumentNodeSlot {
             UseDeclarationArgumentNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            UseDeclarationArgumentNodeSlot::Identifier(t) => t.snapshot_edge(),
-            UseDeclarationArgumentNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            UseDeclarationArgumentNodeSlot::UseAsClause(t) => t.snapshot_edge(),
-            UseDeclarationArgumentNodeSlot::UseList(t) => t.snapshot_edge(),
-            UseDeclarationArgumentNodeSlot::ScopedUseList(t) => t.snapshot_edge(),
-            UseDeclarationArgumentNodeSlot::UseWildcard(t) => t.snapshot_edge(),
-            UseDeclarationArgumentNodeSlot::Self_(_) => None,
-            UseDeclarationArgumentNodeSlot::Super(_) => None,
-            UseDeclarationArgumentNodeSlot::Crate(_) => None,
-            UseDeclarationArgumentNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             UseDeclarationArgumentNodeSlot::Identifier(t) => t.source_coordinate(),
@@ -8315,12 +7358,6 @@ impl ::sittir_core::prepare::Prepare for ParametersElementsNodeSlot {
             ParametersElementsNodeSlot::ParametersElementsReceiver(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ParametersElementsNodeSlot::ParametersElements(t) => t.snapshot_edge(),
-            ParametersElementsNodeSlot::ParametersElementsReceiver(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ParametersElementsNodeSlot::ParametersElements(t) => t.source_coordinate(),
@@ -8394,12 +7431,6 @@ impl ::sittir_core::prepare::Prepare for VisibilityModifierContentNodeSlot {
         match self {
             VisibilityModifierContentNodeSlot::VisibilityModifierPublic(t) => t.gap_edges(),
             VisibilityModifierContentNodeSlot::Crate(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            VisibilityModifierContentNodeSlot::VisibilityModifierPublic(t) => t.snapshot_edge(),
-            VisibilityModifierContentNodeSlot::Crate(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -8482,14 +7513,6 @@ impl ::sittir_core::prepare::Prepare for GenericFunctionFunctionNodeSlot {
             GenericFunctionFunctionNodeSlot::QualifiedIdentifier(t) => t.gap_edges(),
             GenericFunctionFunctionNodeSlot::FieldExpression(t) => t.gap_edges(),
             GenericFunctionFunctionNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            GenericFunctionFunctionNodeSlot::Identifier(t) => t.snapshot_edge(),
-            GenericFunctionFunctionNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            GenericFunctionFunctionNodeSlot::FieldExpression(t) => t.snapshot_edge(),
-            GenericFunctionFunctionNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -8580,13 +7603,6 @@ impl ::sittir_core::prepare::Prepare for GenericTypeTypeNodeSlot {
             GenericTypeTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            GenericTypeTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            GenericTypeTypeNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            GenericTypeTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             GenericTypeTypeNodeSlot::Identifier(t) => t.source_coordinate(),
@@ -8670,13 +7686,6 @@ impl ::sittir_core::prepare::Prepare for GenericTypeWithTurbofishTypeNodeSlot {
             GenericTypeWithTurbofishTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            GenericTypeWithTurbofishTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            GenericTypeWithTurbofishTypeNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            GenericTypeWithTurbofishTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             GenericTypeWithTurbofishTypeNodeSlot::Identifier(t) => t.source_coordinate(),
@@ -8758,13 +7767,6 @@ impl ::sittir_core::prepare::Prepare for MacroInvocationCalleeNodeSlot {
             MacroInvocationCalleeNodeSlot::QualifiedIdentifier(t) => t.gap_edges(),
             MacroInvocationCalleeNodeSlot::Identifier(t) => t.gap_edges(),
             MacroInvocationCalleeNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            MacroInvocationCalleeNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            MacroInvocationCalleeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            MacroInvocationCalleeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -9319,67 +8321,6 @@ impl ::sittir_core::prepare::Prepare for CallExpressionFunctionNodeSlot {
             CallExpressionFunctionNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            CallExpressionFunctionNodeSlot::UnaryExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ReferenceExpressionRaw(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ReferenceExpressionRawMutable(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ReferenceExpressionMutable(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ReferenceExpressionBare(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::TryExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::BinaryExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::AssignmentExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::CompoundAssignmentExpr(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::TypeCastExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::CallExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ReturnExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::YieldExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::Identifier(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::GenericFunction(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::AwaitExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::FieldExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ArrayExpressionRepeat(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ArrayExpressionList(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::TupleExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::MacroInvocation(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::BreakExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ContinueExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::IndexExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ClosureExpressionBlock(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ClosureExpressionExpr(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::StructExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::UnsafeBlock(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::AsyncBlock(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::GenBlock(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::TryBlock(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::Block(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::IfExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::MatchExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::WhileExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::LoopExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ForExpression(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::Self_(_) => None,
-            CallExpressionFunctionNodeSlot::UnitExpression(_) => None,
-            CallExpressionFunctionNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             CallExpressionFunctionNodeSlot::UnaryExpression(t) => t.source_coordinate(),
@@ -9737,14 +8678,6 @@ impl ::sittir_core::prepare::Prepare for StructExpressionTypeNodeSlot {
             StructExpressionTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            StructExpressionTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            StructExpressionTypeNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            StructExpressionTypeNodeSlot::GenericTypeWithTurbofish(t) => t.snapshot_edge(),
-            StructExpressionTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             StructExpressionTypeNodeSlot::Identifier(t) => t.source_coordinate(),
@@ -9843,16 +8776,6 @@ impl ::sittir_core::prepare::Prepare for FieldInitializerNameNodeSlot {
             FieldInitializerNameNodeSlot::IntegerLiteralBinary(t) => t.gap_edges(),
             FieldInitializerNameNodeSlot::IntegerLiteralOctal(t) => t.gap_edges(),
             FieldInitializerNameNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            FieldInitializerNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            FieldInitializerNameNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            FieldInitializerNameNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            FieldInitializerNameNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            FieldInitializerNameNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            FieldInitializerNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -10193,73 +9116,6 @@ impl ::sittir_core::prepare::Prepare for IfExpressionConditionNodeSlot {
             IfExpressionConditionNodeSlot::Self_(edges) => Some(edges),
             IfExpressionConditionNodeSlot::UnitExpression(edges) => Some(edges),
             IfExpressionConditionNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            IfExpressionConditionNodeSlot::UnaryExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ReferenceExpressionRaw(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ReferenceExpressionRawMutable(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ReferenceExpressionMutable(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ReferenceExpressionBare(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::TryExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::BinaryExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::AssignmentExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::CompoundAssignmentExpr(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::TypeCastExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::CallExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ReturnExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::YieldExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::Identifier(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::GenericFunction(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::AwaitExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::FieldExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ArrayExpressionRepeat(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ArrayExpressionList(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::TupleExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::MacroInvocation(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::BreakExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ContinueExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::IndexExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ClosureExpressionBlock(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ClosureExpressionExpr(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::StructExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::UnsafeBlock(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::AsyncBlock(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::GenBlock(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::TryBlock(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::Block(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::IfExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::MatchExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::WhileExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::LoopExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ForExpression(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::RangeExpressionBounded(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::RangeExpressionUnbounded(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::LetCondition(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::LetChain(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::Self_(_) => None,
-            IfExpressionConditionNodeSlot::UnitExpression(_) => None,
-            IfExpressionConditionNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -10887,73 +9743,6 @@ impl ::sittir_core::prepare::Prepare for LetChainLeftNodeSlot {
             LetChainLeftNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            LetChainLeftNodeSlot::LetChain(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::LetCondition(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::UnaryExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ReferenceExpressionRaw(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ReferenceExpressionRawMutable(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ReferenceExpressionMutable(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ReferenceExpressionBare(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::TryExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::BinaryExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::AssignmentExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::CompoundAssignmentExpr(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::TypeCastExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::CallExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ReturnExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::YieldExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::Identifier(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::GenericFunction(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::AwaitExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::FieldExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ArrayExpressionRepeat(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ArrayExpressionList(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::TupleExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::MacroInvocation(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::BreakExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ContinueExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::IndexExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ClosureExpressionBlock(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ClosureExpressionExpr(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::StructExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::UnsafeBlock(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::AsyncBlock(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::GenBlock(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::TryBlock(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::Block(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::IfExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::MatchExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::WhileExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::LoopExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ForExpression(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::RangeExpressionBounded(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::RangeExpressionUnbounded(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::Self_(_) => None,
-            LetChainLeftNodeSlot::UnitExpression(_) => None,
-            LetChainLeftNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             LetChainLeftNodeSlot::LetChain(t) => t.source_coordinate(),
@@ -11575,72 +10364,6 @@ impl ::sittir_core::prepare::Prepare for LetChainRightNodeSlot {
             LetChainRightNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            LetChainRightNodeSlot::LetCondition(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::UnaryExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ReferenceExpressionRaw(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ReferenceExpressionRawMutable(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ReferenceExpressionMutable(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ReferenceExpressionBare(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::TryExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::BinaryExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::AssignmentExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::CompoundAssignmentExpr(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::TypeCastExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::CallExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ReturnExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::YieldExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::Identifier(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::GenericFunction(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::AwaitExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::FieldExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ArrayExpressionRepeat(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ArrayExpressionList(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::TupleExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::MacroInvocation(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::BreakExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ContinueExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::IndexExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ClosureExpressionBlock(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ClosureExpressionExpr(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::StructExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::UnsafeBlock(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::AsyncBlock(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::GenBlock(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::TryBlock(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::Block(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::IfExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::MatchExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::WhileExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::LoopExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ForExpression(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::RangeExpressionBounded(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::RangeExpressionUnbounded(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::Self_(_) => None,
-            LetChainRightNodeSlot::UnitExpression(_) => None,
-            LetChainRightNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             LetChainRightNodeSlot::LetCondition(t) => t.source_coordinate(),
@@ -12015,12 +10738,6 @@ impl ::sittir_core::prepare::Prepare for ElseClauseBodyNodeSlot {
             ElseClauseBodyNodeSlot::IfExpression(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ElseClauseBodyNodeSlot::Block(t) => t.snapshot_edge(),
-            ElseClauseBodyNodeSlot::IfExpression(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ElseClauseBodyNodeSlot::Block(t) => t.source_coordinate(),
@@ -12093,12 +10810,6 @@ impl ::sittir_core::prepare::Prepare for LastMatchArmAttributesNodeSlot {
         match self {
             LastMatchArmAttributesNodeSlot::AttributeItem(t) => t.gap_edges(),
             LastMatchArmAttributesNodeSlot::InnerAttributeItem(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            LastMatchArmAttributesNodeSlot::AttributeItem(t) => t.snapshot_edge(),
-            LastMatchArmAttributesNodeSlot::InnerAttributeItem(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -12217,12 +10928,6 @@ impl ::sittir_core::prepare::Prepare for ClosureParametersParametersNodeSlot {
             ClosureParametersParametersNodeSlot::Parameter(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ClosureParametersParametersNodeSlot::ClosureParameter(t) => t.snapshot_edge(),
-            ClosureParametersParametersNodeSlot::Parameter(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ClosureParametersParametersNodeSlot::ClosureParameter(t) => t.source_coordinate(),
@@ -12303,14 +11008,6 @@ impl ::sittir_core::prepare::Prepare for TupleStructPatternTypeNodeSlot {
             TupleStructPatternTypeNodeSlot::QualifiedIdentifier(t) => t.gap_edges(),
             TupleStructPatternTypeNodeSlot::GenericTypeWithTurbofish(t) => t.gap_edges(),
             TupleStructPatternTypeNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TupleStructPatternTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            TupleStructPatternTypeNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            TupleStructPatternTypeNodeSlot::GenericTypeWithTurbofish(t) => t.snapshot_edge(),
-            TupleStructPatternTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -12411,16 +11108,6 @@ impl ::sittir_core::prepare::Prepare for NegativeLiteralValueNodeSlot {
             NegativeLiteralValueNodeSlot::IntegerLiteralOctal(t) => t.gap_edges(),
             NegativeLiteralValueNodeSlot::FloatLiteral(t) => t.gap_edges(),
             NegativeLiteralValueNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            NegativeLiteralValueNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            NegativeLiteralValueNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            NegativeLiteralValueNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            NegativeLiteralValueNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            NegativeLiteralValueNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            NegativeLiteralValueNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -12531,16 +11218,6 @@ impl ::sittir_core::prepare::Prepare for StringLiteralElementsNodeSlot {
             StringLiteralElementsNodeSlot::EscapeSequenceHex(t) => t.gap_edges(),
             StringLiteralElementsNodeSlot::StringContent(t) => t.gap_edges(),
             StringLiteralElementsNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            StringLiteralElementsNodeSlot::EscapeSequenceSimple(t) => t.snapshot_edge(),
-            StringLiteralElementsNodeSlot::EscapeSequenceUnicodeFixed(t) => t.snapshot_edge(),
-            StringLiteralElementsNodeSlot::EscapeSequenceUnicodeBraced(t) => t.snapshot_edge(),
-            StringLiteralElementsNodeSlot::EscapeSequenceHex(t) => t.snapshot_edge(),
-            StringLiteralElementsNodeSlot::StringContent(t) => t.snapshot_edge(),
-            StringLiteralElementsNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -12679,15 +11356,6 @@ impl ::sittir_core::prepare::Prepare for LineCommentContentNodeSlot {
             LineCommentContentNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            LineCommentContentNodeSlot::LineCommentExtraSlashes(t) => t.snapshot_edge(),
-            LineCommentContentNodeSlot::LineCommentDocOuter(t) => t.snapshot_edge(),
-            LineCommentContentNodeSlot::LineCommentDocInner(t) => t.snapshot_edge(),
-            LineCommentContentNodeSlot::LineCommentRegular(t) => t.snapshot_edge(),
-            LineCommentContentNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             LineCommentContentNodeSlot::LineCommentExtraSlashes(t) => t.source_coordinate(),
@@ -12785,14 +11453,6 @@ impl ::sittir_core::prepare::Prepare for BlockCommentContentNodeSlot {
             BlockCommentContentNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            BlockCommentContentNodeSlot::BlockCommentDocOuter(t) => t.snapshot_edge(),
-            BlockCommentContentNodeSlot::BlockCommentDocInner(t) => t.snapshot_edge(),
-            BlockCommentContentNodeSlot::BlockCommentRegular(t) => t.snapshot_edge(),
-            BlockCommentContentNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             BlockCommentContentNodeSlot::BlockCommentDocOuter(t) => t.source_coordinate(),
@@ -12887,13 +11547,6 @@ impl ::sittir_core::prepare::Prepare for UseBoundsElementsItemNodeSlot {
             UseBoundsElementsItemNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            UseBoundsElementsItemNodeSlot::Lifetime(t) => t.snapshot_edge(),
-            UseBoundsElementsItemNodeSlot::Identifier(t) => t.snapshot_edge(),
-            UseBoundsElementsItemNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             UseBoundsElementsItemNodeSlot::Lifetime(t) => t.source_coordinate(),
@@ -12975,13 +11628,6 @@ impl ::sittir_core::prepare::Prepare for FieldInitializerListElementsItemNodeSlo
             FieldInitializerListElementsItemNodeSlot::ShorthandFieldInitializer(t) => t.gap_edges(),
             FieldInitializerListElementsItemNodeSlot::FieldInitializer(t) => t.gap_edges(),
             FieldInitializerListElementsItemNodeSlot::BaseFieldInitializer(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            FieldInitializerListElementsItemNodeSlot::ShorthandFieldInitializer(t) => t.snapshot_edge(),
-            FieldInitializerListElementsItemNodeSlot::FieldInitializer(t) => t.snapshot_edge(),
-            FieldInitializerListElementsItemNodeSlot::BaseFieldInitializer(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -13066,13 +11712,6 @@ impl ::sittir_core::prepare::Prepare for StructPatternElementsItemNodeSlot {
             StructPatternElementsItemNodeSlot::FieldPatternShorthand(t) => t.gap_edges(),
             StructPatternElementsItemNodeSlot::FieldPatternNamed(t) => t.gap_edges(),
             StructPatternElementsItemNodeSlot::RemainingFieldPattern(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            StructPatternElementsItemNodeSlot::FieldPatternShorthand(t) => t.snapshot_edge(),
-            StructPatternElementsItemNodeSlot::FieldPatternNamed(t) => t.snapshot_edge(),
-            StructPatternElementsItemNodeSlot::RemainingFieldPattern(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -13184,20 +11823,6 @@ impl ::sittir_core::prepare::Prepare for DynamicTypeElementsItemNodeSlot {
             DynamicTypeElementsItemNodeSlot::FunctionTypeTrait(t) => t.gap_edges(),
             DynamicTypeElementsItemNodeSlot::ParenthesizedTraitBound(t) => t.gap_edges(),
             DynamicTypeElementsItemNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            DynamicTypeElementsItemNodeSlot::Lifetime(t) => t.snapshot_edge(),
-            DynamicTypeElementsItemNodeSlot::UseBounds(t) => t.snapshot_edge(),
-            DynamicTypeElementsItemNodeSlot::HigherRankedTraitBound(t) => t.snapshot_edge(),
-            DynamicTypeElementsItemNodeSlot::RemovedTraitBound(t) => t.snapshot_edge(),
-            DynamicTypeElementsItemNodeSlot::Identifier(t) => t.snapshot_edge(),
-            DynamicTypeElementsItemNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            DynamicTypeElementsItemNodeSlot::GenericType(t) => t.snapshot_edge(),
-            DynamicTypeElementsItemNodeSlot::FunctionTypeTrait(t) => t.snapshot_edge(),
-            DynamicTypeElementsItemNodeSlot::ParenthesizedTraitBound(t) => t.snapshot_edge(),
-            DynamicTypeElementsItemNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -13554,72 +12179,6 @@ impl ::sittir_core::prepare::Prepare for ArrayExpressionListElementsItemNodeSlot
             ArrayExpressionListElementsItemNodeSlot::Self_(edges) => Some(edges),
             ArrayExpressionListElementsItemNodeSlot::UnitExpression(edges) => Some(edges),
             ArrayExpressionListElementsItemNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ArrayExpressionListElementsItemNodeSlot::AttributedElement(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::UnaryExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ReferenceExpressionRaw(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ReferenceExpressionRawMutable(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ReferenceExpressionMutable(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ReferenceExpressionBare(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::TryExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::BinaryExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::AssignmentExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::CompoundAssignmentExpr(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::TypeCastExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::CallExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ReturnExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::YieldExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::Identifier(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::GenericFunction(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::AwaitExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::FieldExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ArrayExpressionRepeat(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ArrayExpressionList(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::TupleExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::MacroInvocation(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::BreakExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ContinueExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::IndexExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ClosureExpressionBlock(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ClosureExpressionExpr(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::StructExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::UnsafeBlock(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::AsyncBlock(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::GenBlock(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::TryBlock(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::Block(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::IfExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::MatchExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::WhileExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::LoopExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ForExpression(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::RangeExpressionBounded(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::RangeExpressionUnbounded(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::Self_(_) => None,
-            ArrayExpressionListElementsItemNodeSlot::UnitExpression(_) => None,
-            ArrayExpressionListElementsItemNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -14238,72 +12797,6 @@ impl ::sittir_core::prepare::Prepare for ClosureExpressionExprBodyNodeSlot {
             ClosureExpressionExprBodyNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ClosureExpressionExprBodyNodeSlot::UnaryExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ReferenceExpressionRaw(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ReferenceExpressionRawMutable(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ReferenceExpressionMutable(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ReferenceExpressionBare(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::TryExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::BinaryExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::AssignmentExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::CompoundAssignmentExpr(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::TypeCastExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::CallExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ReturnExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::YieldExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::Identifier(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::GenericFunction(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::AwaitExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::FieldExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ArrayExpressionRepeat(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ArrayExpressionList(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::TupleExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::MacroInvocation(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::BreakExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ContinueExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::IndexExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ClosureExpressionBlock(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ClosureExpressionExpr(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::StructExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::UnsafeBlock(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::AsyncBlock(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::GenBlock(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::TryBlock(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::Block(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::IfExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::MatchExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::WhileExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::LoopExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ForExpression(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::RangeExpressionBounded(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::RangeExpressionUnbounded(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::Self_(_) => None,
-            ClosureExpressionExprBodyNodeSlot::UnitExpression(_) => None,
-            ClosureExpressionExprBodyNodeSlot::Underscore => None,
-            ClosureExpressionExprBodyNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ClosureExpressionExprBodyNodeSlot::UnaryExpression(t) => t.source_coordinate(),
@@ -14686,14 +13179,6 @@ impl ::sittir_core::prepare::Prepare for ImplItemPositiveClauseTraitNodeSlot {
             ImplItemPositiveClauseTraitNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ImplItemPositiveClauseTraitNodeSlot::Identifier(t) => t.snapshot_edge(),
-            ImplItemPositiveClauseTraitNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            ImplItemPositiveClauseTraitNodeSlot::GenericType(t) => t.snapshot_edge(),
-            ImplItemPositiveClauseTraitNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ImplItemPositiveClauseTraitNodeSlot::Identifier(t) => t.source_coordinate(),
@@ -14787,14 +13272,6 @@ impl ::sittir_core::prepare::Prepare for VisibilityModifierPublicScopeContentNod
             VisibilityModifierPublicScopeContentNodeSlot::Self_(edges) => Some(edges),
             VisibilityModifierPublicScopeContentNodeSlot::Super(edges) => Some(edges),
             VisibilityModifierPublicScopeContentNodeSlot::Crate(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            VisibilityModifierPublicScopeContentNodeSlot::VisibilityModifierPublicScopePath(t) => t.snapshot_edge(),
-            VisibilityModifierPublicScopeContentNodeSlot::Self_(_) => None,
-            VisibilityModifierPublicScopeContentNodeSlot::Super(_) => None,
-            VisibilityModifierPublicScopeContentNodeSlot::Crate(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -14964,21 +13441,6 @@ impl ::sittir_core::prepare::Prepare for MatchArmBlockBodyNodeSlot {
             MatchArmBlockBodyNodeSlot::ConstBlock(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            MatchArmBlockBodyNodeSlot::UnsafeBlock(t) => t.snapshot_edge(),
-            MatchArmBlockBodyNodeSlot::AsyncBlock(t) => t.snapshot_edge(),
-            MatchArmBlockBodyNodeSlot::GenBlock(t) => t.snapshot_edge(),
-            MatchArmBlockBodyNodeSlot::TryBlock(t) => t.snapshot_edge(),
-            MatchArmBlockBodyNodeSlot::Block(t) => t.snapshot_edge(),
-            MatchArmBlockBodyNodeSlot::IfExpression(t) => t.snapshot_edge(),
-            MatchArmBlockBodyNodeSlot::MatchExpression(t) => t.snapshot_edge(),
-            MatchArmBlockBodyNodeSlot::WhileExpression(t) => t.snapshot_edge(),
-            MatchArmBlockBodyNodeSlot::LoopExpression(t) => t.snapshot_edge(),
-            MatchArmBlockBodyNodeSlot::ForExpression(t) => t.snapshot_edge(),
-            MatchArmBlockBodyNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             MatchArmBlockBodyNodeSlot::UnsafeBlock(t) => t.source_coordinate(),
@@ -15107,15 +13569,6 @@ impl ::sittir_core::prepare::Prepare for DelimTokenTreeParenTokensNodeSlot {
             DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeParen(t) => t.gap_edges(),
             DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBracket(t) => t.gap_edges(),
             DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBrace(t) => t.gap_edges(),
-            DelimTokenTreeParenTokensNodeSlot::Dollar => None,
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            DelimTokenTreeParenTokensNodeSlot::NonSpecialToken(t) => t.snapshot_edge(),
-            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeParen(t) => t.snapshot_edge(),
-            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBracket(t) => t.snapshot_edge(),
-            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBrace(t) => t.snapshot_edge(),
             DelimTokenTreeParenTokensNodeSlot::Dollar => None,
         }
     }
@@ -15285,31 +13738,6 @@ impl ::sittir_core::prepare::Prepare for RangePatternUpperBoundedEndNodeSlot {
             RangePatternUpperBoundedEndNodeSlot::Super(edges) => Some(edges),
             RangePatternUpperBoundedEndNodeSlot::Crate(edges) => Some(edges),
             RangePatternUpperBoundedEndNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            RangePatternUpperBoundedEndNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::NegativeLiteral(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::Identifier(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            RangePatternUpperBoundedEndNodeSlot::Self_(_) => None,
-            RangePatternUpperBoundedEndNodeSlot::Super(_) => None,
-            RangePatternUpperBoundedEndNodeSlot::Crate(_) => None,
-            RangePatternUpperBoundedEndNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -15656,33 +14084,6 @@ impl ::sittir_core::prepare::Prepare for AttributedParameterContentNodeSlot {
             AttributedParameterContentNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            AttributedParameterContentNodeSlot::Parameter(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::VariadicParameter(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::AbstractType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::ReferenceType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::PointerTypeImmutable(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::PointerTypeMutable(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::GenericType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::TupleType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::ArrayType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::FunctionTypeTrait(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::FunctionTypePointer(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::Identifier(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::MacroType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::DynamicType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::BoundedType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::PrimitiveType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::SliceType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::ParenthesizedType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::UnitType(_) => None,
-            AttributedParameterContentNodeSlot::NeverType(_) => None,
-            AttributedParameterContentNodeSlot::Underscore => None,
-            AttributedParameterContentNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             AttributedParameterContentNodeSlot::Parameter(t) => t.source_coordinate(),
@@ -16004,47 +14405,6 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentContentNodeSlot {
             TypeArgumentContentNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TypeArgumentContentNodeSlot::AbstractType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::ReferenceType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::PointerTypeImmutable(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::PointerTypeMutable(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::GenericType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::TupleType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::ArrayType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::FunctionTypeTrait(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::FunctionTypePointer(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::Identifier(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::MacroType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::DynamicType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::BoundedType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::PrimitiveType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::SliceType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::ParenthesizedType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::TypeBinding(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::Lifetime(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::Block(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::UnitType(_) => None,
-            TypeArgumentContentNodeSlot::NeverType(_) => None,
-            TypeArgumentContentNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             TypeArgumentContentNodeSlot::AbstractType(t) => t.source_coordinate(),
@@ -16298,13 +14658,6 @@ impl ::sittir_core::prepare::Prepare for MatchBlockArmsArmsNodeSlot {
             MatchBlockArmsArmsNodeSlot::LastMatchArm(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            MatchBlockArmsArmsNodeSlot::MatchArmExpression(t) => t.snapshot_edge(),
-            MatchBlockArmsArmsNodeSlot::MatchArmBlock(t) => t.snapshot_edge(),
-            MatchBlockArmsArmsNodeSlot::LastMatchArm(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             MatchBlockArmsArmsNodeSlot::MatchArmExpression(t) => t.source_coordinate(),
@@ -16398,16 +14751,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedTraitBoundTypeNodeSlot {
             ParenthesizedTraitBoundTypeNodeSlot::FunctionTypeTrait(t) => t.gap_edges(),
             ParenthesizedTraitBoundTypeNodeSlot::BoundedType(t) => t.gap_edges(),
             ParenthesizedTraitBoundTypeNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ParenthesizedTraitBoundTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            ParenthesizedTraitBoundTypeNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            ParenthesizedTraitBoundTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
-            ParenthesizedTraitBoundTypeNodeSlot::FunctionTypeTrait(t) => t.snapshot_edge(),
-            ParenthesizedTraitBoundTypeNodeSlot::BoundedType(t) => t.snapshot_edge(),
-            ParenthesizedTraitBoundTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -16639,46 +14982,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedPatternPatternNodeSlot {
             ParenthesizedPatternPatternNodeSlot::ParenthesizedPattern(t) => t.gap_edges(),
             ParenthesizedPatternPatternNodeSlot::WildcardPattern(edges) => Some(edges),
             ParenthesizedPatternPatternNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ParenthesizedPatternPatternNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::NegativeLiteral(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::Identifier(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::GenericPattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::TuplePattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::TupleStructPattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::StructPattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::RefPattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::SlicePattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::CapturedPattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::ReferencePattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::MutPattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::RangePatternBounded(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::RangePatternLowerBounded(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::RangePatternUpperBounded(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::OrPatternList(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::OrPatternPrefix(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::ConstPattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::MacroPattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::ParenthesizedPattern(t) => t.snapshot_edge(),
-            ParenthesizedPatternPatternNodeSlot::WildcardPattern(_) => None,
-            ParenthesizedPatternPatternNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -16971,13 +15274,6 @@ impl ::sittir_core::prepare::Prepare for AttributedTypeParameterContentNodeSlot 
             AttributedTypeParameterContentNodeSlot::ConstParameter(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            AttributedTypeParameterContentNodeSlot::TypeParameter(t) => t.snapshot_edge(),
-            AttributedTypeParameterContentNodeSlot::LifetimeParameter(t) => t.snapshot_edge(),
-            AttributedTypeParameterContentNodeSlot::ConstParameter(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             AttributedTypeParameterContentNodeSlot::TypeParameter(t) => t.source_coordinate(),
@@ -17055,12 +15351,6 @@ impl ::sittir_core::prepare::Prepare for AttributedParameterReceiverContentNodeS
         match self {
             AttributedParameterReceiverContentNodeSlot::ReceiverParameterDeclaration(t) => t.gap_edges(),
             AttributedParameterReceiverContentNodeSlot::SelfParameter(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            AttributedParameterReceiverContentNodeSlot::ReceiverParameterDeclaration(t) => t.snapshot_edge(),
-            AttributedParameterReceiverContentNodeSlot::SelfParameter(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -17159,18 +15449,6 @@ impl ::sittir_core::prepare::Prepare for ParenTokenTreeMacroTokensNodeSlot {
             ParenTokenTreeMacroTokensNodeSlot::NonSpecialToken(t) => t.gap_edges(),
             ParenTokenTreeMacroTokensNodeSlot::TokenRepetitionPattern(t) => t.gap_edges(),
             ParenTokenTreeMacroTokensNodeSlot::TokenBindingPattern(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ParenTokenTreeMacroTokensNodeSlot::ParenTokenTreeMacro(t) => t.snapshot_edge(),
-            ParenTokenTreeMacroTokensNodeSlot::BracketTokenTreeMacro(t) => t.snapshot_edge(),
-            ParenTokenTreeMacroTokensNodeSlot::BraceTokenTreeMacro(t) => t.snapshot_edge(),
-            ParenTokenTreeMacroTokensNodeSlot::TokenRepetition(t) => t.snapshot_edge(),
-            ParenTokenTreeMacroTokensNodeSlot::Metavariable(t) => t.snapshot_edge(),
-            ParenTokenTreeMacroTokensNodeSlot::NonSpecialToken(t) => t.snapshot_edge(),
-            ParenTokenTreeMacroTokensNodeSlot::TokenRepetitionPattern(t) => t.snapshot_edge(),
-            ParenTokenTreeMacroTokensNodeSlot::TokenBindingPattern(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -17308,19 +15586,6 @@ impl ::sittir_core::prepare::Prepare for QualifiedIdentifierQualifierNodeSlot {
             QualifiedIdentifierQualifierNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            QualifiedIdentifierQualifierNodeSlot::Identifier(t) => t.snapshot_edge(),
-            QualifiedIdentifierQualifierNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            QualifiedIdentifierQualifierNodeSlot::BracketedType(t) => t.snapshot_edge(),
-            QualifiedIdentifierQualifierNodeSlot::GenericTypeWithTurbofish(t) => t.snapshot_edge(),
-            QualifiedIdentifierQualifierNodeSlot::GenericType(t) => t.snapshot_edge(),
-            QualifiedIdentifierQualifierNodeSlot::Self_(_) => None,
-            QualifiedIdentifierQualifierNodeSlot::Super(_) => None,
-            QualifiedIdentifierQualifierNodeSlot::Crate(_) => None,
-            QualifiedIdentifierQualifierNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             QualifiedIdentifierQualifierNodeSlot::Identifier(t) => t.source_coordinate(),
@@ -17433,13 +15698,6 @@ impl ::sittir_core::prepare::Prepare for QualifiedIdentifierNameNodeSlot {
             QualifiedIdentifierNameNodeSlot::Identifier(t) => t.gap_edges(),
             QualifiedIdentifierNameNodeSlot::Super(edges) => Some(edges),
             QualifiedIdentifierNameNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            QualifiedIdentifierNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            QualifiedIdentifierNameNodeSlot::Super(_) => None,
-            QualifiedIdentifierNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -17563,9 +15821,6 @@ impl ::sittir_core::prepare::Prepare for SourceFileNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -17580,12 +15835,8 @@ impl ::sittir_core::prepare::Prepare for SourceFileNode {
 fn prepare_source_file<N: SourceFilePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    let inner = ::sittir_core::prepare::LayoutTarget::inner_item(&parts.layout, overlay);
-    let first = ::sittir_core::prepare::outermost([::sittir_core::prepare::EdgeItems::first_item(&parts.shebang, overlay), ::sittir_core::prepare::EdgeItems::first_item(&parts.statements, overlay)].into_iter().flatten().next(), inner.clone(), ::sittir_core::options::Side::Before);
-    let last = ::sittir_core::prepare::outermost([::sittir_core::prepare::EdgeItems::last_item(&parts.statements, overlay), ::sittir_core::prepare::EdgeItems::last_item(&parts.shebang, overlay)].into_iter().flatten().next(), inner, ::sittir_core::options::Side::After);
-    let stamped = ::sittir_core::prepare::LayoutTarget::flanks(&parts.layout, overlay);
-    let flanks = ::sittir_core::prepare::root_flanks(first, last, stamped, options::allowed(options::SITE_SOURCE_FILE_SOURCE_FILE_BEFORE), options::allowed(options::SITE_SOURCE_FILE_SOURCE_FILE_AFTER), &options::WHITESPACE, ctx);
-    ::sittir_core::prepare::fill_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), flanks);
+    let flanks = ::sittir_core::prepare::LayoutTarget::flanks(&parts.layout, overlay);
+    ::sittir_core::prepare::root_flanks(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), flanks, options::allowed(options::SITE_SOURCE_FILE_SOURCE_FILE_BEFORE), options::allowed(options::SITE_SOURCE_FILE_SOURCE_FILE_AFTER), &options::WHITESPACE);
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(176), (None, None), ctx);
     {
         let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_statements");
@@ -17621,11 +15872,6 @@ impl ::sittir_core::prepare::Prepare for EmptyStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             EmptyStatementNode::EmptyStatement(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            EmptyStatementNode::EmptyStatement(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -17707,9 +15953,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -17788,9 +16031,6 @@ impl ::sittir_core::prepare::Prepare for MacroRuleNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -17872,9 +16112,6 @@ impl ::sittir_core::prepare::Prepare for TokenBindingPatternNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -17963,9 +16200,6 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionPatternNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18050,9 +16284,6 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionPatternTextNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -18229,9 +16460,6 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18319,9 +16547,6 @@ impl ::sittir_core::prepare::Prepare for NonSpecialTokenNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18397,9 +16622,6 @@ impl ::sittir_core::prepare::Prepare for AttributeItemNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -18477,9 +16699,6 @@ impl ::sittir_core::prepare::Prepare for InnerAttributeItemNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -18560,9 +16779,6 @@ impl ::sittir_core::prepare::Prepare for AttributeNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -18648,9 +16864,6 @@ impl ::sittir_core::prepare::Prepare for ForeignModItemNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18731,9 +16944,6 @@ impl ::sittir_core::prepare::Prepare for DeclarationListNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -18829,9 +17039,6 @@ impl ::sittir_core::prepare::Prepare for UnionItemNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18925,9 +17132,6 @@ impl ::sittir_core::prepare::Prepare for EnumItemNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19008,9 +17212,6 @@ impl ::sittir_core::prepare::Prepare for EnumVariantListNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -19098,9 +17299,6 @@ impl ::sittir_core::prepare::Prepare for EnumVariantNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19180,9 +17378,6 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationListNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -19267,9 +17462,6 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19348,9 +17540,6 @@ impl ::sittir_core::prepare::Prepare for OrderedFieldDeclarationListNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -19434,9 +17623,6 @@ impl ::sittir_core::prepare::Prepare for ExternCrateDeclarationNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -19525,9 +17711,6 @@ impl ::sittir_core::prepare::Prepare for ConstItemNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -19624,9 +17807,6 @@ impl ::sittir_core::prepare::Prepare for StaticItemNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19721,9 +17901,6 @@ impl ::sittir_core::prepare::Prepare for TypeItemNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -19842,9 +18019,6 @@ impl ::sittir_core::prepare::Prepare for FunctionItemNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19961,9 +18135,6 @@ impl ::sittir_core::prepare::Prepare for FunctionSignatureItemNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20046,9 +18217,6 @@ impl ::sittir_core::prepare::Prepare for WhereClauseNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -20141,9 +18309,6 @@ impl ::sittir_core::prepare::Prepare for ImplItemNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -20244,9 +18409,6 @@ impl ::sittir_core::prepare::Prepare for TraitItemNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20338,9 +18500,6 @@ impl ::sittir_core::prepare::Prepare for AssociatedTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20427,9 +18586,6 @@ impl ::sittir_core::prepare::Prepare for TraitBoundsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20515,9 +18671,6 @@ impl ::sittir_core::prepare::Prepare for HigherRankedTraitBoundNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20596,9 +18749,6 @@ impl ::sittir_core::prepare::Prepare for RemovedTraitBoundNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20675,9 +18825,6 @@ impl ::sittir_core::prepare::Prepare for TypeParametersNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -20761,9 +18908,6 @@ impl ::sittir_core::prepare::Prepare for ConstParameterNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -20850,9 +18994,6 @@ impl ::sittir_core::prepare::Prepare for TypeParameterNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20934,9 +19075,6 @@ impl ::sittir_core::prepare::Prepare for LifetimeParameterNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -21028,9 +19166,6 @@ impl ::sittir_core::prepare::Prepare for LetDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21114,9 +19249,6 @@ impl ::sittir_core::prepare::Prepare for UseDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21198,9 +19330,6 @@ impl ::sittir_core::prepare::Prepare for ScopedUseListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21278,9 +19407,6 @@ impl ::sittir_core::prepare::Prepare for UseListNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -21362,9 +19488,6 @@ impl ::sittir_core::prepare::Prepare for UseAsClauseNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21443,9 +19566,6 @@ impl ::sittir_core::prepare::Prepare for UseWildcardNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21522,9 +19642,6 @@ impl ::sittir_core::prepare::Prepare for ParametersNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -21609,9 +19726,6 @@ impl ::sittir_core::prepare::Prepare for SelfParameterNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21691,9 +19805,6 @@ impl ::sittir_core::prepare::Prepare for VariadicParameterNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -21778,9 +19889,6 @@ impl ::sittir_core::prepare::Prepare for ParameterNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21859,9 +19967,6 @@ impl ::sittir_core::prepare::Prepare for ExternModifierNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21938,9 +20043,6 @@ impl ::sittir_core::prepare::Prepare for VisibilityModifierNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -22021,9 +20123,6 @@ impl ::sittir_core::prepare::Prepare for BracketedTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22101,9 +20200,6 @@ impl ::sittir_core::prepare::Prepare for LifetimeNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -22185,9 +20281,6 @@ impl ::sittir_core::prepare::Prepare for ArrayTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22266,9 +20359,6 @@ impl ::sittir_core::prepare::Prepare for TupleTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22311,11 +20401,6 @@ impl ::sittir_core::prepare::Prepare for UnitTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             UnitTypeNode::UnitType(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            UnitTypeNode::UnitType(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -22400,9 +20485,6 @@ impl ::sittir_core::prepare::Prepare for GenericFunctionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22483,9 +20565,6 @@ impl ::sittir_core::prepare::Prepare for GenericTypeNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -22568,9 +20647,6 @@ impl ::sittir_core::prepare::Prepare for GenericTypeWithTurbofishNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22649,9 +20725,6 @@ impl ::sittir_core::prepare::Prepare for BoundedTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22727,9 +20800,6 @@ impl ::sittir_core::prepare::Prepare for UseBoundsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -22807,9 +20877,6 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -22893,9 +20960,6 @@ impl ::sittir_core::prepare::Prepare for TypeBindingNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -22982,9 +21046,6 @@ impl ::sittir_core::prepare::Prepare for ReferenceTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -23028,11 +21089,6 @@ impl ::sittir_core::prepare::Prepare for NeverTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             NeverTypeNode::NeverType(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            NeverTypeNode::NeverType(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -23114,9 +21170,6 @@ impl ::sittir_core::prepare::Prepare for AbstractTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -23193,9 +21246,6 @@ impl ::sittir_core::prepare::Prepare for DynamicTypeNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -23310,9 +21360,6 @@ impl ::sittir_core::prepare::Prepare for MacroInvocationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -23394,9 +21441,6 @@ impl ::sittir_core::prepare::Prepare for UnaryExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -23477,9 +21521,6 @@ impl ::sittir_core::prepare::Prepare for TryExpressionNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -23564,9 +21605,6 @@ impl ::sittir_core::prepare::Prepare for BinaryExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -23648,9 +21686,6 @@ impl ::sittir_core::prepare::Prepare for AssignmentExpressionNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -23736,9 +21771,6 @@ impl ::sittir_core::prepare::Prepare for CompoundAssignmentExprNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -23821,9 +21853,6 @@ impl ::sittir_core::prepare::Prepare for TypeCastExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -23902,9 +21931,6 @@ impl ::sittir_core::prepare::Prepare for ReturnExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -23981,9 +22007,6 @@ impl ::sittir_core::prepare::Prepare for YieldExpressionNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -24065,9 +22088,6 @@ impl ::sittir_core::prepare::Prepare for CallExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -24146,9 +22166,6 @@ impl ::sittir_core::prepare::Prepare for ArgumentsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -24225,9 +22242,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedExpressionNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -24306,9 +22320,6 @@ impl ::sittir_core::prepare::Prepare for TupleExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -24351,11 +22362,6 @@ impl ::sittir_core::prepare::Prepare for UnitExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             UnitExpressionNode::UnitExpression(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            UnitExpressionNode::UnitExpression(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -24440,9 +22446,6 @@ impl ::sittir_core::prepare::Prepare for StructExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -24520,9 +22523,6 @@ impl ::sittir_core::prepare::Prepare for FieldInitializerListNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -24606,9 +22606,6 @@ impl ::sittir_core::prepare::Prepare for ShorthandFieldInitializerNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -24702,9 +22699,6 @@ impl ::sittir_core::prepare::Prepare for FieldInitializerNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -24789,9 +22783,6 @@ impl ::sittir_core::prepare::Prepare for BaseFieldInitializerNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -24875,9 +22866,6 @@ impl ::sittir_core::prepare::Prepare for IfExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -24959,9 +22947,6 @@ impl ::sittir_core::prepare::Prepare for LetConditionNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -25050,9 +23035,6 @@ impl ::sittir_core::prepare::Prepare for LetChainNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -25135,9 +23117,6 @@ impl ::sittir_core::prepare::Prepare for ElseClauseNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -25218,9 +23197,6 @@ impl ::sittir_core::prepare::Prepare for MatchExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -25298,9 +23274,6 @@ impl ::sittir_core::prepare::Prepare for MatchBlockNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -25391,9 +23364,6 @@ impl ::sittir_core::prepare::Prepare for LastMatchArmNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -25483,9 +23453,6 @@ impl ::sittir_core::prepare::Prepare for MatchPatternNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -25570,9 +23537,6 @@ impl ::sittir_core::prepare::Prepare for WhileExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -25654,9 +23618,6 @@ impl ::sittir_core::prepare::Prepare for LoopExpressionNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -25745,9 +23706,6 @@ impl ::sittir_core::prepare::Prepare for ForExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -25829,9 +23787,6 @@ impl ::sittir_core::prepare::Prepare for ConstBlockNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -25916,9 +23871,6 @@ impl ::sittir_core::prepare::Prepare for ClosureParametersNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -26001,9 +23953,6 @@ impl ::sittir_core::prepare::Prepare for LabelNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -26084,9 +24033,6 @@ impl ::sittir_core::prepare::Prepare for BreakExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -26164,9 +24110,6 @@ impl ::sittir_core::prepare::Prepare for ContinueExpressionNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -26248,9 +24191,6 @@ impl ::sittir_core::prepare::Prepare for IndexExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -26328,9 +24268,6 @@ impl ::sittir_core::prepare::Prepare for AwaitExpressionNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -26412,9 +24349,6 @@ impl ::sittir_core::prepare::Prepare for FieldExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -26492,9 +24426,6 @@ impl ::sittir_core::prepare::Prepare for UnsafeBlockNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -26576,9 +24507,6 @@ impl ::sittir_core::prepare::Prepare for AsyncBlockNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -26659,9 +24587,6 @@ impl ::sittir_core::prepare::Prepare for GenBlockNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -26738,9 +24663,6 @@ impl ::sittir_core::prepare::Prepare for TryBlockNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -26827,9 +24749,6 @@ impl ::sittir_core::prepare::Prepare for BlockNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -26918,9 +24837,6 @@ impl ::sittir_core::prepare::Prepare for GenericPatternNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -26999,9 +24915,6 @@ impl ::sittir_core::prepare::Prepare for TuplePatternNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -27078,9 +24991,6 @@ impl ::sittir_core::prepare::Prepare for SlicePatternNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -27161,9 +25071,6 @@ impl ::sittir_core::prepare::Prepare for TupleStructPatternNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -27246,9 +25153,6 @@ impl ::sittir_core::prepare::Prepare for StructPatternNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -27292,11 +25196,6 @@ impl ::sittir_core::prepare::Prepare for RemainingFieldPatternNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             RemainingFieldPatternNode::RemainingFieldPattern(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            RemainingFieldPatternNode::RemainingFieldPattern(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -27380,9 +25279,6 @@ impl ::sittir_core::prepare::Prepare for MutPatternNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -27468,9 +25364,6 @@ impl ::sittir_core::prepare::Prepare for RefPatternNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -27551,9 +25444,6 @@ impl ::sittir_core::prepare::Prepare for CapturedPatternNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -27636,9 +25526,6 @@ impl ::sittir_core::prepare::Prepare for ReferencePatternNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -27715,9 +25602,6 @@ impl ::sittir_core::prepare::Prepare for NegativeLiteralNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -27799,9 +25683,6 @@ impl ::sittir_core::prepare::Prepare for StringLiteralNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -27881,9 +25762,6 @@ impl ::sittir_core::prepare::Prepare for StringOpenNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -27965,9 +25843,6 @@ impl ::sittir_core::prepare::Prepare for RawStringLiteralNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -28097,9 +25972,6 @@ impl ::sittir_core::prepare::Prepare for LineCommentNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -28240,9 +26112,6 @@ impl ::sittir_core::prepare::Prepare for BlockCommentNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -28317,9 +26186,6 @@ impl ::sittir_core::prepare::Prepare for IdentifierNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -28403,9 +26269,6 @@ impl ::sittir_core::prepare::Prepare for ShebangNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -28446,11 +26309,6 @@ impl ::sittir_core::prepare::Prepare for Self_Node {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             Self_Node::Self_(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            Self_Node::Self_(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -28499,11 +26357,6 @@ impl ::sittir_core::prepare::Prepare for SuperNode {
             SuperNode::Super(edges) => Some(edges),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            SuperNode::Super(_) => None,
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             SuperNode::Super(_) => None,
@@ -28548,11 +26401,6 @@ impl ::sittir_core::prepare::Prepare for CrateNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             CrateNode::Crate(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            CrateNode::Crate(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -28640,9 +26488,6 @@ impl ::sittir_core::prepare::Prepare for MetavariableNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -28827,9 +26672,6 @@ impl ::sittir_core::prepare::Prepare for MacroRulesNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -28922,9 +26764,6 @@ impl ::sittir_core::prepare::Prepare for EnumVariantListElementsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -29019,9 +26858,6 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationListElementsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -29114,9 +26950,6 @@ impl ::sittir_core::prepare::Prepare for OrderedFieldDeclarationListElementsNode
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -29211,9 +27044,6 @@ impl ::sittir_core::prepare::Prepare for WherePredicatesNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -29306,9 +27136,6 @@ impl ::sittir_core::prepare::Prepare for TypeParametersElementsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -29403,9 +27230,6 @@ impl ::sittir_core::prepare::Prepare for UseClausesNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -29498,9 +27322,6 @@ impl ::sittir_core::prepare::Prepare for ParametersElementsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -29595,9 +27416,6 @@ impl ::sittir_core::prepare::Prepare for UseBoundsElementsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -29690,9 +27508,6 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentsElementsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -29787,9 +27602,6 @@ impl ::sittir_core::prepare::Prepare for ArgumentsElementsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -29882,9 +27694,6 @@ impl ::sittir_core::prepare::Prepare for FieldInitializerListElementsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -29979,9 +27788,6 @@ impl ::sittir_core::prepare::Prepare for PatternsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -30075,9 +27881,6 @@ impl ::sittir_core::prepare::Prepare for StructPatternElementsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -30162,9 +27965,6 @@ impl ::sittir_core::prepare::Prepare for UseWildcardGroupNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -30247,9 +28047,6 @@ impl ::sittir_core::prepare::Prepare for OrPatternElementsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -30339,9 +28136,6 @@ impl ::sittir_core::prepare::Prepare for DynamicTypeElementsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -30429,9 +28223,6 @@ impl ::sittir_core::prepare::Prepare for AbstractTypeElementsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -30521,9 +28312,6 @@ impl ::sittir_core::prepare::Prepare for BoundedTypeElementsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -30604,9 +28392,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedTypeNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -30694,9 +28479,6 @@ impl ::sittir_core::prepare::Prepare for TupleTypeElementsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -30780,9 +28562,6 @@ impl ::sittir_core::prepare::Prepare for SliceTypeNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -31586,9 +29365,6 @@ impl ::sittir_core::prepare::Prepare for AttributedElementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -31680,9 +29456,6 @@ impl ::sittir_core::prepare::Prepare for ArrayExpressionListElementsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -31776,9 +29549,6 @@ impl ::sittir_core::prepare::Prepare for TupleExpressionElementsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -31905,9 +29675,6 @@ impl ::sittir_core::prepare::Prepare for IntegerLiteralDecimalNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -31992,9 +29759,6 @@ impl ::sittir_core::prepare::Prepare for IntegerLiteralHexNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -32081,9 +29845,6 @@ impl ::sittir_core::prepare::Prepare for IntegerLiteralBinaryNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -32168,9 +29929,6 @@ impl ::sittir_core::prepare::Prepare for IntegerLiteralOctalNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -32257,9 +30015,6 @@ impl ::sittir_core::prepare::Prepare for CharLiteralPlainNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -32332,9 +30087,6 @@ impl ::sittir_core::prepare::Prepare for CharLiteralEmptyNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -32421,9 +30173,6 @@ impl ::sittir_core::prepare::Prepare for CharLiteralEscapedSimpleNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -32508,9 +30257,6 @@ impl ::sittir_core::prepare::Prepare for CharLiteralEscapedUnicodeFixedNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -32597,9 +30343,6 @@ impl ::sittir_core::prepare::Prepare for CharLiteralEscapedUnicodeBracedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -32685,9 +30428,6 @@ impl ::sittir_core::prepare::Prepare for CharLiteralEscapedHexNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -32769,9 +30509,6 @@ impl ::sittir_core::prepare::Prepare for EscapeSequenceSimpleNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -32855,9 +30592,6 @@ impl ::sittir_core::prepare::Prepare for EscapeSequenceUnicodeFixedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -32939,9 +30673,6 @@ impl ::sittir_core::prepare::Prepare for EscapeSequenceUnicodeBracedNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -33025,9 +30756,6 @@ impl ::sittir_core::prepare::Prepare for EscapeSequenceHexNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -33105,9 +30833,6 @@ impl ::sittir_core::prepare::Prepare for AttributeInputNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -33201,9 +30926,6 @@ impl ::sittir_core::prepare::Prepare for ClosureExpressionBlockNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -33295,9 +31017,6 @@ impl ::sittir_core::prepare::Prepare for ClosureExpressionExprNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -33376,9 +31095,6 @@ impl ::sittir_core::prepare::Prepare for ReferenceExpressionRawNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -33455,9 +31171,6 @@ impl ::sittir_core::prepare::Prepare for ReferenceExpressionRawMutableNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -33536,9 +31249,6 @@ impl ::sittir_core::prepare::Prepare for ReferenceExpressionMutableNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -33615,9 +31325,6 @@ impl ::sittir_core::prepare::Prepare for ReferenceExpressionBareNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -33696,9 +31403,6 @@ impl ::sittir_core::prepare::Prepare for ImplItemPositiveClauseNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -33775,9 +31479,6 @@ impl ::sittir_core::prepare::Prepare for ImplItemNegativeClauseNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -33856,9 +31557,6 @@ impl ::sittir_core::prepare::Prepare for VisibilityModifierPublicScopePathNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -33936,9 +31634,6 @@ impl ::sittir_core::prepare::Prepare for VisibilityModifierPublicScopeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -34015,9 +31710,6 @@ impl ::sittir_core::prepare::Prepare for VisibilityModifierPublicNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -34101,9 +31793,6 @@ impl ::sittir_core::prepare::Prepare for FunctionTypeTraitNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -34196,9 +31885,6 @@ impl ::sittir_core::prepare::Prepare for FunctionTypePointerNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -34281,9 +31967,6 @@ impl ::sittir_core::prepare::Prepare for WherePredicateLifetimeNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -34369,9 +32052,6 @@ impl ::sittir_core::prepare::Prepare for WherePredicateTypeBoundNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -34453,9 +32133,6 @@ impl ::sittir_core::prepare::Prepare for ModItemExternalNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -34541,9 +32218,6 @@ impl ::sittir_core::prepare::Prepare for ModItemInlineNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -34623,9 +32297,6 @@ impl ::sittir_core::prepare::Prepare for PointerTypeImmutableNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -34702,9 +32373,6 @@ impl ::sittir_core::prepare::Prepare for PointerTypeMutableNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -34820,9 +32488,6 @@ impl ::sittir_core::prepare::Prepare for RangeExpressionBoundedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -34902,9 +32567,6 @@ impl ::sittir_core::prepare::Prepare for RangeExpressionLowerBoundedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -34982,9 +32644,6 @@ impl ::sittir_core::prepare::Prepare for RangeExpressionUpperBoundedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -35056,9 +32715,6 @@ impl ::sittir_core::prepare::Prepare for RangeExpressionUnboundedNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -35134,9 +32790,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementTerminatedNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -35223,9 +32876,6 @@ impl ::sittir_core::prepare::Prepare for MatchArmExpressionNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -35320,9 +32970,6 @@ impl ::sittir_core::prepare::Prepare for MatchArmBlockNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -35405,9 +33052,6 @@ impl ::sittir_core::prepare::Prepare for LineCommentExtraSlashesNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -35482,9 +33126,6 @@ impl ::sittir_core::prepare::Prepare for LineCommentDocOuterNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -35562,9 +33203,6 @@ impl ::sittir_core::prepare::Prepare for LineCommentDocInnerNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -35638,9 +33276,6 @@ impl ::sittir_core::prepare::Prepare for LineCommentRegularNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -35716,9 +33351,6 @@ impl ::sittir_core::prepare::Prepare for BlockCommentDocOuterNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -35796,9 +33428,6 @@ impl ::sittir_core::prepare::Prepare for BlockCommentDocInnerNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -35872,9 +33501,6 @@ impl ::sittir_core::prepare::Prepare for BlockCommentRegularNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -35953,9 +33579,6 @@ impl ::sittir_core::prepare::Prepare for DelimTokenTreeParenNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -36042,9 +33665,6 @@ impl ::sittir_core::prepare::Prepare for DelimTokenTreeBracketNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -36129,9 +33749,6 @@ impl ::sittir_core::prepare::Prepare for DelimTokenTreeBraceNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -36221,9 +33838,6 @@ impl ::sittir_core::prepare::Prepare for FieldPatternShorthandNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -36310,9 +33924,6 @@ impl ::sittir_core::prepare::Prepare for FieldPatternNamedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -36393,9 +34004,6 @@ impl ::sittir_core::prepare::Prepare for MacroDefinitionParenNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -36478,9 +34086,6 @@ impl ::sittir_core::prepare::Prepare for MacroDefinitionBracketNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -36562,9 +34167,6 @@ impl ::sittir_core::prepare::Prepare for MacroDefinitionBraceNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -36645,9 +34247,6 @@ impl ::sittir_core::prepare::Prepare for RangePatternUpperBoundedNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -36736,9 +34335,6 @@ impl ::sittir_core::prepare::Prepare for RangePatternBoundedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -36817,9 +34413,6 @@ impl ::sittir_core::prepare::Prepare for RangePatternLowerBoundedNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -36909,9 +34502,6 @@ impl ::sittir_core::prepare::Prepare for StructItemNamedNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -37006,9 +34596,6 @@ impl ::sittir_core::prepare::Prepare for StructItemTupleNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -37096,9 +34683,6 @@ impl ::sittir_core::prepare::Prepare for StructItemUnitNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -37183,9 +34767,6 @@ impl ::sittir_core::prepare::Prepare for AttributedFieldDeclarationNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -37276,9 +34857,6 @@ impl ::sittir_core::prepare::Prepare for AttributedEnumVariantNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -37365,9 +34943,6 @@ impl ::sittir_core::prepare::Prepare for AttributedParameterNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -37451,9 +35026,6 @@ impl ::sittir_core::prepare::Prepare for ArgumentNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -37547,9 +35119,6 @@ impl ::sittir_core::prepare::Prepare for AttributedOrderedFieldNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -37637,9 +35206,6 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -37720,9 +35286,6 @@ impl ::sittir_core::prepare::Prepare for MatchBlockArmsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -37806,9 +35369,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedTraitBoundNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -37851,11 +35411,6 @@ impl ::sittir_core::prepare::Prepare for WildcardPatternNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             WildcardPatternNode::WildcardPattern(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            WildcardPatternNode::WildcardPattern(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -37937,9 +35492,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedPatternNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -38020,9 +35572,6 @@ impl ::sittir_core::prepare::Prepare for OrPatternListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -38101,9 +35650,6 @@ impl ::sittir_core::prepare::Prepare for OrPatternPrefixNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -38190,9 +35736,6 @@ impl ::sittir_core::prepare::Prepare for TuplePatternElementsNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -38281,9 +35824,6 @@ impl ::sittir_core::prepare::Prepare for ArrayExpressionRepeatNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -38361,9 +35901,6 @@ impl ::sittir_core::prepare::Prepare for ArrayExpressionListNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -38448,9 +35985,6 @@ impl ::sittir_core::prepare::Prepare for AttributedTypeParameterNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -38532,9 +36066,6 @@ impl ::sittir_core::prepare::Prepare for FloatLiteralNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -38608,9 +36139,6 @@ impl ::sittir_core::prepare::Prepare for StringContentNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -38683,9 +36211,6 @@ impl ::sittir_core::prepare::Prepare for RawStringLiteralContentNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -38834,9 +36359,6 @@ impl ::sittir_core::prepare::Prepare for RawStringLiteralStartNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -38951,9 +36473,6 @@ impl ::sittir_core::prepare::Prepare for RawStringLiteralEndNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -39059,9 +36578,6 @@ impl ::sittir_core::prepare::Prepare for DocCommentNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -39134,9 +36650,6 @@ impl ::sittir_core::prepare::Prepare for BlockCommentContentNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -39464,9 +36977,6 @@ impl ::sittir_core::prepare::Prepare for TraitInterfaceDeclarationBodyNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -39551,9 +37061,6 @@ impl ::sittir_core::prepare::Prepare for ExtensionDeclarationBodyNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -39640,9 +37147,6 @@ impl ::sittir_core::prepare::Prepare for ReceiverParameterDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -39722,9 +37226,6 @@ impl ::sittir_core::prepare::Prepare for AttributedParameterReceiverNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -39807,9 +37308,6 @@ impl ::sittir_core::prepare::Prepare for ParametersElementsReceiverNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -39888,9 +37386,6 @@ impl ::sittir_core::prepare::Prepare for ParametersElementsReceiverGroupNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -39965,9 +37460,6 @@ impl ::sittir_core::prepare::Prepare for ErrorSentinelNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -40046,9 +37538,6 @@ impl ::sittir_core::prepare::Prepare for ParenTokenTreeMacroNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -40135,9 +37624,6 @@ impl ::sittir_core::prepare::Prepare for BracketTokenTreeMacroNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -40222,9 +37708,6 @@ impl ::sittir_core::prepare::Prepare for BraceTokenTreeMacroNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -40311,9 +37794,6 @@ impl ::sittir_core::prepare::Prepare for QualifiedIdentifierNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -40391,9 +37871,6 @@ impl ::sittir_core::prepare::Prepare for ClosureParameterNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)

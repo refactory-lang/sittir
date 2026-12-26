@@ -135,13 +135,13 @@ impl LayoutKinds {
     }
 }
 
-/// A root's two flanks as its read stamped them: the gap kind before its
-/// first item and after its last, each one kind or `NONE` where the read
-/// stamped none. A snapshot stamps every root's (`ReadCtx::layout`), a parsed
-/// tree those of a root whose inner side holds entries, for the edits of it
-/// to carry (`Hydration::finish`, `ParsedTree::node_layout`). The render
-/// resolves each to the arm its edge site admits
-/// (`classify::classify_kind`).
+/// The blank space at the two ends of a file, which its root holds: the gap
+/// kind before what stands first in it, an item, an extra or an `ERROR`, and
+/// after what stands last, each one kind, or `NONE` where something other
+/// than whitespace lies there. A read stamps those of its source's root
+/// (`Hydration::finish`, `Backing::flanks`), and an edit of the root keeps
+/// each while what stood at that end still stands there. The render resolves
+/// each to the arm its edge site admits (`prepare::root_flanks`).
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct Flanks {
     pub before: LayoutKinds,

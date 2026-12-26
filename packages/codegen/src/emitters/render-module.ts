@@ -2708,14 +2708,14 @@ function defaultedSlots(plan: RenderPlan, node: AssembledNode): DefaultedSlot[] 
 		});
 }
 
-function rootFlanksOf(plan: RenderPlan, node: AssembledNode, fields: readonly string[]): PrepareFunctionInput['rootFlanks'] {
-	if (!node.grammarRoot || fields.length === 0) return undefined;
+function rootFlanksOf(plan: RenderPlan, node: AssembledNode): PrepareFunctionInput['rootFlanks'] {
+	if (!node.grammarRoot) return undefined;
 	const sites: { before?: string; after?: string } = {};
 	for (const site of synthesizedSpacingSites(plan, node)) {
 		const seam = site.spacing;
 		if (seam.at === 'seam' && isKindEdge(site)) sites[seam.side] = site.constName;
 	}
-	return { fields, ...sites };
+	return sites;
 }
 
 function preparedEdgesOf(plan: RenderPlan, node: AssembledNode, templateBody: Body | undefined): PrepareFunctionInput['edges'] {
@@ -2745,7 +2745,7 @@ function prepareFunctionOf(
 	const nodeStorage = storageNodeOf(node);
 	const list = nodeStorage instanceof AssembledList ? nodeStorage : undefined;
 	const separator = list === undefined ? undefined : separatorSiteOf(plan, list)?.constName;
-	const rootFlanks = rootFlanksOf(plan, node, fillFields);
+	const rootFlanks = rootFlanksOf(plan, node);
 	const edges = preparedEdgesOf(plan, node, templateBody);
 	const delimiter = list === undefined ? undefined : preparedDelimiterOf(plan, list);
 	const delimiters = delimitersOf(node, kindEntries);

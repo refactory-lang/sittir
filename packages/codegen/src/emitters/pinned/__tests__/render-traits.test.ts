@@ -10,7 +10,7 @@ const bare: PrepareFunctionInput = { name: 'prepare_bare', parts: 'BarePrepare',
 const full: PrepareFunctionInput = {
 	name: 'prepare_full',
 	parts: 'FullPrepare',
-	rootFlanks: { fields: ['a', 'b'], after: 'SITE_AFTER' },
+	rootFlanks: { after: 'SITE_AFTER' },
 	edges: { kindId: 9, after: 'b' },
 	gaps: [{ field: 'items', key: '_items' }],
 	seats: [
@@ -149,12 +149,11 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the trait impls and prepare fu
 	it('prepares nothing, through a function, or through the variant held', () => {
 		expect(squash(implOf('prepare::Prepare', 'UnitNode'))).toContain(squash('fn prepare(&mut self, _ctx: &::sittir_core::prepare::RenderContext<\'_>) -> Result<(), ::sittir_core::render::RenderError> { Ok(()) } fn read_coordinate('));
 		const word = implOf('prepare::Prepare', 'WordNode');
-		for (const line of ['prepare_word(self, &mut (), ctx)', 'Some(self.layout.edges_mut())', '::sittir_core::layout::Layout::snapshot_edge(&self.layout)', '::sittir_core::layout::Layout::source_coordinate(&self.layout)', '<Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()'])
+		for (const line of ['prepare_word(self, &mut (), ctx)', 'Some(self.layout.edges_mut())', '::sittir_core::layout::Layout::source_coordinate(&self.layout)', '<Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()'])
 			expect(word).toContain(line);
 		const slot = squash(implOf('prepare::Prepare', 'SlotNode'));
 		expect(slot).toContain('{SlotNode::A(t)=>t.prepare(ctx),SlotNode::B(_)=>Ok(()),SlotNode::C=>Ok(())}');
 		expect(slot).toContain('{SlotNode::A(t)=>t.gap_edges(),SlotNode::B(edges)=>Some(edges),SlotNode::C=>None}');
-		expect(slot).toContain('{SlotNode::A(t)=>t.snapshot_edge(),SlotNode::B(_)=>None,SlotNode::C=>None}');
 		expect(implOf('prepare::Prepare', 'PlainNode')).not.toMatch(/gap_edges|read_coordinate/);
 	});
 
@@ -164,16 +163,11 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the trait impls and prepare fu
 			`fn ${name}<N: ${parts} + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {`;
 		const start = `let mut parts = node.prepare_parts(); ${layout}::prepare(&mut parts.layout, overlay, ctx)?;`;
 		has(`${signature('prepare_bare', 'BarePrepare')} ${start} Ok(()) }`);
-		const ends = (end: string, names: readonly string[]): string => `[${names.map((name) => `::sittir_core::prepare::EdgeItems::${end}(&parts.${name}, overlay)`).join(', ')}].into_iter().flatten().next()`;
 		const setting = '::sittir_core::prepare::Setting::fill';
 		has(
 			`${signature('prepare_full', 'FullPrepare')} ${start}`,
-			`let inner = ${layout}::inner_item(&parts.layout, overlay);`,
-			`let first = ::sittir_core::prepare::outermost(${ends('first_item', ['a', 'b'])}, inner.clone(), ::sittir_core::options::Side::Before);`,
-			`let last = ::sittir_core::prepare::outermost(${ends('last_item', ['b', 'a'])}, inner, ::sittir_core::options::Side::After);`,
-			`let stamped = ${layout}::flanks(&parts.layout, overlay);`,
-			'let flanks = ::sittir_core::prepare::root_flanks(first, last, stamped, &[], options::allowed(options::SITE_AFTER), &options::WHITESPACE, ctx);',
-			`::sittir_core::prepare::fill_edges(${layout}::edges_mut(&mut parts.layout, overlay), flanks);`,
+			`let flanks = ${layout}::flanks(&parts.layout, overlay);`,
+			`::sittir_core::prepare::root_flanks(${layout}::edges_mut(&mut parts.layout, overlay), flanks, &[], options::allowed(options::SITE_AFTER), &options::WHITESPACE);`,
 			`{ let arms = (None, ::sittir_core::prepare::ArmOf::arm_among(&parts.b, overlay, ctx, ctx.options.edge_arm_sites(${id(9)}, ::sittir_core::options::Side::After)));`,
 			`::sittir_core::prepare::prepare_edges(${layout}::edges_mut(&mut parts.layout, overlay), ${id(9)}, arms, ctx); }`,
 			`{ let slot = ${layout}::slot(&parts.layout, overlay, "_items"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.items, overlay, slot.as_deref()); }`,

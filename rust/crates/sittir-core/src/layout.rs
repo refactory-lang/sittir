@@ -31,12 +31,9 @@ pub struct NodeLayout<T> {
     /// native node that holds it. A snapshot node has no `at`; a read or built
     /// node has no span.
     pub span: Option<crate::points::PointSpan>,
-    /// The flanks of a snapshot's root, the gap kinds before its first item
-    /// and after its last as its read classified them from geometry, or of an
-    /// edited root, those beside the inner entries its edit copied
-    /// (`$_layout.flanks`, `layout_kinds::Flanks`). A root's prepare
-    /// resolves them to its edges while its end items are still the
-    /// snapshot's, or those entries (`stamped_inner`). Every other node stamps
+    /// A root's flanks as its read stamped them, or what an edit of it left
+    /// of them (`$_layout.flanks`, `layout_kinds::Flanks`), which its prepare
+    /// resolves to its edges (`prepare::root_flanks`). Every other node has
     /// none.
     pub flanks: crate::layout_kinds::Flanks,
     /// A list's own choice for (`true`) or against a separator after its
@@ -380,15 +377,7 @@ pub trait Layout {
     fn slot(&self, slot: &str) -> Option<&SlotLayout>;
     /// A list's own trailing choice (`NodeLayout::trailing`).
     fn trailing(&self) -> Option<bool>;
-    /// Where a snapshot node lies, and how far its leading and trailing
-    /// trivia reach (`NodeLayout::span`).
-    fn snapshot_edge(&self) -> Option<crate::prepare::SnapshotEdge>;
-    /// Where a node's inner trivia lies, as one item spanning all of its
-    /// entries but its layout runs: the source bytes they span when each is a
-    /// coordinate into one tree, a snapshot's geometry when each carries one,
-    /// `None` with no inner trivia, and `Rebuilt` otherwise.
-    fn inner_item(&self) -> Option<crate::prepare::EdgeItem<'_>>;
-    /// A snapshot root's stamped flanks (`NodeLayout::flanks`).
+    /// A root's stamped flanks (`NodeLayout::flanks`).
     fn flanks(&self) -> crate::layout_kinds::Flanks;
     /// The coordinate a read node came from (`NodeLayout::at`).
     fn source_coordinate(&self) -> Option<&crate::slot::NodeCoordinate>;
@@ -421,16 +410,6 @@ impl<T: Prepare + TriviaSeam> Layout for Option<Box<NodeLayout<T>>> {
         self.as_ref()?.trailing
     }
 
-    fn snapshot_edge(&self) -> Option<crate::prepare::SnapshotEdge> {
-        let layout = self.as_ref()?;
-        snapshot_edge(layout.span, layout.trivia.as_ref())
-    }
-
-    fn inner_item(&self) -> Option<crate::prepare::EdgeItem<'_>> {
-        let layout = self.as_ref()?;
-        Some(stamped_inner(inner_item(layout.trivia.as_ref())?, || layout.span.is_none() && !layout.flanks.is_none()))
-    }
-
     fn flanks(&self) -> crate::layout_kinds::Flanks {
         self.as_ref().map_or_else(crate::layout_kinds::Flanks::default, |layout| layout.flanks)
     }
@@ -438,52 +417,6 @@ impl<T: Prepare + TriviaSeam> Layout for Option<Box<NodeLayout<T>>> {
     fn source_coordinate(&self) -> Option<&crate::slot::NodeCoordinate> {
         self.as_ref()?.at.as_ref()
     }
-}
-
-/// `Layout::snapshot_edge` of a node at `span` with sides `trivia`.
-#[must_use]
-pub fn snapshot_edge<T: Prepare>(span: Option<crate::points::PointSpan>, trivia: Option<&NodeTrivia<T>>) -> Option<crate::prepare::SnapshotEdge> {
-    use crate::prepare::TriviaReach;
-    let reach = |entry: Option<&crate::trivia::TriviaEntry<T>>, end: fn(crate::points::PointSpan) -> crate::points::Point| match entry {
-        None => TriviaReach::Bare,
-        Some(entry) => entry.value().and_then(crate::slot::SlotValue::snapshot_edge).map_or(TriviaReach::Unplaced, |edge| TriviaReach::To(end(edge.span))),
-    };
-    Some(crate::prepare::SnapshotEdge {
-        span: span?,
-        leading: reach(trivia.and_then(|trivia| trivia.leading.as_ref()?.first()), |span| span.start),
-        trailing: reach(trivia.and_then(|trivia| trivia.trailing.as_ref()?.last()), |span| span.end),
-    })
-}
-
-/// `Layout::inner_item` of a node with sides `trivia`.
-#[must_use]
-pub fn inner_item<T: Prepare + TriviaSeam>(trivia: Option<&NodeTrivia<T>>) -> Option<crate::prepare::EdgeItem<'static>> {
-    use crate::prepare::{EdgeItem, SnapshotEdge, TriviaReach};
-    let entries: Vec<_> = trivia?.inner.as_ref()?.iter().filter(|entry| !entry.is_layout()).collect();
-    let first = entries.first()?;
-    if let Some((node, source, mut span)) = first.source_bytes() {
-        for entry in &entries {
-            let Some((_, _, next)) = entry.source_bytes().filter(|(_, held, _)| *held == source) else { return Some(EdgeItem::Rebuilt) };
-            span = crate::types::Span { start: span.start.min(next.start), end: span.end.max(next.end) };
-        }
-        return Some(EdgeItem::Bytes { node, span });
-    }
-    let mut extent: Option<crate::points::PointSpan> = None;
-    for entry in entries {
-        let Some(edge) = entry.value().and_then(crate::slot::SlotValue::snapshot_edge) else { return Some(EdgeItem::Rebuilt) };
-        extent = Some(extent.map_or(edge.span, |span| crate::points::PointSpan {
-            start: span.start.min(edge.span.start),
-            end: span.end.max(edge.span.end),
-        }));
-    }
-    extent.map(|span| EdgeItem::Snapshot(SnapshotEdge { span, leading: TriviaReach::Bare, trailing: TriviaReach::Bare }))
-}
-
-/// `item`, what a node's inner entries give its edges (`inner_item`). An
-/// edited root's entries are copies and can lie in no source: while the root
-/// holds a stamp of the gaps beside them, `stamped`, it answers for them.
-pub(crate) fn stamped_inner(item: crate::prepare::EdgeItem<'_>, stamped: impl FnOnce() -> bool) -> crate::prepare::EdgeItem<'_> {
-    if item == crate::prepare::EdgeItem::Rebuilt && stamped() { crate::prepare::EdgeItem::Stamped } else { item }
 }
 
 /// A prepare's handle on a layout (`prepare::LayoutTarget`) reads it as the
@@ -509,14 +442,6 @@ impl<L: Layout + ?Sized> Layout for &mut L {
 
     fn trailing(&self) -> Option<bool> {
         (**self).trailing()
-    }
-
-    fn snapshot_edge(&self) -> Option<crate::prepare::SnapshotEdge> {
-        (**self).snapshot_edge()
-    }
-
-    fn inner_item(&self) -> Option<crate::prepare::EdgeItem<'_>> {
-        (**self).inner_item()
     }
 
     fn flanks(&self) -> crate::layout_kinds::Flanks {

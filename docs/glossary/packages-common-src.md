@@ -640,7 +640,7 @@ The stored layout of a node's list slots (`NodeLayout.slots`), which applies to 
 
 ### `packages/common/src/node-data.ts::layoutOf`
 
-A node's comments and layout as data: its own sides (`sidesOf`), its units' (`unitSidesOf`) and its list slots' stored layout (`slotsOf`), each only where it has any. A parsed node whose tree is in object storage gives all three in one native call (`TreeHandle.nodeLayout`), where each reader would make its own, and a file's root with them the gaps beside its inner entries (`flanksBeside`). It is what a copy of a node must be given to print as the node does, since a copy looks nothing up on the node it came from. A snapshot takes them from here, and so does a tool that copies a node into plain data. A comment of the source is a coordinate that holds its tree, so the data is good while that tree lives.
+A node's comments and layout as data: its own sides (`sidesOf`), its units' (`unitSidesOf`) and its list slots' stored layout (`slotsOf`), each only where it has any. A parsed node whose tree is in object storage gives all three in one native call (`TreeHandle.nodeLayout`), where each reader would make its own, and a file's root with them its flanks (`flanksBeside`). It is what a copy of a node must be given to print as the node does, since a copy looks nothing up on the node it came from. A snapshot takes them from here, and so does a tool that copies a node into plain data. A comment of the source is a coordinate that holds its tree, so the data is good while that tree lives.
 
 ### `packages/common/src/node-data.ts::CarriedLayout`
 
@@ -1214,9 +1214,9 @@ Reads the address of the read's own side record that a read record's side record
 
 ### `packages/common/src/record-cell.ts::BuiltSide`
 
-What a side record says of a record a copy of it must keep, as words: the delimiters its list chose (`delimiter`), its separator, its list's own trailing choice (`trailingChoice`: `true` for a separator after its last item, `false` against one), the two gaps a document of comments alone has in its source, before its first comment and after its last (`flanks`), and its list slots' stored layout with its count first (`slots`). A read's side record holds more, its source, its run and its place in the read, which stay with the read's record. `undefined` for a field the record does not have.
+What a side record says of a record a copy of it must keep, as words: the delimiters its list chose (`delimiter`), its separator, its list's own trailing choice (`trailingChoice`: `true` for a separator after its last item, `false` against one), a root's flanks, the blank space at the two ends of its file as its read stamped it (`flanks`, `flanksBeside`), and its list slots' stored layout with its count first (`slots`). A read's side record holds more, its source, its run and its place in the read, which stay with the read's record. `undefined` for a field the record does not have.
 
-The trailing choice is the list's own fact, apart from its delimiters setting: a read stamps it from the delimiters it finds in the source, a setting set and taken back leaves it, and it decides the last separator wherever no setting does. It takes no words, two bits of the mask, so every way a record is copied (`Arena::copy`, a copy into another tree, a list setting written, a document's flanks kept) carries it by keeping the `BuiltSide` it decoded. A list a builder makes has none, and a list put in the place of another keeps its own and takes nothing from the one that goes.
+The trailing choice is the list's own fact, apart from its delimiters setting: a read stamps it from the delimiters it finds in the source, a setting set and taken back leaves it, and it decides the last separator wherever no setting does. It takes no words, two bits of the mask, so every way a record is copied (`Arena::copy`, a copy into another tree, a list setting written, a root's flanks settled) carries it by keeping the `BuiltSide` it decoded. A list a builder makes has none, and a list put in the place of another keeps its own and takes nothing from the one that goes.
 
 ### `packages/common/src/record-cell.ts::storedSeparatorIn`
 
@@ -1332,9 +1332,21 @@ A copy then gets its own of each built child and list its edit left in place, co
 
 Given a word, the handle's cache starts holding `child` as the slot at that word, stamped with the arena's release count as `cacheOf` stamps a cache. It does so only when the slot holds `child` itself, not a copy of it (`Arena::place`). A list owner's builders pass the list they stored in the slot the owner's view reads when it is created (`ownerListParts`), so the view holds that list's items as its own rather than making a second view of the list and filling its items again. The cache is the object the slot's first read would make, so it costs nothing more.
 
+### `packages/common/src/built-arena.ts::Arena::flanksAt`
+
+The flanks the side record of the root at `at` holds, as the word native packs, whether a read or a builder wrote it; `undefined` for a record that has none. A read root whose inner side a write replaced has none, since they were the gaps beside entries that no longer stand there.
+
+### `packages/common/src/built-arena.ts::Arena::setFlanks`
+
+Gives the built root at `at` these flanks, or none. Its rows move to the side record that holds them, and the old one goes back. Flanks that stay as they are write nothing.
+
+### `packages/common/src/built-arena.ts::isCellPlace`
+
+Whether a kind's place is a slot's word: a cell, or the cell of its run where the slot is repeated. The other places are a flag's bit, a count, the layout stored beside a slot, and an opaque token's text.
+
 ### `packages/common/src/built-arena.ts::Arena::copy`
 
-A new record of the same kind holding what a record of this arena holds, whether a read or a builder wrote it: each cell its kind's builders write, held once more (`placesOf`), its list's settings and its slots' stored layout, the flanks of a document of comments alone (`BuiltSide`), and the name of the parsed node it stands for. A copied comment lies in no source, so without the flanks such a document would lose its blank start and gain a final line break. A `$with` setter or a draft then changes some of its cells and `view` gives it the comments, copied. What only a read's record has, its run, its place in the read and the text of a token kept as it was spelled (`$verbatim`), is not copied. It refuses a node of another engine and a record of another kind.
+A new record of the same kind holding what a record of this arena holds, whether a read or a builder wrote it: each cell its kind's builders write, held once more (`placesOf`), its list's settings and its slots' stored layout, a root's flanks (`BuiltSide`), and the name of the parsed node it stands for. A copy prints from its own words, so without the flanks a file would lose the blank space at its start and end in a line break of the grammar's. A `$with` setter or a draft then changes some of its cells and `view` gives it the comments, copied. What only a read's record has, its run, its place in the read and the text of a token kept as it was spelled (`$verbatim`), is not copied. It refuses a node of another engine and a record of another kind.
 
 `view` then gives the copy its own of each child and list it still holds, parsed or built, all in one native call (`ArenaRecords::copy`), so the two records share nothing. Three copies keep what their source holds instead. One made with `holds` is read once and thrown away. One of a root a draft puts a changed copy in the place of (`rewriting`) shares the root's built children until the call ends. The root is released by then, or it stands somewhere, and a child that two records still hold is copied.
 
@@ -1390,15 +1402,11 @@ A read's identity as JavaScript carries it: `[at, allocation]`, the address of t
 
 ### `packages/common/src/read.ts::NodeLayoutWire`
 
-What `TreeHandle.nodeLayout` answers for a parsed node: its sides, its units' sides, its list slots' stored layouts, a list's own trailing choice (`trailing`, whether the delimiters its read stamps on it hold a separator after its last item; absent for a node that is no list with an optional flank) and, for the root of a file that holds comments alone or text that did not parse, the gaps beside its inner entries (`flanksBeside`), each part and each side present only when it holds something. The first three are what `triviaSide`, `unitSides` and `slotLayouts` give one by one. An edit in object storage copies all of them onto the edited node, and one crossing for them costs less than one each. An arena tree has no such call: its sides and its lists' choices are words JavaScript reads itself.
+What `TreeHandle.nodeLayout` answers for a parsed node: its sides, its units' sides, its list slots' stored layouts, a list's own trailing choice (`trailing`, whether the delimiters its read stamps on it hold a separator after its last item; absent for a node that is no list with an optional flank) and, for a file's root, its flanks (`flanksBeside`), each part and each side present only when it holds something. The first three are what `triviaSide`, `unitSides` and `slotLayouts` give one by one. An edit in object storage copies all of them onto the edited node, and one crossing for them costs less than one each. An arena tree has no such call: its sides and its lists' choices are words JavaScript reads itself.
 
 ### `packages/common/src/read.ts::TreeHandle::copied`
 
 The handle of a tree for the copies of its nodes that hold `token`. It reads the same nodes, and the tree itself answers what the source says. The sides are the token's own (`writableTreeOf`): they are the original's until one of the two is written to.
-
-### `packages/common/src/read.ts::flanksBeside`
-
-What stays of a document's two flanks when its inner entries are written. `flanks` is the word native packs (`Flanks::word`): the gap kind before the first entry in the low byte, the one after the last in the next. The gap at an end stays while the entry that lay at that end is among those given, and neither stays once one of them is new. That is what a render of the parsed document finds in its source, so a document and its edit print the same.
 
 ### `packages/common/src/engine.ts::nativeArenaRecords`
 
@@ -1699,7 +1707,7 @@ An entry is kept as a cell, the same way a cell slot keeps a value: a layout mem
 
 A leading or trailing side of gap members alone, no more than the header keeps codes for, goes into the header's layout codes and has no row. Any other side, an inner or an empty one among them, is a row that holds the whole side, and the header keeps no codes for it. The row is written over the old one when the new one is no longer; otherwise it is placed anew and the old one released, the entries that moved out of it first. The record's side record of rows is written in place when its fields stay the same. Otherwise it is written anew over the side record it names, and the old one is given back with nothing in it that the new one names. A copy that stands for a live record (`BuiltDraft.live`) writes over and gives back only what is its own: whatever it borrows of the live record's side, the side record, its rows and their entries, stays as it is until the commit.
 
-Writing the comments of a document that holds nothing else also settles its flanks. The gap at an end stays while the comment that lay at that end is among those given and no comment is new. That is what a render of the parsed document finds in its source, so the two print the same. The rows move to the side record over the new flanks.
+Writing a root's inner side drops its flanks: nothing here tells the comments given from those that stood, so the two ends print as the grammar's own. A draft, which can tell, settles them afterwards (`flanksBeside`).
 
 The native kept core applies the same rules to the records it writes itself and to the sides a parse places. The shared fixture `rust/crates/sittir-core/src/arena/side-writes.json` pins both implementations to the same words.
 
@@ -2080,6 +2088,24 @@ The arena a node is in, built or read: a record's or a held leaf's from its own 
 ### `packages/common/src/node-data.ts::isSameItem`
 
 Whether two values are one item of a holder in `arena`, through whichever views they came (`nodeIdentity`). Two equal units are one item, since nothing tells them apart; two texts, and two values that are no item, are not.
+
+### `packages/common/src/flanks.ts::flanksBeside`
+
+What stays of a root's flanks when what stands in its file changes from `stood` to `stands`. `flanks` is the word native packs (`Flanks::word`): the gap kind before what stands first in the low byte, the one after what stands last in the next. The gap at an end stays while the same item stands at that end (`isSameItem`), and goes with it otherwise, so the end prints as the grammar's own. What stands in a file is an item with its comments, a comment where there is no item, or text that did not parse; a separator and a token the root's own form writes are neither. Two equal units are one item, and so are two equal texts that did not parse: nothing tells them apart. Where nothing stood and nothing stands, both stay. `undefined` for none left.
+
+A root holds items or inner comments, never both, so a caller gives it one of the two.
+
+### `packages/common/src/flanks.ts::flanksLeft`
+
+`flanksBeside` for a write to a root's slots, whose ends it finds itself. The slots come in the order the root prints them (`querySlots`), so the first item of the first slot that holds any stands first in the file, and what stands last is found from the other end. It reads the two items that stood there and the two that take their places, so its cost does not grow with the file. A draft says which original stands at each end of a slot (`SlotChange.ends`), and an original that stays where it was is not read at all, whether or not the draft changed it.
+
+### `packages/common/src/flanks.ts::flanksOf`
+
+The flanks a built root carries, in either storage; `undefined` for a node that has none.
+
+### `packages/common/src/flanks.ts::setFlanks`
+
+Gives a built root these flanks, or none, in either storage. The root is one its caller has just made: a view read before has nothing that would go stale.
 
 ### `packages/common/src/node-data.ts::NodeDataLayout`
 
@@ -3613,6 +3639,10 @@ The items that were read or placed: the ones an edit could be in. It walks what 
 
 The final positions in order, `undefined` for a hole. An original item nothing read is `UNREAD`.
 
+### `packages/common/src/draft-list.ts::DraftList::place`
+
+The place at a final position: the number an original had, or the value put there. `undefined` past the list's end. Its cost is that of finding one position, whatever the list's length.
+
 ### `packages/common/src/draft-list.ts::DraftList::parts`
 
 The final list in order as runs of original positions and places: a place for each item put in, each original replaced and each original read that `stays` does not keep, `undefined` for a hole, and a `KeptRun` for every stretch of originals in between, read or not. Its work grows with the pieces of the order and with what was read, not with the list's length.
@@ -3707,7 +3737,7 @@ See `StoredNode::slot`. A count and a flag are read from their words.
 
 ### `packages/common/src/stored-node.ts::RecordNode::length`
 
-See `StoredNode::length`.
+See `StoredNode::length`. A slot that holds one value counts it.
 
 ### `packages/common/src/stored-node.ts::RecordNode::item`
 
@@ -3809,7 +3839,7 @@ Copies records and runs with everything under them (`NativeEngineLike.arenaCopy`
 
 ### `packages/common/src/object-storage.ts::SlotChange`
 
-A new value for one slot, named both by its number among its kind's places (`Arena::placesOf`) and by its storage key, so a setter names the slot without knowing how its node is stored.
+A new value for one slot, named both by its number among its kind's places (`Arena::placesOf`) and by its storage key, so a setter names the slot without knowing how its node is stored. A draft gives `ends` with it: the places at the two ends of what the slot will hold, an original by its number and anything else as the node it was before the draft changed it, which the value no longer tells (`flanksLeft`). Only a write to a file's root calls it.
 
 ### `packages/common/src/object-storage.ts::NodeData`
 
@@ -3917,7 +3947,7 @@ Runs `publish`, which makes what an `$update` puts in the place of the tree of `
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::setSlots`
 
-`utils.ts::setSlots` in object storage: new data with the changed slots placed and the rest carried from `source`. A `$with` copies what it carries, parsed or built, so the two nodes share nothing; an `$update`, and a draft that changes a node it was given, keep it. An opaque token's text is carried as long as no slot changes. A node made from a file's root takes over the gaps beside its inner entries as well (`flanksBeside`): an entry that did not parse is text, which tells nothing of where it stood.
+`utils.ts::setSlots` in object storage: new data with the changed slots placed and the rest carried from `source`. A `$with` copies what it carries, parsed or built, so the two nodes share nothing; an `$update`, and a draft that changes a node it was given, keep it. An opaque token's text is carried as long as no slot changes. A node made from a file's root takes over its flanks where the item that stood at that end stands there still (`flanksLeft`).
 
 A value that is what the slot holds already counts as unchanged, and so does the member its text reads as (`memberIn`): a prefix spelled `UR` given `ur` stays `UR`. What is put into a slot brings its own comments and layout, and none of those of the node that stood there. A list whose items alone change stays the same list, so it keeps what stands beside it and between its brackets, its last separator too. The sides beside a list's units move with the items they stand next to.
 
@@ -3925,7 +3955,7 @@ A value that is what the slot holds already counts as unchanged, and so does the
 
 Writes the sides `trivia` holds on a built node and leaves the others. A comment the side holds already stays the one it is. Any other becomes the side's own: a built one that stood alone moves there, and one from elsewhere is copied. A copy of a parsed comment names nothing of the source it was read from, so no comment keeps a tree in memory and none brings the blank lines around it along; only trivia whose slots leave out part of its text keeps its source (`keepsSource`).
 
-Writing the inner side of a node made from a file's root also settles the gaps beside its entries (`flanksBeside`).
+Writing the inner side of a node made from a file's root drops its flanks, as `Arena::writeSide` does.
 
 A view read before an edit is refused, the node's or an entry's, and a write that is refused writes nothing.
 

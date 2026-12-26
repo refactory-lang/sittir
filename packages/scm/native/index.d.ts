@@ -391,13 +391,6 @@ export interface EngineStamp {
 export declare function externalBuffers(): void
 
 /**
- * The bytes the node at `index` of the live tree `treeId` renders
- * between as its source (`ParsedTree::framed_span_at`): `{ start,
- * end }`. A diagnostic. Refuses as `read` does.
- */
-export declare function framedSpan(treeId: TreeId, index: NodeIndex): { start: number; end: number }
-
-/**
  * r" Set beside a tag in a release batch: the caller already
  * r" dropped the entry's count to zero (`arenaRelease`).
  */

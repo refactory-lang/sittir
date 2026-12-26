@@ -16,7 +16,7 @@ export interface NodeLayoutWire<Node extends object = object> {
 	readonly trivia?: TriviaSides<WireNode<Node>>;
 	readonly units?: readonly UnitSidesWire<Node>[];
 	readonly slots?: readonly SlotLayoutWire[];
-	/** The gap kinds before a root's first inner entry and after its last (`flanksBeside`). */
+	/** A root's flanks: the gap kinds before what stands first in its file and after what stands last (`flanksBeside`). */
 	readonly flanks?: number;
 	/** A list's own choice for or against a separator after its last item, as its read stamped its delimiters. */
 	readonly trailing?: boolean;
@@ -69,16 +69,6 @@ export interface RecordWords {
 	words(address: number, length: number): ChunkWords;
 	/** The words of the TextRef chunk `address` lies in, a read's or a builder's; `undefined` for a chunk of any other kind. */
 	textRefs(address: number): ChunkWords | undefined;
-}
-
-const FLANK_RANGE = 2 ** 8;
-
-/** What stays of `flanks`, one word that packs the gap kind before the first of `held`, a root's inner entries, below the one after the last: each while its entry is among `left`, and neither once `left` has one that `held` hasn't. */
-export function flanksBeside(flanks: number, held: readonly unknown[], left: ReadonlySet<unknown>): number | undefined {
-	if (left.size === 0 || !left.isSubsetOf(new Set(held))) return undefined;
-	const before = left.has(held[0]) ? flanks % FLANK_RANGE : 0;
-	const after = left.has(held.at(-1)) ? flanks - (flanks % FLANK_RANGE) : 0;
-	return before + after || undefined;
 }
 
 const INDEX_RANGE = 2 ** 32;

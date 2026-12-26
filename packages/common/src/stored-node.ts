@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, NodeMarker, QuerySlotEntry } from '@sittir/types';
-import { isFlagPlace, isVerbatimPlace, type Arena, type BuiltPlaceRow } from './built-arena.ts';
+import { isCellPlace, isFlagPlace, isVerbatimPlace, type Arena, type BuiltPlaceRow } from './built-arena.ts';
 import { hydrateOn, type TreeEngineHandle } from './engine-scope.ts';
 import { dataOf, HANDLE, isObjectNode, isRecordPosition, resolveRoot, type ObjectLink, type RecordPosition } from './handle.ts';
 import type { CopyTokens } from './node-data.ts';
@@ -144,19 +144,20 @@ export class RecordNode extends StoredNode {
 	}
 
 	length(row: QuerySlotEntry): number {
-		const word = this.#cellWord(row);
-		return word === undefined ? 0 : recordLength(this.#position, word, true);
+		const place = this.#cellPlace(row);
+		return place === undefined ? 0 : recordLength(this.#position, ...place);
 	}
 
 	item(row: QuerySlotEntry, at: number): unknown {
-		const word = this.#cellWord(row)!;
+		const [word, run] = this.#cellPlace(row)!;
+		if (!run) return this.slot(row);
 		const child = childPosition(this.#position, word, at);
 		return child === undefined ? hydrateWith(recordItem(this.#position, word, at), this.#position.$tree, viewOn) : recordNodeOf(child, this.#arena);
 	}
 
-	#cellWord([, slot]: QuerySlotEntry): number | undefined {
+	#cellPlace([, slot]: QuerySlotEntry): readonly [word: number, run: boolean] | undefined {
 		const place = this.#places[slot];
-		return place === undefined || place.length === 1 || isFlagPlace(place) || place[0] === 'side' ? undefined : place[0];
+		return place === undefined || !isCellPlace(place) ? undefined : [place[0], place[1]];
 	}
 }
 

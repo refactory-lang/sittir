@@ -329,17 +329,21 @@ describe.each(['object', 'arena'] as const)('the blank start and the last line b
 		['all of them', (own) => own, source],
 		['all but the first', (own) => own.slice(1), '/* b */\n/* c */'],
 		['all but the last', (own) => own.slice(0, -1), '\n/* a */\n/* b */\n'],
-		['a new one too', (own, { build }) => [...own, build.blockComment(' d ')], '/* a */\n/* b */\n/* c */\n/* d */\n']
+		['a new one after them', (own, { build }) => [...own, build.blockComment(' d ')], '\n/* a */\n/* b */\n/* c */\n/* d */\n'],
+		['a new one before them', (own, { build }) => [build.blockComment(' d '), ...own], '/* d */\n/* a */\n/* b */\n/* c */'],
+		['all of them in another order', (own) => own.toReversed(), '/* c */\n/* b */\n/* a */\n'],
+		['the first of them twice', (own) => [own[0], ...own], '\n/* a */\n/* a */\n/* b */\n/* c */'],
+		['the last of them twice', (own) => [...own, own.at(-1)], '\n/* a */\n/* b */\n/* c */\n/* c */']
 	];
 
-	it.each(picks)('stay at an end whose comment is given back, unless a new one is given: %s', async (_, pick, printed) => {
+	it.each(picks)('stay at an end whose comment still stands there: %s', async (_, pick, printed) => {
 		using engine: any = await rust.createEngine({ nodeStorage });
 		const read = (): any => engine.parse(source);
 		const given = (document: any): any => document.$trivia.with({ inner: [...pick(document.$trivia.inner(), engine)] });
 		expect([given(read()), edit(given(read())), given(edit(read())), edit(given(edit(read())))].map(String)).toEqual([printed, printed, printed, printed]);
 	});
 
-	it.each([...picks, ['all of them in another order', (own: readonly unknown[]) => own.toReversed(), '\n/* c */\n/* b */\n/* a */'], ['one of them twice', (own: readonly unknown[]) => [own[0], ...own], '/* a */\n/* a */\n/* b */\n/* c */\n']] as typeof picks)('stay at an end whose comment a draft gives back: %s', async (_, pick, printed) => {
+	it.each(picks)('stay at an end whose comment still stands there in a draft: %s', async (_, pick, printed) => {
 		using engine: any = await rust.createEngine({ nodeStorage });
 		const give = (draft: any): void => draft.$trivia.with({ inner: pick(draft.$trivia.inner(), engine) });
 		const [read, edited, updated] = [engine.parse(source), edit(engine.parse(source)), engine.parse(source)];

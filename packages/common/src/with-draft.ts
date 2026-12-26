@@ -7,6 +7,7 @@ import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type
 import type { DraftFunctions, DraftStep } from './draft-kinds.ts';
 import { draftArray, DraftList, isKeptRun, ListChange, UNREAD, type DraftPlace, type ListPiece } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
+import { flanksBeside, flanksOf, setFlanks } from './flanks.ts';
 import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
 import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
 import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
@@ -1086,7 +1087,9 @@ export class DraftEdit implements PartEdit {
 	#sided(item: DraftItem, made: unknown, inner: readonly unknown[] = []): unknown {
 		if (item.sides === undefined) return made;
 		const given = this.#sideEntries(item.sides);
+		const flanks = given.inner === undefined ? undefined : flanksOf(made as object);
 		setSides(made as object, this.#handle, inner.some(isNode) ? { ...given, inner: this.#carriedInner(made as object, given.inner!, inner) } : given);
+		if (flanks !== undefined) setFlanks(made as object, flanksBeside(flanks, inner.filter(isNode), given.inner!.filter(isNode), this.#handle.arena));
 		return made;
 	}
 
@@ -1291,13 +1294,25 @@ export class DraftEdit implements PartEdit {
 		return Object.fromEntries(this.#rows(item.kind).map(([slot, , , key]) => [key, this.#kinds.isRepeated(item.kind, slot) ? items(slot) : this.#settled(this.#stored(item, slot))]));
 	}
 
+	#ends(item: DraftItem, slot: string, value: unknown): readonly [first: DraftPlace | undefined, last: DraftPlace | undefined] {
+		const held = item.cells.get(slot) ?? value;
+		const placeOf = (place: DraftPlace | undefined): DraftPlace | undefined => {
+			if (absent(place) || (place.original === undefined && absent(place.value))) return undefined;
+			const put = place.value;
+			if (place.original !== undefined || !(put instanceof DraftItem)) return place;
+			return { original: undefined, value: put.base.form === 'node' ? put.base.stored.kept(undefined) : isUnit(put) ? put.kind : put };
+		};
+		return held instanceof DraftList ? [placeOf(held.place(0)), placeOf(held.place(held.length - 1))] : [placeOf({ original: undefined, value: held }), placeOf({ original: undefined, value: held })];
+	}
+
+
 	#store(item: DraftItem, node: AnyUntypedNode, stored: ReadonlyMap<string, unknown>): object {
 		const { kind } = item;
 		if (stored.size > 0 && this.#handle.arena !== undefined) this.#handle.verifyStored?.(kind, { ...this.#storedSlots(item), ...this.#keyed(kind, stored) });
 		const settings: Record<string, unknown> = {};
 		const changes: SlotChange[] = [];
 		for (const [accessor, value] of stored) {
-			if (this.#kinds.settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], key: this.#keyOf(kind, accessor), value });
+			if (this.#kinds.settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], key: this.#keyOf(kind, accessor), value, ends: () => this.#ends(item, accessor, value) });
 			else settings[accessor] = value;
 		}
 		changes.sort((one, other) => one.at - other.at);

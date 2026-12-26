@@ -724,7 +724,6 @@ module.exports.descendants = nativeBinding.descendants
 module.exports.disposeTree = nativeBinding.disposeTree
 module.exports.engineStamp = nativeBinding.engineStamp
 module.exports.externalBuffers = nativeBinding.externalBuffers
-module.exports.framedSpan = nativeBinding.framedSpan
 module.exports.HELD_DROPPED = nativeBinding.HELD_DROPPED
 module.exports.HELD_RECORD = nativeBinding.HELD_RECORD
 module.exports.HELD_REPLACED = nativeBinding.HELD_REPLACED

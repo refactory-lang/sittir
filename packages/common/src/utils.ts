@@ -7,6 +7,7 @@ import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handle
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
+import { flanksLeft } from './flanks.ts';
 import { childView, hydrateWith, isTypedNode, linked, linkOf, opaqueText, readChild, refusePartOfOpaque, standsAt, storedSlotRead, viewsOf, wasReadAt, type WrapNode } from './stored-slot.ts';
 import { objectDispose, objectsOf, type NodeData, type SlotChange } from './object-storage.ts';
 import { TREE, treeOf, treeTokenOf } from './tree-token.ts';
@@ -433,6 +434,9 @@ export function setSlots(source: object, kind: number, changes: readonly SlotCha
 	const arena = handleArena(handle);
 	return arena.scope(() => {
 		const record = arena.copy(source, kind);
+		const flanks = changes.length === 0 ? undefined : arena.flanksAt(record.at);
+		const left = flanks === undefined ? undefined : flanksLeft(flanks, source, changes);
+		if (left !== flanks) arena.setFlanks(record.at, left);
 		const places = arena.placesOf(kind);
 		for (const { at, value } of changes) setPlace(arena, record, places[at]!, value);
 		if (changes.length > 0 && opaqueText(source) !== undefined) setPlace(arena, record, places.find(isVerbatimPlace)!, undefined);

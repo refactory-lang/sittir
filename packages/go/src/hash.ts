@@ -5,4 +5,4 @@
 // runtime for the native backend to be picked. A mismatch means the native
 // binary predates the last regeneration.
 
-export const RENDER_MODULE_HASH = '48a706c484ea35b339ee152cfdaa51d787a6c5a2b623d8bcb301ae3fac11b063';
+export const RENDER_MODULE_HASH = '9638ddda996c9cc8921dc5c4fdd51bcac33f8dbdf469356fabbf895fb23decab';
