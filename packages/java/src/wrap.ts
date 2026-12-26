@@ -11047,12 +11047,14 @@ function wrapCharacterLiteralEscapedSimple$with(node: Held, setter: string, args
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.CharacterLiteralEscapedSimple['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapCharacterLiteralEscapedSimple(
+				rebuilt(node, handle, () => {
+					const edited = wrapCharacterLiteralEscapedSimple(
 						{ ...$edited(data), _content: admitSlot(handle, TSKindId.CharacterLiteralEscapedSimple, 'content', v) },
 						tree
-					)
-				)
+					);
+					checkDelimited(handle, edited, RAW._delimited_buildCharacterLiteralEscapedSimple, [edited.content()]);
+					return edited;
+				})
 			);
 	}
 	throw new Error(`character_literal_escaped_simple has no $with.${setter}`);

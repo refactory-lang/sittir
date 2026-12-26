@@ -46427,7 +46427,7 @@
 									"text": true,
 									"part": "literal.string.escape",
 									"pattern": {
-										"source": "^(?:\\\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$",
+										"source": "^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$",
 										"flags": "u"
 									}
 								}
@@ -46473,7 +46473,7 @@
 									"text": true,
 									"part": "literal.string.escape",
 									"pattern": {
-										"source": "^(?:\\\\(?:[bstnfr\"'\\\\]))$",
+										"source": "^(?:(?:[bstnfr\"'\\\\]))$",
 										"flags": "u"
 									}
 								}
@@ -46519,7 +46519,7 @@
 									"text": true,
 									"part": "literal.string.escape",
 									"pattern": {
-										"source": "^(?:\\\\(?:u+[0-9a-fA-F]{4}))$",
+										"source": "^(?:(?:u+[0-9a-fA-F]{4}))$",
 										"flags": "u"
 									}
 								}

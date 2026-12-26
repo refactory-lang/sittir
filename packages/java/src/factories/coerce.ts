@@ -7886,7 +7886,7 @@ export function coerceToCharacterLiteralEscapedSimple(
 				'content',
 				() =>
 					typeof input === 'string'
-						? spelledInterior(input, "'", "'", F._slotRe_buildCharacterLiteralEscapedSimple_content)
+						? spelledInterior(input, "'\\", "'", F._slotRe_buildCharacterLiteralEscapedSimple_content)
 						: input,
 				TSKindId.CharacterLiteralEscapedSimple
 			),
@@ -7899,11 +7899,21 @@ export function coerceToCharacterLiteralEscapedSimple(
 export function resolveCharacterLiteralEscapedOctal_content(
 	value: T.CharacterLiteralEscapedOctal.LooseConfig['content']
 ): Admit<T.CharacterLiteralEscapedOctal['_content']> {
-	return _resolveOne<string>(value, _K2, _K2);
+	return typeof value === 'number' || typeof value === 'bigint'
+		? numberText(8, '', value)
+		: _resolveOne<string>(value, _K2, _K2);
 }
 
 export function coerceToCharacterLiteralEscapedOctal<const I extends T.CharacterLiteralEscapedOctal.Loose>(
-	input: RefusingInput<I, T.CharacterLiteralEscapedOctal.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.CharacterLiteralEscapedOctal.Loose>
 ): ReturnType<typeof F.buildCharacterLiteralEscapedOctal>;
 
 export function coerceToCharacterLiteralEscapedOctal(
@@ -7912,20 +7922,19 @@ export function coerceToCharacterLiteralEscapedOctal(
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildCharacterLiteralEscapedOctal>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CharacterLiteralEscapedOctal))
 		currentHandle()?.admit?.(TSKindId.CharacterLiteralEscapedOctal, [input], undefined, true);
+	const _value = configFieldOr(
+		input,
+		'content',
+		() =>
+			typeof input === 'string'
+				? spelledInterior(input, "'\\", "'", F._slotRe_buildCharacterLiteralEscapedOctal_content)
+				: input,
+		TSKindId.CharacterLiteralEscapedOctal
+	);
 	return F.buildCharacterLiteralEscapedOctal(
-		_resolveOne<string>(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string'
-						? spelledInterior(input, "'", "'", F._slotRe_buildCharacterLiteralEscapedOctal_content)
-						: input,
-				TSKindId.CharacterLiteralEscapedOctal
-			),
-			_K2,
-			_K2
-		)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolveOne<string>(_value, _K2, _K2)
 	);
 }
 
@@ -7957,7 +7966,7 @@ export function coerceToCharacterLiteralEscapedUnicodeFixed(
 				'content',
 				() =>
 					typeof input === 'string'
-						? spelledInterior(input, "'", "'", F._slotRe_buildCharacterLiteralEscapedUnicodeFixed_content)
+						? spelledInterior(input, "'\\", "'", F._slotRe_buildCharacterLiteralEscapedUnicodeFixed_content)
 						: input,
 				TSKindId.CharacterLiteralEscapedUnicodeFixed
 			),

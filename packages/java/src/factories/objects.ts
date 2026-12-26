@@ -162,9 +162,9 @@ export const _slotRe_buildHexFloatingPointLiteral_suffix = /^(?:f|F|d|D)$/u;
 export const _slotRe_buildLineComment_content = /^(?:(?:[^\n]*))$/u;
 export const _slotRe_buildBlockComment_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
 export const _slotRe_buildCharacterLiteralPlain_content = /^(?:(?:[^\\'\r\n]))$/u;
-export const _slotRe_buildCharacterLiteralEscapedSimple_content = /^(?:\\(?:[bstnfr"'\\]))$/u;
-export const _slotRe_buildCharacterLiteralEscapedOctal_content = /^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u;
-export const _slotRe_buildCharacterLiteralEscapedUnicodeFixed_content = /^(?:\\(?:u+[0-9a-fA-F]{4}))$/u;
+export const _slotRe_buildCharacterLiteralEscapedSimple_content = /^(?:(?:[bstnfr"'\\]))$/u;
+export const _slotRe_buildCharacterLiteralEscapedOctal_content = /^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u;
+export const _slotRe_buildCharacterLiteralEscapedUnicodeFixed_content = /^(?:(?:u+[0-9a-fA-F]{4}))$/u;
 export const _slotRe_buildDecimalFloatingPointLiteralPoint_integer = /^(?:(?:[0-9]+(_+[0-9]+)*))$/u;
 export const _slotRe_buildDecimalFloatingPointLiteralPoint_fraction =
 	_slotRe_buildDecimalFloatingPointLiteralPoint_integer;
@@ -194,9 +194,9 @@ export const _slotRe_buildDecimalFloatingPointLiteralScientific_suffix = _slotRe
 export const _slotRe_buildDecimalFloatingPointLiteralSuffixed_content =
 	_slotRe_buildDecimalFloatingPointLiteralPoint_integer;
 export const _slotRe_buildDecimalFloatingPointLiteralSuffixed_suffix = _slotRe_buildHexFloatingPointLiteral_suffix;
-export const _slotRe_buildEscapeSequenceSimple_content = /^(?:(?:[bstnfr"'\\]))$/u;
-export const _slotRe_buildEscapeSequenceOctal_content = /^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u;
-export const _slotRe_buildEscapeSequenceUnicodeFixed_content = /^(?:(?:u+[0-9a-fA-F]{4}))$/u;
+export const _slotRe_buildEscapeSequenceSimple_content = _slotRe_buildCharacterLiteralEscapedSimple_content;
+export const _slotRe_buildEscapeSequenceOctal_content = _slotRe_buildCharacterLiteralEscapedOctal_content;
+export const _slotRe_buildEscapeSequenceUnicodeFixed_content = _slotRe_buildCharacterLiteralEscapedUnicodeFixed_content;
 export const _slotRe_buildEscapeSequenceLineBreak_content = /^(?:(?:\r?\n|\r))$/u;
 export const _delimited_buildBlockComment: DelimitedSpec = {
 	kind: 'block_comment',
@@ -205,6 +205,15 @@ export const _delimited_buildBlockComment: DelimitedSpec = {
 	open: '/*',
 	close: '/',
 	host: '$r',
+	nodeKinds: []
+};
+export const _delimited_buildCharacterLiteralEscapedSimple: DelimitedSpec = {
+	kind: 'character_literal_escaped_simple',
+	id: TSKindId.CharacterLiteralEscapedSimple as const,
+	excluded: /[\u{a}\u{d}\u{27}\u{5c}]/u,
+	open: "'",
+	close: "'",
+	host: 'class _H { Object _r = $r; }',
 	nodeKinds: []
 };
 export const _delimited_buildStringLiteralTextBlock: DelimitedSpec = {
@@ -13934,7 +13943,7 @@ export function buildCharacterLiteralEscapedSimple(
 	affix?: true
 ): T.CharacterLiteralEscapedSimple.Bound;
 export function buildCharacterLiteralEscapedSimple(
-	text: `'${string}'`,
+	text: `'\\${string}'`,
 	affix: false
 ): T.CharacterLiteralEscapedSimple.Bound;
 export function buildCharacterLiteralEscapedSimple(
@@ -13945,7 +13954,7 @@ export function buildCharacterLiteralEscapedSimple(
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`character_literal_escaped_simple.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'character_literal_escaped_simple');
+		value = unaffixed(input, "'\\", "'", 'character_literal_escaped_simple');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')
@@ -13975,6 +13984,7 @@ export function buildCharacterLiteralEscapedSimple(
 	};
 	node.$with = { content: objectCharacterLiteralEscapedSimple$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	checkDelimited(handle, node, _delimited_buildCharacterLiteralEscapedSimple, [_content]);
 	return node as unknown as T.CharacterLiteralEscapedSimple.Bound;
 }
 
@@ -13995,22 +14005,25 @@ export function objectCharacterLiteralEscapedSimple$with$content(this: WithMembe
 	return callSetter(this, 'content', args);
 }
 
-export function buildCharacterLiteralEscapedOctal(content: string, affix?: true): T.CharacterLiteralEscapedOctal.Bound;
+export function buildCharacterLiteralEscapedOctal<const N extends string | number | bigint>(
+	content: N & NumericLiteral<N, true>,
+	affix?: true
+): T.CharacterLiteralEscapedOctal.Bound;
 export function buildCharacterLiteralEscapedOctal(
-	text: `'${string}'`,
+	text: `'\\${string}'`,
 	affix: false
 ): T.CharacterLiteralEscapedOctal.Bound;
 export function buildCharacterLiteralEscapedOctal(
-	input: string,
+	input: string | number | bigint,
 	affix: boolean = true
 ): T.CharacterLiteralEscapedOctal.Bound {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'character_literal_escaped_octal');
+		value = unaffixed(input, "'\\", "'", 'character_literal_escaped_octal');
 	}
-	const _content = value;
+	const _content = numberText(8, '', value);
 	if (typeof _content !== 'string')
 		throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildCharacterLiteralEscapedOctal_content.test(_content))
@@ -14043,7 +14056,7 @@ function buildCharacterLiteralEscapedOctal$with(node: Held, setter: string, args
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
 				rebuilt(node, handle, () => buildCharacterLiteralEscapedOctal(value))
 			);
 	}
@@ -14061,7 +14074,7 @@ export function buildCharacterLiteralEscapedUnicodeFixed(
 	affix?: true
 ): T.CharacterLiteralEscapedUnicodeFixed.Bound;
 export function buildCharacterLiteralEscapedUnicodeFixed(
-	text: `'${string}'`,
+	text: `'\\${string}'`,
 	affix: false
 ): T.CharacterLiteralEscapedUnicodeFixed.Bound;
 export function buildCharacterLiteralEscapedUnicodeFixed(
@@ -14074,7 +14087,7 @@ export function buildCharacterLiteralEscapedUnicodeFixed(
 			throw new Error(
 				`character_literal_escaped_unicode_fixed.content: text must be a string: ${describeValue(input)}`
 			);
-		value = unaffixed(input, "'", "'", 'character_literal_escaped_unicode_fixed');
+		value = unaffixed(input, "'\\", "'", 'character_literal_escaped_unicode_fixed');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')

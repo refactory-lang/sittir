@@ -8341,8 +8341,15 @@ export const javaEnrichedShape = {
 								value: '\\'
 							},
 							{
-								type: 'PATTERN',
-								value: '[bstnfr"\'\\\\]'
+								type: 'FIELD',
+								name: 'content',
+								content: {
+									type: 'PATTERN',
+									value: '[bstnfr"\'\\\\]'
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
 							}
 						]
 					},
@@ -8374,8 +8381,15 @@ export const javaEnrichedShape = {
 								value: '\\'
 							},
 							{
-								type: 'PATTERN',
-								value: '[0-3][0-7]{0,2}|[4-7][0-7]?'
+								type: 'FIELD',
+								name: 'content',
+								content: {
+									type: 'PATTERN',
+									value: '[0-3][0-7]{0,2}|[4-7][0-7]?'
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
 							}
 						]
 					},
@@ -8407,8 +8421,15 @@ export const javaEnrichedShape = {
 								value: '\\'
 							},
 							{
-								type: 'PATTERN',
-								value: 'u+[0-9a-fA-F]{4}'
+								type: 'FIELD',
+								name: 'content',
+								content: {
+									type: 'PATTERN',
+									value: 'u+[0-9a-fA-F]{4}'
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
 							}
 						]
 					},

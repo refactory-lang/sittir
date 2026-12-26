@@ -102,9 +102,9 @@ const rows: [source: string, path: string, read: Record<string, unknown>, gone?:
 	[inClass('java.util.@X List m;'), 'identifier.qualified', { name: { $path: 'type.element.attributed', attributes: [attribute], type: 'List' } }],
 
 	[asValue("'a'"), 'literal.character', { content: 'a' }],
-	[asValue("'\\n'"), 'literal.character', { content: escape('\\n') }],
-	[asValue("'\\101'"), 'literal.character', { content: escape('\\101') }],
-	[asValue("'\\u0041'"), 'literal.character', { content: escape('\\u0041') }],
+	[asValue("'\\n'"), 'literal.character', { content: escape('n') }],
+	[asValue("'\\101'"), 'literal.character', { content: escape('101') }],
+	[asValue("'\\u0041'"), 'literal.character', { content: escape('u0041') }],
 	['interface I { private int X = 1; }\n', 'declaration.constant.private', { type: 'int', declarators: [{ name: 'X', value: integer(1) }] }]
 ];
 

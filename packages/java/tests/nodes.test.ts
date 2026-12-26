@@ -2703,12 +2703,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('character_literal_escaped_simple', () => {
 		it('factory produces correct type', () => {
-			const node = ir.characterLiteralEscapedSimple('\\n');
+			const node = ir.characterLiteralEscapedSimple('b');
 			expect(node.$type).toBe(TSKindId.CharacterLiteralEscapedSimple);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.characterLiteralEscapedSimple('\\n');
+			const node = ir.characterLiteralEscapedSimple('b');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2716,12 +2716,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('character_literal_escaped_octal', () => {
 		it('factory produces correct type', () => {
-			const node = ir.characterLiteralEscapedOctal('\\0');
+			const node = ir.characterLiteralEscapedOctal('1');
 			expect(node.$type).toBe(TSKindId.CharacterLiteralEscapedOctal);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.characterLiteralEscapedOctal('\\0');
+			const node = ir.characterLiteralEscapedOctal('1');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2729,12 +2729,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('character_literal_escaped_unicode_fixed', () => {
 		it('factory produces correct type', () => {
-			const node = ir.characterLiteralEscapedUnicodeFixed('\\u0000');
+			const node = ir.characterLiteralEscapedUnicodeFixed('u0000');
 			expect(node.$type).toBe(TSKindId.CharacterLiteralEscapedUnicodeFixed);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.characterLiteralEscapedUnicodeFixed('\\u0000');
+			const node = ir.characterLiteralEscapedUnicodeFixed('u0000');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

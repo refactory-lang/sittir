@@ -8301,13 +8301,13 @@ const argument_named$230_value = (value: argument_named$Slots['value']) => {
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -8628,13 +8628,13 @@ const attribute$228_arguments$item = (value: attribute$Slots['arguments']) => {
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -8941,13 +8941,13 @@ const clause_case_switch$194_guard = (value: clause_case_switch$Slots['guard']) 
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -9226,13 +9226,13 @@ const clause_case_switch$194_labels$1 = (value: clause_case_switch$Slots['labels
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -9996,13 +9996,13 @@ const clause_case_switch_rule$306_body = (value: clause_case_switch_rule$306$Slo
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -10282,13 +10282,13 @@ const clause_case_switch_rule$306_guard = (value: clause_case_switch_rule$306$Sl
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -10567,13 +10567,13 @@ const clause_case_switch_rule$306_labels$1 = (value: clause_case_switch_rule$306
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -11359,13 +11359,13 @@ const clause_case_switch_rule$307_guard = (value: clause_case_switch_rule$307$Sl
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -11644,13 +11644,13 @@ const clause_case_switch_rule$307_labels$1 = (value: clause_case_switch_rule$307
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -16623,13 +16623,13 @@ const declaration_member_enum_member$249_arguments = (value: declaration_member_
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -20077,13 +20077,13 @@ const declaration_member_method_signature$270_defaultValue = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -20890,13 +20890,13 @@ const declaration_member_method_signature_abstract$270_defaultValue = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -22123,13 +22123,13 @@ const declaration_member_method_signature_abstract_public$270_defaultValue = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -23745,13 +23745,13 @@ const declaration_member_method_signature_public$270_defaultValue = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -37019,13 +37019,13 @@ const declaration_variable$277_value = (value: declaration_variable$277$Slots['v
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -37657,13 +37657,13 @@ const declaration_variable$332$221_value = (value: declaration_variable$332$221$
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -38301,13 +38301,13 @@ const declaration_variable_constant$332$221_value = (value: declaration_variable
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -38623,13 +38623,13 @@ const expression_assignment$169_right = (value: expression_assignment$Slots['rig
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -38945,13 +38945,13 @@ const expression_assignment_compound_add$169_right = (value: expression_assignme
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -39276,13 +39276,13 @@ const expression_assignment_compound_bitwise_and$169_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -39607,13 +39607,13 @@ const expression_assignment_compound_bitwise_or$169_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -39938,13 +39938,13 @@ const expression_assignment_compound_bitwise_xor$169_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -40262,13 +40262,13 @@ const expression_assignment_compound_divide$169_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -40586,13 +40586,13 @@ const expression_assignment_compound_modulo$169_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -40917,13 +40917,13 @@ const expression_assignment_compound_multiply$169_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -41248,13 +41248,13 @@ const expression_assignment_compound_shift_left$169_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -41579,13 +41579,13 @@ const expression_assignment_compound_shift_right$169_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -41910,13 +41910,13 @@ const expression_assignment_compound_shift_right_unsigned$169_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -42241,13 +42241,13 @@ const expression_assignment_compound_subtract$169_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -42527,13 +42527,13 @@ const expression_binary_arithmetic_add$170_left = (value: expression_binary_arit
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -42813,13 +42813,13 @@ const expression_binary_arithmetic_add$170_right = (value: expression_binary_ari
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -43099,13 +43099,13 @@ const expression_binary_arithmetic_divide$170_left = (value: expression_binary_a
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -43385,13 +43385,13 @@ const expression_binary_arithmetic_divide$170_right = (value: expression_binary_
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -43671,13 +43671,13 @@ const expression_binary_arithmetic_modulo$170_left = (value: expression_binary_a
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -43957,13 +43957,13 @@ const expression_binary_arithmetic_modulo$170_right = (value: expression_binary_
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -44243,13 +44243,13 @@ const expression_binary_arithmetic_multiply$170_left = (value: expression_binary
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -44531,13 +44531,13 @@ const expression_binary_arithmetic_multiply$170_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -44817,13 +44817,13 @@ const expression_binary_arithmetic_subtract$170_left = (value: expression_binary
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -45105,13 +45105,13 @@ const expression_binary_arithmetic_subtract$170_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -45391,13 +45391,13 @@ const expression_binary_bitwise_and$170_left = (value: expression_binary_bitwise
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -45677,13 +45677,13 @@ const expression_binary_bitwise_and$170_right = (value: expression_binary_bitwis
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -45963,13 +45963,13 @@ const expression_binary_bitwise_or$170_left = (value: expression_binary_bitwise_
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -46249,13 +46249,13 @@ const expression_binary_bitwise_or$170_right = (value: expression_binary_bitwise
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -46535,13 +46535,13 @@ const expression_binary_bitwise_xor$170_left = (value: expression_binary_bitwise
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -46821,13 +46821,13 @@ const expression_binary_bitwise_xor$170_right = (value: expression_binary_bitwis
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -47107,13 +47107,13 @@ const expression_binary_comparison_equal$170_left = (value: expression_binary_co
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -47393,13 +47393,13 @@ const expression_binary_comparison_equal$170_right = (value: expression_binary_c
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -47679,13 +47679,13 @@ const expression_binary_comparison_greater$170_left = (value: expression_binary_
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -47965,13 +47965,13 @@ const expression_binary_comparison_greater$170_right = (value: expression_binary
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -48254,13 +48254,13 @@ const expression_binary_comparison_greater_equal$170_left = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -48543,13 +48543,13 @@ const expression_binary_comparison_greater_equal$170_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -48829,13 +48829,13 @@ const expression_binary_comparison_less$170_left = (value: expression_binary_com
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -49115,13 +49115,13 @@ const expression_binary_comparison_less$170_right = (value: expression_binary_co
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -49404,13 +49404,13 @@ const expression_binary_comparison_less_equal$170_left = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -49693,13 +49693,13 @@ const expression_binary_comparison_less_equal$170_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -49981,13 +49981,13 @@ const expression_binary_comparison_not_equal$170_left = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -50270,13 +50270,13 @@ const expression_binary_comparison_not_equal$170_right = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -50556,13 +50556,13 @@ const expression_binary_logical_and$170_left = (value: expression_binary_logical
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -50842,13 +50842,13 @@ const expression_binary_logical_and$170_right = (value: expression_binary_logica
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -51128,13 +51128,13 @@ const expression_binary_logical_or$170_left = (value: expression_binary_logical_
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -51414,13 +51414,13 @@ const expression_binary_logical_or$170_right = (value: expression_binary_logical
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -51703,13 +51703,13 @@ const expression_binary_membership_instanceof$171_left = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -52058,13 +52058,13 @@ const expression_binary_shift_left$170_count = (value: expression_binary_shift_l
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -52344,13 +52344,13 @@ const expression_binary_shift_left$170_operand = (value: expression_binary_shift
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -52630,13 +52630,13 @@ const expression_binary_shift_right$170_count = (value: expression_binary_shift_
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -52916,13 +52916,13 @@ const expression_binary_shift_right$170_operand = (value: expression_binary_shif
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -53205,13 +53205,13 @@ const expression_binary_shift_right_unsigned$170_count = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -53494,13 +53494,13 @@ const expression_binary_shift_right_unsigned$170_operand = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -53781,13 +53781,13 @@ const expression_call$187_arguments = (value: expression_call$187_328$Slots['arg
 				return b.argumentList(literal_character$134(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.argumentList(literal_character$136(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.argumentList(literal_character$135(value));
@@ -54068,13 +54068,13 @@ const expression_call$187_arguments$item = (value: expression_call$187_328$Slots
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -54377,13 +54377,13 @@ const expression_call$328_arguments = (value: expression_call$187_328$Slots['arg
 				return b.argumentList(literal_character$134(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.argumentList(literal_character$136(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.argumentList(literal_character$135(value));
@@ -54664,13 +54664,13 @@ const expression_call$328_arguments$item = (value: expression_call$187_328$Slots
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -55029,13 +55029,13 @@ const expression_call_construct$183_arguments = (value: expression_call_construc
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -55625,13 +55625,13 @@ const expression_call_construct$331$182_arguments$item = (value: expression_call
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -56032,13 +56032,13 @@ const expression_call_construct$331$182_object = (value: expression_call_constru
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -56378,13 +56378,13 @@ const expression_call_member$187_arguments = (value: expression_call_member$Slot
 				return b.argumentList(literal_character$134(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.argumentList(literal_character$136(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.argumentList(literal_character$135(value));
@@ -56665,13 +56665,13 @@ const expression_call_member$187_arguments$item = (value: expression_call_member
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -57057,13 +57057,13 @@ const expression_call_member$329_arguments = (value: expression_call_member$Slot
 				return b.argumentList(literal_character$134(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.argumentList(literal_character$136(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.argumentList(literal_character$135(value));
@@ -57344,13 +57344,13 @@ const expression_call_member$329_arguments$item = (value: expression_call_member
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -57612,13 +57612,13 @@ const expression_call_template$185_callee = (value: expression_call_template$Slo
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -57798,13 +57798,13 @@ const expression_cast$168_expression = (value: expression_cast$Slots['expression
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -58154,13 +58154,13 @@ const expression_collection_list$232_elements = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -58449,13 +58449,13 @@ const expression_collection_list$279_elements = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -58792,13 +58792,13 @@ const expression_collection_list$322_lengths = (value: expression_collection_lis
 				return b.dimensionsExpr({ length: literal_character$134(value) });
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.dimensionsExpr({ length: literal_character$136(value) });
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.dimensionsExpr({ length: literal_character$135(value) });
@@ -59188,13 +59188,13 @@ const expression_collection_list$323_elements = (
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -59521,13 +59521,13 @@ const expression_conditional$174_alternative = (value: expression_conditional$Sl
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -59807,13 +59807,13 @@ const expression_conditional$174_condition = (value: expression_conditional$Slot
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -60093,13 +60093,13 @@ const expression_conditional$174_consequence = (value: expression_conditional$Sl
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -60379,13 +60379,13 @@ const expression_interpolation$165_expression = (value: expression_interpolation
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -60664,13 +60664,13 @@ const expression_lambda$172_body = (value: expression_lambda$Slots['body']) => {
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -61160,13 +61160,13 @@ const expression_member$184_object = (value: expression_member$319_320_184$Slots
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -61336,13 +61336,13 @@ const expression_member$312_object = (value: expression_member$312_327$187$Slots
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -61551,13 +61551,13 @@ const expression_member$327$187_object = (value: expression_member$312_327$187$S
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -61783,13 +61783,13 @@ const expression_member_reference$189_object = (value: expression_member_referen
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -62136,13 +62136,13 @@ const expression_parenthesized$180_expression = (value: expression_parenthesized
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -62422,13 +62422,13 @@ const expression_subscript$186_index = (value: expression_subscript$Slots['index
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -62576,13 +62576,13 @@ const expression_subscript$186_object = (value: expression_subscript$Slots['obje
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -62886,13 +62886,13 @@ const expression_switch$193_value = (value: expression_switch$Slots['value']) =>
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -63172,13 +63172,13 @@ const expression_unary_bitwise_not$175_argument = (value: expression_unary_bitwi
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -63458,13 +63458,13 @@ const expression_unary_negation$175_argument = (value: expression_unary_negation
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -63744,13 +63744,13 @@ const expression_unary_not$175_argument = (value: expression_unary_not$Slots['ar
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -64030,13 +64030,13 @@ const expression_unary_plus$175_argument = (value: expression_unary_plus$Slots['
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -64190,13 +64190,13 @@ const expression_update_decrement$337_argument = (value: expression_update_decre
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -64476,13 +64476,13 @@ const expression_update_decrement$338_argument = (value: expression_update_decre
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -64636,13 +64636,13 @@ const expression_update_increment$337_argument = (value: expression_update_incre
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -64922,13 +64922,13 @@ const expression_update_increment$338_argument = (value: expression_update_incre
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -66275,13 +66275,13 @@ const statement_assert$206_condition = (value: statement_assert$Slots['condition
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -66561,13 +66561,13 @@ const statement_assert$206_message = (value: statement_assert$Slots['message']) 
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -67106,13 +67106,13 @@ const statement_break$211_expression = (value: statement_break$Slots['expression
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -68434,13 +68434,13 @@ const statement_lock$212_value = (value: statement_lock$Slots['value']) => {
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -68720,13 +68720,13 @@ const statement_loop_counted$224$1_condition = (value: statement_loop_counted$Sl
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -69395,13 +69395,13 @@ const statement_loop_counted$224_condition = (value: statement_loop_counted$Slot
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -70337,13 +70337,13 @@ const statement_loop_for_each$225_iterable = (value: statement_loop_for_each$Slo
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -71678,13 +71678,13 @@ const statement_return$210_expression = (value: statement_return$Slots['expressi
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -71988,13 +71988,13 @@ const statement_switch$341_value = (value: statement_switch$Slots['value']) => {
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -72274,13 +72274,13 @@ const statement_throw$213_expression = (value: statement_throw$Slots['expression
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -73459,13 +73459,13 @@ const type_element_dimension$179_length = (value: type_element_dimension$179$Slo
 				return literal_character$134(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
+				/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$136(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:\\(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
+				/^(?:(?:[bstnfr"'\\]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$135(value);
@@ -83870,13 +83870,13 @@ const literal_character = (
 		return literal_character$134(input);
 	if (
 		partIs(input.content, 'literal.string.escape') &&
-		/^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(input.content.$value) &&
+		/^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(input.content.$value) &&
 		input.content !== undefined
 	)
 		return literal_character$136(input);
 	if (
 		partIs(input.content, 'literal.string.escape') &&
-		/^(?:\\(?:[bstnfr"'\\]))$/u.test(input.content.$value) &&
+		/^(?:(?:[bstnfr"'\\]))$/u.test(input.content.$value) &&
 		input.content !== undefined
 	)
 		return literal_character$135(input);

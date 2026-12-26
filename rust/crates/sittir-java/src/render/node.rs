@@ -26211,7 +26211,7 @@ fn prepare_character_literal_plain<N: CharacterLiteralPlainPrepare + ?Sized>(nod
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::CHARACTER_LITERAL_ESCAPED_SIMPLE, interior = "^'(?<content>\\\\(?:[bstnfr\"'\\\\]))'$", affixes =("'", "'"), words = 4, fields = CharacterLiteralEscapedSimpleFields, prepare = CharacterLiteralEscapedSimplePrepare, view = CharacterLiteralEscapedSimpleNodeRecord, prepare_fn = prepare_character_literal_escaped_simple)]
+#[node(kind = kind::CHARACTER_LITERAL_ESCAPED_SIMPLE, interior = "^'\\\\(?<content>(?:[bstnfr\"'\\\\]))'$", affixes =("'\\", "'"), words = 4, fields = CharacterLiteralEscapedSimpleFields, prepare = CharacterLiteralEscapedSimplePrepare, view = CharacterLiteralEscapedSimpleNodeRecord, prepare_fn = prepare_character_literal_escaped_simple)]
 pub struct CharacterLiteralEscapedSimpleNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -26296,7 +26296,7 @@ fn prepare_character_literal_escaped_simple<N: CharacterLiteralEscapedSimplePrep
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::CHARACTER_LITERAL_ESCAPED_OCTAL, interior = "^'(?<content>\\\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))'$", affixes =("'", "'"), words = 4, fields = CharacterLiteralEscapedOctalFields, prepare = CharacterLiteralEscapedOctalPrepare, view = CharacterLiteralEscapedOctalNodeRecord, prepare_fn = prepare_character_literal_escaped_octal)]
+#[node(kind = kind::CHARACTER_LITERAL_ESCAPED_OCTAL, interior = "^'\\\\(?<content>(?:[0-3][0-7]{0,2}|[4-7][0-7]?))'$", affixes =("'\\", "'"), words = 4, fields = CharacterLiteralEscapedOctalFields, prepare = CharacterLiteralEscapedOctalPrepare, view = CharacterLiteralEscapedOctalNodeRecord, prepare_fn = prepare_character_literal_escaped_octal)]
 pub struct CharacterLiteralEscapedOctalNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -26381,7 +26381,7 @@ fn prepare_character_literal_escaped_octal<N: CharacterLiteralEscapedOctalPrepar
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::CHARACTER_LITERAL_ESCAPED_UNICODE_FIXED, interior = "^'(?<content>\\\\(?:u+[0-9a-fA-F]{4}))'$", affixes =("'", "'"), words = 4, fields = CharacterLiteralEscapedUnicodeFixedFields, prepare = CharacterLiteralEscapedUnicodeFixedPrepare, view = CharacterLiteralEscapedUnicodeFixedNodeRecord, prepare_fn = prepare_character_literal_escaped_unicode_fixed)]
+#[node(kind = kind::CHARACTER_LITERAL_ESCAPED_UNICODE_FIXED, interior = "^'\\\\(?<content>(?:u+[0-9a-fA-F]{4}))'$", affixes =("'\\", "'"), words = 4, fields = CharacterLiteralEscapedUnicodeFixedFields, prepare = CharacterLiteralEscapedUnicodeFixedPrepare, view = CharacterLiteralEscapedUnicodeFixedNodeRecord, prepare_fn = prepare_character_literal_escaped_unicode_fixed)]
 pub struct CharacterLiteralEscapedUnicodeFixedNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -37386,6 +37386,8 @@ fn render_character_literal_escaped_simple<N: CharacterLiteralEscapedSimpleField
     let content = node.content();
     w.text("'")?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    w.text("\\")?;
+    w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     w.text("'")?;
@@ -37396,6 +37398,8 @@ fn render_character_literal_escaped_octal<N: CharacterLiteralEscapedOctalFields 
     let content = node.content();
     w.text("'")?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    w.text("\\")?;
+    w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     w.text("'")?;
@@ -37405,6 +37409,8 @@ fn render_character_literal_escaped_octal<N: CharacterLiteralEscapedOctalFields 
 fn render_character_literal_escaped_unicode_fixed<N: CharacterLiteralEscapedUnicodeFixedFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let content = node.content();
     w.text("'")?;
+    w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    w.text("\\")?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);

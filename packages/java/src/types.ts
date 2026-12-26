@@ -7909,7 +7909,7 @@ export interface CharacterLiteralEscapedOctal {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string>;
+		readonly content: SlotHint<string | number | bigint>;
 	};
 	readonly content: () => string;
 }
@@ -20376,13 +20376,18 @@ export namespace CharacterLiteralEscapedSimple {
 	}
 	export type Loose = LooseFor<TSKindId.CharacterLiteralEscapedSimple>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CharacterLiteralEscapedSimple>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type BuildArgs = [content: string, affix?: true] | [text: `'\\${string}'`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `'\\${string}'`, affix: false];
 	export type Kind = TSKindId.CharacterLiteralEscapedSimple;
 }
 
 export namespace CharacterLiteralEscapedOctal {
-	export type Config = ConfigFor<TSKindId.CharacterLiteralEscapedOctal>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.CharacterLiteralEscapedOctal>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.CharacterLiteralEscapedOctal, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.CharacterLiteralEscapedOctal['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -20394,10 +20399,24 @@ export namespace CharacterLiteralEscapedOctal {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CharacterLiteralEscapedOctal['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.CharacterLiteralEscapedOctal>;
-	export type LooseConfig = LooseConfigFor<TSKindId.CharacterLiteralEscapedOctal>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type Loose =
+		| LooseFor<TSKindId.CharacterLiteralEscapedOctal>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.CharacterLiteralEscapedOctal>,
+				{
+					content: number | bigint;
+				}
+		  >
+		| number
+		| bigint;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.CharacterLiteralEscapedOctal>,
+		{
+			content: number | bigint;
+		}
+	>;
+	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `'\\${string}'`, affix: false];
+	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `'\\${string}'`, affix: false];
 	export type Kind = TSKindId.CharacterLiteralEscapedOctal;
 }
 
@@ -20417,8 +20436,8 @@ export namespace CharacterLiteralEscapedUnicodeFixed {
 	}
 	export type Loose = LooseFor<TSKindId.CharacterLiteralEscapedUnicodeFixed>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CharacterLiteralEscapedUnicodeFixed>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type BuildArgs = [content: string, affix?: true] | [text: `'\\${string}'`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `'\\${string}'`, affix: false];
 	export type Kind = TSKindId.CharacterLiteralEscapedUnicodeFixed;
 }
 

@@ -128,6 +128,7 @@ import {
 	_slotRe_buildEscapeSequenceUnicodeFixed_content,
 	_slotRe_buildEscapeSequenceLineBreak_content,
 	_delimited_buildBlockComment,
+	_delimited_buildCharacterLiteralEscapedSimple,
 	_delimited_buildStringLiteralTextBlock
 } from './objects.js';
 
@@ -17522,7 +17523,7 @@ export function buildCharacterLiteralEscapedSimple(
 	affix?: true
 ): T.CharacterLiteralEscapedSimple.Bound;
 export function buildCharacterLiteralEscapedSimple(
-	text: `'${string}'`,
+	text: `'\\${string}'`,
 	affix: false
 ): T.CharacterLiteralEscapedSimple.Bound;
 export function buildCharacterLiteralEscapedSimple(
@@ -17533,7 +17534,7 @@ export function buildCharacterLiteralEscapedSimple(
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`character_literal_escaped_simple.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'character_literal_escaped_simple');
+		value = unaffixed(input, "'\\", "'", 'character_literal_escaped_simple');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')
@@ -17550,6 +17551,7 @@ export function buildCharacterLiteralEscapedSimple(
 		const record = arena.record(TSKindId.CharacterLiteralEscapedSimple as const);
 		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
+		checkDelimited(handle, node, _delimited_buildCharacterLiteralEscapedSimple, [_content]);
 		return node as unknown as T.CharacterLiteralEscapedSimple.Bound;
 	});
 }
@@ -17563,7 +17565,7 @@ function buildCharacterLiteralEscapedSimple$patch(
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`character_literal_escaped_simple.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'character_literal_escaped_simple');
+		value = unaffixed(input, "'\\", "'", 'character_literal_escaped_simple');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')
@@ -17580,6 +17582,7 @@ function buildCharacterLiteralEscapedSimple$patch(
 		const record = arena.copy(source, TSKindId.CharacterLiteralEscapedSimple as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
+		checkDelimited(handle, node, _delimited_buildCharacterLiteralEscapedSimple, [_content]);
 		return node as unknown as T.CharacterLiteralEscapedSimple.Bound;
 	});
 }
@@ -17594,22 +17597,25 @@ function withCharacterLiteralEscapedSimple(node: object, setter: string, args: r
 	throw new Error(`character_literal_escaped_simple has no $with.${setter}`);
 }
 
-export function buildCharacterLiteralEscapedOctal(content: string, affix?: true): T.CharacterLiteralEscapedOctal.Bound;
+export function buildCharacterLiteralEscapedOctal<const N extends string | number | bigint>(
+	content: N & NumericLiteral<N, true>,
+	affix?: true
+): T.CharacterLiteralEscapedOctal.Bound;
 export function buildCharacterLiteralEscapedOctal(
-	text: `'${string}'`,
+	text: `'\\${string}'`,
 	affix: false
 ): T.CharacterLiteralEscapedOctal.Bound;
 export function buildCharacterLiteralEscapedOctal(
-	input: string,
+	input: string | number | bigint,
 	affix: boolean = true
 ): T.CharacterLiteralEscapedOctal.Bound {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'character_literal_escaped_octal');
+		value = unaffixed(input, "'\\", "'", 'character_literal_escaped_octal');
 	}
-	const _content = value;
+	const _content = numberText(8, '', value);
 	if (typeof _content !== 'string')
 		throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildCharacterLiteralEscapedOctal_content.test(_content))
@@ -17628,16 +17634,16 @@ export function buildCharacterLiteralEscapedOctal(
 
 function buildCharacterLiteralEscapedOctal$patch(
 	source: object,
-	input: string,
+	input: string | number | bigint,
 	affix: boolean = true
 ): T.CharacterLiteralEscapedOctal.Bound {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'character_literal_escaped_octal');
+		value = unaffixed(input, "'\\", "'", 'character_literal_escaped_octal');
 	}
-	const _content = value;
+	const _content = numberText(8, '', value);
 	if (typeof _content !== 'string')
 		throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildCharacterLiteralEscapedOctal_content.test(_content))
@@ -17657,7 +17663,7 @@ function withCharacterLiteralEscapedOctal(node: object, setter: string, args: re
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
 				rebuilt(node, handle, () => buildCharacterLiteralEscapedOctal$patch(node, value))
 			);
 	}
@@ -17669,7 +17675,7 @@ export function buildCharacterLiteralEscapedUnicodeFixed(
 	affix?: true
 ): T.CharacterLiteralEscapedUnicodeFixed.Bound;
 export function buildCharacterLiteralEscapedUnicodeFixed(
-	text: `'${string}'`,
+	text: `'\\${string}'`,
 	affix: false
 ): T.CharacterLiteralEscapedUnicodeFixed.Bound;
 export function buildCharacterLiteralEscapedUnicodeFixed(
@@ -17682,7 +17688,7 @@ export function buildCharacterLiteralEscapedUnicodeFixed(
 			throw new Error(
 				`character_literal_escaped_unicode_fixed.content: text must be a string: ${describeValue(input)}`
 			);
-		value = unaffixed(input, "'", "'", 'character_literal_escaped_unicode_fixed');
+		value = unaffixed(input, "'\\", "'", 'character_literal_escaped_unicode_fixed');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')
@@ -17716,7 +17722,7 @@ function buildCharacterLiteralEscapedUnicodeFixed$patch(
 			throw new Error(
 				`character_literal_escaped_unicode_fixed.content: text must be a string: ${describeValue(input)}`
 			);
-		value = unaffixed(input, "'", "'", 'character_literal_escaped_unicode_fixed');
+		value = unaffixed(input, "'\\", "'", 'character_literal_escaped_unicode_fixed');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')

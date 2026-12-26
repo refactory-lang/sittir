@@ -824,9 +824,6 @@
 				"comment.block.doc.$value, only a string": [
 					"portable build: the block_comment built for comment.block.doc does not read as comment.block.doc"
 				],
-				"literal.character.content, the bare $value of literal.string.escape": [
-					"literal.character.content has no route that seats the text \"\\7\""
-				],
 				"literal.number.integer.$value, only a number": [
 					"decimal_integer_literal.content: text does not match pattern: 1.5"
 				],

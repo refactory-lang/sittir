@@ -1112,6 +1112,13 @@
 			"kind": "adjacent"
 		},
 		{
+			"kind": "text",
+			"text": "\\"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
 			"kind": "slot",
 			"name": "content"
 		},
@@ -1132,6 +1139,13 @@
 			"kind": "adjacent"
 		},
 		{
+			"kind": "text",
+			"text": "\\"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
 			"kind": "slot",
 			"name": "content"
 		},
@@ -1147,6 +1161,13 @@
 		{
 			"kind": "text",
 			"text": "'"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "text",
+			"text": "\\"
 		},
 		{
 			"kind": "adjacent"

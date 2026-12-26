@@ -580,6 +580,7 @@ export default grammar(enrich(base), wire({
 		_: {
 			...sharedPunctuation,
 			'"@"/after': preference('tight'),
+			'"["/before': preference('tight'),
 			'"::"/before': preference('tight'),
 			'"::"/after': preference('tight')
 		},
@@ -596,6 +597,7 @@ export default grammar(enrich(base), wire({
 		decimal_floating_point_literal_point: { 'marker:': preference('e') },
 		decimal_floating_point_literal_leading_point: { 'marker:': preference('e') },
 		decimal_floating_point_literal_scientific: { 'marker:': preference('e') },
+		package_declaration: { after: preference('newline') },
 		enum_constants: { '_/separator/","/after': preference('newline') },
 		switch_block_statement_group: { '":"/before': preference('tight'), '":"/after': preference('newline') },
 		type_parameters: { '"<"/after': preference('tight'), '">"/before': preference('tight') },
@@ -607,9 +609,6 @@ export default grammar(enrich(base), wire({
 		switch_statement_rule: { '"->"/after': preference('space') },
 		return_statement: { '"return"/after': preference('space') },
 		cast_expression: { '")"/after': preference('space') },
-		dimensions: { before: preference('tight') },
-		dimensions_expr: { before: preference('tight') },
-		array_access: { '"["/before': preference('tight') },
 		spread_parameter: { '"..."/before': preference('tight') },
 		labeled_statement: { '":"/before': preference('tight'), '":"/after': preference('newline') },
 		enum_body_declarations: { '";"/after': preference('newline') },
@@ -914,7 +913,7 @@ export default grammar(enrich(base), wire({
 				)
 		),
 		character_literal: reauthored('accepts-invalid-syntax', CHARACTER_WITNESSES, () =>
-			token(seq("'", choice(/[^\\'\r\n]/, seq('\\', choice(SIMPLE_ESCAPE, OCTAL_ESCAPE, UNICODE_ESCAPE))), "'"))
+			token(seq("'", choice(/[^\\'\r\n]/, seq('\\', choice(field('content', SIMPLE_ESCAPE), field('content', OCTAL_ESCAPE), field('content', UNICODE_ESCAPE)))), "'"))
 		),
 		escape_sequence: reauthored(
 			[
