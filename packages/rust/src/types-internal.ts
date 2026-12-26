@@ -57,6 +57,7 @@ import type {
 	CapturedPattern,
 	ReferencePattern,
 	Metavariable,
+	LabelBlockExpression,
 	FunctionTypeTrait,
 	ParenthesizedTraitBound,
 	ParenthesizedPattern,
@@ -143,7 +144,8 @@ export type ExpressionExceptRange =
 	| WhileExpression
 	| LoopExpression
 	| ForExpression
-	| ConstBlock;
+	| ConstBlock
+	| LabelBlockExpression;
 
 export type DelimTokens = NonSpecialToken | Dollar | DelimTokenTree;
 

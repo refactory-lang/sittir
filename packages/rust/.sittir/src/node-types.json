@@ -154,6 +154,10 @@
         "named": true
       },
       {
+        "type": "label_block_expression",
+        "named": true
+      },
+      {
         "type": "loop_expression",
         "named": true
       },
@@ -1701,16 +1705,6 @@
     "type": "block",
     "named": true,
     "fields": {
-      "label": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "label",
-            "named": true
-          }
-        ]
-      },
       "statements": {
         "multiple": true,
         "required": false,
@@ -2111,6 +2105,10 @@
           },
           {
             "type": "index_expression",
+            "named": true
+          },
+          {
+            "type": "label_block_expression",
             "named": true
           },
           {
@@ -2548,6 +2546,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "label_block_expression",
             "named": true
           },
           {
@@ -3039,6 +3041,10 @@
         },
         {
           "type": "if_expression",
+          "named": true
+        },
+        {
+          "type": "label_block_expression",
           "named": true
         },
         {
@@ -4371,6 +4377,32 @@
     }
   },
   {
+    "type": "label_block_expression",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "label": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "label",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "last_match_arm",
     "named": true,
     "fields": {
@@ -4961,6 +4993,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "label_block_expression",
             "named": true
           },
           {

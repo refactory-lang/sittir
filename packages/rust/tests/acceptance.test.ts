@@ -123,3 +123,36 @@ describe('an empty list of type arguments', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 });
+
+describe('the label of a block', () => {
+	it.each([
+		['statement', "fn f() { 'a: { break 'a; } }\n"],
+		['value of a variable', "fn f() -> u8 { let x = 'a: { break 'a 1 }; x }\n"],
+		['last expression', "fn f() -> u8 { 'a: { break 'a 1 } }\n"],
+		['body of a closure', "fn f() { let _ = || 'a: { break 'a; }; }\n"],
+		['body of a match arm', "fn f() { match x { _ => 'a: { break 'a; } } }\n"],
+		['default of a const parameter', "struct S<const N: usize = 'a: { 1 }>;\n"],
+		['condition and loops', "fn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"]
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([
+		['function', "fn f() 'a: {}\n"],
+		['method', "impl S { fn f() 'a: {} }\n"],
+		['if', "fn f() { if x 'a: {} }\n"],
+		['else', "fn f() { if x {} else 'a: {} }\n"],
+		['while', "fn f() { while x 'a: {} }\n"],
+		['for', "fn f() { for _ in x 'a: {} }\n"],
+		['loop', "fn f() { loop 'a: {} }\n"],
+		['unsafe block', "fn f() { unsafe 'a: {} }\n"],
+		['async block', "fn f() { let _ = async 'a: {}; }\n"],
+		['const block', "fn f() { let _ = const 'a: {}; }\n"],
+		['gen block', "fn f() { let _ = gen 'a: {}; }\n"],
+		['try block', "fn f() { let _ = try 'a: {}; }\n"],
+		['else of a let', "fn f() { let Some(x) = y else 'a: { return; }; }\n"],
+		['closure with a return type', "fn f() { let _ = || -> () 'a: {}; }\n"]
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

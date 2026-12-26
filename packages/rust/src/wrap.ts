@@ -9761,7 +9761,6 @@ export function wrapBlock(data: T.Block, tree: TreeHandle): T.Block.Parsed {
 		...data,
 		$type: TSKindId.Block as const,
 		$with: undefined as unknown as object,
-		label: O.objectBlock$label,
 		statements: O.objectBlock$statements,
 		trailingExpression: O.objectBlock$trailingExpression,
 		$render: objectRender,
@@ -9781,7 +9780,6 @@ export function wrapBlock(data: T.Block, tree: TreeHandle): T.Block.Parsed {
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		label: O.objectBlock$with$label,
 		statements: O.objectBlock$with$statements,
 		trailingExpression: O.objectBlock$with$trailingExpression,
 		[RECEIVER]: node
@@ -9794,12 +9792,6 @@ function wrapBlock$with(node: Held, setter: string, args: readonly unknown[]): u
 	const data = node[INPUT] as T.Block;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'label':
-			return applySetter(args, (v: NonNullable<T.Block['_label']>) =>
-				rebuilt(node, handle, () =>
-					wrapBlock({ ...$edited(data), _label: admitSlot(handle, TSKindId.Block, 'label', RAW.place46(v)) }, tree)
-				)
-			);
 		case 'statements':
 			return applySetter(args, (...v: NonNullable<T.Block['_statements']>[number][]) =>
 				rebuilt(node, handle, () =>
@@ -13405,6 +13397,68 @@ function wrapClosureParametersElements$with(node: Held, setter: string, args: re
 			);
 	}
 	throw new Error(`closure_parameters_elements has no $with.${setter}`);
+}
+
+export function wrapLabelBlockExpression(
+	data: T.LabelBlockExpression,
+	tree: TreeHandle
+): T.LabelBlockExpression.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.LabelBlockExpression as const,
+		$with: undefined as unknown as object,
+		label: O.objectLabelBlockExpression$label,
+		body: O.objectLabelBlockExpression$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapLabelBlockExpression$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		label: O.objectLabelBlockExpression$with$label,
+		body: O.objectLabelBlockExpression$with$body,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.LabelBlockExpression.Parsed;
+}
+function wrapLabelBlockExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.LabelBlockExpression;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'label':
+			return applySetter(args, (v: NonNullable<T.LabelBlockExpression['_label']>) =>
+				rebuilt(node, handle, () =>
+					wrapLabelBlockExpression(
+						{ ...$edited(data), _label: admitSlot(handle, TSKindId.LabelBlockExpression, 'label', RAW.place46(v)) },
+						tree
+					)
+				)
+			);
+		case 'body':
+			return applySetter(args, (v: NonNullable<T.LabelBlockExpression['_body']>) =>
+				rebuilt(node, handle, () =>
+					wrapLabelBlockExpression(
+						{ ...$edited(data), _body: admitSlot(handle, TSKindId.LabelBlockExpression, 'body', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`label_block_expression has no $with.${setter}`);
 }
 
 export function wrapAttributedElement(data: T.AttributedElement, tree: TreeHandle): T.AttributedElement.Parsed {
@@ -21632,6 +21686,7 @@ function viewExpressionStatement$content(this: RecordHandle) {
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
+		| T.LabelBlockExpression
 	>(this, 2);
 }
 function viewExpressionStatement(data: RecordPosition, tree: TreeHandle): T.ExpressionStatement.Parsed {
@@ -23524,7 +23579,7 @@ function viewConstParameter$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3);
 }
 function viewConstParameter$default(this: RecordHandle) {
-	return viewSlot<T.Block | T.Identifier | T.Literal | T.NegativeLiteral | undefined>(this, 4);
+	return viewSlot<T.Block | T.Identifier | T.Literal | T.NegativeLiteral | T.LabelBlockExpression | undefined>(this, 4);
 }
 function viewConstParameter(data: RecordPosition, tree: TreeHandle): T.ConstParameter.Parsed {
 	const node = {
@@ -25078,6 +25133,7 @@ function viewCallExpression$function(this: RecordHandle) {
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
+		| T.LabelBlockExpression
 	>(this, 2);
 }
 function viewCallExpression$arguments(this: RecordHandle) {
@@ -26348,14 +26404,11 @@ function viewTryBlock(data: RecordPosition, tree: TreeHandle): T.TryBlock.Parsed
 	return node as unknown as T.TryBlock.Parsed;
 }
 
-function viewBlock$label(this: RecordHandle) {
-	return viewSlot<T.Label | undefined>(this, 2);
-}
 function viewBlock$statements(this: RecordHandle) {
-	return viewSlots<T.Statement>(this, 3, true);
+	return viewSlots<T.Statement>(this, 2, true);
 }
 function viewBlock$trailingExpression(this: RecordHandle) {
-	return viewSlot<T.Expression | undefined>(this, 4);
+	return viewSlot<T.Expression | undefined>(this, 3);
 }
 function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 	const node = {
@@ -26365,7 +26418,6 @@ function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		label: viewBlock$label,
 		statements: viewBlock$statements,
 		trailingExpression: viewBlock$trailingExpression,
 		$with: undefined as unknown as object,
@@ -26379,12 +26431,7 @@ function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = {
-		label: $with$label,
-		statements: $with$statements,
-		trailingExpression: $with$trailingExpression,
-		[RECEIVER]: node
-	};
+	node.$with = { statements: $with$statements, trailingExpression: $with$trailingExpression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.Block.Parsed;
 }
@@ -28330,6 +28377,38 @@ function viewClosureParametersElements(data: RecordPosition, tree: TreeHandle): 
 	return node as unknown as T.ClosureParametersElements.Parsed;
 }
 
+function viewLabelBlockExpression$label(this: RecordHandle) {
+	return viewSlot<T.Label>(this, 2);
+}
+function viewLabelBlockExpression$body(this: RecordHandle) {
+	return viewSlot<T.Block>(this, 3);
+}
+function viewLabelBlockExpression(data: RecordPosition, tree: TreeHandle): T.LabelBlockExpression.Parsed {
+	const node = {
+		$type: TSKindId.LabelBlockExpression as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		label: viewLabelBlockExpression$label,
+		body: viewLabelBlockExpression$body,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { label: $with$label, body: $with$body, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.LabelBlockExpression.Parsed;
+}
+
 function viewAttributedElement$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.AttributeItem>(this, 2, true),
@@ -30013,6 +30092,7 @@ function viewMatchArmBlock$body(this: RecordHandle) {
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
+		| T.LabelBlockExpression
 	>(this, 4);
 }
 function viewMatchArmBlock$pattern(this: RecordHandle) {
@@ -32829,6 +32909,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.SliceType]: (d, t) => wrapSliceType(d as unknown as T.SliceType, t),
 	[TSKindId.ClosureParametersElements]: (d, t) =>
 		wrapClosureParametersElements(d as unknown as T.ClosureParametersElements, t),
+	[TSKindId.LabelBlockExpression]: (d, t) => wrapLabelBlockExpression(d as unknown as T.LabelBlockExpression, t),
 	[TSKindId.AttributedElement]: (d, t) => wrapAttributedElement(d as unknown as T.AttributedElement, t),
 	[TSKindId.ArrayExpressionListElements]: (d, t) =>
 		wrapArrayExpressionListElements(d as unknown as T.ArrayExpressionListElements, t),
@@ -33118,6 +33199,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TupleTypeElements]: viewTupleTypeElements,
 	[TSKindId.SliceType]: viewSliceType,
 	[TSKindId.ClosureParametersElements]: viewClosureParametersElements,
+	[TSKindId.LabelBlockExpression]: viewLabelBlockExpression,
 	[TSKindId.AttributedElement]: viewAttributedElement,
 	[TSKindId.ArrayExpressionListElements]: viewArrayExpressionListElements,
 	[TSKindId.TupleExpressionElements]: viewTupleExpressionElements,

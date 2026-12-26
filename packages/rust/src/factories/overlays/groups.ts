@@ -84,6 +84,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly loop: Builders['buildLoopExpression'];
 		readonly for: Builders['buildForExpression'];
 		readonly constBlock: Builders['buildConstBlock'];
+		readonly labelBlock: Builders['buildLabelBlockExpression'];
 		readonly range: Overlay.Routes<Builders>['rangeExpression'];
 	};
 	readonly pattern: {

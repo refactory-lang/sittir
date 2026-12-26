@@ -290,6 +290,7 @@ export function buildExpressionStatement<
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
+		| T.LabelBlockExpression
 	>
 >(value: V & RefuseUndeclared<V>): T.ExpressionStatement.Bound;
 export function buildExpressionStatement(
@@ -306,6 +307,7 @@ export function buildExpressionStatement(
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
+		| T.LabelBlockExpression
 	>
 ): T.ExpressionStatement.Bound {
 	const _content = value;
@@ -336,6 +338,7 @@ function buildExpressionStatement$patch(
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
+		| T.LabelBlockExpression
 	>
 ): T.ExpressionStatement.Bound {
 	const _content = value;
@@ -370,6 +373,7 @@ function withExpressionStatement(node: object, setter: string, args: readonly un
 						| T.LoopExpression
 						| T.ForExpression
 						| T.ConstBlock
+						| T.LabelBlockExpression
 					>
 				) => rebuilt(node, handle, () => buildExpressionStatement$patch(node, place0(value)))
 			);
@@ -14257,13 +14261,12 @@ export function buildConstBlock<V extends Admit<T.Block>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildConstBlock>;
 export function buildConstBlock<
-	LabelSlot extends T.Block.Config['label'],
 	StatementsSlot extends T.Block.Config['statements'],
 	TrailingExpressionSlot extends T.Block.Config['trailingExpression']
 >(
 	config?: RefusingConfig<
 		Partial<T.Block.Config>,
-		{ label: LabelSlot; statements: StatementsSlot; trailingExpression: TrailingExpressionSlot },
+		{ statements: StatementsSlot; trailingExpression: TrailingExpressionSlot },
 		T.Block
 	>
 ): ReturnType<typeof _buildConstBlock>;
@@ -14880,13 +14883,12 @@ export function buildUnsafeBlock<V extends Admit<T.Block>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildUnsafeBlock>;
 export function buildUnsafeBlock<
-	LabelSlot extends T.Block.Config['label'],
 	StatementsSlot extends T.Block.Config['statements'],
 	TrailingExpressionSlot extends T.Block.Config['trailingExpression']
 >(
 	config?: RefusingConfig<
 		Partial<T.Block.Config>,
-		{ label: LabelSlot; statements: StatementsSlot; trailingExpression: TrailingExpressionSlot },
+		{ statements: StatementsSlot; trailingExpression: TrailingExpressionSlot },
 		T.Block
 	>
 ): ReturnType<typeof _buildUnsafeBlock>;
@@ -15127,13 +15129,12 @@ export function buildTryBlock<V extends Admit<T.Block>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTryBlock>;
 export function buildTryBlock<
-	LabelSlot extends T.Block.Config['label'],
 	StatementsSlot extends T.Block.Config['statements'],
 	TrailingExpressionSlot extends T.Block.Config['trailingExpression']
 >(
 	config?: RefusingConfig<
 		Partial<T.Block.Config>,
-		{ label: LabelSlot; statements: StatementsSlot; trailingExpression: TrailingExpressionSlot },
+		{ statements: StatementsSlot; trailingExpression: TrailingExpressionSlot },
 		T.Block
 	>
 ): ReturnType<typeof _buildTryBlock>;
@@ -15204,35 +15205,28 @@ function withTryBlock(node: object, setter: string, args: readonly unknown[]): u
 
 export function buildBlock(): T.EmptyBlock;
 export function buildBlock<
-	LabelSlot extends T.Block.Config['label'],
 	StatementsSlot extends T.Block.Config['statements'],
 	TrailingExpressionSlot extends T.Block.Config['trailingExpression']
 >(
 	config?: RefusingConfig<
 		Partial<T.Block.Config>,
-		{ label: LabelSlot; statements: StatementsSlot; trailingExpression: TrailingExpressionSlot },
+		{ statements: StatementsSlot; trailingExpression: TrailingExpressionSlot },
 		T.Block
 	>
 ): T.Block.Bound;
 export function buildBlock(config: Partial<T.Block.Config> = {}): T.Block.Bound {
 	currentHandle()?.admit?.(TSKindId.Block, [config]);
-	const _label = config.label;
 	const _statements = listStorage<NonNullable<T.Block['_statements']>>(config.statements ?? [], kindIdStorage);
 	const _trailing_expression = kindIdStorage<NonNullable<T.Block['_trailing_expression']>>(config.trailingExpression);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'block', {
-			label: _label,
-			statements: _statements,
-			trailingExpression: _trailing_expression
-		});
+		admitChildren(handle, 'block', { statements: _statements, trailingExpression: _trailing_expression });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Block as const, { _label, _statements, _trailing_expression });
+	handle?.verifyStored?.(TSKindId.Block as const, { _statements, _trailing_expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Block as const);
-		storeCell(arena, record, 2, _label);
-		storeList(arena, record, 3, _statements);
-		storeCell(arena, record, 4, _trailing_expression);
+		storeList(arena, record, 2, _statements);
+		storeCell(arena, record, 3, _trailing_expression);
 		const node = arena.view(record);
 		return node as unknown as T.Block.Bound;
 	});
@@ -15240,49 +15234,34 @@ export function buildBlock(config: Partial<T.Block.Config> = {}): T.Block.Bound 
 
 function buildBlock$patch(source: object, config: Partial<T.Block.Config> = {}): T.Block.Bound {
 	currentHandle()?.admit?.(TSKindId.Block, [config]);
-	const _label = config.label;
 	const _statements = listStorage<NonNullable<T.Block['_statements']>>(config.statements ?? [], kindIdStorage);
 	const _trailing_expression = kindIdStorage<NonNullable<T.Block['_trailing_expression']>>(config.trailingExpression);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'block', {
-			label: _label,
-			statements: _statements,
-			trailingExpression: _trailing_expression
-		});
+		admitChildren(handle, 'block', { statements: _statements, trailingExpression: _trailing_expression });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Block as const, { _label, _statements, _trailing_expression });
+	handle?.verifyStored?.(TSKindId.Block as const, { _statements, _trailing_expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Block as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'label', _label));
-		patchList(arena, record, 3, _statements);
-		patchCell(arena, record, 4, carriedSlot(source, 'trailingExpression', _trailing_expression));
+		patchList(arena, record, 2, _statements);
+		patchCell(arena, record, 3, carriedSlot(source, 'trailingExpression', _trailing_expression));
 		const node = arena.view(record);
 		return node as unknown as T.Block.Bound;
 	});
 }
 function buildBlock$set(
 	source: object,
-	...[slot, input]:
-		| ['label', Partial<T.Block.Config>]
-		| ['statements', Partial<T.Block.Config>]
-		| ['trailingExpression', Partial<T.Block.Config>]
+	...[slot, input]: ['statements', Partial<T.Block.Config>] | ['trailingExpression', Partial<T.Block.Config>]
 ): T.Block.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'label':
 			case 'statements':
 			case 'trailingExpression':
 				return buildBlock$patch(source, { ...(inputs.config as T.Block.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'label': {
-			const config = input;
-			const _label = config.label;
-			return setSlot(source, TSKindId.Block as const, 'block', 0, 'label', _label) as unknown as T.Block.Bound;
-		}
 		case 'statements': {
 			const config = input;
 			const _statements = listStorage<NonNullable<T.Block['_statements']>>(config.statements ?? [], kindIdStorage);
@@ -15290,7 +15269,7 @@ function buildBlock$set(
 				source,
 				TSKindId.Block as const,
 				'block',
-				1,
+				0,
 				'statements',
 				_statements
 			) as unknown as T.Block.Bound;
@@ -15304,7 +15283,7 @@ function buildBlock$set(
 				source,
 				TSKindId.Block as const,
 				'block',
-				2,
+				1,
 				'trailingExpression',
 				_trailing_expression
 			) as unknown as T.Block.Bound;
@@ -15314,10 +15293,6 @@ function buildBlock$set(
 function withBlock(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'label':
-			return applySetter(args, (value?: Admit<T.Label>) =>
-				rebuilt(node, handle, () => buildBlock$set(node, 'label', { label: place46(value) }))
-			);
 		case 'statements':
 			return applySetter(
 				args,
@@ -20368,7 +20343,7 @@ function _buildClosureParametersElements(
 			[
 				[
 					331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 262, 314, 315, 317, 318,
-					323, 316, 324, 325, 320, 321, 491, 494, 438, 439, 426, 427, 425
+					323, 316, 324, 325, 320, 321, 492, 495, 439, 440, 427, 428, 426
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -20400,7 +20375,7 @@ function _buildClosureParametersElements$patch(
 			[
 				[
 					331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 262, 314, 315, 317, 318,
-					323, 316, 324, 325, 320, 321, 491, 494, 438, 439, 426, 427, 425
+					323, 316, 324, 325, 320, 321, 492, 495, 439, 440, 427, 428, 426
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -20454,7 +20429,7 @@ function _buildClosureParametersElements$set(
 					[
 						[
 							331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 262, 314, 315, 317,
-							318, 323, 316, 324, 325, 320, 321, 491, 494, 438, 439, 426, 427, 425
+							318, 323, 316, 324, 325, 320, 321, 492, 495, 439, 440, 427, 428, 426
 						],
 						(v: unknown) => buildClosureParameter(v as never)
 					]
@@ -20517,6 +20492,105 @@ function withClosureParametersElements(node: object, setter: string, args: reado
 			);
 	}
 	throw new Error(`closure_parameters_elements has no $with.${setter}`);
+}
+
+export function buildLabelBlockExpression<
+	LabelSlot extends T.LabelBlockExpression.Config['label'],
+	BodySlot extends T.LabelBlockExpression.Config['body']
+>(
+	config: RefusingConfig<T.LabelBlockExpression.Config, { label: LabelSlot; body: BodySlot }>
+): T.LabelBlockExpression.Bound;
+export function buildLabelBlockExpression(config: T.LabelBlockExpression.Config): T.LabelBlockExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.LabelBlockExpression, [config]);
+	const _label = config.label;
+	const _body = orDefault(config.body, () => buildBlock());
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'label_block_expression', { label: _label, body: _body });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.LabelBlockExpression as const, { _label, _body });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.LabelBlockExpression as const);
+		storeCell(arena, record, 2, _label);
+		storeCell(arena, record, 3, _body);
+		const node = arena.view(record);
+		return node as unknown as T.LabelBlockExpression.Bound;
+	});
+}
+
+function buildLabelBlockExpression$patch(
+	source: object,
+	config: T.LabelBlockExpression.Config
+): T.LabelBlockExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.LabelBlockExpression, [config]);
+	const _label = config.label;
+	const _body = orDefault(config.body, () => buildBlock());
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'label_block_expression', { label: _label, body: _body });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.LabelBlockExpression as const, { _label, _body });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.LabelBlockExpression as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'label', _label));
+		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
+		const node = arena.view(record);
+		return node as unknown as T.LabelBlockExpression.Bound;
+	});
+}
+function buildLabelBlockExpression$set(
+	source: object,
+	...[slot, input]: ['label', Partial<T.LabelBlockExpression.Config>] | ['body', Partial<T.LabelBlockExpression.Config>]
+): T.LabelBlockExpression.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'label':
+			case 'body':
+				return buildLabelBlockExpression$patch(source, {
+					...(inputs.config as T.LabelBlockExpression.Config),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'label': {
+			const config = input;
+			const _label = config.label;
+			return setSlot(
+				source,
+				TSKindId.LabelBlockExpression as const,
+				'label_block_expression',
+				0,
+				'label',
+				_label
+			) as unknown as T.LabelBlockExpression.Bound;
+		}
+		case 'body': {
+			const config = input;
+			const _body = orDefault(config.body, () => buildBlock());
+			return setSlot(
+				source,
+				TSKindId.LabelBlockExpression as const,
+				'label_block_expression',
+				1,
+				'body',
+				_body
+			) as unknown as T.LabelBlockExpression.Bound;
+		}
+	}
+}
+function withLabelBlockExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'label':
+			return applySetter(args, (value: Admit<T.Label>) =>
+				rebuilt(node, handle, () => buildLabelBlockExpression$set(node, 'label', { label: place46(value) }))
+			);
+		case 'body':
+			return applySetter(args, (value: Admit<T.Block>) =>
+				rebuilt(node, handle, () => buildLabelBlockExpression$set(node, 'body', { body: value }))
+			);
+	}
+	throw new Error(`label_block_expression has no $with.${setter}`);
 }
 
 export function buildAttributedElement<
@@ -25496,6 +25570,7 @@ function withMatchArmBlock(node: object, setter: string, args: readonly unknown[
 						| T.LoopExpression
 						| T.ForExpression
 						| T.ConstBlock
+						| T.LabelBlockExpression
 					>
 				) => rebuilt(node, handle, () => buildMatchArmBlock$set(node, 'body', { body: value }))
 			);
@@ -31929,13 +32004,12 @@ export function buildConstPattern<V extends Admit<T.Block>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildConstPattern>;
 export function buildConstPattern<
-	LabelSlot extends T.Block.Config['label'],
 	StatementsSlot extends T.Block.Config['statements'],
 	TrailingExpressionSlot extends T.Block.Config['trailingExpression']
 >(
 	config?: RefusingConfig<
 		Partial<T.Block.Config>,
-		{ label: LabelSlot; statements: StatementsSlot; trailingExpression: TrailingExpressionSlot },
+		{ statements: StatementsSlot; trailingExpression: TrailingExpressionSlot },
 		T.Block
 	>
 ): ReturnType<typeof _buildConstPattern>;
@@ -33422,6 +33496,7 @@ export type FluentKindMap = {
 	tuple_type_elements: T.TupleTypeElements.Bound;
 	slice_type: T.SliceType.Bound;
 	closure_parameters_elements: T.ClosureParametersElements.Bound;
+	label_block_expression: T.LabelBlockExpression.Bound;
 	attributed_element: T.AttributedElement.Bound;
 	array_expression_list_elements: T.ArrayExpressionListElements.Bound;
 	tuple_expression_elements: T.TupleExpressionElements.Bound;
@@ -33699,6 +33774,7 @@ export const _factoryMap = {
 	tuple_type_elements: buildTupleTypeElements,
 	slice_type: buildSliceType,
 	closure_parameters_elements: buildClosureParametersElements,
+	label_block_expression: buildLabelBlockExpression,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -33981,84 +34057,85 @@ export const builtViews: BuiltViews = Object.freeze({
 		365: withTupleTypeElements,
 		366: withSliceType,
 		371: withClosureParametersElements,
-		372: withAttributedElement,
-		373: withArrayExpressionListElements,
-		374: withTupleExpressionElements,
-		377: withAttributeInput,
-		378: withClosureExpressionBlock,
-		379: withClosureExpressionExpr,
-		380: withReferenceExpressionRaw,
-		381: withReferenceExpressionRawMutable,
-		382: withReferenceExpressionMutable,
-		383: withReferenceExpressionBare,
-		384: withImplItemPositiveClause,
-		385: withImplItemNegativeClause,
-		386: withVisibilityModifierPublicScopePath,
-		387: withVisibilityModifierPublicScope,
-		388: withVisibilityModifierPublic,
-		389: withFunctionTypeTrait,
-		390: withFunctionTypePointer,
-		391: withWherePredicateLifetime,
-		392: withWherePredicateTypeBound,
-		393: withModItemExternal,
-		394: withModItemInline,
-		395: withPointerTypeImmutable,
-		396: withPointerTypeMutable,
-		398: withRangeExpressionBounded,
-		399: withRangeExpressionLowerBounded,
-		400: withRangeExpressionUpperBounded,
-		401: withRangeExpressionUnbounded,
-		402: withExpressionStatementTerminated,
-		403: withMatchArmExpression,
-		404: withMatchArmBlock,
-		406: withLineCommentDocOuter,
-		407: withLineCommentDocInner,
-		408: withBlockCommentDocOuter,
-		409: withBlockCommentDocInner,
-		411: withParenTokenTreeMacro,
-		412: withBracketTokenTreeMacro,
-		413: withBraceTokenTreeMacro,
-		417: withDelimTokenTreeParen,
-		418: withDelimTokenTreeBracket,
-		419: withDelimTokenTreeBrace,
-		420: withFieldPatternShorthand,
-		421: withFieldPatternNamed,
-		422: withMacroDefinitionParen,
-		423: withMacroDefinitionBracket,
-		424: withMacroDefinitionBrace,
-		425: withRangePatternUpperBounded,
-		426: withRangePatternBounded,
-		427: withRangePatternLowerBounded,
-		428: withAttributedFieldDeclaration,
-		429: withAttributedEnumVariant,
-		430: withAttributedParameter,
-		431: withArgument,
-		432: withAttributedOrderedField,
-		433: withTypeArgument,
-		434: withMatchBlockArms,
-		435: withParenthesizedTraitBound,
-		439: withParenthesizedPattern,
-		442: withOrPatternList,
-		443: withOrPatternPrefix,
-		444: withTuplePatternElements,
-		445: withArrayExpressionRepeat,
-		446: withArrayExpressionList,
-		447: withStructItemNamed,
-		448: withStructItemTuple,
-		449: withStructItemUnit,
-		450: withAttributedTypeParameter,
-		451: withTraitInterfaceDeclarationBody,
-		452: withExtensionDeclarationBody,
-		453: withReceiverParameterDeclaration,
-		454: withAttributedParameterReceiver,
-		455: withParametersElementsReceiver,
-		456: withParametersElementsReceiverGroup,
-		490: withClosureParameter,
-		491: withConstPattern,
-		494: withMacroPattern,
-		495: withMacroType,
-		496: withMethodDeclaration,
-		498: withSignatureMethodDeclaration
+		372: withLabelBlockExpression,
+		373: withAttributedElement,
+		374: withArrayExpressionListElements,
+		375: withTupleExpressionElements,
+		378: withAttributeInput,
+		379: withClosureExpressionBlock,
+		380: withClosureExpressionExpr,
+		381: withReferenceExpressionRaw,
+		382: withReferenceExpressionRawMutable,
+		383: withReferenceExpressionMutable,
+		384: withReferenceExpressionBare,
+		385: withImplItemPositiveClause,
+		386: withImplItemNegativeClause,
+		387: withVisibilityModifierPublicScopePath,
+		388: withVisibilityModifierPublicScope,
+		389: withVisibilityModifierPublic,
+		390: withFunctionTypeTrait,
+		391: withFunctionTypePointer,
+		392: withWherePredicateLifetime,
+		393: withWherePredicateTypeBound,
+		394: withModItemExternal,
+		395: withModItemInline,
+		396: withPointerTypeImmutable,
+		397: withPointerTypeMutable,
+		399: withRangeExpressionBounded,
+		400: withRangeExpressionLowerBounded,
+		401: withRangeExpressionUpperBounded,
+		402: withRangeExpressionUnbounded,
+		403: withExpressionStatementTerminated,
+		404: withMatchArmExpression,
+		405: withMatchArmBlock,
+		407: withLineCommentDocOuter,
+		408: withLineCommentDocInner,
+		409: withBlockCommentDocOuter,
+		410: withBlockCommentDocInner,
+		412: withParenTokenTreeMacro,
+		413: withBracketTokenTreeMacro,
+		414: withBraceTokenTreeMacro,
+		418: withDelimTokenTreeParen,
+		419: withDelimTokenTreeBracket,
+		420: withDelimTokenTreeBrace,
+		421: withFieldPatternShorthand,
+		422: withFieldPatternNamed,
+		423: withMacroDefinitionParen,
+		424: withMacroDefinitionBracket,
+		425: withMacroDefinitionBrace,
+		426: withRangePatternUpperBounded,
+		427: withRangePatternBounded,
+		428: withRangePatternLowerBounded,
+		429: withAttributedFieldDeclaration,
+		430: withAttributedEnumVariant,
+		431: withAttributedParameter,
+		432: withArgument,
+		433: withAttributedOrderedField,
+		434: withTypeArgument,
+		435: withMatchBlockArms,
+		436: withParenthesizedTraitBound,
+		440: withParenthesizedPattern,
+		443: withOrPatternList,
+		444: withOrPatternPrefix,
+		445: withTuplePatternElements,
+		446: withArrayExpressionRepeat,
+		447: withArrayExpressionList,
+		448: withStructItemNamed,
+		449: withStructItemTuple,
+		450: withStructItemUnit,
+		451: withAttributedTypeParameter,
+		452: withTraitInterfaceDeclarationBody,
+		453: withExtensionDeclarationBody,
+		454: withReceiverParameterDeclaration,
+		455: withAttributedParameterReceiver,
+		456: withParametersElementsReceiver,
+		457: withParametersElementsReceiverGroup,
+		491: withClosureParameter,
+		492: withConstPattern,
+		495: withMacroPattern,
+		496: withMacroType,
+		497: withMethodDeclaration,
+		499: withSignatureMethodDeclaration
 	}),
 	words: Object.freeze({
 		127: 4,
@@ -34183,7 +34260,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		309: 4,
 		310: 4,
 		311: 3,
-		312: 5,
+		312: 4,
 		314: 4,
 		315: 3,
 		316: 3,
@@ -34222,12 +34299,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		366: 3,
 		371: 3,
 		372: 4,
-		373: 3,
+		373: 4,
 		374: 3,
-		377: 4,
-		378: 6,
-		379: 5,
-		380: 3,
+		375: 3,
+		378: 4,
+		379: 6,
+		380: 5,
 		381: 3,
 		382: 3,
 		383: 3,
@@ -34236,69 +34313,70 @@ export const builtViews: BuiltViews = Object.freeze({
 		386: 3,
 		387: 3,
 		388: 3,
-		389: 5,
-		390: 7,
-		391: 4,
-		392: 5,
-		393: 4,
-		394: 5,
-		395: 3,
+		389: 3,
+		390: 5,
+		391: 7,
+		392: 4,
+		393: 5,
+		394: 4,
+		395: 5,
 		396: 3,
-		398: 5,
-		399: 3,
+		397: 3,
+		399: 5,
 		400: 3,
-		401: 2,
-		402: 3,
-		403: 5,
+		401: 3,
+		402: 2,
+		403: 3,
 		404: 5,
-		406: 3,
+		405: 5,
 		407: 3,
 		408: 3,
 		409: 3,
-		411: 3,
+		410: 3,
 		412: 3,
 		413: 3,
-		417: 3,
+		414: 3,
 		418: 3,
 		419: 3,
-		420: 5,
-		421: 6,
-		422: 4,
+		420: 3,
+		421: 5,
+		422: 6,
 		423: 4,
 		424: 4,
 		425: 4,
-		426: 5,
-		427: 3,
-		428: 4,
+		426: 4,
+		427: 5,
+		428: 3,
 		429: 4,
 		430: 4,
 		431: 4,
-		432: 5,
-		433: 4,
-		434: 3,
+		432: 4,
+		433: 5,
+		434: 4,
 		435: 3,
-		439: 3,
-		442: 4,
-		443: 3,
+		436: 3,
+		440: 3,
+		443: 4,
 		444: 3,
-		445: 4,
-		446: 3,
-		447: 7,
+		445: 3,
+		446: 4,
+		447: 3,
 		448: 7,
-		449: 6,
-		450: 4,
-		451: 3,
+		449: 7,
+		450: 6,
+		451: 4,
 		452: 3,
-		453: 4,
+		453: 3,
 		454: 4,
 		455: 4,
-		456: 3,
-		490: 3,
+		456: 4,
+		457: 3,
 		491: 3,
-		494: 4,
+		492: 3,
 		495: 4,
-		496: 11,
-		498: 10
+		496: 4,
+		497: 11,
+		499: 10
 	}),
 	cells: Object.freeze({
 		127: 2,
@@ -34464,10 +34542,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		372: 2,
 		373: 2,
 		374: 2,
-		377: 2,
-		378: 3,
+		375: 2,
+		378: 2,
 		379: 3,
-		380: 2,
+		380: 3,
 		381: 2,
 		382: 2,
 		383: 2,
@@ -34477,33 +34555,33 @@ export const builtViews: BuiltViews = Object.freeze({
 		387: 2,
 		388: 2,
 		389: 2,
-		390: 3,
-		391: 2,
+		390: 2,
+		391: 3,
 		392: 2,
 		393: 2,
 		394: 2,
 		395: 2,
 		396: 2,
-		398: 2,
+		397: 2,
 		399: 2,
 		400: 2,
 		401: 2,
 		402: 2,
 		403: 2,
 		404: 2,
-		406: 2,
+		405: 2,
 		407: 2,
 		408: 2,
 		409: 2,
-		411: 2,
+		410: 2,
 		412: 2,
 		413: 2,
-		417: 2,
+		414: 2,
 		418: 2,
 		419: 2,
-		420: 3,
+		420: 2,
 		421: 3,
-		422: 2,
+		422: 3,
 		423: 2,
 		424: 2,
 		425: 2,
@@ -34517,8 +34595,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		433: 2,
 		434: 2,
 		435: 2,
-		439: 2,
-		442: 2,
+		436: 2,
+		440: 2,
 		443: 2,
 		444: 2,
 		445: 2,
@@ -34529,16 +34607,17 @@ export const builtViews: BuiltViews = Object.freeze({
 		450: 2,
 		451: 2,
 		452: 2,
-		453: 3,
-		454: 2,
+		453: 2,
+		454: 3,
 		455: 2,
 		456: 2,
-		490: 2,
+		457: 2,
 		491: 2,
-		494: 2,
+		492: 2,
 		495: 2,
-		496: 3,
-		498: 3
+		496: 2,
+		497: 3,
+		499: 3
 	}),
 	places: Object.freeze({
 		127: [[2, false, '_content']],
@@ -34960,9 +35039,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		311: [[2, false, '_body']],
 		312: [
-			[2, false, '_label'],
-			[3, true, '_statements'],
-			[4, false, '_trailing_expression']
+			[2, true, '_statements'],
+			[3, false, '_trailing_expression']
 		],
 		314: [
 			[2, false, '_type'],
@@ -35079,22 +35157,26 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		372: [
-			[2, true, '_attributes'],
-			[3, false, '_expression']
+			[2, false, '_label'],
+			[3, false, '_body']
 		],
 		373: [
-			[2, true, '_item'],
-			['side', true, false]
+			[2, true, '_attributes'],
+			[3, false, '_expression']
 		],
 		374: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		377: [
+		375: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		378: [
 			[2, false, '_value'],
 			[3, false, '_arguments']
 		],
-		378: [
+		379: [
 			[2, 0, '_static'],
 			[2, 1, '_async'],
 			[2, 2, '_move'],
@@ -35102,99 +35184,95 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, false, '_return_type'],
 			[5, false, '_body']
 		],
-		379: [
+		380: [
 			[2, 0, '_static'],
 			[2, 1, '_async'],
 			[2, 2, '_move'],
 			[3, false, '_parameters'],
 			[4, false, '_body']
 		],
-		380: [[2, false, '_argument']],
 		381: [[2, false, '_argument']],
 		382: [[2, false, '_argument']],
 		383: [[2, false, '_argument']],
-		384: [[2, false, '_trait']],
+		384: [[2, false, '_argument']],
 		385: [[2, false, '_trait']],
-		386: [[2, false, '_path']],
-		387: [[2, false, '_content']],
-		388: [[2, false, '_visibility_modifier_public_scope']],
-		389: [
+		386: [[2, false, '_trait']],
+		387: [[2, false, '_path']],
+		388: [[2, false, '_content']],
+		389: [[2, false, '_visibility_modifier_public_scope']],
+		390: [
 			[2, false, '_trait'],
 			[3, false, '_parameters'],
 			[4, false, '_return_type']
 		],
-		390: [
+		391: [
 			[3, false, '_type_parameters'],
 			[2, 0, '_unsafe'],
 			[4, false, '_extern'],
 			[5, false, '_parameters'],
 			[6, false, '_return_type']
 		],
-		391: [
+		392: [
 			[2, false, '_bounded'],
 			[3, false, '_bounds']
 		],
-		392: [
+		393: [
 			[2, false, '_type_parameters'],
 			[3, false, '_bounded'],
 			[4, false, '_bounds']
 		],
-		393: [
+		394: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name']
 		],
-		394: [
+		395: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_body']
 		],
-		395: [[2, false, '_type']],
 		396: [[2, false, '_type']],
-		398: [
+		397: [[2, false, '_type']],
+		399: [
 			[2, false, '_start'],
 			[3, false, '_operator'],
 			[4, false, '_end']
 		],
-		399: [[2, false, '_start']],
-		400: [[2, false, '_end']],
-		401: [],
-		402: [[2, false, '_expression']],
-		403: [
-			[2, true, '_attributes'],
-			[3, false, '_match'],
-			[4, false, '_body']
-		],
+		400: [[2, false, '_start']],
+		401: [[2, false, '_end']],
+		402: [],
+		403: [[2, false, '_expression']],
 		404: [
 			[2, true, '_attributes'],
 			[3, false, '_match'],
 			[4, false, '_body']
 		],
-		406: [[2, false, '_doc']],
+		405: [
+			[2, true, '_attributes'],
+			[3, false, '_match'],
+			[4, false, '_body']
+		],
 		407: [[2, false, '_doc']],
 		408: [[2, false, '_doc']],
 		409: [[2, false, '_doc']],
-		411: [[2, true, '_tokens']],
+		410: [[2, false, '_doc']],
 		412: [[2, true, '_tokens']],
 		413: [[2, true, '_tokens']],
-		417: [[2, true, '_tokens']],
+		414: [[2, true, '_tokens']],
 		418: [[2, true, '_tokens']],
 		419: [[2, true, '_tokens']],
-		420: [
+		420: [[2, true, '_tokens']],
+		421: [
 			[3, true, '_attributes'],
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
 			[4, false, '_member']
 		],
-		421: [
+		422: [
 			[3, true, '_attributes'],
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
 			[4, false, '_member'],
 			[5, false, '_pattern']
-		],
-		422: [
-			[2, false, '_name'],
-			[3, false, '_macro_rules']
 		],
 		423: [
 			[2, false, '_name'],
@@ -35205,107 +35283,111 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_macro_rules']
 		],
 		425: [
+			[2, false, '_name'],
+			[3, false, '_macro_rules']
+		],
+		426: [
 			[2, false, '_operator'],
 			[3, false, '_end']
 		],
-		426: [
+		427: [
 			[2, false, '_start'],
 			[3, false, '_operator'],
 			[4, false, '_end']
 		],
-		427: [[2, false, '_start']],
-		428: [
+		428: [[2, false, '_start']],
+		429: [
 			[2, true, '_attribute_item'],
 			[3, false, '_field_declaration']
 		],
-		429: [
+		430: [
 			[2, true, '_attribute_item'],
 			[3, false, '_enum_variant']
 		],
-		430: [
+		431: [
 			[2, false, '_attribute_item'],
 			[3, false, '_content']
 		],
-		431: [
+		432: [
 			[2, true, '_attribute_item'],
 			[3, false, '_expression']
 		],
-		432: [
+		433: [
 			[2, true, '_attribute_item'],
 			[3, false, '_visibility_modifier'],
 			[4, false, '_type']
 		],
-		433: [
+		434: [
 			[2, false, '_content'],
 			[3, false, '_trait_bounds']
 		],
-		434: [[2, true, '_arms']],
-		435: [[2, false, '_type']],
-		439: [[2, false, '_pattern']],
-		442: [
+		435: [[2, true, '_arms']],
+		436: [[2, false, '_type']],
+		440: [[2, false, '_pattern']],
+		443: [
 			[2, false, '_leading_vert'],
 			[3, false, '_elements']
 		],
-		443: [[2, false, '_pattern']],
-		444: [
+		444: [[2, false, '_pattern']],
+		445: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		445: [
+		446: [
 			[2, false, '_element'],
 			[3, false, '_length']
 		],
-		446: [[2, false, '_elements']],
-		447: [
+		447: [[2, false, '_elements']],
+		448: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_where_clause'],
 			[6, false, '_body']
 		],
-		448: [
+		449: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_body'],
 			[6, false, '_where_clause']
 		],
-		449: [
+		450: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_where_clause']
 		],
-		450: [
+		451: [
 			[2, true, '_attribute_item'],
 			[3, false, '_content']
 		],
-		451: [[2, true, '_declarations']],
 		452: [[2, true, '_declarations']],
-		453: [
+		453: [[2, true, '_declarations']],
+		454: [
 			[2, 0, '_mutable'],
 			[3, false, '_type']
 		],
-		454: [
+		455: [
 			[2, false, '_attribute_item'],
 			[3, false, '_content']
 		],
-		455: [
+		456: [
 			[2, false, '_receiver'],
 			[3, false, '_parameters_elements_receiver_group']
 		],
-		456: [[2, false, '_elements']],
-		490: [[2, false, '_content']],
-		491: [[2, false, '_body']],
-		494: [
-			[2, false, '_callee'],
-			[3, false, '_arguments']
-		],
+		457: [[2, false, '_elements']],
+		491: [[2, false, '_content']],
+		492: [[2, false, '_body']],
 		495: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
 		496: [
+			[2, false, '_callee'],
+			[3, false, '_arguments']
+		],
+		497: [
 			[3, false, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],
@@ -35319,7 +35401,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[9, false, '_where_clause'],
 			[10, false, '_body']
 		],
-		498: [
+		499: [
 			[3, false, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],
@@ -35345,7 +35427,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		167: leafBlockCommentContent,
 		168: leafDocComment,
 		169: leafErrorSentinel,
-		405: leafLineCommentExtraSlashes,
-		410: leafBlockCommentRegular
+		406: leafLineCommentExtraSlashes,
+		411: leafBlockCommentRegular
 	})
 });

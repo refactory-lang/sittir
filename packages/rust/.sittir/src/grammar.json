@@ -4988,6 +4988,15 @@
             "variantOf": "_expression_ending_with_block",
             "definedBy": "enrich"
           }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "label_block_expression",
+          "annotations": {
+            "variant": "label_block_expression",
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
+          }
         }
       ]
     },
@@ -7481,21 +7490,6 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_while_expression_optional1",
-              "annotations": {
-                "symbolSource": "group-lift"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
           "type": "STRING",
           "value": "{"
         },
@@ -7510,7 +7504,7 @@
             }
           },
           "annotations": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         },
         {
@@ -9606,6 +9600,10 @@
               {
                 "type": "SYMBOL",
                 "name": "negative_literal"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "label_block_expression"
               }
             ]
           },
@@ -11539,6 +11537,26 @@
               "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "label_block_expression": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_while_expression_optional1"
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "block"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
         }
       ]
     },

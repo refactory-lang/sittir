@@ -437,6 +437,26 @@ const EMPTY_TYPE_ARGUMENTS_WITNESSES = [
 	{ text: 'impl T<> for S<> {}\n', form: ['<', '>'], kind: 'type_arguments' }
 ] as const;
 
+const BLOCK_EXPRESSION =
+	'BlockExpression: `{` InnerAttribute* Statements? `}`, and BlockExpressionNoInnerAttributes: `{` Statements? `}`, take no label. A LoopLabel goes only before a loop or a block used as an expression (LoopExpression: LoopLabel? ( InfiniteLoopExpression | PredicateLoopExpression | IteratorLoopExpression | LabelBlockExpression )) and, as rustc accepts, before a const parameter default';
+
+const labelledBody = (text: string, production: string) => ({ text, form: [{ symbol: 'label' }, ':', '{', '}'], kind: 'block', production: `${production}. ${BLOCK_EXPRESSION}` }) as const;
+
+const BLOCK_LABEL_WITNESSES = [
+	labelledBody("fn f() 'a: {}\n", 'Rust reference Function: FunctionQualifiers `fn` IDENTIFIER GenericParams? `(` FunctionParameters? `)` FunctionReturnType? WhereClause? ( BlockExpression | `;` )'),
+	labelledBody("impl S { fn f() 'a: {} fn g() {} }\n", 'Rust reference AssociatedItem: Function, whose body is ( BlockExpression | `;` )'),
+	labelledBody("fn f() { if x 'a: {} }\n", 'Rust reference IfExpression: `if` Conditions BlockExpressionNoInnerAttributes ( `else` ( BlockExpressionNoInnerAttributes | IfExpression ) )?'),
+	labelledBody("fn f() { if x {} else 'a: {} }\n", 'Rust reference IfExpression: `if` Conditions BlockExpressionNoInnerAttributes ( `else` ( BlockExpressionNoInnerAttributes | IfExpression ) )?'),
+	labelledBody("fn f() { while x 'a: {} }\n", 'Rust reference PredicateLoopExpression: `while` Conditions BlockExpression'),
+	labelledBody("fn f() { loop 'a: {} }\n", 'Rust reference InfiniteLoopExpression: `loop` BlockExpression'),
+	labelledBody("fn f() { let _ = const 'a: {}; }\n", 'Rust reference ConstBlockExpression: `const` BlockExpression'),
+	labelledBody("fn f() { unsafe 'a: {} }\n", 'Rust reference UnsafeBlockExpression: `unsafe` BlockExpression'),
+	labelledBody("fn f() { let _ = async 'a: {}; }\n", 'Rust reference AsyncBlockExpression: `async` `move`? BlockExpression'),
+	labelledBody("fn f() { let _ = gen 'a: {}; }\n", 'rustc parses a gen block, unstable and outside the reference, as `gen` `move`? BlockExpression'),
+	labelledBody("fn f() { let _ = try 'a: {}; }\n", 'rustc parses a try block, unstable and outside the reference, as `try` BlockExpression'),
+	labelledBody("fn f() { let Some(x) = y else 'a: { return; }; }\n", 'Rust reference LetStatement: OuterAttribute* `let` PatternNoTopAlt ( `:` Type )? ( `=` Expression | `=` Expression `else` BlockExpressionNoInnerAttributes )? `;`')
+] as const;
+
 const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe', 'safe')));
 
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
@@ -756,9 +776,9 @@ export default grammar(enrich(base), wire({
 
 		attribute: [{ 0: field('path') }, { 'path:': orKeyword('unsafe') }, { '1/0': variant('input') }, { 1: field('input') }],
 
-		block: {
-			3: field('trailing_expression')
-		},
+		_expression_ending_with_block: { '.': orArm(($) => $.label_block_expression) },
+
+		const_parameter: { '4/0/1/0': orArm(($) => $.label_block_expression) },
 
 		_let_chain: {
 			'0/0': field('left'),
@@ -1333,6 +1353,11 @@ export default grammar(enrich(base), wire({
 			],
 			($) => seq('|', optional(field('parameters', alias($._closure_parameters_elements, $.closure_parameters_elements))), '|')
 		),
+
+		block: reauthored('accepts-invalid-syntax', BLOCK_LABEL_WITNESSES, ($) =>
+			seq('{', field('statements', repeat($._statement)), field('trailing_expression', optional($._expression)), '}')
+		),
+		label_block_expression: vocabulary({ serves: 'block' }, ($) => seq($._while_expression_optional1, field('body', $.block))),
 
 		break_expression: reauthored('misreads-valid-syntax', BREAK_OPERAND_MISREAD, ($) => prec.right(seq('break', optional(field('label', $.label)), optional($._expression)))),
 

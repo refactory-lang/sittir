@@ -164,6 +164,7 @@ export {
 	coerceToTupleTypeElements as buildTupleTypeElements,
 	coerceToSliceType as buildSliceType,
 	coerceToClosureParametersElements as buildClosureParametersElements,
+	coerceToLabelBlockExpression as buildLabelBlockExpression,
 	coerceToAttributedElement as buildAttributedElement,
 	coerceToArrayExpressionListElements as buildArrayExpressionListElements,
 	coerceToTupleExpressionElements as buildTupleExpressionElements,

@@ -113,23 +113,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'attributes' | 'value'>;
 		};
 		readonly attribute: {
@@ -235,23 +224,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'path', 'tokens'> | V.Form<'path', 'value'>;
 		};
 		readonly 'clause.bounds.higher_ranked': {
@@ -418,23 +396,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly guard:
 				| V.Read<RustMap, 'clause.let'>
 				| V.Read<RustMap, 'clause.let.chain'>
@@ -528,23 +495,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly pattern:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -583,7 +539,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -606,16 +561,7 @@ export interface RustMap extends V.GrammarMap {
 								| V.Read<RustMap, 'statement.loop'>
 								| V.Read<RustMap, 'statement.loop.for_each'>
 								| V.Read<RustMap, 'statement.loop.while'>
-								| V.Read<RustMap, 'statement.match'>
-								| T.AsyncBlock.Parsed
-								| T.ConstBlock.Parsed
-								| T.ForExpression.Parsed
-								| T.GenBlock.Parsed
-								| T.IfExpression.Parsed
-								| T.LoopExpression.Parsed
-								| T.TryBlock.Parsed
-								| T.UnsafeBlock.Parsed
-								| T.WhileExpression.Parsed;
+								| V.Read<RustMap, 'statement.match'>;
 						}
 				  >
 				| V.Form<
@@ -713,23 +659,12 @@ export interface RustMap extends V.GrammarMap {
 								| 'false'
 								| 'self'
 								| 'true'
-								| T.AsyncBlock.Parsed
-								| T.ClosureExpressionBlock.Parsed
-								| T.ClosureExpressionExpr.Parsed
-								| T.ConstBlock.Parsed
 								| T.FloatLiteral.Parsed
-								| T.ForExpression.Parsed
-								| T.GenBlock.Parsed
-								| T.IfExpression.Parsed
 								| T.IntegerLiteralBinary.Parsed
 								| T.IntegerLiteralHex.Parsed
 								| T.IntegerLiteralOctal.Parsed
-								| T.LoopExpression.Parsed
 								| T.RawStringLiteral.Parsed
-								| T.StringLiteral.Parsed
-								| T.TryBlock.Parsed
-								| T.UnsafeBlock.Parsed
-								| T.WhileExpression.Parsed;
+								| T.StringLiteral.Parsed;
 						}
 				  >;
 		};
@@ -806,7 +741,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -904,23 +838,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'pattern' | 'value'>;
 		};
 		readonly 'clause.let.chain': {
@@ -1017,23 +940,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly pattern: never;
 			readonly rights:
 				| V.Read<RustMap, 'clause.let'>
@@ -1127,23 +1039,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'left'>;
 		};
@@ -1308,23 +1209,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.constant.private': {
@@ -1470,23 +1360,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.constant.public': {
@@ -1632,23 +1511,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.constant.public.internal': {
@@ -1794,23 +1662,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.constant.public.parent': {
@@ -1956,23 +1813,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.constant.public.restricted': {
@@ -2125,23 +1971,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'path' | 'type'>;
 		};
 		readonly 'declaration.extension': {
@@ -2251,8 +2086,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.MethodDeclaration.Parsed;
+				| ';';
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -2601,24 +2435,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -2710,23 +2532,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -3025,24 +2836,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -3134,23 +2933,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -3449,24 +3237,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -3558,23 +3334,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -3873,24 +3638,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -3982,23 +3735,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -4297,24 +4039,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -4406,23 +4136,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -4728,24 +4447,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -4837,23 +4544,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -5750,23 +5446,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.private': {
@@ -5864,23 +5549,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.public': {
@@ -5978,23 +5652,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.public.internal': {
@@ -6092,23 +5755,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.public.parent': {
@@ -6206,23 +5858,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.public.restricted': {
@@ -6327,23 +5968,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'path'>;
 		};
 		readonly 'declaration.member.enum_member.struct': {
@@ -6447,23 +6077,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.struct.private': {
@@ -6567,23 +6186,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.struct.public': {
@@ -6687,23 +6295,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.struct.public.internal': {
@@ -6807,23 +6404,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.struct.public.parent': {
@@ -6927,23 +6513,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.struct.public.restricted': {
@@ -7054,23 +6629,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'path'>;
 		};
 		readonly 'declaration.member.enum_member.tuple': {
@@ -7174,23 +6738,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.tuple.private': {
@@ -7294,23 +6847,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.tuple.public': {
@@ -7414,23 +6956,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.tuple.public.internal': {
@@ -7534,23 +7065,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.tuple.public.parent': {
@@ -7654,23 +7174,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member.tuple.public.restricted': {
@@ -7781,23 +7290,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'path'>;
 		};
 		readonly 'declaration.member.field': {
@@ -8453,24 +7951,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -8562,23 +8048,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -8877,24 +8352,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -8986,23 +8449,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -9301,24 +8753,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -9410,23 +8850,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -9725,24 +9154,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -9834,23 +9251,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -10149,24 +9555,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -10258,23 +9652,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -10580,24 +9963,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -10689,23 +10060,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -12410,24 +11770,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -12519,23 +11867,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -12834,24 +12171,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -12943,23 +12268,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -13258,24 +12572,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -13367,23 +12669,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -13682,24 +12973,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -13791,23 +13070,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -14106,24 +13374,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -14215,23 +13471,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -14537,24 +13782,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -14646,23 +13879,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -14765,8 +13987,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.FunctionItem.Parsed;
+				| ';';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.foreign': {
@@ -14866,8 +14087,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.FunctionItem.Parsed;
+				| ';';
 			readonly $forms: V.Form<'extern' | 'statements'>;
 		};
 		readonly 'declaration.module.private': {
@@ -14966,8 +14186,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.FunctionItem.Parsed;
+				| ';';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public': {
@@ -15066,8 +14285,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.FunctionItem.Parsed;
+				| ';';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public.internal': {
@@ -15166,8 +14384,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.FunctionItem.Parsed;
+				| ';';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public.parent': {
@@ -15266,8 +14483,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.FunctionItem.Parsed;
+				| ';';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public.restricted': {
@@ -15373,8 +14589,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.FunctionItem.Parsed;
+				| ';';
 			readonly $forms: V.Form<'name' | 'path'>;
 		};
 		readonly 'declaration.parameter': {
@@ -15416,7 +14631,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -15634,7 +14848,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -15977,8 +15190,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.MethodDeclaration.Parsed;
+				| ';';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16145,8 +15357,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.MethodDeclaration.Parsed;
+				| ';';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16313,8 +15524,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.MethodDeclaration.Parsed;
+				| ';';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16481,8 +15691,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.MethodDeclaration.Parsed;
+				| ';';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16649,8 +15858,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.MethodDeclaration.Parsed;
+				| ';';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16817,8 +16025,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.internal'>
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.MethodDeclaration.Parsed;
+				| ';';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
@@ -17893,7 +17100,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.variable': {
-			readonly alternative: V.Read<RustMap, 'statement.block'>;
+			readonly alternative: V.Read<RustMap, 'statement.block', 'block'>;
 			readonly name:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -17932,7 +17139,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -18080,23 +17286,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.variable.private': {
@@ -18243,23 +17438,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.variable.public': {
@@ -18406,23 +17590,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.variable.public.internal': {
@@ -18569,23 +17742,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.variable.public.parent': {
@@ -18732,23 +17894,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.variable.public.restricted': {
@@ -18902,23 +18053,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'path' | 'type'>;
 		};
 		readonly 'element.attributed': {
@@ -19014,23 +18154,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'value', never, {}, 'attributes'>;
 		};
 		readonly 'element.predicate': {
@@ -19289,23 +18418,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'value'>;
 		};
 		readonly 'element.struct.field': {
@@ -19411,23 +18529,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'element.type_argument': {
@@ -19451,7 +18558,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Read<RustMap, 'statement.block'>
+				| V.Read<RustMap, 'statement.block', 'block'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -19706,23 +18813,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -19814,23 +18910,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound': {
@@ -19925,23 +19010,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -20033,23 +19107,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'expression.assignment.compound.add': {
 			readonly left:
@@ -20143,23 +19206,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -20251,23 +19303,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_and': {
@@ -20362,23 +19403,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -20470,23 +19500,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_or': {
@@ -20581,23 +19600,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -20689,23 +19697,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_xor': {
@@ -20800,23 +19797,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -20908,23 +19894,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.divide': {
@@ -21019,23 +19994,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -21127,23 +20091,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.modulo': {
@@ -21238,23 +20191,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -21346,23 +20288,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.multiply': {
@@ -21457,23 +20388,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -21565,23 +20485,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_left': {
@@ -21676,23 +20585,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -21784,23 +20682,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_right': {
@@ -21895,23 +20782,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -22003,23 +20879,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.subtract': {
@@ -22114,23 +20979,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -22222,23 +21076,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.await': {
@@ -22333,23 +21176,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.binary': {
@@ -22444,23 +21276,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -22552,23 +21373,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'expression.binary.arithmetic.add': {
 			readonly left:
@@ -22662,23 +21472,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -22770,23 +21569,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.divide': {
@@ -22881,23 +21669,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -22989,23 +21766,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.modulo': {
@@ -23100,23 +21866,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -23208,23 +21963,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.multiply': {
@@ -23319,23 +22063,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -23427,23 +22160,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.subtract': {
@@ -23538,23 +22260,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -23646,23 +22357,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.and': {
@@ -23757,23 +22457,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -23865,23 +22554,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.or': {
@@ -23976,23 +22654,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -24084,23 +22751,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.xor': {
@@ -24195,23 +22851,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -24303,23 +22948,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.equal': {
@@ -24414,23 +23048,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -24522,23 +23145,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.greater': {
@@ -24633,23 +23245,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -24741,23 +23342,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.greater_equal': {
@@ -24852,23 +23442,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -24960,23 +23539,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.less': {
@@ -25071,23 +23639,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -25179,23 +23736,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.less_equal': {
@@ -25290,23 +23836,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -25398,23 +23933,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.not_equal': {
@@ -25509,23 +24033,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -25617,23 +24130,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.logical.and': {
@@ -25728,23 +24230,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -25836,23 +24327,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.logical.or': {
@@ -25947,23 +24427,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -26055,23 +24524,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.shift.left': {
@@ -26166,23 +24624,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly operand:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -26274,23 +24721,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'count' | 'operand'>;
 		};
 		readonly 'expression.binary.shift.right': {
@@ -26385,23 +24821,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly operand:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -26493,23 +24918,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'count' | 'operand'>;
 		};
 		readonly 'expression.call': {
@@ -26605,23 +25019,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly callee:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -26707,23 +25110,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
 			readonly $forms:
 				| V.Form<'arguments' | 'callee', never, { readonly typeArguments?: readonly [] }>
@@ -26834,23 +25226,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly callee: V.Read<RustMap, 'expression.member'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
 			readonly $forms:
@@ -26950,23 +25331,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly callee: V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
 			readonly $forms:
@@ -27065,23 +25435,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -27227,23 +25586,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'expression.collection.list.repeat': {
 			readonly element:
@@ -27337,23 +25685,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly elements: never;
 			readonly length:
 				| V.Read<RustMap, 'expression.assignment'>
@@ -27446,23 +25783,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'element' | 'length'>;
 		};
 		readonly 'expression.collection.struct': {
@@ -27567,23 +25893,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'elements'>;
 		};
 		readonly 'expression.instantiation': {
@@ -27669,6 +25984,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'statement.block', 'label_block_expression'>
 				| V.Read<RustMap, 'statement.block.async'>
 				| V.Read<RustMap, 'statement.block.const'>
 				| V.Read<RustMap, 'statement.block.generator'>
@@ -27687,23 +26003,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly parameters: V.Read<RustMap, 'declaration.parameter', 'closure_parameter' | 'parameter'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -27939,24 +26244,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -28048,23 +26341,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms:
 				| V.Form<'body' | 'parameters', 'returnType' | 'trailingExpression', { readonly statements?: readonly [] }>
 				| V.Form<'parameters' | 'statements', 'body'>;
@@ -28161,23 +26443,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly property:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -28282,23 +26553,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.propagate': {
@@ -28393,23 +26653,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.range': {
@@ -28504,23 +26753,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly start:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -28612,23 +26850,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<never, 'end'> | V.Form<'end', 'start'>;
 		};
 		readonly 'expression.range.exclusive': {
@@ -28723,23 +26950,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly start:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -28831,23 +27047,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'expression.range.inclusive': {
 			readonly end:
@@ -28941,23 +27146,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly start:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -29049,23 +27243,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'end' | 'start'>;
 		};
 		readonly 'expression.range.inclusive.legacy': {
@@ -29160,23 +27343,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly start:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -29268,23 +27440,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'end' | 'start'>;
 		};
 		readonly 'expression.reference': {
@@ -29379,23 +27540,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.subscript': {
@@ -29490,23 +27640,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly object:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -29598,23 +27737,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'index' | 'object'>;
 		};
 		readonly 'expression.unary': {
@@ -29709,23 +27837,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'expression.unary.deref': {
 			readonly argument:
@@ -29819,23 +27936,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unary.negation': {
@@ -29930,23 +28036,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unary.not': {
@@ -30041,23 +28136,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unit': {
@@ -30155,23 +28239,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly file: {
 			readonly statements:
@@ -30358,24 +28431,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly identifier: {
 			readonly $text: PortableTexts['identifier'];
@@ -32798,7 +30859,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32851,7 +30911,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32898,7 +30957,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32946,7 +31004,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33014,7 +31071,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33061,7 +31117,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33116,7 +31171,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33412,7 +31466,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33606,24 +31659,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -33715,23 +31756,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'pattern.wildcard': {
 			readonly $text: PortableTexts['pattern.wildcard'];
@@ -33922,24 +31952,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -34031,23 +32049,13 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
+			readonly $arms: { readonly block: V.Form<never, 'label'>; readonly label_block_expression: V.Form<'label'> };
 		};
 		readonly 'statement.block.async': {
 			readonly label: never;
@@ -34235,24 +32243,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -34344,23 +32340,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'statement.block.const': {
 			readonly label: never;
@@ -34548,24 +32533,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -34657,23 +32630,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'statement.block.generator': {
 			readonly label: never;
@@ -34861,24 +32823,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -34970,23 +32920,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'statement.block.try': {
 			readonly label: never;
@@ -35174,24 +33113,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -35283,23 +33210,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'statement.block.unsafe': {
 			readonly label: never;
@@ -35487,24 +33403,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -35596,23 +33500,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'statement.break': {
 			readonly expression:
@@ -35706,23 +33599,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly label: V.Read<RustMap, 'identifier.label'>;
 		};
 		readonly 'statement.continue': {
@@ -35732,10 +33614,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $text: PortableTexts['statement.empty'];
 		};
 		readonly 'statement.if': {
-			readonly alternative:
-				| V.Read<RustMap, 'statement.block'>
-				| V.Read<RustMap, 'statement.if'>
-				| T.IfExpression.Parsed;
+			readonly alternative: V.Read<RustMap, 'statement.block', 'block'> | V.Read<RustMap, 'statement.if'>;
 			readonly condition:
 				| V.Read<RustMap, 'clause.let'>
 				| V.Read<RustMap, 'clause.let.chain'>
@@ -35829,23 +33708,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -36030,24 +33898,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -36139,23 +33995,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'condition', never, {}, never, never, 'alternative'>;
 		};
 		readonly 'statement.import': {
@@ -36435,484 +34280,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
-				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
-			readonly trailingExpression:
-				| V.Read<RustMap, 'expression.assignment'>
-				| V.Read<RustMap, 'expression.assignment.compound.add'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<RustMap, 'expression.assignment.compound.divide'>
-				| V.Read<RustMap, 'expression.assignment.compound.modulo'>
-				| V.Read<RustMap, 'expression.assignment.compound.multiply'>
-				| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<RustMap, 'expression.assignment.compound.subtract'>
-				| V.Read<RustMap, 'expression.await'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.add'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<RustMap, 'expression.binary.bitwise.and'>
-				| V.Read<RustMap, 'expression.binary.bitwise.or'>
-				| V.Read<RustMap, 'expression.binary.bitwise.xor'>
-				| V.Read<RustMap, 'expression.binary.comparison.equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.greater'>
-				| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.less'>
-				| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<RustMap, 'expression.binary.logical.and'>
-				| V.Read<RustMap, 'expression.binary.logical.or'>
-				| V.Read<RustMap, 'expression.binary.shift.left'>
-				| V.Read<RustMap, 'expression.binary.shift.right'>
-				| V.Read<RustMap, 'expression.call'>
-				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Read<RustMap, 'expression.call.member'>
-				| V.Read<RustMap, 'expression.call.qualified'>
-				| V.Read<RustMap, 'expression.cast.conversion'>
-				| V.Read<RustMap, 'expression.collection.list'>
-				| V.Read<RustMap, 'expression.collection.list.repeat'>
-				| V.Read<RustMap, 'expression.collection.struct'>
-				| V.Read<RustMap, 'expression.collection.tuple'>
-				| V.Read<RustMap, 'expression.instantiation'>
-				| V.Read<RustMap, 'expression.lambda'>
-				| V.Read<RustMap, 'expression.member'>
-				| V.Read<RustMap, 'expression.parenthesized'>
-				| V.Read<RustMap, 'expression.propagate'>
-				| V.Read<RustMap, 'expression.range.exclusive'>
-				| V.Read<RustMap, 'expression.range.inclusive'>
-				| V.Read<RustMap, 'expression.range.inclusive.legacy'>
-				| V.Read<RustMap, 'expression.reference'>
-				| V.Read<RustMap, 'expression.subscript'>
-				| V.Read<RustMap, 'expression.unary.deref'>
-				| V.Read<RustMap, 'expression.unary.negation'>
-				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
-				| V.Read<RustMap, 'expression.yield'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Read<RustMap, 'statement.block'>
-				| V.Read<RustMap, 'statement.block.async'>
-				| V.Read<RustMap, 'statement.block.const'>
-				| V.Read<RustMap, 'statement.block.generator'>
-				| V.Read<RustMap, 'statement.block.try'>
-				| V.Read<RustMap, 'statement.block.unsafe'>
-				| V.Read<RustMap, 'statement.break'>
-				| V.Read<RustMap, 'statement.continue'>
-				| V.Read<RustMap, 'statement.if'>
-				| V.Read<RustMap, 'statement.loop'>
-				| V.Read<RustMap, 'statement.loop.for_each'>
-				| V.Read<RustMap, 'statement.loop.while'>
-				| V.Read<RustMap, 'statement.match'>
-				| V.Read<RustMap, 'statement.return'>
-				| '()'
-				| 'false'
-				| 'self'
-				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
-				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
-		};
-		readonly 'statement.loop.for_each': {
-			readonly iterable:
-				| V.Read<RustMap, 'expression.assignment'>
-				| V.Read<RustMap, 'expression.assignment.compound.add'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<RustMap, 'expression.assignment.compound.divide'>
-				| V.Read<RustMap, 'expression.assignment.compound.modulo'>
-				| V.Read<RustMap, 'expression.assignment.compound.multiply'>
-				| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<RustMap, 'expression.assignment.compound.subtract'>
-				| V.Read<RustMap, 'expression.await'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.add'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<RustMap, 'expression.binary.bitwise.and'>
-				| V.Read<RustMap, 'expression.binary.bitwise.or'>
-				| V.Read<RustMap, 'expression.binary.bitwise.xor'>
-				| V.Read<RustMap, 'expression.binary.comparison.equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.greater'>
-				| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.less'>
-				| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<RustMap, 'expression.binary.logical.and'>
-				| V.Read<RustMap, 'expression.binary.logical.or'>
-				| V.Read<RustMap, 'expression.binary.shift.left'>
-				| V.Read<RustMap, 'expression.binary.shift.right'>
-				| V.Read<RustMap, 'expression.call'>
-				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Read<RustMap, 'expression.call.member'>
-				| V.Read<RustMap, 'expression.call.qualified'>
-				| V.Read<RustMap, 'expression.cast.conversion'>
-				| V.Read<RustMap, 'expression.collection.list'>
-				| V.Read<RustMap, 'expression.collection.list.repeat'>
-				| V.Read<RustMap, 'expression.collection.struct'>
-				| V.Read<RustMap, 'expression.collection.tuple'>
-				| V.Read<RustMap, 'expression.instantiation'>
-				| V.Read<RustMap, 'expression.lambda'>
-				| V.Read<RustMap, 'expression.member'>
-				| V.Read<RustMap, 'expression.parenthesized'>
-				| V.Read<RustMap, 'expression.propagate'>
-				| V.Read<RustMap, 'expression.range.exclusive'>
-				| V.Read<RustMap, 'expression.range.inclusive'>
-				| V.Read<RustMap, 'expression.range.inclusive.legacy'>
-				| V.Read<RustMap, 'expression.reference'>
-				| V.Read<RustMap, 'expression.subscript'>
-				| V.Read<RustMap, 'expression.unary.deref'>
-				| V.Read<RustMap, 'expression.unary.negation'>
-				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
-				| V.Read<RustMap, 'expression.yield'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Read<RustMap, 'statement.block'>
-				| V.Read<RustMap, 'statement.block.async'>
-				| V.Read<RustMap, 'statement.block.const'>
-				| V.Read<RustMap, 'statement.block.generator'>
-				| V.Read<RustMap, 'statement.block.try'>
-				| V.Read<RustMap, 'statement.block.unsafe'>
-				| V.Read<RustMap, 'statement.break'>
-				| V.Read<RustMap, 'statement.continue'>
-				| V.Read<RustMap, 'statement.if'>
-				| V.Read<RustMap, 'statement.loop'>
-				| V.Read<RustMap, 'statement.loop.for_each'>
-				| V.Read<RustMap, 'statement.loop.while'>
-				| V.Read<RustMap, 'statement.match'>
-				| V.Read<RustMap, 'statement.return'>
-				| '()'
-				| 'false'
-				| 'self'
-				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
-				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
-			readonly label: V.Read<RustMap, 'identifier.label'>;
-			readonly statements:
-				| V.Read<RustMap, 'attribute'>
-				| V.Read<RustMap, 'declaration.constant'>
-				| V.Read<RustMap, 'declaration.constant.private'>
-				| V.Read<RustMap, 'declaration.constant.public'>
-				| V.Read<RustMap, 'declaration.constant.public.internal'>
-				| V.Read<RustMap, 'declaration.constant.public.parent'>
-				| V.Read<RustMap, 'declaration.constant.public.restricted'>
-				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.function'>
-				| V.Read<RustMap, 'declaration.function.private'>
-				| V.Read<RustMap, 'declaration.function.public'>
-				| V.Read<RustMap, 'declaration.function.public.internal'>
-				| V.Read<RustMap, 'declaration.function.public.parent'>
-				| V.Read<RustMap, 'declaration.function.public.restricted'>
-				| V.Read<RustMap, 'declaration.function.signature'>
-				| V.Read<RustMap, 'declaration.function.signature.private'>
-				| V.Read<RustMap, 'declaration.function.signature.public'>
-				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
-				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
-				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
-				| V.Read<RustMap, 'declaration.import.package'>
-				| V.Read<RustMap, 'declaration.import.package.private'>
-				| V.Read<RustMap, 'declaration.import.package.public'>
-				| V.Read<RustMap, 'declaration.import.package.public.internal'>
-				| V.Read<RustMap, 'declaration.import.package.public.parent'>
-				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
-				| V.Read<RustMap, 'declaration.macro.brace'>
-				| V.Read<RustMap, 'declaration.macro.bracket'>
-				| V.Read<RustMap, 'declaration.macro.paren'>
-				| V.Read<RustMap, 'declaration.module'>
-				| V.Read<RustMap, 'declaration.module.foreign'>
-				| V.Read<RustMap, 'declaration.module.private'>
-				| V.Read<RustMap, 'declaration.module.public'>
-				| V.Read<RustMap, 'declaration.module.public.internal'>
-				| V.Read<RustMap, 'declaration.module.public.parent'>
-				| V.Read<RustMap, 'declaration.module.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.enum'>
-				| V.Read<RustMap, 'declaration.type.enum.private'>
-				| V.Read<RustMap, 'declaration.type.enum.public'>
-				| V.Read<RustMap, 'declaration.type.enum.public.internal'>
-				| V.Read<RustMap, 'declaration.type.enum.public.parent'>
-				| V.Read<RustMap, 'declaration.type.enum.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.interface.trait'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.private'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public.internal'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public.parent'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.struct'>
-				| V.Read<RustMap, 'declaration.type.struct.private'>
-				| V.Read<RustMap, 'declaration.type.struct.public'>
-				| V.Read<RustMap, 'declaration.type.struct.public.internal'>
-				| V.Read<RustMap, 'declaration.type.struct.public.parent'>
-				| V.Read<RustMap, 'declaration.type.struct.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.private'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public.internal'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public.parent'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.struct.unit'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.private'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public.parent'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.parent'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.union'>
-				| V.Read<RustMap, 'declaration.type.union.private'>
-				| V.Read<RustMap, 'declaration.type.union.public'>
-				| V.Read<RustMap, 'declaration.type.union.public.internal'>
-				| V.Read<RustMap, 'declaration.type.union.public.parent'>
-				| V.Read<RustMap, 'declaration.type.union.public.restricted'>
-				| V.Read<RustMap, 'declaration.variable'>
-				| V.Read<RustMap, 'declaration.variable.private'>
-				| V.Read<RustMap, 'declaration.variable.public'>
-				| V.Read<RustMap, 'declaration.variable.public.internal'>
-				| V.Read<RustMap, 'declaration.variable.public.parent'>
-				| V.Read<RustMap, 'declaration.variable.public.restricted'>
-				| V.Read<RustMap, 'expression.assignment'>
-				| V.Read<RustMap, 'expression.assignment.compound.add'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<RustMap, 'expression.assignment.compound.divide'>
-				| V.Read<RustMap, 'expression.assignment.compound.modulo'>
-				| V.Read<RustMap, 'expression.assignment.compound.multiply'>
-				| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<RustMap, 'expression.assignment.compound.subtract'>
-				| V.Read<RustMap, 'expression.await'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.add'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<RustMap, 'expression.binary.bitwise.and'>
-				| V.Read<RustMap, 'expression.binary.bitwise.or'>
-				| V.Read<RustMap, 'expression.binary.bitwise.xor'>
-				| V.Read<RustMap, 'expression.binary.comparison.equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.greater'>
-				| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.less'>
-				| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<RustMap, 'expression.binary.logical.and'>
-				| V.Read<RustMap, 'expression.binary.logical.or'>
-				| V.Read<RustMap, 'expression.binary.shift.left'>
-				| V.Read<RustMap, 'expression.binary.shift.right'>
-				| V.Read<RustMap, 'expression.call'>
-				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Read<RustMap, 'expression.call.member'>
-				| V.Read<RustMap, 'expression.call.qualified'>
-				| V.Read<RustMap, 'expression.cast.conversion'>
-				| V.Read<RustMap, 'expression.collection.list'>
-				| V.Read<RustMap, 'expression.collection.list.repeat'>
-				| V.Read<RustMap, 'expression.collection.struct'>
-				| V.Read<RustMap, 'expression.collection.tuple'>
-				| V.Read<RustMap, 'expression.instantiation'>
-				| V.Read<RustMap, 'expression.lambda'>
-				| V.Read<RustMap, 'expression.member'>
-				| V.Read<RustMap, 'expression.parenthesized'>
-				| V.Read<RustMap, 'expression.propagate'>
-				| V.Read<RustMap, 'expression.range.exclusive'>
-				| V.Read<RustMap, 'expression.range.inclusive'>
-				| V.Read<RustMap, 'expression.range.inclusive.legacy'>
-				| V.Read<RustMap, 'expression.reference'>
-				| V.Read<RustMap, 'expression.subscript'>
-				| V.Read<RustMap, 'expression.unary.deref'>
-				| V.Read<RustMap, 'expression.unary.negation'>
-				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
-				| V.Read<RustMap, 'expression.yield'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Read<RustMap, 'statement.block'>
-				| V.Read<RustMap, 'statement.block.async'>
-				| V.Read<RustMap, 'statement.block.const'>
-				| V.Read<RustMap, 'statement.block.generator'>
-				| V.Read<RustMap, 'statement.block.try'>
-				| V.Read<RustMap, 'statement.block.unsafe'>
-				| V.Read<RustMap, 'statement.break'>
-				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
-				| V.Read<RustMap, 'statement.if'>
-				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.private'>
-				| V.Read<RustMap, 'statement.import.public'>
-				| V.Read<RustMap, 'statement.import.public.internal'>
-				| V.Read<RustMap, 'statement.import.public.parent'>
-				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| V.Read<RustMap, 'statement.loop'>
-				| V.Read<RustMap, 'statement.loop.for_each'>
-				| V.Read<RustMap, 'statement.loop.while'>
-				| V.Read<RustMap, 'statement.match'>
-				| V.Read<RustMap, 'statement.return'>
-				| '()'
-				| ';'
-				| 'false'
-				| 'self'
-				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
-				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
-			readonly target:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.number.negative'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
-				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
-				| V.Read<RustMap, 'pattern.expression.call.construct'>
-				| V.Read<RustMap, 'pattern.expression.call.macro'>
-				| V.Read<RustMap, 'pattern.expression.collection.list'>
-				| V.Read<RustMap, 'pattern.expression.collection.tuple'>
-				| V.Read<RustMap, 'pattern.expression.instantiation'>
-				| V.Read<RustMap, 'pattern.expression.parenthesized'>
-				| V.Read<RustMap, 'pattern.expression.range.exclusive'>
-				| V.Read<RustMap, 'pattern.expression.range.inclusive'>
-				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
-				| V.Read<RustMap, 'pattern.expression.reference'>
-				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
-				| '..'
-				| '_'
-				| 'false'
-				| 'true'
-				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -37010,29 +34377,15 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<'iterable' | 'target'>;
+				| T.StringLiteral.Parsed;
 		};
-		readonly 'statement.loop.while': {
-			readonly condition:
-				| V.Read<RustMap, 'clause.let'>
-				| V.Read<RustMap, 'clause.let.chain'>
+		readonly 'statement.loop.for_each': {
+			readonly iterable:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
 				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
@@ -37123,23 +34476,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly label: V.Read<RustMap, 'identifier.label'>;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
@@ -37325,24 +34667,56 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
+			readonly target:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.number.negative'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'pattern.declaration.variable'>
+				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
+				| V.Read<RustMap, 'pattern.expression.call.macro'>
+				| V.Read<RustMap, 'pattern.expression.collection.list'>
+				| V.Read<RustMap, 'pattern.expression.collection.tuple'>
+				| V.Read<RustMap, 'pattern.expression.instantiation'>
+				| V.Read<RustMap, 'pattern.expression.parenthesized'>
+				| V.Read<RustMap, 'pattern.expression.range.exclusive'>
+				| V.Read<RustMap, 'pattern.expression.range.inclusive'>
+				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
+				| V.Read<RustMap, 'pattern.expression.reference'>
+				| V.Read<RustMap, 'pattern.statement.block.const'>
+				| V.Text<RustMap, 'pattern.wildcard'>
+				| '..'
+				| '_'
+				| 'false'
+				| 'true'
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -37434,23 +34808,402 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
+			readonly $forms: V.Form<'iterable' | 'target'>;
+		};
+		readonly 'statement.loop.while': {
+			readonly condition:
+				| V.Read<RustMap, 'clause.let'>
+				| V.Read<RustMap, 'clause.let.chain'>
+				| V.Read<RustMap, 'expression.assignment'>
+				| V.Read<RustMap, 'expression.assignment.compound.add'>
+				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<RustMap, 'expression.assignment.compound.divide'>
+				| V.Read<RustMap, 'expression.assignment.compound.modulo'>
+				| V.Read<RustMap, 'expression.assignment.compound.multiply'>
+				| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<RustMap, 'expression.assignment.compound.subtract'>
+				| V.Read<RustMap, 'expression.await'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.add'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<RustMap, 'expression.binary.bitwise.and'>
+				| V.Read<RustMap, 'expression.binary.bitwise.or'>
+				| V.Read<RustMap, 'expression.binary.bitwise.xor'>
+				| V.Read<RustMap, 'expression.binary.comparison.equal'>
+				| V.Read<RustMap, 'expression.binary.comparison.greater'>
+				| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<RustMap, 'expression.binary.comparison.less'>
+				| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<RustMap, 'expression.binary.logical.and'>
+				| V.Read<RustMap, 'expression.binary.logical.or'>
+				| V.Read<RustMap, 'expression.binary.shift.left'>
+				| V.Read<RustMap, 'expression.binary.shift.right'>
+				| V.Read<RustMap, 'expression.call'>
+				| V.Read<RustMap, 'expression.call.macro'>
+				| V.Read<RustMap, 'expression.call.member'>
+				| V.Read<RustMap, 'expression.call.qualified'>
+				| V.Read<RustMap, 'expression.cast.conversion'>
+				| V.Read<RustMap, 'expression.collection.list'>
+				| V.Read<RustMap, 'expression.collection.list.repeat'>
+				| V.Read<RustMap, 'expression.collection.struct'>
+				| V.Read<RustMap, 'expression.collection.tuple'>
+				| V.Read<RustMap, 'expression.instantiation'>
+				| V.Read<RustMap, 'expression.lambda'>
+				| V.Read<RustMap, 'expression.member'>
+				| V.Read<RustMap, 'expression.parenthesized'>
+				| V.Read<RustMap, 'expression.propagate'>
+				| V.Read<RustMap, 'expression.range.exclusive'>
+				| V.Read<RustMap, 'expression.range.inclusive'>
+				| V.Read<RustMap, 'expression.range.inclusive.legacy'>
+				| V.Read<RustMap, 'expression.reference'>
+				| V.Read<RustMap, 'expression.subscript'>
+				| V.Read<RustMap, 'expression.unary.deref'>
+				| V.Read<RustMap, 'expression.unary.negation'>
+				| V.Read<RustMap, 'expression.unary.not'>
+				| V.Text<RustMap, 'expression.unit'>
+				| V.Read<RustMap, 'expression.yield'>
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'statement.block'>
+				| V.Read<RustMap, 'statement.block.async'>
+				| V.Read<RustMap, 'statement.block.const'>
+				| V.Read<RustMap, 'statement.block.generator'>
+				| V.Read<RustMap, 'statement.block.try'>
+				| V.Read<RustMap, 'statement.block.unsafe'>
+				| V.Read<RustMap, 'statement.break'>
+				| V.Read<RustMap, 'statement.continue'>
+				| V.Read<RustMap, 'statement.if'>
+				| V.Read<RustMap, 'statement.loop'>
+				| V.Read<RustMap, 'statement.loop.for_each'>
+				| V.Read<RustMap, 'statement.loop.while'>
+				| V.Read<RustMap, 'statement.match'>
+				| V.Read<RustMap, 'statement.return'>
+				| '()'
+				| 'false'
+				| 'self'
+				| 'true'
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+			readonly label: V.Read<RustMap, 'identifier.label'>;
+			readonly statements:
+				| V.Read<RustMap, 'attribute'>
+				| V.Read<RustMap, 'declaration.constant'>
+				| V.Read<RustMap, 'declaration.constant.private'>
+				| V.Read<RustMap, 'declaration.constant.public'>
+				| V.Read<RustMap, 'declaration.constant.public.internal'>
+				| V.Read<RustMap, 'declaration.constant.public.parent'>
+				| V.Read<RustMap, 'declaration.constant.public.restricted'>
+				| V.Read<RustMap, 'declaration.extension'>
+				| V.Read<RustMap, 'declaration.function'>
+				| V.Read<RustMap, 'declaration.function.private'>
+				| V.Read<RustMap, 'declaration.function.public'>
+				| V.Read<RustMap, 'declaration.function.public.internal'>
+				| V.Read<RustMap, 'declaration.function.public.parent'>
+				| V.Read<RustMap, 'declaration.function.public.restricted'>
+				| V.Read<RustMap, 'declaration.function.signature'>
+				| V.Read<RustMap, 'declaration.function.signature.private'>
+				| V.Read<RustMap, 'declaration.function.signature.public'>
+				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
+				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
+				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
+				| V.Read<RustMap, 'declaration.macro.brace'>
+				| V.Read<RustMap, 'declaration.macro.bracket'>
+				| V.Read<RustMap, 'declaration.macro.paren'>
+				| V.Read<RustMap, 'declaration.module'>
+				| V.Read<RustMap, 'declaration.module.foreign'>
+				| V.Read<RustMap, 'declaration.module.private'>
+				| V.Read<RustMap, 'declaration.module.public'>
+				| V.Read<RustMap, 'declaration.module.public.internal'>
+				| V.Read<RustMap, 'declaration.module.public.parent'>
+				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.enum'>
+				| V.Read<RustMap, 'declaration.type.enum.private'>
+				| V.Read<RustMap, 'declaration.type.enum.public'>
+				| V.Read<RustMap, 'declaration.type.enum.public.internal'>
+				| V.Read<RustMap, 'declaration.type.enum.public.parent'>
+				| V.Read<RustMap, 'declaration.type.enum.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.interface.trait'>
+				| V.Read<RustMap, 'declaration.type.interface.trait.private'>
+				| V.Read<RustMap, 'declaration.type.interface.trait.public'>
+				| V.Read<RustMap, 'declaration.type.interface.trait.public.internal'>
+				| V.Read<RustMap, 'declaration.type.interface.trait.public.parent'>
+				| V.Read<RustMap, 'declaration.type.interface.trait.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.struct'>
+				| V.Read<RustMap, 'declaration.type.struct.private'>
+				| V.Read<RustMap, 'declaration.type.struct.public'>
+				| V.Read<RustMap, 'declaration.type.struct.public.internal'>
+				| V.Read<RustMap, 'declaration.type.struct.public.parent'>
+				| V.Read<RustMap, 'declaration.type.struct.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.struct.tuple'>
+				| V.Read<RustMap, 'declaration.type.struct.tuple.private'>
+				| V.Read<RustMap, 'declaration.type.struct.tuple.public'>
+				| V.Read<RustMap, 'declaration.type.struct.tuple.public.internal'>
+				| V.Read<RustMap, 'declaration.type.struct.tuple.public.parent'>
+				| V.Read<RustMap, 'declaration.type.struct.tuple.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.struct.unit'>
+				| V.Read<RustMap, 'declaration.type.struct.unit.private'>
+				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
+				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
+				| V.Read<RustMap, 'declaration.type.struct.unit.public.parent'>
+				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.type_alias'>
+				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
+				| V.Read<RustMap, 'declaration.type.type_alias.private'>
+				| V.Read<RustMap, 'declaration.type.type_alias.public'>
+				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.type_alias.public.parent'>
+				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.union'>
+				| V.Read<RustMap, 'declaration.type.union.private'>
+				| V.Read<RustMap, 'declaration.type.union.public'>
+				| V.Read<RustMap, 'declaration.type.union.public.internal'>
+				| V.Read<RustMap, 'declaration.type.union.public.parent'>
+				| V.Read<RustMap, 'declaration.type.union.public.restricted'>
+				| V.Read<RustMap, 'declaration.variable'>
+				| V.Read<RustMap, 'declaration.variable.private'>
+				| V.Read<RustMap, 'declaration.variable.public'>
+				| V.Read<RustMap, 'declaration.variable.public.internal'>
+				| V.Read<RustMap, 'declaration.variable.public.parent'>
+				| V.Read<RustMap, 'declaration.variable.public.restricted'>
+				| V.Read<RustMap, 'expression.assignment'>
+				| V.Read<RustMap, 'expression.assignment.compound.add'>
+				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<RustMap, 'expression.assignment.compound.divide'>
+				| V.Read<RustMap, 'expression.assignment.compound.modulo'>
+				| V.Read<RustMap, 'expression.assignment.compound.multiply'>
+				| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<RustMap, 'expression.assignment.compound.subtract'>
+				| V.Read<RustMap, 'expression.await'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.add'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<RustMap, 'expression.binary.bitwise.and'>
+				| V.Read<RustMap, 'expression.binary.bitwise.or'>
+				| V.Read<RustMap, 'expression.binary.bitwise.xor'>
+				| V.Read<RustMap, 'expression.binary.comparison.equal'>
+				| V.Read<RustMap, 'expression.binary.comparison.greater'>
+				| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<RustMap, 'expression.binary.comparison.less'>
+				| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<RustMap, 'expression.binary.logical.and'>
+				| V.Read<RustMap, 'expression.binary.logical.or'>
+				| V.Read<RustMap, 'expression.binary.shift.left'>
+				| V.Read<RustMap, 'expression.binary.shift.right'>
+				| V.Read<RustMap, 'expression.call'>
+				| V.Read<RustMap, 'expression.call.macro'>
+				| V.Read<RustMap, 'expression.call.member'>
+				| V.Read<RustMap, 'expression.call.qualified'>
+				| V.Read<RustMap, 'expression.cast.conversion'>
+				| V.Read<RustMap, 'expression.collection.list'>
+				| V.Read<RustMap, 'expression.collection.list.repeat'>
+				| V.Read<RustMap, 'expression.collection.struct'>
+				| V.Read<RustMap, 'expression.collection.tuple'>
+				| V.Read<RustMap, 'expression.instantiation'>
+				| V.Read<RustMap, 'expression.lambda'>
+				| V.Read<RustMap, 'expression.member'>
+				| V.Read<RustMap, 'expression.parenthesized'>
+				| V.Read<RustMap, 'expression.propagate'>
+				| V.Read<RustMap, 'expression.range.exclusive'>
+				| V.Read<RustMap, 'expression.range.inclusive'>
+				| V.Read<RustMap, 'expression.range.inclusive.legacy'>
+				| V.Read<RustMap, 'expression.reference'>
+				| V.Read<RustMap, 'expression.subscript'>
+				| V.Read<RustMap, 'expression.unary.deref'>
+				| V.Read<RustMap, 'expression.unary.negation'>
+				| V.Read<RustMap, 'expression.unary.not'>
+				| V.Text<RustMap, 'expression.unit'>
+				| V.Read<RustMap, 'expression.yield'>
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'statement.block'>
+				| V.Read<RustMap, 'statement.block.async'>
+				| V.Read<RustMap, 'statement.block.const'>
+				| V.Read<RustMap, 'statement.block.generator'>
+				| V.Read<RustMap, 'statement.block.try'>
+				| V.Read<RustMap, 'statement.block.unsafe'>
+				| V.Read<RustMap, 'statement.break'>
+				| V.Read<RustMap, 'statement.continue'>
+				| V.Text<RustMap, 'statement.empty'>
+				| V.Read<RustMap, 'statement.if'>
+				| V.Read<RustMap, 'statement.import'>
+				| V.Read<RustMap, 'statement.import.private'>
+				| V.Read<RustMap, 'statement.import.public'>
+				| V.Read<RustMap, 'statement.import.public.internal'>
+				| V.Read<RustMap, 'statement.import.public.parent'>
+				| V.Read<RustMap, 'statement.import.public.restricted'>
+				| V.Read<RustMap, 'statement.loop'>
+				| V.Read<RustMap, 'statement.loop.for_each'>
+				| V.Read<RustMap, 'statement.loop.while'>
+				| V.Read<RustMap, 'statement.match'>
+				| V.Read<RustMap, 'statement.return'>
+				| '()'
+				| ';'
+				| 'false'
+				| 'self'
+				| 'true'
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+			readonly trailingExpression:
+				| V.Read<RustMap, 'expression.assignment'>
+				| V.Read<RustMap, 'expression.assignment.compound.add'>
+				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<RustMap, 'expression.assignment.compound.divide'>
+				| V.Read<RustMap, 'expression.assignment.compound.modulo'>
+				| V.Read<RustMap, 'expression.assignment.compound.multiply'>
+				| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<RustMap, 'expression.assignment.compound.subtract'>
+				| V.Read<RustMap, 'expression.await'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.add'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<RustMap, 'expression.binary.bitwise.and'>
+				| V.Read<RustMap, 'expression.binary.bitwise.or'>
+				| V.Read<RustMap, 'expression.binary.bitwise.xor'>
+				| V.Read<RustMap, 'expression.binary.comparison.equal'>
+				| V.Read<RustMap, 'expression.binary.comparison.greater'>
+				| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<RustMap, 'expression.binary.comparison.less'>
+				| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<RustMap, 'expression.binary.logical.and'>
+				| V.Read<RustMap, 'expression.binary.logical.or'>
+				| V.Read<RustMap, 'expression.binary.shift.left'>
+				| V.Read<RustMap, 'expression.binary.shift.right'>
+				| V.Read<RustMap, 'expression.call'>
+				| V.Read<RustMap, 'expression.call.macro'>
+				| V.Read<RustMap, 'expression.call.member'>
+				| V.Read<RustMap, 'expression.call.qualified'>
+				| V.Read<RustMap, 'expression.cast.conversion'>
+				| V.Read<RustMap, 'expression.collection.list'>
+				| V.Read<RustMap, 'expression.collection.list.repeat'>
+				| V.Read<RustMap, 'expression.collection.struct'>
+				| V.Read<RustMap, 'expression.collection.tuple'>
+				| V.Read<RustMap, 'expression.instantiation'>
+				| V.Read<RustMap, 'expression.lambda'>
+				| V.Read<RustMap, 'expression.member'>
+				| V.Read<RustMap, 'expression.parenthesized'>
+				| V.Read<RustMap, 'expression.propagate'>
+				| V.Read<RustMap, 'expression.range.exclusive'>
+				| V.Read<RustMap, 'expression.range.inclusive'>
+				| V.Read<RustMap, 'expression.range.inclusive.legacy'>
+				| V.Read<RustMap, 'expression.reference'>
+				| V.Read<RustMap, 'expression.subscript'>
+				| V.Read<RustMap, 'expression.unary.deref'>
+				| V.Read<RustMap, 'expression.unary.negation'>
+				| V.Read<RustMap, 'expression.unary.not'>
+				| V.Text<RustMap, 'expression.unit'>
+				| V.Read<RustMap, 'expression.yield'>
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'statement.block'>
+				| V.Read<RustMap, 'statement.block.async'>
+				| V.Read<RustMap, 'statement.block.const'>
+				| V.Read<RustMap, 'statement.block.generator'>
+				| V.Read<RustMap, 'statement.block.try'>
+				| V.Read<RustMap, 'statement.block.unsafe'>
+				| V.Read<RustMap, 'statement.break'>
+				| V.Read<RustMap, 'statement.continue'>
+				| V.Read<RustMap, 'statement.if'>
+				| V.Read<RustMap, 'statement.loop'>
+				| V.Read<RustMap, 'statement.loop.for_each'>
+				| V.Read<RustMap, 'statement.loop.while'>
+				| V.Read<RustMap, 'statement.match'>
+				| V.Read<RustMap, 'statement.return'>
+				| '()'
+				| 'false'
+				| 'self'
+				| 'true'
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'condition'>;
 		};
 		readonly 'statement.match': {
@@ -37546,23 +35299,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'subject'>;
 		};
 		readonly 'statement.return': {
@@ -37657,23 +35399,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 		};
 		readonly 'type.abstract': {
 			readonly bounds:
@@ -37926,23 +35657,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'false'
 				| 'self'
 				| 'true'
-				| T.AsyncBlock.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.ConstBlock.Parsed
 				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.GenBlock.Parsed
-				| T.IfExpression.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.LoopExpression.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryBlock.Parsed
-				| T.UnsafeBlock.Parsed
-				| T.WhileExpression.Parsed;
+				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'element' | 'length'>;
 		};
 		readonly 'type.expression.collection.tuple': {
@@ -38911,7 +36631,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'pattern.expression.reference': TSKindId.ReferencePattern;
 			readonly 'pattern.statement.block.const': TSKindId.ConstPattern;
 			readonly 'pattern.wildcard': TSKindId.WildcardPattern;
-			readonly 'statement.block': TSKindId.Block;
+			readonly 'statement.block': TSKindId.Block | TSKindId.LabelBlockExpression;
 			readonly 'statement.block.async': TSKindId.AsyncBlock;
 			readonly 'statement.block.const': TSKindId.ConstBlock;
 			readonly 'statement.block.generator': TSKindId.GenBlock;
@@ -61113,6 +58833,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
+				readonly 'statement.block': 'block';
 				readonly 'statement.block.async': 'async';
 				readonly 'statement.block.const': 'const';
 				readonly 'statement.block.generator': 'generator';

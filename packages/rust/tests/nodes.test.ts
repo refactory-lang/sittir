@@ -153,6 +153,15 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.ConstBlock);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
+		it('labelBlockExpression builds the parent', () => {
+			const node = ir.expressionStatement.labelBlockExpression({
+				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
+				body: { $type: TSKindId.Block, statements: [] } as never
+			});
+			expect(node.$type).toBe(TSKindId.ExpressionStatement);
+			expect((node as any).content()?.$type).toBe(TSKindId.LabelBlockExpression);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
 	});
 
 	describe('macro_rule', () => {
@@ -1765,7 +1774,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.elseClause({
 				$type: TSKindId.Block,
-				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				statements: [],
 				trailingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
@@ -1775,7 +1783,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.elseClause({
 				$type: TSKindId.Block,
-				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				statements: [],
 				trailingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
@@ -1931,7 +1938,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.constBlock({
 				$type: TSKindId.Block,
-				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				statements: [],
 				trailingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
@@ -1941,7 +1947,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.constBlock({
 				$type: TSKindId.Block,
-				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				statements: [],
 				trailingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
@@ -2057,7 +2062,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.unsafeBlock({
 				$type: TSKindId.Block,
-				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				statements: [],
 				trailingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
@@ -2067,7 +2071,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.unsafeBlock({
 				$type: TSKindId.Block,
-				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				statements: [],
 				trailingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
@@ -2107,7 +2110,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.tryBlock({
 				$type: TSKindId.Block,
-				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				statements: [],
 				trailingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
@@ -2117,7 +2119,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.tryBlock({
 				$type: TSKindId.Block,
-				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				statements: [],
 				trailingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
@@ -2891,6 +2892,25 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				]
 			);
 			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('label_block_expression', () => {
+		it('factory produces correct type', () => {
+			const node = ir.labelBlockExpression({
+				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
+				body: { $type: TSKindId.Block, statements: [] } as never
+			});
+			expect(node.$type).toBe(TSKindId.LabelBlockExpression);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.labelBlockExpression({
+				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
+				body: { $type: TSKindId.Block, statements: [] } as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
@@ -4118,7 +4138,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.constPattern({
 				$type: TSKindId.Block,
-				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				statements: [],
 				trailingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
@@ -4128,7 +4147,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.constPattern({
 				$type: TSKindId.Block,
-				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				statements: [],
 				trailingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
