@@ -241,7 +241,7 @@ declare module Foo {
         (identifier)
         (identifier))
       (module_block
-        (export_statement_default_declaration
+        (exported_declaration_plain
           (variable_declaration
             (variable_declarator_plain
               (identifier)))))))
@@ -374,10 +374,9 @@ export type * from './x.ts';
 ---
 
 (program
-  (export_statement_default_from
-    (export_statement_default_from_all
-      (string_single
-        (string_fragment)))))
+  (export_declaration_all
+    (string_single
+      (string_fragment))))
 
 =============================
 Type-only namespace re-export
@@ -388,12 +387,11 @@ export type * as ns from './y.ts';
 ---
 
 (program
-  (export_statement_default_from
-    (export_statement_default_from_namespace
-      (namespace_export
-        (identifier))
-      (string_single
-        (string_fragment)))))
+  (export_declaration_namespace
+    (namespace_export
+      (identifier))
+    (string_single
+      (string_fragment))))
 
 =====================================
 Type-only export clause with a source
@@ -404,14 +402,13 @@ export type { A } from './z.ts';
 ---
 
 (program
-  (export_statement_default_from
-    (export_statement_default_from_named
-      (export_clause
-        (export_specifiers
-          (export_specifier
-            (identifier))))
-      (string_single
-        (string_fragment)))))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier))))
+    (string_single
+      (string_fragment))))
 
 =============================================================
 Unions and intersections, with and without a leading operator
@@ -551,9 +548,9 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_name
+            (import_specifier
               (identifier))
-            (import_specifier_name
+            (import_specifier
               (identifier)))))
       (string_double
         (string_fragment))))
@@ -562,9 +559,9 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_name
+            (import_specifier
               (identifier))
-            (import_specifier_name
+            (import_specifier
               (identifier)))))
       (string_double
         (string_fragment))))
@@ -573,7 +570,7 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_renamed
+            (import_specifier
               (identifier)
               (identifier)))))
       (string_double
@@ -586,9 +583,9 @@ import type, {addUser, type User} from './User.js';
           (import_clause_group
             (named_imports
               (import_specifiers
-                (import_specifier_name
+                (import_specifier
                   (identifier))
-                (import_specifier_name
+                (import_specifier
                   (identifier)))))))
       (string_single
         (string_fragment))))
@@ -607,7 +604,7 @@ import type, {addUser, type User} from './User.js';
           (import_clause_group
             (named_imports
               (import_specifiers
-                (import_specifier_name
+                (import_specifier
                   (identifier)))))))
       (string_single
         (string_fragment))))
@@ -616,7 +613,7 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_name
+            (import_specifier
               (identifier)))))
       (string_single
         (string_fragment))))
@@ -625,7 +622,7 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_renamed
+            (import_specifier
               (identifier)
               (identifier)))))
       (string_single
@@ -635,7 +632,7 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_renamed
+            (import_specifier
               (identifier)
               (identifier)))))
       (string_single
@@ -645,9 +642,9 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_name
+            (import_specifier
               (identifier))
-            (import_specifier_name
+            (import_specifier
               (identifier)))))
       (string_single
         (string_fragment))))
@@ -656,9 +653,9 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_name
+            (import_specifier
               (identifier))
-            (import_specifier_name
+            (import_specifier
               (identifier)))))
       (string_single
         (string_fragment))))
@@ -670,9 +667,9 @@ import type, {addUser, type User} from './User.js';
           (import_clause_group
             (named_imports
               (import_specifiers
-                (import_specifier_name
+                (import_specifier
                   (identifier))
-                (import_specifier_name
+                (import_specifier
                   (identifier)))))))
       (string_single
         (string_fragment)))))
@@ -895,12 +892,12 @@ import type z = require("m");
 --------------------------------------------------------------------------------
 
 (program
-  (export_statement_default_declaration
+  (exported_declaration_plain
     (import_alias_external_module_reference
       (identifier)
       (string_double
         (string_fragment))))
-  (export_statement_default_declaration
+  (exported_declaration_plain
     (import_alias_external_module_reference
       (identifier)
       (string_double
@@ -963,7 +960,7 @@ export interface Foo {
 --------------------------------------------------------------------------------
 
 (program
-  (export_statement_default_declaration
+  (exported_declaration_plain
     (interface_declaration
       (identifier)
       (interface_body
@@ -1251,7 +1248,7 @@ x = y as bigint < 1;
   (internal_module
     (identifier)
     (statement_block
-      (export_statement_default_declaration
+      (exported_declaration_plain
         (type_alias_declaration
           (identifier)
           (literal_type
@@ -1297,57 +1294,52 @@ import type = N.x;
 --------------------------------------------------------------------------------
 
 (program
-  (export_statement_default_from
-    (export_statement_default_from_named
-      (export_clause
-        (export_specifiers
-          (export_specifier
-            (identifier))))
-      (string_double
-        (string_fragment))))
-  (export_statement_default_from
-    (export_statement_default_from_named
-      (export_clause
-        (export_specifiers
-          (export_specifier
-            (identifier)
-            (identifier))))
-      (string_double
-        (string_fragment))))
-  (export_statement_default_from
-    (export_statement_default_from_named
-      (export_clause
-        (export_specifiers
-          (export_specifier
-            (identifier)
-            (identifier))))
-      (string_double
-        (string_fragment))))
-  (export_statement_default_from
-    (export_statement_default_from_named
-      (export_clause
-        (export_specifiers
-          (export_specifier
-            (identifier)
-            (identifier))))
-      (string_double
-        (string_fragment))))
-  (export_statement_default_from
-    (export_statement_default_from_named
-      (export_clause
-        (export_specifiers
-          (export_specifier
-            (identifier))
-          (export_specifier
-            (identifier))))
-      (string_double
-        (string_fragment))))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier))))
+    (string_double
+      (string_fragment)))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier)
+          (identifier))))
+    (string_double
+      (string_fragment)))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier)
+          (identifier))))
+    (string_double
+      (string_fragment)))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier)
+          (identifier))))
+    (string_double
+      (string_fragment)))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier))
+        (reexport_specifier
+          (identifier))))
+    (string_double
+      (string_fragment)))
   (import_statement
     (import_statement_clause
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_name
+            (import_specifier
               (identifier)))))
       (string_double
         (string_fragment))))
@@ -1356,7 +1348,7 @@ import type = N.x;
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_renamed
+            (import_specifier
               (identifier)
               (identifier)))))
       (string_double
@@ -1513,12 +1505,11 @@ declare global { let x: number; }
               (identifier)
               (interface_body))
             (automatic_semicolon)))
-        (export_statement_default_from
-          (export_statement_default_from_named
-            (export_clause
-              (export_specifiers
-                (export_specifier
-                  (identifier))))))
+        (export_declaration_named
+          (export_clause
+            (export_specifiers
+              (export_specifier
+                (identifier)))))
         (automatic_semicolon))))
   (ambient_declaration
     (module
@@ -2248,6 +2239,8 @@ function f() {
         (template_string
           (string_fragment)))
       (return_statement
+        (automatic_semicolon))
+      (expression_statement
         (regex
           (regex_pattern)))
       (automatic_semicolon))
@@ -2277,23 +2270,20 @@ class A {
 --------------------------------------------------------------------------------
 
 (program
-  (export_statement_default_declaration
+  (exported_declaration_plain
     (function_declaration
       (identifier)
       (formal_parameters)
       (statement_block
         (automatic_semicolon))
       (automatic_semicolon)))
-  (export_statement_default_from
-    (export_statement_default_from_named
-      (export_clause
-        (export_specifiers
-          (export_specifier
-            (identifier))))))
-  (export_statement_default_declaration
-    (export_statement_default_declaration_default
-      (export_statement_default_declaration_default_value
-        (number_decimal))))
+  (export_declaration_named
+    (export_clause
+      (export_specifiers
+        (export_specifier
+          (identifier)))))
+  (export_assignment_default
+    (number_decimal))
   (expression_statement
     (assignment_expression
       (lhs_expression

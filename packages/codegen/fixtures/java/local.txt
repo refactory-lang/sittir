@@ -273,73 +273,73 @@ x = '\\' + 'a';
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_plain)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_plain)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_unicode_fixed)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_unicode_fixed)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_unicode_fixed)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_octal)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_octal)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_plain)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
       (binary_expression
-        (character_literal)
-        (character_literal)))))
+        (character_literal_escaped_simple)
+        (character_literal_plain)))))
 
 ================================================================================
 String literals and their escapes
@@ -945,7 +945,7 @@ public class Switches {
               (identifier))
             (switch_statement_block
               (switch_block_statement_group
-                (case_label
+                (case_label_pattern
                   (pattern
                     (type_pattern
                       (identifier)
@@ -957,7 +957,7 @@ public class Switches {
               (identifier))
             (switch_statement_block
               (switch_statement_rule
-                (case_label
+                (case_label_pattern
                   (pattern
                     (record_pattern
                       (identifier)
@@ -998,7 +998,7 @@ public class Switches {
                 (identifier))
               (switch_expression_block
                 (switch_expression_rule
-                  (case_label
+                  (case_label_pattern
                     (pattern
                       (type_pattern
                         (identifier)
@@ -1042,7 +1042,7 @@ class C {
               (identifier))
             (switch_statement_block
               (switch_block_statement_group
-                (case_label
+                (case_label_pattern
                   (pattern
                     (type_pattern
                       (identifier)
@@ -1060,7 +1060,7 @@ class C {
                     (identifier)
                     (argument_list))))
               (switch_block_statement_group
-                (case_label
+                (case_label_constant
                   (null_literal)
                   (default_case_label)))))
           (return_statement
@@ -1069,7 +1069,7 @@ class C {
                 (identifier))
               (switch_expression_block
                 (switch_expression_rule
-                  (case_label
+                  (case_label_pattern
                     (pattern
                       (record_pattern
                         (identifier)
@@ -1087,7 +1087,7 @@ class C {
                               (identifier)))))))
                   (identifier))
                 (switch_expression_rule
-                  (case_label
+                  (case_label_constant
                     (null_literal)
                     (default_case_label))
                   (decimal_integer_literal))))))))))
