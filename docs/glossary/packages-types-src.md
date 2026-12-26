@@ -140,6 +140,10 @@ The optional `hydrate` hook reuses the grammar's `hydrateChild` for a shallow ch
 
 The language's draft builders (`factories/draft.ts`), loaded with every engine so that a synchronous callback can build through them.
 
+### `packages/types/src/engine-api.ts::LanguageHooks::resolveSlot`
+
+The generated `resolveSlot` of the default builders' module (`factories/coerce.ts`). The default builders are in that module, so loading it for an engine that has them adds no module, and an engine with the strict or the portable builders never loads it.
+
 ### `packages/types/src/engine-api.ts::NativeLanguageEngine`
 
 One native engine instance: renders a node lazily, resolving the call's render options over the ones it was created with; applies edits to source text; parses and reads a source; reports whether a tree handle belongs to it; and releases its native state on `dispose`.
@@ -3766,7 +3770,7 @@ One value a draft gives, by what the accessor gives: a part for a node, and for 
 
 ### `packages/types/src/draft-surface.ts::DraftArray`
 
-A list of a draft. It is JavaScript's own array type with the methods that add items widened to what a builder takes for an item, since an array gives parts and takes nodes and constructions as well. `Given` carries what else the list's builder takes for an item, such as what a wrapper holds.
+A list of a draft. It is JavaScript's own array type with the methods that add items widened to what a builder takes for an item, since an array gives parts and takes nodes and constructions as well. `Given` carries what one item of the config's array may be, such as a text or what a wrapper holds.
 
 ### `packages/types/src/draft-surface.ts::DraftArray::push`
 
@@ -3790,7 +3794,7 @@ What a draft's property gives: what the accessor gives, or the slot's input wher
 
 ### `packages/types/src/draft-surface.ts::DraftWrite`
 
-What a draft's property takes: the setter's input and what the property gives, with a construction or a part wherever a node goes, an array for a list, a string for a name that is a word (`$text`), and `undefined` for a slot that may be empty.
+What a draft's property takes: what the default builder's config takes for the slot (`LooseConfig` in the grammar's namespace map, `$kinds`), with a construction or a part wherever a node goes, and `undefined` for a slot that may be empty. A list also takes an array of its items whose length the compiler can't see, such as the result of a `filter`; the config's own type refuses that where the list must hold an item, and the draft checks it when the node is made. A property no config names, such as an option of a list, takes what it gives.
 
 ### `packages/types/src/draft-surface.ts::DraftTrivia`
 

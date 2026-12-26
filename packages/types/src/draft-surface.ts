@@ -1,7 +1,7 @@
 import type { ArgsOf } from './index.ts';
 import type { GrammarTriviaEntry, TriviaItem } from './core-types.ts';
 import type { Admit, NodeMarker, Seat } from './node-surface.ts';
-import type { ClearedBy, FlatHint, FlatKeyNames, FlatOf, IntersectionOf, IsBroadNumber, ListSlotHint, ListSlotsOf, ListViewHint, SlotHintsOf, SlotInput, SlotOptional, SlotRest } from './slot-hints.ts';
+import type { ClearedBy, FlatHint, FlatKeyNames, FlatOf, IntersectionOf, IsBroadNumber, ListViewHint, SlotHintsOf, SlotInput, SlotOptional, SlotRest } from './slot-hints.ts';
 
 declare const DraftMember: unique symbol;
 declare const DraftUnitMember: unique symbol;
@@ -22,8 +22,8 @@ type DraftNodeOf<R> = R extends { readonly $type: infer Kind extends number } ? 
 type WithDrafts<V> = V extends NodeMarker
 	? V | DraftNodeOf<V>
 	: V extends number
-		? IsBroadNumber<V> extends true
-			? V | DraftUnit<number>
+		? 0.5 extends V
+			? V | (IsBroadNumber<V> extends true ? DraftUnit<number> : never)
 			: V | DraftNode<V>
 		: V extends readonly unknown[]
 			? { [I in keyof V]: WithDrafts<V[I]> }
@@ -79,7 +79,11 @@ export interface DraftTrivia<Trivia = any> {
 type SlotsHint<N> = N extends { readonly __draftSlots__?: infer S } ? (unknown extends S ? never : NonNullable<S>) : never;
 type ListItem<N> = N extends { readonly __slotHints__?: { readonly $listView: ListViewHint<infer E, object> } } ? E : never;
 type SlotNames<N> = N extends { readonly __slotNames__?: infer Names } ? NonNullable<Names>[keyof NonNullable<Names>] : never;
-type TextSlot<N> = N extends { readonly __slotHints__?: { readonly $text: infer K } } ? K : never;
+type KindsOf<N> = SlotsHint<N> extends { readonly $kinds: infer Kinds } ? Kinds : {};
+type ConfigOfKind<N, Kinds> = N extends { readonly $type: infer Id extends keyof Kinds } ? (Kinds[Id] extends { readonly LooseConfig: infer Config } ? Config : never) : never;
+type ConfigAt<N, K, Kinds = KindsOf<N>> = ConfigOfKind<N, Kinds> extends infer Config ? (Config extends unknown ? (K extends keyof Config ? Exclude<Config[K], undefined> : never) : never) : never;
+type ItemsIn<V> = V extends { readonly $type: unknown } ? never : V extends readonly (infer E)[] ? E : never;
+type ListGiven<N> = ItemsIn<ConfigAt<N, keyof ConfigOfKind<N, KindsOf<N>>>>;
 type TriviaOf<N> = [SlotsHint<N>] extends [never] ? any : SlotsHint<N> extends { readonly $trivia: infer Trivia } ? Trivia : any;
 
 interface DraftView<N> {
@@ -105,7 +109,7 @@ type DraftOfKind<N> = N extends number
 	: N extends { readonly $type: infer Kind extends number }
 		? [ListItem<N>] extends [never]
 			? DraftKind<Kind> & DraftSlotsOf<N>
-			: DraftKind<Kind> & DraftSlotsOf<N> & DraftArray<ListItem<N>>
+			: DraftKind<Kind> & DraftSlotsOf<N> & DraftArray<ListItem<N>, ListGiven<N>>
 		: never;
 
 /**
@@ -114,10 +118,12 @@ type DraftOfKind<N> = N extends number
  * Each slot of the node is a property under the name of the node's accessor. Reading it gives the part or parts the slot
  * holds, assigning it replaces them, and assigning `undefined` clears a slot that may be empty. A repeated slot is an
  * array of its items ({@link DraftArray}). A leaf has its `text`; assigning another keeps the comments beside it, and a
- * text the leaf's kind can't have is refused. A property takes a node of the slot's kinds, a part of
- * the same draft or what the callback's `build` returns, and what the accessor gives where that is no node: a kind id, a
- * boolean or a text. A `name` that is an identifier takes its text. `$type` narrows a union of parts as it narrows a
- * union of nodes, and `$trivia` reads and sets the comments beside the part.
+ * text the leaf's kind can't have is refused. A property takes what the default builder's config takes for the slot: a node
+ * of the slot's kinds, a kind id, or a text, a number, a boolean, a config or an array the builder makes the slot's value
+ * from. Wherever a node goes, so does a part of the same draft or what the callback's `build` returns. What the config
+ * refuses is refused with the same message, and the slot keeps what it held. An engine with the strict builders takes in a
+ * draft what their configs take, and refuses a text for a node when it is assigned. `$type` narrows a union of parts as it
+ * narrows a union of nodes, and `$trivia` reads and sets the comments beside the part.
  *
  * A part belongs to the callback that got it: every read or write of it is refused once that callback has ended, and the
  * engine's own builders, `render` and `query` refuse it at all times. The guards of `is` answer about a part as about a
@@ -136,16 +142,16 @@ export type Draft<N> = DraftView<N> & DraftOfKind<N>;
 export type DraftItem<E> = [Extract<E, object>] extends [never] ? E : Draft<Extract<E, object | number>> | Exclude<E, object | number>;
 
 type ValueInput<V> = WithDrafts<Admit<V>>;
-type ItemInput<E, Given> = DraftItem<E> | ValueInput<E | Given>;
+type ItemInput<E, Given> = DraftItem<E> | ValueInput<E> | WithDrafts<Given>;
 
 /**
  * A list of a draft: an array of its items. The array methods work on it as on any array, and what they change is part of
- * the edit. Those that add an item take a node, a part or a draft node of the list's kinds. An item whose kind only
- * holds another beside decorations, such as an argument, is also given by what it holds. An array a method returns, such
- * as `filter`, changes nothing until it is assigned to the slot.
+ * the edit. Those that add an item take what one item of the array in the default builder's config may be, or a part or a
+ * draft node in a node's place. An array a method returns, such as `filter`, changes nothing until it is assigned to the
+ * slot.
  *
  * @typeParam E - the list's item type, as the node's accessor gives it.
- * @typeParam Given - the nodes the list takes besides, each placed as the content of an item.
+ * @typeParam Given - what the list's config takes as an item besides the items themselves.
  */
 export interface DraftArray<E, Given = never> extends Array<DraftItem<E>> {
 	push(...items: ItemInput<E, Given>[]): number;
@@ -158,8 +164,7 @@ export interface DraftArray<E, Given = never> extends Array<DraftItem<E>> {
 type Lists<V> = V extends readonly unknown[] ? V : never;
 type Singles<V> = V extends readonly unknown[] ? never : Extract<V, object | number>;
 type ItemOf<V> = V extends readonly (infer E)[] ? E : ListItem<V>;
-type RowItem<Hint> = Hint extends ListSlotHint<infer Row> ? (Row extends readonly unknown[] ? (number extends Row['length'] ? Extract<Row[number], NodeMarker | number> : never) : never) : never;
-type ItemGiven<N, K> = (K extends keyof SlotHintsOf<N> ? ItemOf<Lists<NonNullable<SlotInput<N, K>>>> : never) | (K extends keyof ListSlotsOf<N> ? RowItem<ListSlotsOf<N>[K]> : never);
+type ItemGiven<N, K, Kinds = KindsOf<N>> = ItemsIn<ConfigAt<N, K, Kinds>>;
 type SlotRead<N, K> = K extends keyof N
 	? N[K] extends () => infer R
 		? R
@@ -176,22 +181,22 @@ type Shown<R, Given> = [Lists<R>] extends [never]
 			? DraftArray<ItemOf<Lists<R>>, Given> | Draft<Singles<R>> | Exclude<R, object | number>
 			: Draft<Singles<R>> | Exclude<R, object | number>;
 
-type Taken<Input, R, Given> =
-	| ValueInput<Exclude<Input, readonly unknown[] | undefined> | ([Extract<R, object>] extends [never] ? never : Singles<R>)>
-	| ([Lists<R> | ListItem<R>] extends [never] ? never : readonly ItemInput<ItemOf<R>, Given>[]);
+type Taken<Config, R> =
+	| ([Config] extends [never] ? ValueInput<NonNullable<R>> : WithDrafts<Config>)
+	| ([Lists<R> | ListItem<R>] extends [never] ? never : readonly ItemInput<ItemOf<NonNullable<R>>, ItemsIn<Config>>[]);
 
 type Clearable<N, K extends keyof SlotHintsOf<N>> = [SlotOptional<N, K>, SlotRest<N, K>] extends [true, false] ? undefined : never;
 
-type FlatRead<F, K> = F extends FlatHint<string, infer G, infer Keys, infer Optional>
+type FlatRead<F, K, Kinds> = F extends FlatHint<string, infer G, infer Keys, infer Optional>
 	? K extends keyof Keys
-		? Shown<NonNullable<SlotRead<G, Keys[K]>>, ItemGiven<G, Keys[K]>> | (Optional extends true ? undefined : undefined extends SlotRead<G, Keys[K]> ? undefined : never)
+		? Shown<NonNullable<SlotRead<G, Keys[K]>>, ItemGiven<G, Keys[K], Kinds>> | (Optional extends true ? undefined : undefined extends SlotRead<G, Keys[K]> ? undefined : never)
 		: never
 	: never;
 
-type FlatWrite<F, K> = F extends FlatHint<string, infer G, infer Keys, infer Optional>
+type FlatWrite<F, K, Kinds> = F extends FlatHint<string, infer G, infer Keys, infer Optional>
 	? K extends keyof Keys
 		? Keys[K] extends keyof SlotHintsOf<G>
-			? Taken<SlotInput<G, Keys[K]>, NonNullable<SlotRead<G, Keys[K]>>, ItemGiven<G, Keys[K]>> | (Optional extends true ? undefined : Clearable<G, Keys[K]>)
+			? Taken<ConfigAt<G, Keys[K], Kinds>, SlotRead<G, Keys[K]>> | (Optional extends true ? undefined : Clearable<G, Keys[K]>)
 			: never
 		: never
 	: never;
@@ -209,7 +214,7 @@ type IsRequiredList<N, K> = K extends keyof SlotHintsOf<N>
  * @typeParam K - the slot's accessor name.
  */
 export type DraftRead<N, K> = K extends FlatKeyNames<N>
-	? FlatRead<FlatOf<N>, K>
+	? FlatRead<FlatOf<N>, K, KindsOf<N>>
 	: IsRequiredList<N, K> extends true
 		? Shown<NonNullable<SlotRead<N, K>>, ItemGiven<N, K>>
 		: Shown<SlotRead<N, K>, ItemGiven<N, K>>;
@@ -221,10 +226,10 @@ export type DraftRead<N, K> = K extends FlatKeyNames<N>
  * @typeParam K - the slot's accessor name.
  */
 export type DraftWrite<N, K> = K extends FlatKeyNames<N>
-	? FlatWrite<FlatOf<N>, K>
+	? FlatWrite<FlatOf<N>, K, KindsOf<N>>
 	: K extends keyof SlotHintsOf<N>
-		? Taken<SlotInput<N, K>, NonNullable<SlotRead<N, K>>, ItemGiven<N, K>> | (K extends TextSlot<N> ? string : never) | Clearable<N, K>
-		: Taken<SlotRead<N, K>, NonNullable<SlotRead<N, K>>, never> | Extract<SlotRead<N, K>, undefined>;
+		? Taken<ConfigAt<N, K>, SlotRead<N, K>> | Clearable<N, K>
+		: Taken<ConfigAt<N, K>, SlotRead<N, K>> | Extract<SlotRead<N, K>, undefined>;
 
 type Ignored = void | undefined | null | string | number | bigint | boolean | symbol | (object & { readonly then?: never });
 

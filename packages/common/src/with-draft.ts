@@ -4,7 +4,7 @@ import { BLANK_KIND_ID } from './blank-arm.ts';
 import { arenaRefOf } from './built-ref.ts';
 import { Delimiter } from './delimiter.ts';
 import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
-import type { DraftKind, DraftProperty, DraftStep, DraftSteps } from './draft-kinds.ts';
+import type { DraftFunctions, DraftStep } from './draft-kinds.ts';
 import { draftArray, DraftList, isKeptRun, ListChange, UNREAD, type DraftPlace, type ListPiece } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
@@ -25,7 +25,6 @@ import { isNode, isNodeValue, rebuilt, setSides, setSlots, sideRead, unitSideRea
 import { checkFilled } from './verify-structure.ts';
 
 type Slots = Readonly<Record<string, unknown>>;
-type Builder = (...args: never[]) => unknown;
 type DraftBase = { readonly form: 'node'; readonly stored: StoredNode; readonly given?: number | undefined } | { readonly form: 'unit'; readonly site: UnitSite | undefined } | DraftData;
 type HolderBase = Extract<DraftBase, { readonly form: 'node' | 'options' }>;
 
@@ -58,8 +57,13 @@ interface DraftSite {
 	readonly slot: string;
 }
 
+interface DraftPath {
+	readonly sites: readonly [DraftSite, ...DraftSite[]];
+	readonly rest: DraftStep | undefined;
+}
+
 interface ListSite extends DraftSite {
-	readonly each: DraftSteps | undefined;
+	readonly each: number | undefined;
 	readonly wrapper: ListViewWrapper | undefined;
 }
 
@@ -197,6 +201,8 @@ const absent = (value: unknown): value is undefined | null => value === undefine
 
 const givenOf = (base: DraftBase): number | undefined => ('given' in base ? base.given : undefined);
 
+const holdsKey = (rows: readonly (readonly [key: string, ...rest: unknown[]])[], key: string): boolean => rows.some(([held]) => held === key);
+
 function refuseChanged(node: object, given: number | undefined): void {
 	refuseExpired(node);
 	if (given !== undefined && isChangedSince(node, given)) throw new TypeError(CHANGED);
@@ -209,6 +215,7 @@ export class DraftEdit implements PartEdit {
 	readonly #revokes: (() => void)[] = [];
 	readonly #token = new DraftToken(this);
 	readonly #session: DraftSession;
+	readonly #kinds: DraftFunctions;
 	readonly #arrays = new WeakMap<DraftList, unknown[]>();
 	readonly #givenSides = new WeakMap<readonly unknown[], number>();
 	readonly #root: DraftItem;
@@ -223,6 +230,7 @@ export class DraftEdit implements PartEdit {
 	constructor(handle: TreeEngineHandle, session: DraftSession, root: AnyUntypedNode | StoredNode, steps: readonly RouteStep[] = [], copies = false) {
 		this.#handle = handle;
 		this.#session = session;
+		this.#kinds = session.kinds;
 		this.#copies = copies ? new CopyTokens() : undefined;
 		this.#isExpired = copies && isExpiredView(root);
 		const stored = root instanceof StoredNode ? root : storedNodeOf(root);
@@ -308,7 +316,7 @@ export class DraftEdit implements PartEdit {
 			if (items === undefined) continue;
 			if (!Array.isArray(items)) throw new TypeError(`${this.#kindName(item.kind)}: a side takes an array of its entries`);
 			if (item.kind === ERROR_KIND_ID && item !== this.#root) throw new Error(ENTRY_HOLDS_NO_SIDES);
-			if (this.#session.triviaInterior(item.kind)) throw new TypeError(`trivia: ${this.#kindName(item.kind)} holds no comments: a comment and the nodes it is made of hold none`);
+			if (this.#kinds.triviaInterior(item.kind)) throw new TypeError(`trivia: ${this.#kindName(item.kind)} holds no comments: a comment and the nodes it is made of hold none`);
 			if (side === 'inner') refuseInnerSide(this.#handle.current.trivia, this.#kindName(item.kind));
 			const entries = Object.freeze([...(items as readonly unknown[])]);
 			this.#givenSides.set(entries, changeCount());
@@ -341,7 +349,7 @@ export class DraftEdit implements PartEdit {
 		if (isSide(step.key)) return this.#entryAt(holder, step.key, step.item);
 		const { kind } = holder;
 		const slot = this.#rows(kind).find(([, , , key]) => key === step.key)?.[0];
-		if (slot === undefined || this.#kindOf(kind) === undefined) throw new TypeError(`${this.#kindName(kind)} has no builder, so nothing it holds can be updated`);
+		if (slot === undefined || !this.#kinds.hasDraft(kind)) throw new TypeError(`${this.#kindName(kind)} has no builder, so nothing it holds can be updated`);
 		const held = this.#cell(holder, slot);
 		const reached = held instanceof DraftList ? held.at(Math.max(step.item, 0)) : held;
 		if (!(reached instanceof DraftItem)) throw new TypeError(`${this.#label(kind, slot)} holds no node to update`);
@@ -362,7 +370,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#isLeaf({ kind }: DraftItem): boolean {
-		return kind !== ERROR_KIND_ID && this.#rows(kind).length === 0 && this.#kindOf(kind) === undefined;
+		return kind !== ERROR_KIND_ID && this.#rows(kind).length === 0 && !this.#kinds.hasDraft(kind);
 	}
 
 	#sideOf(item: DraftItem, side: TriviaSideName): readonly unknown[] {
@@ -403,36 +411,27 @@ export class DraftEdit implements PartEdit {
 		return this.#handle.structure[kind];
 	}
 
-	#kindOf(kind: number): DraftKind | undefined {
-		return this.#session.kindOf(kind);
-	}
-
-	#property(kind: number, name: string): DraftProperty | undefined {
-		return this.#kindOf(kind)?.properties?.[name];
-	}
-
-	#settingKey(kind: number, name: string): string | undefined {
-		return this.#kindOf(kind)?.settings?.find(([option]) => option === name)?.[1];
-	}
-
 	#keyOf(kind: number, slot: string): string {
-		return this.#settingKey(kind, slot) ?? this.#row(kind, slot)[3];
+		return this.#kinds.settingKey(kind, slot) ?? this.#row(kind, slot)[3];
 	}
 
-	#many(kind: number, slot: string): boolean {
-		return this.#kindOf(kind)?.many?.includes(slot) === true;
+	#wrapping(kind: number, slot: string): DraftStep | undefined {
+		const wrapper = this.#kinds.wrapperAt(kind, slot);
+		return wrapper === undefined ? undefined : [wrapper, this.#kinds.contentSlot(wrapper)!];
 	}
 
-	#holdsText(kind: number, slot: string): boolean {
-		return this.#kindOf(kind)?.texts?.includes(slot) === true;
+	#step(kind: number, slot: string): DraftStep | undefined {
+		return this.#kinds.isRepeated(kind, slot) ? undefined : this.#wrapping(kind, slot);
 	}
 
 	#requires(kind: number, slot: string): boolean {
-		return this.#shape(kind)?.required?.some(([key]) => key === this.#keyOf(kind, slot)) === true;
+		const { required } = this.#shape(kind) ?? {};
+		return required !== undefined && holdsKey(required, this.#keyOf(kind, slot));
 	}
 
 	#requiresItems(kind: number, slot: string): boolean {
-		return this.#shape(kind)?.nonEmpty?.some(([key]) => key === this.#keyOf(kind, slot)) === true;
+		const { nonEmpty } = this.#shape(kind) ?? {};
+		return nonEmpty !== undefined && holdsKey(nonEmpty, this.#keyOf(kind, slot));
 	}
 
 	#takesHoles(kind: number, slot: string): boolean {
@@ -453,22 +452,25 @@ export class DraftEdit implements PartEdit {
 		return isNodeValue(value) ? value.$type : undefined;
 	}
 
-	#through(item: DraftItem, slot: string, [, next]: DraftStep): DraftItem | undefined {
+	#through(item: DraftItem, slot: string, next: string): DraftItem | undefined {
 		const held = this.#cell(item, slot);
 		if (!(held instanceof DraftItem) || !this.#rows(held.kind).some(([accessor]) => accessor === next)) return undefined;
 		held.hopped = true;
 		return held;
 	}
 
-	#path(item: DraftItem, name: string, steps: readonly DraftStep[] = this.#property(item.kind, name)?.via ?? []): readonly [DraftSite, ...DraftSite[]] {
-		const path: [DraftSite, ...DraftSite[]] = [{ item, slot: name }];
-		for (const step of steps) {
-			const { item: holder, slot } = path.at(-1)!;
-			const held = this.#through(holder, slot, step);
-			if (held === undefined) return path;
-			path.push({ item: held, slot: step[1] });
+	#path(item: DraftItem, name: string): DraftPath {
+		const sites: [DraftSite, ...DraftSite[]] = [{ item, slot: name }];
+		let rest = this.#step(item.kind, name);
+		while (rest !== undefined) {
+			const { item: holder, slot } = sites.at(-1)!;
+			const [kind, next] = rest;
+			const held = this.#through(holder, slot, next);
+			if (held === undefined) break;
+			sites.push({ item: held, slot: next });
+			rest = this.#step(kind, next);
 		}
-		return path;
+		return { sites, rest };
 	}
 
 	#opened(item: DraftItem, slot: string, kind: number): DraftItem {
@@ -485,18 +487,17 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#read(item: DraftItem, name: string): unknown {
-		const property = this.#property(item.kind, name);
-		if (property?.group !== undefined) {
-			const [step] = property.via;
-			const group = this.#through(item, property.group, step);
-			return group === undefined ? undefined : this.#read(group, step[1]);
+		const grouped = this.#kinds.groupAt(item.kind, name);
+		if (grouped !== undefined) {
+			const group = this.#through(item, grouped, name);
+			return group === undefined ? undefined : this.#read(group, name);
 		}
 		if (this.#onlyOpened(item.cells.get(name))) return undefined;
-		const path = this.#path(item, name);
-		const { item: holder, slot } = path.at(-1)!;
+		const { sites } = this.#path(item, name);
+		const { item: holder, slot } = sites.at(-1)!;
 		const held = this.#readable(holder, slot, this.#cell(holder, slot));
 		if (held !== undefined) return this.#exposed(held, holder !== item);
-		const list = path.length === 1 ? undefined : this.#listAt(item, name);
+		const list = sites.length === 1 ? undefined : this.#listAt(item, name);
 		return list === undefined ? undefined : this.#exposed(list, true);
 	}
 
@@ -507,39 +508,99 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#assign(item: DraftItem, name: string, value: unknown): void {
-		const property = this.#property(item.kind, name);
-		if (property?.group !== undefined) {
-			const [step] = property.via;
-			const group = this.#through(item, property.group, step);
-			if (group === undefined && value === undefined) return this.#put(item, property.group, undefined);
-			return this.#assign(group ?? this.#opened(item, property.group, step[0]), step[1], value);
+		const grouped = this.#kinds.groupAt(item.kind, name);
+		if (grouped !== undefined) {
+			const group = this.#through(item, grouped, name);
+			if (group === undefined && value === undefined) return this.#put(item, grouped, undefined);
+			return this.#assign(group ?? this.#opened(item, grouped, this.#kinds.wrapperAt(item.kind, name)!), name, value);
 		}
 		if (value === undefined) return this.#clear(item, name);
 		const known = this.#session.partOf(value);
 		if (Array.isArray(value) && (known === undefined || !this.#placesList(item.kind, name, known))) return this.#assignItems(item, name, value);
-		const placed = known ?? (typeof value === 'string' ? this.#textAt(item, name, value) : value);
-		const wrapper = this.#wrapperHolding(item, name, placed);
+		const given = known ?? value;
+		const wrapper = this.#wrapperHolding(item, name, given);
 		if (wrapper !== undefined) return this.#put(item, name, wrapper);
-		const kind = this.#kindOfValue(placed);
-		let [holder, slot] = [item, name];
-		for (const step of property?.via ?? []) {
-			if (step[0] === kind) break;
-			const held = this.#through(holder, slot, step);
+		const placed = this.#taken(item.kind, name, value, given);
+		if (placed === undefined) return this.#clear(item, name);
+		let kind = this.#kindOfValue(placed);
+		const made = placed !== given && !this.#givenAs(value, kind);
+		let [holder, slot, content]: [DraftItem, string, unknown] = [item, name, placed];
+		for (let step = this.#step(item.kind, name); step !== undefined; step = this.#step(step[0], step[1])) {
+			const [outer, inner] = step;
+			if (outer === kind) {
+				const slots = made ? this.#madeSlots(content) : undefined;
+				const held = slots === undefined || this.#kinds.isRepeated(outer, inner) ? undefined : this.#through(holder, slot, inner);
+				if (held === undefined) break;
+				[holder, slot, content] = [held, inner, slots![this.#keyOf(outer, inner)]];
+				kind = this.#kindOfValue(content);
+				continue;
+			}
+			const held = this.#through(holder, slot, inner);
 			if (held === undefined && !absent(this.#cell(holder, slot))) break;
-			[holder, slot] = [held ?? this.#opened(holder, slot, step[0]), step[1]];
+			[holder, slot] = [held ?? this.#opened(holder, slot, outer), inner];
 		}
-		if (this.#many(holder.kind, slot)) throw new TypeError(`${this.#label(item.kind, name)} is a list; assign an array`);
-		const own = this.#isOutside(placed) ? this.#cell(holder, slot) : undefined;
-		this.#put(holder, slot, this.#isOwn(own, placed) ? own : this.#admitted(holder, slot, placed));
+		if (this.#kinds.isRepeated(holder.kind, slot)) throw new TypeError(`${this.#label(item.kind, name)} is a list; assign an array`);
+		const own = this.#isOutside(content) ? this.#cell(holder, slot) : undefined;
+		this.#put(holder, slot, this.#isOwn(own, content) ? own : this.#admitted(holder, slot, content));
+	}
+
+	#taken(kind: number, slot: string, value: unknown, given: unknown): unknown {
+		const held = this.#kindOfValue(given);
+		if (held === undefined ? given instanceof DraftView || (value === null && this.#takesBlank(kind, slot)) : this.#holdsAlong(kind, slot, held)) return given;
+		return this.#converted(value, given, (input) => this.#session.resolved(kind, slot, input));
+	}
+
+	#takenItem(kind: number, slot: string, value: unknown, given: unknown): unknown {
+		const held = this.#kindOfValue(given);
+		if (held === undefined ? given instanceof DraftView : this.#holdsAlong(kind, slot, held)) return given;
+		return this.#converted(value, given, (input) => {
+			const items = this.#session.resolved(kind, slot, [input]);
+			if (!Array.isArray(items) || items.length !== 1) throw new TypeError(`${this.#label(kind, slot)} takes one item at a time, and this value makes ${Array.isArray(items) ? items.length : 'no list'}`);
+			return items[0] as unknown;
+		});
+	}
+
+	#converted(value: unknown, given: unknown, convert: (input: unknown) => unknown): unknown {
+		if (!isUnit(given)) {
+			const made = convert(value);
+			return this.#session.partOf(made) ?? made;
+		}
+		const made = convert(given.kind);
+		return made === given.kind ? given : made;
+	}
+
+	#holdsAlong(kind: number, slot: string, held: number): boolean {
+		if (this.#takes(kind, slot, held)) return true;
+		for (let step = this.#wrapping(kind, slot); step !== undefined; step = this.#step(step[0], step[1])) if (this.#takes(step[0], step[1], held)) return true;
+		return false;
+	}
+
+	#givenAs(value: unknown, kind: number | undefined): boolean {
+		if (typeof value !== 'object' || value === null || isNodeValue(value)) return false;
+		const tag = (value as { readonly $type?: unknown }).$type;
+		return tag === undefined || tag === kind;
+	}
+
+	#madeSlots(value: unknown): Slots | undefined {
+		const data = value instanceof DraftNode ? this.#session.dataOf(value) : undefined;
+		return data?.form === 'slots' ? data.slots : undefined;
+	}
+
+	#takesBlank(kind: number, slot: string): boolean {
+		return this.#kinds.settingKey(kind, slot) === undefined && this.#row(kind, slot)[5] === true;
 	}
 
 	#placesList(kind: number, name: string, list: DraftItem): boolean {
-		const sites = [[kind, name] as const, ...(this.#property(kind, name)?.via ?? [])];
-		return !this.#standsEmpty(list) && sites.some(([holder, slot]) => !this.#many(holder, slot) && this.#takes(holder, slot, list.kind));
+		if (this.#standsEmpty(list)) return false;
+		for (let site: DraftStep | undefined = [kind, name]; site !== undefined; site = this.#step(site[0], site[1])) if (!this.#kinds.isRepeated(site[0], site[1]) && this.#takes(site[0], site[1], list.kind)) return true;
+		return false;
 	}
 
 	#takes(kind: number, slot: string, held: number): boolean {
-		const kinds = this.#shape(kind)?.nodeOnly?.find(([key]) => key === this.#keyOf(kind, slot))?.[3];
+		const { nodeOnly } = this.#shape(kind) ?? {};
+		if (nodeOnly === undefined) return true;
+		const key = this.#keyOf(kind, slot);
+		const kinds = nodeOnly.find(([held]) => held === key)?.[3];
 		return kinds === undefined || kinds.some((candidate) => this.#handle.membership.isMember(candidate, held));
 	}
 
@@ -562,10 +623,10 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#wrapperHolding(item: DraftItem, name: string, value: unknown): DraftItem | undefined {
-		const [, outer, ...inner] = this.#path(item, name);
+		const [, outer, ...inner] = this.#path(item, name).sites;
 		if (outer === undefined) return undefined;
 		const { item: holder, slot } = inner.at(-1) ?? outer;
-		if (this.#many(holder.kind, slot)) return undefined;
+		if (this.#kinds.isRepeated(holder.kind, slot)) return undefined;
 		const held = this.#cell(holder, slot);
 		return isSameItem(held, value, this.#handle.arena) || isSameItem(this.#unchangedNode(held), value, this.#handle.arena) ? outer.item : undefined;
 	}
@@ -585,7 +646,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#clear(item: DraftItem, name: string): void {
-		const site = this.#path(item, name).find(({ item: holder, slot }) => !this.#many(holder.kind, slot) && !this.#requires(holder.kind, slot));
+		const site = this.#path(item, name).sites.find(({ item: holder, slot }) => !this.#kinds.isRepeated(holder.kind, slot) && !this.#requires(holder.kind, slot));
 		if (site === undefined) throw new TypeError(`${this.#label(item.kind, name)} is required, so it cannot be cleared`);
 		this.#put(site.item, site.slot, undefined);
 	}
@@ -593,8 +654,7 @@ export class DraftEdit implements PartEdit {
 	#put(item: DraftItem, slot: string, value: unknown): void {
 		this.#write(item, slot, value);
 		if (value !== undefined) return this.#clearCrossed(item, slot);
-		const branch = this.#kindOf(item.kind)?.branch;
-		if (branch?.required.includes(slot) === true) for (const other of branch.slots) this.#write(item, other, undefined);
+		this.#kinds.clearBranch(item.kind, slot, (other) => this.#write(item, other, undefined));
 	}
 
 	#write(item: DraftItem, slot: string, value: unknown): void {
@@ -604,42 +664,42 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#clearCrossed(item: DraftItem, slot: string): void {
-		for (const other of this.#kindOf(item.kind)?.crosses?.[slot] ?? []) {
+		this.#kinds.clearCrossed(item.kind, slot, (other) => {
 			const held = this.#cell(item, other);
-			if (held instanceof DraftList ? held.length > 0 : held !== undefined) {
-				if (held instanceof DraftList) held.assign([]);
-				else this.#write(item, other, undefined);
-			}
-		}
+			if (!(held instanceof DraftList)) {
+				if (held !== undefined) this.#write(item, other, undefined);
+			} else if (held.length > 0) held.assign([]);
+		});
 		if (item.opened !== undefined) this.#clearCrossed(item.opened.item, item.opened.slot);
 	}
 
 	#listAt(item: DraftItem, name: string, replacing = false): DraftItem | DraftList | undefined {
-		const steps = this.#property(item.kind, name)?.via ?? [];
-		const path = this.#path(item, name, steps);
-		const { item: holder, slot } = path.at(-1)!;
-		const held = this.#cell(holder, slot);
-		if (absent(held)) return this.#listOpened(holder, slot, steps.slice(path.length - 1));
+		const { sites, rest } = this.#path(item, name);
+		const site = sites.at(-1)!;
+		const held = this.#cell(site.item, site.slot);
+		if (absent(held)) return this.#listOpened(site, rest);
 		if (held instanceof DraftList || (held instanceof DraftItem && this.#showsItems(held.kind))) return held;
-		if (holder !== item && this.#property(holder.kind, slot)?.via !== undefined) return this.#listAt(holder, slot, replacing);
-		return replacing ? this.#listOpened(holder, slot) : undefined;
+		if (site.item !== item && this.#step(site.item.kind, site.slot) !== undefined) return this.#listAt(site.item, site.slot, replacing);
+		return replacing ? this.#listOpened(site) : undefined;
 	}
 
-	#listOpened(item: DraftItem, slot: string, steps: readonly DraftStep[] = []): DraftItem | DraftList | undefined {
-		const [kind, end] = steps.at(-1) ?? [item.kind, slot];
-		const list = this.#property(kind, end)?.list;
-		if (list === undefined ? !this.#many(kind, end) : !this.#showsItems(list)) return undefined;
-		const holder = steps.reduce<DraftSite>((site, step) => ({ item: this.#opened(site.item, site.slot, step[0]), slot: step[1] }), { item, slot });
-		return list === undefined ? (this.#cell(holder.item, holder.slot) as DraftList) : this.#opened(holder.item, holder.slot, list);
+	#listOpened(site: DraftSite, rest?: DraftStep): DraftItem | DraftList | undefined {
+		const steps: DraftStep[] = [];
+		for (let step = rest; step !== undefined; step = this.#step(step[0], step[1])) steps.push(step);
+		const [kind, end] = steps.at(-1) ?? [site.item.kind, site.slot];
+		const list = this.#kinds.listAt(kind, end);
+		if (list === undefined ? !this.#kinds.isRepeated(kind, end) : !this.#showsItems(list)) return undefined;
+		const { item, slot } = steps.reduce<DraftSite>((holder, [wrapper, inner]) => ({ item: this.#opened(holder.item, holder.slot, wrapper), slot: inner }), site);
+		return list === undefined ? (this.#cell(item, slot) as DraftList) : this.#opened(item, slot, list);
 	}
 
 	#showsItems(kind: number): boolean {
-		return this.#kindOf(kind)?.list !== undefined;
+		return this.#kinds.itemsSlot(kind) !== undefined;
 	}
 
 	#standsEmpty(item: DraftItem): boolean {
-		const { list } = this.#kindOf(item.kind) ?? {};
-		return list !== undefined && (this.#onlyOpened(item) || (this.#requiresItems(item.kind, list.items) && this.#itemsOf(item).length === 0));
+		const items = this.#kinds.itemsSlot(item.kind);
+		return items !== undefined && (this.#onlyOpened(item) || (this.#requiresItems(item.kind, items) && this.#itemsOf(item).length === 0));
 	}
 
 	#onlyOpened(held: unknown): boolean {
@@ -649,7 +709,7 @@ export class DraftEdit implements PartEdit {
 	#itemsOf(list: DraftItem | DraftList): DraftList {
 		if (list instanceof DraftList) return list;
 		list.hopped = true;
-		const { items } = this.#kindOf(list.kind)!.list!;
+		const items = this.#kinds.itemsSlot(list.kind)!;
 		const held = this.#listAt(list, items);
 		if (held === undefined) throw new Error(`${this.#label(list.kind, items)} is not a list`);
 		return this.#itemsOf(held);
@@ -659,7 +719,7 @@ export class DraftEdit implements PartEdit {
 		if (item.cells.has(slot)) return item.cells.get(slot);
 		const under = this.#under(item);
 		if (under !== undefined && !(slot in (item.base as DraftOptionsData).options)) return this.#cell(under, slot);
-		const value = this.#many(item.kind, slot) ? this.#list(item, slot) : this.#heldAt({ holder: item, slot, item: 0 }, this.#stored(item, slot));
+		const value = this.#kinds.isRepeated(item.kind, slot) ? this.#list(item, slot) : this.#heldAt({ holder: item, slot, item: 0 }, this.#stored(item, slot));
 		item.cells.set(slot, value);
 		return value;
 	}
@@ -668,7 +728,7 @@ export class DraftEdit implements PartEdit {
 		const { base, kind } = item;
 		if (base.form === 'leaf' || base.form === 'unit') return undefined;
 		if (base.form === 'options' && slot in base.options) return base.options[slot];
-		const setting = this.#settingKey(kind, slot);
+		const setting = this.#kinds.settingKey(kind, slot);
 		if (setting !== undefined) {
 			if (base.form === 'slots') return base.slots[setting];
 			const { node } = storedOf(base);
@@ -696,8 +756,8 @@ export class DraftEdit implements PartEdit {
 
 	#list(item: DraftItem, slot: string): DraftList {
 		const list: DraftList = new DraftList({ length: this.#storedLength(item, slot), read: (at) => this.#heldAt({ holder: item, slot, item: at }, this.#storedItem(item, slot, at)), changed: () => this.#listChanged(list) });
-		const { items, wrapper } = this.#kindOf(item.kind)?.list ?? {};
-		this.#sites.set(list, { item, slot, each: this.#property(item.kind, slot)?.each, wrapper: items === slot ? wrapper : undefined });
+		const { kind } = item;
+		this.#sites.set(list, { item, slot, each: this.#kinds.wrapperAt(kind, slot), wrapper: this.#kinds.itemsSlot(kind) === slot ? this.#kinds.itemWrapper(kind) : undefined });
 		return list;
 	}
 
@@ -707,12 +767,8 @@ export class DraftEdit implements PartEdit {
 		if (list.length > 0) this.#clearCrossed(item, slot);
 	}
 
-	#holdsUnits(kind: number, slot: string): boolean {
-		return this.#kindOf(kind)?.units?.includes(slot) === true;
-	}
-
 	#isUnitIn(kind: number, slot: string, value: unknown): value is number {
-		return typeof value === 'number' && this.#holdsUnits(kind, slot);
+		return typeof value === 'number' && this.#kinds.holdsUnits(kind, slot);
 	}
 
 	#heldAt(site: UnitSite, value: unknown): unknown {
@@ -763,21 +819,20 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#viewOf(item: DraftItem): object {
-		const kind = this.#kindOf(item.kind);
-		const plain = this.#plainView(item, kind);
+		const plain = this.#plainView(item);
 		const view = this.#showsItems(item.kind) ? this.#proxied(this.#itemsOf(item), plain) : plain;
 		this.#session.show(plain, item);
 		this.#session.show(view, item);
 		return view;
 	}
 
-	#plainView(item: DraftItem, kind: DraftKind | undefined): DraftView {
+	#plainView(item: DraftItem): DraftView {
 		const rows = this.#rows(item.kind);
 		if (rows.length === 0) return Object.preventExtensions(this.#isLeaf(item) && !isUnit(item) ? new DraftLeafView(this.#token) : new DraftView(this.#token));
 		const table = this.#handle.querySlots;
 		const classes = viewClasses.get(table) ?? new Map<number, new (token: DraftToken) => DraftView>();
 		viewClasses.set(table, classes);
-		const View = classes.get(item.kind) ?? viewClassOf(new Set([...rows.map(([accessor]) => accessor), ...Object.keys(kind?.properties ?? {}), ...(kind?.settings ?? []).map(([option]) => option)]));
+		const View = classes.get(item.kind) ?? viewClassOf(new Set([...rows.map(([accessor]) => accessor), ...this.#kinds.shownNames(item.kind)]));
 		classes.set(item.kind, View);
 		return Object.preventExtensions(new View(this.#token));
 	}
@@ -804,7 +859,7 @@ export class DraftEdit implements PartEdit {
 	#content(list: DraftList, item: unknown, listNode: boolean): unknown {
 		const { each, wrapper } = this.#sites.get(list)!;
 		if (!(item instanceof DraftItem)) return item;
-		if (each !== undefined) return item.kind === each[0][0] ? this.#contentOf(item, this.#path(item, each[0][1], each.slice(1)).at(-1)!) : item;
+		if (each !== undefined) return item.kind === each ? this.#contentOf(item, this.#path(item, this.#kinds.contentSlot(each)!).sites.at(-1)!) : item;
 		if (!listNode || wrapper === undefined || item.kind !== wrapper.kind || wrapper.decorations.some((decoration) => this.#decorated(item, decoration))) return item;
 		return this.#contentOf(item, { item, slot: wrapper.content });
 	}
@@ -827,28 +882,22 @@ export class DraftEdit implements PartEdit {
 			throw new TypeError(`${this.#label(item.kind, slot)} takes no absent item`);
 		}
 		const held = this.#session.partOf(value);
-		const steps = each ?? (wrapper === undefined ? undefined : ([[wrapper.kind, wrapper.content]] as const));
-		const outer = steps?.[0][0];
+		const outer = each ?? wrapper?.kind;
 		if (held?.envelope !== undefined && held.envelope.kind === outer) {
 			this.#placesHeld = true;
 			return held.envelope;
 		}
-		const admitted = this.#admitted(item, slot, held ?? value);
-		if (steps === undefined || this.#kindOfValue(admitted) === outer) return admitted;
-		return steps.reduceRight<unknown>((content, [kind, inner]) => {
-			if (this.#kindOfValue(content) === kind) return content;
-			const made = this.#new(kind);
-			this.#put(made, inner, this.#admitted(made, inner, content));
-			return made;
-		}, admitted);
+		const admitted = this.#admitted(item, slot, value instanceof DraftItem ? value : this.#takenItem(item.kind, slot, value, held ?? value));
+		return outer === undefined ? admitted : this.#wrappedIn([outer, wrapper?.content ?? this.#kinds.contentSlot(outer)!], admitted);
 	}
 
-	#textAt(item: DraftItem, name: string, text: string): unknown {
-		const [kind, slot] = this.#property(item.kind, name)?.via?.at(-1) ?? [item.kind, name];
-		if (this.#holdsText(kind, slot)) return text;
-		const build = name === 'name' ? this.#kindOf(item.kind)?.name : undefined;
-		if (build === undefined) throw new TypeError(`${this.#label(item.kind, name)} takes no text; pass what the callback's build returns`);
-		return this.#session.build(build as Builder, undefined, [text]);
+	#wrappedIn([kind, inner]: DraftStep, content: unknown): unknown {
+		if (this.#kindOfValue(content) === kind) return content;
+		const step = this.#step(kind, inner);
+		const held = step === undefined ? content : this.#wrappedIn(step, content);
+		const made = this.#new(kind);
+		this.#put(made, inner, this.#admitted(made, inner, held));
+		return made;
 	}
 
 	#admitted(holder: DraftItem, slot: string, value: unknown): unknown {
@@ -858,8 +907,8 @@ export class DraftEdit implements PartEdit {
 			this.#placesHeld = true;
 			return value instanceof DraftItem ? value : this.#held(value);
 		}
-		if (typeof value === 'string' && this.#holdsText(holder.kind, slot)) return value;
-		if (value === null && this.#settingKey(holder.kind, slot) === undefined && this.#row(holder.kind, slot)[5] === true) return value;
+		if (typeof value === 'string' && this.#kinds.holdsText(holder.kind, slot)) return value;
+		if (value === null && this.#takesBlank(holder.kind, slot)) return value;
 		if (value instanceof DraftView) throw new TypeError(`${this.#label(holder.kind, slot)} takes no part of another draft`);
 		if (!isNodeValue(value)) throw new TypeError(`${this.#label(holder.kind, slot)} takes a node of its kinds, not ${Array.isArray(value) ? 'a list' : value === null ? 'null' : typeof value}`);
 		admitEngines(this.#handle, holder.kind, slot, value);
@@ -937,8 +986,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#settleTrailing(item: DraftItem, changes: Map<string, unknown>): void {
-		const { list } = this.#kindOf(item.kind) ?? {};
-		if (list?.singleElementNeedsTrailing !== true || this.#cell(item, 'delimiter') !== Delimiter.None || (this.#cell(item, list.items) as DraftList).length !== 1) return;
+		if (!this.#kinds.loneTrails(item.kind) || this.#cell(item, 'delimiter') !== Delimiter.None || (this.#cell(item, this.#kinds.itemsSlot(item.kind)!) as DraftList).length !== 1) return;
 		if (item.written.has('delimiter')) throw new TypeError(`${this.#kindName(item.kind)}: one element always spells its trailing separator, so its delimiter is never None`);
 		changes.set('delimiter', undefined);
 	}
@@ -969,7 +1017,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#keepsRuns(item: DraftItem, slot: string, list: DraftList, copies: CopyTokens | undefined): boolean {
-		return list.length >= KEPT_RUNS_FROM && copies === undefined && item.base.form === 'node' && this.#handle.verifyStored === undefined && (!this.#holdsUnits(item.kind, slot) || !this.#placesUnitSides(item, slot, list, this.#storedUnits(item)));
+		return list.length >= KEPT_RUNS_FROM && copies === undefined && item.base.form === 'node' && this.#handle.verifyStored === undefined && (!this.#kinds.holdsUnits(item.kind, slot) || !this.#placesUnitSides(item, slot, list, this.#storedUnits(item)));
 	}
 
 	#listMade(item: DraftItem, slot: string, list: DraftList): ListChange {
@@ -1095,7 +1143,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#placeUnitSides(holder: DraftItem, made: unknown, parts: readonly string[], changes: ReadonlyMap<string, unknown>): void {
-		const slots = [...new Set([...parts, ...changes.keys()])].filter((slot) => this.#holdsUnits(holder.kind, slot));
+		const slots = [...new Set([...parts, ...changes.keys()])].filter((slot) => this.#kinds.holdsUnits(holder.kind, slot));
 		if (slots.length === 0) return;
 		const from = this.#storedHolder(holder);
 		const stored = this.#storedUnits(holder);
@@ -1155,7 +1203,7 @@ export class DraftEdit implements PartEdit {
 
 	#staged(kind: number, given: Slots): Slots {
 		const session = this.#session;
-		const staged = session.dataOf(session.build(this.#kindOf(kind)!.build as Builder, undefined, [given, {}]) as DraftNode);
+		const staged = session.dataOf(session.build(this.#kinds.fromSlots, undefined, [kind, given, {}]) as DraftNode);
 		if (staged.form !== 'slots') throw new Error(`${this.#kindName(kind)} stages no slots`);
 		return staged.slots;
 	}
@@ -1178,13 +1226,13 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#built(kind: number, slots: Slots): unknown {
-		return inEngine(this.#handle, () => this.#handle.settle(this.#kindOf(kind)!.build(slots, {})));
+		return inEngine(this.#handle, () => this.#handle.settle(this.#kinds.fromSlots(kind, slots, {})));
 	}
 
 	#rewritten(node: AnyUntypedNode, item: DraftItem, changes: ReadonlyMap<string, unknown>, copied: boolean): unknown {
 		const stored = changes.size === 0 ? changes : this.#restaged(node, item, changes);
 		const made = storageOf(this.#handle).rewriting(node, () => rebuilt(node, this.#handle, () => this.#store(item, node, stored)), copied);
-		if (changes.size > 0) this.#kindOf(item.kind)!.check?.(made as never, this.#handle);
+		if (changes.size > 0) this.#kinds.checkDraft(item.kind, made as never, this.#handle);
 		return made;
 	}
 
@@ -1192,10 +1240,15 @@ export class DraftEdit implements PartEdit {
 		const { kind } = item;
 		const keys = new Set(Array.from(changes.keys(), (slot) => this.#keyOf(kind, slot)));
 		refusePartOfOpaque(node, (key) => keys.has(key));
-		const { texts = [], counts = [], branch } = this.#kindOf(kind)!;
-		const joined = branch?.slots.some((slot) => changes.has(slot)) === true ? branch.slots : [];
-		const unchanged = [...texts, ...counts, ...joined].filter((slot) => !changes.has(slot));
-		const given = [...unchanged.map((slot) => [slot, this.#made(this.#cell(item, slot))] as const), ...changes];
+		const branch = this.#kinds.branchSlots(kind);
+		const joined = branch.some((slot) => changes.has(slot)) ? branch : [];
+		const given: (readonly [slot: string, value: unknown])[] = [];
+		const again = (slot: string): void => {
+			if (!changes.has(slot)) given.push([slot, this.#made(this.#cell(item, slot))]);
+		};
+		this.#kinds.restaged(kind, again);
+		joined.forEach(again);
+		given.push(...changes);
 		const stored = this.#storedChanges(kind, given, new Set([...changes.keys(), ...joined]));
 		this.#refuseUnfilled(item, this.#keyed(kind, stored));
 		return stored;
@@ -1203,7 +1256,7 @@ export class DraftEdit implements PartEdit {
 
 	#storedChanges(kind: number, given: readonly (readonly [slot: string, value: unknown])[], slots: ReadonlySet<string>): Map<string, unknown> {
 		const runs = new Map(given.filter((entry): entry is readonly [string, ListChange] => entry[1] instanceof ListChange));
-		const sparse = runs.size > 0 && given.every(([slot]) => this.#settingKey(kind, slot) === undefined) ? this.#stagedValues(kind, given, runs, slots) : undefined;
+		const sparse = runs.size > 0 && given.every(([slot]) => this.#kinds.settingKey(kind, slot) === undefined) ? this.#stagedValues(kind, given, runs, slots) : undefined;
 		if (sparse !== undefined) return sparse;
 		const staged = this.#staged(kind, this.#keyed(kind, given.map(([slot, value]) => [slot, value instanceof ListChange ? value.items() : value] as const)));
 		return new Map(Array.from(slots, (slot) => [slot, this.#settledSlot(staged[this.#keyOf(kind, slot)])] as const));
@@ -1230,12 +1283,12 @@ export class DraftEdit implements PartEdit {
 		if (row.arms === undefined) return;
 		const unread = this.#rows(item.kind).filter(([, , , key]) => !(key in stored) && row.arms!.some(([holds]) => holds.some(([held]) => held === key)));
 		const lengths = Object.entries(stored).map(([key, value]) => [key, value instanceof ListChange ? value.length : value] as const);
-		checkArms({ ...Object.fromEntries(unread.map(([slot, , , key]) => [key, this.#many(item.kind, slot) ? this.#storedLength(item, slot) : this.#stored(item, slot)])), ...Object.fromEntries(lengths) }, row);
+		checkArms({ ...Object.fromEntries(unread.map(([slot, , , key]) => [key, this.#kinds.isRepeated(item.kind, slot) ? this.#storedLength(item, slot) : this.#stored(item, slot)])), ...Object.fromEntries(lengths) }, row);
 	}
 
 	#storedSlots(item: DraftItem): Slots {
 		const items = (slot: string): unknown[] => Array.from({ length: this.#storedLength(item, slot) }, (_, at) => this.#settled(this.#storedItem(item, slot, at)));
-		return Object.fromEntries(this.#rows(item.kind).map(([slot, , , key]) => [key, this.#many(item.kind, slot) ? items(slot) : this.#settled(this.#stored(item, slot))]));
+		return Object.fromEntries(this.#rows(item.kind).map(([slot, , , key]) => [key, this.#kinds.isRepeated(item.kind, slot) ? items(slot) : this.#settled(this.#stored(item, slot))]));
 	}
 
 	#store(item: DraftItem, node: AnyUntypedNode, stored: ReadonlyMap<string, unknown>): object {
@@ -1244,7 +1297,7 @@ export class DraftEdit implements PartEdit {
 		const settings: Record<string, unknown> = {};
 		const changes: SlotChange[] = [];
 		for (const [accessor, value] of stored) {
-			if (this.#settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], key: this.#keyOf(kind, accessor), value });
+			if (this.#kinds.settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], key: this.#keyOf(kind, accessor), value });
 			else settings[accessor] = value;
 		}
 		changes.sort((one, other) => one.at - other.at);

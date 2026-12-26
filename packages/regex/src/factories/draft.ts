@@ -3,8 +3,9 @@
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, TwoOrMoreArgs, NumberBeside } from '@sittir/types';
+import type { EngineHandle } from '@sittir/common/utils';
 import { restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, type DraftKinds } from '@sittir/common/utils';
+import { stageLeaf, stageNode, type ListViewWrapper } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -379,114 +380,230 @@ export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePro
 	) as unknown as LeafLiteral<T.UnicodePropertyName.Bound['$type']>;
 }
 
-export const draftKinds: DraftKinds = {
-	[TSKindId.Pattern]: { build: (slots) => R.buildPattern(slots._content as never) },
-	[TSKindId.Alternation]: {
-		build: (slots) => R.buildAlternation(...((slots._terms ?? []) as unknown as Parameters<typeof R.buildAlternation>)),
-		many: ['terms']
-	},
-	[TSKindId.Term]: {
-		build: (slots) => R.buildTerm(...((slots._term_group ?? []) as unknown as Parameters<typeof R.buildTerm>)),
-		many: ['termGroups']
-	},
-	[TSKindId.LookaroundAssertion]: { build: (slots) => R.buildLookaroundAssertion(slots._content as never) },
-	[TSKindId.LookaheadAssertion]: {
-		build: (slots) => R.buildLookaheadAssertion({ operator: slots._operator, pattern: slots._pattern } as never),
-		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
-	},
-	[TSKindId.LookbehindAssertion]: {
-		build: (slots) => R.buildLookbehindAssertion({ operator: slots._operator, pattern: slots._pattern } as never),
-		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
-	},
-	[TSKindId.CharacterClass]: {
-		build: (slots) =>
-			R.buildCharacterClass({
+export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>, _options: object): unknown {
+	switch (kind) {
+		case 51 /* Pattern */:
+			return R.buildPattern(slots._content as never);
+		case 52 /* Alternation */:
+			return R.buildAlternation(...((slots._terms ?? []) as unknown as Parameters<typeof R.buildAlternation>));
+		case 53 /* Term */:
+			return R.buildTerm(...((slots._term_group ?? []) as unknown as Parameters<typeof R.buildTerm>));
+		case 55 /* LookaroundAssertion */:
+			return R.buildLookaroundAssertion(slots._content as never);
+		case 56 /* LookaheadAssertion */:
+			return R.buildLookaheadAssertion({ operator: slots._operator, pattern: slots._pattern } as never);
+		case 57 /* LookbehindAssertion */:
+			return R.buildLookbehindAssertion({ operator: slots._operator, pattern: slots._pattern } as never);
+		case 58 /* CharacterClass */:
+			return R.buildCharacterClass({
 				negation: slots._negation,
 				leading: slots._leading,
 				classAtoms: slots._class_atoms,
 				trailing: slots._trailing
-			} as never),
-		many: ['classAtoms']
-	},
-	[TSKindId.PosixCharacterClass]: { build: (slots) => R.buildPosixCharacterClass(slots._posix_class_name as never) },
-	[TSKindId.ClassRange]: {
-		build: (slots) => R.buildClassRange({ start: slots._start, end: slots._end } as never),
-		units: ['start', 'end']
-	},
-	[TSKindId.AnonymousCapturingGroup]: {
-		build: (slots) => R.buildAnonymousCapturingGroup(slots._pattern as never),
-		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
-	},
-	[TSKindId.NamedCapturingGroup]: {
-		build: (slots) =>
-			R.buildNamedCapturingGroup({
+			} as never);
+		case 59 /* PosixCharacterClass */:
+			return R.buildPosixCharacterClass(slots._posix_class_name as never);
+		case 61 /* ClassRange */:
+			return R.buildClassRange({ start: slots._start, end: slots._end } as never);
+		case 62 /* AnonymousCapturingGroup */:
+			return R.buildAnonymousCapturingGroup(slots._pattern as never);
+		case 63 /* NamedCapturingGroup */:
+			return R.buildNamedCapturingGroup({
 				operator: slots._operator,
 				groupName: slots._group_name,
 				pattern: slots._pattern
-			} as never),
-		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
-	},
-	[TSKindId.NonCapturingGroup]: {
-		build: (slots) => R.buildNonCapturingGroup(slots._pattern as never),
-		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
-	},
-	[TSKindId.ZeroOrMore]: { build: (slots) => R.buildZeroOrMore({ lazy: slots._lazy } as never) },
-	[TSKindId.OneOrMore]: { build: (slots) => R.buildOneOrMore({ lazy: slots._lazy } as never) },
-	[TSKindId.Optional]: { build: (slots) => R.buildOptional({ lazy: slots._lazy } as never) },
-	[TSKindId.CountQuantifier]: {
-		build: (slots) => R.buildCountQuantifier({ content: slots._content, lazy: slots._lazy } as never)
-	},
-	[TSKindId.BackreferenceEscape]: { build: (slots) => R.buildBackreferenceEscape(slots._group_name as never) },
-	[TSKindId.NamedGroupBackreference]: { build: (slots) => R.buildNamedGroupBackreference(slots._group_name as never) },
-	[TSKindId.CharacterClassEscape]: { build: (slots) => R.buildCharacterClassEscape(slots._content as never) },
-	[TSKindId.UnicodePropertyValueExpression]: {
-		build: (slots) =>
-			R.buildUnicodePropertyValueExpression({
+			} as never);
+		case 64 /* NonCapturingGroup */:
+			return R.buildNonCapturingGroup(slots._pattern as never);
+		case 67 /* ZeroOrMore */:
+			return R.buildZeroOrMore({ lazy: slots._lazy } as never);
+		case 68 /* OneOrMore */:
+			return R.buildOneOrMore({ lazy: slots._lazy } as never);
+		case 69 /* Optional */:
+			return R.buildOptional({ lazy: slots._lazy } as never);
+		case 70 /* CountQuantifier */:
+			return R.buildCountQuantifier({ content: slots._content, lazy: slots._lazy } as never);
+		case 71 /* BackreferenceEscape */:
+			return R.buildBackreferenceEscape(slots._group_name as never);
+		case 72 /* NamedGroupBackreference */:
+			return R.buildNamedGroupBackreference(slots._group_name as never);
+		case 73 /* CharacterClassEscape */:
+			return R.buildCharacterClassEscape(slots._content as never);
+		case 75 /* UnicodePropertyValueExpression */:
+			return R.buildUnicodePropertyValueExpression({
 				unicodePropertyValueExpressionGroup: slots._unicode_property_value_expression_group,
 				unicodePropertyValue: slots._unicode_property_value
-			} as never)
-	},
-	[TSKindId.IdentityEscape]: { build: (slots) => R.buildIdentityEscape(slots._content as never), texts: ['content'] },
-	[TSKindId.TermGroup]: {
-		build: (slots) => R.buildTermGroup({ content: slots._content, quantifier: slots._quantifier } as never),
-		units: ['content']
-	},
-	[TSKindId.CountQuantifierGroup]: { build: (slots) => R.buildCountQuantifierGroup(slots._decimal_digits as never) },
-	[TSKindId.CountQuantifierArm]: {
-		build: (slots) =>
-			R.buildCountQuantifierArm({
+			} as never);
+		case 43 /* IdentityEscape */:
+			return R.buildIdentityEscape(slots._content as never);
+		case 78 /* TermGroup */:
+			return R.buildTermGroup({ content: slots._content, quantifier: slots._quantifier } as never);
+		case 79 /* CountQuantifierGroup */:
+			return R.buildCountQuantifierGroup(slots._decimal_digits as never);
+		case 80 /* CountQuantifierArm */:
+			return R.buildCountQuantifierArm({
 				decimalDigits: slots._decimal_digits,
 				countQuantifierGroup: slots._count_quantifier_group
-			} as never)
-	},
-	[TSKindId.CharacterClassEscapeArm]: {
-		build: (slots) =>
-			R.buildCharacterClassEscapeArm({
+			} as never);
+		case 81 /* CharacterClassEscapeArm */:
+			return R.buildCharacterClassEscapeArm({
 				characterClassEscapeText2: slots._character_class_escape_text2,
 				unicodePropertyValueExpression: slots._unicode_property_value_expression
-			} as never)
-	},
-	[TSKindId.UnicodePropertyValueExpressionGroup]: {
-		build: (slots) => R.buildUnicodePropertyValueExpressionGroup(slots._unicode_property_name as never)
-	},
-	[TSKindId.InlineFlagsGroupEnable]: {
-		build: (slots) => R.buildInlineFlagsGroupEnable({ enabled: slots._enabled, pattern: slots._pattern } as never),
-		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
-	},
-	[TSKindId.InlineFlagsGroupToggle]: {
-		build: (slots) =>
-			R.buildInlineFlagsGroupToggle({
+			} as never);
+		case 82 /* UnicodePropertyValueExpressionGroup */:
+			return R.buildUnicodePropertyValueExpressionGroup(slots._unicode_property_name as never);
+		case 84 /* InlineFlagsGroupEnable */:
+			return R.buildInlineFlagsGroupEnable({ enabled: slots._enabled, pattern: slots._pattern } as never);
+		case 85 /* InlineFlagsGroupToggle */:
+			return R.buildInlineFlagsGroupToggle({
 				enabled: slots._enabled,
 				disabled: slots._disabled,
 				pattern: slots._pattern
-			} as never),
-		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
-	},
-	[TSKindId.InlineFlagsGroupDisable]: {
-		build: (slots) => R.buildInlineFlagsGroupDisable({ disabled: slots._disabled, pattern: slots._pattern } as never),
-		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
+			} as never);
+		case 86 /* InlineFlagsGroupDisable */:
+			return R.buildInlineFlagsGroupDisable({ disabled: slots._disabled, pattern: slots._pattern } as never);
 	}
-};
+	return undefined;
+}
+
+export function hasDraft(kind: number): boolean {
+	switch (kind) {
+		case 51 /* Pattern */:
+		case 52 /* Alternation */:
+		case 53 /* Term */:
+		case 55 /* LookaroundAssertion */:
+		case 56 /* LookaheadAssertion */:
+		case 57 /* LookbehindAssertion */:
+		case 58 /* CharacterClass */:
+		case 59 /* PosixCharacterClass */:
+		case 61 /* ClassRange */:
+		case 62 /* AnonymousCapturingGroup */:
+		case 63 /* NamedCapturingGroup */:
+		case 64 /* NonCapturingGroup */:
+		case 67 /* ZeroOrMore */:
+		case 68 /* OneOrMore */:
+		case 69 /* Optional */:
+		case 70 /* CountQuantifier */:
+		case 71 /* BackreferenceEscape */:
+		case 72 /* NamedGroupBackreference */:
+		case 73 /* CharacterClassEscape */:
+		case 75 /* UnicodePropertyValueExpression */:
+		case 43 /* IdentityEscape */:
+		case 78 /* TermGroup */:
+		case 79 /* CountQuantifierGroup */:
+		case 80 /* CountQuantifierArm */:
+		case 81 /* CharacterClassEscapeArm */:
+		case 82 /* UnicodePropertyValueExpressionGroup */:
+		case 84 /* InlineFlagsGroupEnable */:
+		case 85 /* InlineFlagsGroupToggle */:
+		case 86 /* InlineFlagsGroupDisable */:
+			return true;
+	}
+	return false;
+}
+
+export function isRepeated(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 52 /* Alternation */:
+			return slot === 'terms';
+		case 53 /* Term */:
+			return slot === 'termGroups';
+		case 58 /* CharacterClass */:
+			return slot === 'classAtoms';
+	}
+	return false;
+}
+
+export function holdsUnits(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 61 /* ClassRange */:
+			return slot === 'start' || slot === 'end';
+		case 78 /* TermGroup */:
+			return slot === 'content';
+	}
+	return false;
+}
+
+export function holdsText(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 43 /* IdentityEscape */:
+			return slot === 'content';
+	}
+	return false;
+}
+
+export function restaged(kind: number, again: (slot: string) => void): void {
+	switch (kind) {
+		case 43 /* IdentityEscape */:
+			again('content');
+			return;
+	}
+}
+
+export function wrapperAt(kind: number, slot: string): number | undefined {
+	switch (kind) {
+		case 56 /* LookaheadAssertion */:
+		case 57 /* LookbehindAssertion */:
+		case 62 /* AnonymousCapturingGroup */:
+		case 63 /* NamedCapturingGroup */:
+		case 64 /* NonCapturingGroup */:
+		case 84 /* InlineFlagsGroupEnable */:
+		case 85 /* InlineFlagsGroupToggle */:
+		case 86 /* InlineFlagsGroupDisable */:
+			return slot === 'pattern' ? 51 /* Pattern */ : undefined;
+	}
+	return undefined;
+}
+
+export function groupAt(_kind: number, _slot: string): string | undefined {
+	return undefined;
+}
+
+export function listAt(_kind: number, _slot: string): number | undefined {
+	return undefined;
+}
+
+export function clearCrossed(_kind: number, _slot: string, _clear: (slot: string) => void): void {}
+
+export function clearBranch(_kind: number, _slot: string, _clear: (slot: string) => void): void {}
+
+export function branchSlots(_kind: number): readonly string[] {
+	return [];
+}
+
+export function settingKey(_kind: number, _slot: string): string | undefined {
+	return undefined;
+}
+
+export function itemsSlot(_kind: number): string | undefined {
+	return undefined;
+}
+
+export function itemWrapper(_kind: number): ListViewWrapper | undefined {
+	return undefined;
+}
+
+export function loneTrails(_kind: number): boolean {
+	return false;
+}
+
+export function shownNames(_kind: number): readonly string[] {
+	return [];
+}
+
+export function checkDraft(
+	_kind: number,
+	_node: Readonly<Record<string, () => unknown>>,
+	_handle: EngineHandle
+): void {}
+
+export function contentSlot(kind: number): string | undefined {
+	switch (kind) {
+		case 51 /* Pattern */:
+			return 'content';
+	}
+	return undefined;
+}
 
 export function leafText(kind: number, text: string): string | undefined {
 	switch (kind) {

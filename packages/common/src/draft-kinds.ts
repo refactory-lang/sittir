@@ -1,27 +1,28 @@
 import type { EngineHandle } from './engine-scope.ts';
 import type { ListViewWrapper } from './list-fills.ts';
 
-export type DraftSteps = readonly [step: DraftStep, ...inner: DraftStep[]];
 export type DraftStep = readonly [kind: number, slot: string];
 
-export type DraftProperty =
-	| { readonly via: DraftSteps; readonly group?: string; readonly each?: undefined; readonly list?: undefined }
-	| { readonly each: DraftSteps; readonly via?: undefined; readonly group?: undefined; readonly list?: undefined }
-	| { readonly list: number; readonly via?: undefined; readonly group?: undefined; readonly each?: undefined };
-
-export interface DraftKind {
-	readonly build: (slots: Readonly<Record<string, unknown>>, options: object) => unknown;
-	readonly many?: readonly string[];
-	readonly units?: readonly string[];
-	readonly texts?: readonly string[];
-	readonly counts?: readonly string[];
-	readonly crosses?: Readonly<Record<string, readonly string[]>>;
-	readonly branch?: { readonly slots: readonly string[]; readonly required: readonly string[] };
-	readonly properties?: Readonly<Record<string, DraftProperty>>;
-	readonly settings?: readonly (readonly [option: string, storageKey: string])[];
-	readonly list?: { readonly items: string; readonly wrapper?: ListViewWrapper; readonly singleElementNeedsTrailing?: true };
-	readonly name?: (text: string) => unknown;
-	readonly check?: (node: Readonly<Record<string, () => unknown>>, handle: EngineHandle) => void;
+export interface DraftFunctions {
+	fromSlots(kind: number, slots: Readonly<Record<string, unknown>>, options: object): unknown;
+	hasDraft(kind: number): boolean;
+	isRepeated(kind: number, slot: string): boolean;
+	holdsUnits(kind: number, slot: string): boolean;
+	holdsText(kind: number, slot: string): boolean;
+	restaged(kind: number, again: (slot: string) => void): void;
+	wrapperAt(kind: number, slot: string): number | undefined;
+	contentSlot(wrapper: number): string | undefined;
+	groupAt(kind: number, key: string): string | undefined;
+	listAt(kind: number, slot: string): number | undefined;
+	clearCrossed(kind: number, slot: string, clear: (slot: string) => void): void;
+	clearBranch(kind: number, slot: string, clear: (slot: string) => void): void;
+	branchSlots(kind: number): readonly string[];
+	settingKey(kind: number, option: string): string | undefined;
+	itemsSlot(kind: number): string | undefined;
+	itemWrapper(kind: number): ListViewWrapper | undefined;
+	loneTrails(kind: number): boolean;
+	shownNames(kind: number): readonly string[];
+	checkDraft(kind: number, node: Readonly<Record<string, () => unknown>>, handle: EngineHandle): void;
+	leafText(kind: number, text: string): string | undefined;
+	triviaInterior(kind: number): boolean;
 }
-
-export type DraftKinds = Readonly<Record<number, DraftKind>>;

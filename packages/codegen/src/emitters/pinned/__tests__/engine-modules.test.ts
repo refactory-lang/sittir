@@ -71,13 +71,14 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 			'wrap: (root, tree) => wrapNode(root as PatternRoot & ParsedRoot, tree as TreeHandle),',
 			'export const hooks: LanguageHooks<RegexAPI> = Object.freeze<LanguageHooks<RegexAPI>>({\n',
 			"setters: () => import('./factories/setters.js'),",
+			"resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),",
 			'trivia: triviaFacts,',
 			'rootKinds: Object.freeze([]),',
 			'hydrate: (node, tree) => hydrate(node, tree as TreeHandle),\n\tview: viewNode\n});\n'
 		])
 			expect(text).toContain(line);
 		expect(text).not.toContain('portable');
-		expect(text).not.toContain('./factories/coerce.js');
+		expect(text).not.toContain("from './factories/coerce.js'");
 	});
 
 	it('writes the api of a grammar that has all three', async () => {

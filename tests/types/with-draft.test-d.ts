@@ -46,6 +46,9 @@ editRust<FunctionItem>((draft, build) => {
 	draft.async = !asynchronous;
 	draft.returnType = undefined;
 	draft.returnType = rust.kinds.BoolKeyword;
+	draft.returnType = 'X';
+	draft.returnType = { $type: rust.kinds.TupleType, elements: ['A', 'B'] };
+	draft.parameters = ['self', { $type: rust.kinds.Parameter, name: 'x', type: 'X' }];
 	draft.body.statements.pop();
 	draft.$trivia.with({ leading: ['// first'], trailing: [] });
 	draft.name.$trivia.with({ leading: draft.$trivia.leading() });
@@ -129,10 +132,10 @@ editRust<FunctionItem>((draft, build) => {
 	draft.name.text = undefined;
 	// @ts-expect-error the kind of a part does not change
 	draft.$type = rust.kinds.Block;
-	// @ts-expect-error only a name takes its text
-	draft.returnType = 'X';
 });
 editRust<Block>((draft, build) => {
+	// @ts-expect-error a parameter is no statement, in the config of a block either
+	build.block({ statements: [build.parameter({ name: 'x', type: 'X' })] });
 	// @ts-expect-error a parameter is no statement
 	draft.statements.push(build.parameter({ name: 'x', type: 'X' }));
 	// @ts-expect-error an array has no move

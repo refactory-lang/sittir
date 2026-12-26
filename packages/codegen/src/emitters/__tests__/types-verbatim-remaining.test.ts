@@ -239,7 +239,7 @@ function coercerLeaves(input: Pick<CoerceEmitDraft, 'items'>): [writer: string, 
 	return input.items.flatMap((item): [string, number][] => (item.kind === 'function' ? [[item.writer, [...item.overloads, item.implementation].flatMap(signatureTypes).flatMap(verbatimTypeTexts).length]] : []));
 }
 
-const COERCER_VERBATIM_LEAVES = { branch: 0, keyword: 0, 'leaf text': 0, optioned: 0, 'rest param': 0 };
+const COERCER_VERBATIM_LEAVES = { branch: 0, keyword: 0, 'leaf text': 0, optioned: 0, 'rest param': 0, 'slot resolver': 0 };
 
 describe('the coercer module input', async () => {
 	const inputs = await Promise.all(

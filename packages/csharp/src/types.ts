@@ -3806,7 +3806,6 @@ export interface ExternAliasDirective {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<ExternAliasDirective>;
 	readonly name: () => Identifier;
@@ -3916,7 +3915,6 @@ export interface Attribute {
 		readonly $placed: {
 			readonly attributeArgumentList: PlacedHint<T.Attribute.LooseConfig['attributeArgumentList'], _N5, _N5>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly attributeArgumentList: ListSlotHint<T.AttributeArgumentList.BuildArgs | [readonly []]>;
 		};
@@ -4059,7 +4057,6 @@ export interface NamespaceDeclaration {
 		readonly $placed: {
 			readonly body: PlacedHint<T.NamespaceDeclaration.LooseConfig['body'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly body: ListSlotHint<T.DeclarationList.BuildArgs | [readonly []]>;
 		};
@@ -4084,7 +4081,6 @@ export interface FileScopedNamespaceDeclaration {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<FileScopedNamespaceDeclaration>;
 	readonly name: () => AliasQualifiedName | QualifiedName | Identifier | GenericName;
@@ -4175,7 +4171,6 @@ export interface ClassDeclaration {
 		readonly $placed: {
 			readonly declarationListBody: PlacedHint<T.ClassDeclaration.LooseConfig['declarationListBody'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly declarationListBody: ListSlotHint<ArrayArgs<T.DeclarationList.BuildArgs> | [readonly []]>;
 		};
@@ -4299,7 +4294,6 @@ export interface StructDeclaration {
 		readonly $placed: {
 			readonly declarationListBody: PlacedHint<T.StructDeclaration.LooseConfig['declarationListBody'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly declarationListBody: ListSlotHint<ArrayArgs<T.DeclarationList.BuildArgs> | [readonly []]>;
 		};
@@ -4415,7 +4409,6 @@ export interface EnumMemberDeclaration {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly name: SlotHint<T.Identifier>;
 		readonly value: SlotHint<NonNullable<T.EnumMemberDeclaration.Config>['value'], true>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<EnumMemberDeclaration>;
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
@@ -4580,7 +4573,6 @@ export interface InterfaceDeclaration {
 			readonly baseList: PlacedHint<T.InterfaceDeclaration.LooseConfig['baseList'], _N11, _N11>;
 			readonly declarationListBody: PlacedHint<T.InterfaceDeclaration.LooseConfig['declarationListBody'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameterList.BuildArgs, true>;
 			readonly baseList: ListSlotHint<T.BaseList.BuildArgs, true>;
@@ -4766,7 +4758,6 @@ export interface DelegateDeclaration {
 			readonly typeParameters: PlacedHint<T.DelegateDeclaration.LooseConfig['typeParameters'], never, never>;
 			readonly parameters: PlacedHint<T.DelegateDeclaration.LooseConfig['parameters'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameterList.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.ParameterList.BuildArgs | [readonly []]>;
@@ -4896,7 +4887,6 @@ export interface RecordDeclaration {
 		readonly $placed: {
 			readonly declarationListBody: PlacedHint<T.RecordDeclaration.LooseConfig['declarationListBody'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly declarationListBody: ListSlotHint<ArrayArgs<T.DeclarationList.BuildArgs> | [readonly []]>;
 		};
@@ -5017,7 +5007,6 @@ export interface TypeParameter {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly operator: SlotHint<NonNullable<T.TypeParameter.Config>['operator'], true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<TypeParameter>;
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
@@ -5842,7 +5831,6 @@ export interface ConstructorDeclaration {
 			readonly parameters: PlacedHint<T.ConstructorDeclaration.LooseConfig['parameters'], never, never>;
 			readonly body: PlacedHint<T.ConstructorDeclaration.LooseConfig['body'], _N5, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<T.ParameterList.BuildArgs | [readonly []]>;
 		};
@@ -5922,7 +5910,6 @@ export interface DestructorDeclaration {
 			readonly parameters: PlacedHint<T.DestructorDeclaration.LooseConfig['parameters'], never, never>;
 			readonly body: PlacedHint<T.DestructorDeclaration.LooseConfig['body'], _N5, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<T.ParameterList.BuildArgs | [readonly []]>;
 		};
@@ -6105,7 +6092,6 @@ export interface MethodDeclaration {
 			readonly parameters: PlacedHint<T.MethodDeclaration.LooseConfig['parameters'], never, never>;
 			readonly body: PlacedHint<T.MethodDeclaration.LooseConfig['body'], _N5, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameterList.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.ParameterList.BuildArgs | [readonly []]>;
@@ -6289,7 +6275,6 @@ export interface EventDeclaration {
 			>;
 			readonly accessors: PlacedHint<T.EventDeclaration.LooseConfig['accessors'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly accessors: ListSlotHint<T.AccessorList.BuildArgs | [readonly []]>;
 		};
@@ -6528,7 +6513,6 @@ export interface AccessorDeclaration {
 		readonly $placed: {
 			readonly body: PlacedHint<T.AccessorDeclaration.LooseConfig['body'], _N5, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<AccessorDeclaration>;
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
@@ -6929,7 +6913,6 @@ export interface PropertyDeclaration {
 			>;
 			readonly content: PlacedHint<T.PropertyDeclaration.LooseConfig['content'], _N5, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<PropertyDeclaration>;
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
@@ -6975,7 +6958,6 @@ export interface ExplicitInterfaceSpecifier {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<ExplicitInterfaceSpecifier>;
 	readonly name: () => AliasQualifiedName | QualifiedName | Identifier | GenericName;
@@ -7100,7 +7082,6 @@ export interface Parameter {
 		readonly type: SlotHint<NonNullable<T.Parameter.Config>['type'], true>;
 		readonly name: SlotHint<T.Identifier>;
 		readonly expression: SlotHint<NonNullable<T.Parameter.Config>['expression'], true>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<Parameter>;
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
@@ -7186,7 +7167,6 @@ export interface ParameterArray {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly type: SlotHint<NonNullable<T.ParameterArray.Config>['type']>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<ParameterArray>;
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
@@ -7321,7 +7301,6 @@ export interface Argument {
 		readonly name: SlotHint<T.Identifier, true>;
 		readonly modifier: SlotHint<NonNullable<T.Argument.Config>['modifier'], true>;
 		readonly content: SlotHint<NonNullable<T.Argument.Config>['content']>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<Argument>;
 	readonly name: () => Identifier | undefined;
@@ -7645,7 +7624,6 @@ export interface UsingVariableDeclarator {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly expression: SlotHint<NonNullable<T.UsingVariableDeclarator.Config>['expression'], true>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<UsingVariableDeclarator>;
 	readonly name: () => Identifier;
@@ -7713,7 +7691,6 @@ export interface AliasQualifiedName {
 	readonly __slotHints__?: {
 		readonly alias: SlotHint<T.Identifier>;
 		readonly name: SlotHint<T.Identifier | T.GenericName>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<AliasQualifiedName>;
 	readonly alias: () => Identifier;
@@ -7739,7 +7716,6 @@ export interface QualifiedName {
 	readonly __slotHints__?: {
 		readonly qualifier: SlotHint<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>;
 		readonly name: SlotHint<T.Identifier | T.GenericName>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<QualifiedName>;
 	readonly qualifier: () => AliasQualifiedName | QualifiedName | Identifier | GenericName;
@@ -8692,7 +8668,6 @@ export interface TupleElement {
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.TupleElement.Config>['type']>;
 		readonly name: SlotHint<T.Identifier, true>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<TupleElement>;
 	readonly type: () => Type;
@@ -9320,7 +9295,6 @@ export interface CatchDeclaration {
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.CatchDeclaration.Config>['type']>;
 		readonly name: SlotHint<T.Identifier, true>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<CatchDeclaration>;
 	readonly type: () => Type;
@@ -9977,7 +9951,6 @@ export interface LocalFunctionStatement {
 			readonly parameters: PlacedHint<T.LocalFunctionStatement.LooseConfig['parameters'], never, never>;
 			readonly body: PlacedHint<T.LocalFunctionStatement.LooseConfig['body'], _N5, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameterList.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.ParameterList.BuildArgs | [readonly []]>;
@@ -11611,7 +11584,6 @@ export interface FromClause {
 		readonly type: SlotHint<NonNullable<T.FromClause.Config>['type'], true>;
 		readonly name: SlotHint<T.Identifier>;
 		readonly expression: SlotHint<NonNullable<T.FromClause.Config>['expression']>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<FromClause>;
 	readonly type: () => Type | undefined;
@@ -11738,7 +11710,6 @@ export interface JoinClause {
 		readonly $placed: {
 			readonly joinIntoClause: PlacedHint<T.JoinClause.LooseConfig['joinIntoClause'], never, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<JoinClause>;
 	readonly type: () => Type | undefined;
@@ -13345,7 +13316,6 @@ export interface MemberAccessExpression {
 		readonly expression: SlotHint<NonNullable<T.MemberAccessExpression.Config>['expression']>;
 		readonly operator: SlotHint<NonNullable<T.MemberAccessExpression.Config>['operator']>;
 		readonly name: SlotHint<T.Identifier | T.GenericName>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<MemberAccessExpression>;
 	readonly expression: () =>
@@ -13416,7 +13386,6 @@ export interface MemberBindingExpression {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.GenericName>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<MemberBindingExpression>;
 	readonly name: () => Identifier | GenericName;
@@ -14297,7 +14266,6 @@ export interface DeclarationExpression {
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.DeclarationExpression.Config>['type']>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<DeclarationExpression>;
 	readonly type: () => Type;
@@ -16956,7 +16924,6 @@ export interface AttributeArgumentArm {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly operator: SlotHint<NonNullable<T.AttributeArgumentArm.Config>['operator']>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<AttributeArgumentArm>;
 	readonly name: () => Identifier;
@@ -17261,7 +17228,6 @@ export interface AnonymousObjectMemberDeclaratorArm {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly value: SlotHint<NonNullable<T.AnonymousObjectMemberDeclaratorArm.Config>['value']>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<AnonymousObjectMemberDeclaratorArm>;
 	readonly name: () => Identifier;
@@ -17653,7 +17619,6 @@ export interface EnumDeclarationWithBody {
 			readonly baseList: PlacedHint<T.EnumDeclarationWithBody.LooseConfig['baseList'], _N11, _N11>;
 			readonly body: PlacedHint<T.EnumDeclarationWithBody.LooseConfig['body'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly baseList: ListSlotHint<T.BaseList.BuildArgs, true>;
 			readonly body: ListSlotHint<T.EnumMemberDeclarationList.BuildArgs | [readonly []]>;
@@ -17826,7 +17791,6 @@ export interface EnumDeclarationWithoutBody {
 		readonly $placed: {
 			readonly baseList: PlacedHint<T.EnumDeclarationWithoutBody.LooseConfig['baseList'], _N11, _N11>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly baseList: ListSlotHint<T.BaseList.BuildArgs, true>;
 		};
@@ -18093,7 +18057,6 @@ export interface UsingDirectiveAlias {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly type: SlotHint<NonNullable<T.UsingDirectiveAlias.Config>['type']>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<UsingDirectiveAlias>;
 	readonly name: () => Identifier;
@@ -40188,6 +40151,7 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, CsharpTypeMap['trivia']>;
 
 export interface DraftSlots<N> {
 	readonly $trivia: CsharpTypeMap['trivia'];
+	readonly $kinds: NamespaceMap;
 	readonly accessorDeclarations: {
 		get accessorDeclarations(): DraftRead<N, 'accessorDeclarations'>;
 		set accessorDeclarations(value: DraftWrite<N, 'accessorDeclarations'>);

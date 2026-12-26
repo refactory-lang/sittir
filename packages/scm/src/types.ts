@@ -3103,6 +3103,7 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, ScmTypeMap['trivia']>;
 
 export interface DraftSlots<N> {
 	readonly $trivia: ScmTypeMap['trivia'];
+	readonly $kinds: NamespaceMap;
 	readonly anchor: {
 		get anchor(): DraftRead<N, 'anchor'>;
 		set anchor(value: DraftWrite<N, 'anchor'>);

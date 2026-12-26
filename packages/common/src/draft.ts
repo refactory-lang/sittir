@@ -1,6 +1,6 @@
 import type { AnyUntypedNode, QuerySlots } from '@sittir/types';
 import { admitEngines, currentHandle, inEngine, isLive, type EngineHandle } from './engine-scope.ts';
-import type { DraftKind, DraftKinds } from './draft-kinds.ts';
+import type { DraftFunctions } from './draft-kinds.ts';
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { changeCount, optionSetter } from './handle.ts';
 import { nodeText, sidesOf, slotOf } from './node-data.ts';
@@ -84,16 +84,12 @@ export class DraftNode {
 }
 Object.setPrototypeOf(DraftNode.prototype, members);
 
-const interiorOfNone = (): boolean => false;
-const textOfNone = (): undefined => undefined;
-
-type LeafTextCheck = (kind: number, text: string) => string | undefined;
+type SlotResolver = (kind: number, slot: string, value: unknown) => unknown;
 
 export class DraftSession {
+	readonly kinds: DraftFunctions;
 	readonly #querySlots: QuerySlots;
-	readonly #kinds: DraftKinds;
-	readonly #triviaInterior: (kind: number) => boolean;
-	readonly #leafText: LeafTextCheck;
+	readonly #resolveSlot: SlotResolver | undefined;
 	readonly #handle: DraftHandle;
 	readonly #refuseTexts: TextCheck | undefined;
 	#engine: EngineHandle | undefined;
@@ -101,13 +97,12 @@ export class DraftSession {
 	#parts: WeakMap<object, DraftItem> | undefined;
 	#call = 'build';
 
-	constructor(engine: EngineHandle & { readonly querySlots: QuerySlots }, builders: object, refuseTexts?: TextCheck) {
+	constructor(engine: EngineHandle & { readonly querySlots: QuerySlots }, builders: object, refuseTexts?: TextCheck, resolveSlot?: SlotResolver) {
 		this.#engine = engine;
 		this.#refuseTexts = refuseTexts;
 		this.#querySlots = engine.querySlots;
-		this.#kinds = (builders as { readonly draftKinds?: DraftKinds }).draftKinds ?? {};
-		this.#triviaInterior = (builders as { readonly triviaInterior?: (kind: number) => boolean }).triviaInterior ?? interiorOfNone;
-		this.#leafText = (builders as { readonly leafText?: LeafTextCheck }).leafText ?? textOfNone;
+		this.#resolveSlot = resolveSlot;
+		this.kinds = builders as DraftFunctions;
 		const live = (): EngineHandle => this.#live();
 		this.#handle = {
 			session: this,
@@ -128,6 +123,11 @@ export class DraftSession {
 		} finally {
 			this.#call = outer;
 		}
+	}
+
+	resolved(kind: number, slot: string, value: unknown): unknown {
+		const resolve = this.#resolveSlot;
+		return resolve === undefined ? value : this.build(resolve, undefined, [kind, slot, value]);
 	}
 
 	get building(): boolean {
@@ -171,16 +171,8 @@ export class DraftSession {
 		return leafLiteral(kind, text, handle);
 	}
 
-	kindOf(kind: number): DraftKind | undefined {
-		return this.#kinds[kind];
-	}
-
-	triviaInterior(kind: number): boolean {
-		return this.#triviaInterior(kind);
-	}
-
 	leafText(kind: number, text: string): string {
-		const checked = this.#leafText(kind, text);
+		const checked = this.kinds.leafText(kind, text);
 		if (checked === undefined) throw new TypeError(`${this.#live().current.trivia.kindName(kind)} has no builder, so its text can't be changed`);
 		return checked;
 	}
@@ -189,7 +181,7 @@ export class DraftSession {
 		const given = Object.fromEntries(Object.entries(options).filter(([, option]) => option !== undefined));
 		if (Object.keys(given).length === 0) return value;
 		const data = value instanceof DraftNode ? this.dataOf(value) : undefined;
-		if (data?.form === 'slots') return this.#kinds[data.kind]!.build(data.slots, given);
+		if (data?.form === 'slots') return this.kinds.fromSlots(data.kind, data.slots, given);
 		const node = data?.form === 'options' ? data.node : (value as AnyUntypedNode);
 		const part = this.partOf(node) !== undefined;
 		for (const option of Object.keys(given)) {

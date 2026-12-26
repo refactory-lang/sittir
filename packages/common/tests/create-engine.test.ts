@@ -16,6 +16,7 @@ type NamespaceLoader = () => Promise<object>;
 
 function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoader; readonly strict?: NamespaceLoader } = {}) {
 	let loads = 0;
+	let slotLoads = 0;
 	const created: (FakeRenderOptions | undefined)[] = [];
 	const natives: { readonly disposed: boolean; readonly released: readonly { readonly text?: string }[]; dispose: () => void }[] = [];
 	const loose = {
@@ -35,6 +36,10 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoad
 		},
 		draftBuilders: async () => ({}),
 		setters: async () => ({}),
+		resolveSlot: async () => {
+			slotLoads++;
+			return (_kind: number, _slot: string, value: unknown) => value;
+		},
 		trivia: { kindName: () => undefined, kinds: new Set<string>(), innerGaps: {} },
 		rootKinds: [1],
 		createNative: (opts?: { options?: FakeRenderOptions }) => {
@@ -74,6 +79,7 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoad
 			}
 		},
 		loads: () => loads,
+		slotLoads: () => slotLoads,
 		created,
 		natives
 	};
@@ -85,6 +91,14 @@ const engineOf = async (options?: object, f = fakeLanguage()) =>
 	(await createEngine(f.language as never, { ...OBJECT, ...options } as never)) as any;
 
 describe('createEngine', () => {
+	it('loads what a slot of a draft calls for an engine with the default builders alone', async () => {
+		const f = fakeLanguage();
+		await engineOf({ api: 'strict' }, f);
+		expect(f.slotLoads()).toBe(0);
+		await engineOf({}, f);
+		expect(f.slotLoads()).toBe(1);
+	});
+
 	it('loads a language once', async () => {
 		const f = fakeLanguage();
 		await createEngine(f.language as never, OBJECT as never);

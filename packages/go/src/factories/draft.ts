@@ -4,8 +4,9 @@ import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, NonEmptyArray, NumberBeside, WidenSlots } from '@sittir/types';
+import type { EngineHandle } from '@sittir/common/utils';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, wordAt, type DraftKinds } from '@sittir/common/utils';
+import { stageLeaf, stageNode, type ListViewWrapper } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -1633,933 +1634,1079 @@ export function buildTypeConstraint(...args: unknown[]): T.TypeConstraint.Bound 
 	return stageNode(TSKindId.TypeConstraint as const, { _type }) as unknown as T.TypeConstraint.Bound;
 }
 
-const refusedWords0: ReadonlyMap<string, string> = new Map([
-	['break', 'is a reserved word'],
-	['default', 'is a reserved word'],
-	['func', 'is a reserved word'],
-	['interface', 'is a reserved word'],
-	['select', 'is a reserved word'],
-	['case', 'is a reserved word'],
-	['defer', 'is a reserved word'],
-	['go', 'is a reserved word'],
-	['map', 'is a reserved word'],
-	['struct', 'is a reserved word'],
-	['chan', 'is a reserved word'],
-	['else', 'is a reserved word'],
-	['goto', 'is a reserved word'],
-	['package', 'is a reserved word'],
-	['switch', 'is a reserved word'],
-	['const', 'is a reserved word'],
-	['fallthrough', 'is a reserved word'],
-	['if', 'is a reserved word'],
-	['range', 'is a reserved word'],
-	['type', 'is a reserved word'],
-	['continue', 'is a reserved word'],
-	['for', 'is a reserved word'],
-	['import', 'is a reserved word'],
-	['return', 'is a reserved word'],
-	['var', 'is a reserved word'],
-	['_', "is this slot's keyword"]
-]);
-const refusedWords1: ReadonlyMap<string, string> = new Map([
-	['break', 'is a reserved word'],
-	['default', 'is a reserved word'],
-	['func', 'is a reserved word'],
-	['interface', 'is a reserved word'],
-	['select', 'is a reserved word'],
-	['case', 'is a reserved word'],
-	['defer', 'is a reserved word'],
-	['go', 'is a reserved word'],
-	['map', 'is a reserved word'],
-	['struct', 'is a reserved word'],
-	['chan', 'is a reserved word'],
-	['else', 'is a reserved word'],
-	['goto', 'is a reserved word'],
-	['package', 'is a reserved word'],
-	['switch', 'is a reserved word'],
-	['const', 'is a reserved word'],
-	['fallthrough', 'is a reserved word'],
-	['if', 'is a reserved word'],
-	['range', 'is a reserved word'],
-	['type', 'is a reserved word'],
-	['continue', 'is a reserved word'],
-	['for', 'is a reserved word'],
-	['import', 'is a reserved word'],
-	['return', 'is a reserved word'],
-	['var', 'is a reserved word']
-]);
-
-export const draftKinds: DraftKinds = {
-	[TSKindId.SourceFile]: {
-		build: (slots) =>
-			R.buildSourceFile({ elements: slots._elements, topLevelDeclaration: slots._top_level_declaration } as never),
-		many: ['elements']
-	},
-	[TSKindId.PackageClause]: { build: (slots) => R.buildPackageClause(slots._identifier as never) },
-	[TSKindId.ImportDeclaration]: { build: (slots) => R.buildImportDeclaration(slots._content as never) },
-	[TSKindId.ImportSpec]: {
-		build: (slots) => R.buildImportSpec({ name: slots._name, module: slots._module } as never),
-		units: ['name'],
-		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'ImportSpec.name')
-	},
-	[TSKindId.ImportSpecList]: {
-		build: (slots) => R.buildImportSpecList(slots._import_spec_list_group as never),
-		properties: {
-			importSpecs: { group: 'importSpecListGroup', via: [[TSKindId.ImportSpecListGroup, 'importSpecs']] },
-			importSpecListArm: { group: 'importSpecListGroup', via: [[TSKindId.ImportSpecListGroup, 'importSpecListArm']] }
-		}
-	},
-	[TSKindId.ConstDeclaration]: {
-		build: (slots) => R.buildConstDeclaration(slots._content as never),
-		properties: { content: { list: TSKindId.ConstDeclarationArm } }
-	},
-	[TSKindId.ConstSpec]: {
-		build: (slots) => R.buildConstSpec({ names: slots._name, constSpecGroup: slots._const_spec_group } as never),
-		many: ['names'],
-		properties: {
-			type: { group: 'constSpecGroup', via: [[TSKindId.ConstSpecGroup, 'type']] },
-			value: { group: 'constSpecGroup', via: [[TSKindId.ConstSpecGroup, 'value']] }
-		}
-	},
-	[TSKindId.VarDeclaration]: {
-		build: (slots) => R.buildVarDeclaration(slots._content as never),
-		properties: { content: { list: TSKindId.VarSpecList } }
-	},
-	[TSKindId.VarSpec]: {
-		build: (slots) => R.buildVarSpec({ names: slots._name, content: slots._content } as never),
-		many: ['names']
-	},
-	[TSKindId.VarSpecList]: {
-		build: (slots, options) =>
-			R.buildVarSpecList({ separator: slots._separator, ...options } as never, (slots._var_spec ?? []) as never),
-		many: ['varSpecs'],
-		settings: [['separator', '_separator']],
-		list: { items: 'varSpecs' }
-	},
-	[TSKindId.FunctionDeclaration]: {
-		build: (slots) =>
-			R.buildFunctionDeclaration({
+export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>, options: object): unknown {
+	switch (kind) {
+		case 133 /* SourceFile */:
+			return R.buildSourceFile({
+				elements: slots._elements,
+				topLevelDeclaration: slots._top_level_declaration
+			} as never);
+		case 134 /* PackageClause */:
+			return R.buildPackageClause(slots._identifier as never);
+		case 135 /* ImportDeclaration */:
+			return R.buildImportDeclaration(slots._content as never);
+		case 136 /* ImportSpec */:
+			return R.buildImportSpec({ name: slots._name, module: slots._module } as never);
+		case 138 /* ImportSpecList */:
+			return R.buildImportSpecList(slots._import_spec_list_group as never);
+		case 140 /* ConstDeclaration */:
+			return R.buildConstDeclaration(slots._content as never);
+		case 141 /* ConstSpec */:
+			return R.buildConstSpec({ names: slots._name, constSpecGroup: slots._const_spec_group } as never);
+		case 142 /* VarDeclaration */:
+			return R.buildVarDeclaration(slots._content as never);
+		case 143 /* VarSpec */:
+			return R.buildVarSpec({ names: slots._name, content: slots._content } as never);
+		case 144 /* VarSpecList */:
+			return R.buildVarSpecList({ separator: slots._separator, ...options } as never, (slots._var_spec ?? []) as never);
+		case 145 /* FunctionDeclaration */:
+			return R.buildFunctionDeclaration({
 				name: slots._name,
 				typeParameters: slots._type_parameters,
 				parameters: slots._parameters,
 				returnType: slots._return_type,
 				body: slots._body
-			} as never),
-		properties: {
-			typeParameters: {
-				via: [
-					[TSKindId.TypeParameterList, 'typeParameterDeclarations'],
-					[TSKindId.TypeParameterDeclarations, 'items']
-				]
-			},
-			parameters: {
-				via: [
-					[TSKindId.ParameterList, 'elements'],
-					[TSKindId.ParameterListElements, 'items']
-				]
-			},
-			returnType: { list: TSKindId.ParameterList }
-		},
-		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'FunctionDeclaration.name')
-	},
-	[TSKindId.MethodDeclaration]: {
-		build: (slots) =>
-			R.buildMethodDeclaration({
+			} as never);
+		case 146 /* MethodDeclaration */:
+			return R.buildMethodDeclaration({
 				receiver: slots._receiver,
 				name: slots._name,
 				parameters: slots._parameters,
 				returnType: slots._return_type,
 				body: slots._body
-			} as never),
-		properties: {
-			receiver: {
-				via: [
-					[TSKindId.ParameterList, 'elements'],
-					[TSKindId.ParameterListElements, 'items']
-				]
-			},
-			parameters: {
-				via: [
-					[TSKindId.ParameterList, 'elements'],
-					[TSKindId.ParameterListElements, 'items']
-				]
-			},
-			returnType: { list: TSKindId.ParameterList }
-		},
-		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'MethodDeclaration.name')
-	},
-	[TSKindId.TypeParameterList]: {
-		build: (slots) => R.buildTypeParameterList(slots._type_parameter_declarations as never),
-		properties: { typeParameterDeclarations: { via: [[TSKindId.TypeParameterDeclarations, 'items']] } },
-		list: { items: 'typeParameterDeclarations' }
-	},
-	[TSKindId.TypeParameterDeclaration]: {
-		build: (slots) => R.buildTypeParameterDeclaration({ names: slots._name, bounds: slots._bounds } as never),
-		many: ['names'],
-		properties: { bounds: { via: [[TSKindId.TypeConstraint, 'types']] } }
-	},
-	[TSKindId.ParameterList]: {
-		build: (slots) => R.buildParameterList(slots._elements as never),
-		properties: { elements: { via: [[TSKindId.ParameterListElements, 'items']] } },
-		list: { items: 'elements' }
-	},
-	[TSKindId.ParameterDeclaration]: {
-		build: (slots) => R.buildParameterDeclaration({ names: slots._name, type: slots._type } as never),
-		many: ['names']
-	},
-	[TSKindId.VariadicParameterDeclaration]: {
-		build: (slots) => R.buildVariadicParameterDeclaration({ name: slots._name, type: slots._type } as never),
-		name: (text) =>
-			wordAt(
-				text,
-				R.buildIdentifier_unguarded as (text: string) => unknown,
-				refusedWords1,
-				'VariadicParameterDeclaration.name'
-			)
-	},
-	[TSKindId.TypeAlias]: {
-		build: (slots) =>
-			R.buildTypeAlias({ name: slots._name, typeParameters: slots._type_parameters, type: slots._type } as never),
-		properties: {
-			typeParameters: {
-				via: [
-					[TSKindId.TypeParameterList, 'typeParameterDeclarations'],
-					[TSKindId.TypeParameterDeclarations, 'items']
-				]
-			}
-		},
-		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'TypeAlias.name')
-	},
-	[TSKindId.TypeDeclaration]: { build: (slots) => R.buildTypeDeclaration(slots._content as never) },
-	[TSKindId.TypeSpec]: {
-		build: (slots) =>
-			R.buildTypeSpec({ name: slots._name, typeParameters: slots._type_parameters, type: slots._type } as never),
-		properties: {
-			typeParameters: {
-				via: [
-					[TSKindId.TypeParameterList, 'typeParameterDeclarations'],
-					[TSKindId.TypeParameterDeclarations, 'items']
-				]
-			}
-		},
-		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'TypeSpec.name')
-	},
-	[TSKindId.ExpressionList]: {
-		build: (slots) =>
-			R.buildExpressionList(...((slots._expression ?? []) as unknown as Parameters<typeof R.buildExpressionList>)),
-		many: ['expressions'],
-		units: ['expressions']
-	},
-	[TSKindId.ParenthesizedType]: { build: (slots) => R.buildParenthesizedType(slots._type as never) },
-	[TSKindId.GenericType]: {
-		build: (slots) => R.buildGenericType({ type: slots._type, typeArguments: slots._type_arguments } as never),
-		properties: {
-			typeArguments: {
-				via: [
-					[TSKindId.TypeArguments, 'typeElems'],
-					[TSKindId.TypeElems, 'items']
-				]
-			}
-		}
-	},
-	[TSKindId.TypeArguments]: {
-		build: (slots) => R.buildTypeArguments(slots._type_elems as never),
-		properties: { typeElems: { via: [[TSKindId.TypeElems, 'items']] } },
-		list: { items: 'typeElems' }
-	},
-	[TSKindId.PointerType]: { build: (slots) => R.buildPointerType(slots._type as never) },
-	[TSKindId.ArrayType]: {
-		build: (slots) => R.buildArrayType({ length: slots._length, element: slots._element } as never),
-		units: ['length']
-	},
-	[TSKindId.ImplicitLengthArrayType]: { build: (slots) => R.buildImplicitLengthArrayType(slots._element as never) },
-	[TSKindId.SliceType]: { build: (slots) => R.buildSliceType(slots._element as never) },
-	[TSKindId.StructType]: {
-		build: (slots) => R.buildStructType(slots._field_declaration_list as never),
-		properties: { fieldDeclarationList: { via: [[TSKindId.FieldDeclarationList, 'fieldDeclarationListGroup']] } }
-	},
-	[TSKindId.NegatedType]: { build: (slots) => R.buildNegatedType(slots._type as never) },
-	[TSKindId.FieldDeclarationList]: {
-		build: (slots) => R.buildFieldDeclarationList(slots._field_declaration_list_group as never),
-		properties: {
-			fieldDeclarations: {
-				group: 'fieldDeclarationListGroup',
-				via: [[TSKindId.FieldDeclarationListGroup, 'fieldDeclarations']]
-			},
-			importSpecListArm: {
-				group: 'fieldDeclarationListGroup',
-				via: [[TSKindId.FieldDeclarationListGroup, 'importSpecListArm']]
-			}
-		}
-	},
-	[TSKindId.FieldDeclaration]: {
-		build: (slots) =>
-			R.buildFieldDeclaration({
+			} as never);
+		case 147 /* TypeParameterList */:
+			return R.buildTypeParameterList(slots._type_parameter_declarations as never);
+		case 148 /* TypeParameterDeclaration */:
+			return R.buildTypeParameterDeclaration({ names: slots._name, bounds: slots._bounds } as never);
+		case 149 /* ParameterList */:
+			return R.buildParameterList(slots._elements as never);
+		case 150 /* ParameterDeclaration */:
+			return R.buildParameterDeclaration({ names: slots._name, type: slots._type } as never);
+		case 151 /* VariadicParameterDeclaration */:
+			return R.buildVariadicParameterDeclaration({ name: slots._name, type: slots._type } as never);
+		case 152 /* TypeAlias */:
+			return R.buildTypeAlias({
+				name: slots._name,
+				typeParameters: slots._type_parameters,
+				type: slots._type
+			} as never);
+		case 153 /* TypeDeclaration */:
+			return R.buildTypeDeclaration(slots._content as never);
+		case 154 /* TypeSpec */:
+			return R.buildTypeSpec({ name: slots._name, typeParameters: slots._type_parameters, type: slots._type } as never);
+		case 155 /* ExpressionList */:
+			return R.buildExpressionList(
+				...((slots._expression ?? []) as unknown as Parameters<typeof R.buildExpressionList>)
+			);
+		case 156 /* ParenthesizedType */:
+			return R.buildParenthesizedType(slots._type as never);
+		case 158 /* GenericType */:
+			return R.buildGenericType({ type: slots._type, typeArguments: slots._type_arguments } as never);
+		case 159 /* TypeArguments */:
+			return R.buildTypeArguments(slots._type_elems as never);
+		case 160 /* PointerType */:
+			return R.buildPointerType(slots._type as never);
+		case 161 /* ArrayType */:
+			return R.buildArrayType({ length: slots._length, element: slots._element } as never);
+		case 162 /* ImplicitLengthArrayType */:
+			return R.buildImplicitLengthArrayType(slots._element as never);
+		case 163 /* SliceType */:
+			return R.buildSliceType(slots._element as never);
+		case 164 /* StructType */:
+			return R.buildStructType(slots._field_declaration_list as never);
+		case 165 /* NegatedType */:
+			return R.buildNegatedType(slots._type as never);
+		case 166 /* FieldDeclarationList */:
+			return R.buildFieldDeclarationList(slots._field_declaration_list_group as never);
+		case 167 /* FieldDeclaration */:
+			return R.buildFieldDeclaration({
 				names: slots._name,
 				type: slots._type,
 				fieldDeclarationArm: slots._field_declaration_arm,
 				tag: slots._tag
-			} as never),
-		many: ['names'],
-		crosses: { names: ['fieldDeclarationArm'], type: ['fieldDeclarationArm'], fieldDeclarationArm: ['names', 'type'] },
-		properties: { fieldDeclarationArm: { via: [[TSKindId.FieldDeclarationArm, 'type']] } }
-	},
-	[TSKindId.InterfaceType]: {
-		build: (slots) => R.buildInterfaceType(slots._interface_type_group as never),
-		properties: {
-			interfaceElems: { group: 'interfaceTypeGroup', via: [[TSKindId.InterfaceTypeGroup, 'interfaceElems']] },
-			importSpecListArm: { group: 'interfaceTypeGroup', via: [[TSKindId.InterfaceTypeGroup, 'importSpecListArm']] }
-		}
-	},
-	[TSKindId.MethodElem]: {
-		build: (slots) =>
-			R.buildMethodElem({ name: slots._name, parameters: slots._parameters, returnType: slots._return_type } as never),
-		properties: {
-			parameters: {
-				via: [
-					[TSKindId.ParameterList, 'elements'],
-					[TSKindId.ParameterListElements, 'items']
-				]
-			},
-			returnType: { list: TSKindId.ParameterList }
-		},
-		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'MethodElem.name')
-	},
-	[TSKindId.TypeElem]: {
-		build: (slots) => R.buildTypeElem(...((slots._type ?? []) as unknown as Parameters<typeof R.buildTypeElem>)),
-		many: ['types']
-	},
-	[TSKindId.MapType]: { build: (slots) => R.buildMapType({ key: slots._key, value: slots._value } as never) },
-	[TSKindId.FunctionType]: {
-		build: (slots) => R.buildFunctionType({ parameters: slots._parameters, result: slots._result } as never),
-		properties: {
-			parameters: {
-				via: [
-					[TSKindId.ParameterList, 'elements'],
-					[TSKindId.ParameterListElements, 'items']
-				]
-			},
-			result: { list: TSKindId.ParameterList }
-		}
-	},
-	[TSKindId.Block]: {
-		build: (slots) => R.buildBlock(slots._statement_list as never),
-		properties: { statementList: { via: [[TSKindId.StatementList, 'content']] } }
-	},
-	[TSKindId.StatementList]: { build: (slots) => R.buildStatementList(slots._content as never) },
-	[TSKindId.ExpressionStatement]: {
-		build: (slots) => R.buildExpressionStatement(slots._expression as never),
-		units: ['expression']
-	},
-	[TSKindId.SendStatement]: {
-		build: (slots) => R.buildSendStatement({ channel: slots._channel, value: slots._value } as never),
-		units: ['channel', 'value']
-	},
-	[TSKindId.ReceiveStatement]: {
-		build: (slots) =>
-			R.buildReceiveStatement({ receiveStatementGroup: slots._receive_statement_group, right: slots._right } as never),
-		units: ['right']
-	},
-	[TSKindId.IncStatement]: { build: (slots) => R.buildIncStatement(slots._expression as never), units: ['expression'] },
-	[TSKindId.DecStatement]: { build: (slots) => R.buildDecStatement(slots._expression as never), units: ['expression'] },
-	[TSKindId.AssignmentStatement]: {
-		build: (slots) =>
-			R.buildAssignmentStatement({ left: slots._left, operator: slots._operator, right: slots._right } as never),
-		properties: {
-			left: { via: [[TSKindId.ExpressionList, 'expressions']] },
-			right: { via: [[TSKindId.ExpressionList, 'expressions']] }
-		}
-	},
-	[TSKindId.ShortVarDeclaration]: {
-		build: (slots) => R.buildShortVarDeclaration({ left: slots._left, right: slots._right } as never),
-		properties: {
-			left: { via: [[TSKindId.ExpressionList, 'expressions']] },
-			right: { via: [[TSKindId.ExpressionList, 'expressions']] }
-		}
-	},
-	[TSKindId.LabeledStatement]: {
-		build: (slots) => R.buildLabeledStatement({ label: slots._label, statement: slots._statement } as never),
-		units: ['statement']
-	},
-	[TSKindId.EmptyLabeledStatement]: { build: (slots) => R.buildEmptyLabeledStatement(slots._label as never) },
-	[TSKindId.BreakStatement]: { build: (slots) => R.buildBreakStatement(slots._label as never) },
-	[TSKindId.ContinueStatement]: { build: (slots) => R.buildContinueStatement(slots._label as never) },
-	[TSKindId.GotoStatement]: { build: (slots) => R.buildGotoStatement(slots._identifier as never) },
-	[TSKindId.ReturnStatement]: {
-		build: (slots) => R.buildReturnStatement(slots._expression_list as never),
-		properties: { expressionList: { via: [[TSKindId.ExpressionList, 'expressions']] } }
-	},
-	[TSKindId.GoStatement]: { build: (slots) => R.buildGoStatement(slots._expression as never), units: ['expression'] },
-	[TSKindId.DeferStatement]: {
-		build: (slots) => R.buildDeferStatement(slots._expression as never),
-		units: ['expression']
-	},
-	[TSKindId.IfStatement]: {
-		build: (slots) =>
-			R.buildIfStatement({
+			} as never);
+		case 168 /* InterfaceType */:
+			return R.buildInterfaceType(slots._interface_type_group as never);
+		case 169 /* MethodElem */:
+			return R.buildMethodElem({
+				name: slots._name,
+				parameters: slots._parameters,
+				returnType: slots._return_type
+			} as never);
+		case 170 /* TypeElem */:
+			return R.buildTypeElem(...((slots._type ?? []) as unknown as Parameters<typeof R.buildTypeElem>));
+		case 171 /* MapType */:
+			return R.buildMapType({ key: slots._key, value: slots._value } as never);
+		case 173 /* FunctionType */:
+			return R.buildFunctionType({ parameters: slots._parameters, result: slots._result } as never);
+		case 174 /* Block */:
+			return R.buildBlock(slots._statement_list as never);
+		case 175 /* StatementList */:
+			return R.buildStatementList(slots._content as never);
+		case 179 /* ExpressionStatement */:
+			return R.buildExpressionStatement(slots._expression as never);
+		case 180 /* SendStatement */:
+			return R.buildSendStatement({ channel: slots._channel, value: slots._value } as never);
+		case 181 /* ReceiveStatement */:
+			return R.buildReceiveStatement({
+				receiveStatementGroup: slots._receive_statement_group,
+				right: slots._right
+			} as never);
+		case 182 /* IncStatement */:
+			return R.buildIncStatement(slots._expression as never);
+		case 183 /* DecStatement */:
+			return R.buildDecStatement(slots._expression as never);
+		case 184 /* AssignmentStatement */:
+			return R.buildAssignmentStatement({ left: slots._left, operator: slots._operator, right: slots._right } as never);
+		case 185 /* ShortVarDeclaration */:
+			return R.buildShortVarDeclaration({ left: slots._left, right: slots._right } as never);
+		case 186 /* LabeledStatement */:
+			return R.buildLabeledStatement({ label: slots._label, statement: slots._statement } as never);
+		case 187 /* EmptyLabeledStatement */:
+			return R.buildEmptyLabeledStatement(slots._label as never);
+		case 189 /* BreakStatement */:
+			return R.buildBreakStatement(slots._label as never);
+		case 190 /* ContinueStatement */:
+			return R.buildContinueStatement(slots._label as never);
+		case 191 /* GotoStatement */:
+			return R.buildGotoStatement(slots._identifier as never);
+		case 192 /* ReturnStatement */:
+			return R.buildReturnStatement(slots._expression_list as never);
+		case 193 /* GoStatement */:
+			return R.buildGoStatement(slots._expression as never);
+		case 194 /* DeferStatement */:
+			return R.buildDeferStatement(slots._expression as never);
+		case 195 /* IfStatement */:
+			return R.buildIfStatement({
 				initializer: slots._initializer,
 				condition: slots._condition,
 				consequence: slots._consequence,
 				alternative: slots._alternative
-			} as never),
-		units: ['condition'],
-		properties: {
-			consequence: {
-				via: [
-					[TSKindId.Block, 'statementList'],
-					[TSKindId.StatementList, 'content']
-				]
-			}
-		}
-	},
-	[TSKindId.ForStatement]: {
-		build: (slots) => R.buildForStatement({ content: slots._content, body: slots._body } as never),
-		units: ['content'],
-		properties: {
-			body: {
-				via: [
-					[TSKindId.Block, 'statementList'],
-					[TSKindId.StatementList, 'content']
-				]
-			}
-		}
-	},
-	[TSKindId.ForClause]: {
-		build: (slots) =>
-			R.buildForClause({
+			} as never);
+		case 196 /* ForStatement */:
+			return R.buildForStatement({ content: slots._content, body: slots._body } as never);
+		case 197 /* ForClause */:
+			return R.buildForClause({
 				initializer: slots._initializer,
 				condition: slots._condition,
 				update: slots._update
-			} as never),
-		units: ['condition']
-	},
-	[TSKindId.RangeClause]: {
-		build: (slots) =>
-			R.buildRangeClause({ receiveStatementGroup: slots._receive_statement_group, right: slots._right } as never),
-		units: ['right']
-	},
-	[TSKindId.ExpressionSwitchStatement]: {
-		build: (slots) =>
-			R.buildExpressionSwitchStatement({
+			} as never);
+		case 198 /* RangeClause */:
+			return R.buildRangeClause({
+				receiveStatementGroup: slots._receive_statement_group,
+				right: slots._right
+			} as never);
+		case 199 /* ExpressionSwitchStatement */:
+			return R.buildExpressionSwitchStatement({
 				initializer: slots._initializer,
 				value: slots._value,
 				elements: slots._elements
-			} as never),
-		many: ['elements'],
-		units: ['value']
-	},
-	[TSKindId.ExpressionCase]: {
-		build: (slots) => R.buildExpressionCase({ value: slots._value, statementList: slots._statement_list } as never),
-		properties: {
-			value: { via: [[TSKindId.ExpressionList, 'expressions']] },
-			statementList: { via: [[TSKindId.StatementList, 'content']] }
-		}
-	},
-	[TSKindId.DefaultCase]: {
-		build: (slots) => R.buildDefaultCase(slots._statement_list as never),
-		properties: { statementList: { via: [[TSKindId.StatementList, 'content']] } }
-	},
-	[TSKindId.TypeSwitchStatement]: {
-		build: (slots) =>
-			R.buildTypeSwitchStatement({
+			} as never);
+		case 200 /* ExpressionCase */:
+			return R.buildExpressionCase({ value: slots._value, statementList: slots._statement_list } as never);
+		case 201 /* DefaultCase */:
+			return R.buildDefaultCase(slots._statement_list as never);
+		case 202 /* TypeSwitchStatement */:
+			return R.buildTypeSwitchStatement({
 				initializer: slots._initializer,
 				alias: slots._alias,
 				value: slots._value,
 				elements: slots._elements
-			} as never),
-		many: ['elements'],
-		units: ['value'],
-		properties: { alias: { via: [[TSKindId.ExpressionList, 'expressions']] } }
-	},
-	[TSKindId.TypeCase]: {
-		build: (slots) => R.buildTypeCase({ types: slots._type, statementList: slots._statement_list } as never),
-		many: ['types'],
-		properties: { statementList: { via: [[TSKindId.StatementList, 'content']] } }
-	},
-	[TSKindId.SelectStatement]: {
-		build: (slots) =>
-			R.buildSelectStatement(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildSelectStatement>)),
-		many: ['elements']
-	},
-	[TSKindId.CommunicationCase]: {
-		build: (slots) =>
-			R.buildCommunicationCase({ communication: slots._communication, statementList: slots._statement_list } as never),
-		properties: { statementList: { via: [[TSKindId.StatementList, 'content']] } }
-	},
-	[TSKindId.ParenthesizedExpression]: {
-		build: (slots) => R.buildParenthesizedExpression(slots._expression as never),
-		units: ['expression']
-	},
-	[TSKindId.CallExpression]: { build: (slots) => R.buildCallExpression(slots._content as never) },
-	[TSKindId.VariadicArgument]: {
-		build: (slots) => R.buildVariadicArgument(slots._expression as never),
-		units: ['expression']
-	},
-	[TSKindId.SpecialArgumentList]: {
-		build: (slots) => R.buildSpecialArgumentList(slots._special_argument_list_group as never),
-		properties: {
-			type: { group: 'specialArgumentListGroup', via: [[TSKindId.SpecialArgumentListGroup, 'type']] },
-			expressions: { group: 'specialArgumentListGroup', via: [[TSKindId.SpecialArgumentListGroup, 'expressions']] },
-			trailingComma: { group: 'specialArgumentListGroup', via: [[TSKindId.SpecialArgumentListGroup, 'trailingComma']] }
-		}
-	},
-	[TSKindId.ArgumentList]: {
-		build: (slots) => R.buildArgumentList(slots._elements as never),
-		properties: { elements: { via: [[TSKindId.ArgumentListElements, 'items']] } },
-		list: { items: 'elements' }
-	},
-	[TSKindId.SelectorExpression]: {
-		build: (slots) => R.buildSelectorExpression({ operand: slots._operand, field: slots._field } as never),
-		units: ['operand']
-	},
-	[TSKindId.IndexExpression]: {
-		build: (slots) => R.buildIndexExpression({ operand: slots._operand, index: slots._index } as never),
-		units: ['operand', 'index']
-	},
-	[TSKindId.SliceExpression]: {
-		build: (slots) =>
-			R.buildSliceExpression({
+			} as never);
+		case 204 /* TypeCase */:
+			return R.buildTypeCase({ types: slots._type, statementList: slots._statement_list } as never);
+		case 205 /* SelectStatement */:
+			return R.buildSelectStatement(
+				...((slots._elements ?? []) as unknown as Parameters<typeof R.buildSelectStatement>)
+			);
+		case 206 /* CommunicationCase */:
+			return R.buildCommunicationCase({
+				communication: slots._communication,
+				statementList: slots._statement_list
+			} as never);
+		case 208 /* ParenthesizedExpression */:
+			return R.buildParenthesizedExpression(slots._expression as never);
+		case 209 /* CallExpression */:
+			return R.buildCallExpression(slots._content as never);
+		case 210 /* VariadicArgument */:
+			return R.buildVariadicArgument(slots._expression as never);
+		case 211 /* SpecialArgumentList */:
+			return R.buildSpecialArgumentList(slots._special_argument_list_group as never);
+		case 212 /* ArgumentList */:
+			return R.buildArgumentList(slots._elements as never);
+		case 213 /* SelectorExpression */:
+			return R.buildSelectorExpression({ operand: slots._operand, field: slots._field } as never);
+		case 214 /* IndexExpression */:
+			return R.buildIndexExpression({ operand: slots._operand, index: slots._index } as never);
+		case 215 /* SliceExpression */:
+			return R.buildSliceExpression({
 				operand: slots._operand,
 				start: slots._start,
 				end: slots._end,
 				capacity: slots._capacity
-			} as never),
-		units: ['operand', 'start', 'end', 'capacity']
-	},
-	[TSKindId.TypeAssertionExpression]: {
-		build: (slots) => R.buildTypeAssertionExpression({ operand: slots._operand, type: slots._type } as never),
-		units: ['operand']
-	},
-	[TSKindId.TypeConversionExpression]: {
-		build: (slots, options) =>
-			R.buildTypeConversionExpression(
+			} as never);
+		case 216 /* TypeAssertionExpression */:
+			return R.buildTypeAssertionExpression({ operand: slots._operand, type: slots._type } as never);
+		case 217 /* TypeConversionExpression */:
+			return R.buildTypeConversionExpression(
 				{ type: slots._type, operand: slots._operand } as never,
 				{ trailingComma: slots._trailing_comma, ...options } as never
-			),
-		units: ['operand']
-	},
-	[TSKindId.TypeInstantiationExpression]: {
-		build: (slots) => R.buildTypeInstantiationExpression({ type: slots._type, types: slots._types } as never),
-		properties: { types: { via: [[TSKindId.Types, 'items']] } }
-	},
-	[TSKindId.CompositeLiteral]: {
-		build: (slots) => R.buildCompositeLiteral({ type: slots._type, body: slots._body } as never),
-		properties: {
-			body: {
-				via: [
-					[TSKindId.LiteralValue, 'elements'],
-					[TSKindId.LiteralValueElements, 'items']
-				]
-			}
-		}
-	},
-	[TSKindId.LiteralValue]: {
-		build: (slots) => R.buildLiteralValue(slots._elements as never),
-		properties: { elements: { via: [[TSKindId.LiteralValueElements, 'items']] } },
-		list: { items: 'elements' }
-	},
-	[TSKindId.LiteralElement]: {
-		build: (slots) => R.buildLiteralElement(slots._content as never),
-		units: ['content'],
-		properties: { content: { list: TSKindId.LiteralValue } }
-	},
-	[TSKindId.KeyedElement]: {
-		build: (slots) => R.buildKeyedElement({ key: slots._key, value: slots._value } as never),
-		properties: {
-			key: { via: [[TSKindId.LiteralElement, 'content']] },
-			value: { via: [[TSKindId.LiteralElement, 'content']] }
-		}
-	},
-	[TSKindId.FuncLiteral]: {
-		build: (slots) =>
-			R.buildFuncLiteral({ parameters: slots._parameters, returnType: slots._return_type, body: slots._body } as never),
-		properties: {
-			parameters: {
-				via: [
-					[TSKindId.ParameterList, 'elements'],
-					[TSKindId.ParameterListElements, 'items']
-				]
-			},
-			returnType: { list: TSKindId.ParameterList },
-			body: {
-				via: [
-					[TSKindId.Block, 'statementList'],
-					[TSKindId.StatementList, 'content']
-				]
-			}
-		}
-	},
-	[TSKindId.UnaryExpression]: {
-		build: (slots) => R.buildUnaryExpression({ operator: slots._operator, operand: slots._operand } as never),
-		units: ['operand']
-	},
-	[TSKindId.BinaryExpression]: {
-		build: (slots) =>
-			R.buildBinaryExpression({ left: slots._left, operator: slots._operator, right: slots._right } as never),
-		units: ['left', 'right']
-	},
-	[TSKindId.QualifiedType]: {
-		build: (slots) => R.buildQualifiedType({ package: slots._package, name: slots._name } as never),
-		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'QualifiedType.name')
-	},
-	[TSKindId.RawStringLiteral]: {
-		build: (slots) => R.buildRawStringLiteral(slots._raw_string_literal_content as never)
-	},
-	[TSKindId.InterpretedStringLiteral]: {
-		build: (slots) =>
-			R.buildInterpretedStringLiteral(
+			);
+		case 218 /* TypeInstantiationExpression */:
+			return R.buildTypeInstantiationExpression({ type: slots._type, types: slots._types } as never);
+		case 219 /* CompositeLiteral */:
+			return R.buildCompositeLiteral({ type: slots._type, body: slots._body } as never);
+		case 220 /* LiteralValue */:
+			return R.buildLiteralValue(slots._elements as never);
+		case 221 /* LiteralElement */:
+			return R.buildLiteralElement(slots._content as never);
+		case 222 /* KeyedElement */:
+			return R.buildKeyedElement({ key: slots._key, value: slots._value } as never);
+		case 223 /* FuncLiteral */:
+			return R.buildFuncLiteral({
+				parameters: slots._parameters,
+				returnType: slots._return_type,
+				body: slots._body
+			} as never);
+		case 224 /* UnaryExpression */:
+			return R.buildUnaryExpression({ operator: slots._operator, operand: slots._operand } as never);
+		case 225 /* BinaryExpression */:
+			return R.buildBinaryExpression({ left: slots._left, operator: slots._operator, right: slots._right } as never);
+		case 226 /* QualifiedType */:
+			return R.buildQualifiedType({ package: slots._package, name: slots._name } as never);
+		case 227 /* RawStringLiteral */:
+			return R.buildRawStringLiteral(slots._raw_string_literal_content as never);
+		case 228 /* InterpretedStringLiteral */:
+			return R.buildInterpretedStringLiteral(
 				...((slots._elements ?? []) as unknown as Parameters<typeof R.buildInterpretedStringLiteral>)
-			),
-		many: ['elements']
-	},
-	[TSKindId.EscapeSequenceArm1]: {
-		build: (slots) => R.buildEscapeSequenceArm1(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.EscapeSequenceArm2]: {
-		build: (slots) => R.buildEscapeSequenceArm2(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.EscapeSequenceArm3]: {
-		build: (slots) => R.buildEscapeSequenceArm3(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.EscapeSequenceArm4]: {
-		build: (slots) => R.buildEscapeSequenceArm4(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.EscapeSequenceArm5]: {
-		build: (slots) => R.buildEscapeSequenceArm5(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.FloatLiteralArm1]: {
-		build: (slots) => R.buildFloatLiteralArm1({ content: slots._content, content2: slots._content2 } as never),
-		texts: ['content', 'content2']
-	},
-	[TSKindId.FloatLiteralArm3]: {
-		build: (slots) => R.buildFloatLiteralArm3(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.FloatLiteralArm4Arm1]: {
-		build: (slots) => R.buildFloatLiteralArm4Arm1({ prefix: slots._prefix, content: slots._content } as never),
-		texts: ['prefix', 'content']
-	},
-	[TSKindId.FloatLiteralArm4Arm2]: {
-		build: (slots) => R.buildFloatLiteralArm4Arm2({ prefix: slots._prefix, content: slots._content } as never),
-		texts: ['prefix', 'content']
-	},
-	[TSKindId.FloatLiteralArm4Arm3]: {
-		build: (slots) => R.buildFloatLiteralArm4Arm3({ prefix: slots._prefix, content: slots._content } as never),
-		texts: ['prefix', 'content']
-	},
-	[TSKindId.ImaginaryLiteralArm1]: {
-		build: (slots) => R.buildImaginaryLiteralArm1(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.ImaginaryLiteralArm2]: {
-		build: (slots) => R.buildImaginaryLiteralArm2(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.ImaginaryLiteralArm3]: {
-		build: (slots) => R.buildImaginaryLiteralArm3(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.ImaginaryLiteralArm4]: {
-		build: (slots) => R.buildImaginaryLiteralArm4(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.ImaginaryLiteralArm5]: {
-		build: (slots) => R.buildImaginaryLiteralArm5(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.ImaginaryLiteralArm6]: {
-		build: (slots) => R.buildImaginaryLiteralArm6(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.ImaginaryLiteralArm7]: {
-		build: (slots) => R.buildImaginaryLiteralArm7(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.ImaginaryLiteralArm8]: {
-		build: (slots) => R.buildImaginaryLiteralArm8(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.ImaginaryLiteralArm9Arm1]: {
-		build: (slots) => R.buildImaginaryLiteralArm9Arm1(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.ImaginaryLiteralArm9Arm2]: {
-		build: (slots) => R.buildImaginaryLiteralArm9Arm2(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.ImaginaryLiteralArm9Arm3]: {
-		build: (slots) => R.buildImaginaryLiteralArm9Arm3(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.CommentArm1]: { build: (slots) => R.buildCommentArm1(slots._content as never), texts: ['content'] },
-	[TSKindId.CommentArm2]: {
-		build: (slots) => R.buildCommentArm2(slots._content as never),
-		texts: ['content'],
-		check: (node, handle) => checkDelimited(handle, node, _delimited_buildCommentArm2, [node.content!()])
-	},
-	[TSKindId.SourceFileArm1]: {
-		build: (slots) => R.buildSourceFileArm1({ statement: slots._statement, terminator: slots._terminator } as never),
-		units: ['statement', 'terminator']
-	},
-	[TSKindId.SourceFileArm2]: {
-		build: (slots) =>
-			R.buildSourceFileArm2({
+			);
+		case 75 /* EscapeSequenceArm1 */:
+			return R.buildEscapeSequenceArm1(slots._content as never);
+		case 76 /* EscapeSequenceArm2 */:
+			return R.buildEscapeSequenceArm2(slots._content as never);
+		case 77 /* EscapeSequenceArm3 */:
+			return R.buildEscapeSequenceArm3(slots._content as never);
+		case 78 /* EscapeSequenceArm4 */:
+			return R.buildEscapeSequenceArm4(slots._content as never);
+		case 79 /* EscapeSequenceArm5 */:
+			return R.buildEscapeSequenceArm5(slots._content as never);
+		case 85 /* FloatLiteralArm1 */:
+			return R.buildFloatLiteralArm1({ content: slots._content, content2: slots._content2 } as never);
+		case 87 /* FloatLiteralArm3 */:
+			return R.buildFloatLiteralArm3(slots._content as never);
+		case 88 /* FloatLiteralArm4Arm1 */:
+			return R.buildFloatLiteralArm4Arm1({ prefix: slots._prefix, content: slots._content } as never);
+		case 89 /* FloatLiteralArm4Arm2 */:
+			return R.buildFloatLiteralArm4Arm2({ prefix: slots._prefix, content: slots._content } as never);
+		case 90 /* FloatLiteralArm4Arm3 */:
+			return R.buildFloatLiteralArm4Arm3({ prefix: slots._prefix, content: slots._content } as never);
+		case 91 /* ImaginaryLiteralArm1 */:
+			return R.buildImaginaryLiteralArm1(slots._content as never);
+		case 92 /* ImaginaryLiteralArm2 */:
+			return R.buildImaginaryLiteralArm2(slots._content as never);
+		case 93 /* ImaginaryLiteralArm3 */:
+			return R.buildImaginaryLiteralArm3(slots._content as never);
+		case 94 /* ImaginaryLiteralArm4 */:
+			return R.buildImaginaryLiteralArm4(slots._content as never);
+		case 95 /* ImaginaryLiteralArm5 */:
+			return R.buildImaginaryLiteralArm5(slots._content as never);
+		case 96 /* ImaginaryLiteralArm6 */:
+			return R.buildImaginaryLiteralArm6(slots._content as never);
+		case 97 /* ImaginaryLiteralArm7 */:
+			return R.buildImaginaryLiteralArm7(slots._content as never);
+		case 98 /* ImaginaryLiteralArm8 */:
+			return R.buildImaginaryLiteralArm8(slots._content as never);
+		case 99 /* ImaginaryLiteralArm9Arm1 */:
+			return R.buildImaginaryLiteralArm9Arm1(slots._content as never);
+		case 100 /* ImaginaryLiteralArm9Arm2 */:
+			return R.buildImaginaryLiteralArm9Arm2(slots._content as never);
+		case 101 /* ImaginaryLiteralArm9Arm3 */:
+			return R.buildImaginaryLiteralArm9Arm3(slots._content as never);
+		case 102 /* CommentArm1 */:
+			return R.buildCommentArm1(slots._content as never);
+		case 103 /* CommentArm2 */:
+			return R.buildCommentArm2(slots._content as never);
+		case 236 /* SourceFileArm1 */:
+			return R.buildSourceFileArm1({ statement: slots._statement, terminator: slots._terminator } as never);
+		case 237 /* SourceFileArm2 */:
+			return R.buildSourceFileArm2({
 				topLevelDeclaration: slots._top_level_declaration,
 				terminator: slots._terminator
-			} as never),
-		units: ['terminator']
-	},
-	[TSKindId.ImportSpecs]: {
-		build: (slots, options) =>
-			R.buildImportSpecs({ separator: slots._separator, ...options } as never, (slots._item ?? []) as never),
-		many: ['items'],
-		settings: [['separator', '_separator']],
-		list: {
-			items: 'items',
-			wrapper: {
-				kind: TSKindId.ImportSpec,
-				content: 'module',
-				decorations: [{ accessor: 'name', storage: '_name', many: false }]
-			}
-		}
-	},
-	[TSKindId.TypeParameterDeclarations]: {
-		build: (slots, options) =>
-			R.buildTypeParameterDeclarations(
+			} as never);
+		case 238 /* ImportSpecs */:
+			return R.buildImportSpecs({ separator: slots._separator, ...options } as never, (slots._item ?? []) as never);
+		case 239 /* TypeParameterDeclarations */:
+			return R.buildTypeParameterDeclarations(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
-			),
-		many: ['items'],
-		settings: [['delimiter', '_delimiter']],
-		list: { items: 'items' }
-	},
-	[TSKindId.ParameterListElements]: {
-		build: (slots, options) =>
-			R.buildParameterListElements({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
-		many: ['items'],
-		settings: [['delimiter', '_delimiter']],
-		list: { items: 'items' }
-	},
-	[TSKindId.TypeDeclarationElements]: {
-		build: (slots, options) =>
-			R.buildTypeDeclarationElements(
+			);
+		case 240 /* ParameterListElements */:
+			return R.buildParameterListElements(
+				{ delimiter: slots._delimiter, ...options } as never,
+				(slots._item ?? []) as never
+			);
+		case 241 /* TypeDeclarationElements */:
+			return R.buildTypeDeclarationElements(
 				{ separator: slots._separator, ...options } as never,
 				(slots._item ?? []) as never
-			),
-		many: ['items'],
-		settings: [['separator', '_separator']],
-		list: { items: 'items' }
-	},
-	[TSKindId.TypeElems]: {
-		build: (slots, options) =>
-			R.buildTypeElems({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
-		many: ['items'],
-		settings: [['delimiter', '_delimiter']],
-		list: { items: 'items' }
-	},
-	[TSKindId.FieldDeclarations]: {
-		build: (slots, options) =>
-			R.buildFieldDeclarations({ separator: slots._separator, ...options } as never, (slots._item ?? []) as never),
-		many: ['items'],
-		settings: [['separator', '_separator']],
-		list: { items: 'items' }
-	},
-	[TSKindId.InterfaceElems]: {
-		build: (slots, options) =>
-			R.buildInterfaceElems({ separator: slots._separator, ...options } as never, (slots._item ?? []) as never),
-		many: ['items'],
-		settings: [['separator', '_separator']],
-		list: { items: 'items' }
-	},
-	[TSKindId.Statements]: {
-		build: (slots, options) =>
-			R.buildStatements({ separator: slots._separator, ...options } as never, (slots._item ?? []) as never),
-		many: ['items'],
-		units: ['items'],
-		settings: [['separator', '_separator']],
-		list: { items: 'items' }
-	},
-	[TSKindId.CallExpressionArm1]: {
-		build: (slots) => R.buildCallExpressionArm1({ function: slots._function, arguments: slots._arguments } as never),
-		properties: { arguments: { via: [[TSKindId.SpecialArgumentList, 'specialArgumentListGroup']] } }
-	},
-	[TSKindId.CallExpressionArm2]: {
-		build: (slots) =>
-			R.buildCallExpressionArm2({
+			);
+		case 242 /* TypeElems */:
+			return R.buildTypeElems({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never);
+		case 243 /* FieldDeclarations */:
+			return R.buildFieldDeclarations(
+				{ separator: slots._separator, ...options } as never,
+				(slots._item ?? []) as never
+			);
+		case 244 /* InterfaceElems */:
+			return R.buildInterfaceElems({ separator: slots._separator, ...options } as never, (slots._item ?? []) as never);
+		case 245 /* Statements */:
+			return R.buildStatements({ separator: slots._separator, ...options } as never, (slots._item ?? []) as never);
+		case 246 /* CallExpressionArm1 */:
+			return R.buildCallExpressionArm1({ function: slots._function, arguments: slots._arguments } as never);
+		case 247 /* CallExpressionArm2 */:
+			return R.buildCallExpressionArm2({
 				function: slots._function,
 				typeArguments: slots._type_arguments,
 				arguments: slots._arguments
-			} as never),
-		units: ['function'],
-		properties: {
-			typeArguments: {
-				via: [
-					[TSKindId.TypeArguments, 'typeElems'],
-					[TSKindId.TypeElems, 'items']
-				]
-			},
-			arguments: {
-				via: [
-					[TSKindId.ArgumentList, 'elements'],
-					[TSKindId.ArgumentListElements, 'items']
-				]
-			}
-		}
-	},
-	[TSKindId.ArgumentListElements]: {
-		build: (slots, options) =>
-			R.buildArgumentListElements({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
-		many: ['items'],
-		units: ['items'],
-		settings: [['delimiter', '_delimiter']],
-		list: { items: 'items' }
-	},
-	[TSKindId.Types]: {
-		build: (slots, options) =>
-			R.buildTypes({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
-		many: ['items'],
-		settings: [['delimiter', '_delimiter']],
-		list: { items: 'items' }
-	},
-	[TSKindId.LiteralValueElements]: {
-		build: (slots, options) =>
-			R.buildLiteralValueElements({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
-		many: ['items'],
-		settings: [['delimiter', '_delimiter']],
-		list: { items: 'items' }
-	},
-	[TSKindId.ImportSpecListGroup]: {
-		build: (slots) =>
-			R.buildImportSpecListGroup({
+			} as never);
+		case 248 /* ArgumentListElements */:
+			return R.buildArgumentListElements(
+				{ delimiter: slots._delimiter, ...options } as never,
+				(slots._item ?? []) as never
+			);
+		case 249 /* Types */:
+			return R.buildTypes({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never);
+		case 250 /* LiteralValueElements */:
+			return R.buildLiteralValueElements(
+				{ delimiter: slots._delimiter, ...options } as never,
+				(slots._item ?? []) as never
+			);
+		case 252 /* ImportSpecListGroup */:
+			return R.buildImportSpecListGroup({
 				importSpecs: slots._import_specs,
 				importSpecListArm: slots._import_spec_list_arm
-			} as never),
-		properties: { importSpecs: { via: [[TSKindId.ImportSpecs, 'items']] } }
-	},
-	[TSKindId.ConstDeclarationArm]: {
-		build: (slots, options) =>
-			R.buildConstDeclarationArm(
+			} as never);
+		case 253 /* ConstDeclarationArm */:
+			return R.buildConstDeclarationArm(
 				{ separator: slots._separator, ...options } as never,
 				(slots._const_spec ?? []) as never
-			),
-		many: ['constSpecs'],
-		settings: [['separator', '_separator']],
-		list: { items: 'constSpecs' }
-	},
-	[TSKindId.ConstSpecGroup]: {
-		build: (slots) => R.buildConstSpecGroup({ type: slots._type, value: slots._value } as never),
-		properties: { value: { via: [[TSKindId.ExpressionList, 'expressions']] } }
-	},
-	[TSKindId.VarSpecArm]: {
-		build: (slots) => R.buildVarSpecArm({ type: slots._type, value: slots._value } as never),
-		properties: { value: { via: [[TSKindId.ExpressionList, 'expressions']] } }
-	},
-	[TSKindId.TypeDeclarationGroup]: {
-		build: (slots) =>
-			R.buildTypeDeclarationGroup({
+			);
+		case 254 /* ConstSpecGroup */:
+			return R.buildConstSpecGroup({ type: slots._type, value: slots._value } as never);
+		case 255 /* VarSpecArm */:
+			return R.buildVarSpecArm({ type: slots._type, value: slots._value } as never);
+		case 256 /* TypeDeclarationGroup */:
+			return R.buildTypeDeclarationGroup({
 				elements: slots._elements,
 				importSpecListArm: slots._import_spec_list_arm
-			} as never),
-		properties: { elements: { via: [[TSKindId.TypeDeclarationElements, 'items']] } }
-	},
-	[TSKindId.TypeDeclarationArm]: {
-		build: (slots) => R.buildTypeDeclarationArm(slots._type_declaration_group as never),
-		properties: {
-			elements: { group: 'typeDeclarationGroup', via: [[TSKindId.TypeDeclarationGroup, 'elements']] },
-			importSpecListArm: { group: 'typeDeclarationGroup', via: [[TSKindId.TypeDeclarationGroup, 'importSpecListArm']] }
-		}
-	},
-	[TSKindId.FieldDeclarationListGroup]: {
-		build: (slots) =>
-			R.buildFieldDeclarationListGroup({
+			} as never);
+		case 257 /* TypeDeclarationArm */:
+			return R.buildTypeDeclarationArm(slots._type_declaration_group as never);
+		case 258 /* FieldDeclarationListGroup */:
+			return R.buildFieldDeclarationListGroup({
 				fieldDeclarations: slots._field_declarations,
 				importSpecListArm: slots._import_spec_list_arm
-			} as never),
-		properties: { fieldDeclarations: { via: [[TSKindId.FieldDeclarations, 'items']] } }
-	},
-	[TSKindId.FieldDeclarationArm]: { build: (slots) => R.buildFieldDeclarationArm(slots._type as never) },
-	[TSKindId.InterfaceTypeGroup]: {
-		build: (slots) =>
-			R.buildInterfaceTypeGroup({
+			} as never);
+		case 259 /* FieldDeclarationArm */:
+			return R.buildFieldDeclarationArm(slots._type as never);
+		case 260 /* InterfaceTypeGroup */:
+			return R.buildInterfaceTypeGroup({
 				interfaceElems: slots._interface_elems,
 				importSpecListArm: slots._import_spec_list_arm
-			} as never),
-		properties: { interfaceElems: { via: [[TSKindId.InterfaceElems, 'items']] } }
-	},
-	[TSKindId.StatementListGroup]: {
-		build: (slots) =>
-			R.buildStatementListGroup({
+			} as never);
+		case 261 /* StatementListGroup */:
+			return R.buildStatementListGroup({
 				sourceFileText: slots._source_file_text,
 				emptyLabeledStatement: slots._empty_labeled_statement
-			} as never),
-		units: ['sourceFileText']
-	},
-	[TSKindId.StatementListArm]: {
-		build: (slots) =>
-			R.buildStatementListArm({
+			} as never);
+		case 262 /* StatementListArm */:
+			return R.buildStatementListArm({
 				statements: slots._statements,
 				statementListGroup: slots._statement_list_group
-			} as never),
-		properties: { statements: { via: [[TSKindId.Statements, 'items']] } }
-	},
-	[TSKindId.ReceiveStatementGroup]: {
-		build: (slots) => R.buildReceiveStatementGroup({ left: slots._left, operator: slots._operator } as never),
-		properties: { left: { via: [[TSKindId.ExpressionList, 'expressions']] } }
-	},
-	[TSKindId.SpecialArgumentListGroup]: {
-		build: (slots, options) =>
-			R.buildSpecialArgumentListGroup(
+			} as never);
+		case 263 /* ReceiveStatementGroup */:
+			return R.buildReceiveStatementGroup({ left: slots._left, operator: slots._operator } as never);
+		case 264 /* SpecialArgumentListGroup */:
+			return R.buildSpecialArgumentListGroup(
 				{ type: slots._type, expressions: slots._expression } as never,
 				{ trailingComma: slots._trailing_comma, ...options } as never
-			),
-		many: ['expressions'],
-		units: ['expressions']
-	},
-	[TSKindId.ChannelTypeBidirectional]: { build: (slots) => R.buildChannelTypeBidirectional(slots._value as never) },
-	[TSKindId.ChannelTypeSendOnly]: { build: (slots) => R.buildChannelTypeSendOnly(slots._value as never) },
-	[TSKindId.ChannelTypeReceiveOnly]: { build: (slots) => R.buildChannelTypeReceiveOnly(slots._value as never) },
-	[TSKindId.RuneLiteralPlain]: {
-		build: (slots) => R.buildRuneLiteralPlain(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.RuneLiteralEscapedHexByte]: {
-		build: (slots) => R.buildRuneLiteralEscapedHexByte(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.RuneLiteralEscapedOctalByte]: {
-		build: (slots) => R.buildRuneLiteralEscapedOctalByte(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.RuneLiteralEscapedLittleU]: {
-		build: (slots) => R.buildRuneLiteralEscapedLittleU(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.RuneLiteralEscapedBigU]: {
-		build: (slots) => R.buildRuneLiteralEscapedBigU(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.RuneLiteralEscapedChar]: {
-		build: (slots) => R.buildRuneLiteralEscapedChar(slots._content as never),
-		texts: ['content']
-	},
-	[TSKindId.TypeConstraint]: {
-		build: (slots) =>
-			R.buildTypeConstraint(...((slots._type ?? []) as unknown as Parameters<typeof R.buildTypeConstraint>)),
-		many: ['types']
+			);
+		case 265 /* ChannelTypeBidirectional */:
+			return R.buildChannelTypeBidirectional(slots._value as never);
+		case 266 /* ChannelTypeSendOnly */:
+			return R.buildChannelTypeSendOnly(slots._value as never);
+		case 267 /* ChannelTypeReceiveOnly */:
+			return R.buildChannelTypeReceiveOnly(slots._value as never);
+		case 117 /* RuneLiteralPlain */:
+			return R.buildRuneLiteralPlain(slots._content as never);
+		case 118 /* RuneLiteralEscapedHexByte */:
+			return R.buildRuneLiteralEscapedHexByte(slots._content as never);
+		case 119 /* RuneLiteralEscapedOctalByte */:
+			return R.buildRuneLiteralEscapedOctalByte(slots._content as never);
+		case 120 /* RuneLiteralEscapedLittleU */:
+			return R.buildRuneLiteralEscapedLittleU(slots._content as never);
+		case 121 /* RuneLiteralEscapedBigU */:
+			return R.buildRuneLiteralEscapedBigU(slots._content as never);
+		case 122 /* RuneLiteralEscapedChar */:
+			return R.buildRuneLiteralEscapedChar(slots._content as never);
+		case 294 /* TypeConstraint */:
+			return R.buildTypeConstraint(...((slots._type ?? []) as unknown as Parameters<typeof R.buildTypeConstraint>));
 	}
-};
+	return undefined;
+}
+
+export function hasDraft(kind: number): boolean {
+	switch (kind) {
+		case 133 /* SourceFile */:
+		case 134 /* PackageClause */:
+		case 135 /* ImportDeclaration */:
+		case 136 /* ImportSpec */:
+		case 138 /* ImportSpecList */:
+		case 140 /* ConstDeclaration */:
+		case 141 /* ConstSpec */:
+		case 142 /* VarDeclaration */:
+		case 143 /* VarSpec */:
+		case 144 /* VarSpecList */:
+		case 145 /* FunctionDeclaration */:
+		case 146 /* MethodDeclaration */:
+		case 147 /* TypeParameterList */:
+		case 148 /* TypeParameterDeclaration */:
+		case 149 /* ParameterList */:
+		case 150 /* ParameterDeclaration */:
+		case 151 /* VariadicParameterDeclaration */:
+		case 152 /* TypeAlias */:
+		case 153 /* TypeDeclaration */:
+		case 154 /* TypeSpec */:
+		case 155 /* ExpressionList */:
+		case 156 /* ParenthesizedType */:
+		case 158 /* GenericType */:
+		case 159 /* TypeArguments */:
+		case 160 /* PointerType */:
+		case 161 /* ArrayType */:
+		case 162 /* ImplicitLengthArrayType */:
+		case 163 /* SliceType */:
+		case 164 /* StructType */:
+		case 165 /* NegatedType */:
+		case 166 /* FieldDeclarationList */:
+		case 167 /* FieldDeclaration */:
+		case 168 /* InterfaceType */:
+		case 169 /* MethodElem */:
+		case 170 /* TypeElem */:
+		case 171 /* MapType */:
+		case 173 /* FunctionType */:
+		case 174 /* Block */:
+		case 175 /* StatementList */:
+		case 179 /* ExpressionStatement */:
+		case 180 /* SendStatement */:
+		case 181 /* ReceiveStatement */:
+		case 182 /* IncStatement */:
+		case 183 /* DecStatement */:
+		case 184 /* AssignmentStatement */:
+		case 185 /* ShortVarDeclaration */:
+		case 186 /* LabeledStatement */:
+		case 187 /* EmptyLabeledStatement */:
+		case 189 /* BreakStatement */:
+		case 190 /* ContinueStatement */:
+		case 191 /* GotoStatement */:
+		case 192 /* ReturnStatement */:
+		case 193 /* GoStatement */:
+		case 194 /* DeferStatement */:
+		case 195 /* IfStatement */:
+		case 196 /* ForStatement */:
+		case 197 /* ForClause */:
+		case 198 /* RangeClause */:
+		case 199 /* ExpressionSwitchStatement */:
+		case 200 /* ExpressionCase */:
+		case 201 /* DefaultCase */:
+		case 202 /* TypeSwitchStatement */:
+		case 204 /* TypeCase */:
+		case 205 /* SelectStatement */:
+		case 206 /* CommunicationCase */:
+		case 208 /* ParenthesizedExpression */:
+		case 209 /* CallExpression */:
+		case 210 /* VariadicArgument */:
+		case 211 /* SpecialArgumentList */:
+		case 212 /* ArgumentList */:
+		case 213 /* SelectorExpression */:
+		case 214 /* IndexExpression */:
+		case 215 /* SliceExpression */:
+		case 216 /* TypeAssertionExpression */:
+		case 217 /* TypeConversionExpression */:
+		case 218 /* TypeInstantiationExpression */:
+		case 219 /* CompositeLiteral */:
+		case 220 /* LiteralValue */:
+		case 221 /* LiteralElement */:
+		case 222 /* KeyedElement */:
+		case 223 /* FuncLiteral */:
+		case 224 /* UnaryExpression */:
+		case 225 /* BinaryExpression */:
+		case 226 /* QualifiedType */:
+		case 227 /* RawStringLiteral */:
+		case 228 /* InterpretedStringLiteral */:
+		case 75 /* EscapeSequenceArm1 */:
+		case 76 /* EscapeSequenceArm2 */:
+		case 77 /* EscapeSequenceArm3 */:
+		case 78 /* EscapeSequenceArm4 */:
+		case 79 /* EscapeSequenceArm5 */:
+		case 85 /* FloatLiteralArm1 */:
+		case 87 /* FloatLiteralArm3 */:
+		case 88 /* FloatLiteralArm4Arm1 */:
+		case 89 /* FloatLiteralArm4Arm2 */:
+		case 90 /* FloatLiteralArm4Arm3 */:
+		case 91 /* ImaginaryLiteralArm1 */:
+		case 92 /* ImaginaryLiteralArm2 */:
+		case 93 /* ImaginaryLiteralArm3 */:
+		case 94 /* ImaginaryLiteralArm4 */:
+		case 95 /* ImaginaryLiteralArm5 */:
+		case 96 /* ImaginaryLiteralArm6 */:
+		case 97 /* ImaginaryLiteralArm7 */:
+		case 98 /* ImaginaryLiteralArm8 */:
+		case 99 /* ImaginaryLiteralArm9Arm1 */:
+		case 100 /* ImaginaryLiteralArm9Arm2 */:
+		case 101 /* ImaginaryLiteralArm9Arm3 */:
+		case 102 /* CommentArm1 */:
+		case 103 /* CommentArm2 */:
+		case 236 /* SourceFileArm1 */:
+		case 237 /* SourceFileArm2 */:
+		case 238 /* ImportSpecs */:
+		case 239 /* TypeParameterDeclarations */:
+		case 240 /* ParameterListElements */:
+		case 241 /* TypeDeclarationElements */:
+		case 242 /* TypeElems */:
+		case 243 /* FieldDeclarations */:
+		case 244 /* InterfaceElems */:
+		case 245 /* Statements */:
+		case 246 /* CallExpressionArm1 */:
+		case 247 /* CallExpressionArm2 */:
+		case 248 /* ArgumentListElements */:
+		case 249 /* Types */:
+		case 250 /* LiteralValueElements */:
+		case 252 /* ImportSpecListGroup */:
+		case 253 /* ConstDeclarationArm */:
+		case 254 /* ConstSpecGroup */:
+		case 255 /* VarSpecArm */:
+		case 256 /* TypeDeclarationGroup */:
+		case 257 /* TypeDeclarationArm */:
+		case 258 /* FieldDeclarationListGroup */:
+		case 259 /* FieldDeclarationArm */:
+		case 260 /* InterfaceTypeGroup */:
+		case 261 /* StatementListGroup */:
+		case 262 /* StatementListArm */:
+		case 263 /* ReceiveStatementGroup */:
+		case 264 /* SpecialArgumentListGroup */:
+		case 265 /* ChannelTypeBidirectional */:
+		case 266 /* ChannelTypeSendOnly */:
+		case 267 /* ChannelTypeReceiveOnly */:
+		case 117 /* RuneLiteralPlain */:
+		case 118 /* RuneLiteralEscapedHexByte */:
+		case 119 /* RuneLiteralEscapedOctalByte */:
+		case 120 /* RuneLiteralEscapedLittleU */:
+		case 121 /* RuneLiteralEscapedBigU */:
+		case 122 /* RuneLiteralEscapedChar */:
+		case 294 /* TypeConstraint */:
+			return true;
+	}
+	return false;
+}
+
+export function isRepeated(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 133 /* SourceFile */:
+		case 199 /* ExpressionSwitchStatement */:
+		case 202 /* TypeSwitchStatement */:
+		case 205 /* SelectStatement */:
+		case 228 /* InterpretedStringLiteral */:
+			return slot === 'elements';
+		case 141 /* ConstSpec */:
+		case 143 /* VarSpec */:
+		case 148 /* TypeParameterDeclaration */:
+		case 150 /* ParameterDeclaration */:
+		case 167 /* FieldDeclaration */:
+			return slot === 'names';
+		case 144 /* VarSpecList */:
+			return slot === 'varSpecs';
+		case 155 /* ExpressionList */:
+		case 264 /* SpecialArgumentListGroup */:
+			return slot === 'expressions';
+		case 170 /* TypeElem */:
+		case 204 /* TypeCase */:
+		case 294 /* TypeConstraint */:
+			return slot === 'types';
+		case 238 /* ImportSpecs */:
+		case 239 /* TypeParameterDeclarations */:
+		case 240 /* ParameterListElements */:
+		case 241 /* TypeDeclarationElements */:
+		case 242 /* TypeElems */:
+		case 243 /* FieldDeclarations */:
+		case 244 /* InterfaceElems */:
+		case 245 /* Statements */:
+		case 248 /* ArgumentListElements */:
+		case 249 /* Types */:
+		case 250 /* LiteralValueElements */:
+			return slot === 'items';
+		case 253 /* ConstDeclarationArm */:
+			return slot === 'constSpecs';
+	}
+	return false;
+}
+
+export function holdsUnits(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 136 /* ImportSpec */:
+			return slot === 'name';
+		case 155 /* ExpressionList */:
+		case 264 /* SpecialArgumentListGroup */:
+			return slot === 'expressions';
+		case 161 /* ArrayType */:
+			return slot === 'length';
+		case 179 /* ExpressionStatement */:
+		case 182 /* IncStatement */:
+		case 183 /* DecStatement */:
+		case 193 /* GoStatement */:
+		case 194 /* DeferStatement */:
+		case 208 /* ParenthesizedExpression */:
+		case 210 /* VariadicArgument */:
+			return slot === 'expression';
+		case 180 /* SendStatement */:
+			return slot === 'channel' || slot === 'value';
+		case 181 /* ReceiveStatement */:
+		case 198 /* RangeClause */:
+			return slot === 'right';
+		case 186 /* LabeledStatement */:
+			return slot === 'statement';
+		case 195 /* IfStatement */:
+		case 197 /* ForClause */:
+			return slot === 'condition';
+		case 196 /* ForStatement */:
+		case 221 /* LiteralElement */:
+			return slot === 'content';
+		case 199 /* ExpressionSwitchStatement */:
+		case 202 /* TypeSwitchStatement */:
+			return slot === 'value';
+		case 213 /* SelectorExpression */:
+		case 216 /* TypeAssertionExpression */:
+		case 217 /* TypeConversionExpression */:
+		case 224 /* UnaryExpression */:
+			return slot === 'operand';
+		case 214 /* IndexExpression */:
+			return slot === 'operand' || slot === 'index';
+		case 215 /* SliceExpression */:
+			return slot === 'operand' || slot === 'start' || slot === 'end' || slot === 'capacity';
+		case 225 /* BinaryExpression */:
+			return slot === 'left' || slot === 'right';
+		case 236 /* SourceFileArm1 */:
+			return slot === 'statement' || slot === 'terminator';
+		case 237 /* SourceFileArm2 */:
+			return slot === 'terminator';
+		case 245 /* Statements */:
+		case 248 /* ArgumentListElements */:
+			return slot === 'items';
+		case 247 /* CallExpressionArm2 */:
+			return slot === 'function';
+		case 261 /* StatementListGroup */:
+			return slot === 'sourceFileText';
+	}
+	return false;
+}
+
+export function holdsText(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 75 /* EscapeSequenceArm1 */:
+		case 76 /* EscapeSequenceArm2 */:
+		case 77 /* EscapeSequenceArm3 */:
+		case 78 /* EscapeSequenceArm4 */:
+		case 79 /* EscapeSequenceArm5 */:
+		case 87 /* FloatLiteralArm3 */:
+		case 91 /* ImaginaryLiteralArm1 */:
+		case 92 /* ImaginaryLiteralArm2 */:
+		case 93 /* ImaginaryLiteralArm3 */:
+		case 94 /* ImaginaryLiteralArm4 */:
+		case 95 /* ImaginaryLiteralArm5 */:
+		case 96 /* ImaginaryLiteralArm6 */:
+		case 97 /* ImaginaryLiteralArm7 */:
+		case 98 /* ImaginaryLiteralArm8 */:
+		case 99 /* ImaginaryLiteralArm9Arm1 */:
+		case 100 /* ImaginaryLiteralArm9Arm2 */:
+		case 101 /* ImaginaryLiteralArm9Arm3 */:
+		case 102 /* CommentArm1 */:
+		case 103 /* CommentArm2 */:
+		case 117 /* RuneLiteralPlain */:
+		case 118 /* RuneLiteralEscapedHexByte */:
+		case 119 /* RuneLiteralEscapedOctalByte */:
+		case 120 /* RuneLiteralEscapedLittleU */:
+		case 121 /* RuneLiteralEscapedBigU */:
+		case 122 /* RuneLiteralEscapedChar */:
+			return slot === 'content';
+		case 85 /* FloatLiteralArm1 */:
+			return slot === 'content' || slot === 'content2';
+		case 88 /* FloatLiteralArm4Arm1 */:
+		case 89 /* FloatLiteralArm4Arm2 */:
+		case 90 /* FloatLiteralArm4Arm3 */:
+			return slot === 'prefix' || slot === 'content';
+	}
+	return false;
+}
+
+export function restaged(kind: number, again: (slot: string) => void): void {
+	switch (kind) {
+		case 75 /* EscapeSequenceArm1 */:
+		case 76 /* EscapeSequenceArm2 */:
+		case 77 /* EscapeSequenceArm3 */:
+		case 78 /* EscapeSequenceArm4 */:
+		case 79 /* EscapeSequenceArm5 */:
+		case 87 /* FloatLiteralArm3 */:
+		case 91 /* ImaginaryLiteralArm1 */:
+		case 92 /* ImaginaryLiteralArm2 */:
+		case 93 /* ImaginaryLiteralArm3 */:
+		case 94 /* ImaginaryLiteralArm4 */:
+		case 95 /* ImaginaryLiteralArm5 */:
+		case 96 /* ImaginaryLiteralArm6 */:
+		case 97 /* ImaginaryLiteralArm7 */:
+		case 98 /* ImaginaryLiteralArm8 */:
+		case 99 /* ImaginaryLiteralArm9Arm1 */:
+		case 100 /* ImaginaryLiteralArm9Arm2 */:
+		case 101 /* ImaginaryLiteralArm9Arm3 */:
+		case 102 /* CommentArm1 */:
+		case 103 /* CommentArm2 */:
+		case 117 /* RuneLiteralPlain */:
+		case 118 /* RuneLiteralEscapedHexByte */:
+		case 119 /* RuneLiteralEscapedOctalByte */:
+		case 120 /* RuneLiteralEscapedLittleU */:
+		case 121 /* RuneLiteralEscapedBigU */:
+		case 122 /* RuneLiteralEscapedChar */:
+			again('content');
+			return;
+		case 85 /* FloatLiteralArm1 */:
+			again('content');
+			again('content2');
+			return;
+		case 88 /* FloatLiteralArm4Arm1 */:
+		case 89 /* FloatLiteralArm4Arm2 */:
+		case 90 /* FloatLiteralArm4Arm3 */:
+			again('prefix');
+			again('content');
+			return;
+	}
+}
+
+export function wrapperAt(kind: number, slot: string): number | undefined {
+	switch (kind) {
+		case 138 /* ImportSpecList */:
+			return slot === 'importSpecs' || slot === 'importSpecListArm' ? 252 /* ImportSpecListGroup */ : undefined;
+		case 141 /* ConstSpec */:
+			return slot === 'type' || slot === 'value' ? 254 /* ConstSpecGroup */ : undefined;
+		case 145 /* FunctionDeclaration */:
+			return slot === 'typeParameters'
+				? 147 /* TypeParameterList */
+				: slot === 'parameters'
+					? 149 /* ParameterList */
+					: undefined;
+		case 146 /* MethodDeclaration */:
+			return slot === 'receiver' || slot === 'parameters' ? 149 /* ParameterList */ : undefined;
+		case 147 /* TypeParameterList */:
+			return slot === 'typeParameterDeclarations' ? 239 /* TypeParameterDeclarations */ : undefined;
+		case 148 /* TypeParameterDeclaration */:
+			return slot === 'bounds' ? 294 /* TypeConstraint */ : undefined;
+		case 149 /* ParameterList */:
+			return slot === 'elements' ? 240 /* ParameterListElements */ : undefined;
+		case 152 /* TypeAlias */:
+		case 154 /* TypeSpec */:
+			return slot === 'typeParameters' ? 147 /* TypeParameterList */ : undefined;
+		case 158 /* GenericType */:
+			return slot === 'typeArguments' ? 159 /* TypeArguments */ : undefined;
+		case 159 /* TypeArguments */:
+			return slot === 'typeElems' ? 242 /* TypeElems */ : undefined;
+		case 164 /* StructType */:
+			return slot === 'fieldDeclarationList' ? 166 /* FieldDeclarationList */ : undefined;
+		case 166 /* FieldDeclarationList */:
+			return slot === 'fieldDeclarations' || slot === 'importSpecListArm'
+				? 258 /* FieldDeclarationListGroup */
+				: undefined;
+		case 167 /* FieldDeclaration */:
+			return slot === 'fieldDeclarationArm' ? 259 /* FieldDeclarationArm */ : undefined;
+		case 168 /* InterfaceType */:
+			return slot === 'interfaceElems' || slot === 'importSpecListArm' ? 260 /* InterfaceTypeGroup */ : undefined;
+		case 169 /* MethodElem */:
+		case 173 /* FunctionType */:
+			return slot === 'parameters' ? 149 /* ParameterList */ : undefined;
+		case 174 /* Block */:
+		case 201 /* DefaultCase */:
+		case 204 /* TypeCase */:
+		case 206 /* CommunicationCase */:
+			return slot === 'statementList' ? 175 /* StatementList */ : undefined;
+		case 184 /* AssignmentStatement */:
+		case 185 /* ShortVarDeclaration */:
+			return slot === 'left' || slot === 'right' ? 155 /* ExpressionList */ : undefined;
+		case 192 /* ReturnStatement */:
+			return slot === 'expressionList' ? 155 /* ExpressionList */ : undefined;
+		case 195 /* IfStatement */:
+			return slot === 'consequence' ? 174 /* Block */ : undefined;
+		case 196 /* ForStatement */:
+			return slot === 'body' ? 174 /* Block */ : undefined;
+		case 200 /* ExpressionCase */:
+			return slot === 'value'
+				? 155 /* ExpressionList */
+				: slot === 'statementList'
+					? 175 /* StatementList */
+					: undefined;
+		case 202 /* TypeSwitchStatement */:
+			return slot === 'alias' ? 155 /* ExpressionList */ : undefined;
+		case 211 /* SpecialArgumentList */:
+			return slot === 'type' || slot === 'expressions' || slot === 'trailingComma'
+				? 264 /* SpecialArgumentListGroup */
+				: undefined;
+		case 212 /* ArgumentList */:
+			return slot === 'elements' ? 248 /* ArgumentListElements */ : undefined;
+		case 218 /* TypeInstantiationExpression */:
+			return slot === 'types' ? 249 /* Types */ : undefined;
+		case 219 /* CompositeLiteral */:
+			return slot === 'body' ? 220 /* LiteralValue */ : undefined;
+		case 220 /* LiteralValue */:
+			return slot === 'elements' ? 250 /* LiteralValueElements */ : undefined;
+		case 222 /* KeyedElement */:
+			return slot === 'key' || slot === 'value' ? 221 /* LiteralElement */ : undefined;
+		case 223 /* FuncLiteral */:
+			return slot === 'parameters' ? 149 /* ParameterList */ : slot === 'body' ? 174 /* Block */ : undefined;
+		case 246 /* CallExpressionArm1 */:
+			return slot === 'arguments' ? 211 /* SpecialArgumentList */ : undefined;
+		case 247 /* CallExpressionArm2 */:
+			return slot === 'typeArguments'
+				? 159 /* TypeArguments */
+				: slot === 'arguments'
+					? 212 /* ArgumentList */
+					: undefined;
+		case 252 /* ImportSpecListGroup */:
+			return slot === 'importSpecs' ? 238 /* ImportSpecs */ : undefined;
+		case 254 /* ConstSpecGroup */:
+		case 255 /* VarSpecArm */:
+			return slot === 'value' ? 155 /* ExpressionList */ : undefined;
+		case 256 /* TypeDeclarationGroup */:
+			return slot === 'elements' ? 241 /* TypeDeclarationElements */ : undefined;
+		case 257 /* TypeDeclarationArm */:
+			return slot === 'elements' || slot === 'importSpecListArm' ? 256 /* TypeDeclarationGroup */ : undefined;
+		case 258 /* FieldDeclarationListGroup */:
+			return slot === 'fieldDeclarations' ? 243 /* FieldDeclarations */ : undefined;
+		case 260 /* InterfaceTypeGroup */:
+			return slot === 'interfaceElems' ? 244 /* InterfaceElems */ : undefined;
+		case 262 /* StatementListArm */:
+			return slot === 'statements' ? 245 /* Statements */ : undefined;
+		case 263 /* ReceiveStatementGroup */:
+			return slot === 'left' ? 155 /* ExpressionList */ : undefined;
+	}
+	return undefined;
+}
+
+export function groupAt(kind: number, slot: string): string | undefined {
+	switch (kind) {
+		case 138 /* ImportSpecList */:
+			return slot === 'importSpecs' || slot === 'importSpecListArm' ? 'importSpecListGroup' : undefined;
+		case 141 /* ConstSpec */:
+			return slot === 'type' || slot === 'value' ? 'constSpecGroup' : undefined;
+		case 166 /* FieldDeclarationList */:
+			return slot === 'fieldDeclarations' || slot === 'importSpecListArm' ? 'fieldDeclarationListGroup' : undefined;
+		case 168 /* InterfaceType */:
+			return slot === 'interfaceElems' || slot === 'importSpecListArm' ? 'interfaceTypeGroup' : undefined;
+		case 211 /* SpecialArgumentList */:
+			return slot === 'type' || slot === 'expressions' || slot === 'trailingComma'
+				? 'specialArgumentListGroup'
+				: undefined;
+		case 257 /* TypeDeclarationArm */:
+			return slot === 'elements' || slot === 'importSpecListArm' ? 'typeDeclarationGroup' : undefined;
+	}
+	return undefined;
+}
+
+export function listAt(kind: number, slot: string): number | undefined {
+	switch (kind) {
+		case 140 /* ConstDeclaration */:
+			return slot === 'content' ? 253 /* ConstDeclarationArm */ : undefined;
+		case 142 /* VarDeclaration */:
+			return slot === 'content' ? 144 /* VarSpecList */ : undefined;
+		case 145 /* FunctionDeclaration */:
+		case 146 /* MethodDeclaration */:
+		case 169 /* MethodElem */:
+		case 223 /* FuncLiteral */:
+			return slot === 'returnType' ? 149 /* ParameterList */ : undefined;
+		case 173 /* FunctionType */:
+			return slot === 'result' ? 149 /* ParameterList */ : undefined;
+		case 221 /* LiteralElement */:
+			return slot === 'content' ? 220 /* LiteralValue */ : undefined;
+	}
+	return undefined;
+}
+
+export function clearCrossed(kind: number, slot: string, clear: (slot: string) => void): void {
+	switch (kind) {
+		case 167 /* FieldDeclaration */:
+			if (slot === 'names') {
+				clear('fieldDeclarationArm');
+			}
+			if (slot === 'type') {
+				clear('fieldDeclarationArm');
+			}
+			if (slot === 'fieldDeclarationArm') {
+				clear('names');
+				clear('type');
+			}
+			return;
+	}
+}
+
+export function clearBranch(_kind: number, _slot: string, _clear: (slot: string) => void): void {}
+
+export function branchSlots(_kind: number): readonly string[] {
+	return [];
+}
+
+export function settingKey(kind: number, slot: string): string | undefined {
+	switch (kind) {
+		case 144 /* VarSpecList */:
+		case 238 /* ImportSpecs */:
+		case 241 /* TypeDeclarationElements */:
+		case 243 /* FieldDeclarations */:
+		case 244 /* InterfaceElems */:
+		case 245 /* Statements */:
+		case 253 /* ConstDeclarationArm */:
+			return slot === 'separator' ? '_separator' : undefined;
+		case 239 /* TypeParameterDeclarations */:
+		case 240 /* ParameterListElements */:
+		case 242 /* TypeElems */:
+		case 248 /* ArgumentListElements */:
+		case 249 /* Types */:
+		case 250 /* LiteralValueElements */:
+			return slot === 'delimiter' ? '_delimiter' : undefined;
+	}
+	return undefined;
+}
+
+export function itemsSlot(kind: number): string | undefined {
+	switch (kind) {
+		case 144 /* VarSpecList */:
+			return 'varSpecs';
+		case 147 /* TypeParameterList */:
+			return 'typeParameterDeclarations';
+		case 149 /* ParameterList */:
+		case 212 /* ArgumentList */:
+		case 220 /* LiteralValue */:
+			return 'elements';
+		case 159 /* TypeArguments */:
+			return 'typeElems';
+		case 238 /* ImportSpecs */:
+		case 239 /* TypeParameterDeclarations */:
+		case 240 /* ParameterListElements */:
+		case 241 /* TypeDeclarationElements */:
+		case 242 /* TypeElems */:
+		case 243 /* FieldDeclarations */:
+		case 244 /* InterfaceElems */:
+		case 245 /* Statements */:
+		case 248 /* ArgumentListElements */:
+		case 249 /* Types */:
+		case 250 /* LiteralValueElements */:
+			return 'items';
+		case 253 /* ConstDeclarationArm */:
+			return 'constSpecs';
+	}
+	return undefined;
+}
+
+export function itemWrapper(kind: number): ListViewWrapper | undefined {
+	switch (kind) {
+		case 238 /* ImportSpecs */:
+			return {
+				kind: 136 /* ImportSpec */,
+				content: 'module',
+				decorations: [{ accessor: 'name', storage: '_name', many: false }]
+			};
+	}
+	return undefined;
+}
+
+export function loneTrails(_kind: number): boolean {
+	return false;
+}
+
+export function shownNames(kind: number): readonly string[] {
+	switch (kind) {
+		case 138 /* ImportSpecList */:
+			return ['importSpecs', 'importSpecListArm'];
+		case 141 /* ConstSpec */:
+			return ['type', 'value'];
+		case 144 /* VarSpecList */:
+		case 238 /* ImportSpecs */:
+		case 241 /* TypeDeclarationElements */:
+		case 243 /* FieldDeclarations */:
+		case 244 /* InterfaceElems */:
+		case 245 /* Statements */:
+		case 253 /* ConstDeclarationArm */:
+			return ['separator'];
+		case 166 /* FieldDeclarationList */:
+			return ['fieldDeclarations', 'importSpecListArm'];
+		case 168 /* InterfaceType */:
+			return ['interfaceElems', 'importSpecListArm'];
+		case 211 /* SpecialArgumentList */:
+			return ['type', 'expressions', 'trailingComma'];
+		case 239 /* TypeParameterDeclarations */:
+		case 240 /* ParameterListElements */:
+		case 242 /* TypeElems */:
+		case 248 /* ArgumentListElements */:
+		case 249 /* Types */:
+		case 250 /* LiteralValueElements */:
+			return ['delimiter'];
+		case 257 /* TypeDeclarationArm */:
+			return ['elements', 'importSpecListArm'];
+	}
+	return [];
+}
+
+export function checkDraft(kind: number, node: Readonly<Record<string, () => unknown>>, handle: EngineHandle): void {
+	switch (kind) {
+		case 103 /* CommentArm2 */:
+			checkDelimited(handle, node, _delimited_buildCommentArm2, [node.content!()]);
+			return;
+	}
+}
+
+export function contentSlot(kind: number): string | undefined {
+	switch (kind) {
+		case 147 /* TypeParameterList */:
+			return 'typeParameterDeclarations';
+		case 239 /* TypeParameterDeclarations */:
+		case 240 /* ParameterListElements */:
+		case 242 /* TypeElems */:
+		case 248 /* ArgumentListElements */:
+		case 249 /* Types */:
+		case 250 /* LiteralValueElements */:
+		case 238 /* ImportSpecs */:
+		case 241 /* TypeDeclarationElements */:
+		case 243 /* FieldDeclarations */:
+		case 244 /* InterfaceElems */:
+		case 245 /* Statements */:
+			return 'items';
+		case 149 /* ParameterList */:
+		case 220 /* LiteralValue */:
+		case 212 /* ArgumentList */:
+			return 'elements';
+		case 294 /* TypeConstraint */:
+			return 'types';
+		case 159 /* TypeArguments */:
+			return 'typeElems';
+		case 166 /* FieldDeclarationList */:
+			return 'fieldDeclarationListGroup';
+		case 259 /* FieldDeclarationArm */:
+			return 'type';
+		case 175 /* StatementList */:
+		case 221 /* LiteralElement */:
+			return 'content';
+		case 155 /* ExpressionList */:
+			return 'expressions';
+		case 174 /* Block */:
+			return 'statementList';
+		case 211 /* SpecialArgumentList */:
+			return 'specialArgumentListGroup';
+	}
+	return undefined;
+}
 
 export function leafText(kind: number, text: string): string | undefined {
 	switch (kind) {

@@ -61,7 +61,7 @@ import { fromBareInput, bareValueSlot, soleSlotFacts } from '../compiler/model/s
 import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { chainHeldBy, heldListItems, heldSlotsOf, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, draftNameSlot, hoistedItemRead, listSlotHints, type ListSlotHintFacts, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf } from './factories.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, hoistedItemRead, listSlotHints, type ListSlotHintFacts, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf } from './factories.ts';
 import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
@@ -513,6 +513,7 @@ function emitDraftSlots(lines: TypesLines, nodes: readonly StructuralNode[], { g
 		typeParameters: [{ name: 'N' }],
 		members: [
 			{ name: '$trivia', readonly: true, type: lookupType(typeIdentifier(grammarTypeMapName(grammar)), literalType('trivia')) },
+			{ name: '$kinds', readonly: true, type: typeIdentifier('NamespaceMap') },
 			...[...new Set(names)].sort().map((name) => ({ name: propertyName(name), readonly: true, type: accessors(name) }))
 		]
 	});
@@ -1271,7 +1272,6 @@ function slotHintMembers(node: StructuralNode, ctx: InnerSideCtx, kindEntries: r
 	if (clears.size > 0) {
 		entries.push({ name: '$clears', readonly: true, type: objectType([...clears].map(([slot, cleared]) => ({ name: propertyName(slot), readonly: true, type: stringUnionType(cleared) }))) });
 	}
-	if (draftNameSlot(node, nodeMap) !== undefined) entries.push({ name: '$text', readonly: true, type: literalType('name') });
 	const counted = storage.slots.flatMap((slot): PropertySignature[] => {
 		const keyword = keywordPresenceKind(slot, nodeMap) === 'count' ? keywordPresenceStorage(slot, nodeMap) : undefined;
 		const entry = keyword?.via === 'kindId' ? kindEntries.find(({ id }) => id === keyword.kindId) : undefined;

@@ -91,15 +91,15 @@ async function loadNamespace<API extends LanguageAPI, M extends BuilderMode>(
 	}
 }
 
-async function loadBuilders<API extends LanguageAPI>(language: LanguageIdentity<API>, hooks: LanguageHooks<API>, module: keyof typeof BUILDER_MODULES): Promise<object> {
+async function loadBuilders<API extends LanguageAPI, K extends keyof typeof BUILDER_MODULES>(language: LanguageIdentity<API>, hooks: LanguageHooks<API>, module: K): Promise<Awaited<ReturnType<LanguageHooks<API>[K]>>> {
 	try {
-		return await hooks[module]();
+		return (await hooks[module]()) as Awaited<ReturnType<LanguageHooks<API>[K]>>;
 	} catch (cause) {
 		throw new Error(`failed to load the ${BUILDER_MODULES[module]} of language "${language.name}"`, { cause });
 	}
 }
 
-const BUILDER_MODULES = { records: 'record builders', draftBuilders: 'draft builders', setters: 'setters' } as const;
+const BUILDER_MODULES = { records: 'record builders', draftBuilders: 'draft builders', setters: 'setters', resolveSlot: 'slot resolver' } as const;
 
 function nativeEngineOptions<API extends LanguageAPI>(
 	options: EngineSettings<API> | undefined,
@@ -268,11 +268,12 @@ function hoistedAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], 
 	};
 }
 
-function loadModules<API extends LanguageAPI>(language: LanguageIdentity<API>, hooks: LanguageHooks<API>, storage: NodeStorage) {
+function loadModules<API extends LanguageAPI>(language: LanguageIdentity<API>, hooks: LanguageHooks<API>, storage: NodeStorage, mode: BuilderMode) {
 	return Promise.all([
 		storage === 'arena' ? loadBuilders(language, hooks, 'records') : undefined,
 		loadBuilders(language, hooks, 'draftBuilders'),
-		loadBuilders(language, hooks, 'setters')
+		loadBuilders(language, hooks, 'setters'),
+		mode === 'default' ? loadBuilders(language, hooks, 'resolveSlot') : undefined
 	]);
 }
 
@@ -283,7 +284,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	table: API['build'][M],
 	options: EngineSettings<API> | undefined,
 	storage: NodeStorage,
-	[records, draftBuilders, setters]: Awaited<ReturnType<typeof loadModules>>
+	[records, draftBuilders, setters, resolveSlot]: Awaited<ReturnType<typeof loadModules>>
 ): Engine<API, M> {
 	const native = hooks.createNative(nativeEngineOptions(options, storage));
 	let open = true;
@@ -540,7 +541,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	stampEngineStorage(frozen, storage);
 	builderScopes.set(frozen, (table) => scopedBuild(table, call));
 	const openDraft = (): OpenDraft => {
-		const session = new DraftSession(handle, draftBuilders, refuseTexts);
+		const session = new DraftSession(handle, draftBuilders, refuseTexts, resolveSlot);
 		return { session, handle, build: scopedBuild(table, draftCall(session)) };
 	};
 	handle.editors = Object.freeze({
@@ -581,7 +582,7 @@ async function assemblePortableEngine<API extends PortableLanguageAPI>(language:
 	const hooks = await loadLanguage(language);
 	if (hooks.portableModules === undefined) throw new Error(`language "${language.name}" has no portable surface: its grammar has no bindings`);
 	const storage = nodeStorageOf(options);
-	const [[build, project], modules] = await Promise.all([loadPortableModules(language, hooks.portableModules), loadModules(language, hooks, storage)]);
+	const [[build, project], modules] = await Promise.all([loadPortableModules(language, hooks.portableModules), loadModules(language, hooks, storage, 'strict')]);
 	const engine = assembleEngine(language, hooks, 'strict', build as API['build']['strict'], options, storage, modules);
 	const projected: PortableEngine<API>['project'] = (node, carried) => {
 		const foreign = foreignEngine(node, engine);
@@ -671,6 +672,6 @@ export async function createEngine<API extends LanguageAPI>(
 	const hooks = await loadLanguage(language);
 	const mode = options?.api ?? 'default';
 	const storage = nodeStorageOf(options);
-	const [table, modules] = await Promise.all([loadNamespace(language, hooks, mode), loadModules(language, hooks, storage)]);
+	const [table, modules] = await Promise.all([loadNamespace(language, hooks, mode), loadModules(language, hooks, storage, mode)]);
 	return assembleEngine(language, hooks, mode, table, options, storage, modules);
 }

@@ -18,6 +18,15 @@ import { promiseLike } from './support/promise-like.ts';
 type Callback = (draft: any, build: any) => unknown;
 
 const ENDED = 'this draft belongs to a callback that has ended';
+
+const refusalOf = (make: () => unknown): string => {
+	try {
+		make();
+	} catch (error) {
+		return (error as Error).message;
+	}
+	throw new Error('the builder took the value');
+};
 const places = new WeakMap<object, () => any>();
 
 function placed(place: () => any): any {
@@ -176,7 +185,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(text(edit(typed, (draft) => void (draft.returnType = undefined)))).toBe(source);
 		});
 
-		it('takes a text for a name alone, checked at once', () => {
+		it('takes a text where its builder takes one, checked at once', () => {
 			const seen: string[] = [];
 			const node = edit(fn(), (draft) => ((draft.name = 'bar'), seen.push(draft.name.text)));
 			expect(text(node)).toBe('fn bar(a: A, b: B, c: C) {}');
@@ -187,7 +196,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				expect(draft.name.text).toBe('bar');
 			};
 			expect(edit(node, refused)).toBe(node);
-			expect(() => edit(node, (draft) => void (draft.returnType = 'R'))).toThrow("function_item.returnType takes no text; pass what the callback's build returns");
+			expect(text(edit(node, (draft) => void (draft.returnType = 'R')))).toBe('fn bar(a: A, b: B, c: C) -> R {}');
 		});
 
 		it('lets an ordinary read of the node see it unchanged during the callback', () => {
@@ -239,7 +248,11 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				}
 			};
 			expect(refuses(() => edit(fn(), (draft) => draft.parameters.push(foreign)))).toBe(refuses(() => node.$with.parameters(foreign)));
-			for (const value of [undefined, null, 'x: X', {}, [[]]]) expect(() => edit(node, (draft) => draft.parameters.push(value)), String(value)).toThrow(TypeError);
+			for (const value of [undefined, null]) expect(() => edit(node, (draft) => draft.parameters.push(value)), String(value)).toThrow(TypeError);
+			for (const value of ['x: X', {}, [[]]]) {
+				const message = refusalOf(() => (engine.build as any).functionItem({ name: 'foo', parameters: [x(engine.build), value] }));
+				expect(() => edit(node, (draft) => draft.parameters.push(value)), JSON.stringify(value)).toThrow(message);
+			}
 		});
 
 		it('refuses a draft that holds itself, and one with a hole', () => {
@@ -331,7 +344,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			draft.returnType = donor.returnType();
 			draft.returnType = undefined;
 			draft.returnType = build.identifier('Q');
-			expect(() => void (draft.returnType = 'S')).toThrow('function_item.returnType takes no text');
+			expect(() => void (draft.returnType = 'x y')).toThrow(refusalOf(() => (engine.build as any).functionItem({ name: 'f', parameters: [], returnType: 'x y' })));
 		};
 		const stopped: Callback = (draft, build) => {
 			write(draft, build);
@@ -532,7 +545,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			});
 
 			it.each([
-				['a text', (xs: any) => void (xs[3200] = 'zz'), 'parameters_elements.items takes a node of its kinds, not string'],
+				['a text its builder refuses', (xs: any) => void (xs[3200] = 'x: X'), 'not "x: X"'],
 				['a hole', (xs: any) => void delete xs[3200], 'parameters_elements.items has no item at 3200'],
 				['an item past its end', (xs: any, build: any) => void (xs[COUNT + 5] = x(build)), `parameters_elements.items has no item at ${COUNT}`]
 			] as const)('of 6,400 parameters refuses %s put among the unread items, and leaves the function as it was', (_, operation, message) => {
@@ -596,9 +609,10 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(refusing(callback)).toThrow(`${label}: a strict factory takes a built node, not a string; expected ${expected}`);
 		});
 
-		it('takes a node, a part, a kind id and the text of a slot that holds one', () => {
+		it('takes a node, a part and a kind id, and refuses a text for a node, at a name as anywhere', () => {
+			expect(refusing((d) => void (d.name = 'renamed'))).toThrow('function_item.name takes a node of its kinds, not string');
 			const edited = edit(strictFn(), (d, b) => {
-				d.name = 'renamed';
+				d.name = b.identifier('renamed');
 				d.parameters.push(b.parameter({ name: b.identifier('x'), type: rust.kinds.U8Keyword }), b.parameter({ name: b.identifier('y'), type: b.identifier('Y') }));
 				d.body.statements.push(b.expressionStatement.terminated(b.callExpression({ function: d.name, arguments: b.arguments(b.integerLiteral.decimal({ content: '12', suffix: 'u8' })) })));
 			});

@@ -3,8 +3,9 @@
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs } from '@sittir/types';
+import type { EngineHandle } from '@sittir/common/utils';
 import { restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, type DraftKinds } from '@sittir/common/utils';
+import { stageLeaf, stageNode, type ListViewWrapper } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -242,111 +243,221 @@ export const buildIndent: TSKindId.Indent = TSKindId.Indent;
 
 export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
-export const draftKinds: DraftKinds = {
-	[TSKindId.Program]: {
-		build: (slots) => R.buildProgram(...((slots._definitions ?? []) as unknown as Parameters<typeof R.buildProgram>)),
-		many: ['definitions']
-	},
-	[TSKindId.EscapeSequence]: { build: (slots) => R.buildEscapeSequence(slots._content as never), texts: ['content'] },
-	[TSKindId.Capture]: { build: (slots) => R.buildCapture(slots._name as never) },
-	[TSKindId.String]: {
-		build: (slots) => R.buildString(slots._string_content as never),
-		properties: { stringContent: { via: [[TSKindId.StringContent, 'contents']] } }
-	},
-	[TSKindId.ImmediateString]: {
-		build: (slots) => R.buildImmediateString(slots._string_content as never),
-		properties: { stringContent: { via: [[TSKindId.StringContent, 'contents']] } }
-	},
-	[TSKindId.StringContent]: {
-		build: (slots) =>
-			R.buildStringContent(...((slots._content ?? []) as unknown as Parameters<typeof R.buildStringContent>)),
-		many: ['contents']
-	},
-	[TSKindId.Parameters]: {
-		build: (slots) =>
-			R.buildParameters(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildParameters>)),
-		many: ['elements']
-	},
-	[TSKindId.Comment]: { build: (slots) => R.buildComment(slots._content as never), texts: ['content'] },
-	[TSKindId.List]: {
-		build: (slots) => R.buildList({ definitions: slots._definitions, elements: slots._elements } as never),
-		many: ['definitions', 'elements']
-	},
-	[TSKindId.Grouping]: {
-		build: (slots) => R.buildGrouping({ groupingGroups: slots._grouping_group, elements: slots._elements } as never),
-		many: ['groupingGroups', 'elements']
-	},
-	[TSKindId.MissingNode]: {
-		build: (slots) => R.buildMissingNode({ name: slots._name, elements: slots._elements } as never),
-		many: ['elements']
-	},
-	[TSKindId.AnonymousNode]: {
-		build: (slots) => R.buildAnonymousNode({ name: slots._name, elements: slots._elements } as never),
-		many: ['elements'],
-		units: ['name']
-	},
-	[TSKindId.FieldDefinition]: {
-		build: (slots) => R.buildFieldDefinition({ name: slots._name, definition: slots._definition } as never)
-	},
-	[TSKindId.NegatedField]: { build: (slots) => R.buildNegatedField(slots._identifier as never) },
-	[TSKindId.Predicate]: {
-		build: (slots) =>
-			R.buildPredicate({
+export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>, _options: object): unknown {
+	switch (kind) {
+		case 33 /* Program */:
+			return R.buildProgram(...((slots._definitions ?? []) as unknown as Parameters<typeof R.buildProgram>));
+		case 1 /* EscapeSequence */:
+			return R.buildEscapeSequence(slots._content as never);
+		case 39 /* Capture */:
+			return R.buildCapture(slots._name as never);
+		case 40 /* String */:
+			return R.buildString(slots._string_content as never);
+		case 41 /* ImmediateString */:
+			return R.buildImmediateString(slots._string_content as never);
+		case 42 /* StringContent */:
+			return R.buildStringContent(...((slots._content ?? []) as unknown as Parameters<typeof R.buildStringContent>));
+		case 43 /* Parameters */:
+			return R.buildParameters(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildParameters>));
+		case 12 /* Comment */:
+			return R.buildComment(slots._content as never);
+		case 44 /* List */:
+			return R.buildList({ definitions: slots._definitions, elements: slots._elements } as never);
+		case 45 /* Grouping */:
+			return R.buildGrouping({ groupingGroups: slots._grouping_group, elements: slots._elements } as never);
+		case 46 /* MissingNode */:
+			return R.buildMissingNode({ name: slots._name, elements: slots._elements } as never);
+		case 47 /* AnonymousNode */:
+			return R.buildAnonymousNode({ name: slots._name, elements: slots._elements } as never);
+		case 50 /* FieldDefinition */:
+			return R.buildFieldDefinition({ name: slots._name, definition: slots._definition } as never);
+		case 51 /* NegatedField */:
+			return R.buildNegatedField(slots._identifier as never);
+		case 52 /* Predicate */:
+			return R.buildPredicate({
 				prefix: slots._prefix,
 				name: slots._name,
 				type: slots._type,
 				parameters: slots._parameters
-			} as never),
-		properties: { parameters: { via: [[TSKindId.Parameters, 'elements']] } }
-	},
-	[TSKindId.ListElementQuantifier]: { build: (slots) => R.buildListElementQuantifier(slots._quantifier as never) },
-	[TSKindId.GroupExpressionArm]: {
-		build: (slots) => R.buildGroupExpressionArm({ left: slots._left, right: slots._right } as never)
-	},
-	[TSKindId.NamedNodeExpressionArm]: {
-		build: (slots) => R.buildNamedNodeExpressionArm({ left: slots._left, right: slots._right } as never)
-	},
-	[TSKindId.GroupingGroup]: {
-		build: (slots) => R.buildGroupingGroup({ groupExpression: slots._group_expression, anchor: slots._anchor } as never)
-	},
-	[TSKindId.NamedNodePlain]: {
-		build: (slots) =>
-			R.buildNamedNodePlain({
+			} as never);
+		case 54 /* ListElementQuantifier */:
+			return R.buildListElementQuantifier(slots._quantifier as never);
+		case 56 /* GroupExpressionArm */:
+			return R.buildGroupExpressionArm({ left: slots._left, right: slots._right } as never);
+		case 57 /* NamedNodeExpressionArm */:
+			return R.buildNamedNodeExpressionArm({ left: slots._left, right: slots._right } as never);
+		case 58 /* GroupingGroup */:
+			return R.buildGroupingGroup({ groupExpression: slots._group_expression, anchor: slots._anchor } as never);
+		case 61 /* NamedNodePlain */:
+			return R.buildNamedNodePlain({
 				name: slots._name,
 				namedNodeGroup: slots._named_node_group,
 				elements: slots._elements
-			} as never),
-		many: ['elements'],
-		units: ['name']
-	},
-	[TSKindId.NamedNodeSupertyped]: {
-		build: (slots) =>
-			R.buildNamedNodeSupertyped({
+			} as never);
+		case 62 /* NamedNodeSupertyped */:
+			return R.buildNamedNodeSupertyped({
 				supertype: slots._supertype,
 				name: slots._name,
 				namedNodeGroup: slots._named_node_group,
 				elements: slots._elements
-			} as never),
-		many: ['elements']
-	},
-	[TSKindId.NamedNodeGroupChildren]: {
-		build: (slots) =>
-			R.buildNamedNodeGroupChildren({
+			} as never);
+		case 63 /* NamedNodeGroupChildren */:
+			return R.buildNamedNodeGroupChildren({
 				anchor: slots._anchor,
 				namedNodeExpressions: slots._named_node_expressions
-			} as never),
-		many: ['namedNodeExpressions']
-	},
-	[TSKindId.NamedNodeGroupAnchoredLast]: {
-		build: (slots) =>
-			R.buildNamedNodeGroupAnchoredLast({
+			} as never);
+		case 64 /* NamedNodeGroupAnchoredLast */:
+			return R.buildNamedNodeGroupAnchoredLast({
 				anchor: slots._anchor,
 				namedNodeExpressions: slots._named_node_expressions,
 				last: slots._last
-			} as never),
-		many: ['namedNodeExpressions']
+			} as never);
 	}
-};
+	return undefined;
+}
+
+export function hasDraft(kind: number): boolean {
+	switch (kind) {
+		case 33 /* Program */:
+		case 1 /* EscapeSequence */:
+		case 39 /* Capture */:
+		case 40 /* String */:
+		case 41 /* ImmediateString */:
+		case 42 /* StringContent */:
+		case 43 /* Parameters */:
+		case 12 /* Comment */:
+		case 44 /* List */:
+		case 45 /* Grouping */:
+		case 46 /* MissingNode */:
+		case 47 /* AnonymousNode */:
+		case 50 /* FieldDefinition */:
+		case 51 /* NegatedField */:
+		case 52 /* Predicate */:
+		case 54 /* ListElementQuantifier */:
+		case 56 /* GroupExpressionArm */:
+		case 57 /* NamedNodeExpressionArm */:
+		case 58 /* GroupingGroup */:
+		case 61 /* NamedNodePlain */:
+		case 62 /* NamedNodeSupertyped */:
+		case 63 /* NamedNodeGroupChildren */:
+		case 64 /* NamedNodeGroupAnchoredLast */:
+			return true;
+	}
+	return false;
+}
+
+export function isRepeated(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 33 /* Program */:
+			return slot === 'definitions';
+		case 42 /* StringContent */:
+			return slot === 'contents';
+		case 43 /* Parameters */:
+		case 46 /* MissingNode */:
+		case 47 /* AnonymousNode */:
+		case 61 /* NamedNodePlain */:
+		case 62 /* NamedNodeSupertyped */:
+			return slot === 'elements';
+		case 44 /* List */:
+			return slot === 'definitions' || slot === 'elements';
+		case 45 /* Grouping */:
+			return slot === 'groupingGroups' || slot === 'elements';
+		case 63 /* NamedNodeGroupChildren */:
+		case 64 /* NamedNodeGroupAnchoredLast */:
+			return slot === 'namedNodeExpressions';
+	}
+	return false;
+}
+
+export function holdsUnits(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 47 /* AnonymousNode */:
+		case 61 /* NamedNodePlain */:
+			return slot === 'name';
+	}
+	return false;
+}
+
+export function holdsText(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 1 /* EscapeSequence */:
+		case 12 /* Comment */:
+			return slot === 'content';
+	}
+	return false;
+}
+
+export function restaged(kind: number, again: (slot: string) => void): void {
+	switch (kind) {
+		case 1 /* EscapeSequence */:
+		case 12 /* Comment */:
+			again('content');
+			return;
+	}
+}
+
+export function wrapperAt(kind: number, slot: string): number | undefined {
+	switch (kind) {
+		case 40 /* String */:
+		case 41 /* ImmediateString */:
+			return slot === 'stringContent' ? 42 /* StringContent */ : undefined;
+		case 52 /* Predicate */:
+			return slot === 'parameters' ? 43 /* Parameters */ : undefined;
+	}
+	return undefined;
+}
+
+export function groupAt(_kind: number, _slot: string): string | undefined {
+	return undefined;
+}
+
+export function listAt(_kind: number, _slot: string): number | undefined {
+	return undefined;
+}
+
+export function clearCrossed(_kind: number, _slot: string, _clear: (slot: string) => void): void {}
+
+export function clearBranch(_kind: number, _slot: string, _clear: (slot: string) => void): void {}
+
+export function branchSlots(_kind: number): readonly string[] {
+	return [];
+}
+
+export function settingKey(_kind: number, _slot: string): string | undefined {
+	return undefined;
+}
+
+export function itemsSlot(_kind: number): string | undefined {
+	return undefined;
+}
+
+export function itemWrapper(_kind: number): ListViewWrapper | undefined {
+	return undefined;
+}
+
+export function loneTrails(_kind: number): boolean {
+	return false;
+}
+
+export function shownNames(_kind: number): readonly string[] {
+	return [];
+}
+
+export function checkDraft(
+	_kind: number,
+	_node: Readonly<Record<string, () => unknown>>,
+	_handle: EngineHandle
+): void {}
+
+export function contentSlot(kind: number): string | undefined {
+	switch (kind) {
+		case 42 /* StringContent */:
+			return 'contents';
+		case 43 /* Parameters */:
+			return 'elements';
+	}
+	return undefined;
+}
 
 export function leafText(kind: number, text: string): string | undefined {
 	switch (kind) {

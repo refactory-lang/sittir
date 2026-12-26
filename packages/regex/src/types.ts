@@ -3404,6 +3404,7 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, RegexTypeMap['trivia']>;
 
 export interface DraftSlots<N> {
 	readonly $trivia: RegexTypeMap['trivia'];
+	readonly $kinds: NamespaceMap;
 	readonly characterClassEscapeText2: {
 		get characterClassEscapeText2(): DraftRead<N, 'characterClassEscapeText2'>;
 		set characterClassEscapeText2(value: DraftWrite<N, 'characterClassEscapeText2'>);

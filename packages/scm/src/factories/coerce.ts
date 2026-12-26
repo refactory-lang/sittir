@@ -1197,3 +1197,209 @@ export function coerceToIndent(_input?: T.Indent.Loose): typeof F.buildIndent {
 export function coerceToDedent(_input?: T.Dedent.Loose): typeof F.buildDedent {
 	return F.buildDedent;
 }
+
+export function resolveSlot(kind: number, slot: string, value: unknown): unknown {
+	let where: string;
+	switch (kind) {
+		case TSKindId.Program:
+			where = 'Program.' + slot;
+			switch (slot) {
+				case 'definitions':
+					return _each(value, _resolve_definition, where);
+			}
+			break;
+		case TSKindId.EscapeSequence:
+			where = 'EscapeSequence.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve0(value, where);
+			}
+			break;
+		case TSKindId.Capture:
+			where = 'Capture.' + slot;
+			switch (slot) {
+				case 'name':
+					return _resolve_immediate_identifier(value, where);
+			}
+			break;
+		case TSKindId.String:
+			where = 'String.' + slot;
+			switch (slot) {
+				case 'stringContent':
+					return _resolve_string_content(value, where);
+			}
+			break;
+		case TSKindId.ImmediateString:
+			where = 'ImmediateString.' + slot;
+			switch (slot) {
+				case 'stringContent':
+					return _resolve_string_content(value, where);
+			}
+			break;
+		case TSKindId.StringContent:
+			where = 'StringContent.' + slot;
+			switch (slot) {
+				case 'contents':
+					return _each(value, _resolve1, where);
+			}
+			break;
+		case TSKindId.Parameters:
+			where = 'Parameters.' + slot;
+			switch (slot) {
+				case 'elements':
+					return _each(value, _resolve2, where);
+			}
+			break;
+		case TSKindId.Comment:
+			where = 'Comment.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve0(value, where);
+			}
+			break;
+		case TSKindId.List:
+			where = 'List.' + slot;
+			switch (slot) {
+				case 'definitions':
+					return _each(value, _resolve_definition, where);
+				case 'elements':
+					return _each(value, _resolve_list_element, where);
+			}
+			break;
+		case TSKindId.Grouping:
+			where = 'Grouping.' + slot;
+			switch (slot) {
+				case 'groupingGroups':
+					return _each(value, _resolve_grouping_group, where);
+				case 'elements':
+					return _each(value, _resolve_list_element, where);
+			}
+			break;
+		case TSKindId.MissingNode:
+			where = 'MissingNode.' + slot;
+			switch (slot) {
+				case 'name':
+					return _resolve3(value, where);
+				case 'elements':
+					return _each(value, _resolve_list_element, where);
+			}
+			break;
+		case TSKindId.AnonymousNode:
+			where = 'AnonymousNode.' + slot;
+			switch (slot) {
+				case 'name':
+					return _resolve4(value, where);
+				case 'elements':
+					return _each(value, _resolve_list_element, where);
+			}
+			break;
+		case TSKindId.FieldDefinition:
+			where = 'FieldDefinition.' + slot;
+			switch (slot) {
+				case 'name':
+					return _resolve_identifier(value, where);
+				case 'definition':
+					return _resolve_definition(value, where);
+			}
+			break;
+		case TSKindId.NegatedField:
+			where = 'NegatedField.' + slot;
+			switch (slot) {
+				case 'identifier':
+					return _resolve_identifier(value, where);
+			}
+			break;
+		case TSKindId.Predicate:
+			where = 'Predicate.' + slot;
+			switch (slot) {
+				case 'prefix':
+					return _resolve5(value, where);
+				case 'name':
+					return _resolve_immediate_identifier(value, where);
+				case 'type':
+					return _resolve_predicate_type(value, where);
+				case 'parameters':
+					return _hasItems(value)
+						? coerceToParameters(...(value as unknown as Parameters<typeof coerceToParameters>))
+						: _resolve_parameters(value, where);
+			}
+			break;
+		case TSKindId.ListElementQuantifier:
+			where = 'ListElementQuantifier.' + slot;
+			switch (slot) {
+				case 'quantifier':
+					return _resolve_quantifier(value, where);
+			}
+			break;
+		case TSKindId.GroupExpressionArm:
+			where = 'GroupExpressionArm.' + slot;
+			switch (slot) {
+				case 'left':
+				case 'right':
+					return _resolve6(value, where);
+			}
+			break;
+		case TSKindId.NamedNodeExpressionArm:
+			where = 'NamedNodeExpressionArm.' + slot;
+			switch (slot) {
+				case 'left':
+				case 'right':
+					return _resolve7(value, where);
+			}
+			break;
+		case TSKindId.GroupingGroup:
+			where = 'GroupingGroup.' + slot;
+			switch (slot) {
+				case 'groupExpression':
+					return _resolve6(value, where);
+				case 'anchor':
+					return typeof value === 'string' ? true : value;
+			}
+			break;
+		case TSKindId.NamedNodePlain:
+			where = 'NamedNodePlain.' + slot;
+			switch (slot) {
+				case 'name':
+					return _resolve8(value, where);
+				case 'namedNodeGroup':
+					return _resolve_named_node_group(value, where);
+				case 'elements':
+					return _each(value, _resolve_list_element, where);
+			}
+			break;
+		case TSKindId.NamedNodeSupertyped:
+			where = 'NamedNodeSupertyped.' + slot;
+			switch (slot) {
+				case 'supertype':
+					return _resolve_identifier(value, where);
+				case 'name':
+					return _resolve9(value, where);
+				case 'namedNodeGroup':
+					return _resolve_named_node_group(value, where);
+				case 'elements':
+					return _each(value, _resolve_list_element, where);
+			}
+			break;
+		case TSKindId.NamedNodeGroupChildren:
+			where = 'NamedNodeGroupChildren.' + slot;
+			switch (slot) {
+				case 'anchor':
+					return typeof value === 'string' ? true : value;
+				case 'namedNodeExpressions':
+					return _each(value, _resolve7, where);
+			}
+			break;
+		case TSKindId.NamedNodeGroupAnchoredLast:
+			where = 'NamedNodeGroupAnchoredLast.' + slot;
+			switch (slot) {
+				case 'anchor':
+					return typeof value === 'string' ? true : value;
+				case 'namedNodeExpressions':
+					return _each(value, _resolve7, where);
+				case 'last':
+					return _resolve7(value, where);
+			}
+			break;
+	}
+	return value;
+}

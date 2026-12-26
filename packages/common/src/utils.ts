@@ -1116,7 +1116,7 @@ export { metricsEnabled, recordFfi } from './metrics.ts';
 export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, hasLeading, layoutOf, writtenSides, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree } from './node-data.ts';
 export { TREE, holdTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 export { stageLeaf, stageNode } from './draft.ts';
-export type { DraftKinds } from './draft-kinds.ts';
+export type { ListViewWrapper } from './list-fills.ts';
 export { leafLiteral, leafText, type LeafLiteral } from './leaf-literal.ts';
 export { isLeafLiteral, LEAF_TEXT } from './handle.ts';
 export { readInterior, storedSlotRead } from './stored-slot.ts';

@@ -6532,11 +6532,11 @@ A kind with setters, or that owns a list, stamps `__slotHints__` (`slotHintMembe
 
 ### `packages/codegen/src/emitters/types.ts::slotHintMembers`
 
-Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back; an empty array is the list slot's to take), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`) and, for the items of a list read through their wrapper, of what an item reads as (`hoistedItemRead`), so a setter takes a read item back, keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. `$text` names the slot a draft fills from a string (`draftNameSlot`). `$counted` gives each slot that counts a repeated keyword the keyword's kind id, which its view yields. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
+Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back; an empty array is the list slot's to take), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`) and, for the items of a list read through their wrapper, of what an item reads as (`hoistedItemRead`), so a setter takes a read item back, keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. `$counted` gives each slot that counts a repeated keyword the keyword's kind id, which its view yields. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
 
 ### `packages/codegen/src/emitters/types.ts::emitDraftSlots`
 
-The grammar's `DraftSlots<N>`: for each accessor name of the grammar, an object type with that one property, which gives `DraftRead<N, name>` and takes `DraftWrite<N, name>`, and under `$trivia` the grammar's comment nodes. A kind's interface points at it with its own type (`__draftSlots__`), and `Draft` intersects the entries of the accessors the kind has.
+The grammar's `DraftSlots<N>`: for each accessor name of the grammar, an object type with that one property, which gives `DraftRead<N, name>` and takes `DraftWrite<N, name>`, under `$trivia` the grammar's comment nodes, and under `$kinds` its namespace map, where `DraftWrite` finds the config of a kind. A kind's interface points at it with its own type (`__draftSlots__`), and `Draft` intersects the entries of the accessors the kind has.
 
 TypeScript lets a property give one type and take another only in a getter and setter pair written out by name; a mapped type has one type for both. Writing the pairs once per grammar and name, not once per kind, keeps the declarations small. The names are those of the slots, of the setters and of the members of a seated group, in alphabetical order, so the text does not depend on the order of the kinds.
 
@@ -8773,6 +8773,22 @@ The arity of a keyword leaf's pair: its coercer takes one optional `<Kind>.Loose
 ### `packages/codegen/src/emitters/from.ts::slotFromInput`
 
 The code that turns an input expression into what one config slot stores: the slot's function, the hoisted list an array stands for, the text of a number, and the slot's empty form where nothing is given. A builder calls it with a config's property. Any other code in the module that takes a slot's value gets the builder's meaning by calling it with an expression of its own. The expression is written more than once, so it has to be a name or a plain property access.
+
+### `packages/codegen/src/emitters/from.ts::childFromInput`
+
+The code that makes the one slot of a kind built from its bare content, or `undefined` where the content is taken as it is.
+
+### `packages/codegen/src/emitters/from.ts::itemsFromInput`
+
+The code that makes a list's stored items from an array, or `undefined` where the items are taken as they are. The list's builder and a draft's list share it.
+
+### `packages/codegen/src/emitters/from.ts::slotsFromInput`
+
+The slots of one kind with the code that makes each one's stored value from an input: a config's slots through `slotFromInput`, the items of a list through `itemsFromInput`, and the one slot of a kind built from its bare content through `childFromInput`. A slot whose values are taken as they are has no entry.
+
+### `packages/codegen/src/emitters/from.ts::slotResolver`
+
+The module's `resolveSlot(kind, slot, value)`: a `switch` on the kind and in it on the slot, whose cases are the code the kind's builder has for that slot (`slotsFromInput`). A draft calls it with a value its slot can't hold as it is, so what a draft takes and what a config takes is one piece of code. A slot without a case, such as an option of a list, gives the value back.
 
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions`
 
@@ -11715,55 +11731,67 @@ How a kind's stored slots are passed back to its builder: the storage key of its
 
 ### `packages/codegen/src/emitters/factories.ts::draftBuildOf`
 
-The `build` of a kind's draft facts: a function of stored slots, and of options for a kind that takes them, that calls the kind's own builder. A draft builds through it, so a value written in a draft is stored exactly as the builder stores it. Items take their options first, as list builders do.
+The call of a kind's own builder on its stored slots, and on options for a kind that takes them: what `fromSlots` answers for the kind. A draft builds through it, so a value written in a draft is stored exactly as the builder stores it. Items take their options first, as list builders do.
 
-### `packages/codegen/src/emitters/factories.ts::draftStepsOf`
+### `packages/codegen/src/emitters/factories.ts::draftWrappers`
 
-The wrappers between a slot and the content its accessor shows, as `[wrapper kind, slot in it]` steps from the slot's own wrapper chain (`wrapperChainFor`), up to and including the first wrapper slot that repeats. The chain is the slot's own because chains do not compose: the steps below a wrapper are not always the ones the wrapper's slot has by itself.
+The kinds between a slot and the content its accessor shows, outermost first, out of the slot's own wrapper chain (`wrapperChainFor`). The whole chain goes into the table with the slot each kind holds its content in (`DraftKindTable::addChain`).
 
-### `packages/codegen/src/emitters/factories.ts::draftPropertiesOf`
+### `packages/codegen/src/emitters/factories.ts::draftGroupKeys`
 
-The public names of a kind whose place in the stored slots differs from the slot of that name: a wrapped slot (`via`), a repeated slot of wrapped items (`each`), a slot whose one kind builds from items (`list`), and each key a seated group shows on its parent (`group`).
+Each key a seated group shows on its parent, with the slot the group is in and the group's kind. A key the group itself calls by another name fails generation, since a draft reads both by one name.
 
-### `packages/codegen/src/emitters/factories.ts::draftNameOf`
+### `packages/codegen/src/emitters/factories.ts::draftItemsOf`
 
-How a draft turns a string assigned to `name` into a word: through the word leaf of `draftNameSlot`, refusing the words the slot reserves (`wordAt`). `undefined` for a kind with no such slot.
+What a draft needs of a kind that is read as an array of items: the slot that holds them, the wrapper its list view doesn't show, and whether one item always spells a trailing separator. `undefined` for any other kind.
 
-### `packages/codegen/src/emitters/factories.ts::draftNameSlot`
+### `packages/codegen/src/emitters/factories.ts::draftFactsOf`
 
-The slot a draft fills from a string and the word leaf it is made as: the single slot `name`, where it takes exactly one word leaf. `undefined` for a kind with no single `name`, and where the slot takes no word or more than one, since a string would then name no kind. The draft builders read it for the function that makes the word (`draftNameOf`), and the types for what a draft's `name` takes (`slotHintMembers`), so the two cannot disagree.
-
-### `packages/codegen/src/emitters/factories.ts::draftKindFacts`
-
-What a draft needs to edit a node of a kind, beside its `build`: which slots repeat, can store a node as its kind id, hold text or must count at least one, which arms a slot clears, the slots of an optional branch, list settings, the names above, the list view and whether its one item always spells a trailing separator, and the check a delimited kind runs on its finished node. A fact is written only where the kind has it.
+What a draft needs to edit a node of a kind, beside its builder: which slots repeat, can store a node as its kind id, hold text or must count at least one, which arms a slot clears, the slots of an optional branch, list settings, the wrapper of a slot's content, the keys of a seated group, the slots that hold one list kind, the kind's own items, and the check a delimited kind runs on its finished node.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindSource`
 
-One kind's draft facts as source text: its kind discriminant, its `build` and the facts `draftKindFacts` wrote.
+One kind's draft facts: its kind discriminant and the call of its builder as source text, and what `draftFactsOf` found.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftFacts`
+
+What a draft needs to know of one kind, each by the slot's accessor name. `wrappers` gives the kind around a slot's content, `keys` the names a seated group shows on this kind, and `lists` the list kind an array assigned to a slot builds, for a slot without a wrapper. `check` is the source of the check a staged node can't run.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftGroupKey`
+
+One key of a seated group as its parent shows it: its name, the parent's slot that holds the group, and the group's kind.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftItems`
+
+A kind that is read as an array: the slot that holds its items, the wrapper its view doesn't show, and whether one item always spells a trailing separator.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftHop`
+
+One wrapper of a slot's chain: its kind and the slot it holds its content in.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable`
 
-Collects one pass's draft facts for `factories/draft.ts`: a table by kind, each distinct set of refused words once, and the check of each leaf kind's text.
+Collects one pass's draft facts for `factories/draft.ts` and writes them as functions. Each question a draft asks about a kind is one function with a `switch` on the kind id, and kinds with the same answer share a case, so nothing is looked up in a table when a program runs and nothing is built when it loads.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::add`
 
 Adds a kind. Two builders of one kind fail generation, since a draft of the kind would have two ways to be built.
 
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::addChain`
+
+Adds the wrappers of one slot, outermost first, each with the slot it holds its content in. The generated functions answer for one wrapper at a time (`wrapperAt`, `contentSlot`), and a draft goes from one to the next. A wrapper kind with two content slots fails generation, and so does a chain that this walk would not give: one whose next wrapper isn't the one its content slot has by itself.
+
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::addLeaf`
 
 Adds a leaf kind with the call that checks its text (`DataConstructors.text`). `lines` writes them as one function, `leafText(kind, text)`, a `switch` on the kind id whose arms call the checks directly; it answers `undefined` for a kind no builder makes a leaf of (`DraftSession::leafText`). A guarded word kind is added with the builder that refuses reserved words, not with its unguarded one.
 
-### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::words`
-
-The name of the constant holding a set of refused words, made on first use and shared by every kind that refuses the same words.
-
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::lines`
 
-The source of the table `draftKinds`, after the word sets it names.
+The source of the functions `factories/draft.ts` answers a draft with (`DraftFunctions`), `triviaInterior` apart. A kind is written as its id with the member's name beside it. A parameter no case reads is written with an underscore, and a function without cases as its answer for every other kind alone.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::triviaInteriorLines`
 
-The grammar's `triviaInterior(kind)`: a `switch` on the kind ids whose views have no `$trivia` (`triviaPositionsOf`), the comment kinds and what they are made of, compound or leaf. The draft refuses sides on a part of those kinds (`DraftSession::triviaInterior`). A row of `draftKinds` can't carry the fact, since a leaf kind has no row.
+The grammar's `triviaInterior(kind)`: a `switch` on the kind ids whose views have no `$trivia` (`triviaPositionsOf`), the comment kinds and what they are made of, compound or leaf. The draft refuses sides on a part of those kinds (`DraftEdit::setSides`). It isn't among the facts of a kind's builder, since a leaf kind has none (`DraftFacts`).
 
 ### `packages/codegen/src/emitters/factories.ts::assertFacetDrafted`
 
@@ -13312,7 +13340,7 @@ Wraps a builder's positional items in `rejectBareText(items, '<Kind>.<propertyNa
 
 ### `packages/codegen/src/emitters/factories.ts::wordSiteOf`
 
-The words a slot refuses where text becomes its word leaf, each with the reason its refusal prints: the slot's stamped `reservedWords` as `is a reserved word`, then its `seatedKeywordTexts` as `is this slot's keyword`, which wins for a text that is both, as the keyword arm is what the parser reads there. `undefined` when the slot refuses nothing. The loose resolvers take the map as an interned `_S<n>` constant with the label `'<Kind>.<slot>'` and look the text up once when they make the word (`_wordAt`). Nothing checks a built node's text again: a word built in a looser context and moved into this slot is not refused.
+The words a slot refuses where text becomes its word leaf, each with the reason its refusal prints: the slot's stamped `reservedWords` as `is a reserved word`, then its `seatedKeywordTexts` as `is this slot's keyword`, which wins for a text that is both, as the keyword arm is what the parser reads there. `undefined` when the slot refuses nothing. Each distinct set of words is written as one function that answers a word's reason (`emitRefusedWords`); the loose resolvers ask it once, where they make the word (`_word`), and name the slot by the label `'<Kind>.<slot>'`. Nothing checks a built node's text again: a word built in a looser context and moved into this slot is not refused.
 
 ### `packages/codegen/src/emitters/factories.ts::wordMakerOf`
 

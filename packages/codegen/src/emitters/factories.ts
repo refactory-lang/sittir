@@ -54,7 +54,6 @@ import {
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import type { BuilderSurface } from './overlays/module.ts';
 import { storedIdsOf, arrayTypeOf, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, importLocalName, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
-import { slotResolverKinds } from '../compiler/model/from.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import { parenthesizeUnion } from './type-expression.ts';
 import type { TypeParameter } from './inputs/types.ts';
@@ -63,7 +62,7 @@ import { transparentWrapperContentSlot, transparentContentKindNames } from '../c
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { isHiddenStructuralFactoryKind, slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
 import { childBuildersIn, DataConstructors, type DataParam } from './data-constructors.ts';
-import { DraftKindTable, triviaInteriorLines } from './draft-kinds.ts';
+import { DraftKindTable, triviaInteriorLines, type DraftFacts, type DraftGroupKey, type DraftItems } from './draft-kinds.ts';
 import { defaultFormOf, formDefinedProperties, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
 import { omittableWithDefault } from './refine-emit.ts';
 import { BuiltViewTable, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines, recordVerbatimPlaceOf, SETTER_IMPORTS } from './record-construction.ts';
@@ -99,7 +98,7 @@ const MODULE_IMPORTS: Readonly<Record<BuilderModule, readonly string[]>> = {
 	objects: ["import * as D from './data.js';"],
 	records: [`import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as D from './data.js';"],
 	setters: ["import type { RecordHandle } from '@sittir/common/utils';", "import * as D from './data.js';"],
-	drafts: ["import { stageLeaf, stageNode, wordAt, type DraftKinds } from '@sittir/common/utils';", "import * as D from './data.js';", "import * as R from './raw.js';"],
+	drafts: ["import { stageLeaf, stageNode, type ListViewWrapper } from '@sittir/common/utils';", "import * as D from './data.js';", "import * as R from './raw.js';"],
 	data: []
 };
 
@@ -2360,84 +2359,69 @@ function draftBuildOf(builder: string, { value, items, config = [], settings }: 
 				: config.length === 0 && settings === undefined
 					? []
 					: [`{ ${config.map((slot) => `${slot.propertyName}: slots.${slot.storageKey}`).join(', ')} } as never`];
-	const parameters = settings !== undefined ? 'slots, options' : values.length > 0 ? 'slots' : '';
-	return `(${parameters}) => R.${builder}(${(items === undefined ? [...values, ...options] : [...options, ...values]).join(', ')})`;
+	return `R.${builder}(${(items === undefined ? [...values, ...options] : [...options, ...values]).join(', ')})`;
 }
 
-function draftStepsOf(holder: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+function draftWrappers(holder: AssembledNode, slot: AssembledNonterminal, table: DraftKindTable, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
 	const chain = wrapperChainFor(nodeMap, holder.kind, slot.name);
-	if (chain === undefined || chain.storage.length === 0) return undefined;
-	const steps = chain.storage.map((kind, hop) => {
+	const hops = (chain?.storage ?? []).map((kind, hop) => {
 		const storage = storageNodeOf(nodeMap.nodes.get(kind)!);
-		return { kind, content: storage instanceof AssembledList ? canonicalSeparatedListField(storage) : chain.slots[hop]! };
+		const content = storage instanceof AssembledList ? canonicalSeparatedListField(storage) : chain!.slots[hop]!;
+		return { wrapper: kindDiscriminantExpr(kind, nodeMap, kindEntries), content: content.propertyName };
 	});
-	const repeated = isMultiple(slot) ? -1 : steps.findIndex(({ content }) => isMultiple(content));
-	return `[${(repeated < 0 ? steps : steps.slice(0, repeated + 1)).map(({ kind, content }) => `[${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${asciiJson(content.propertyName)}]`).join(', ')}]`;
+	table.addChain(`${holder.kind}.${slot.propertyName}`, hops);
+	return hops.map(({ wrapper }) => wrapper);
 }
 
-function draftPropertiesOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
-	return [
-		...storageNodeOf(node).slots.flatMap((slot) => {
-			const steps = draftStepsOf(node, slot, nodeMap, kindEntries);
-			if (steps !== undefined) return [`${slot.propertyName}: { ${isMultiple(slot) ? 'each' : 'via'}: ${steps} }`];
-			const list = listKindAt(slot, nodeMap);
-			return list === undefined ? [] : [`${slot.propertyName}: { list: ${kindDiscriminantExpr(list.kind, nodeMap, kindEntries)} }`];
-		}),
-		...groupSeatHints(node, nodeMap, kindEntries).flatMap((hint) =>
-			hint.keys.map((key) => `${key.name}: { group: ${asciiJson(hint.slot)}, via: [[${kindDiscriminantExpr(hint.kind, nodeMap, kindEntries)}, ${asciiJson(key.field)}]] }`)
-		)
-	];
+function draftGroupKeys(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly DraftGroupKey[] {
+	return groupSeatHints(node, nodeMap, kindEntries).flatMap((hint) =>
+		hint.keys.map(({ name, field }) => {
+			if (name !== field) throw new Error(`${node.kind}: the key '${name}' of its group is '${field}' in the group, and a draft reads both by one name`);
+			return { name, slot: hint.slot, group: kindDiscriminantExpr(hint.kind, nodeMap, kindEntries) };
+		})
+	);
 }
 
-export function draftNameSlot(node: AssembledNode, nodeMap: NodeMap): { readonly slot: AssembledNonterminal; readonly word: AssembledNode } | undefined {
-	const slot = storageNodeOf(node).slots.find((candidate) => candidate.propertyName === 'name');
-	if (slot === undefined || isMultiple(slot)) return undefined;
-	const words = new Set<string>(wordLeafKinds(nodeMap));
-	const [kind, ...more] = slotResolverKinds(slot, nodeMap).leafKinds.filter((leaf) => words.has(leaf));
-	return kind === undefined || more.length > 0 ? undefined : { slot, word: nodeMap.nodes.get(kind)! };
-}
-
-function draftNameOf(node: AssembledNode, table: DraftKindTable, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
-	const found = draftNameSlot(node, nodeMap);
-	if (found === undefined) return undefined;
-	const { slot, word } = found;
-	const refused = wordSiteOf(slot, nodeMap, kindEntries);
-	return refused === undefined
-		? `name: (text) => R.${word.rawFactoryName}(text as never)`
-		: `name: (text) => wordAt(text, R.${wordMakerOf(word, nodeMap)} as (text: string) => unknown, ${table.words(asciiJson([...refused]))}, ${asciiJson(`${node.typeName}.name`)})`;
-}
-
-function draftKindFacts(node: AssembledNode, table: DraftKindTable, spec: string | undefined, settings: readonly (readonly [option: string, storageKey: string])[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
-	const storage = storageNodeOf(node);
-	const accessorOf = (slot: AssembledNonterminal): string => (storage instanceof AssembledList && isMultiple(slot) ? canonicalSeparatedListField(storage) : slot).propertyName;
-	const many = storage.slots.filter((slot) => isMultiple(slot) && resolveFieldStorageInfo(slot, nodeMap).kind !== 'count').map(accessorOf);
-	const units = storage.slots.filter((slot) => resolveFieldStorageInfo(slot, nodeMap).kind === 'mixedEnum').map(accessorOf);
-	const texts = storage.slots.filter((slot) => resolveFieldStorageInfo(slot, nodeMap).kind === 'verbatim' && bareTextExpectation(slot, nodeMap) === undefined).map((slot) => slot.propertyName);
-	const counts = storage.slots.filter((slot) => resolveFieldStorageInfo(slot, nodeMap).kind === 'count' && countLeastOf(slot) > 0).map((slot) => slot.propertyName);
-	const authored = isAuthoredCompound(node) ? node : undefined;
-	const crosses = storage.slots.flatMap((slot) => {
-		const crossed = authored === undefined ? [] : armCrossingClears(authored, storage.slots, slot);
-		return crossed.length === 0 ? [] : [`${slot.propertyName}: ${asciiJson(crossed.map((other) => other.propertyName))}`];
-	});
-	const branch = coOptionalBranchOfNode(node);
-	const properties = draftPropertiesOf(node, nodeMap, kindEntries);
+function draftItemsOf(node: AssembledNode, settings: DraftFacts['settings'], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): DraftItems | undefined {
 	const view = listViewPlanOf(node, nodeMap, kindEntries);
-	const check = spec === undefined ? undefined : delimitedCheck(node, storage.slots, spec, (slot) => `node.${slot.propertyName}!()`);
-	const name = draftNameOf(node, table, nodeMap, kindEntries);
-	const lone = storage instanceof AssembledList && storage.singleElementNeedsTrailing && settings.some(([option]) => option === 'delimiter');
-	return [
-		...(many.length === 0 ? [] : [`many: ${asciiJson([...new Set(many)])}`]),
-		...(units.length === 0 ? [] : [`units: ${asciiJson([...new Set(units)])}`]),
-		...(texts.length === 0 ? [] : [`texts: ${asciiJson(texts)}`]),
-		...(counts.length === 0 ? [] : [`counts: ${asciiJson(counts)}`]),
-		...(crosses.length === 0 ? [] : [`crosses: { ${crosses.join(', ')} }`]),
-		...(branch === undefined ? [] : [`branch: { slots: ${asciiJson([...branch.keys, ...branch.options])}, required: ${asciiJson(branch.required)} }`]),
-		...(settings.length === 0 ? [] : [`settings: ${asciiJson(settings)}`]),
-		...(properties.length === 0 ? [] : [`properties: { ${properties.join(', ')} }`]),
-		...(view === undefined ? [] : [`list: { items: ${asciiJson(itemsNameOf(node, nodeMap))}${view.wrapper === undefined || view.owner !== undefined ? '' : `, wrapper: ${view.wrapper}`}${lone ? ', singleElementNeedsTrailing: true' : ''} }`]),
-		...(name === undefined ? [] : [name]),
-		...(check === undefined ? [] : [`check: (node, handle) => ${check}`])
-	];
+	if (view === undefined) return undefined;
+	const storage = storageNodeOf(node);
+	return {
+		slot: itemsNameOf(node, nodeMap),
+		...(view.wrapper === undefined || view.owner !== undefined ? {} : { wrapper: view.wrapper }),
+		loneTrails: storage instanceof AssembledList && storage.singleElementNeedsTrailing && settings.some(([option]) => option === 'delimiter')
+	};
+}
+
+function draftFactsOf(node: AssembledNode, table: DraftKindTable, spec: string | undefined, settings: DraftFacts['settings'], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): DraftFacts {
+	const storage = storageNodeOf(node);
+	const { slots } = storage;
+	const storedAs = (slot: AssembledNonterminal) => resolveFieldStorageInfo(slot, nodeMap).kind;
+	const accessorOf = (slot: AssembledNonterminal): string => (storage instanceof AssembledList && isMultiple(slot) ? canonicalSeparatedListField(storage) : slot).propertyName;
+	const wrappers = slots.map((slot) => [slot, draftWrappers(node, slot, table, nodeMap, kindEntries)[0]] as const);
+	const branch = coOptionalBranchOfNode(node);
+	return {
+		many: slots.filter((slot) => isMultiple(slot) && storedAs(slot) !== 'count').map(accessorOf),
+		units: slots.filter((slot) => storedAs(slot) === 'mixedEnum').map(accessorOf),
+		texts: slots.filter((slot) => storedAs(slot) === 'verbatim' && bareTextExpectation(slot, nodeMap) === undefined).map((slot) => slot.propertyName),
+		counts: slots.filter((slot) => storedAs(slot) === 'count' && countLeastOf(slot) > 0).map((slot) => slot.propertyName),
+		crosses: isAuthoredCompound(node)
+			? slots.flatMap((slot) => {
+					const crossed = armCrossingClears(node, slots, slot);
+					return crossed.length === 0 ? [] : [[slot.propertyName, crossed.map((other) => other.propertyName)] as const];
+				})
+			: [],
+		branch: branch === undefined ? undefined : { slots: [...branch.keys, ...branch.options], required: branch.required },
+		settings,
+		wrappers: wrappers.flatMap(([slot, wrapper]) => (wrapper === undefined ? [] : [[slot.propertyName, wrapper] as const])),
+		keys: draftGroupKeys(node, nodeMap, kindEntries),
+		lists: wrappers.flatMap(([slot, wrapper]) => {
+			const list = wrapper === undefined ? listKindAt(slot, nodeMap) : undefined;
+			return list === undefined ? [] : [[slot.propertyName, kindDiscriminantExpr(list.kind, nodeMap, kindEntries)] as const];
+		}),
+		items: draftItemsOf(node, settings, nodeMap, kindEntries),
+		check: spec === undefined ? undefined : delimitedCheck(node, slots, spec, (slot) => `node.${slot.propertyName}!()`)
+	};
 }
 
 function assertFacetDrafted(node: AssembledNode, { open, facet }: NonNullable<ReturnType<typeof delimiterPreferenceOf>>, nodeMap: NodeMap): void {
@@ -2787,7 +2771,7 @@ function fieldCarryingFactoryText(
 			spreadFacts !== null
 				? { items: spreadFacts.slot.storageKey, ...(leadingOptions === undefined ? {} : { settings }) }
 				: { ...(singleField === undefined ? { config: slots.filter((f) => !registeredSet.has(f)) } : { value: singleField.storageKey }), settings };
-		backend.kinds.add({ kind: typeExpr, build: draftBuildOf(fn, taken), facts: draftKindFacts(node, backend.kinds, leafReConsts.get(delimitedKey(node.kind)), [], nodeMap, kindEntries) });
+		backend.kinds.add({ kind: typeExpr, build: draftBuildOf(fn, taken), facts: draftFactsOf(node, backend.kinds, leafReConsts.get(delimitedKey(node.kind)), [], nodeMap, kindEntries) });
 		lines.push(stageLine(typeExpr, slotsToEmit.map((f) => f.storageKey), builtName));
 	} else {
 		const members = objectMembersOf(node.typeName);
@@ -3905,7 +3889,7 @@ function emitSeparatedListFactory(
 	if (backend.name === 'drafts') {
 		const settings = [...(hasSeparatorKindOption ? [['separator', '_separator'] as const] : []), ...(hasDelimiterOption ? [['delimiter', '_delimiter'] as const] : [])];
 		const kind = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
-		backend.kinds.add({ kind, build: draftBuildOf(fn, { items: contentStorageKey, ...(settings.length === 0 ? {} : { settings }) }), facts: draftKindFacts(node, backend.kinds, undefined, settings, nodeMap, kindEntries) });
+		backend.kinds.add({ kind, build: draftBuildOf(fn, { items: contentStorageKey, ...(settings.length === 0 ? {} : { settings }) }), facts: draftFactsOf(node, backend.kinds, undefined, settings, nodeMap, kindEntries) });
 		lines.push(stageLine(kind, dataFields, listBuiltName), '}');
 		return lines.join('\n');
 	}
@@ -4329,8 +4313,8 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (module === 'objects') lines.push(...this.#objectViews.lines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews)), '');
 		if (module === 'records') lines.push(...this.#views.tableLines(), '');
 		if (module === 'setters') lines.push(...this.#views.withNodeLines(), '');
-		if (module === 'drafts') lines.push(...this.#draftKinds.lines(), '', ...triviaInteriorLines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews), this.#ctx), '');
-		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'D', 'R', 'wordAt', 'stageLeaf', 'stageNode', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...this.#shared.names.map(importLocalName)]).join('\n');
+		if (module === 'drafts') lines.push(...this.#draftKinds.lines(this.#kindEntries), '', ...triviaInteriorLines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews), this.#ctx), '');
+		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'D', 'R', 'stageLeaf', 'stageNode', 'ListViewWrapper', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...this.#shared.names.map(importLocalName)]).join('\n');
 	}
 
 }

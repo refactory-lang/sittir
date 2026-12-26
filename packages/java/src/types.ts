@@ -3706,7 +3706,6 @@ export interface TypePattern {
 		readonly final: SlotHint<NonNullable<T.TypePattern.Config>['final'], true>;
 		readonly type: SlotHint<NonNullable<T.TypePattern.Config>['type']>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<TypePattern>;
 	readonly final: () => boolean;
@@ -4284,7 +4283,6 @@ export interface CatchFormalParameter {
 			readonly catchType: PlacedHint<T.CatchFormalParameter.LooseConfig['catchType'], _N9, _N9>;
 			readonly dimensions: PlacedHint<T.CatchFormalParameter.LooseConfig['dimensions'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly catchType: ListSlotHint<T.CatchType.BuildArgs>;
@@ -4735,7 +4733,6 @@ export interface EnhancedForStatement {
 			readonly value: PlacedHint<T.EnhancedForStatement.LooseConfig['value'], never, never>;
 			readonly body: PlacedHint<T.EnhancedForStatement.LooseConfig['body'], _N1, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly dimensions: ListSlotHint<T.Dimensions.BuildArgs, true>;
@@ -5038,7 +5035,6 @@ export interface ModuleDeclaration {
 			readonly annotations: PlacedHint<T.ModuleDeclaration.LooseConfig['annotations'], never, never>;
 			readonly body: PlacedHint<T.ModuleDeclaration.LooseConfig['body'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly body: ListSlotHint<T.ModuleBody.BuildArgs | [readonly []]>;
 		};
@@ -5214,7 +5210,6 @@ export interface PackageDeclaration {
 		readonly $placed: {
 			readonly annotations: PlacedHint<T.PackageDeclaration.LooseConfig['annotations'], never, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<PackageDeclaration>;
 	readonly annotations: () => readonly (MarkerAnnotation | Annotation)[];
@@ -5361,7 +5356,6 @@ export interface EnumDeclaration {
 			readonly modifiers: PlacedHint<T.EnumDeclaration.LooseConfig['modifiers'], _N24, never>;
 			readonly interfaces: PlacedHint<T.EnumDeclaration.LooseConfig['interfaces'], _N9, _N9>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly interfaces: ListSlotHint<T.TypeList.BuildArgs, true>;
@@ -5599,7 +5593,6 @@ export interface EnumConstant {
 			readonly arguments: PlacedHint<T.EnumConstant.LooseConfig['arguments'], _N1, never>;
 			readonly body: PlacedHint<T.EnumConstant.LooseConfig['body'], _N10, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly arguments: ListSlotHint<T.ArgumentList.BuildArgs | [readonly []]>;
@@ -5772,7 +5765,6 @@ export interface ClassDeclaration {
 			readonly permits: PlacedHint<T.ClassDeclaration.LooseConfig['permits'], _N9, _N9>;
 			readonly body: PlacedHint<T.ClassDeclaration.LooseConfig['body'], _N10, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
@@ -6417,7 +6409,6 @@ export interface ConstructorDeclaration {
 			readonly parameters: PlacedHint<T.ConstructorDeclaration.LooseConfig['parameters'], never, never>;
 			readonly throws: PlacedHint<T.ConstructorDeclaration.LooseConfig['throws'], _N9, _N9>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
@@ -6531,7 +6522,6 @@ export interface ScopedIdentifier {
 	readonly __slotHints__?: {
 		readonly scope: SlotHint<T.Identifier | T.ScopedIdentifier>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<ScopedIdentifier>;
 	readonly scope: () => Identifier | ScopedIdentifier;
@@ -6760,7 +6750,6 @@ export interface RecordDeclaration {
 			readonly implements: PlacedHint<T.RecordDeclaration.LooseConfig['implements'], _N9, _N9>;
 			readonly body: PlacedHint<T.RecordDeclaration.LooseConfig['body'], _N10, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
@@ -6851,7 +6840,6 @@ export interface AnnotationTypeDeclaration {
 			readonly modifiers: PlacedHint<T.AnnotationTypeDeclaration.LooseConfig['modifiers'], _N24, never>;
 			readonly body: PlacedHint<T.AnnotationTypeDeclaration.LooseConfig['body'], _N10, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly body: ListSlotHint<T.AnnotationTypeBody.BuildArgs | [readonly []]>;
@@ -7022,7 +7010,6 @@ export interface AnnotationTypeElementDeclaration {
 			readonly dimensions: PlacedHint<T.AnnotationTypeElementDeclaration.LooseConfig['dimensions'], never, never>;
 			readonly value: PlacedHint<T.AnnotationTypeElementDeclaration.LooseConfig['value'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly dimensions: ListSlotHint<T.Dimensions.BuildArgs, true>;
@@ -7183,7 +7170,6 @@ export interface InterfaceDeclaration {
 			readonly permits: PlacedHint<T.InterfaceDeclaration.LooseConfig['permits'], _N9, _N9>;
 			readonly body: PlacedHint<T.InterfaceDeclaration.LooseConfig['body'], _N10, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
@@ -7445,7 +7431,6 @@ export interface VariableDeclarator {
 			readonly dimensions: PlacedHint<T.VariableDeclarator.LooseConfig['dimensions'], never, never>;
 			readonly value: PlacedHint<T.VariableDeclarator.LooseConfig['value'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly dimensions: ListSlotHint<T.Dimensions.BuildArgs, true>;
 			readonly value: ListSlotHint<ArrayArgs<T.ArrayInitializer.BuildArgs> | [readonly []]>;
@@ -7581,7 +7566,6 @@ export interface ScopedTypeIdentifier {
 		readonly $placed: {
 			readonly annotations: PlacedHint<T.ScopedTypeIdentifier.LooseConfig['annotations'], never, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<ScopedTypeIdentifier>;
 	readonly qualifier: () => Identifier | ScopedTypeIdentifier | GenericType;
@@ -7789,7 +7773,6 @@ export interface FormalParameter {
 			readonly modifiers: PlacedHint<T.FormalParameter.LooseConfig['modifiers'], _N24, never>;
 			readonly dimensions: PlacedHint<T.FormalParameter.LooseConfig['dimensions'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly dimensions: ListSlotHint<T.Dimensions.BuildArgs, true>;
@@ -8230,7 +8213,6 @@ export interface MethodDeclaration {
 			readonly throws: PlacedHint<T.MethodDeclaration.LooseConfig['throws'], _N9, _N9>;
 			readonly body: PlacedHint<T.MethodDeclaration.LooseConfig['body'], _N27, _N1>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
@@ -8323,7 +8305,6 @@ export interface CompactConstructorDeclaration {
 			readonly modifiers: PlacedHint<T.CompactConstructorDeclaration.LooseConfig['modifiers'], _N24, never>;
 			readonly body: PlacedHint<T.CompactConstructorDeclaration.LooseConfig['body'], _N1, _N1>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly body: ListSlotHint<T.Block.BuildArgs | [readonly []]>;
@@ -9387,7 +9368,6 @@ export interface ResourceArm {
 			readonly dimensions: PlacedHint<T.ResourceArm.LooseConfig['dimensions'], never, never>;
 			readonly value: PlacedHint<T.ResourceArm.LooseConfig['value'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly dimensions: ListSlotHint<T.Dimensions.BuildArgs, true>;
@@ -23039,6 +23019,7 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, JavaTypeMap['trivia']>;
 
 export interface DraftSlots<N> {
 	readonly $trivia: JavaTypeMap['trivia'];
+	readonly $kinds: NamespaceMap;
 	readonly alternative: {
 		get alternative(): DraftRead<N, 'alternative'>;
 		set alternative(value: DraftWrite<N, 'alternative'>);

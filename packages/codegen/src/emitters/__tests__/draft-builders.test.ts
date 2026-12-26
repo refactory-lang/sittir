@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { emitFactoryModules } from '../../__tests__/helpers/emit-factories.ts';
 import { makeMinimalNodeMap, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { allGrammars, REPO_ROOT } from '../../grammars.ts';
+import { DraftKindTable, type DraftFacts, type DraftHop } from '../draft-kinds.ts';
 
 interface Builders {
 	readonly functions: readonly string[];
@@ -45,6 +46,47 @@ describe('the draft builders', () => {
 	});
 });
 
+const NO_FACTS: DraftFacts = { many: [], units: [], texts: [], counts: [], crosses: [], branch: undefined, settings: [], wrappers: [], keys: [], lists: [], items: undefined, check: undefined };
+
+describe('the questions a draft asks about a kind', () => {
+	const written = (fill: (table: DraftKindTable) => void): string => {
+		const table = new DraftKindTable();
+		fill(table);
+		return table.lines([]).join('\n');
+	};
+	const call = (kind: string) => ({ kind, build: `R.build(slots)` });
+
+	it('are answered by a switch on the kind, where kinds with one answer share a case', () => {
+		const text = written((table) => {
+			table.add({ ...call('K.A'), facts: { ...NO_FACTS, many: ['items', 'more'] } });
+			table.add({ ...call('K.B'), facts: NO_FACTS });
+			table.add({ ...call('K.C as const'), facts: { ...NO_FACTS, many: ['items', 'more'] } });
+		});
+		expect(bodyOf(text, 'isRepeated')).toBe(['function isRepeated(kind: number, slot: string): boolean {', '  switch (kind) {', '    case K.A:', '    case K.C:', '      return slot === "items" || slot === "more";', '  }', '  return false;'].join('\n'));
+	});
+
+	it('are answered alike for every kind where no kind has the fact, and name what they do not read with an underscore', () => {
+		const text = written((table) => table.add({ ...call('K.A'), facts: NO_FACTS }));
+		expect(bodyOf(text, 'clearCrossed')).toBe('function clearCrossed(_kind: number, _slot: string, _clear: (slot: string) => void): void {');
+		expect(bodyOf(text, 'fromSlots')).toContain('fromSlots(kind: number, slots: Readonly<Record<string, unknown>>, _options: object): unknown {');
+		expect(bodyOf(text, 'contentSlot')).toBe('function contentSlot(_kind: number): string | undefined {\n  return undefined;');
+	});
+
+	it('refuse two builders of one kind, and a wrapper that holds its content in two slots', () => {
+		expect(() => written((table) => { table.add({ ...call('K.A'), facts: NO_FACTS }); table.add({ ...call('K.A as const'), facts: NO_FACTS }); })).toThrow('two builders stage K.A');
+		expect(() => written((table) => { table.addChain('a.x', [{ wrapper: 'K.W', content: 'one' }]); table.addChain('b.y', [{ wrapper: 'K.W', content: 'two' }]); })).toThrow("K.W wraps what it holds in 'one' and in 'two'");
+	});
+
+	it('refuse wrappers a walk from one to the next would not go through', () => {
+		const through = (inner: DraftFacts['wrappers'], hops: readonly DraftHop[]) => () => written((table) => { table.add({ ...call('K.W'), facts: { ...NO_FACTS, wrappers: inner } }); table.addChain('a.x', hops); });
+		const [outer, inner] = [{ wrapper: 'K.W', content: 'held' }, { wrapper: 'K.V', content: 'held' }];
+		expect(through([['held', 'K.V']], [outer, inner])).not.toThrow();
+		expect(through([], [outer])).not.toThrow();
+		expect(through([['held', 'K.V']], [outer])).toThrow("a.x goes through K.W, but 'held' of K.W goes on to K.V");
+		expect(through([], [outer, inner])).toThrow("a.x goes through K.W, K.V, but 'held' of K.W goes on to its content");
+	});
+});
+
 describe.each(allGrammars().map((grammar) => [grammar, join(REPO_ROOT, 'packages', grammar, 'src/factories')] as const).filter(([, factories]) => existsSync(factories)))("%s's draft builders", (_, factories) => {
 	const module = (name: string): string => readFileSync(join(factories, `${name}.ts`), 'utf8');
 
@@ -52,13 +94,18 @@ describe.each(allGrammars().map((grammar) => [grammar, join(REPO_ROOT, 'packages
 		expect(buildersOf(module('draft'))).toEqual(buildersOf(module('objects')));
 	});
 
-	it('call no other builder module: only the table of kinds does, through the one that picks the backend in scope', () => {
+	it('call no other builder module: only the function that builds from stored slots does, through the one that picks the backend in scope', () => {
 		const drafts = module('draft');
 		expect(drafts).not.toMatch(/ from '\.\/(?:objects|records|coerce)\.js'/);
 		expect(buildersOf(drafts).functions.filter((builder) => /\bR\./.test(bodyOf(drafts, builder)))).toEqual([]);
-		const [builders, table] = drafts.split('export const draftKinds: DraftKinds = {');
-		expect(builders!.split('export function')[0]).not.toMatch(/\bR\./);
-		expect(table).toMatch(/build: \([^)]*\) => R\.build/);
+		expect(drafts.split('export function')[0]).not.toMatch(/\bR\./);
+		const [first, ...more] = [...drafts.matchAll(/^export function (\w+)/gm)].map((match) => match[1]!).filter((name) => /\bR\./.test(bodyOf(drafts, name)));
+		expect([first, more]).toEqual(['fromSlots', []]);
+	});
+
+	it('hold no table: a constant is a kind id or another builder', () => {
+		const constants = [...module('draft').matchAll(/^(?:export )?const (\w+)(?::[^=]*)? = ([^\n]*)$/gm)].filter(([, , value]) => !/^(?:TSKindId\.\w+(?: as const)?|_?build\w+(?:\.\w+)*);$/.test(value!));
+		expect(constants.map(([line]) => line)).toEqual([]);
 	});
 
 	it('are named by the api alone, which imports them when an engine is made, so no module loaded up front brings them in', () => {

@@ -6,7 +6,7 @@ Loads a language's hooks once per descriptor object: later engines for the same 
 
 ### `packages/common/src/create-engine.ts::loadBuilders`
 
-Loads one of a language's modules an engine needs beside its namespace: the record builders for an engine storing records, and for every engine the setters and the draft builders, since neither a `$with` nor a callback's `build` can wait for a load. A failure names the module and the language and carries the original error as its `cause`.
+Loads one of a language's modules an engine needs beside its namespace: the record builders for an engine storing records, for every engine the setters and the draft builders, and for one with the default builders what a slot of a draft calls to take what the config takes (`resolveSlot`), since neither a `$with` nor a callback can wait for a load. A failure names the module and the language and carries the original error as its `cause`.
 
 ### `packages/common/src/create-engine.ts::nativeEngineOptions`
 
@@ -3084,7 +3084,7 @@ It also knows the parts of the draft the callback has been shown, and the item b
 
 ### `packages/common/src/draft.ts::DraftSession::constructor`
 
-Opens a session on an engine's handle with its language's draft builders and, for an engine with the strict builders, the check of the texts they are given (`TextCheck`). It allocates nothing for constructions.
+Opens a session on an engine's handle with its language's draft builders, for an engine with the strict builders the check of the texts they are given (`TextCheck`), and for one with the default builders the function that makes a slot's value from what its config takes (`resolved`). It allocates nothing for constructions.
 
 ### `packages/common/src/draft.ts::DraftSession::build`
 
@@ -3122,13 +3122,13 @@ Keeps a compound's or list's construction and returns the draft node that stands
 
 The leaf literal of a staged leaf, for the handle of the engine it is made for.
 
-### `packages/common/src/draft.ts::DraftSession::kindOf`
+### `packages/common/src/draft.ts::DraftSession::kinds`
 
-The draft facts of a kind, or `undefined` for one no draft builder makes.
+The language's answers about the kinds a draft edits (`DraftFunctions`): the generated draft module itself.
 
-### `packages/common/src/draft.ts::DraftSession::triviaInterior`
+### `packages/common/src/draft.ts::DraftSession::resolved`
 
-Whether a kind holds no comments: a comment, or a node it is made of. The grammar's draft module answers it with a generated `switch` on the kind id (`triviaInteriorLines`), from the same model fact that leaves those kinds' views without `$trivia`.
+What the default builder's config makes of `value` for one slot of a kind. The conversion runs as a builder of the callback does, so what it makes are draft nodes of this session. An engine with the strict builders has no such function, and the value comes back as it was given.
 
 ### `packages/common/src/draft.ts::DraftSession::leafText`
 
@@ -3136,7 +3136,7 @@ The text a leaf of `kind` gets, checked as the kind's builder checks it. The gra
 
 ### `packages/common/src/draft.ts::DraftSession::withOptions`
 
-`value` with options set. A value this session made is built again with them, through its kind's `build`. For an ordinary node or a part of the draft the node and the options are kept together (`DraftOptionsData`): a node's own setter would make a node, and a part's would change the part where it stands. An option the value has no setter for is refused at once, and the option's own value when the node is made.
+`value` with options set. A value this session made is built again with them, through its kind's builder (`fromSlots`). For an ordinary node or a part of the draft the node and the options are kept together (`DraftOptionsData`): a node's own setter would make a node, and a part's would change the part where it stands. An option the value has no setter for is refused at once, and the option's own value when the node is made.
 
 ### `packages/common/src/draft.ts::DraftSession::dataOf`
 
@@ -3236,21 +3236,93 @@ The ending of a draft builder of a leaf: stages the kind and its checked text.
 
 One wrapper a stored slot goes through: the wrapper's kind and the slot in it that leads on.
 
-### `packages/common/src/draft-kinds.ts::DraftSteps`
+### `packages/common/src/draft-kinds.ts::DraftFunctions`
 
-The wrappers from a slot to the content its accessor shows, outermost first.
+What a grammar's draft module (`factories/draft.ts`) answers about its kinds. Each function is generated as a `switch` on the kind id (`DraftKindTable`), and a kind it has no case for gets the answer of a kind without that fact. A slot goes by its accessor's name.
 
-### `packages/common/src/draft-kinds.ts::DraftProperty`
+### `packages/common/src/draft-kinds.ts::DraftFunctions::fromSlots`
 
-Where a public name lives when it is not the stored slot of that name. `via`: through the wrappers of a slot; with `group`, in a group seated under another slot. `each`: a repeated slot whose every item is wrapped. `list`: a slot whose content is one list kind, so assigning items builds that kind.
+Builds a node of a kind from its stored slots, and from options for a kind that takes them, through the kind's own builder. `undefined` for a kind that isn't built.
 
-### `packages/common/src/draft-kinds.ts::DraftKind`
+### `packages/common/src/draft-kinds.ts::DraftFunctions::hasDraft`
 
-What a draft needs to edit a node of one kind. `build` builds it from stored slots. `many`, `units`, `texts` and `counts` name the slots that repeat, that hold a node and may store it as its kind id, that hold text, and that hold a count of at least one; the last two are passed to `build` with every edit, since a builder refuses them absent. `crosses` lists the slots of other arms a filled slot clears, `branch` the slots of an optional branch with those that must be there for it to be, `settings` a list's options with their storage keys. `list` says the kind is read as an array of the items in one slot, whose bare wrappers are not shown, and whether one item always spells its trailing separator. `name` makes a word from a string. `check` is the check of a finished node a staged one cannot run.
+Whether a kind is built from slots, so that a node of it can be edited.
 
-### `packages/common/src/draft-kinds.ts::DraftKinds`
+### `packages/common/src/draft-kinds.ts::DraftFunctions::isRepeated`
 
-A language's draft facts by kind, generated in `factories/draft.ts`.
+Whether a slot holds a list of items.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::holdsUnits`
+
+Whether a slot holds nodes and stores one that has no slots of its own as its kind id.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::holdsText`
+
+Whether a slot stores a text rather than a node.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::restaged`
+
+Calls `again` with each slot that goes to the builder with every edit, since the builder refuses it absent: one that stores a text and a count of at least one.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::wrapperAt`
+
+The kind around the content of a slot, or of each item of a repeated one, and for a key of a seated group the group's kind. The content is in the wrapper's `contentSlot`, which can have a wrapper itself.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::contentSlot`
+
+The slot a wrapper kind holds its content in.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::groupAt`
+
+The slot whose group shows a key on its parent.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::listAt`
+
+The list kind an array assigned to a slot builds, for a slot without a wrapper.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::clearCrossed`
+
+Calls `clear` with the slots of the other arms, which go when a slot is filled.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::clearBranch`
+
+Calls `clear` with the slots of an optional branch when `slot` is one the branch can't be without.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::branchSlots`
+
+The slots of a kind's optional branch, which the builder takes together.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::settingKey`
+
+The storage key of a list's option, or `undefined` for a slot.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::itemsSlot`
+
+The slot that holds the items of a kind read as an array.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::itemWrapper`
+
+The wrapper of such a kind's items that its view doesn't show, with what makes one worth showing.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::loneTrails`
+
+Whether one item alone always spells its trailing separator, so that the list can't be without a delimiter.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::shownNames`
+
+The names a part shows beside its slots: the keys of a seated group and the options of a list.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::checkDraft`
+
+Runs on a finished node the check that a staged one can't run: that a delimited text holds none of its own ends.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::leafText`
+
+The text a leaf of a kind gets, checked as its builder checks it. `undefined` for a kind no builder makes a leaf of.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::triviaInterior`
+
+Whether a kind holds no comments: a comment, or a node it is made of. It comes from the same model fact that leaves those kinds' views without `$trivia`.
 
 ### `packages/common/src/with-draft.ts::withDraft`
 
@@ -3735,10 +3807,6 @@ Writes the list cell at `word` of a drafted record: from a `ListChange` by its r
 
 Copies records and runs with everything under them (`NativeEngineLike.arenaCopy`). What a builder placed goes in the chunk the arena's builders append to. A copy that needs more room than the chunk has stops there and says how much; the arena then opens the next chunk and calls again. So only the arena opens chunks of built words, and each copied run of `longRunWords` or more gets a chunk of its own as a built one does. What a parse placed goes in the chunk native appends parsed records to: those of one tree are copied together, with a source side record of their own over the same source. When a call refuses, the arena drops the copies it had placed. The arena passes one array it keeps for all but the largest batches, because a new small typed array costs more than the crossing. A comment's record that is copied into another node's side is not copied here: its texts end in the string pool, which the arena writes.
 
-### `packages/common/src/runtime.ts::wordAt`
-
-Builds a word from a string for a slot that reserves some words, which it refuses with the slot's name and the reason. A caller whose slot also takes enum members passes their table and what refuses one: a reserved word that is a member is then refused by the member's name in `kinds`, which is what the caller should give. Both are read only once a word is refused, so an accepted word pays one map lookup. A word given as a node is not checked: it was checked where it was made.
-
 ### `packages/common/src/object-storage.ts::SlotChange`
 
 A new value for one slot, named both by its number among its kind's places (`Arena::placesOf`) and by its storage key, so a setter names the slot without knowing how its node is stored.
@@ -4119,4 +4187,3 @@ The words a side record's link and its leading, trailing and inner row take, one
 ### `packages/common/src/record-cell.ts::wordsFrom`
 
 A copy of `length` words from word `at`, which a later write to the chunk does not change.
-

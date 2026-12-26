@@ -2321,7 +2321,6 @@ export interface AliasedImport {
 		readonly $placed: {
 			readonly export: PlacedHint<T.AliasedImport.LooseConfig['export'], never, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<AliasedImport>;
 	readonly export: () => DottedName;
@@ -3182,7 +3181,6 @@ export interface FunctionDefinition {
 			readonly returnType: PlacedHint<T.FunctionDefinition.LooseConfig['returnType'], _N3, never>;
 			readonly body: PlacedHint<T.FunctionDefinition.LooseConfig['body'], _N12, _N1>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParams.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.Parameters.BuildArgs | [readonly []]>;
@@ -3455,7 +3453,6 @@ export interface TypeAliasStatement {
 			readonly typeParameters: PlacedHint<T.TypeAliasStatement.LooseConfig['typeParameters'], never, never>;
 			readonly value: PlacedHint<T.TypeAliasStatement.LooseConfig['value'], _N3, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParams.BuildArgs, true>;
 		};
@@ -3522,7 +3519,6 @@ export interface ClassDefinition {
 			readonly bases: PlacedHint<T.ClassDefinition.LooseConfig['bases'], _N3, never>;
 			readonly body: PlacedHint<T.ClassDefinition.LooseConfig['body'], _N12, _N1>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParams.BuildArgs, true>;
 			readonly bases: ListSlotHint<T.ArgumentList.BuildArgs | [readonly []]>;
@@ -3783,7 +3779,6 @@ export interface DottedName {
 		readonly $placed: {
 			readonly qualifier: PlacedHint<T.DottedName.LooseConfig['qualifier'], never, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<DottedName>;
 	readonly qualifier: () => DottedName | undefined;
@@ -4480,7 +4475,6 @@ export interface DefaultParameter {
 		readonly $placed: {
 			readonly name: PlacedHint<T.DefaultParameter.LooseConfig['name'], never, never>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.TuplePattern.BuildArgs> | [readonly []]>;
 		};
@@ -4527,7 +4521,6 @@ export interface TypedDefaultParameter {
 		readonly $placed: {
 			readonly type: PlacedHint<T.TypedDefaultParameter.LooseConfig['type'], _N3, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<TypedDefaultParameter>;
 	readonly name: () => Identifier;
@@ -5086,7 +5079,6 @@ export interface TypedParameter {
 		readonly $placed: {
 			readonly type: PlacedHint<T.TypedParameter.LooseConfig['type'], _N3, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<TypedParameter>;
 	readonly name: () => Identifier | ListSplatPattern | MapSpreadPattern;
@@ -5276,7 +5268,6 @@ export interface MemberType {
 	readonly __slotHints__?: {
 		readonly qualifier: SlotHint<T.GenericType | T.MemberType>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<MemberType>;
 	readonly qualifier: () => GenericType | MemberType;
@@ -7305,7 +7296,6 @@ export interface AssignmentUntyped {
 		readonly $placed: {
 			readonly value: PlacedHint<T.AssignmentUntyped.LooseConfig['value'], never, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<AssignmentUntyped>;
 	readonly name: () => Pattern | PatternList;
@@ -7342,7 +7332,6 @@ export interface AssignmentUninitialized {
 		readonly $placed: {
 			readonly type: PlacedHint<T.AssignmentUninitialized.LooseConfig['type'], _N3, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<AssignmentUninitialized>;
 	readonly name: () => Pattern | PatternList;
@@ -7391,7 +7380,6 @@ export interface AssignmentTyped {
 			readonly type: PlacedHint<T.AssignmentTyped.LooseConfig['type'], _N3, never>;
 			readonly value: PlacedHint<T.AssignmentTyped.LooseConfig['value'], never, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<AssignmentTyped>;
 	readonly name: () => Pattern | PatternList;
@@ -7620,7 +7608,6 @@ export interface NamespaceImportDeclaration {
 		readonly $placed: {
 			readonly module: PlacedHint<T.NamespaceImportDeclaration.LooseConfig['module'], never, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<NamespaceImportDeclaration>;
 	readonly module: () => DottedName;
@@ -7858,7 +7845,6 @@ export interface TypeParamTypeVar {
 		readonly $placed: {
 			readonly bounds: PlacedHint<T.TypeParamTypeVar.LooseConfig['bounds'], _N3, never>;
 		};
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<TypeParamTypeVar>;
 	readonly name: () => Identifier;
@@ -7876,7 +7862,6 @@ export interface TypeParamTypeVarTuple {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<TypeParamTypeVarTuple>;
 	readonly name: () => Identifier;
@@ -7893,7 +7878,6 @@ export interface TypeParamParamSpec {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly $text: 'name';
 	};
 	readonly __draftSlots__?: DraftSlots<TypeParamParamSpec>;
 	readonly name: () => Identifier;
@@ -8511,7 +8495,6 @@ export interface MethodDeclaration {
 			readonly returnType: PlacedHint<T.MethodDeclaration.LooseConfig['returnType'], _N3, never>;
 			readonly body: PlacedHint<T.MethodDeclaration.LooseConfig['body'], _N12, _N1>;
 		};
-		readonly $text: 'name';
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParams.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.Parameters.BuildArgs | [readonly []]>;
@@ -24700,6 +24683,7 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, PythonTypeMap['trivia']>;
 
 export interface DraftSlots<N> {
 	readonly $trivia: PythonTypeMap['trivia'];
+	readonly $kinds: NamespaceMap;
 	readonly alias: {
 		get alias(): DraftRead<N, 'alias'>;
 		set alias(value: DraftWrite<N, 'alias'>);
