@@ -2185,6 +2185,10 @@ An item opened, or the item itself where the opener finds it `unfit`. The slot t
 
 The first slot an unread check names among the nodes of a value, or `undefined`. Texts, kind ids and keywords are no nodes and are passed over.
 
+### `packages/common/src/portable/project-values.ts::tokenIn`
+
+Whether a slot holds a keyword of the given kinds. The read asks it of the keywords no claim accounts for, in a slot that holds other content too (`PortableBuildArm::unreadTokens`).
+
 ### `packages/common/src/portable/project-values.ts::severalIn`
 
 Whether a slot holds more than one item of the kinds a one-value route takes, so that the read would keep the first and drop the rest.

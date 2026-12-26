@@ -13451,6 +13451,10 @@ The kind-enum entries.
 
 The query plans for each flag path, by holder kind.
 
+### `packages/codegen/src/emitters/overlays/portable/build.ts::PortableBuildInput::unreadTokens`
+
+The keywords no claim accounts for (`routes.ts::unreadTokens`), stamped on the arms they belong to.
+
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::PortableBuildInput::declares`
 
 Whether the vocabulary declares a slot on a path. The table emitter asks it for the `split` count that a list slot needs when two of its routes reach places that hold one kind.

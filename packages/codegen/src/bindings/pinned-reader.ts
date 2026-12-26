@@ -609,7 +609,7 @@ function slotFact(
 	const claims = claimed.get(direct ? parent : home);
 	const of = { ...(claims === undefined ? {} : { claims }), ...(leadMatch === undefined ? {} : { leadMatch }) };
 	const token = tokenText(v);
-	if (name === DROPPED) return { route: 'dropped', owner, ...selector(v), ...(token === null ? {} : { token }), ...of };
+	if (name === DROPPED) return { route: 'dropped', owner, ...selector(v), ...(token === null ? {} : { token }), ...(direct || homeKind === null ? {} : { home: homeKind }), ...of };
 	if (direct) {
 		if (token !== null && v.field === null) return { route: 'presence', owner, name, token, via: [], ...anchorOf(v), ...of };
 		return isGroup(v) && v.field === null ? null : { route: 'rename', owner, name, ...selector(v), ...(token === null ? {} : { token }), ...of };

@@ -27,6 +27,7 @@ import {
 	spelledText,
 	spelledToken,
 	storedRead,
+	tokenIn,
 	unclaimed,
 	unfit,
 	unreadIn,
@@ -201,6 +202,17 @@ const kinds5 = (kind: number): any => {
 };
 const kinds6 = (kind: number): any => {
 	switch (kind) {
+		case 82:
+		case 83:
+		case 84:
+		case 85:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds7 = (kind: number): any => {
+	switch (kind) {
 		case 147:
 		case 152:
 		case 154:
@@ -236,7 +248,7 @@ const kinds6 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds7 = (kind: number): any => {
+const kinds8 = (kind: number): any => {
 	switch (kind) {
 		case 192:
 		case 194:
@@ -249,7 +261,7 @@ const kinds7 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds8 = (kind: number): any => {
+const kinds9 = (kind: number): any => {
 	switch (kind) {
 		case 152:
 		case 154:
@@ -283,7 +295,7 @@ const kinds8 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds9 = (kind: number): any => {
+const kinds10 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 15:
@@ -2425,7 +2437,7 @@ const open19 = (item: any): any => {
 const open20 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds6(item.$type)) return item;
+	if (kinds7(item.$type)) return item;
 	switch (item.$type) {
 		case 191:
 			return openedIn(item.expression(), open0, false);
@@ -2446,7 +2458,7 @@ const open21 = (item: any): any => {
 const open22 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds7(item.$type)) return item;
+	if (kinds8(item.$type)) return item;
 	switch (item.$type) {
 		case 191:
 			return openedIn(item.expression(), open0, false);
@@ -2459,7 +2471,7 @@ const open24 = (item: any) => (typeof item === 'number' || (isNode(item) && item
 const open25 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds8(item.$type)) return item;
+	if (kinds9(item.$type)) return item;
 	switch (item.$type) {
 		case 191:
 			return openedIn(item.expression(), open0, false);
@@ -2467,7 +2479,7 @@ const open25 = (item: any): any => {
 			return unfit;
 	}
 };
-const open26 = (item: any) => (typeof item === 'number' || (isNode(item) && kinds9(item.$type)) ? item : unfit);
+const open26 = (item: any) => (typeof item === 'number' || (isNode(item) && kinds10(item.$type)) ? item : unfit);
 const open27 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
@@ -4805,7 +4817,9 @@ const unread5 = (item: any) => (kinds5(item.$type) && lostIn(item, false) ? 'exp
 const unread4 = (item: any): any => {
 	switch (item.$type) {
 		case 167:
-			return unreadIn(item.expressions(), unread5);
+			return tokenIn(item.expressions(), (kind: number) => kinds6(kind))
+				? 'expressions'
+				: unreadIn(item.expressions(), unread5);
 		default:
 			return undefined;
 	}
@@ -4813,9 +4827,11 @@ const unread4 = (item: any): any => {
 const unread6 = (item: any): any => {
 	switch (item.$type) {
 		case 167:
-			return severalIn(item.expressions(), (kind: number) => kind === 1)
+			return tokenIn(item.expressions(), (kind: number) => kinds6(kind))
 				? 'expressions'
-				: unreadIn(item.expressions(), unread5);
+				: severalIn(item.expressions(), (kind: number) => kind === 1)
+					? 'expressions'
+					: unreadIn(item.expressions(), unread5);
 		default:
 			return undefined;
 	}

@@ -415,7 +415,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly $forms: V.Form<'labels'>;
 		};
@@ -725,7 +730,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly $forms: V.Form<'labels' | 'statements', 'body'> | V.Form<'labels'>;
 			readonly $arms: {
@@ -796,7 +806,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
@@ -917,7 +932,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly statements:
 				| V.Read<JavaMap, 'declaration.module'>
@@ -979,7 +996,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -1069,7 +1091,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown: never;
 			readonly typeParameters: never;
@@ -1138,7 +1165,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown: never;
 			readonly typeParameters: never;
@@ -1207,7 +1239,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown: never;
 			readonly typeParameters: never;
@@ -1276,7 +1313,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown: never;
 			readonly typeParameters: never;
@@ -1289,7 +1331,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly statements:
 				| V.Read<JavaMap, 'declaration.module'>
@@ -1351,7 +1395,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -1385,7 +1434,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly statements:
 				| V.Read<JavaMap, 'declaration.module'>
@@ -1447,7 +1498,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -1481,7 +1537,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly statements:
 				| V.Read<JavaMap, 'declaration.module'>
@@ -1543,7 +1601,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -1708,6 +1771,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -1826,7 +1896,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -1911,7 +1983,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -1947,7 +2024,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -2032,7 +2111,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -2068,7 +2152,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -2153,7 +2239,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -2189,7 +2280,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -2274,7 +2367,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -2393,7 +2491,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -2478,7 +2578,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -2625,7 +2730,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -2710,7 +2817,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -2775,7 +2887,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -2860,7 +2974,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -2979,7 +3098,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -3064,7 +3185,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -3129,7 +3255,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -3214,7 +3342,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -3251,7 +3384,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -3336,7 +3471,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -3455,7 +3595,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -3540,7 +3682,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -3605,7 +3752,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -3690,7 +3839,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -3727,7 +3881,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -3812,7 +3968,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -3849,7 +4010,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -3934,7 +4097,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -3971,7 +4139,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -4056,7 +4226,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -4092,7 +4267,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -4177,7 +4354,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -4213,7 +4395,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -4298,7 +4482,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -4334,7 +4523,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -4419,7 +4610,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -4455,7 +4651,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
@@ -4540,7 +4738,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly thrown:
 				| V.Read<JavaMap, 'identifier'>
@@ -4628,7 +4831,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 		};
 		readonly 'declaration.module': {
@@ -4879,6 +5087,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5009,6 +5224,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5139,6 +5361,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5269,6 +5498,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5378,6 +5614,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5385,7 +5628,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly permitting: never;
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'members' | 'name'>;
@@ -5471,6 +5716,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5478,7 +5730,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly permitting: never;
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'attributes' | 'members' | 'name'>;
@@ -5564,6 +5818,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5571,7 +5832,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly permitting: never;
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'attributes' | 'members' | 'name'>;
@@ -5657,6 +5920,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5664,7 +5934,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter'>
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
-				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>;
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly permitting: never;
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'attributes' | 'members' | 'name'>;
@@ -5750,6 +6022,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumConstant.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5836,6 +6116,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumConstant.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5922,6 +6210,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumConstant.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -6008,6 +6304,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumConstant.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -6081,6 +6385,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.ConstantDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -6136,7 +6445,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Text<JavaMap, 'statement.empty'>
-				| ';';
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.AnnotationTypeElementDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.ConstantDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly permitting: never;
 			readonly typeParameters: never;
@@ -6169,7 +6484,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Text<JavaMap, 'statement.empty'>
-				| ';';
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.AnnotationTypeElementDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.ConstantDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly permitting: never;
 			readonly typeParameters: never;
@@ -6202,7 +6523,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Text<JavaMap, 'statement.empty'>
-				| ';';
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.AnnotationTypeElementDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.ConstantDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly permitting: never;
 			readonly typeParameters: never;
@@ -6235,7 +6562,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Text<JavaMap, 'statement.empty'>
-				| ';';
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.AnnotationTypeElementDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.ConstantDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly permitting: never;
 			readonly typeParameters: never;
@@ -6309,6 +6642,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.ConstantDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -6405,6 +6743,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.ConstantDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -6501,6 +6844,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.ConstantDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -11568,6 +11916,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.CompactConstructorDeclaration.Parsed
+				| T.ConstructorDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.FieldDeclaration.Parsed
+				| T.InterfaceDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly object:
@@ -12755,7 +13110,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter.constant'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic'>
 				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
-				| V.Read<JavaMap, 'identifier'>;
+				| V.Read<JavaMap, 'identifier'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
 			readonly statements:
 				| V.Read<JavaMap, 'declaration.module'>
 				| V.Read<JavaMap, 'declaration.type.class'>
@@ -12816,7 +13173,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly $forms: V.Form<'parameters'>;
 		};
@@ -14149,7 +14511,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 		};
@@ -14569,7 +14936,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 		};
 		readonly 'statement.break': {
@@ -14723,7 +15095,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly condition: V.Read<JavaMap, 'expression.parenthesized'>;
 			readonly statements:
@@ -14786,7 +15163,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly $forms: V.Form<'condition' | 'statements'>;
 		};
@@ -14858,7 +15240,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly label: V.Read<JavaMap, 'identifier'>;
 			readonly $forms: V.Form<'body' | 'label'>;
@@ -14924,7 +15311,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly value:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -15126,7 +15518,8 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.construct'>
 				| V.Read<JavaMap, 'expression.call.member', 'method_invocation'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
-				| V.Read<JavaMap, 'expression.update.increment'>;
+				| V.Read<JavaMap, 'expression.update.increment'>
+				| T.LocalVariableDeclaration.Parsed;
 			readonly statements:
 				| V.Read<JavaMap, 'declaration.module'>
 				| V.Read<JavaMap, 'declaration.type.class'>
@@ -15187,7 +15580,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly $forms:
 				| V.Form<
@@ -15197,6 +15595,7 @@ export interface JavaMap extends V.GrammarMap {
 							readonly initializers: (
 								| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
 								| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
+								| T.LocalVariableDeclaration.Parsed
 							)[];
 						},
 						'initializers'
@@ -15289,7 +15688,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly $forms: V.Form<'condition' | 'statements'>;
 		};
@@ -15434,11 +15838,17 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly target:
 				| V.Read<JavaMap, 'declaration.variable', 'enhanced_for_variable'>
-				| V.Read<JavaMap, 'declaration.variable.constant', 'enhanced_for_variable'>;
+				| V.Read<JavaMap, 'declaration.variable.constant', 'enhanced_for_variable'>
+				| T.EnhancedForVariable.Parsed;
 			readonly $forms: V.Form<'iterable' | 'statements' | 'target'>;
 		};
 		readonly 'statement.loop.while': {
@@ -15503,7 +15913,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly $forms: V.Form<'condition' | 'statements'>;
 		};
@@ -15568,14 +15983,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly handlers: V.Read<JavaMap, 'clause.catch'> | T.CatchClause.Parsed;
 			readonly resources:
 				| V.Read<JavaMap, 'declaration.variable', 'resource_declaration'>
 				| V.Read<JavaMap, 'declaration.variable.constant', 'resource_declaration'>
 				| V.Read<JavaMap, 'expression.member', 'field_access'>
-				| V.Read<JavaMap, 'identifier'>;
+				| V.Read<JavaMap, 'identifier'>
+				| T.ResourceDeclaration.Parsed;
 			readonly statements:
 				| V.Read<JavaMap, 'declaration.module'>
 				| V.Read<JavaMap, 'declaration.type.class'>
@@ -15636,7 +16057,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'resources'>;
 		};
@@ -15952,7 +16378,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly handlers: V.Read<JavaMap, 'clause.catch'> | T.CatchClause.Parsed;
 			readonly statements:
@@ -16015,7 +16446,12 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
 				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
 				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
 			readonly $forms: V.Form<never, 'finalizer', {}, 'handlers'> | V.Form<'finalizer'>;
 		};

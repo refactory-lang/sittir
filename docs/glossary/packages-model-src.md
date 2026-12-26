@@ -696,7 +696,7 @@ The accessors of the arm's own node that its routes, presets and number read.
 
 ### `packages/model/src/portable-unread.ts::UnreadCheck`
 
-What a reader tests at one accessor of a node to know that nothing is left unread there: `lost`, that no route reads the slot, so any meaning in it is dropped; `several`, that a route which takes one value finds more than one item of the kinds it takes; or `within`, the cases to test on the nodes the slot holds, at the place its `anchor` names.
+What a reader tests at one accessor of a node to know that nothing is left unread there: `lost`, that no route reads the slot, so any meaning in it is dropped; `tokens`, the keywords no claim accounts for in a slot that holds other content too (`PortableBuildArm::unreadTokens`), by kind id; `several`, that a route which takes one value finds more than one item of the kinds it takes; or `within`, the cases to test on the nodes the slot holds, at the place its `anchor` names.
 
 ### `packages/model/src/portable-unread.ts::UnreadCase`
 
@@ -3046,6 +3046,14 @@ Set where the route reaches its list through a container that may be left out an
 ### `packages/model/src/portable-table.ts::PortableBuildArm::readOnly`
 
 The member steps the read takes beside `slots` and no build takes: a form of a list slot that holds one node, such as a loop's bare statement beside the block it builds; a form with no place for a slot the arm requires, where the other forms hold all its slots, such as rust's parameter list without a receiver on a method; and a form that holds a list but loses every tie to its grammar slot's default subtype, which takes every list it takes, such as python's inline suite beside the indented block.
+
+### `packages/model/src/portable-table.ts::PortableBuildArm::unreadTokens`
+
+The keywords a node of the arm can hold beside other content that nothing of its path reads, tests or drops (`routes.ts::unreadTokens`). A read that meets one keeps the node whole, so java's `interface I { private int X = 1; }` stays a node, and the read type of the path takes the `unread` arm. The build doesn't use it.
+
+### `packages/model/src/portable-table.ts::PortableUnreadTokens`
+
+One entry of `PortableBuildArm::unreadTokens`: the steps from the arm's node to the slot, and the kind ids of the keywords.
 
 ### `packages/model/src/portable-table.ts::PortableSlotStep::kinds`
 

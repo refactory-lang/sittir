@@ -11567,7 +11567,28 @@
 							"items"
 						]
 					],
-					"valueless": true
+					"valueless": true,
+					"unreadTokens": [
+						{
+							"steps": [
+								{
+									"key": "left",
+									"kinds": [
+										167
+									]
+								},
+								{
+									"key": "expressions"
+								}
+							],
+							"kinds": [
+								82,
+								83,
+								84,
+								85
+							]
+						}
+					]
 				},
 				{
 					"kind": 293,
@@ -11731,7 +11752,28 @@
 							"content"
 						]
 					],
-					"valueless": true
+					"valueless": true,
+					"unreadTokens": [
+						{
+							"steps": [
+								{
+									"key": "left",
+									"kinds": [
+										167
+									]
+								},
+								{
+									"key": "expressions"
+								}
+							],
+							"kinds": [
+								82,
+								83,
+								84,
+								85
+							]
+						}
+					]
 				},
 				{
 					"kind": 286,
@@ -31635,7 +31677,28 @@
 							]
 						}
 					],
-					"valueless": true
+					"valueless": true,
+					"unreadTokens": [
+						{
+							"steps": [
+								{
+									"key": "alias",
+									"kinds": [
+										167
+									]
+								},
+								{
+									"key": "expressions"
+								}
+							],
+							"kinds": [
+								82,
+								83,
+								84,
+								85
+							]
+						}
+					]
 				}
 			]
 		},

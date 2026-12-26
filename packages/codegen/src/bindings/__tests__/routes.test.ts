@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ModelSlot } from '@sittir/model/node-model-portable';
-import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, uncapturedKinds, unenteredForms, unreadClaims, vocabularyDiagnostics } from '../index.ts';
+import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, uncapturedKinds, unreadTokens, unenteredForms, unreadClaims, vocabularyDiagnostics } from '../index.ts';
 import { type ReadEntry, guardedOf, guaranteedBy } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
 import { modifierSegment } from '../vocabulary.ts';
@@ -2721,6 +2721,63 @@ describe('unreadClaims', () => {
 	});
 });
 
+describe('unreadTokens', () => {
+	const fixed = (kind: string, text: string) => node(kind, [], { modelType: 'keyword', unit: true, text });
+	const words = ['public', 'private', 'static', 'transient'];
+	const model = new Map(
+		[
+			node('constant', [slot('modifiers', ['modifiers'], { required: false }), slot('type', ['type_name'], { required: false, terminals: ['int'] })]),
+			node('record', [slot('modifiers', ['modifiers'], { required: false }), slot('name', ['type_name'])]),
+			node('modifiers', [slot('elements', ['annotation', 'native_modifier'], { multiple: true, terminals: words })]),
+			node('flagged', [slot('sign', [], { required: false, terminals: ['+', '-'] }), slot('name', ['type_name'])]),
+			node('annotation', [slot('name', ['type_name'])]),
+			fixed('native_modifier', 'native'),
+			node('type_name')
+		].map((n) => [n.kind, n])
+	);
+	const inputOf = async (claims: readonly string[]) => ({ ...(await grammar(claims.join('\n'))), model });
+	const unreadIn = async (...claims: readonly string[]) => {
+		const input = await inputOf(claims);
+		return unreadTokens(input, resolveRoutes(input)).flatMap(({ kind, path, at, tokens, routed }) => (routed ? [] : [[kind, path, at.map((step) => step.slot).join('.'), tokens]])).sort(([, a], [, b]) => String(a).localeCompare(String(b)));
+	};
+	const CONSTANT = ['(constant) @declaration.constant', '(constant type: (_) @type)', '(constant (modifiers (annotation) @attributes))'];
+
+	it('are the keywords of a slot that also holds content, where no capture, flag, test or @dropped tells them', async () => {
+		expect(await unreadIn(...CONSTANT)).toEqual([['constant', 'declaration.constant', 'modifiers.elements', ['native', 'private', 'public', 'static', 'transient']]]);
+		expect(await unreadIn(...CONSTANT, '(constant (modifiers "transient" @transient))', '(constant (modifiers "static" @dropped))')).toEqual([
+			['constant', 'declaration.constant', 'modifiers.elements', ['native', 'private', 'public']]
+		]);
+	});
+
+	it('are told for a slot of the claimed node that a route takes whole too, since an arm may leave that route out', async () => {
+		const input = await inputOf(['(constant) @declaration.constant', '(constant modifiers: (_) @modifiers)']);
+		expect(unreadTokens(input, resolveRoutes(input)).map(({ at, tokens, routed }) => [at.map((step) => step.slot), tokens, routed])).toEqual([[['type'], ['int'], true]]);
+	});
+
+	it('are none in a slot of one value whose kind the claim tests', async () => {
+		expect((await unreadIn(...CONSTANT, '((constant type: (type_name)) @declaration.constant.public)')).filter(([, path, at]) => path === 'declaration.constant.public' && at === 'type')).toEqual([]);
+	});
+
+	it('leave out what the claim tests, and what a claim that adds only that test reads in its place', async () => {
+		expect(await unreadIn(...CONSTANT, '((constant (modifiers "public")) @declaration.constant.public)')).toEqual([
+			['constant', 'declaration.constant', 'modifiers.elements', ['native', 'private', 'static', 'transient']],
+			['constant', 'declaration.constant.public', 'modifiers.elements', ['native', 'private', 'static', 'transient']]
+		]);
+	});
+
+	it('count a keyword dropped on one kind as unread on another', async () => {
+		const claims = [...CONSTANT, '(record) @declaration.type.class.record', '(record (modifiers (annotation) @attributes))', '(record (modifiers "static" @dropped))'];
+		expect((await unreadIn(...claims)).map(([kind, , , tokens]) => [kind, (tokens as readonly string[]).includes('static')])).toEqual([
+			['constant', true],
+			['record', false]
+		]);
+	});
+
+	it('are none in a slot that holds keywords alone, which is an option or a flag', async () => {
+		expect(await unreadIn('(flagged) @declaration.variable', '(flagged name: (_) @name)')).toEqual([]);
+	});
+});
+
 describe('a capture on a list kind', () => {
 	const model = new Map(
 		[
@@ -2760,6 +2817,8 @@ describe('uncapturedKinds', () => {
 			fixed('iota'),
 			node('call', [slot('callee', ['identifier'])]),
 			node('single', [slot('part', ['identifier', 'call'])]),
+			node('marked', [slot('parts', ['parts'])]),
+			node('parts', [slot('part', ['identifier', 'call'], { multiple: true, terminals: ['static'] })]),
 			node('requires', [slot('modifier', ['requires_modifier'], { required: false }), slot('name', ['identifier'])]),
 			node('requires_modifier', [], { modelType: 'enum', enumMembers: [{ kind: 'static_keyword', text: 'static' }, { kind: 'open_keyword', text: 'open' }] }),
 			node('method', [slot('body', ['filled', 'blank'])]),
@@ -2781,6 +2840,10 @@ describe('uncapturedKinds', () => {
 
 	it('are the kinds a slot of the claimed node itself also holds', async () => {
 		expect(await uncapturedIn('(single) @declaration.variable\n(single (identifier) @name)')).toEqual([['declaration.variable', 1, ['name'], 'single', 'part', ['call']]]);
+	});
+
+	it('are not excused by a token dropped in the same slot', async () => {
+		expect(await uncapturedIn('(marked) @declaration.variable\n(marked (parts (identifier) @names))\n(marked (parts "static" @dropped))')).toEqual([['declaration.variable', 1, ['names'], 'parts', 'part', ['call']]]);
 	});
 
 	it('are none where the slot no capture names whole still reads the rest under its own name', async () => {

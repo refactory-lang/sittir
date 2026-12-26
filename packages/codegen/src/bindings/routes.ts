@@ -2288,13 +2288,21 @@ export function uncapturedKinds(input: GrammarInput, { readEntries }: Pick<Gramm
 	return [...readEntries].flatMap(([kind, entries]) => entries.flatMap((entry) => uncapturedBy(input, kind, entry)));
 }
 
-function uncapturedBy(input: GrammarInput, kind: string, entry: ReadEntry): readonly UncapturedKinds[] {
+interface ReadPlace {
+	readonly path: readonly SlotStep[];
+	readonly slot: ModelSlot;
+	readonly names: ReadonlySet<string>;
+	readonly taken: ReadonlySet<string>;
+	readonly tokens: ReadonlySet<string>;
+	readonly whole: boolean;
+}
+
+function readPlaces(input: GrammarInput, entry: ReadEntry, guaranteed: Guaranteed): readonly ReadPlace[] {
 	const { model } = input;
-	const guaranteed = guaranteedBy(model, entry);
 	const routes = entryRoutes(entry).filter((route) => route.path !== undefined && route.path.length > 0);
-	const places = new Map<string, { readonly path: readonly SlotStep[]; readonly names: Set<string>; readonly taken: Set<string>; readonly tokens: Set<string> }>();
+	const places = new Map<string, { readonly path: readonly SlotStep[]; readonly names: Set<string>; readonly taken: Set<string>; readonly tokens: Set<string>; whole: boolean }>();
 	const placeAt = (path: readonly SlotStep[], name: string) => {
-		const place = places.get(pathText(path)) ?? places.set(pathText(path), { path, names: new Set(), taken: new Set(), tokens: new Set() }).get(pathText(path))!;
+		const place = places.get(pathText(path)) ?? places.set(pathText(path), { path, names: new Set(), taken: new Set(), tokens: new Set(), whole: false }).get(pathText(path))!;
 		place.names.add(name);
 		return place;
 	};
@@ -2304,29 +2312,137 @@ function uncapturedBy(input: GrammarInput, kind: string, entry: ReadEntry): read
 		const place = placeAt(path, route.name);
 		for (const taken of takenKinds(model, route)) place.taken.add(taken);
 		if (route.route === 'presence') place.tokens.add(route.token);
+		if (route.route !== 'presence' && route.route !== 'kind' && namedKindsOf(route) === undefined) place.whole = true;
 	}
-	return [...places.values()].flatMap(({ path, names, taken, tokens }) => {
-		const { owner, slot: named } = path.at(-1)!;
+	return [...places.values()].flatMap((place): readonly ReadPlace[] => {
+		const { owner, slot: named } = place.path.at(-1)!;
 		const slot = shownSlots(model, owner).find((held) => held.name === named) ?? modelNode(model, owner)?.slots.find((held) => held.name === named);
-		if (slot === undefined || isLayout(input, owner, slot) || guaranteed.absent(path)) return [];
+		if (slot === undefined || isLayout(input, owner, slot) || guaranteed.absent(place.path)) return [];
 		const above = routes.some((route) => {
-			const next = stepPast(route.path, path);
+			const next = stepPast(route.path, place.path);
 			return next !== undefined && takenKinds(model, route).includes(next.owner);
 		});
-		if (above) return [];
+		return above ? [] : [{ ...place, slot }];
+	});
+}
+
+interface DroppedHere {
+	readonly kinds: ReadonlySet<string>;
+	readonly tokens: ReadonlySet<string>;
+}
+
+function droppedAt({ model, bindings }: GrammarInput, kind: string, owner: string, slot: ModelSlot): DroppedHere {
+	const facts = bindings.slots.flatMap((fact) =>
+		fact.route === 'dropped' && (fact.home === undefined || showsName(model, kind, fact.home)) && showsName(model, owner, fact.owner) && capturedSlot(model, fact, owner)?.name === slot.name ? [fact] : []
+	);
+	return {
+		kinds: new Set(facts.flatMap((fact) => (fact.token !== undefined ? [] : concreteKinds(model, namesKind(fact) ? [fact.kind] : slot.kinds)))),
+		tokens: new Set(facts.flatMap((fact) => (fact.token !== undefined ? [fact.token] : namesKind(fact) ? [] : slot.terminals)))
+	};
+}
+
+const fixedMembersOf = (model: SlotModel, kind: string): readonly { readonly kind: string; readonly text: string }[] => {
+	const node = modelNode(model, kind);
+	return isFixedText(node) ? [{ kind, text: node.text }] : (node?.enumMembers ?? []);
+};
+
+function uncapturedBy(input: GrammarInput, kind: string, entry: ReadEntry): readonly UncapturedKinds[] {
+	const { model } = input;
+	const guaranteed = guaranteedBy(model, entry);
+	return readPlaces(input, entry, guaranteed).flatMap(({ path, slot, names, taken, tokens }) => {
+		const holder = path.at(-1)!.owner;
 		const tested = slot.multiple ? [] : (guaranteed.present(path) ?? []);
 		const barred = path.length === 1 ? barredKinds(model, shownSlots(model, kind), entry.claim, slot) : new Set<string>();
-		const dropped = new Set(input.bindings.slots.flatMap((fact) => (fact.route === 'dropped' && showsName(model, owner, fact.owner) && capturedSlot(model, fact, owner)?.name === named ? concreteKinds(model, namesKind(fact) ? [fact.kind] : slot.kinds) : [])));
+		const dropped = droppedAt(input, kind, holder, slot);
 		const spelled = (held: string): boolean => {
-			const node = modelNode(model, held);
-			const members = isFixedText(node) ? [{ kind: held, text: node.text }] : (node?.enumMembers ?? []);
-			return members.length > 0 && members.every((member) => tokens.has(member.text) || taken.has(member.kind));
+			const members = fixedMembersOf(model, held);
+			return members.length > 0 && (slot.terminals.length > 0 || members.every((member) => tokens.has(member.text) || taken.has(member.kind)));
 		};
 		const kinds = concreteKinds(model, slot.kinds).filter(
-			(held) => (tested.length === 0 || tested.includes(held)) && !barred.has(held) && !dropped.has(held) && !spelled(held) && !holdsLayoutAlone(input, held) && ![...taken].some((at) => shownAsKind(model, held, at) || shownAsKind(model, at, held))
+			(held) => (tested.length === 0 || tested.includes(held)) && !barred.has(held) && !dropped.kinds.has(held) && !spelled(held) && !holdsLayoutAlone(input, held) && ![...taken].some((at) => shownAsKind(model, held, at) || shownAsKind(model, at, held))
 		);
-		return kinds.length === 0 ? [] : [{ entry, names: [...names].sort(), holder: owner, slot: named, kinds }];
+		return kinds.length === 0 ? [] : [{ entry, names: [...names].sort(), holder, slot: slot.name, kinds }];
 	});
+}
+
+export interface UnreadTokens {
+	readonly kind: string;
+	readonly path: string;
+	readonly at: readonly SlotStep[];
+	readonly tokens: readonly string[];
+	readonly routed: boolean;
+}
+
+export function unreadTokens(input: GrammarInput, { readEntries }: Pick<GrammarRoutes, 'readEntries'>): readonly UnreadTokens[] {
+	return [...readEntries].flatMap(([kind, entries]) =>
+		[...Map.groupBy(entries, (entry) => entry.vocab)].flatMap(([path, own]) => {
+			const found = own.map((entry) => new Map(unreadBy(input, kind, entry, entries).map((unread) => [pathText(unread.at), unread] as const)));
+			return [...found[0]!].flatMap(([place, { at, tokens, routed }]) => {
+				const everywhere = tokens.filter((token) => found.every((one) => one.get(place)?.tokens.includes(token) === true));
+				return everywhere.length === 0 ? [] : [{ kind, path, at, tokens: everywhere, routed }];
+			});
+		})
+	);
+}
+
+function unreadBy(input: GrammarInput, kind: string, entry: ReadEntry, entries: readonly ReadEntry[]): readonly Pick<UnreadTokens, 'at' | 'tokens' | 'routed'>[] {
+	const { model } = input;
+	const guaranteed = guaranteedBy(model, entry);
+	const routed = readPlaces(input, entry, guaranteed);
+	const entered = new Set(entryRoutes(entry).flatMap((route) => route.path?.[0]?.slot ?? []));
+	const beside = shownSlots(model, kind).flatMap((slot): readonly ReadPlace[] => {
+		const path = [{ owner: kind, slot: slot.name }];
+		return entered.has(slot.name) || isLayout(input, kind, slot) || guaranteed.absent(path) ? [] : [{ path, slot, names: new Set(), taken: new Set(), tokens: new Set(), whole: false }];
+	});
+	const testedTokens = tokenTestsOf(model, kind, entry, entries);
+	return [...routed, ...beside].flatMap(({ path, slot, taken, tokens, whole }) => {
+		const held = concreteKinds(model, slot.kinds);
+		const kindTested = !slot.multiple && (guaranteed.present(path)?.length ?? 0) > 0;
+		if (kindTested || (whole && path.length > 1) || held.every((one) => fixedMembersOf(model, one).length > 0 || holdsLayoutAlone(input, one))) return [];
+		const dropped = droppedAt(input, kind, path.at(-1)!.owner, slot);
+		const tested = testedTokens.get(pathText(path));
+		const told = (text: string): boolean => tokens.has(text) || dropped.tokens.has(text) || tested?.has(text) === true;
+		const members = held.flatMap((one) => (dropped.kinds.has(one) || holdsLayoutAlone(input, one) ? [] : fixedMembersOf(model, one))).filter((member) => !taken.has(member.kind));
+		const unread = [...new Set([...slot.terminals, ...members.map(({ text }) => text)])].filter((text) => !told(text)).sort();
+		return unread.length === 0 ? [] : [{ at: path, tokens: unread, routed: whole }];
+	});
+}
+
+type TextTest = Extract<ChildTest, { readonly text: string }>;
+
+function tokenTestsOf(model: SlotModel, kind: string, entry: ReadEntry, entries: readonly ReadEntry[]): ReadonlyMap<string, ReadonlySet<string>> {
+	const tests = new Map<string, Set<string>>();
+	const add = (test: TextTest): void => {
+		const at = placeOfTest(model, kind, test);
+		if (at !== undefined) (tests.get(at) ?? tests.set(at, new Set()).get(at)!).add(test.text);
+	};
+	const isText = (test: ChildTest): test is TextTest => 'text' in test;
+	const known = new Set(entry.children.map((test) => JSON.stringify(test)));
+	const leadsTo = (test: ChildTest, token: TextTest): boolean => {
+		const at = placeOfTest(model, kind, test);
+		return at !== undefined && 'kinds' in test && placeOfTest(model, kind, token)?.startsWith(`${at} > `) === true;
+	};
+	entry.children.filter(isText).forEach(add);
+	for (const other of entries) {
+		if (!other.refines.includes(entry.vocab) || !addsNothingElse(entry, other)) continue;
+		const more = other.children.filter((test) => !known.has(JSON.stringify(test)));
+		const [token, ...rest] = more.filter(isText);
+		if (token !== undefined && rest.length === 0 && more.every((test) => test === token || leadsTo(test, token))) add(token);
+	}
+	return tests;
+}
+
+const addsNothingElse = (entry: ReadEntry, other: ReadEntry): boolean =>
+	other.absent.every((slot) => entry.absent.includes(slot)) &&
+	other.present.every((slot) => entry.present.includes(slot)) &&
+	other.pins.every((pin) => entry.pins.some((own) => JSON.stringify(own) === JSON.stringify(pin))) &&
+	other.claim.within.length === 0 &&
+	other.claim.predicates.every((predicate) => entry.claim.predicates.some((own) => JSON.stringify(own) === JSON.stringify(predicate)));
+
+function placeOfTest(model: SlotModel, kind: string, { subject }: ChildTest): string | undefined {
+	if (subject.up !== 0) return undefined;
+	const down = heldStepsDown(model, kind, subject.down);
+	return typeof down === 'string' ? undefined : pathText(down.held.flatMap((held) => heldPath(held, null)));
 }
 
 function takenKinds(model: SlotModel, route: SlotRoute): readonly string[] {
