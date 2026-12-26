@@ -336,7 +336,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                     ::sittir_core::arena::Cell::NamedLeaf { kind, text, id } if #accepts => {
                         let place = ::sittir_core::arena::leaf_place(ctx, id, site)?;
                         ::core::result::Result::Ok(Self {
-                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), ::sittir_core::slot::ChangedEdges::default(), ::core::option::Option::None),
+                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), ::sittir_core::slot::ChangedEdges::default()),
                             #text: ctx.text(text)?,
                             #(#inits)*
                         })
@@ -344,7 +344,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                     ::sittir_core::arena::Cell::Leaf { kind, text, changed } if #accepts => {
                         let place = ::sittir_core::arena::built_leaf_place(site)?;
                         ::core::result::Result::Ok(Self {
-                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), changed, ::core::option::Option::None),
+                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), changed),
                             #text: #built_text,
                             #(#inits)*
                         })
@@ -355,7 +355,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                         let span = side.at.and_then(::sittir_core::arena::text_span).ok_or(#refused)?;
                         let place = ::sittir_core::arena::place_of(ctx, at)?;
                         ::core::result::Result::Ok(Self {
-                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), ::sittir_core::arena::held_changed(site.is_some(), changed, &side), side.sides),
+                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), ::sittir_core::arena::held_changed(site.is_some(), changed, &side)),
                             #text: ctx.source_text(span)?,
                             #(#inits)*
                         })
@@ -381,7 +381,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                 };
                 let (words, side) = ::sittir_core::arena::record_of(ctx, at, #words, kind)?;
                 let place = ::sittir_core::arena::place_of(ctx, at)?;
-                let layout = ::sittir_core::arena::RecordLayout::new(ctx, place, site, side.edges.unwrap_or_default(), ::sittir_core::arena::held_changed(site.is_some(), held, &side), side.sides);
+                let layout = ::sittir_core::arena::RecordLayout::new(ctx, place, site, side.edges.unwrap_or_default(), ::sittir_core::arena::held_changed(site.is_some(), held, &side));
                 ::core::result::Result::Ok(Self {
                     __layout: layout,
                     #words_init
@@ -747,7 +747,7 @@ mod tests {
         assert!(has(&out, "fn claims(kind: ::sittir_core::types::KindId) -> bool { (kind == kind::BLOCK) }"));
         assert!(has(&out, "let (words, side) = ::sittir_core::arena::record_of(ctx, at, 5u32, kind)?;"));
         assert!(has(&out, "ctx.child(at)?, at, changed,"));
-        assert!(has(&out, "let layout = ::sittir_core::arena::RecordLayout::new(ctx, place, site, side.edges.unwrap_or_default(), ::sittir_core::arena::held_changed(site.is_some(), held, &side), side.sides);"));
+        assert!(has(&out, "let layout = ::sittir_core::arena::RecordLayout::new(ctx, place, site, side.edges.unwrap_or_default(), ::sittir_core::arena::held_changed(site.is_some(), held, &side));"));
         assert!(has(&out, "__layout: layout, __words: words, __at: at,"));
         assert!(has(&out, "r#async: (words[2usize] >> 3u32) & 1 != 0,"));
         assert!(has(&out, r#"statements: ::sittir_core::arena::RecordItems::of_shape(ctx, place, at, words, ::sittir_core::arena::CellShape { word: 4u32, run: true, key: "_statements", listed: <StatementNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::STATEMENTS) })?,"#));
@@ -1076,8 +1076,8 @@ mod tests {
             }
         })
         .expect("expands");
-        assert!(has(&out, "changed, ::core::option::Option::None), text: ctx.text_at_whole_breaks(text)?,"));
-        assert!(has(&out, "::sittir_core::slot::ChangedEdges::default(), ::core::option::Option::None), text: ctx.text(text)?,"));
+        assert!(has(&out, "changed), text: ctx.text_at_whole_breaks(text)?,"));
+        assert!(has(&out, "::sittir_core::slot::ChangedEdges::default()), text: ctx.text(text)?,"));
     }
 
     #[test]

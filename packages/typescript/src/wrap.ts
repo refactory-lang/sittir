@@ -27,7 +27,7 @@ import {
 	listItems,
 	listIterator,
 	listOption,
-	listSeparator,
+	listSeparatorOf,
 	nodeEquals,
 	ownerElements,
 	ownerView,
@@ -7654,6 +7654,9 @@ function viewObjectTypeContent$items(this: RecordHandle) {
 function viewObjectTypeContent$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
 }
+function viewObjectTypeContent$separator(this: object): unknown {
+	return listSeparatorOf(this, TSKindId.Semi);
+}
 function viewObjectTypeContent(data: RecordPosition, tree: TreeHandle): T.ObjectTypeContent.Parsed {
 	const node = {
 		$type: TSKindId.ObjectTypeContent as const,
@@ -7696,7 +7699,7 @@ function viewObjectTypeContent(data: RecordPosition, tree: TreeHandle): T.Object
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
 		delimiter: undefined as unknown,
-		separator: listSeparator,
+		separator: viewObjectTypeContent$separator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,

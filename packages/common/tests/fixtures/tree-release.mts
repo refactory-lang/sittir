@@ -74,9 +74,8 @@ delete holder.orphan;
 await settle(base + 2);
 report.afterOrphanCount = native.liveTreeCount() - base;
 
-// A copy of a parsed node and its original have their sides in one native tree until one of them is written to:
-// from then on that one has a tree of its own, which goes with it. The parsed tree goes with the last of the two,
-// since both read their nodes from it.
+// A copy of a parsed node and its original read their nodes from one native tree, also once one of them is updated:
+// what an update writes is no part of the tree. It goes with the last of the two.
 type Original = ReturnType<typeof functionItemOf>;
 interface Pair {
 	original?: Original;
@@ -101,7 +100,7 @@ const copies = async (dropped: 'original' | 'copy'): Promise<readonly number[]> 
 	})();
 	counts.push(native.liveTreeCount() - others);
 	delete pair[dropped];
-	await count(dropped === 'copy' ? 1 : 2);
+	await count(1);
 	const left = String(engine.render(pair.original ?? pair.copy!));
 	report[`${dropped}Dropped`] = left;
 	delete pair.original;

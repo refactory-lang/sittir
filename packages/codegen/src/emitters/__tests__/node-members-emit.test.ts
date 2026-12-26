@@ -24,7 +24,7 @@ describe('the object builders of a grammar', () => {
 	it("give a node's data and its start to its kind's view: a slot that can hold a node is placed, any other is stored as it is", () => {
 		const body = functionBody(source, 'buildCallExpression');
 		expect(body).toContain('const start = startOf(handle);');
-		expect(body).toMatch(/return objectCallExpression\$view\(\{ \$type: TSKindId\.CallExpression as const, .*\$_layout: undefined, \[SOURCE\]: Source\.Factory \}, handle, start\)/);
+		expect(body).toMatch(/return objectCallExpression\$view\(\{ \$type: TSKindId\.CallExpression as const, .*\$_layout: undefined \}, handle, start\)/);
 		expect(body).toContain('_callee: placeSlot(handle, \'call_expression\', "callee", start, "_callee", _callee)');
 		expect(body).toMatch(/, _keyword,/);
 	});

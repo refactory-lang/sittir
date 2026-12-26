@@ -645,7 +645,7 @@ A wrapped tree as plain data with no coordinates: `materialize` resolves every a
 
 Detaching removes the hold on the tree with the coordinates, and a leaf whose slots are projected from its text keeps a text-only coordinate that a render still slices. The result is therefore given the tree of the root it was made from (`holdingTreeOf`), so it renders for as long as it is held.
 
-Each copied node keeps the source identity of the node it copies (`carryPlace`), as a live rebuild does. A copy is not sliced, but its sides and its list slots' stored layouts are still read from the source, so the validator's render follows the source layout the way an edit would, rather than falling back to canonical.
+Each copied node holds the layout of the node it copies by value (`layoutOf`): its sides, its units' sides and its list slots' stored layouts. So the validator's render follows the source layout the way an edit would, rather than falling back to canonical.
 
 ### `packages/tools/src/validate/common.ts::holdingTreeOf`
 
@@ -1272,7 +1272,7 @@ The copy is a tool-internal render input, never builder input. It keeps its node
 
 ### `packages/tools/src/validate/common.ts::materializeValue`
 
-One value of `materialize`. An array maps entry by entry, and anything without a numeric `$type` passes through. A node keeps its non-`_` data keys: `$text` as `nodeText` gives it, and `$_layout` with its trivia entries materialized too. It drops its methods and the `_` keys its kind's model slots name, keeping as data a stored member the model has no slot for, and its slot values come from `slotValuesOf` instead, each through `slotValue`: materialized whole by default, or as `materializeShallow` maps them. A node that has a coordinate (`coordinateOf`) gives the copy its layout by value (`layoutOf`), beneath the layout the copy holds itself. The copy keeps the node's place (`carryPlace`), because a list's copy holds no separator of its own and answers it through that place: `slotSeparatorOf` asks a node's own tree first and its place last, and a copy made without a tree token holds no tree. Whether the list ended with a separator comes the same way. Without the place, a list that a printed builder source or a validator rebuilds from the copy takes its default separator. The copy also keeps the node's source stamp (`SOURCE`) and its read (`carryParsed`).
+One value of `materialize`. An array maps entry by entry, and anything without a numeric `$type` passes through. A node keeps its non-`_` data keys: `$text` as `nodeText` gives it, and `$_layout` with its trivia entries materialized too. It drops its methods and the `_` keys its kind's model slots name, keeping as data a stored member the model has no slot for, and its slot values come from `slotValuesOf` instead, each through `slotValue`: materialized whole by default, or as `materializeShallow` maps them. A node that has a coordinate (`coordinateOf`) gives the copy its layout by value (`layoutOf`), beneath the layout the copy holds itself. That layout carries a list's separator, where its source writes another than the default (`slotSeparatorOf`), and whether the list ended with one (`trailing`), so a list that a printed builder source or a validator rebuilds from the copy has both.
 
 ### `packages/tools/src/validate/common.ts::wrappedNodesOfKind`
 

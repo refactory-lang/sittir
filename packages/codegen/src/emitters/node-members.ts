@@ -206,7 +206,6 @@ export function objectViewLines({ members, type, accessors, setters, plan, list,
 		WITH_EDITS_MEMBER_LINE,
 		...(root ? [ROOT_SAVE_LINE, ROOT_ERRORS_LINE] : []),
 		...(list === undefined ? [] : LIST_SYMBOL_LINES),
-		'    [SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,',
 		'    [HANDLE]: handle,',
 		'    [INPUT]: data,',
 		'    [Symbol.dispose]: objectDispose',
@@ -353,9 +352,9 @@ function optionMembers(plan: ListViewPlan, members: string, valueOf: (key: strin
 	return plan.options.map(({ key, default: fallback }) => `    ${key}: ${key === 'separator' ? `${members}$separator` : valueOf(key, fallback)},`);
 }
 
-function separatorLines(plan: ListViewPlan, members: string, readOf: (fallback: string) => string): string[] {
+export function separatorLines(plan: ListViewPlan, members: string, readOf: (fallback: string) => string, self = 'Held'): string[] {
 	const option = plan.options.find(({ key }) => key === 'separator');
-	return option === undefined ? [] : [`function ${members}$separator(this: Held): unknown {`, `  return ${readOf(option.default)};`, '}'];
+	return option === undefined ? [] : [`function ${members}$separator(this: ${self}): unknown {`, `  return ${readOf(option.default)};`, '}'];
 }
 
 export function ownerViewParts(plan: ListViewPlan, owner: NonNullable<ListViewPlan['owner']>, members: string): ListViewParts {
@@ -384,7 +383,7 @@ export function listSelfViewParts(plan: ListViewPlan, storage: string, elementsR
 		hoisted: [
 			...wrapper.hoisted,
 			...listReadLines(members, undefined, elementsReader, wrapper.ref),
-			...separatorLines(plan, members, (fallback) => `listSeparatorOf(this) ?? (this[INPUT][TREE] == null ? ${fallback} : undefined)`)
+			...separatorLines(plan, members, (fallback) => `listSeparatorOf(this, ${fallback})`)
 		],
 		prelude: [],
 		members: [`    length: storedElements(data.${storage}).length,`, ...LIST_SURFACE_LINES, ...optionMembers(plan, members, (key, fallback) => `data._${key} ?? ${fallback}`)],

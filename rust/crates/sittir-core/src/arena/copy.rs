@@ -319,8 +319,7 @@ impl ArenaChunks {
     }
 
     /// Copies a side record of no rows, which holds its span's entry once
-    /// more. A builder's holds one count at most, of the parsed record whose
-    /// sides it names.
+    /// more. A builder's holds no count.
     fn copy_side(&mut self, from: Address, tail: &mut Tail) -> Result<Step, ArenaError> {
         let side = SideRecord::read(self, from)?;
         let mut words = std::mem::take(&mut self.copying.words);
@@ -333,9 +332,6 @@ impl ArenaChunks {
         let Some(at) = self.room(tail, len)? else { return Ok(Step::Wants(len)) };
         if let Some(span) = side.at {
             self.hold_text(span.entry())?;
-        }
-        if let Some(sides) = side.sides {
-            self.hold(Address(sides.tree.0))?;
         }
         self.place_words(at, words, tail)?;
         Ok(Step::Placed(at.address().0))
@@ -364,10 +360,9 @@ mod tests {
     use crate::arena::copy_parsed::tests::{node, parse, parsed_live, Spelling, Under};
     use crate::arena::count::tests::{Builder, LEAF, PAIR};
     use crate::arena::count::{Held, OWNED};
-    use crate::arena::side::Sides;
     use crate::arena::{BuiltWriter, ParsedWriter, RecordSpace, CHUNK_WORDS};
     use crate::layout_kinds::LayoutKinds;
-    use crate::types::{KindId, NodeId, Span};
+    use crate::types::KindId;
 
     /// The words each shared chunk a copy goes on in holds.
     const ROOMY: u32 = 1024;
@@ -414,11 +409,11 @@ mod tests {
         let apart = HeaderLayout { trailing: LayoutKinds::BLANKLINE, ..HeaderLayout::default() }.onto(header(PAIR, 0)).expect("a header");
         let nested = built.place(&[apart, alone.0, cell(read, 1), nested.0], 1);
         let items = row(built, &[cell(nested, 0), unit, cell(other, 0), cell(item, 3)]);
-        for at in [read, other, read] {
-            built.arena.hold(at).expect("held by a cell each, and one by a side");
+        for at in [read, other] {
+            built.arena.hold(at).expect("held by a cell each");
         }
         let again = built.arena.copy_text_ref(text, None).expect("a TextRef of the row's own");
-        let settings = SideRecord { sides: Some(Sides::named(NodeId::record(read.0), Span { start: 3, end: 8 })), separator_kind: Some(KindId(7)), ..SideRecord::default() };
+        let settings = SideRecord { separator_kind: Some(KindId(7)), ..SideRecord::default() };
         let settings = settings.write(&mut |words| Ok(built.place(words, 1))).expect("written");
         let (leading, site) = (row(built, &[cell(comment, 0), cell(again, 0)]), row(built, &[unit]));
         let rows = RowFields { next: Some(settings), leading: Some(leading), inner: Some(CellWord(0)), sites: vec![(RowFields::site_key(3, 1, 1), site)], ..RowFields::default() };
@@ -487,7 +482,7 @@ mod tests {
         assert_eq!(copied.len(), own.len());
         assert!(copied.iter().all(|at| !own.contains(at)), "no entry of the source is the copy's");
         assert!(copied.iter().all(|&at| built.arena.count_of(at) == Ok(1)), "each held once, and by no handle");
-        assert_eq!(built.arena.count_of(read), Ok(reads + 1), "the parsed node once more by the side that names it, and by no cell");
+        assert_eq!(built.arena.count_of(read), Ok(reads), "the copy names no parsed node, neither by a side nor by a cell");
         assert_eq!(built.arena.text_live(text.chunk()), Some(live + 2), "a TextRef of the copy's own for the cell and for the row");
         assert_eq!(built.arena.text_holds(entry), Ok(holds + 2), "each holding the entry once");
     }
@@ -597,14 +592,13 @@ mod tests {
         built.release(released, false).expect("released");
         let gone = ParsedWriter::new(&mut built.arena).push(&[header(LEAF, 0), 0]).expect("a read's record");
         built.release(gone, false).expect("released");
-        let named = SideRecord { sides: Some(Sides::named(NodeId::record(gone.0), Span { start: 0, end: 0 })), ..SideRecord::default() };
-        let named = named.write(&mut |words| Ok(built.place(words, 1))).expect("written");
+        let ended = row(&mut built, &[cell(gone, 0)]);
         let list = row(&mut built, &[cell(read, 0), cell(freed, 0), cell(read, 0)]);
         let mut holder = |side: Address, list: CellWord| {
             let nested = built.place(&[header(PAIR, 0), side.0, cell(read, 0), list.0], 1);
             cell(built.place(&[header(PAIR, 0), 0, cell(nested, 0), 0], OWNED | 1), 0)
         };
-        let (cut, sideless, countless, edged) = (holder(Address::NONE, list), holder(freed, CellWord(0)), holder(named, CellWord(0)), holder(Address::NONE, CellWord(list.0 | 1)));
+        let (cut, sideless, countless, edged) = (holder(Address::NONE, list), holder(freed, CellWord(0)), holder(Address::NONE, ended), holder(Address::NONE, CellWord(list.0 | 1)));
         let root = cell(root, 0);
         let out_of_bounds = ArenaError::OutOfBounds { chunk: 77, word: 0, len: 1 };
         let before = (built.arena.live_entries(), built.arena.count_of(read));
@@ -615,7 +609,7 @@ mod tests {
             (vec![root, held::RECORD, cell(strange, 0), held::RECORD], malformed("copied record kind", 99)),
             (vec![root, held::RECORD, cut, held::RECORD], out_of_bounds.clone()),
             (vec![root, held::RECORD, sideless, held::RECORD], out_of_bounds),
-            (vec![root, held::RECORD, countless, held::RECORD], malformed("released record", gone.0)),
+            (vec![root, held::RECORD, countless, held::RECORD], ArenaError::Released(gone)),
             (vec![root, held::RECORD, edged, held::RECORD], malformed("list cell edges", list.0 | 1)),
         ] {
             assert_eq!(built.copy(&mut batch, None, false), Err(refusal));

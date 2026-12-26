@@ -74,9 +74,7 @@ export async function builtText(root, grammar, engine, nodeStorage) {
   const kindNameFromId = await (await exportOf(tools + 'validate/common.js', 'loadKindNameFromId'))(grammar);
   const scopeBuilders = await exportOf(common + 'engine-boundary.js', 'scopeBuilders');
   const storedSlotValues = await exportOf(common + 'utils.js', 'storedSlotValues');
-  const sourceOf = await exportOf(common + 'utils.js', 'sourceOf');
   const treeOf = await exportOf(common + 'tree-token.js', 'treeOf');
-  const { Factory } = await exportOf(common + 'source.js', 'Source');
   const factoryMap = await exportOf(root + '/packages/' + grammar + '/dist/factories/raw.js', '_factoryMap');
   const { factoryShapes, fieldAliasMap, factoryFields, factorySlots, polymorphVariants } = await loadNodeModel(grammar);
   const artifacts = { factoryMap: scopeBuilders(engine, factoryMap), factoryShapes, fieldAliasMap, factoryFields, factorySlots, polymorphVariants };
@@ -89,7 +87,7 @@ export async function builtText(root, grammar, engine, nodeStorage) {
   const release = (nodes) => {
     for (const node of [...nodes, ...discarded.splice(0)]) node[Symbol.dispose]?.();
   };
-  const wholly = (built) => walk([built], false).every((node) => sourceOf(node) === Factory);
+  const wholly = (built) => walk([built], false).every((node) => treeOf(node) === undefined);
   function rebuilt(node, into) {
     let built = null;
     try {
@@ -113,7 +111,7 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     const pending = [...roots];
     while (pending.length > 0) {
       const node = pending.pop();
-      if (factory && sourceOf(node) !== Factory) throw new Error(`built text: a ${kindNameFromId(node.$type)} node of a rebuilt tree is not a factory's`);
+      if (factory && treeOf(node) !== undefined) throw new Error(`built text: a ${kindNameFromId(node.$type)} node of a rebuilt tree is a read's`);
       nodes.push(node);
       pending.push(...nodesUnder(node));
     }

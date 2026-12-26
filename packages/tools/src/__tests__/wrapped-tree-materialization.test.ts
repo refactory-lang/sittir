@@ -1,10 +1,11 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { verifyManifestForGrammar } from '../../../codegen/src/scripts/generated-manifest.ts';
-import { isNode, SOURCE, Source, sourceOf } from '@sittir/common/utils';
+import { isNode, TREE, treeTokenOf } from '@sittir/common/utils';
 import {
 	buildReadHandle,
 	loadSlotAccessorOf,
 	materialize,
+	materializeHoldingTree,
 	readNodeOf,
 	slotAccessorOf,
 	walkWrappedTree,
@@ -31,20 +32,22 @@ function asRecord(value: unknown): Record<string, unknown> {
 }
 
 describe('wrapped tree materialization', () => {
-	it('keeps each node it copies a node with its provenance, the copy being made by string keys', () => {
-		const child = { ...leaf(21, 'child'), [SOURCE]: Source.Ts };
+	it('keeps each node it copies a node of its tree where the copy is to hold it, and makes plain data otherwise', () => {
+		const token = { treeId: 1 };
+		const child = { ...leaf(21, 'child'), [TREE]: token };
 		const root = {
 			$type: 1,
 			_items: child,
 			items() {
 				return child;
 			},
-			[SOURCE]: Source.Ts
+			[TREE]: token
 		} satisfies TypedNode;
-		const materialized = materialize(root, accessorOf);
-		expect(sourceOf(materialized)).toBe(Source.Ts);
-		expect(sourceOf(asRecord(materialized)._items as object)).toBe(Source.Ts);
+		const materialized = materializeHoldingTree(root, accessorOf);
 		expect(isNode(materialized)).toBe(true);
+		expect(isNode(materialize(root, accessorOf))).toBe(false);
+		expect(treeTokenOf(materialized)).toBe(token);
+		expect(treeTokenOf(asRecord(materialized)._items as object)).toBe(token);
 	});
 
 	it('walks method-based wrap storage through semantic accessors', () => {

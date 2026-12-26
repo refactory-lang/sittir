@@ -1,8 +1,7 @@
 import { currentHandle, editorsOf, renderText, type EngineHandle } from './engine-scope.ts';
 import { refuseReleasedLeaf } from './built-ref.ts';
 import { calledOn, HANDLE, LEAF_TEXT, RELEASE_COUNT, type LeafHandle, type RouteStep } from './handle.ts';
-import { Source } from './source.ts';
-import { SOURCE } from './source-stamp.ts';
+import { NODE_BRAND } from './node-brand.ts';
 
 export function leafText(this: LeafHandle): string {
 	const literal = (this as { readonly [LEAF_TEXT]?: string })[LEAF_TEXT];
@@ -41,7 +40,6 @@ export class LeafLiteral {
 	readonly $text: () => string;
 	[LEAF_TEXT]: string;
 	[HANDLE]: EngineHandle | undefined;
-	[SOURCE]: Source;
 	#holder: object | undefined = undefined;
 	#at: LeafPlace['at'] = 0;
 	#item = -1;
@@ -51,7 +49,10 @@ export class LeafLiteral {
 		this.$text = leafText;
 		this[LEAF_TEXT] = text;
 		this[HANDLE] = handle;
-		this[SOURCE] = Source.Factory;
+	}
+
+	get [NODE_BRAND](): true {
+		return true;
 	}
 
 	$render(): string {

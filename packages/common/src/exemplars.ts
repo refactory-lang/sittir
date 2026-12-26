@@ -1,6 +1,4 @@
 import { dataOf } from './handle.ts';
-import { Source } from './source.ts';
-import { SOURCE } from './source-stamp.ts';
 import { TREE } from './tree-token.ts';
 
 const vacant = (): undefined => undefined;
@@ -22,10 +20,6 @@ export function keepLayout<T extends object>(layouts: object[], node: T, kept?: 
 	return node;
 }
 
-function isBuiltLiteral(value: object): boolean {
-	return (value as { readonly [SOURCE]?: unknown })[SOURCE] === Source.Factory && !Object.hasOwn(value, TREE);
-}
-
 function keepLayouts(layouts: object[], root: object, kept: ((shell: object) => void) | undefined): void {
 	const open: unknown[] = [root];
 	while (open.length > 0) {
@@ -34,7 +28,7 @@ function keepLayouts(layouts: object[], root: object, kept: ((shell: object) => 
 			for (const item of value) open.push(item);
 			continue;
 		}
-		if (typeof value !== 'object' || value === null || !isBuiltLiteral(value)) continue;
+		if (typeof value !== 'object' || value === null || Object.hasOwn(value, TREE)) continue;
 		const kind = unkeptKind(layouts, value);
 		if (kind === undefined) continue;
 		const shell = layoutShell(value);

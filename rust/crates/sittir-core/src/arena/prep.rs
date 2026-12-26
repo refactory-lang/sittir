@@ -329,8 +329,8 @@ fn read_entries<T>(prep: &RecordPrep<'_, T>, trivia: Option<NodeTrivia<T>>) -> R
 
 /// A record's layout, as its prepare body prepares and reads it. Each fact
 /// is read where it is kept, as a native node of the record holds it after
-/// its prepare: where it came from, from its tree; its stored slot layouts
-/// and the node it was rebuilt from, from its side record or its tree. What
+/// its prepare: where it came from, from its tree; its stored slot layouts,
+/// from its side record or its tree. What
 /// prepare makes of it (its sides prepared, its slots' per-item separators)
 /// goes to the overlay. An envelope's content has none of these: its row's
 /// layout is its envelope's.

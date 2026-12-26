@@ -11,14 +11,14 @@ import type {
 } from '@sittir/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
 import { bindTree, engineOf, isLive, sameLanguage, treeArena, type TreeEngineHandle } from './engine-scope.ts';
-import { asReadOutput, cellNameOf, coordinateIndex, coordinateOf, forEachReadObject, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, namesIn, nodeKey, type ReadOutput, refuseReleasedCoordinate, type SourceIdentity, isUnitItem, standFor, toDetachedNodeData, unitPlaces } from './node-data.ts';
+import { asReadOutput, cellNameOf, coordinateIndex, coordinateOf, forEachReadObject, holdParsedCoordinate, holdParsedTree, type KindView, keyName, namesIn, type ReadOutput, refuseReleasedCoordinate, isUnitItem, toDetachedNodeData, unitPlaces } from './node-data.ts';
 import { decodeTree, flanksBeside, isCoordinate } from './read.ts';
 import { mintTreeToken, nameInTree, nativeTreeOf, registerTree, treeOf, treeTokenOf, type NativeTree, type TreeToken } from './tree-token.ts';
 import type { ChunkWords, ReadIdentity, TreeHandle, TriviaSideName } from './read.ts';
 import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSides, decodeSideSpan, headerGapCodes, headerGapKinds, headerKind, headerSideBits, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, siteIndexIn, siteKey, type BuiltSide, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type SideSpan, type RecordCell } from './record-cell.ts';
+import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapCodes, headerGapKinds, headerKind, headerSideBits, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, storedSeparatorIn, siteIndexIn, siteKey, type BuiltSide, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type SideSpan, type RecordCell } from './record-cell.ts';
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { isKeptRun, ListChange, type KeptRun } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
@@ -30,8 +30,6 @@ import { memberIn } from './spelled.ts';
 import { CALLBACK_IN_BUILD, endRoot, HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_READ_ROUTES, NO_STEP, noteChange, OTHER_READ, OWN_LINK, ownStartOf, PLACED_WHILE_UPDATED, refuseExpiredLink, RELEASE_COUNT, replaceStart, resolveRoot, RETURNED_ROOT, SCOPE_IN_BUILD, takeMembers, UPDATE_IN_BUILD, type LeafHandle, type LeafMaker, type LeafSite, type Link, type NoReadRoute, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate, type TreeOwner } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
 import { forEachTriviaList, keepsSource, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { Source } from './source.ts';
-import { sourceOf } from './source-stamp.ts';
 
 /** A built leaf's text as its arena holds it: the packed address of its whole TextRef, 0 before its leaf is first placed, its text, and the words of the TextRef chunk it lies in. */
 export interface BuiltText {
@@ -472,7 +470,7 @@ type Placed = { -readonly [K in keyof Routed]-?: NonNullable<Routed[K]> };
 const RELEASED_WORDS = new Uint32Array(0);
 const RELEASED_BYTES = new Uint8Array(0);
 const EMPTY_ROW = new Uint32Array(0);
-const NO_BUILT_SIDE: BuiltSide = { sides: undefined, delimiter: undefined, separator: undefined, trailingChoice: undefined, flanks: undefined, slots: undefined };
+const NO_BUILT_SIDE: BuiltSide = { delimiter: undefined, separator: undefined, trailingChoice: undefined, flanks: undefined, slots: undefined };
 const NO_WORDS: readonly number[] = [];
 const NO_REFS: ReadonlySet<number> = new Set();
 const NO_RECORDS = "a side names an arena's record, and its engine keeps no arena";
@@ -871,7 +869,7 @@ export class Arena {
 
 	#ownRoot(at: number, read: Link['read'], isDocument: boolean): object {
 		const start = startOf(at, this.#allocationOf(at), 0, read);
-		return isDocument ? this.#documentView(at, start) : this.#viewOf(at, start, OWN_LINK);
+		return isDocument ? this.#documentView(at, start) : this.node(at, start, OWN_LINK);
 	}
 
 	#mintedAt(at: number, from: number): number {
@@ -1172,13 +1170,7 @@ export class Arena {
 
 	#refresh(view: RecordHandle): void {
 		view.$cache = undefined;
-		takeMembers(view, this.#viewOf(view.$at, view.$link, view.$cellWord, view.$item));
-	}
-
-	#viewOf(at: number, link?: Link | null, word?: number, item?: number): object {
-		const view = this.node(at, link, word, item);
-		if (!this.parsed(at)) standFor(view, this.#sourceOfBuilt(at));
-		return view;
+		takeMembers(view, this.node(view.$at, view.$link, view.$cellWord, view.$item));
 	}
 
 	#firstClaims(claims: readonly Claim[], top: Link | undefined): Iterable<Claim> {
@@ -1500,18 +1492,6 @@ export class Arena {
 		if (view.$cellWord !== OWN_LINK) return;
 		const { start } = view.$link!.root.owner!;
 		Object.assign(view, { $at: start.at, $words: this.#chunk(start.at, 1), $cache: undefined, $_layout: undefined, $link: start });
-		standFor(view, this.#sourceOfBuilt(start.at));
-	}
-
-	#sourceOfBuilt(at: number): SourceIdentity | undefined {
-		const { nodeId } = this.format;
-		const side = sideUnderRows(this, this.words(at, 2)[wordOf(at, this.format) + 1]!);
-		const named = side === 0 ? undefined : decodeSideSides(this.words(side, 1), wordOf(side, this.format), this.format);
-		if (named === undefined) return undefined;
-		const { holder, span } = named;
-		const site = named.site === 0 ? undefined : unpackedSite(named.site, nodeId);
-		const held = site === undefined ? undefined : this.#cellAt(holder, this.#cellPlace(this.kindAt(holder), site[0]), site[1]);
-		return { token: this.token, index: nodeKey(holder, named.site, nodeId), span, kind: held?.form === 'leaf' ? held.kind : this.kindAt(holder) } as SourceIdentity;
 	}
 
 	#heldIn(at: number, words: ChunkWords): boolean {
@@ -1598,9 +1578,8 @@ export class Arena {
 		if (under === 0) return NO_BUILT_SIDE;
 		const side = decodeBuiltSide(this.words(under, 1), wordOf(under, this.format), this.format);
 		if (!this.parsed(at)) return side;
-		const { span } = this.#sourceSpan(at);
 		const written = side.flanks === undefined ? undefined : this.#writtenRow(this.#replacedOf(this.readOf(at), at), at, 0, 'inner');
-		return { ...side, sides: [at, 0, 0, span.start, span.end], flanks: written === undefined ? side.flanks : this.#flanksBeside(side.flanks!, this.#placedRow(this.#sideWordOf(at), 0, 'inner'), this.#rowCells(written)) };
+		return { ...side, flanks: written === undefined ? side.flanks : this.#flanksBeside(side.flanks!, this.#placedRow(this.#sideWordOf(at), 0, 'inner'), this.#rowCells(written)) };
 	}
 
 	#flanksBeside(flanks: number, row: number | undefined, given: ArrayLike<number>): number | undefined {
@@ -1622,10 +1601,11 @@ export class Arena {
 
 	#sideOf(side: BuiltSide): number {
 		const words = builtSideWords(side, this.format);
-		if (words.length === 1) return 0;
-		const at = this.push(words, 1);
-		if (side.sides !== undefined) this.hold(side.sides[0]!);
-		return at;
+		return words[0] === 0 ? 0 : this.push(words, 1);
+	}
+
+	storedSeparatorAt(at: number): number | undefined {
+		return storedSeparatorIn(this.#builtSideOf(at), this.format);
 	}
 
 	writtenPlaces(kind: number): readonly BuiltPlaceRow[] | undefined {
@@ -2164,7 +2144,7 @@ export class Arena {
 			const { record, from, kind } = copy;
 			this.#copyCells(record, from, kind, (cell, run) => (run ? this.#rowCopy(this.#rowCells(cell), copies) : this.#cellCopy(cell, copies)));
 			const side = this.#builtSideOf(from);
-			record.data[record.base + 1] = this.#sideOf({ ...side, sides: undefined, flanks: undefined });
+			record.data[record.base + 1] = this.#sideOf({ ...side, flanks: undefined });
 			const { layout, rows } = this.#sidesAt(from);
 			this.#copyRows(rows, copies);
 			this.#placeSides(record, layout, rows);
@@ -2920,7 +2900,7 @@ export class Arena {
 	}
 
 	rootOf({ start }: OwnerRoute): object {
-		return this.#viewOf(start.at, start, OWN_LINK);
+		return this.node(start.at, start, OWN_LINK);
 	}
 
 	replaceRoot({ start }: OwnerRoute, made: RecordHandle): void {
@@ -3698,11 +3678,11 @@ function unreadRecordOf(entry: object, arena: Arena | undefined): RecordEntry | 
 export function refuseForeignEntry(entry: object, holder: EngineIdentity | undefined): void {
 	const engine = handleArenaOf(entry)?.engine() ?? engineOf(entry);
 	if (engine === undefined || holder === undefined || sameLanguage(engine, holder)) return;
-	throw new Error(`cannot write a ${engine.language.name} ${isArenaNode(entry) && !isParsed(entry) ? 'record' : 'node'} into a side of a ${holder.language.name} node`);
+	throw new Error(`cannot write a ${engine.language.name} node into a side of a ${holder.language.name} node`);
 }
 
 function readCoordinateOf(entry: object): NodeCoordinate | undefined {
-	return isParsed(entry) && sourceOf(entry) === Source.Ts ? coordinateOf(entry) : undefined;
+	return treeTokenOf(entry) === undefined ? undefined : coordinateOf(entry);
 }
 
 export function refuseArenaEntries(trivia: TriviaSides<unknown>): void {
@@ -3795,7 +3775,7 @@ export function storeFlag(data: WritableWords, at: number, mask: number): void {
 function parsedCell(arena: Arena, value: object, record: BuiltDraft, word: number, item: number): number {
 	const named = placedCoordinateOf(value);
 	if (named === undefined) throw new Error(`a built record holds only nodes its own engine built or parsed, not ${foreignValue(value)}`);
-	if (treeOf(value)?.arena !== arena) throw new Error(otherEngineRefusal(BUILT_RECORD, value, 'parsed'));
+	if (treeOf(value)?.arena !== arena) throw new Error(otherEngineRefusal(BUILT_RECORD, value));
 	const kind = (value as { readonly $type?: unknown }).$type;
 	refuseReleasedCoordinate(value, named, arena);
 	if (placesReadRecord(arena, named, kind)) return builtCell(arena.placeCopy(named.$node));
@@ -3826,19 +3806,19 @@ const BUILT_RECORD = 'a built record';
 export function refuseOtherEngine(holder: string, value: object, owner: object): void {
 	const built = arenaRefOf(value)?.arena;
 	const arena = built ?? treeOf(value)?.arena;
-	if (arena !== undefined && arena.owner !== owner) throw new Error(otherEngineRefusal(holder, value, built !== undefined && !isParsed(value) ? 'built' : 'parsed'));
+	if (arena !== undefined && arena.owner !== owner) throw new Error(otherEngineRefusal(holder, value));
 }
 
-function otherEngineRefusal(holder: string, value: object, made: 'parsed' | 'built'): string {
+function otherEngineRefusal(holder: string, value: object): string {
 	const kind = (value as { readonly $type?: unknown }).$type ?? coordinateOf(value)?.$type;
-	return `${holder} holds only nodes its own engine built or parsed, not a node of kind ${String(kind)} another engine ${made}`;
+	return `${holder} holds only nodes its own engine built or parsed, and the node of kind ${String(kind)} belongs to another engine: build or parse it with this one`;
 }
 
 function foreignValue(value: unknown): string {
 	if (typeof value !== 'object' || value === null) return `a ${typeof value}`;
 	const kind = (value as { readonly $type?: unknown }).$type;
 	if (typeof kind !== 'number') return `an object with keys ${Object.keys(value).slice(0, 6).join(', ')}`;
-	if (coordinateOf(value) !== undefined || isParsed(value)) return `a node of kind ${kind} read from a tree`;
+	if (coordinateOf(value) !== undefined) return `a node of kind ${kind} read from a tree`;
 	return `an object node of kind ${kind}`;
 }
 

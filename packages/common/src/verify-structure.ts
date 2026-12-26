@@ -6,12 +6,11 @@ export interface NamedMembership extends KindMembership {
 }
 import { checkArms } from './arm-check.ts';
 import { rejectBareText } from './runtime.ts';
-import { Source } from './source.ts';
 import { isItemConfig, isNodeValue } from './utils.ts';
-import { sourceOf } from './source-stamp.ts';
 import { isArenaNode } from './built-arena.ts';
 import { dataOf } from './handle.ts';
 import { isTypedNode, opaqueText } from './stored-slot.ts';
+import { treeTokenOf } from './tree-token.ts';
 
 export function verifyStructure(value: unknown, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
 	if (typeof value === 'object' && value !== null && !seen.has(dataOf(value)) && !isArenaNode(value)) verifyNode(dataOf(value) as Record<string, unknown>, table, membership, seen);
@@ -33,7 +32,7 @@ function verifyBuilt(value: unknown, table: StructureTable, membership: NamedMem
 	}
 	if (typeof value !== 'object' || value === null) return;
 	const node = dataOf(value) as Record<string, unknown>;
-	if (!seen.has(node) && sourceOf(node) === Source.Factory) verifyNode(node, table, membership, seen);
+	if (!seen.has(node) && typeof node.$type === 'number' && treeTokenOf(node) === undefined) verifyNode(node, table, membership, seen);
 }
 
 export function checkHoisted(row: StructureRow, property: string, values: readonly unknown[], membership: NamedMembership): void {

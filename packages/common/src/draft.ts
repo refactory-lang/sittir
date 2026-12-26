@@ -4,9 +4,8 @@ import type { DraftKind, DraftKinds } from './draft-kinds.ts';
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { changeCount, optionSetter } from './handle.ts';
 import { nodeText, sidesOf, slotOf } from './node-data.ts';
-import { Source } from './source.ts';
 import type { DraftItem } from './with-draft.ts';
-import { SOURCE } from './source-stamp.ts';
+import { NODE_BRAND } from './node-brand.ts';
 import { TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 
 type Stored = Readonly<Record<string, unknown>>;
@@ -79,8 +78,8 @@ export class DraftNode {
 		throw new Error(FOREIGN);
 	}
 
-	get [SOURCE](): Source | undefined {
-		return sessionInScope()?.dataOf(this) === undefined ? undefined : Source.Factory;
+	get [NODE_BRAND](): true | undefined {
+		return sessionInScope()?.dataOf(this) === undefined ? undefined : true;
 	}
 }
 Object.setPrototypeOf(DraftNode.prototype, members);

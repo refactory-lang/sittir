@@ -1,6 +1,5 @@
 import { dataOf } from '../../src/handle.ts';
-import { SOURCE } from '../../src/source-stamp.ts';
-import { Source } from '../../src/source.ts';
+import { TREE } from '../../src/tree-token.ts';
 
 type Data = Readonly<Record<string, unknown>> & { readonly $_layout?: { readonly trivia?: object; readonly units?: readonly object[] } };
 
@@ -24,6 +23,6 @@ export function storedUnder(root: object): object[] {
 
 /** The built data objects that stand under more than one of `roots`, or twice under one. */
 export function repeatedUnder(...roots: readonly object[]): object[] {
-	const built = roots.flatMap(storedUnder).filter((data) => (data as { readonly [SOURCE]?: Source })[SOURCE] === Source.Factory);
+	const built = roots.flatMap(storedUnder).filter((data) => (data as { readonly [TREE]?: unknown })[TREE] == null);
 	return built.filter((data, at) => built.indexOf(data) !== at);
 }

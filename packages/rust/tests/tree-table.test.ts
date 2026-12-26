@@ -84,9 +84,9 @@ describe('the live tree table of a language', () => {
 			orphanCount: 3,
 			afterOrphanCount: 2,
 			copyDropped: 'fn h(a: T) {}',
-			copyDroppedCounts: [1, 2, 1, 0],
+			copyDroppedCounts: [1, 1, 1, 0],
 			originalDropped: 'fn i(a: T) /* c */ {}',
-			originalDroppedCounts: [1, 2, 2, 0],
+			originalDroppedCounts: [1, 1, 1, 0],
 			kept: 'g + y; c + y'
 		});
 	}, 60_000);
@@ -107,7 +107,7 @@ describe('the native memory the live trees report to V8', () => {
 	}, 60_000);
 });
 
-const OTHER_ENGINE_PARSED = /a built record holds only nodes its own engine built or parsed, not a node of kind \d+ another engine parsed/;
+const OTHER_ENGINE = /a built record holds only nodes its own engine built or parsed, and the node of kind \d+ belongs to another engine/;
 
 describe('rendering parts parsed by other engines of the language, in object storage', () => {
 	type Named = { name(): never; $with: { name(value: unknown): never }; $render(): string };
@@ -165,14 +165,14 @@ describe('parts parsed by other engines of the language, in arena storage', () =
 		const a = await arenas();
 		const b = await arenas();
 		const part = itemOf(b, 'fn f() {}\n').name();
-		expect(() => a.build.binaryExpression({ left: part, operator: '+', right: a.build.identifier('y') })).toThrow(OTHER_ENGINE_PARSED);
+		expect(() => a.build.binaryExpression({ left: part, operator: '+', right: a.build.identifier('y') })).toThrow(OTHER_ENGINE);
 	});
 
 	it('refuses an edit of a parsed node to hold a part another engine parsed', async () => {
 		const a = await arenas();
 		const b = await arenas();
 		const part = itemOf(b, 'fn f() {}\n').name();
-		expect(() => itemOf(a, 'fn g() {}\n').$with.name(part)).toThrow(OTHER_ENGINE_PARSED);
+		expect(() => itemOf(a, 'fn g() {}\n').$with.name(part)).toThrow(OTHER_ENGINE);
 	});
 
 	it('renders a node another live engine parsed, and refuses it by name once that engine is disposed', async () => {

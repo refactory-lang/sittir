@@ -765,20 +765,20 @@ describe('the read a native entry is given, in arena storage', async () => {
 		return { donor, last, holder, answers };
 	};
 
-	it('keeps a read alive while a node a slot holds has a record of it, for as long as the slot does', () => {
+	it('lets a read go whose changed node a slot holds: what the slot holds is a copy', () => {
 		const { donor, last, holder, answers } = farFromItsRead();
 		const asked = answers(last.body());
 		holder.$update((draft) => {
 			draft.statements.push(last.$with.name(engine.build.identifier('z')));
 		});
+		expect(asked).not.toThrow();
 		engine.release(donor);
 		expect(() => donor.statements()).toThrow(/released/);
-		expect(asked).not.toThrow();
+		expect(asked).toThrow(/released/);
 		expect(String((holder.statements()[1] as unknown as typeof last).body())).toBe('{ w(); }');
 		holder.$update((draft) => {
 			draft.statements.pop();
 		});
-		expect(asked).toThrow(/released/);
 		expect(String(holder)).toBe('let a = b;\n');
 	});
 

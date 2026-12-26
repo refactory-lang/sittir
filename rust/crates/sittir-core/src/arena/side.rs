@@ -1,7 +1,6 @@
 //! A record's side record: the layout facts beside its slots. Word 0 is a
 //! mask of the fields present, and the fields follow in a fixed order:
-//! `at` (the record's span, a `TextRef`), `edges`, `span`, `sides`,
-//! `source`, `delimiter`, `separator_kind`, `flanks`, `slots`. `changed` is
+//! `at` (the record's span, a `TextRef`), `edges`, `span`, `source`, `delimiter`, `separator_kind`, `flanks`, `slots`. `changed` is
 //! two bits of the mask.
 //! The record's sides and its unit and leaf sites' are in a side record of
 //! rows (`RowFields`) written over it, which names it.
@@ -14,7 +13,7 @@ use crate::points::{Point, PointSpan};
 use crate::slot::ChangedEdges;
 use crate::spacing::SeamStrength;
 use crate::trivia_table::TriviaSide;
-use crate::types::{Delimiter, FieldId, KindId, NodeIndex, Span, TreeId};
+use crate::types::{Delimiter, FieldId, KindId, NodeIndex, Span};
 
 /// The fields a reader of a record finds before a list's delimiters
 /// setting, in the order the side record holds them after its mask word:
@@ -31,8 +30,6 @@ pub mod field {
     pub const EDGES_WORDS: u32 = 2;
     pub const SPAN: u32 = super::mask::SPAN;
     pub const SPAN_WORDS: u32 = 4;
-    pub const SIDES: u32 = super::mask::SIDES;
-    pub const SIDES_WORDS: u32 = 5;
     pub const SOURCE: u32 = super::mask::SOURCE;
     pub const SOURCE_WORDS: u32 = 1;
     pub const READ: u32 = super::mask::READ;
@@ -55,12 +52,14 @@ pub mod field {
     pub const REPLACED: u32 = super::mask::REPLACED;
     pub const REPLACED_WORDS: u32 = 4;
     /// The fields after a list's settings, up to a parsed node's run, each
-    /// one's mask bit, the words a slot entry takes, and the bits a node's
+    /// one's mask bit, the words a slot entry takes and the one that holds
+    /// its separator (`optional_kind`), and the bits a node's
     /// packed word gives its grammar kind, its alias and a record entry
     /// (`RunEntry`): JavaScript reads a parsed cell's row through them.
     pub const FLANKS: u32 = super::mask::FLANKS;
     pub const SLOTS: u32 = super::mask::SLOTS;
     pub const SLOT_ENTRY_WORDS: u32 = super::SLOT_WORDS;
+    pub const SLOT_ENTRY_SEPARATOR: u32 = 3;
     pub const PARENT: u32 = super::mask::PARENT;
     pub const NODE: u32 = super::mask::NODE;
     pub const DEPTH: u32 = super::mask::DEPTH;
@@ -101,7 +100,6 @@ pub(crate) mod mask {
     pub const AT: u32 = 1;
     pub const EDGES: u32 = 1 << 1;
     pub const SPAN: u32 = 1 << 2;
-    pub const SIDES: u32 = 1 << 3;
     pub const CHANGED_LEADING: u32 = 1 << 4;
     pub const CHANGED_TRAILING: u32 = 1 << 5;
     pub const SLOTS: u32 = 1 << 6;
@@ -132,8 +130,8 @@ pub(crate) mod mask {
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    /// Every field a side record holds.
-    pub const ALL: u32 = (1 << 30) - 1;
+    /// Every field a side record holds; bit 3 names none.
+    pub const ALL: u32 = ((1 << 30) - 1) & !(1 << 3);
     /// A source side record (`super::READ_SIDE_MASK`) whose source spells
     /// each line break outside its tokens `\r\n`; refused in any other side
     /// record and beside `BREAKS_LF` (`super::read_mask`).
@@ -698,49 +696,6 @@ impl RunEntry {
     }
 }
 
-/// The node a built node was rebuilt from: its tree, its subtree's rows and
-/// its byte span.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Sides {
-    pub tree: TreeId,
-    pub index: NodeIndex,
-    pub end: NodeIndex,
-    pub span: Span,
-}
-
-impl Sides {
-    /// The node `name` names past a call, spanning `span`, as a side record
-    /// keeps it where its records outlive its tree: its record where a tree
-    /// is, its packed site where an index is, and no end.
-    #[must_use]
-    pub fn named(name: crate::types::NodeId, span: Span) -> Self {
-        Self { tree: TreeId(name.address()), index: NodeIndex(name.packed_site()), end: NodeIndex(0), span }
-    }
-
-    /// The name these words hold (`named`); none for a tree's node, whose
-    /// subtree end is past its index and so never 0.
-    #[must_use]
-    pub fn name(self) -> Option<crate::types::NodeId> {
-        if self.end != NodeIndex(0) {
-            return None;
-        }
-        crate::types::NodeId::of_packed(self.tree.0, self.index.0)
-    }
-
-    /// The node as a render names it: by its name, else by its coordinate
-    /// in its tree.
-    #[must_use]
-    pub fn at(self) -> crate::slot::NodeIdOrOwnedCoordinate {
-        self.name().map_or_else(|| crate::slot::NodeIdOrOwnedCoordinate::Coordinate(self.coordinate()), crate::slot::NodeIdOrOwnedCoordinate::NodeId)
-    }
-
-    /// The node's coordinate in its tree.
-    #[must_use]
-    pub fn coordinate(self) -> crate::slot::NodeCoordinate {
-        crate::slot::NodeCoordinate::new(self.tree, self.index, self.end, self.span)
-    }
-}
-
 /// A list slot's stored layout and its separator spacing settings, keyed by
 /// its cell's stamped word.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -918,7 +873,6 @@ pub struct SideRecord {
     pub at: Option<TextRef>,
     pub edges: Option<Edges>,
     pub span: Option<PointSpan>,
-    pub sides: Option<Sides>,
     pub changed: ChangedEdges,
     /// A list's delimiters setting; an explicit empty set is `Some`.
     pub delimiter: Option<Delimiter>,
@@ -1148,10 +1102,6 @@ impl SideRecord {
         if let Some(PointSpan { start, end }) = self.span {
             flags |= mask::SPAN;
             words(&[start.row, start.column, end.row, end.column]);
-        }
-        if let Some(sides) = self.sides {
-            flags |= mask::SIDES;
-            words(&[sides.tree.0, sides.index.0, sides.end.0, sides.span.start, sides.span.end]);
         }
         if let Some(source) = self.source {
             flags |= mask::SOURCE;
@@ -1398,12 +1348,6 @@ impl SideRecord {
                 Field::Edges([before, after]) => record.edges = Some(Edges { before: read_edge(before)?, after: read_edge(after)? }),
                 Field::Span([start_row, start_column, end_row, end_column]) => {
                     record.span = Some(PointSpan { start: Point { row: start_row, column: start_column }, end: Point { row: end_row, column: end_column } });
-                }
-                Field::Sides([tree, index, end, start, stop]) => {
-                    if start > stop {
-                        return Err(malformed("side record span end", stop));
-                    }
-                    record.sides = Some(Sides { tree: TreeId(tree), index: NodeIndex(index), end: NodeIndex(end), span: Span { start, end: stop } });
                 }
                 Field::Source(source) => record.source = Some(source),
                 Field::Read(read) => record.read = Some(read_address(read)?),
@@ -1759,12 +1703,11 @@ pub(super) enum Width {
 
 /// The fields before a side record's slots, in the order it holds them:
 /// each one's mask bit and its width.
-const BEFORE_SLOTS: [(u32, Width); 10] = [
+const BEFORE_SLOTS: [(u32, Width); 9] = [
     (mask::REPLACED, Width::Words(1)),
     (mask::AT, Width::TextRef),
     (mask::EDGES, Width::Words(field::EDGES_WORDS)),
     (mask::SPAN, Width::Words(field::SPAN_WORDS)),
-    (mask::SIDES, Width::Words(field::SIDES_WORDS)),
     (mask::SOURCE, Width::Words(1)),
     (mask::READ, Width::Words(1)),
     (mask::DELIMITER, Width::Words(1)),
@@ -1794,7 +1737,6 @@ enum Field<'a> {
     At(&'a [u32]),
     Edges([u32; field::EDGES_WORDS as usize]),
     Span([u32; field::SPAN_WORDS as usize]),
-    Sides([u32; field::SIDES_WORDS as usize]),
     Source(u32),
     Read(u32),
     Delimiter(u32),
@@ -1828,9 +1770,6 @@ fn each_field<'a>(fields: &mut Fields<'a>, at: Address, flags: u32, mut visit: i
     }
     if has(mask::SPAN) {
         visit(Field::Span(fields.array()?))?;
-    }
-    if has(mask::SIDES) {
-        visit(Field::Sides(fields.array()?))?;
     }
     if has(mask::SOURCE) {
         let [source] = fields.array()?;
@@ -2187,7 +2126,6 @@ mod tests {
                 after: Some(EdgeArm { arm: KindId(31), strength: Some(SeamStrength::Trivia) }),
             }),
             span: Some(PointSpan { start: Point { row: 1, column: 2 }, end: Point { row: 3, column: 0 } }),
-            sides: Some(Sides { tree: TreeId(2), index: NodeIndex(5), end: NodeIndex(6), span: Span { start: 10, end: 14 } }),
             changed: ChangedEdges { leading: true, trailing: false },
             delimiter: Some(Delimiter::TRAILING),
             separator_kind: Some(KindId(12)),
@@ -2431,7 +2369,6 @@ mod tests {
             },
             edge_word(edges.before),
             record.span.expect("a span").start.row,
-            record.sides.expect("sides").tree.0,
             record.source.expect("a source"),
             record.read.expect("a read").0,
             u32::from(record.delimiter.expect("a delimiter").0),
@@ -2489,7 +2426,6 @@ mod tests {
             SideRecord { edges: whole.edges, ..SideRecord::default() },
             SideRecord { edges: Some(Edges::NONE), ..SideRecord::default() },
             SideRecord { span: whole.span, ..SideRecord::default() },
-            SideRecord { sides: whole.sides, ..SideRecord::default() },
             SideRecord { changed: ChangedEdges { leading: false, trailing: true }, ..SideRecord::default() },
             SideRecord { delimiter: whole.delimiter, ..SideRecord::default() },
             SideRecord { delimiter: Some(Delimiter::NONE), ..SideRecord::default() },
@@ -2549,12 +2485,11 @@ mod tests {
             at: Some(TextRef::Slice { kind: KindId::BLANK, entry: Address(12), offset: 3, len: 5 }),
             edges: Some(Edges { before: None, after: Some(EdgeArm { arm: KindId(31), strength: None }) }),
             span: Some(PointSpan { start: Point { row: 1, column: 2 }, end: Point { row: 3, column: 0 } }),
-            sides: Some(Sides { tree: TreeId(2), index: NodeIndex(5), end: NodeIndex(6), span: Span { start: 10, end: 14 } }),
             delimiter: Some(Delimiter::TRAILING),
             ..SideRecord::default()
         };
         let span = every.at;
-        let parsed = SideRecord { at: span, sides: every.sides, read: Some(Address::new(3, 9).expect("an address")), delimiter: Some(Delimiter::TRAILING), ..SideRecord::default() };
+        let parsed = SideRecord { at: span, read: Some(Address::new(3, 9).expect("an address")), delimiter: Some(Delimiter::TRAILING), ..SideRecord::default() };
         let kept = |start, end, inner, site| RunEntry::Row { facts: NodeFacts { named: true, ..plain(7) }, span: Span { start, end }, inner, site };
         let run = vec![kept(3, 5, 0, Some(CellSite { word: 2, item: 0 })), kept(5, 8, 1, Some(CellSite { word: 3, item: 1 })), kept(6, 7, 0, None)];
         let sited = SideRecord { at: span, run, at_site: Some(CellSite { word: 4, item: 0 }), ..SideRecord::default() };
@@ -2643,6 +2578,7 @@ mod tests {
         let rows = arena.push(&RowFields { next: Some(under), leading: Some(CellWord(0)), ..RowFields::default() }.words().expect("its words")).expect("room");
         for words in [
             vec![0],
+            vec![1 << 3],
             vec![1 << 11],
             vec![1 << 25],
             vec![mask::FLANKS, 0],
@@ -2657,7 +2593,6 @@ mod tests {
             vec![mask::AT, 0xFFFE, 12, u32::MAX, 70_000],
             vec![mask::EDGES, 5, 0],
             vec![mask::EDGES, EDGE_SET | 9 << 16, 0],
-            vec![mask::SIDES, 1, 2, 3, 9, 4],
             vec![mask::DELIMITER, 8],
             vec![mask::DELIMITER],
             vec![mask::TRAILING_CHOICE_VALUE],

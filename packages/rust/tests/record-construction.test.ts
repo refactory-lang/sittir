@@ -280,13 +280,13 @@ describe('record construction', () => {
 		}
 	});
 
-	it("asks whether a read made a setter's node twice, to mark what the setter makes with the node it came from", () => {
+	it("asks of no setter's node whether a read made it", () => {
 		const b = records.build;
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) });
 		const reads = vi.spyOn(Arena.prototype, 'parsed');
 		try {
 			const renamed = fn.$with.name(b.identifier('g'));
-			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toHaveLength(2);
+			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toEqual([]);
 			expect(String(renamed)).toBe('fn g() {}');
 		} finally {
 			reads.mockRestore();
@@ -492,7 +492,7 @@ describe('record construction', () => {
 		expect(String(array.$with.elements(listOf(own))).match(/own/g)).toHaveLength(1);
 	});
 
-	it("copies what a read's record says of its list by value, beside the name of the record", async () => {
+	it("copies what a read's record says of its list by value, and names no other record", async () => {
 		using rs = await rust.createEngine();
 		const { arena } = arenaRefOf(rs.build.block())!;
 		const array = (rs.parse('const A: [u8; 2] = [1, 2,];\n').statements()[0] as unknown as { value(): AnyUntypedNode & { readonly $with: { elements(item: object): AnyUntypedNode } } }).value();
@@ -509,7 +509,7 @@ describe('record construction', () => {
 		};
 		const read = settingsOf(listIn(array));
 		expect(read.delimiter).toBeDefined();
-		expect(settingsOf(listIn(array.$with.elements(rs.build.integerLiteral(9))))).toEqual({ ...read, sides: [listIn(array), 0, 0, expect.any(Number), expect.any(Number)] });
+		expect(settingsOf(listIn(array.$with.elements(rs.build.integerLiteral(9))))).toEqual(read);
 	});
 
 	it('makes no view of the child a node setter replaces, not even where the new one takes the comments of the old', async () => {

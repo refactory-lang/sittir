@@ -792,8 +792,8 @@ impl ArenaChunks {
     /// parsed record, as its kind's shape lays out its cells, also its
     /// lists' runs and each record its side record's run names that no cell
     /// of it names; a side record of rows each run it names and the side
-    /// record under it; any other side record the source it names, its
-    /// span's entry and the record its sides name. A freed `TextRef` gives
+    /// record under it; any other side record the source it names and its
+    /// span's entry. A freed `TextRef` gives
     /// back its entry's hold, every hold of one entry at once as the release
     /// ends (`give_back_texts`). A sealed chunk left with no live entry is
     /// freed, a chunk of parsed records as a built one.
@@ -1096,9 +1096,6 @@ impl ArenaChunks {
                     }
                     if let Some(span) = side.at {
                         walk.give_back(span.entry());
-                    }
-                    if let Some(sides) = side.sides {
-                        self.drop_cell(Address(sides.tree.0), walk)?;
                     }
                     if let Some(list) = side.replaced.filter(|list| list.0 != 0) {
                         self.drop_count(Held::Replaced(list.address()), walk)?;

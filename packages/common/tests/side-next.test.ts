@@ -62,7 +62,6 @@ const forms = JSON.parse(readFileSync(new URL('../../../rust/crates/sittir-core/
 	readonly sides: readonly SideForm[];
 	readonly refused: readonly { readonly why: string; readonly mask?: true; readonly words: Words }[];
 	readonly refusedByNative: readonly { readonly why: string; readonly words: Words }[];
-	readonly refusedByVersion: { readonly version: number; readonly sides: readonly Words[] };
 };
 
 const { constants } = forms;
@@ -402,18 +401,12 @@ describe('the version of the record codec', () => {
 		expect(constants.RECORD_CODEC_VERSION).toBe(CODEC_VERSION);
 	});
 
-	it('is compared before a word is read, since no mask tells the words of another version apart', () => {
-		const { version, sides } = forms.refusedByVersion;
-		expect(sides).toHaveLength(7);
-		for (const other of [version, CODEC_VERSION + 1]) {
+	it('is compared before a word is read', () => {
+		for (const other of [CODEC_VERSION - 1, CODEC_VERSION + 1]) {
 			expect(() => sideFormatOf({ ...constants, RECORD_CODEC_VERSION: other })).toThrow(`version ${other}`);
 			expect(() => sideFormatOf({ ...constants, RECORD_CODEC_VERSION: other })).toThrow(`version ${CODEC_VERSION}`);
 		}
 		const { RECORD_CODEC_VERSION: _version, ...unversioned } = constants;
 		expect(() => sideFormatOf(unversioned as SideConstants)).toThrow('no version');
-		// A word of the place that version's record was rebuilt from is taken for the delimiters behind it.
-		const { chunk, at } = placed(sides[0]!);
-		expect(sides[0]!.at(-1)).toBe(2);
-		expect(decodeSideDelimiter(chunk, at, format)).toBe(5);
 	});
 });

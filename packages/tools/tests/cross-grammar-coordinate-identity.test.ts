@@ -36,7 +36,7 @@ describe('a coordinate names its tree across grammars', () => {
 		expect(() => root.$with.statements(item)).toThrow(refusal);
 	});
 
-	it('refuses a record another grammar built in a side, naming both languages', async () => {
+	it('refuses a node another grammar built in a side, naming both languages', async () => {
 		const recordEngine = async (grammar: 'rust' | 'typescript') => {
 			const engine = await createEngine(await languageByName(grammar), { nodeStorage: 'arena' });
 			return engine as unknown as { build: Record<string, (...args: unknown[]) => object> };
@@ -44,7 +44,7 @@ describe('a coordinate names its tree across grammars', () => {
 		const [rust, typescript] = [await recordEngine('rust'), await recordEngine('typescript')];
 		const statement = rust.build.expressionStatement!(rust.build.identifier!('x'));
 		const foreign = typescript.build.expressionStatement!(typescript.build.identifier!('y')) as TriviaEntry;
-		expect(() => writeTrivia(statement, { trailing: [foreign] })).toThrow('cannot write a typescript record into a side of a rust node');
+		expect(() => writeTrivia(statement, { trailing: [foreign] })).toThrow('cannot write a typescript node into a side of a rust node');
 	});
 
 	it.each(['object', 'arena'] as const)('refuses a comment another grammar parsed in a side, naming both languages: %s', async (storage) => {

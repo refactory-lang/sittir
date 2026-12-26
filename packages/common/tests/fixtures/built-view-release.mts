@@ -66,7 +66,7 @@ const node = isNode(call);
 const leaf = attempt(() => rs.render(call.function()).toString());
 let edited: ReturnType<typeof call.$with.function> | undefined;
 const editing = attempt(() => (edited = call.$with.function(b.identifier('z'))));
-const siding = attempt(() => call.$trivia.with({ trailing: [b.blockComment(b.blockCommentRegular(' c '))] }));
+const siding = attempt(() => call.$update((draft) => void draft.$trivia.with({ trailing: [b.blockComment(b.blockCommentRegular(' c '))] })));
 const done = edited;
 console.log(
 	JSON.stringify({

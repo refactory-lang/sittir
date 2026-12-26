@@ -20,7 +20,8 @@
 
 import { describe, it, expect } from 'vitest';
 import rust from '../src/index.ts';
-import { createEngine, Source, sourceOf } from '@sittir/common';
+import { createEngine } from '@sittir/common';
+import { isNode } from '@sittir/common/utils';
 import { HANDLE } from '@sittir/common/utils';
 import { dataOf } from '../../common/src/handle.ts';
 
@@ -84,7 +85,7 @@ describe('Factory shape — branch node', () => {
 		// A reader is an enumerable member
 		expect(keys).toContain('name');
 		expect(keys).toEqual(expect.arrayContaining(['$render', 'toJSON', '$trivia', '$with']));
-		// $type is present; provenance is read by sourceOf, and a node has no $source member
+		// $type is present, and nothing says who made the node
 		expect(keys).toContain('$type');
 		expect('$source' in node).toBe(false);
 		// _name is in the node's data
@@ -93,31 +94,13 @@ describe('Factory shape — branch node', () => {
 		expect(keys).not.toContain('$fields');
 	});
 
-	it('SC-004: sourceOf gives a read node, the read child its $with rebuild keeps and a spread copy Ts, the rebuild Factory, and none has a $source member', () => {
+	it('isNode takes a node, its $with rebuild and a spread copy, whoever made it, and refuses a config and a string-key copy', () => {
 		const file = rs.parse('fn f() {}\n');
 		const rebuilt = file.$with.statements(...file.statements());
-		expect(sourceOf(rebuilt)).toBe(Source.Factory);
-		expect('$source' in rebuilt).toBe(false);
-		for (const read of [file, file.statements()[0], rebuilt.statements()[0], { ...file }]) {
-			if (typeof read !== 'object') throw new Error('`fn f() {}` reads a function item');
-			expect(sourceOf(read)).toBe(Source.Ts);
-			expect('$source' in read).toBe(false);
-		}
-	});
-
-	it('SC-004: sourceOf gives a built node, its $with rebuild and a spread copy Factory, and none has a $source member', () => {
 		const built = rs.build.block({ statements: [] });
-		const rebuilt = built.$with.statements(rs.build.expressionStatement(rs.build.identifier('a')));
-		for (const node of [built, rebuilt, { ...built }]) {
-			expect(sourceOf(node)).toBe(Source.Factory);
-			expect('$source' in node).toBe(false);
-		}
-	});
-
-	it('SC-004: sourceOf gives no provenance for a config or a string-key copy', () => {
-		const built = rs.build.block({ statements: [] });
-		expect(sourceOf({ $type: rs.kinds.Block, statements: [] })).toBeUndefined();
-		expect(sourceOf(Object.fromEntries(Object.entries(built)))).toBeUndefined();
+		const filled = built.$with.statements(rs.build.expressionStatement(rs.build.identifier('a')));
+		for (const one of [file, file.statements()[0], rebuilt, rebuilt.statements()[0], { ...file }, built, filled, { ...built }]) expect(isNode(one)).toBe(true);
+		for (const one of [{ $type: rs.kinds.Block, statements: [] }, Object.fromEntries(Object.entries(built)), Object.fromEntries(Object.entries(file))]) expect(isNode(one)).toBe(false);
 	});
 
 	// CONFIRMED DEFERRED (not a stale assertion or regression): the freeze
@@ -131,10 +114,6 @@ describe('Factory shape — branch node', () => {
 	it('$type holds numeric TSKindId, not string', () => {
 		expect(node.$type).toBe(rs.kinds.FunctionItem);
 		expect(typeof node.$type).toBe('number');
-	});
-
-	it('sourceOf is Factory (factory provenance)', () => {
-		expect(sourceOf(node)).toBe(Source.Factory);
 	});
 });
 

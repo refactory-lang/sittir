@@ -27,6 +27,8 @@ interface UpdateCounts {
 	readonly counted: Readonly<Record<string, Readonly<Record<string, number>>>>;
 	readonly replaced: Readonly<Record<string, number>>;
 	readonly released: Readonly<Record<string, number>>;
+	readonly edited: Readonly<Record<string, number>>;
+	readonly unreleased: Readonly<Record<string, number>>;
 	readonly noted: Readonly<Record<string, number>>;
 }
 
@@ -50,8 +52,14 @@ it('an open scope keeps no note of a root that was updated and then released or 
 	expect(updated().noted).toEqual({ object: 0, arena: 0 });
 }, 120_000);
 
-it.fails.each(['object', 'arena'])('an updated tree holds nothing of the read it replaced whole once it has rendered, in %s storage', (storage) => {
+it.each(['object', 'arena'])('an updated tree holds nothing of the read it replaced whole once it has rendered, in %s storage', (storage) => {
 	expect(updated().replaced[storage]).toBe(0);
+}, 120_000);
+
+it('a changed copy whose slots are all built holds nothing of the read it was made from, in either storage', () => {
+	const { trees, edited, unreleased } = updated();
+	expect(unreleased).toEqual({ object: trees, arena: trees });
+	expect(edited).toEqual({ object: 0, arena: 0 });
 }, 120_000);
 
 interface KeptChild {

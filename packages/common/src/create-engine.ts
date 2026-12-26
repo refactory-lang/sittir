@@ -37,7 +37,6 @@ import { guardsOf, inLanguage as inLanguageOf, kindTestOf } from './language.ts'
 import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
 import { checkHoisted, checkInput, checkRow, checkTexts, verifyStructure, type NamedMembership } from './verify-structure.ts';
 import { Arena, type BuiltViews } from './built-arena.ts';
-import { copiedData } from './node-data.ts';
 import { ObjectStorage, objectsOf, type NodeData } from './object-storage.ts';
 import { isCoordinate, type TreeHandle } from './read.ts';
 import { childView } from './stored-slot.ts';
@@ -381,7 +380,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 					file
 				) as API['root'];
 			const { root } = readAndBind(source, parseOptions);
-			return handle.objects!.parsedRoot(copiedData(root as object) as NodeData) as API['root'];
+			return handle.objects!.parsedRoot({ ...(root as object) } as NodeData) as API['root'];
 		};
 		if (parseChain === undefined) return run();
 		return parseChain({ source: () => (typeof source === 'string' ? source : (file!.text ??= source.text())) }, run);

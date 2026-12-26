@@ -1067,13 +1067,6 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
         self.records.get(&index).map(|at| sittir_core::types::NodeId::record(at.0))
     }
 
-    /// `coord`, a node of the tree, named by the record the read left it.
-    #[must_use]
-    pub fn named(&self, coord: sittir_core::slot::NodeCoordinate) -> sittir_core::slot::NodeCoordinate {
-        let name = self.name(coord.index);
-        coord.named(name)
-    }
-
     /// The record at `at` rendered as a render root whose `changed` edges
     /// have no neighbour, from the engine's arena alone, each record under
     /// it from its template when `templates`.

@@ -817,11 +817,10 @@ fn encoded(side: &SideRecord) -> Vec<u32> {
 
 type Clear = fn(&mut SideRecord);
 
-const SIDE_FIELDS: [(&str, Clear); 17] = [
+const SIDE_FIELDS: [(&str, Clear); 16] = [
     ("at", |side| side.at = None),
     ("edges", |side| side.edges = None),
     ("span", |side| side.span = None),
-    ("sides", |side| side.sides = None),
     ("delimiter", |side| side.delimiter = None),
     ("separator_kind", |side| side.separator_kind = None),
     ("flanks", |side| side.flanks = sittir_core::layout_kinds::Flanks::default()),

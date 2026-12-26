@@ -100,7 +100,7 @@ export function treeOf(node: object): TreeHandle | undefined {
 }
 
 /** The tree `token` names, while it is registered. */
-export function treeOfToken(token: TreeToken): TreeHandle | undefined {
+function treeOfToken(token: TreeToken): TreeHandle | undefined {
 	const tree = trees.get(token);
 	const { parsed } = token as HeldToken;
 	if (tree !== undefined || parsed === undefined) return tree;
@@ -114,7 +114,7 @@ export function holdsTree(node: object): boolean {
 	return token !== undefined && namesTree(token);
 }
 
-export const namesTree = (token: TreeToken): boolean => (token as HeldToken).parsed !== undefined || trees.has(token);
+const namesTree = (token: TreeToken): boolean => (token as HeldToken).parsed !== undefined || trees.has(token);
 
 /** Make `node` stop holding its tree. */
 export function releaseTreeOn(node: object): void {

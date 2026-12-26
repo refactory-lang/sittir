@@ -39,11 +39,8 @@ import {
 	refuseJSON,
 	nodeEquals,
 	RECEIVER,
-	SOURCE,
-	Source,
 	HANDLE,
 	SELF,
-	TREE,
 	INPUT,
 	ERROR_KIND_ID,
 	startOf,
@@ -179,8 +176,7 @@ export function buildProgram(config: Partial<T.Program.Config> = {}): T.Program.
 			$type: TSKindId.Program as const,
 			_shebang: placeSlot(handle, 'program', 'shebang', start, '_shebang', _shebang),
 			_statements: placeSlot(handle, 'program', 'statements', start, '_statements', _statements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -210,7 +206,6 @@ function objectProgram$view(data: NodeData, handle: EngineHandle | undefined, ro
 		$withEdits: handleWithEdits,
 		$save: handleSave,
 		$errors: (data as { readonly $errors?: unknown }).$errors,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -237,8 +232,7 @@ export function buildHashBangLine(input: string, affix: boolean = true): T.HashB
 		{
 			$type: TSKindId.HashBangLine as const,
 			_content: placeSlot(handle, 'hash_bang_line', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -263,7 +257,6 @@ function objectHashBangLine$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -294,8 +287,7 @@ export function buildNamespaceExport(
 				'_module_export_name',
 				_module_export_name
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -323,7 +315,6 @@ function objectNamespaceExport$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -397,8 +388,7 @@ function _buildExportClause(value?: Admit<T.ExportSpecifiers>): T.ExportClause.B
 				'_export_specifiers',
 				_export_specifiers
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -470,7 +460,6 @@ function objectExportClause$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -505,8 +494,7 @@ export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.Export
 			_type_only,
 			_name: placeSlot(handle, 'export_specifier', 'name', start, '_name', _name),
 			_alias: placeSlot(handle, 'export_specifier', 'alias', start, '_alias', _alias),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -542,7 +530,6 @@ function objectExportSpecifier$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -587,8 +574,7 @@ export function buildImportStatement(
 			),
 			_attributes: placeSlot(handle, 'import_statement', 'attributes', start, '_attributes', _attributes),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -628,7 +614,6 @@ function objectImportStatement$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -658,8 +643,7 @@ export function buildImportClause(
 		{
 			$type: TSKindId.ImportClause as const,
 			_content: placeSlot(handle, 'import_clause', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -683,7 +667,6 @@ function objectImportClause$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -705,8 +688,7 @@ export function buildNamespaceImport(value: Admit<T.Identifier>): T.NamespaceImp
 		{
 			$type: TSKindId.NamespaceImport as const,
 			_name: placeSlot(handle, 'namespace_import', 'name', start, '_name', _name),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -734,7 +716,6 @@ function objectNamespaceImport$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -804,8 +785,7 @@ function _buildNamedImports(value?: Admit<T.ImportSpecifiers>): T.NamedImports.B
 				'_import_specifiers',
 				_import_specifiers
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -869,7 +849,6 @@ function objectNamedImports$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -900,8 +879,7 @@ export function buildImportAttribute(config: T.ImportAttribute.Config): T.Import
 			$type: TSKindId.ImportAttribute as const,
 			_operator,
 			_elements: placeSlot(handle, 'import_attribute', 'elements', start, '_elements', _elements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -934,7 +912,6 @@ function objectImportAttribute$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -961,8 +938,7 @@ export function buildExpressionStatement(
 			$type: TSKindId.ExpressionStatement as const,
 			_expression: placeSlot(handle, 'expression_statement', 'expression', start, '_expression', _expression),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -994,7 +970,6 @@ function objectExpressionStatement$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1038,8 +1013,7 @@ export function buildVariableDeclaration(...args: unknown[]): T.VariableDeclarat
 			$type: TSKindId.VariableDeclaration as const,
 			_declarators: placeSlot(handle, 'variable_declaration', 'declarators', start, '_declarators', _declarators),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1071,7 +1045,6 @@ function objectVariableDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1100,8 +1073,7 @@ export function buildLexicalDeclaration(
 			_kind,
 			_declarators: placeSlot(handle, 'lexical_declaration', 'declarators', start, '_declarators', _declarators),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1137,7 +1109,6 @@ function objectLexicalDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1166,8 +1137,7 @@ export function buildUsingDeclaration(
 			_async,
 			_declarators: placeSlot(handle, 'using_declaration', 'declarators', start, '_declarators', _declarators),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1203,7 +1173,6 @@ function objectUsingDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1248,8 +1217,7 @@ export function buildStatementBlock(...args: unknown[]): T.StatementBlock.Bound 
 			$type: TSKindId.StatementBlock as const,
 			_statements: placeSlot(handle, 'statement_block', 'statements', start, '_statements', _statements),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1277,7 +1245,6 @@ function objectStatementBlock$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1335,8 +1302,7 @@ export function buildElseClause(
 		{
 			$type: TSKindId.ElseClause as const,
 			_body: placeSlot(handle, 'else_clause', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1360,7 +1326,6 @@ function objectElseClause$view(data: NodeData, handle: EngineHandle | undefined,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1396,8 +1361,7 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 			_condition: placeSlot(handle, 'if_statement', 'condition', start, '_condition', _condition),
 			_consequence: placeSlot(handle, 'if_statement', 'consequence', start, '_consequence', _consequence),
 			_alternative: placeSlot(handle, 'if_statement', 'alternative', start, '_alternative', _alternative),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1431,7 +1395,6 @@ function objectIfStatement$view(data: NodeData, handle: EngineHandle | undefined
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1461,8 +1424,7 @@ export function buildSwitchStatement(config: T.SwitchStatement.Config): T.Switch
 			$type: TSKindId.SwitchStatement as const,
 			_value: placeSlot(handle, 'switch_statement', 'value', start, '_value', _value),
 			_body: placeSlot(handle, 'switch_statement', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1496,7 +1458,6 @@ function objectSwitchStatement$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1531,8 +1492,7 @@ export function buildForStatement(config: T.ForStatement.Config): T.ForStatement
 			_condition: placeSlot(handle, 'for_statement', 'condition', start, '_condition', _condition),
 			_increment: placeSlot(handle, 'for_statement', 'increment', start, '_increment', _increment),
 			_body: placeSlot(handle, 'for_statement', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1568,7 +1528,6 @@ function objectForStatement$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1609,8 +1568,7 @@ export function buildForInStatement(config: T.ForInStatement.Config): T.ForInSta
 			_operator,
 			_iterable: placeSlot(handle, 'for_in_statement', 'iterable', start, '_iterable', _iterable),
 			_body: placeSlot(handle, 'for_in_statement', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1650,7 +1608,6 @@ function objectForInStatement$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1684,8 +1641,7 @@ export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileSta
 			$type: TSKindId.WhileStatement as const,
 			_condition: placeSlot(handle, 'while_statement', 'condition', start, '_condition', _condition),
 			_body: placeSlot(handle, 'while_statement', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1716,7 +1672,6 @@ function objectWhileStatement$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1745,8 +1700,7 @@ export function buildDoStatement(config: T.DoStatement.Config, options?: T.DoSta
 			_body: placeSlot(handle, 'do_statement', 'body', start, '_body', _body),
 			_condition: placeSlot(handle, 'do_statement', 'condition', start, '_condition', _condition),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1779,7 +1733,6 @@ function objectDoStatement$view(data: NodeData, handle: EngineHandle | undefined
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1811,8 +1764,7 @@ export function buildTryStatement(config: Partial<T.TryStatement.Config> = {}): 
 			_body: placeSlot(handle, 'try_statement', 'body', start, '_body', _body),
 			_handlers: placeSlot(handle, 'try_statement', 'handlers', start, '_handlers', _handlers),
 			_finalizer: placeSlot(handle, 'try_statement', 'finalizer', start, '_finalizer', _finalizer),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1845,7 +1797,6 @@ function objectTryStatement$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1870,8 +1821,7 @@ export function buildWithStatement(config: T.WithStatement.Config): T.WithStatem
 			$type: TSKindId.WithStatement as const,
 			_object: placeSlot(handle, 'with_statement', 'object', start, '_object', _object),
 			_body: placeSlot(handle, 'with_statement', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1900,7 +1850,6 @@ function objectWithStatement$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1927,8 +1876,7 @@ export function buildBreakStatement(
 			$type: TSKindId.BreakStatement as const,
 			_label: placeSlot(handle, 'break_statement', 'label', start, '_label', _label),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1956,7 +1904,6 @@ function objectBreakStatement$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1983,8 +1930,7 @@ export function buildContinueStatement(
 			$type: TSKindId.ContinueStatement as const,
 			_label: placeSlot(handle, 'continue_statement', 'label', start, '_label', _label),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -2016,7 +1962,6 @@ function objectContinueStatement$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2036,7 +1981,7 @@ export function buildDebuggerStatement(
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectDebuggerStatement$view(
-		{ $type: TSKindId.DebuggerStatement as const, _terminator, $_layout: undefined, [SOURCE]: Source.Factory },
+		{ $type: TSKindId.DebuggerStatement as const, _terminator, $_layout: undefined },
 		handle,
 		start
 	) as unknown as T.DebuggerStatement.Bound;
@@ -2063,7 +2008,6 @@ function objectDebuggerStatement$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2090,8 +2034,7 @@ export function buildReturnStatement(
 			$type: TSKindId.ReturnStatement as const,
 			_expression: placeSlot(handle, 'return_statement', 'expression', start, '_expression', _expression),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -2123,7 +2066,6 @@ function objectReturnStatement$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2150,8 +2092,7 @@ export function buildThrowStatement(
 			$type: TSKindId.ThrowStatement as const,
 			_expression: placeSlot(handle, 'throw_statement', 'expression', start, '_expression', _expression),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -2179,7 +2120,6 @@ function objectThrowStatement$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2208,8 +2148,7 @@ export function buildLabeledStatement(config: T.LabeledStatement.Config): T.Labe
 			$type: TSKindId.LabeledStatement as const,
 			_label: placeSlot(handle, 'labeled_statement', 'label', start, '_label', _label),
 			_body: placeSlot(handle, 'labeled_statement', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -2241,7 +2180,6 @@ function objectLabeledStatement$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2269,8 +2207,7 @@ export function buildSwitchBody(...args: unknown[]): T.SwitchBody.Bound {
 		{
 			$type: TSKindId.SwitchBody as const,
 			_cases: placeSlot(handle, 'switch_body', 'cases', start, '_cases', _cases),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -2294,7 +2231,6 @@ function objectSwitchBody$view(data: NodeData, handle: EngineHandle | undefined,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2327,8 +2263,7 @@ export function buildSwitchCase(config: T.SwitchCase.Config): T.SwitchCase.Bound
 			$type: TSKindId.SwitchCase as const,
 			_labels: placeSlot(handle, 'switch_case', 'labels', start, '_labels', _labels),
 			_statements: placeSlot(handle, 'switch_case', 'statements', start, '_statements', _statements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -2356,7 +2291,6 @@ function objectSwitchCase$view(data: NodeData, handle: EngineHandle | undefined,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2387,8 +2321,7 @@ export function buildSwitchDefault(...args: unknown[]): T.SwitchDefault.Bound {
 		{
 			$type: TSKindId.SwitchDefault as const,
 			_statements: placeSlot(handle, 'switch_default', 'statements', start, '_statements', _statements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -2412,7 +2345,6 @@ function objectSwitchDefault$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2446,8 +2378,7 @@ export function buildCatchClause(config: Partial<T.CatchClause.Config> = {}): T.
 				_catch_clause_group
 			),
 			_body: placeSlot(handle, 'catch_clause', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -2484,7 +2415,6 @@ function objectCatchClause$view(data: NodeData, handle: EngineHandle | undefined
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2559,8 +2489,7 @@ function _buildFinallyClause(value?: Admit<T.StatementBlock>): T.FinallyClause.B
 		{
 			$type: TSKindId.FinallyClause as const,
 			_body: placeSlot(handle, 'finally_clause', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -2584,7 +2513,6 @@ function objectFinallyClause$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2608,8 +2536,7 @@ export function buildParenthesizedExpression(
 		{
 			$type: TSKindId.ParenthesizedExpression as const,
 			_expression: placeSlot(handle, 'parenthesized_expression', 'expression', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -2637,7 +2564,6 @@ function objectParenthesizedExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2659,8 +2585,7 @@ export function buildYieldExpression(value?: Admit<T.YieldExpressionDelegate | T
 		{
 			$type: TSKindId.YieldExpression as const,
 			_expression: placeSlot(handle, 'yield_expression', 'expression', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -2688,7 +2613,6 @@ function objectYieldExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2755,8 +2679,7 @@ function _buildObject(value?: Admit<T.ObjectProperties>): T.Object.Bound {
 		{
 			$type: TSKindId.Object as const,
 			_properties: placeSlot(handle, 'object', 'properties', start, '_properties', _properties),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -2820,7 +2743,6 @@ function objectObject$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2900,8 +2822,7 @@ function _buildObjectPattern(value?: Admit<T.ObjectPatternProperties>): T.Object
 		{
 			$type: TSKindId.ObjectPattern as const,
 			_properties: placeSlot(handle, 'object_pattern', 'properties', start, '_properties', _properties),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -2965,7 +2886,6 @@ function objectObjectPattern$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -2999,8 +2919,7 @@ export function buildAssignmentPattern(config: T.AssignmentPattern.Config): T.As
 			$type: TSKindId.AssignmentPattern as const,
 			_name: placeSlot(handle, 'assignment_pattern', 'name', start, '_name', _name),
 			_default: placeSlot(handle, 'assignment_pattern', 'default', start, '_default', _default),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -3032,7 +2951,6 @@ function objectAssignmentPattern$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -3065,8 +2983,7 @@ export function buildObjectAssignmentPattern(
 			$type: TSKindId.ObjectAssignmentPattern as const,
 			_name: placeSlot(handle, 'object_assignment_pattern', 'name', start, '_name', _name),
 			_default: placeSlot(handle, 'object_assignment_pattern', 'default', start, '_default', _default),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -3098,7 +3015,6 @@ function objectObjectAssignmentPattern$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -3126,8 +3042,7 @@ export function buildArray(...args: unknown[]): T.Array.Bound {
 		{
 			$type: TSKindId.Array as const,
 			_elements: placeSlot(handle, 'array', 'elements', start, '_elements', _elements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -3151,7 +3066,6 @@ function objectArray$view(data: NodeData, handle: EngineHandle | undefined, rout
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -3185,8 +3099,7 @@ export function buildArrayPattern(...args: unknown[]): T.ArrayPattern.Bound {
 		{
 			$type: TSKindId.ArrayPattern as const,
 			_elements: placeSlot(handle, 'array_pattern', 'elements', start, '_elements', _elements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -3210,7 +3123,6 @@ function objectArrayPattern$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -3266,8 +3178,7 @@ export function buildClass(config: Partial<T.Class.Config> = {}): T.Class.Bound 
 			_type_parameters: placeSlot(handle, 'class', 'typeParameters', start, '_type_parameters', _type_parameters),
 			_heritage: placeSlot(handle, 'class', 'heritage', start, '_heritage', _heritage),
 			_body: placeSlot(handle, 'class', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -3311,7 +3222,6 @@ function objectClass$view(data: NodeData, handle: EngineHandle | undefined, rout
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -3381,8 +3291,7 @@ export function buildClassDeclaration(
 			_heritage: placeSlot(handle, 'class_declaration', 'heritage', start, '_heritage', _heritage),
 			_body: placeSlot(handle, 'class_declaration', 'body', start, '_body', _body),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -3436,7 +3345,6 @@ function objectClassDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -3468,8 +3376,7 @@ export function buildClassHeritage(
 		{
 			$type: TSKindId.ClassHeritage as const,
 			_content: placeSlot(handle, 'class_heritage', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -3493,7 +3400,6 @@ function objectClassHeritage$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -3550,8 +3456,7 @@ export function buildFunctionExpression(config: Partial<T.FunctionExpression.Con
 			_parameters: placeSlot(handle, 'function_expression', 'parameters', start, '_parameters', _parameters),
 			_return_type: placeSlot(handle, 'function_expression', 'returnType', start, '_return_type', _return_type),
 			_body: placeSlot(handle, 'function_expression', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -3603,7 +3508,6 @@ function objectFunctionExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -3675,8 +3579,7 @@ export function buildFunctionDeclaration(
 			_return_type: placeSlot(handle, 'function_declaration', 'returnType', start, '_return_type', _return_type),
 			_body: placeSlot(handle, 'function_declaration', 'body', start, '_body', _body),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -3732,7 +3635,6 @@ function objectFunctionDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -3798,8 +3700,7 @@ export function buildGeneratorFunction(config: Partial<T.GeneratorFunction.Confi
 			_parameters: placeSlot(handle, 'generator_function', 'parameters', start, '_parameters', _parameters),
 			_return_type: placeSlot(handle, 'generator_function', 'returnType', start, '_return_type', _return_type),
 			_body: placeSlot(handle, 'generator_function', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -3851,7 +3752,6 @@ function objectGeneratorFunction$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -3930,8 +3830,7 @@ export function buildGeneratorFunctionDeclaration(
 			),
 			_body: placeSlot(handle, 'generator_function_declaration', 'body', start, '_body', _body),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -3993,7 +3892,6 @@ function objectGeneratorFunctionDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4030,8 +3928,7 @@ export function buildArrowFunction(config: T.ArrowFunction.Config): T.ArrowFunct
 			_async,
 			_content: placeSlot(handle, 'arrow_function', 'content', start, '_content', _content),
 			_body: placeSlot(handle, 'arrow_function', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4063,7 +3960,6 @@ function objectArrowFunction$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4098,8 +3994,7 @@ export function buildNewExpression(config: T.NewExpression.Config): T.NewExpress
 			_callee: placeSlot(handle, 'new_expression', 'callee', start, '_callee', _callee),
 			_type_arguments: placeSlot(handle, 'new_expression', 'typeArguments', start, '_type_arguments', _type_arguments),
 			_arguments: placeSlot(handle, 'new_expression', 'arguments', start, '_arguments', _arguments),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4132,7 +4027,6 @@ function objectNewExpression$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4159,8 +4053,7 @@ export function buildAwaitExpression(value: Admit<T.Expression>): T.AwaitExpress
 		{
 			$type: TSKindId.AwaitExpression as const,
 			_expression: placeSlot(handle, 'await_expression', 'expression', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4188,7 +4081,6 @@ function objectAwaitExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4224,8 +4116,7 @@ export function buildMemberExpression(
 			_object: placeSlot(handle, 'member_expression', 'object', start, '_object', _object),
 			_operator,
 			_property: placeSlot(handle, 'member_expression', 'property', start, '_property', _property),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4261,7 +4152,6 @@ function objectMemberExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4289,8 +4179,7 @@ export function buildSubscriptExpression(config: T.SubscriptExpression.Config): 
 			_object: placeSlot(handle, 'subscript_expression', 'object', start, '_object', _object),
 			_optional_chain,
 			_index: placeSlot(handle, 'subscript_expression', 'index', start, '_index', _index),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4326,7 +4215,6 @@ function objectSubscriptExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4366,8 +4254,7 @@ export function buildLhsExpression(
 		{
 			$type: TSKindId.LhsExpression as const,
 			_content: placeSlot(handle, '_lhs_expression', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4391,7 +4278,6 @@ function objectLhsExpression$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4418,8 +4304,7 @@ export function buildAssignmentExpression(config: T.AssignmentExpression.Config)
 			$type: TSKindId.AssignmentExpression as const,
 			_left: placeSlot(handle, 'assignment_expression', 'left', start, '_left', _left),
 			_right: placeSlot(handle, 'assignment_expression', 'right', start, '_right', _right),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4451,7 +4336,6 @@ function objectAssignmentExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4485,8 +4369,7 @@ export function buildAugmentedAssignmentExpression(
 			_left: placeSlot(handle, 'augmented_assignment_expression', 'left', start, '_left', _left),
 			_operator,
 			_right: placeSlot(handle, 'augmented_assignment_expression', 'right', start, '_right', _right),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4522,7 +4405,6 @@ function objectAugmentedAssignmentExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4544,8 +4426,7 @@ export function buildSpreadElement(value: Admit<T.Expression>): T.SpreadElement.
 		{
 			$type: TSKindId.SpreadElement as const,
 			_expression: placeSlot(handle, 'spread_element', 'expression', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4569,7 +4450,6 @@ function objectSpreadElement$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4602,8 +4482,7 @@ export function buildTernaryExpression(config: T.TernaryExpression.Config): T.Te
 			_condition: placeSlot(handle, 'ternary_expression', 'condition', start, '_condition', _condition),
 			_consequence: placeSlot(handle, 'ternary_expression', 'consequence', start, '_consequence', _consequence),
 			_alternative: placeSlot(handle, 'ternary_expression', 'alternative', start, '_alternative', _alternative),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4639,7 +4518,6 @@ function objectTernaryExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4668,8 +4546,7 @@ export function buildUnaryExpression(config: T.UnaryExpression.Config): T.UnaryE
 			$type: TSKindId.UnaryExpression as const,
 			_operator,
 			_argument: placeSlot(handle, 'unary_expression', 'argument', start, '_argument', _argument),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4701,7 +4578,6 @@ function objectUnaryExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4728,8 +4604,7 @@ export function buildSequenceExpression(...args: unknown[]): T.SequenceExpressio
 		{
 			$type: TSKindId.SequenceExpression as const,
 			_expression: placeSlot(handle, 'sequence_expression', 'expressions', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4757,7 +4632,6 @@ function objectSequenceExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4799,8 +4673,7 @@ export function buildEscapeSequence(input: string | number | bigint, affix: bool
 		{
 			$type: TSKindId.EscapeSequence as const,
 			_content: placeSlot(handle, 'escape_sequence', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4825,7 +4698,6 @@ function objectEscapeSequence$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4852,8 +4724,7 @@ export function buildTemplateString(...args: unknown[]): T.TemplateString.Bound 
 		{
 			$type: TSKindId.TemplateString as const,
 			_elements: placeSlot(handle, 'template_string', 'elements', start, '_elements', _elements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4877,7 +4748,6 @@ function objectTemplateString$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4901,8 +4771,7 @@ export function buildTemplateSubstitution(
 		{
 			$type: TSKindId.TemplateSubstitution as const,
 			_expression: placeSlot(handle, 'template_substitution', 'expression', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4930,7 +4799,6 @@ function objectTemplateSubstitution$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -4954,8 +4822,7 @@ export function buildRegex(config: T.Regex.Config): T.Regex.Bound {
 			$type: TSKindId.Regex as const,
 			_pattern: placeSlot(handle, 'regex', 'pattern', start, '_pattern', _pattern),
 			_flags: placeSlot(handle, 'regex', 'flags', start, '_flags', _flags),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -4983,7 +4850,6 @@ function objectRegex$view(data: NodeData, handle: EngineHandle | undefined, rout
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5026,8 +4892,7 @@ export function buildPrivatePropertyIdentifier(
 		{
 			$type: TSKindId.PrivatePropertyIdentifier as const,
 			_content: placeSlot(handle, 'private_property_identifier', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5056,7 +4921,6 @@ function objectPrivatePropertyIdentifier$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5096,8 +4960,7 @@ export function buildArguments(...args: unknown[]): T.Arguments.Bound {
 		{
 			$type: TSKindId.Arguments as const,
 			_elements: placeSlot(handle, 'arguments', 'elements', start, '_elements', _elements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5121,7 +4984,6 @@ function objectArguments$view(data: NodeData, handle: EngineHandle | undefined, 
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5151,8 +5013,7 @@ export function buildDecorator(
 		{
 			$type: TSKindId.Decorator as const,
 			_expression: placeSlot(handle, 'decorator', 'expression', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5176,7 +5037,6 @@ function objectDecorator$view(data: NodeData, handle: EngineHandle | undefined, 
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5223,8 +5083,7 @@ export function buildDecoratorCallExpression(
 				_type_arguments
 			),
 			_arguments: placeSlot(handle, 'decorator_call_expression', 'arguments', start, '_arguments', _arguments),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5268,7 +5127,6 @@ function objectDecoratorCallExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5301,8 +5159,7 @@ export function buildClassBody(...args: unknown[]): T.ClassBody.Bound {
 		{
 			$type: TSKindId.ClassBody as const,
 			_members: placeSlot(handle, 'class_body', 'members', start, '_members', _members),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5326,7 +5183,6 @@ function objectClassBody$view(data: NodeData, handle: EngineHandle | undefined, 
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5357,8 +5213,7 @@ export function buildFormalParameters(
 		{
 			$type: TSKindId.FormalParameters as const,
 			_elements: placeSlot(handle, 'formal_parameters', 'elements', start, '_elements', _elements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5386,7 +5241,6 @@ function objectFormalParameters$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5447,8 +5301,7 @@ function _buildClassStaticBlock(
 			$type: TSKindId.ClassStaticBlock as const,
 			_terminator,
 			_body: placeSlot(handle, 'class_static_block', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5480,7 +5333,6 @@ function objectClassStaticBlock$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5526,8 +5378,7 @@ export function buildRestPattern(
 		{
 			$type: TSKindId.RestPattern as const,
 			_lhs_expression: placeSlot(handle, 'rest_pattern', 'lhsExpression', start, '_lhs_expression', _lhs_expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5551,7 +5402,6 @@ function objectRestPattern$view(data: NodeData, handle: EngineHandle | undefined
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5578,8 +5428,7 @@ export function buildPair(config: T.Pair.Config): T.Pair.Bound {
 			$type: TSKindId.Pair as const,
 			_key: placeSlot(handle, 'pair', 'key', start, '_key', _key),
 			_value: placeSlot(handle, 'pair', 'value', start, '_value', _value),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5607,7 +5456,6 @@ function objectPair$view(data: NodeData, handle: EngineHandle | undefined, route
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5632,8 +5480,7 @@ export function buildPairPattern(config: T.PairPattern.Config): T.PairPattern.Bo
 			$type: TSKindId.PairPattern as const,
 			_key: placeSlot(handle, 'pair_pattern', 'key', start, '_key', _key),
 			_value: placeSlot(handle, 'pair_pattern', 'value', start, '_value', _value),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5661,7 +5508,6 @@ function objectPairPattern$view(data: NodeData, handle: EngineHandle | undefined
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5683,8 +5529,7 @@ export function buildComputedPropertyName(value: Admit<T.Expression>): T.Compute
 		{
 			$type: TSKindId.ComputedPropertyName as const,
 			_expression: placeSlot(handle, 'computed_property_name', 'expression', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5712,7 +5557,6 @@ function objectComputedPropertyName$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5736,8 +5580,7 @@ export function buildNonNullExpression(
 		{
 			$type: TSKindId.NonNullExpression as const,
 			_expression: placeSlot(handle, 'non_null_expression', 'expression', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5765,7 +5608,6 @@ function objectNonNullExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5819,8 +5661,7 @@ export function buildFunctionSignature(
 			_parameters: placeSlot(handle, 'function_signature', 'parameters', start, '_parameters', _parameters),
 			_return_type: placeSlot(handle, 'function_signature', 'returnType', start, '_return_type', _return_type),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5872,7 +5713,6 @@ function objectFunctionSignature$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5907,8 +5747,7 @@ export function buildTypeAssertion(config: T.TypeAssertion.Config): T.TypeAssert
 			$type: TSKindId.TypeAssertion as const,
 			_type: placeSlot(handle, 'type_assertion', 'type', start, '_type', _type),
 			_expression: placeSlot(handle, 'type_assertion', 'expression', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5936,7 +5775,6 @@ function objectTypeAssertion$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -5963,8 +5801,7 @@ export function buildAsExpression(config: T.AsExpression.Config): T.AsExpression
 			$type: TSKindId.AsExpression as const,
 			_expression: placeSlot(handle, 'as_expression', 'expression', start, '_expression', _expression),
 			_type: placeSlot(handle, 'as_expression', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -5992,7 +5829,6 @@ function objectAsExpression$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6023,8 +5859,7 @@ export function buildSatisfiesExpression(config: T.SatisfiesExpression.Config): 
 			$type: TSKindId.SatisfiesExpression as const,
 			_expression: placeSlot(handle, 'satisfies_expression', 'expression', start, '_expression', _expression),
 			_type: placeSlot(handle, 'satisfies_expression', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6056,7 +5891,6 @@ function objectSatisfiesExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6096,8 +5930,7 @@ export function buildInstantiationExpression(
 				'_type_arguments',
 				_type_arguments
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6134,7 +5967,6 @@ function objectInstantiationExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6161,8 +5993,7 @@ export function buildExtendsClause(...args: unknown[]): T.ExtendsClause.Bound {
 		{
 			$type: TSKindId.ExtendsClause as const,
 			_types: placeSlot(handle, 'extends_clause', 'types', start, '_types', _types),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6186,7 +6017,6 @@ function objectExtendsClause$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6224,8 +6054,7 @@ export function buildExtendsClauseSingle(config: T.ExtendsClauseSingle.Config): 
 				'_type_arguments',
 				_type_arguments
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6258,7 +6087,6 @@ function objectExtendsClauseSingle$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6285,8 +6113,7 @@ export function buildImplementsClause(...args: unknown[]): T.ImplementsClause.Bo
 		{
 			$type: TSKindId.ImplementsClause as const,
 			_type: placeSlot(handle, 'implements_clause', 'types', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6314,7 +6141,6 @@ function objectImplementsClause$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6338,8 +6164,7 @@ export function buildAmbientDeclaration(
 		{
 			$type: TSKindId.AmbientDeclaration as const,
 			_content: placeSlot(handle, 'ambient_declaration', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6367,7 +6192,6 @@ function objectAmbientDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6426,8 +6250,7 @@ export function buildAbstractClassDeclaration(
 			),
 			_heritage: placeSlot(handle, 'abstract_class_declaration', 'heritage', start, '_heritage', _heritage),
 			_body: placeSlot(handle, 'abstract_class_declaration', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6485,7 +6308,6 @@ function objectAbstractClassDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6516,8 +6338,7 @@ export function buildModule(config: T.Module.Config): T.Module.Bound {
 			$type: TSKindId.Module as const,
 			_name: placeSlot(handle, 'module', 'name', start, '_name', _name),
 			_body: placeSlot(handle, 'module', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6545,7 +6366,6 @@ function objectModule$view(data: NodeData, handle: EngineHandle | undefined, rou
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6572,8 +6392,7 @@ export function buildInternalModule(config: T.InternalModule.Config): T.Internal
 			$type: TSKindId.InternalModule as const,
 			_name: placeSlot(handle, 'internal_module', 'name', start, '_name', _name),
 			_body: placeSlot(handle, 'internal_module', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6601,7 +6420,6 @@ function objectInternalModule$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6655,8 +6473,7 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 				_extends_type_clause
 			),
 			_body: placeSlot(handle, 'interface_declaration', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6708,7 +6525,6 @@ function objectInterfaceDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6743,8 +6559,7 @@ export function buildExtendsTypeClause(...args: unknown[]): T.ExtendsTypeClause.
 		{
 			$type: TSKindId.ExtendsTypeClause as const,
 			_type: placeSlot(handle, 'extends_type_clause', 'types', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6772,7 +6587,6 @@ function objectExtendsTypeClause$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6800,8 +6614,7 @@ export function buildEnumDeclaration(config: T.EnumDeclaration.Config): T.EnumDe
 			_const,
 			_name: placeSlot(handle, 'enum_declaration', 'name', start, '_name', _name),
 			_body: placeSlot(handle, 'enum_declaration', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -6838,7 +6651,6 @@ function objectEnumDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -6901,8 +6713,7 @@ function _buildEnumBody(value?: Admit<T.EnumBodyElements>): T.EnumBody.Bound {
 		{
 			$type: TSKindId.EnumBody as const,
 			_elements: placeSlot(handle, 'enum_body', 'elements', start, '_elements', _elements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -6966,7 +6777,6 @@ function objectEnumBody$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7000,8 +6810,7 @@ export function buildEnumAssignment(config: T.EnumAssignment.Config): T.EnumAssi
 			$type: TSKindId.EnumAssignment as const,
 			_name: placeSlot(handle, 'enum_assignment', 'name', start, '_name', _name),
 			_value: placeSlot(handle, 'enum_assignment', 'value', start, '_value', _value),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7029,7 +6838,6 @@ function objectEnumAssignment$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7079,8 +6887,7 @@ export function buildTypeAliasDeclaration(
 			),
 			_value: placeSlot(handle, 'type_alias_declaration', 'value', start, '_value', _value),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7125,7 +6932,6 @@ function objectTypeAliasDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7172,8 +6978,7 @@ export function buildRequiredParameter(config: T.RequiredParameter.Config): T.Re
 			_name: placeSlot(handle, 'required_parameter', 'name', start, '_name', _name),
 			_type: placeSlot(handle, 'required_parameter', 'type', start, '_type', _type),
 			_value: placeSlot(handle, 'required_parameter', 'value', start, '_value', _value),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7229,7 +7034,6 @@ function objectRequiredParameter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7277,8 +7081,7 @@ export function buildOptionalParameter(config: T.OptionalParameter.Config): T.Op
 			_name: placeSlot(handle, 'optional_parameter', 'name', start, '_name', _name),
 			_type: placeSlot(handle, 'optional_parameter', 'type', start, '_type', _type),
 			_value: placeSlot(handle, 'optional_parameter', 'value', start, '_value', _value),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7334,7 +7137,6 @@ function objectOptionalParameter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7365,8 +7167,7 @@ export function buildTypeAnnotation(value: Admit<T.Type>): T.TypeAnnotation.Boun
 		{
 			$type: TSKindId.TypeAnnotation as const,
 			_type: placeSlot(handle, 'type_annotation', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7390,7 +7191,6 @@ function objectTypeAnnotation$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7412,8 +7212,7 @@ export function buildAsserts(value: Admit<T.TypePredicate | T.Identifier | TSKin
 		{
 			$type: TSKindId.Asserts as const,
 			_content: placeSlot(handle, 'asserts', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7437,7 +7236,6 @@ function objectAsserts$view(data: NodeData, handle: EngineHandle | undefined, ro
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7488,8 +7286,7 @@ function _buildAssertsAnnotation(value: Admit<T.Asserts>): T.AssertsAnnotation.B
 		{
 			$type: TSKindId.AssertsAnnotation as const,
 			_asserts: placeSlot(handle, 'asserts_annotation', 'asserts', start, '_asserts', _asserts),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7517,7 +7314,6 @@ function objectAssertsAnnotation$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7544,8 +7340,7 @@ export function buildTupleParameter(config: T.TupleParameter.Config): T.TuplePar
 			$type: TSKindId.TupleParameter as const,
 			_name: placeSlot(handle, 'tuple_parameter', 'name', start, '_name', _name),
 			_type: placeSlot(handle, 'tuple_parameter', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7574,7 +7369,6 @@ function objectTupleParameter$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7601,8 +7395,7 @@ export function buildOptionalTupleParameter(config: T.OptionalTupleParameter.Con
 			$type: TSKindId.OptionalTupleParameter as const,
 			_name: placeSlot(handle, 'optional_tuple_parameter', 'name', start, '_name', _name),
 			_type: placeSlot(handle, 'optional_tuple_parameter', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7635,7 +7428,6 @@ function objectOptionalTupleParameter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7657,8 +7449,7 @@ export function buildOptionalType(value: Admit<T.Type>): T.OptionalType.Bound {
 		{
 			$type: TSKindId.OptionalType as const,
 			_type: placeSlot(handle, 'optional_type', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7682,7 +7473,6 @@ function objectOptionalType$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7704,8 +7494,7 @@ export function buildRestType(value: Admit<T.Type>): T.RestType.Bound {
 		{
 			$type: TSKindId.RestType as const,
 			_type: placeSlot(handle, 'rest_type', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7729,7 +7518,6 @@ function objectRestType$view(data: NodeData, handle: EngineHandle | undefined, r
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7775,8 +7563,7 @@ export function buildConstructorType(config: T.ConstructorType.Config): T.Constr
 			),
 			_parameters: placeSlot(handle, 'constructor_type', 'parameters', start, '_parameters', _parameters),
 			_type: placeSlot(handle, 'constructor_type', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7820,7 +7607,6 @@ function objectConstructorType$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7848,8 +7634,7 @@ export function buildTemplateType(value: Admit<T.Type>): T.TemplateType.Bound {
 		{
 			$type: TSKindId.TemplateType as const,
 			_type: placeSlot(handle, 'template_type', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7873,7 +7658,6 @@ function objectTemplateType$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7900,8 +7684,7 @@ export function buildTemplateLiteralType(...args: unknown[]): T.TemplateLiteralT
 		{
 			$type: TSKindId.TemplateLiteralType as const,
 			_elements: placeSlot(handle, 'template_literal_type', 'elements', start, '_elements', _elements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7929,7 +7712,6 @@ function objectTemplateLiteralType$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -7954,8 +7736,7 @@ export function buildInferType(config: T.InferType.Config): T.InferType.Bound {
 			$type: TSKindId.InferType as const,
 			_name: placeSlot(handle, 'infer_type', 'name', start, '_name', _name),
 			_bounds: placeSlot(handle, 'infer_type', 'bounds', start, '_bounds', _bounds),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -7983,7 +7764,6 @@ function objectInferType$view(data: NodeData, handle: EngineHandle | undefined, 
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8023,8 +7803,7 @@ export function buildConditionalType(config: T.ConditionalType.Config): T.Condit
 			_extends_type: placeSlot(handle, 'conditional_type', 'extendsType', start, '_extends_type', _extends_type),
 			_consequence: placeSlot(handle, 'conditional_type', 'consequence', start, '_consequence', _consequence),
 			_alternative: placeSlot(handle, 'conditional_type', 'alternative', start, '_alternative', _alternative),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8064,7 +7843,6 @@ function objectConditionalType$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8097,8 +7875,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 			$type: TSKindId.GenericType as const,
 			_type: placeSlot(handle, 'generic_type', 'type', start, '_type', _type),
 			_type_arguments: placeSlot(handle, 'generic_type', 'typeArguments', start, '_type_arguments', _type_arguments),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8127,7 +7904,6 @@ function objectGenericType$view(data: NodeData, handle: EngineHandle | undefined
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8154,8 +7930,7 @@ export function buildTypePredicate(config: T.TypePredicate.Config): T.TypePredic
 			$type: TSKindId.TypePredicate as const,
 			_parameter: placeSlot(handle, 'type_predicate', 'parameter', start, '_parameter', _parameter),
 			_type: placeSlot(handle, 'type_predicate', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8183,7 +7958,6 @@ function objectTypePredicate$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8248,8 +8022,7 @@ function _buildTypePredicateAnnotation(value: Admit<T.TypePredicate>): T.TypePre
 				'_type_predicate',
 				_type_predicate
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8277,7 +8050,6 @@ function objectTypePredicateAnnotation$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8311,8 +8083,7 @@ export function buildTypeQueryMemberExpression(
 			_object: placeSlot(handle, 'type_query_member_expression', 'object', start, '_object', _object),
 			_operator,
 			_property: placeSlot(handle, 'type_query_member_expression', 'property', start, '_property', _property),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8348,7 +8119,6 @@ function objectTypeQueryMemberExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8382,8 +8152,7 @@ export function buildTypeQuerySubscriptExpression(
 			_object: placeSlot(handle, 'type_query_subscript_expression', 'object', start, '_object', _object),
 			_optional_chain,
 			_index: placeSlot(handle, 'type_query_subscript_expression', 'index', start, '_index', _index),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8419,7 +8188,6 @@ function objectTypeQuerySubscriptExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8463,8 +8231,7 @@ export function buildTypeQueryInstantiationExpression(
 				'_type_arguments',
 				_type_arguments
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8503,7 +8270,6 @@ function objectTypeQueryInstantiationExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8541,8 +8307,7 @@ export function buildTypeQuery(
 		{
 			$type: TSKindId.TypeQuery as const,
 			_expression: placeSlot(handle, 'type_query', 'expression', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8566,7 +8331,6 @@ function objectTypeQuery$view(data: NodeData, handle: EngineHandle | undefined, 
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8590,8 +8354,7 @@ export function buildIndexTypeQuery(
 		{
 			$type: TSKindId.IndexTypeQuery as const,
 			_type: placeSlot(handle, 'index_type_query', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8615,7 +8378,6 @@ function objectIndexTypeQuery$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8642,8 +8404,7 @@ export function buildLookupType(config: T.LookupType.Config): T.LookupType.Bound
 			$type: TSKindId.LookupType as const,
 			_object_type: placeSlot(handle, 'lookup_type', 'objectType', start, '_object_type', _object_type),
 			_index_type: placeSlot(handle, 'lookup_type', 'indexType', start, '_index_type', _index_type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8671,7 +8432,6 @@ function objectLookupType$view(data: NodeData, handle: EngineHandle | undefined,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8711,8 +8471,7 @@ export function buildLiteralType(
 		{
 			$type: TSKindId.LiteralType as const,
 			_content: placeSlot(handle, 'literal_type', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8736,7 +8495,6 @@ function objectLiteralType$view(data: NodeData, handle: EngineHandle | undefined
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8758,8 +8516,7 @@ export function buildParenthesizedType(value: Admit<T.Type>): T.ParenthesizedTyp
 		{
 			$type: TSKindId.ParenthesizedType as const,
 			_type: placeSlot(handle, 'parenthesized_type', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8787,7 +8544,6 @@ function objectParenthesizedType$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8849,8 +8605,7 @@ function _buildTypeArguments(value: Admit<T.Types>): T.TypeArguments.Bound {
 		{
 			$type: TSKindId.TypeArguments as const,
 			_types: placeSlot(handle, 'type_arguments', 'types', start, '_types', _types),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -8914,7 +8669,6 @@ function objectTypeArguments$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -8948,8 +8702,7 @@ export function buildObjectType(
 			_opening,
 			_members: placeSlot(handle, 'object_type', 'members', start, '_members', _members),
 			_closing,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -8982,7 +8735,6 @@ function objectObjectType$view(data: NodeData, handle: EngineHandle | undefined,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9026,8 +8778,7 @@ export function buildCallSignature(config: Partial<T.CallSignature.Config> = {})
 			),
 			_parameters: placeSlot(handle, 'call_signature', 'parameters', start, '_parameters', _parameters),
 			_return_type: placeSlot(handle, 'call_signature', 'returnType', start, '_return_type', _return_type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -9061,7 +8812,6 @@ function objectCallSignature$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9097,8 +8847,7 @@ export function buildPropertySignature(config: T.PropertySignature.Config): T.Pr
 			_name: placeSlot(handle, 'property_signature', 'name', start, '_name', _name),
 			_optional,
 			_type: placeSlot(handle, 'property_signature', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -9151,7 +8900,6 @@ function objectPropertySignature$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9224,8 +8972,7 @@ function _buildTypeParameters(value: Admit<T.TypeParametersElements>): T.TypePar
 		{
 			$type: TSKindId.TypeParameters as const,
 			_elements: placeSlot(handle, 'type_parameters', 'elements', start, '_elements', _elements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -9298,7 +9045,6 @@ function objectTypeParameters$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9333,8 +9079,7 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 			_name: placeSlot(handle, 'type_parameter', 'name', start, '_name', _name),
 			_constraint: placeSlot(handle, 'type_parameter', 'constraint', start, '_constraint', _constraint),
 			_default: placeSlot(handle, 'type_parameter', 'default', start, '_default', _default),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -9371,7 +9116,6 @@ function objectTypeParameter$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9399,8 +9143,7 @@ export function buildDefaultType(value: Admit<T.Type>): T.DefaultType.Bound {
 		{
 			$type: TSKindId.DefaultType as const,
 			_type: placeSlot(handle, 'default_type', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -9424,7 +9167,6 @@ function objectDefaultType$view(data: NodeData, handle: EngineHandle | undefined
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9448,8 +9190,7 @@ export function buildConstraint(value: Admit<T.Type>, options?: T.Constraint.Opt
 			$type: TSKindId.Constraint as const,
 			_operator,
 			_type: placeSlot(handle, 'constraint', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -9477,7 +9218,6 @@ function objectConstraint$view(data: NodeData, handle: EngineHandle | undefined,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9523,8 +9263,7 @@ export function buildConstructSignature(config: Partial<T.ConstructSignature.Con
 			),
 			_parameters: placeSlot(handle, 'construct_signature', 'parameters', start, '_parameters', _parameters),
 			_type: placeSlot(handle, 'construct_signature', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -9569,7 +9308,6 @@ function objectConstructSignature$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9609,8 +9347,7 @@ export function buildIndexSignature(config: T.IndexSignature.Config): T.IndexSig
 			_name: placeSlot(handle, 'index_signature', 'name', start, '_name', _name),
 			_index_type: placeSlot(handle, 'index_signature', 'indexType', start, '_index_type', _index_type),
 			_type: placeSlot(handle, 'index_signature', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -9647,7 +9384,6 @@ function objectIndexSignature$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9675,8 +9411,7 @@ export function buildArrayType(value: Admit<T.PrimaryType>): T.ArrayType.Bound {
 		{
 			$type: TSKindId.ArrayType as const,
 			_element: placeSlot(handle, 'array_type', 'element', start, '_element', _element),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -9700,7 +9435,6 @@ function objectArrayType$view(data: NodeData, handle: EngineHandle | undefined, 
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9780,8 +9514,7 @@ function _buildTupleType(value?: Admit<T.TupleTypeMembers>): T.TupleType.Bound {
 				'_tuple_type_members',
 				_tuple_type_members
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -9845,7 +9578,6 @@ function objectTupleType$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9874,8 +9606,7 @@ export function buildReadonlyType(value: Admit<T.PrimaryType | T.ReadonlyType | 
 		{
 			$type: TSKindId.ReadonlyType as const,
 			_type: placeSlot(handle, 'readonly_type', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -9899,7 +9630,6 @@ function objectReadonlyType$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -9944,8 +9674,7 @@ export function buildFunctionType(config: T.FunctionType.Config): T.FunctionType
 			),
 			_parameters: placeSlot(handle, 'function_type', 'parameters', start, '_parameters', _parameters),
 			_return_type: placeSlot(handle, 'function_type', 'returnType', start, '_return_type', _return_type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -9979,7 +9708,6 @@ function objectFunctionType$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -10042,8 +9770,7 @@ function _buildExportSpecifiers(
 			$type: TSKindId.ExportSpecifiers as const,
 			_item: placeSlot(handle, 'export_specifiers', 'items', start, '_item', _item),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -10118,7 +9845,6 @@ function objectExportSpecifiers$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -10172,8 +9898,7 @@ function _buildImportSpecifiers(
 			$type: TSKindId.ImportSpecifiers as const,
 			_item: placeSlot(handle, 'import_specifiers', 'items', start, '_item', _item),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -10238,7 +9963,6 @@ function objectImportSpecifiers$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -10294,8 +10018,7 @@ function _buildFormalParametersElements(
 			$type: TSKindId.FormalParametersElements as const,
 			_item: placeSlot(handle, 'formal_parameters_elements', 'items', start, '_item', _item),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -10360,7 +10083,6 @@ function objectFormalParametersElements$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -10386,8 +10108,7 @@ export function buildEnumBodyElementName(
 		{
 			$type: TSKindId.EnumBodyElementName as const,
 			_name: placeSlot(handle, 'enum_body_element_name', 'name', start, '_name', _name),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -10415,7 +10136,6 @@ function objectEnumBodyElementName$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -10467,8 +10187,7 @@ function _buildEnumBodyElements(
 			$type: TSKindId.EnumBodyElements as const,
 			_item: placeSlot(handle, 'enum_body_elements', 'items', start, '_item', _item),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -10533,7 +10252,6 @@ function objectEnumBodyElements$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -10587,8 +10305,7 @@ function _buildTypes(
 			$type: TSKindId.Types as const,
 			_item: placeSlot(handle, 'types', 'items', start, '_item', _item),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -10653,7 +10370,6 @@ function objectTypes$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -10707,8 +10423,7 @@ function _buildTypeParametersElements(
 			$type: TSKindId.TypeParametersElements as const,
 			_item: placeSlot(handle, 'type_parameters_elements', 'items', start, '_item', _item),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -10784,7 +10499,6 @@ function objectTypeParametersElements$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -10852,8 +10566,7 @@ function _buildTupleTypeMembers(
 			$type: TSKindId.TupleTypeMembers as const,
 			_item: placeSlot(handle, 'tuple_type_members', 'items', start, '_item', _item),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -10918,7 +10631,6 @@ function objectTupleTypeMembers$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -10942,8 +10654,7 @@ export function buildImportClauseGroup(value: Admit<T.NamespaceImport | T.NamedI
 		{
 			$type: TSKindId.ImportClauseGroup as const,
 			_content: placeSlot(handle, 'import_clause_group', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -10971,7 +10682,6 @@ function objectImportClauseGroup$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -10998,8 +10708,7 @@ export function buildCatchClauseGroup(config: T.CatchClauseGroup.Config): T.Catc
 			$type: TSKindId.CatchClauseGroup as const,
 			_parameter: placeSlot(handle, 'catch_clause_group', 'parameter', start, '_parameter', _parameter),
 			_type: placeSlot(handle, 'catch_clause_group', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -11032,7 +10741,6 @@ function objectCatchClauseGroup$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -11057,8 +10765,7 @@ export function buildGetAccessorSignature(
 		{
 			$type: TSKindId.GetAccessorSignature as const,
 			_type: placeSlot(handle, '_get_accessor_signature', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -11086,7 +10793,6 @@ function objectGetAccessorSignature$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -11148,8 +10854,7 @@ function _buildImportAttributeElements(
 			$type: TSKindId.ImportAttributeElements as const,
 			_item: placeSlot(handle, 'import_attribute_elements', 'items', start, '_item', _item),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -11214,7 +10919,6 @@ function objectImportAttributeElements$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -11271,8 +10975,7 @@ function _buildImportTypeAttributes(
 			$type: TSKindId.ImportTypeAttributes as const,
 			_elements: placeSlot(handle, 'import_type_attributes', 'elements', start, '_elements', _elements),
 			_trailing_comma,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -11340,7 +11043,6 @@ function objectImportTypeAttributes$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -11385,8 +11087,7 @@ export function buildImportType(config: T.ImportType.Config): T.ImportType.Bound
 			_attributes: placeSlot(handle, 'import_type', 'attributes', start, '_attributes', _attributes),
 			_qualifier: placeSlot(handle, 'import_type', 'qualifier', start, '_qualifier', _qualifier),
 			_type_arguments: placeSlot(handle, 'import_type', 'typeArguments', start, '_type_arguments', _type_arguments),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -11423,7 +11124,6 @@ function objectImportType$view(data: NodeData, handle: EngineHandle | undefined,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -11462,8 +11162,7 @@ export function buildMappedTypeTypeParameter(
 			$type: TSKindId.MappedTypeTypeParameter as const,
 			_name: placeSlot(handle, 'mapped_type_type_parameter', 'name', start, '_name', _name),
 			_bounds: placeSlot(handle, 'mapped_type_type_parameter', 'bounds', start, '_bounds', _bounds),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -11495,7 +11194,6 @@ function objectMappedTypeTypeParameter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -11516,7 +11214,7 @@ export function buildMappedTypeReadonlyToken(
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectMappedTypeReadonlyToken$view(
-		{ $type: TSKindId.MappedTypeReadonlyToken as const, _sign, $_layout: undefined, [SOURCE]: Source.Factory },
+		{ $type: TSKindId.MappedTypeReadonlyToken as const, _sign, $_layout: undefined },
 		handle,
 		start
 	) as unknown as T.MappedTypeReadonlyToken.Bound;
@@ -11543,7 +11241,6 @@ function objectMappedTypeReadonlyToken$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -11564,7 +11261,7 @@ export function buildMappedTypeQuestionToken(
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectMappedTypeQuestionToken$view(
-		{ $type: TSKindId.MappedTypeQuestionToken as const, _sign, $_layout: undefined, [SOURCE]: Source.Factory },
+		{ $type: TSKindId.MappedTypeQuestionToken as const, _sign, $_layout: undefined },
 		handle,
 		start
 	) as unknown as T.MappedTypeQuestionToken.Bound;
@@ -11591,7 +11288,6 @@ function objectMappedTypeQuestionToken$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -11640,8 +11336,7 @@ export function buildMappedType(config: T.MappedType.Config, options?: T.MappedT
 			_type: placeSlot(handle, 'mapped_type', 'type', start, '_type', _type),
 			_terminator,
 			_members: placeSlot(handle, 'mapped_type', 'members', start, '_members', _members),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -11691,7 +11386,6 @@ function objectMappedType$view(data: NodeData, handle: EngineHandle | undefined,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -11722,8 +11416,7 @@ export function buildForBinding(value: Admit<T.Identifier | T.ObjectPattern | T.
 		{
 			$type: TSKindId.ForBinding as const,
 			_name: placeSlot(handle, 'for_binding', 'name', start, '_name', _name),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -11747,7 +11440,6 @@ function objectForBinding$view(data: NodeData, handle: EngineHandle | undefined,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -11872,8 +11564,7 @@ function _buildObjectTypeContent(
 			_item: placeSlot(handle, 'object_type_content', 'items', start, '_item', _item),
 			_separator,
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -11888,7 +11579,7 @@ function objectObjectTypeContent$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
 }
 function objectObjectTypeContent$separator(this: Held): unknown {
-	return listSeparatorOf(this) ?? (this[INPUT][TREE] == null ? TSKindId.Semi : undefined);
+	return listSeparatorOf(this, TSKindId.Semi);
 }
 function objectObjectTypeContent$view(
 	data: NodeData,
@@ -11942,7 +11633,6 @@ function objectObjectTypeContent$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -11965,8 +11655,7 @@ export function buildCommentLine(input: string, affix: boolean = true): T.Commen
 		{
 			$type: TSKindId.CommentLine as const,
 			_content: placeSlot(handle, 'comment_line', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -11990,7 +11679,6 @@ function objectCommentLine$view(data: NodeData, handle: EngineHandle | undefined
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12011,8 +11699,7 @@ export function buildCommentBlock(input: string, affix: boolean = true): T.Comme
 		{
 			$type: TSKindId.CommentBlock as const,
 			_content: placeSlot(handle, 'comment_block', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12038,7 +11725,6 @@ function objectCommentBlock$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12060,8 +11746,7 @@ export function buildLiteralTypeNegativeNumber(value: Admit<T.Number>): T.Litera
 		{
 			$type: TSKindId.LiteralTypeNegativeNumber as const,
 			_value: placeSlot(handle, 'literal_type_negative_number', 'value', start, '_value', _value),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12089,7 +11774,6 @@ function objectLiteralTypeNegativeNumber$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12116,8 +11800,7 @@ export function buildNumberHex(
 			$type: TSKindId.NumberHex as const,
 			_radix_prefix: placeSlot(handle, 'number_hex', 'radixPrefix', start, '_radix_prefix', _radix_prefix),
 			_content: placeSlot(handle, 'number_hex', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12146,7 +11829,6 @@ function objectNumberHex$view(data: NodeData, handle: EngineHandle | undefined, 
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12204,8 +11886,7 @@ export function buildNumberFloatPoint(
 			_marker: placeSlot(handle, 'number_float_point', 'marker', start, '_marker', _marker),
 			_exponent_sign: placeSlot(handle, 'number_float_point', 'exponentSign', start, '_exponent_sign', _exponent_sign),
 			_exponent: placeSlot(handle, 'number_float_point', 'exponent', start, '_exponent', _exponent),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12251,7 +11932,6 @@ function objectNumberFloatPoint$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12312,8 +11992,7 @@ export function buildNumberFloatLeadingPoint(
 				_exponent_sign
 			),
 			_exponent: placeSlot(handle, 'number_float_leading_point', 'exponent', start, '_exponent', _exponent),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12355,7 +12034,6 @@ function objectNumberFloatLeadingPoint$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12412,8 +12090,7 @@ export function buildNumberFloatScientific(
 				_exponent_sign
 			),
 			_exponent: placeSlot(handle, 'number_float_scientific', 'exponent', start, '_exponent', _exponent),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12454,7 +12131,6 @@ function objectNumberFloatScientific$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12487,8 +12163,7 @@ export function buildNumberLegacyOctal(
 		{
 			$type: TSKindId.NumberLegacyOctal as const,
 			_content: placeSlot(handle, 'number_legacy_octal', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12517,7 +12192,6 @@ function objectNumberLegacyOctal$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12553,8 +12227,7 @@ export function buildNumberBinary(
 			$type: TSKindId.NumberBinary as const,
 			_radix_prefix: placeSlot(handle, 'number_binary', 'radixPrefix', start, '_radix_prefix', _radix_prefix),
 			_content: placeSlot(handle, 'number_binary', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12583,7 +12256,6 @@ function objectNumberBinary$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12610,8 +12282,7 @@ export function buildNumberOctal(
 			$type: TSKindId.NumberOctal as const,
 			_radix_prefix: placeSlot(handle, 'number_octal', 'radixPrefix', start, '_radix_prefix', _radix_prefix),
 			_content: placeSlot(handle, 'number_octal', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12640,7 +12311,6 @@ function objectNumberOctal$view(data: NodeData, handle: EngineHandle | undefined
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12664,8 +12334,7 @@ export function buildNumberBigintHex(input: string | number | bigint, affix: boo
 		{
 			$type: TSKindId.NumberBigintHex as const,
 			_content: placeSlot(handle, 'number_bigint_hex', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12694,7 +12363,6 @@ function objectNumberBigintHex$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12721,8 +12389,7 @@ export function buildNumberBigintBinary(
 		{
 			$type: TSKindId.NumberBigintBinary as const,
 			_content: placeSlot(handle, 'number_bigint_binary', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12751,7 +12418,6 @@ function objectNumberBigintBinary$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12778,8 +12444,7 @@ export function buildNumberBigintOctal(
 		{
 			$type: TSKindId.NumberBigintOctal as const,
 			_content: placeSlot(handle, 'number_bigint_octal', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12808,7 +12473,6 @@ function objectNumberBigintOctal$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12835,8 +12499,7 @@ export function buildNumberBigintDecimal(
 		{
 			$type: TSKindId.NumberBigintDecimal as const,
 			_content: placeSlot(handle, 'number_bigint_decimal', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12865,7 +12528,6 @@ function objectNumberBigintDecimal$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12892,8 +12554,7 @@ export function buildBinaryExpressionIn(config: T.BinaryExpressionIn.Config): T.
 			$type: TSKindId.BinaryExpressionIn as const,
 			_left: placeSlot(handle, 'binary_expression_in', 'left', start, '_left', _left),
 			_right: placeSlot(handle, 'binary_expression_in', 'right', start, '_right', _right),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12925,7 +12586,6 @@ function objectBinaryExpressionIn$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -12959,8 +12619,7 @@ export function buildBinaryExpressionDefault(
 			_left: placeSlot(handle, 'binary_expression_default', 'left', start, '_left', _left),
 			_operator,
 			_right: placeSlot(handle, 'binary_expression_default', 'right', start, '_right', _right),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -12996,7 +12655,6 @@ function objectBinaryExpressionDefault$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13046,8 +12704,7 @@ export function buildClassBodyMemberMethod(
 				_method_definition
 			),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13086,7 +12743,6 @@ function objectClassBodyMemberMethod$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13125,8 +12781,7 @@ export function buildClassBodyMemberMethodSig(
 				_method_signature
 			),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13158,7 +12813,6 @@ function objectClassBodyMemberMethodSig$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13184,8 +12838,7 @@ export function buildClassBodyMemberDeclaration(
 			$type: TSKindId.ClassBodyMemberDeclaration as const,
 			_member: placeSlot(handle, 'class_body_member_declaration', 'member', start, '_member', _member),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13217,7 +12870,6 @@ function objectClassBodyMemberDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13290,8 +12942,7 @@ function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.Ambi
 		{
 			$type: TSKindId.AmbientDeclarationGlobal as const,
 			_body: placeSlot(handle, 'ambient_declaration_global', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13319,7 +12970,6 @@ function objectAmbientDeclarationGlobal$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13353,8 +13003,7 @@ export function buildImportStatementClause(config: T.ImportStatementClause.Confi
 				_import_clause
 			),
 			_source: placeSlot(handle, 'import_statement_clause', 'source', start, '_source', _source),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13389,7 +13038,6 @@ function objectImportStatementClause$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13411,8 +13059,7 @@ export function buildYieldExpressionDelegate(value: Admit<T.Expression>): T.Yiel
 		{
 			$type: TSKindId.YieldExpressionDelegate as const,
 			_expression: placeSlot(handle, 'yield_expression_delegate', 'expression', start, '_expression', _expression),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13440,7 +13087,6 @@ function objectYieldExpressionDelegate$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13466,8 +13112,7 @@ export function buildImportSpecifierName(config: T.ImportSpecifierName.Config): 
 			$type: TSKindId.ImportSpecifierName as const,
 			_type_only,
 			_name: placeSlot(handle, 'import_specifier_name', 'name', start, '_name', _name),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13499,7 +13144,6 @@ function objectImportSpecifierName$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13531,8 +13175,7 @@ export function buildImportSpecifierRenamed(config: T.ImportSpecifierRenamed.Con
 			_type_only,
 			_export: placeSlot(handle, 'import_specifier_renamed', 'export', start, '_export', _export),
 			_name: placeSlot(handle, 'import_specifier_renamed', 'name', start, '_name', _name),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13568,7 +13211,6 @@ function objectImportSpecifierRenamed$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13595,8 +13237,7 @@ export function buildExportStatementAssignment(
 			$type: TSKindId.ExportStatementAssignment as const,
 			_value: placeSlot(handle, 'export_statement_assignment', 'value', start, '_value', _value),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13628,7 +13269,6 @@ function objectExportStatementAssignment$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13655,8 +13295,7 @@ export function buildExportStatementNamespaceExport(
 			$type: TSKindId.ExportStatementNamespaceExport as const,
 			_name: placeSlot(handle, 'export_statement_namespace_export', 'name', start, '_name', _name),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13688,7 +13327,6 @@ function objectExportStatementNamespaceExport$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13733,8 +13371,7 @@ export function buildCallExpressionCall(config: T.CallExpressionCall.Config): T.
 				_type_arguments
 			),
 			_arguments: placeSlot(handle, 'call_expression_call', 'arguments', start, '_arguments', _arguments),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13774,7 +13411,6 @@ function objectCallExpressionCall$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13812,8 +13448,7 @@ export function buildCallExpressionTemplateCall(
 			$type: TSKindId.CallExpressionTemplateCall as const,
 			_callee: placeSlot(handle, 'call_expression_template_call', 'callee', start, '_callee', _callee),
 			_arguments: placeSlot(handle, 'call_expression_template_call', 'arguments', start, '_arguments', _arguments),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13848,7 +13483,6 @@ function objectCallExpressionTemplateCall$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13893,8 +13527,7 @@ export function buildCallExpressionMember(config: T.CallExpressionMember.Config)
 				_type_arguments
 			),
 			_arguments: placeSlot(handle, 'call_expression_member', 'arguments', start, '_arguments', _arguments),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13934,7 +13567,6 @@ function objectCallExpressionMember$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -13966,8 +13598,7 @@ export function buildStringDouble(...args: unknown[]): T.StringDouble.Bound {
 		{
 			$type: TSKindId.StringDouble as const,
 			_elements: placeSlot(handle, 'string_double', 'elements', start, '_elements', _elements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -13991,7 +13622,6 @@ function objectStringDouble$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14018,8 +13648,7 @@ export function buildStringSingle(...args: unknown[]): T.StringSingle.Bound {
 		{
 			$type: TSKindId.StringSingle as const,
 			_elements: placeSlot(handle, 'string_single', 'elements', start, '_elements', _elements),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14043,7 +13672,6 @@ function objectStringSingle$view(data: NodeData, handle: EngineHandle | undefine
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14069,8 +13697,7 @@ export function buildUpdateExpressionPostfix(
 			$type: TSKindId.UpdateExpressionPostfix as const,
 			_argument: placeSlot(handle, 'update_expression_postfix', 'argument', start, '_argument', _argument),
 			_operator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14102,7 +13729,6 @@ function objectUpdateExpressionPostfix$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14126,8 +13752,7 @@ export function buildUpdateExpressionPrefix(config: T.UpdateExpressionPrefix.Con
 			$type: TSKindId.UpdateExpressionPrefix as const,
 			_operator,
 			_argument: placeSlot(handle, 'update_expression_prefix', 'argument', start, '_argument', _argument),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14159,7 +13784,6 @@ function objectUpdateExpressionPrefix$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14181,8 +13805,7 @@ export function buildArrowFunctionParameter(value: Admit<T.Identifier>): T.Arrow
 		{
 			$type: TSKindId.ArrowFunctionParameter as const,
 			_parameter: placeSlot(handle, 'arrow_function_parameter', 'parameter', start, '_parameter', _parameter),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14210,7 +13833,6 @@ function objectArrowFunctionParameter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14260,8 +13882,7 @@ export function buildClassHeritageExtendsClause(
 				'_implements_clause',
 				_implements_clause
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14307,7 +13928,6 @@ function objectClassHeritageExtendsClause$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14347,8 +13967,7 @@ export function buildImportClauseDefaultImport(
 				'_import_clause_group',
 				_import_clause_group
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14387,7 +14006,6 @@ function objectImportClauseDefaultImport$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14416,8 +14034,7 @@ export function buildExportStatementDefaultFrom(
 			_type_only,
 			_content: placeSlot(handle, 'export_statement_default_from', 'content', start, '_content', _content),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14453,7 +14070,6 @@ function objectExportStatementDefaultFrom$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14492,8 +14108,7 @@ export function buildExportStatementDefaultDeclaration(
 				_attributes
 			),
 			_content: placeSlot(handle, 'export_statement_default_declaration', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14532,7 +14147,6 @@ function objectExportStatementDefaultDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14554,8 +14168,7 @@ export function buildExportStatementDefaultFromAll(value: Admit<T.String>): T.Ex
 		{
 			$type: TSKindId.ExportStatementDefaultFromAll as const,
 			_source: placeSlot(handle, 'export_statement_default_from_all', 'source', start, '_source', _source),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14583,7 +14196,6 @@ function objectExportStatementDefaultFromAll$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14622,8 +14234,7 @@ export function buildExportStatementDefaultFromNamespace(
 				_namespace_export
 			),
 			_source: placeSlot(handle, 'export_statement_default_from_namespace', 'source', start, '_source', _source),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14655,7 +14266,6 @@ function objectExportStatementDefaultFromNamespace$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14698,8 +14308,7 @@ export function buildExportStatementDefaultFromNamed(
 				_export_clause
 			),
 			_source: placeSlot(handle, 'export_statement_default_from_named', 'source', start, '_source', _source),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14738,7 +14347,6 @@ function objectExportStatementDefaultFromNamed$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14797,8 +14405,7 @@ export function buildExportStatementDefaultDeclarationDefault(
 				'_content',
 				_content
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14826,7 +14433,6 @@ function objectExportStatementDefaultDeclarationDefault$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14853,8 +14459,7 @@ export function buildExportStatementDefaultDeclarationDefaultValue(
 			$type: TSKindId.ExportStatementDefaultDeclarationDefaultValue as const,
 			_value: placeSlot(handle, 'export_statement_default_declaration_default_value', 'value', start, '_value', _value),
 			_automatic_semicolon,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14886,7 +14491,6 @@ function objectExportStatementDefaultDeclarationDefaultValue$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14921,8 +14525,7 @@ export function buildVariableDeclaratorPlain(
 			_name: placeSlot(handle, 'variable_declarator_plain', 'name', start, '_name', _name),
 			_type: placeSlot(handle, 'variable_declarator_plain', 'type', start, '_type', _type),
 			_value: placeSlot(handle, 'variable_declarator_plain', 'value', start, '_value', _value),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -14959,7 +14562,6 @@ function objectVariableDeclaratorPlain$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -14992,8 +14594,7 @@ export function buildVariableDeclaratorDefinite(
 			$type: TSKindId.VariableDeclaratorDefinite as const,
 			_name: placeSlot(handle, 'variable_declarator_definite', 'name', start, '_name', _name),
 			_type: placeSlot(handle, 'variable_declarator_definite', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -15026,7 +14627,6 @@ function objectVariableDeclaratorDefinite$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -15092,8 +14692,7 @@ function _buildForDeclarationFunctionScoped(value: Admit<T.ForBinding>): T.ForDe
 				'_declarators',
 				_declarators
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -15128,7 +14727,6 @@ function objectForDeclarationFunctionScoped$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -15166,8 +14764,7 @@ export function buildForDeclarationBlockScoped(
 				_declarators
 			),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -15206,7 +14803,6 @@ function objectForDeclarationBlockScoped$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -15235,8 +14831,7 @@ export function buildForDeclarationDisposable(
 			_async,
 			_declarators: placeSlot(handle, 'for_declaration_disposable', 'declarators', start, '_declarators', _declarators),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -15275,7 +14870,6 @@ function objectForDeclarationDisposable$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -15310,8 +14904,7 @@ export function buildForInitializerBlockScoped(
 				'_declarators',
 				_declarators
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -15343,7 +14936,6 @@ function objectForInitializerBlockScoped$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -15377,8 +14969,7 @@ export function buildForInitializerFunctionScoped(...args: unknown[]): T.ForInit
 				'_declarators',
 				_declarators
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -15406,7 +14997,6 @@ function objectForInitializerFunctionScoped$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -15432,8 +15022,7 @@ export function buildForInitializerDisposable(
 			$type: TSKindId.ForInitializerDisposable as const,
 			_async,
 			_declarators: placeSlot(handle, 'for_initializer_disposable', 'declarators', start, '_declarators', _declarators),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -15465,7 +15054,6 @@ function objectForInitializerDisposable$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -15533,8 +15121,7 @@ function _buildSetterParameters(
 			$type: TSKindId.SetterParameters as const,
 			_parameter: placeSlot(handle, 'setter_parameters', 'parameter', start, '_parameter', _parameter),
 			_trailing_comma,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -15566,7 +15153,6 @@ function objectSetterParameters$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -15602,8 +15188,7 @@ export function buildSetterParameter(config: T.SetterParameter.Config): T.Setter
 			_readonly,
 			_pattern: placeSlot(handle, 'setter_parameter', 'pattern', start, '_pattern', _pattern),
 			_type: placeSlot(handle, 'setter_parameter', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -15655,7 +15240,6 @@ function objectSetterParameter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -15738,8 +15322,7 @@ export function buildMethodDefinitionPlain(config: T.MethodDefinitionPlain.Confi
 			_parameters: placeSlot(handle, 'method_definition_plain', 'parameters', start, '_parameters', _parameters),
 			_return_type: placeSlot(handle, 'method_definition_plain', 'returnType', start, '_return_type', _return_type),
 			_body: placeSlot(handle, 'method_definition_plain', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -15819,7 +15402,6 @@ function objectMethodDefinitionPlain$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -15868,8 +15450,7 @@ export function buildMethodDefinitionGetter(config: T.MethodDefinitionGetter.Con
 			_name: placeSlot(handle, 'method_definition_getter', 'name', start, '_name', _name),
 			_type: placeSlot(handle, 'method_definition_getter', 'type', start, '_type', _type),
 			_body: placeSlot(handle, 'method_definition_getter', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -15917,7 +15498,6 @@ function objectMethodDefinitionGetter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -15961,8 +15541,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 			_name: placeSlot(handle, 'method_definition_setter', 'name', start, '_name', _name),
 			_parameter: placeSlot(handle, 'method_definition_setter', 'parameter', start, '_parameter', _parameter),
 			_body: placeSlot(handle, 'method_definition_setter', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -16013,7 +15592,6 @@ function objectMethodDefinitionSetter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -16081,8 +15659,7 @@ export function buildMethodSignaturePlain(config: T.MethodSignaturePlain.Config)
 			),
 			_parameters: placeSlot(handle, 'method_signature_plain', 'parameters', start, '_parameters', _parameters),
 			_return_type: placeSlot(handle, 'method_signature_plain', 'returnType', start, '_return_type', _return_type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -16158,7 +15735,6 @@ function objectMethodSignaturePlain$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -16201,8 +15777,7 @@ export function buildMethodSignatureGetter(config: T.MethodSignatureGetter.Confi
 			_override,
 			_name: placeSlot(handle, 'method_signature_getter', 'name', start, '_name', _name),
 			_type: placeSlot(handle, 'method_signature_getter', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -16246,7 +15821,6 @@ function objectMethodSignatureGetter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -16286,8 +15860,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 			_override,
 			_name: placeSlot(handle, 'method_signature_setter', 'name', start, '_name', _name),
 			_parameter: placeSlot(handle, 'method_signature_setter', 'parameter', start, '_parameter', _parameter),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -16334,7 +15907,6 @@ function objectMethodSignatureSetter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -16373,8 +15945,7 @@ export function buildImportAliasEntityName(
 			_name: placeSlot(handle, 'import_alias_entity_name', 'name', start, '_name', _name),
 			_path: placeSlot(handle, 'import_alias_entity_name', 'path', start, '_path', _path),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -16410,7 +15981,6 @@ function objectImportAliasEntityName$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -16447,8 +16017,7 @@ export function buildImportAliasExternalModuleReference(
 			_name: placeSlot(handle, 'import_alias_external_module_reference', 'name', start, '_name', _name),
 			_module: placeSlot(handle, 'import_alias_external_module_reference', 'module', start, '_module', _module),
 			_terminator,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -16488,7 +16057,6 @@ function objectImportAliasExternalModuleReference$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -16569,8 +16137,7 @@ export function buildAbstractMethodSignaturePlain(
 				'_return_type',
 				_return_type
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -16636,7 +16203,6 @@ function objectAbstractMethodSignaturePlain$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -16677,8 +16243,7 @@ export function buildAbstractMethodSignatureGetter(
 			_override,
 			_name: placeSlot(handle, 'abstract_method_signature_getter', 'name', start, '_name', _name),
 			_type: placeSlot(handle, 'abstract_method_signature_getter', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -16718,7 +16283,6 @@ function objectAbstractMethodSignatureGetter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -16758,8 +16322,7 @@ export function buildAbstractMethodSignatureSetter(
 			_override,
 			_name: placeSlot(handle, 'abstract_method_signature_setter', 'name', start, '_name', _name),
 			_parameter: placeSlot(handle, 'abstract_method_signature_setter', 'parameter', start, '_parameter', _parameter),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -16802,7 +16365,6 @@ function objectAbstractMethodSignatureSetter$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -16864,8 +16426,7 @@ export function buildPublicFieldDefinitionPlain(
 			_operator,
 			_type: placeSlot(handle, 'public_field_definition_plain', 'type', start, '_type', _type),
 			_value: placeSlot(handle, 'public_field_definition_plain', 'value', start, '_value', _value),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -16937,7 +16498,6 @@ function objectPublicFieldDefinitionPlain$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -16999,8 +16559,7 @@ export function buildPublicFieldDefinitionAccessor(
 			_name: placeSlot(handle, 'public_field_definition_accessor', 'name', start, '_name', _name),
 			_type: placeSlot(handle, 'public_field_definition_accessor', 'type', start, '_type', _type),
 			_value: placeSlot(handle, 'public_field_definition_accessor', 'value', start, '_value', _value),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -17066,7 +16625,6 @@ function objectPublicFieldDefinitionAccessor$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -17120,8 +16678,7 @@ export function buildPublicFieldDefinitionAccessorDefinite(
 			_override,
 			_name: placeSlot(handle, 'public_field_definition_accessor_definite', 'name', start, '_name', _name),
 			_type: placeSlot(handle, 'public_field_definition_accessor_definite', 'type', start, '_type', _type),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -17175,7 +16732,6 @@ function objectPublicFieldDefinitionAccessorDefinite$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -17244,8 +16800,7 @@ function _buildObjectProperties(
 			$type: TSKindId.ObjectProperties as const,
 			_item: placeSlot(handle, 'object_properties', 'items', start, '_item', _item),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -17310,7 +16865,6 @@ function objectObjectProperties$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -17374,8 +16928,7 @@ function _buildObjectPatternProperties(
 			$type: TSKindId.ObjectPatternProperties as const,
 			_item: placeSlot(handle, 'object_pattern_properties', 'items', start, '_item', _item),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -17440,7 +16993,6 @@ function objectObjectPatternProperties$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -17515,8 +17067,7 @@ export function buildConstructorDeclaration(
 			_accessibility_modifier,
 			_parameters: placeSlot(handle, 'constructor_declaration', 'parameters', start, '_parameters', _parameters),
 			_body: placeSlot(handle, 'constructor_declaration', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -17555,7 +17106,6 @@ function objectConstructorDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -17599,8 +17149,7 @@ export function buildReceiverParameterDeclaration(
 			_readonly,
 			_type: placeSlot(handle, 'receiver_parameter_declaration', 'type', start, '_type', _type),
 			_value: placeSlot(handle, 'receiver_parameter_declaration', 'value', start, '_value', _value),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -17656,7 +17205,6 @@ function objectReceiverParameterDeclaration$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -17707,8 +17255,7 @@ export function buildFormalParametersElementsReceiver(
 				'_formal_parameters_elements_receiver_group',
 				_formal_parameters_elements_receiver_group
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -17740,7 +17287,6 @@ function objectFormalParametersElementsReceiver$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -17827,8 +17373,7 @@ function _buildFormalParametersElementsReceiverGroup(
 				'_elements',
 				_elements
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -17898,7 +17443,6 @@ function objectFormalParametersElementsReceiverGroup$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -17942,8 +17486,7 @@ export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): 
 			$type: TSKindId.QualifiedIdentifier as const,
 			_qualifier: placeSlot(handle, 'qualified_identifier', 'qualifier', start, '_qualifier', _qualifier),
 			_name: placeSlot(handle, 'qualified_identifier', 'name', start, '_name', _name),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -17975,7 +17518,6 @@ function objectQualifiedIdentifier$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -18014,8 +17556,7 @@ export function buildInterfaceBody(
 			_opening,
 			_members: placeSlot(handle, 'interface_body', 'members', start, '_members', _members),
 			_closing,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -18048,7 +17589,6 @@ function objectInterfaceBody$view(data: NodeData, handle: EngineHandle | undefin
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -18110,8 +17650,7 @@ function _buildOrTypeExpression(
 			$type: TSKindId.OrTypeExpression as const,
 			_types: placeSlot(handle, 'or_type_expression', 'types', start, '_types', _types),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -18176,7 +17715,6 @@ function objectOrTypeExpression$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -18232,8 +17770,7 @@ function _buildAndTypeExpression(
 			$type: TSKindId.AndTypeExpression as const,
 			_types: placeSlot(handle, 'and_type_expression', 'types', start, '_types', _types),
 			_delimiter,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start,
@@ -18298,7 +17835,6 @@ function objectAndTypeExpression$view(
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose

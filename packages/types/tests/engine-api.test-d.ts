@@ -13,7 +13,7 @@ import type {
 	TriviaSetter,
 	Types
 } from '../src/index.ts';
-import type { HoldsSource, HoldsTree } from '../src/node-surface.ts';
+import type { NodeMarker, HoldsTree } from '../src/node-surface.ts';
 import type { IsExactly } from '../src/type-utils.ts';
 
 interface FakeNode {
@@ -22,7 +22,7 @@ interface FakeNode {
 interface EmptyFake extends FakeNode {
 	readonly empty: true;
 }
-interface ParsedFake extends FakeNode, HoldsSource, HoldsTree {
+interface ParsedFake extends FakeNode, NodeMarker, HoldsTree {
 	readonly parsed: true;
 }
 interface EmptyParsedFake extends ParsedFake {

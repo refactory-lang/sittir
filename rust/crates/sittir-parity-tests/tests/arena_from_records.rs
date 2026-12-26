@@ -82,11 +82,10 @@ fn nth_of_kind<G: EngineGrammar>(tree: &ParsedTree<G>, edited: &str) -> NodeInde
         .unwrap_or_else(|| panic!("a {edited}"))
 }
 
-/// A read node's layout made a rebuilt one's: its sides are the node's it
-/// was read from, and it no longer stands there.
+/// A read node's layout made a rebuilt one's: it no longer stands where it
+/// was read.
 fn rebuilt_layout<T>(layout: &mut Option<Box<sittir_core::layout::NodeLayout<T>>>) {
-    let layout = layout.as_mut().expect("a read node names itself");
-    layout.sides = layout.at.take();
+    layout.as_mut().expect("a read node names itself").at = None;
 }
 
 fn rust() -> Case<sittir_rust::RustGrammar, sittir_rust::render::AnyNode> {
@@ -369,9 +368,6 @@ fn a_built_node_s_written_gap_members_render_from_its_record_as_natively() {
         layout.as_mut().expect("a read node names itself").trivia = trivia;
         let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
         let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
-        let AnyNode::BinaryExpression(BinaryExpressionNode { layout, .. }) = &mut node else { panic!("a binary expression") };
-        let layout = layout.as_mut().expect("a read node names itself");
-        layout.sides = layout.sides.take().map(|sides| over.named(sides));
         (over.render(&node, &options), native)
     };
     let written = sittir_core::trivia::NodeTrivia { leading: Some(entries(&[TriviaNode::Blankline, TriviaNode::Space, TriviaNode::Space, TriviaNode::Newline])), trailing: Some(entries(&[TriviaNode::Space])), ..Default::default() };
@@ -387,16 +383,14 @@ fn a_built_node_s_written_gap_members_render_from_its_record_as_natively() {
 #[test]
 fn a_built_node_s_written_sides_units_and_slots_render_from_its_record_as_natively() {
     use sittir_rust::render::AnyNode;
-    type Edit = fn(&mut NodeLayout<sittir_rust::render::node::TriviaNode>, &ParsedTree<sittir_rust::RustGrammar>);
+    type Edit = fn(&mut NodeLayout<sittir_rust::render::node::TriviaNode>);
     let written = |layout: &mut NodeLayout<_>| layout.trivia = Some(sittir_core::trivia::NodeTrivia { leading: Some(line_comment("// node")), ..Default::default() });
     let cases: [(&str, Edit, &str); 3] = [
-        ("binary_expression:0", |layout, _| layout.units.push(UnitSides { slot: "_operator".into(), item: sittir_core::types::ItemIndex(0), trivia: sittir_core::trivia::NodeTrivia { leading: Some(line_comment("// unit")), ..Default::default() } }), "// unit"),
-        ("closure_parameters:0", |layout, _| assert!(layout.slots.is_empty(), "a read stores no slot layout: the options decide its gaps"), "|p: A, q: B|"),
+        ("binary_expression:0", |layout| layout.units.push(UnitSides { slot: "_operator".into(), item: sittir_core::types::ItemIndex(0), trivia: sittir_core::trivia::NodeTrivia { leading: Some(line_comment("// unit")), ..Default::default() } }), "// unit"),
+        ("closure_parameters:0", |layout| assert!(layout.slots.is_empty(), "a read stores no slot layout: the options decide its gaps"), "|p: A, q: B|"),
         (
             "closure_parameters:0",
-            |layout, tree| {
-                let source = sittir_core::render::SourceTable::slot_layouts(&tree.seating(), layout.sides.as_ref().expect("rebuilt from its read").into());
-                assert!(source.is_empty(), "a read stores no slot layout: the options decide its gaps");
+            |layout| {
                 let (space, tight) = (sittir_rust::render::kind_ids::_SPACE, sittir_rust::render::kind_ids::_TIGHT);
                 layout.slots = vec![sittir_core::layout::SlotLayout { slot: "_parameters".into(), before: Some(space), after: Some(tight), ..Default::default() }];
             },
@@ -411,12 +405,9 @@ fn a_built_node_s_written_sides_units_and_slots_render_from_its_record_as_native
         rebuilt_layout(layout);
         let layout = layout.as_mut().expect("a read node names itself");
         written(layout);
-        edit(layout, &tree);
+        edit(layout);
         let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
         let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
-        let (AnyNode::BinaryExpression(sittir_rust::render::node::BinaryExpressionNode { layout, .. }) | AnyNode::ClosureParameters(sittir_rust::render::node::ClosureParametersNode { layout, .. })) = &mut node else { panic!("a node of {kind}") };
-        let layout = layout.as_mut().expect("a read node names itself");
-        layout.sides = layout.sides.take().map(|sides| over.named(sides));
         let record = over.render(&node, &options);
         assert_eq!(record, native, "{kind}");
         assert!(record.contains("// node") && record.contains(expected), "{kind}: {record:?}");
@@ -441,9 +432,6 @@ fn a_built_empty_node_s_inner_side_is_kept_as_its_record_s_inner_row() {
     layout.as_mut().expect("a read node names itself").trivia = Some(sittir_core::trivia::NodeTrivia { inner: Some(line_comment("// inside")), ..Default::default() });
     let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
     let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
-    let AnyNode::Block(BlockNode { layout, .. }) = &mut node else { panic!("a block") };
-    let layout = layout.as_mut().expect("a read node names itself");
-    layout.sides = layout.sides.take().map(|sides| over.named(sides));
     let at = {
         let mut link = |coord: &sittir_core::slot::NodeCoordinate| over.records.get(&coord.index).map(|&at| Linked::Record(at)).ok_or(sittir_core::arena::ArenaError::Unwritable("a child with no record"));
         let store = over.engine.written().clone();

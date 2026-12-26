@@ -1,6 +1,6 @@
 import type { AnyUntypedNode, ErrorNode, ErrorRegion, GrammarTriviaEntry, TriviaItem, TriviaSetter } from './core-types.ts';
 import type { IndentOption } from './options.ts';
-import type { Admit, HoldsSource, HoldsTree, Snapshot } from './node-surface.ts';
+import type { Admit, HoldsTree, NodeMarker, Snapshot } from './node-surface.ts';
 import type { DraftBuilders, DraftCallback } from './draft-surface.ts';
 import type { IsExactly } from './type-utils.ts';
 import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotModifiers, QuerySlots } from './query.ts';
@@ -469,7 +469,7 @@ type ExactEmptyForm<Entries, N> = Entries extends { readonly node: infer Node; r
 		: never
 	: never;
 
-type Representation<N> = N extends HoldsTree ? 'parsed' : N extends HoldsSource ? 'bound' : 'plain';
+type Representation<N> = N extends HoldsTree ? 'parsed' : N extends NodeMarker ? 'bound' : 'plain';
 
 type NarrowedEmptyForm<Entries, N> = Entries extends { readonly node: infer Node; readonly empty: infer Empty }
 	? [Representation<Node>] extends [Representation<N>]

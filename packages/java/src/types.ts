@@ -21,7 +21,7 @@ import type {
 	HoldsTrivia,
 	WithEdits,
 	HoldsTree,
-	HoldsSource,
+	NodeMarker,
 	SavesFile,
 	TriviaSetter,
 	GrammarInnerTrivia,
@@ -16773,12 +16773,11 @@ export type LooseArgsFor<K extends keyof NamespaceMap> = NamespaceMap[K]['LooseA
 // <TypeName>.Config / .Bound / .Parsed / .Loose alongside using <TypeName> as a type.
 export namespace Program {
 	export type Config = ConfigFor<TSKindId.Program>;
-	export interface Bound extends BoundOf<T.Program, BoundByKindId>, NodeMethodsOf, HoldsSource, SavesFile {
+	export interface Bound extends BoundOf<T.Program, BoundByKindId>, NodeMethodsOf, NodeMarker, SavesFile {
 		readonly $type: T.Program['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.Program, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree, SavesFile {
+	export interface Parsed extends ParsedOf<T.Program, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree, SavesFile {
 		readonly $type: T.Program['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -16822,12 +16821,12 @@ export namespace OctalIntegerLiteral {
 			content: number | bigint;
 		}
 	>;
-	export interface Bound extends BoundOf<T.OctalIntegerLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.OctalIntegerLiteral, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.OctalIntegerLiteral['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.OctalIntegerLiteral, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.OctalIntegerLiteral, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.OctalIntegerLiteral['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -16861,12 +16860,12 @@ export namespace BinaryIntegerLiteral {
 			content: number | bigint;
 		}
 	>;
-	export interface Bound extends BoundOf<T.BinaryIntegerLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.BinaryIntegerLiteral, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.BinaryIntegerLiteral['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.BinaryIntegerLiteral, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.BinaryIntegerLiteral, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.BinaryIntegerLiteral['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -16895,11 +16894,11 @@ export namespace BinaryIntegerLiteral {
 
 export namespace CharacterLiteral {
 	export type Config = ConfigFor<TSKindId.CharacterLiteral>;
-	export interface Bound extends BoundOf<T.CharacterLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CharacterLiteral, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CharacterLiteral['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.CharacterLiteral, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.CharacterLiteral, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CharacterLiteral['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -16914,12 +16913,12 @@ export namespace CharacterLiteral {
 
 export namespace StringInterpolation {
 	export type Config = ConfigFor<TSKindId.StringInterpolation>;
-	export interface Bound extends BoundOf<T.StringInterpolation, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.StringInterpolation, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.StringInterpolation['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.StringInterpolation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.StringInterpolation, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.StringInterpolation['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -16934,12 +16933,12 @@ export namespace StringInterpolation {
 
 export namespace MultilineStringLiteralArm1 {
 	export type Config = ConfigFor<TSKindId.MultilineStringLiteralArm1>;
-	export interface Bound extends BoundOf<T.MultilineStringLiteralArm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.MultilineStringLiteralArm1, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.MultilineStringLiteralArm1['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.MultilineStringLiteralArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.MultilineStringLiteralArm1, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.MultilineStringLiteralArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -16954,12 +16953,11 @@ export namespace MultilineStringLiteralArm1 {
 
 export namespace EscapeSequenceText {
 	export type Config = ConfigFor<TSKindId.EscapeSequenceText>;
-	export interface Bound extends BoundOf<T.EscapeSequenceText, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EscapeSequenceText, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EscapeSequenceText['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.EscapeSequenceText, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.EscapeSequenceText, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EscapeSequenceText['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -16974,11 +16972,11 @@ export namespace EscapeSequenceText {
 
 export namespace CastExpression {
 	export type Config = ConfigFor<TSKindId.CastExpression>;
-	export interface Bound extends BoundOf<T.CastExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CastExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CastExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.CastExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.CastExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CastExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -16996,12 +16994,12 @@ export namespace CastExpression {
 
 export namespace AssignmentExpression {
 	export type Config = ConfigFor<TSKindId.AssignmentExpression>;
-	export interface Bound extends BoundOf<T.AssignmentExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.AssignmentExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.AssignmentExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.AssignmentExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.AssignmentExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.AssignmentExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17016,11 +17014,11 @@ export namespace AssignmentExpression {
 
 export namespace BinaryExpression {
 	export type Config = ConfigFor<TSKindId.BinaryExpression>;
-	export interface Bound extends BoundOf<T.BinaryExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.BinaryExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.BinaryExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.BinaryExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.BinaryExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.BinaryExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17035,12 +17033,12 @@ export namespace BinaryExpression {
 
 export namespace InstanceofExpression {
 	export type Config = ConfigFor<TSKindId.InstanceofExpression>;
-	export interface Bound extends BoundOf<T.InstanceofExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.InstanceofExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.InstanceofExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.InstanceofExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.InstanceofExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.InstanceofExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17055,11 +17053,11 @@ export namespace InstanceofExpression {
 
 export namespace LambdaExpression {
 	export type Config = ConfigFor<TSKindId.LambdaExpression>;
-	export interface Bound extends BoundOf<T.LambdaExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.LambdaExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.LambdaExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.LambdaExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.LambdaExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.LambdaExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17074,12 +17072,11 @@ export namespace LambdaExpression {
 
 export namespace InferredParameters {
 	export type Config = ConfigFor<TSKindId.InferredParameters>;
-	export interface Bound extends BoundOf<T.InferredParameters, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.InferredParameters, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.InferredParameters['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.InferredParameters, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.InferredParameters, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.InferredParameters['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17119,11 +17116,11 @@ export namespace InferredParameters {
 
 export namespace TernaryExpression {
 	export type Config = ConfigFor<TSKindId.TernaryExpression>;
-	export interface Bound extends BoundOf<T.TernaryExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TernaryExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TernaryExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.TernaryExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.TernaryExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TernaryExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17138,11 +17135,11 @@ export namespace TernaryExpression {
 
 export namespace UnaryExpression {
 	export type Config = ConfigFor<TSKindId.UnaryExpression>;
-	export interface Bound extends BoundOf<T.UnaryExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.UnaryExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.UnaryExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.UnaryExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.UnaryExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.UnaryExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17157,12 +17154,12 @@ export namespace UnaryExpression {
 
 export namespace ArrayCreationExpression {
 	export type Config = ConfigFor<TSKindId.ArrayCreationExpression>;
-	export interface Bound extends BoundOf<T.ArrayCreationExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ArrayCreationExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ArrayCreationExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ArrayCreationExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ArrayCreationExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ArrayCreationExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17177,11 +17174,11 @@ export namespace ArrayCreationExpression {
 
 export namespace DimensionsExpr {
 	export type Config = ConfigFor<TSKindId.DimensionsExpr>;
-	export interface Bound extends BoundOf<T.DimensionsExpr, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.DimensionsExpr, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.DimensionsExpr['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.DimensionsExpr, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.DimensionsExpr, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.DimensionsExpr['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17196,12 +17193,12 @@ export namespace DimensionsExpr {
 
 export namespace ParenthesizedExpression {
 	export type Config = ConfigFor<TSKindId.ParenthesizedExpression>;
-	export interface Bound extends BoundOf<T.ParenthesizedExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ParenthesizedExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ParenthesizedExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ParenthesizedExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ParenthesizedExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ParenthesizedExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17216,11 +17213,11 @@ export namespace ParenthesizedExpression {
 
 export namespace ClassLiteral {
 	export type Config = ConfigFor<TSKindId.ClassLiteral>;
-	export interface Bound extends BoundOf<T.ClassLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ClassLiteral, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ClassLiteral['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ClassLiteral, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ClassLiteral, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ClassLiteral['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17235,12 +17232,12 @@ export namespace ClassLiteral {
 
 export namespace ObjectCreationExpression {
 	export type Config = ConfigFor<TSKindId.ObjectCreationExpression>;
-	export interface Bound extends BoundOf<T.ObjectCreationExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ObjectCreationExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ObjectCreationExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ObjectCreationExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ObjectCreationExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ObjectCreationExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17256,12 +17253,12 @@ export namespace ObjectCreationExpression {
 export namespace UnqualifiedObjectCreationExpression {
 	export type Config = ConfigFor<TSKindId.UnqualifiedObjectCreationExpression>;
 	export interface Bound
-		extends BoundOf<T.UnqualifiedObjectCreationExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		extends BoundOf<T.UnqualifiedObjectCreationExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.UnqualifiedObjectCreationExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.UnqualifiedObjectCreationExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.UnqualifiedObjectCreationExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.UnqualifiedObjectCreationExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17276,11 +17273,11 @@ export namespace UnqualifiedObjectCreationExpression {
 
 export namespace FieldAccess {
 	export type Config = ConfigFor<TSKindId.FieldAccess>;
-	export interface Bound extends BoundOf<T.FieldAccess, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.FieldAccess, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.FieldAccess['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.FieldAccess, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.FieldAccess, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.FieldAccess['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17295,12 +17292,11 @@ export namespace FieldAccess {
 
 export namespace TemplateExpression {
 	export type Config = ConfigFor<TSKindId.TemplateExpression>;
-	export interface Bound extends BoundOf<T.TemplateExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TemplateExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TemplateExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.TemplateExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.TemplateExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TemplateExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17315,11 +17311,11 @@ export namespace TemplateExpression {
 
 export namespace ArrayAccess {
 	export type Config = ConfigFor<TSKindId.ArrayAccess>;
-	export interface Bound extends BoundOf<T.ArrayAccess, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ArrayAccess, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ArrayAccess['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ArrayAccess, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ArrayAccess, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ArrayAccess['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17334,11 +17330,11 @@ export namespace ArrayAccess {
 
 export namespace MethodInvocation {
 	export type Config = ConfigFor<TSKindId.MethodInvocation>;
-	export interface Bound extends BoundOf<T.MethodInvocation, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.MethodInvocation, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.MethodInvocation['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.MethodInvocation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.MethodInvocation, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.MethodInvocation['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17353,11 +17349,11 @@ export namespace MethodInvocation {
 
 export namespace ArgumentList {
 	export type Config = ConfigFor<TSKindId.ArgumentList>;
-	export interface Bound extends BoundOf<T.ArgumentList, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ArgumentList, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ArgumentList['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ArgumentList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ArgumentList, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ArgumentList['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17394,11 +17390,11 @@ export namespace ArgumentList {
 
 export namespace MethodReference {
 	export type Config = ConfigFor<TSKindId.MethodReference>;
-	export interface Bound extends BoundOf<T.MethodReference, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.MethodReference, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.MethodReference['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.MethodReference, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.MethodReference, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.MethodReference['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17413,11 +17409,11 @@ export namespace MethodReference {
 
 export namespace TypeArguments {
 	export type Config = ConfigFor<TSKindId.TypeArguments>;
-	export interface Bound extends BoundOf<T.TypeArguments, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TypeArguments, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TypeArguments['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.TypeArguments, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.TypeArguments, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TypeArguments['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17456,11 +17452,11 @@ export namespace TypeArguments {
 
 export namespace Wildcard {
 	export type Config = ConfigFor<TSKindId.Wildcard>;
-	export interface Bound extends BoundOf<T.Wildcard, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Wildcard, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Wildcard['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Wildcard, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Wildcard, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Wildcard['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17475,11 +17471,11 @@ export namespace Wildcard {
 
 export namespace WildcardBounds {
 	export type Config = ConfigFor<TSKindId.WildcardBounds>;
-	export interface Bound extends BoundOf<T.WildcardBounds, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.WildcardBounds, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.WildcardBounds['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.WildcardBounds, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.WildcardBounds, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.WildcardBounds['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17494,11 +17490,11 @@ export namespace WildcardBounds {
 
 export namespace Dimensions {
 	export type Config = ConfigFor<TSKindId.Dimensions>;
-	export interface Bound extends BoundOf<T.Dimensions, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Dimensions, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Dimensions['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Dimensions, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Dimensions, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Dimensions['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17537,11 +17533,11 @@ export namespace Dimensions {
 
 export namespace SwitchExpression {
 	export type Config = ConfigFor<TSKindId.SwitchExpression>;
-	export interface Bound extends BoundOf<T.SwitchExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.SwitchExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.SwitchExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.SwitchExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.SwitchExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.SwitchExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17556,11 +17552,11 @@ export namespace SwitchExpression {
 
 export namespace SwitchBlock {
 	export type Config = ConfigFor<TSKindId.SwitchBlock>;
-	export interface Bound extends BoundOf<T.SwitchBlock, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.SwitchBlock, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.SwitchBlock['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.SwitchBlock, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.SwitchBlock, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.SwitchBlock['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17599,12 +17595,12 @@ export namespace SwitchBlock {
 
 export namespace SwitchBlockStatementGroup {
 	export type Config = ConfigFor<TSKindId.SwitchBlockStatementGroup>;
-	export interface Bound extends BoundOf<T.SwitchBlockStatementGroup, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.SwitchBlockStatementGroup, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.SwitchBlockStatementGroup['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.SwitchBlockStatementGroup, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.SwitchBlockStatementGroup, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.SwitchBlockStatementGroup['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17626,11 +17622,11 @@ export namespace SwitchBlockStatementGroup {
 
 export namespace SwitchRule {
 	export type Config = ConfigFor<TSKindId.SwitchRule>;
-	export interface Bound extends BoundOf<T.SwitchRule, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.SwitchRule, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.SwitchRule['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.SwitchRule, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.SwitchRule, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.SwitchRule['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17645,11 +17641,11 @@ export namespace SwitchRule {
 
 export namespace SwitchLabel {
 	export type Config = ConfigFor<TSKindId.SwitchLabel>;
-	export interface Bound extends BoundOf<T.SwitchLabel, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.SwitchLabel, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.SwitchLabel['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.SwitchLabel, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.SwitchLabel, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.SwitchLabel['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17664,11 +17660,11 @@ export namespace SwitchLabel {
 
 export namespace Pattern {
 	export type Config = ConfigFor<TSKindId.Pattern>;
-	export interface Bound extends BoundOf<T.Pattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Pattern, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Pattern['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Pattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Pattern, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Pattern['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17683,11 +17679,11 @@ export namespace Pattern {
 
 export namespace TypePattern {
 	export type Config = ConfigFor<TSKindId.TypePattern>;
-	export interface Bound extends BoundOf<T.TypePattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TypePattern, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TypePattern['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.TypePattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.TypePattern, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TypePattern['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17702,11 +17698,11 @@ export namespace TypePattern {
 
 export namespace RecordPattern {
 	export type Config = ConfigFor<TSKindId.RecordPattern>;
-	export interface Bound extends BoundOf<T.RecordPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.RecordPattern, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.RecordPattern['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.RecordPattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.RecordPattern, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.RecordPattern['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17721,11 +17717,11 @@ export namespace RecordPattern {
 
 export namespace RecordPatternBody {
 	export type Config = ConfigFor<TSKindId.RecordPatternBody>;
-	export interface Bound extends BoundOf<T.RecordPatternBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.RecordPatternBody, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.RecordPatternBody['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.RecordPatternBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.RecordPatternBody, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.RecordPatternBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17764,12 +17760,12 @@ export namespace RecordPatternBody {
 
 export namespace RecordPatternComponent {
 	export type Config = ConfigFor<TSKindId.RecordPatternComponent>;
-	export interface Bound extends BoundOf<T.RecordPatternComponent, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.RecordPatternComponent, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.RecordPatternComponent['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.RecordPatternComponent, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.RecordPatternComponent, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.RecordPatternComponent['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17784,11 +17780,11 @@ export namespace RecordPatternComponent {
 
 export namespace Guard {
 	export type Config = ConfigFor<TSKindId.Guard>;
-	export interface Bound extends BoundOf<T.Guard, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Guard, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Guard['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Guard, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Guard, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Guard['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17803,11 +17799,11 @@ export namespace Guard {
 
 export namespace Block {
 	export type Config = ConfigFor<TSKindId.Block>;
-	export interface Bound extends BoundOf<T.Block, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Block, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Block['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Block, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Block, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Block['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17844,12 +17840,12 @@ export namespace Block {
 
 export namespace ExpressionStatement {
 	export type Config = ConfigFor<TSKindId.ExpressionStatement>;
-	export interface Bound extends BoundOf<T.ExpressionStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ExpressionStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ExpressionStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ExpressionStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ExpressionStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ExpressionStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17864,11 +17860,11 @@ export namespace ExpressionStatement {
 
 export namespace LabeledStatement {
 	export type Config = ConfigFor<TSKindId.LabeledStatement>;
-	export interface Bound extends BoundOf<T.LabeledStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.LabeledStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.LabeledStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.LabeledStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.LabeledStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.LabeledStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17883,11 +17879,11 @@ export namespace LabeledStatement {
 
 export namespace AssertStatement {
 	export type Config = ConfigFor<TSKindId.AssertStatement>;
-	export interface Bound extends BoundOf<T.AssertStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.AssertStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.AssertStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.AssertStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.AssertStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.AssertStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17902,11 +17898,11 @@ export namespace AssertStatement {
 
 export namespace DoStatement {
 	export type Config = ConfigFor<TSKindId.DoStatement>;
-	export interface Bound extends BoundOf<T.DoStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.DoStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.DoStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.DoStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.DoStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.DoStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17921,11 +17917,11 @@ export namespace DoStatement {
 
 export namespace BreakStatement {
 	export type Config = ConfigFor<TSKindId.BreakStatement>;
-	export interface Bound extends BoundOf<T.BreakStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.BreakStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.BreakStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.BreakStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.BreakStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.BreakStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17940,11 +17936,11 @@ export namespace BreakStatement {
 
 export namespace ContinueStatement {
 	export type Config = ConfigFor<TSKindId.ContinueStatement>;
-	export interface Bound extends BoundOf<T.ContinueStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ContinueStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ContinueStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ContinueStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ContinueStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ContinueStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17959,11 +17955,11 @@ export namespace ContinueStatement {
 
 export namespace ReturnStatement {
 	export type Config = ConfigFor<TSKindId.ReturnStatement>;
-	export interface Bound extends BoundOf<T.ReturnStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ReturnStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ReturnStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ReturnStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ReturnStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ReturnStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17978,11 +17974,11 @@ export namespace ReturnStatement {
 
 export namespace YieldStatement {
 	export type Config = ConfigFor<TSKindId.YieldStatement>;
-	export interface Bound extends BoundOf<T.YieldStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.YieldStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.YieldStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.YieldStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.YieldStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.YieldStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -17997,12 +17993,12 @@ export namespace YieldStatement {
 
 export namespace SynchronizedStatement {
 	export type Config = ConfigFor<TSKindId.SynchronizedStatement>;
-	export interface Bound extends BoundOf<T.SynchronizedStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.SynchronizedStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.SynchronizedStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.SynchronizedStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.SynchronizedStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.SynchronizedStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18017,11 +18013,11 @@ export namespace SynchronizedStatement {
 
 export namespace ThrowStatement {
 	export type Config = ConfigFor<TSKindId.ThrowStatement>;
-	export interface Bound extends BoundOf<T.ThrowStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ThrowStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ThrowStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ThrowStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ThrowStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ThrowStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18036,11 +18032,11 @@ export namespace ThrowStatement {
 
 export namespace CatchClause {
 	export type Config = ConfigFor<TSKindId.CatchClause>;
-	export interface Bound extends BoundOf<T.CatchClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CatchClause, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CatchClause['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.CatchClause, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.CatchClause, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CatchClause['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18055,12 +18051,12 @@ export namespace CatchClause {
 
 export namespace CatchFormalParameter {
 	export type Config = ConfigFor<TSKindId.CatchFormalParameter>;
-	export interface Bound extends BoundOf<T.CatchFormalParameter, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CatchFormalParameter, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CatchFormalParameter['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.CatchFormalParameter, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.CatchFormalParameter, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CatchFormalParameter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18075,11 +18071,11 @@ export namespace CatchFormalParameter {
 
 export namespace CatchType {
 	export type Config = ConfigFor<TSKindId.CatchType>;
-	export interface Bound extends BoundOf<T.CatchType, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CatchType, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CatchType['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.CatchType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.CatchType, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CatchType['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18129,11 +18125,11 @@ export namespace CatchType {
 
 export namespace FinallyClause {
 	export type Config = ConfigFor<TSKindId.FinallyClause>;
-	export interface Bound extends BoundOf<T.FinallyClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.FinallyClause, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.FinallyClause['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.FinallyClause, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.FinallyClause, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.FinallyClause['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18148,12 +18144,12 @@ export namespace FinallyClause {
 
 export namespace TryWithResourcesStatement {
 	export type Config = ConfigFor<TSKindId.TryWithResourcesStatement>;
-	export interface Bound extends BoundOf<T.TryWithResourcesStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TryWithResourcesStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TryWithResourcesStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.TryWithResourcesStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.TryWithResourcesStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TryWithResourcesStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18168,12 +18164,12 @@ export namespace TryWithResourcesStatement {
 
 export namespace ResourceSpecification {
 	export type Config = ConfigFor<TSKindId.ResourceSpecification>;
-	export interface Bound extends BoundOf<T.ResourceSpecification, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ResourceSpecification, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ResourceSpecification['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ResourceSpecification, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ResourceSpecification, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ResourceSpecification['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18188,11 +18184,11 @@ export namespace ResourceSpecification {
 
 export namespace Resource {
 	export type Config = ConfigFor<TSKindId.Resource>;
-	export interface Bound extends BoundOf<T.Resource, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Resource, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Resource['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Resource, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Resource, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Resource['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18207,11 +18203,11 @@ export namespace Resource {
 
 export namespace IfStatement {
 	export type Config = ConfigFor<TSKindId.IfStatement>;
-	export interface Bound extends BoundOf<T.IfStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.IfStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.IfStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.IfStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.IfStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.IfStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18226,11 +18222,11 @@ export namespace IfStatement {
 
 export namespace WhileStatement {
 	export type Config = ConfigFor<TSKindId.WhileStatement>;
-	export interface Bound extends BoundOf<T.WhileStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.WhileStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.WhileStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.WhileStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.WhileStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.WhileStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18245,11 +18241,11 @@ export namespace WhileStatement {
 
 export namespace ForStatement {
 	export type Config = ConfigFor<TSKindId.ForStatement>;
-	export interface Bound extends BoundOf<T.ForStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ForStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ForStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ForStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ForStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ForStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18264,12 +18260,12 @@ export namespace ForStatement {
 
 export namespace EnhancedForStatement {
 	export type Config = ConfigFor<TSKindId.EnhancedForStatement>;
-	export interface Bound extends BoundOf<T.EnhancedForStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EnhancedForStatement, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EnhancedForStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.EnhancedForStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.EnhancedForStatement, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EnhancedForStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18284,11 +18280,11 @@ export namespace EnhancedForStatement {
 
 export namespace MarkerAnnotation {
 	export type Config = ConfigFor<TSKindId.MarkerAnnotation>;
-	export interface Bound extends BoundOf<T.MarkerAnnotation, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.MarkerAnnotation, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.MarkerAnnotation['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.MarkerAnnotation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.MarkerAnnotation, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.MarkerAnnotation['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18303,11 +18299,11 @@ export namespace MarkerAnnotation {
 
 export namespace Annotation {
 	export type Config = ConfigFor<TSKindId.Annotation>;
-	export interface Bound extends BoundOf<T.Annotation, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Annotation, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Annotation['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Annotation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Annotation, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Annotation['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18322,12 +18318,12 @@ export namespace Annotation {
 
 export namespace AnnotationArgumentList {
 	export type Config = ConfigFor<TSKindId.AnnotationArgumentList>;
-	export interface Bound extends BoundOf<T.AnnotationArgumentList, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.AnnotationArgumentList, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.AnnotationArgumentList['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.AnnotationArgumentList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.AnnotationArgumentList, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.AnnotationArgumentList['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18378,11 +18374,11 @@ export namespace AnnotationArgumentList {
 
 export namespace ElementValuePair {
 	export type Config = ConfigFor<TSKindId.ElementValuePair>;
-	export interface Bound extends BoundOf<T.ElementValuePair, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ElementValuePair, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ElementValuePair['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ElementValuePair, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ElementValuePair, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ElementValuePair['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18397,12 +18393,12 @@ export namespace ElementValuePair {
 
 export namespace ElementValueArrayInitializer {
 	export type Config = ConfigFor<TSKindId.ElementValueArrayInitializer>;
-	export interface Bound extends BoundOf<T.ElementValueArrayInitializer, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ElementValueArrayInitializer, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ElementValueArrayInitializer['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ElementValueArrayInitializer, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ElementValueArrayInitializer, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ElementValueArrayInitializer['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18417,11 +18413,11 @@ export namespace ElementValueArrayInitializer {
 
 export namespace ModuleDeclaration {
 	export type Config = ConfigFor<TSKindId.ModuleDeclaration>;
-	export interface Bound extends BoundOf<T.ModuleDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ModuleDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ModuleDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ModuleDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ModuleDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ModuleDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18436,11 +18432,11 @@ export namespace ModuleDeclaration {
 
 export namespace ModuleBody {
 	export type Config = ConfigFor<TSKindId.ModuleBody>;
-	export interface Bound extends BoundOf<T.ModuleBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ModuleBody, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ModuleBody['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ModuleBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ModuleBody, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ModuleBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18477,12 +18473,12 @@ export namespace ModuleBody {
 
 export namespace RequiresModuleDirective {
 	export type Config = ConfigFor<TSKindId.RequiresModuleDirective>;
-	export interface Bound extends BoundOf<T.RequiresModuleDirective, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.RequiresModuleDirective, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.RequiresModuleDirective['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.RequiresModuleDirective, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.RequiresModuleDirective, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.RequiresModuleDirective['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18497,12 +18493,12 @@ export namespace RequiresModuleDirective {
 
 export namespace ExportsModuleDirective {
 	export type Config = ConfigFor<TSKindId.ExportsModuleDirective>;
-	export interface Bound extends BoundOf<T.ExportsModuleDirective, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ExportsModuleDirective, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ExportsModuleDirective['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ExportsModuleDirective, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ExportsModuleDirective, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ExportsModuleDirective['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18517,12 +18513,12 @@ export namespace ExportsModuleDirective {
 
 export namespace OpensModuleDirective {
 	export type Config = ConfigFor<TSKindId.OpensModuleDirective>;
-	export interface Bound extends BoundOf<T.OpensModuleDirective, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.OpensModuleDirective, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.OpensModuleDirective['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.OpensModuleDirective, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.OpensModuleDirective, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.OpensModuleDirective['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18537,12 +18533,12 @@ export namespace OpensModuleDirective {
 
 export namespace UsesModuleDirective {
 	export type Config = ConfigFor<TSKindId.UsesModuleDirective>;
-	export interface Bound extends BoundOf<T.UsesModuleDirective, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.UsesModuleDirective, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.UsesModuleDirective['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.UsesModuleDirective, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.UsesModuleDirective, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.UsesModuleDirective['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18557,12 +18553,12 @@ export namespace UsesModuleDirective {
 
 export namespace ProvidesModuleDirective {
 	export type Config = ConfigFor<TSKindId.ProvidesModuleDirective>;
-	export interface Bound extends BoundOf<T.ProvidesModuleDirective, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ProvidesModuleDirective, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ProvidesModuleDirective['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ProvidesModuleDirective, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ProvidesModuleDirective, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ProvidesModuleDirective['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18584,12 +18580,11 @@ export namespace ProvidesModuleDirective {
 
 export namespace PackageDeclaration {
 	export type Config = ConfigFor<TSKindId.PackageDeclaration>;
-	export interface Bound extends BoundOf<T.PackageDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.PackageDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.PackageDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.PackageDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.PackageDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.PackageDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18604,11 +18599,11 @@ export namespace PackageDeclaration {
 
 export namespace ImportDeclaration {
 	export type Config = ConfigFor<TSKindId.ImportDeclaration>;
-	export interface Bound extends BoundOf<T.ImportDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ImportDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ImportDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ImportDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ImportDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ImportDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18623,11 +18618,11 @@ export namespace ImportDeclaration {
 
 export namespace Asterisk {
 	export type Config = ConfigFor<TSKindId.Asterisk>;
-	export interface Bound extends BoundOf<T.Asterisk, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Asterisk, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Asterisk['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Asterisk, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Asterisk, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Asterisk['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18642,11 +18637,11 @@ export namespace Asterisk {
 
 export namespace EnumDeclaration {
 	export type Config = ConfigFor<TSKindId.EnumDeclaration>;
-	export interface Bound extends BoundOf<T.EnumDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EnumDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EnumDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.EnumDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.EnumDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EnumDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18661,11 +18656,11 @@ export namespace EnumDeclaration {
 
 export namespace EnumBody {
 	export type Config = ConfigFor<TSKindId.EnumBody>;
-	export interface Bound extends BoundOf<T.EnumBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EnumBody, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EnumBody['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.EnumBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.EnumBody, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EnumBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18692,12 +18687,12 @@ export namespace EnumBody {
 
 export namespace EnumBodyDeclarations {
 	export type Config = ConfigFor<TSKindId.EnumBodyDeclarations>;
-	export interface Bound extends BoundOf<T.EnumBodyDeclarations, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EnumBodyDeclarations, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EnumBodyDeclarations['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.EnumBodyDeclarations, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.EnumBodyDeclarations, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EnumBodyDeclarations['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18794,11 +18789,11 @@ export namespace EnumBodyDeclarations {
 
 export namespace EnumConstant {
 	export type Config = ConfigFor<TSKindId.EnumConstant>;
-	export interface Bound extends BoundOf<T.EnumConstant, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EnumConstant, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EnumConstant['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.EnumConstant, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.EnumConstant, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EnumConstant['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18813,11 +18808,11 @@ export namespace EnumConstant {
 
 export namespace ClassDeclaration {
 	export type Config = ConfigFor<TSKindId.ClassDeclaration>;
-	export interface Bound extends BoundOf<T.ClassDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ClassDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ClassDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ClassDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ClassDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ClassDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18832,11 +18827,11 @@ export namespace ClassDeclaration {
 
 export namespace Modifiers {
 	export type Config = ConfigFor<TSKindId.Modifiers>;
-	export interface Bound extends BoundOf<T.Modifiers, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Modifiers, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Modifiers['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Modifiers, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Modifiers, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Modifiers['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18960,11 +18955,11 @@ export namespace Modifiers {
 
 export namespace TypeParameters {
 	export type Config = ConfigFor<TSKindId.TypeParameters>;
-	export interface Bound extends BoundOf<T.TypeParameters, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TypeParameters, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TypeParameters['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.TypeParameters, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.TypeParameters, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TypeParameters['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -18996,11 +18991,11 @@ export namespace TypeParameters {
 
 export namespace TypeParameter {
 	export type Config = ConfigFor<TSKindId.TypeParameter>;
-	export interface Bound extends BoundOf<T.TypeParameter, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TypeParameter, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TypeParameter['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.TypeParameter, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.TypeParameter, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TypeParameter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19015,11 +19010,11 @@ export namespace TypeParameter {
 
 export namespace TypeBound {
 	export type Config = ConfigFor<TSKindId.TypeBound>;
-	export interface Bound extends BoundOf<T.TypeBound, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TypeBound, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TypeBound['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.TypeBound, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.TypeBound, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TypeBound['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19053,11 +19048,11 @@ export namespace TypeBound {
 
 export namespace Superclass {
 	export type Config = ConfigFor<TSKindId.Superclass>;
-	export interface Bound extends BoundOf<T.Superclass, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Superclass, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Superclass['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Superclass, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Superclass, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Superclass['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19072,11 +19067,11 @@ export namespace Superclass {
 
 export namespace SuperInterfaces {
 	export type Config = ConfigFor<TSKindId.SuperInterfaces>;
-	export interface Bound extends BoundOf<T.SuperInterfaces, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.SuperInterfaces, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.SuperInterfaces['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.SuperInterfaces, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.SuperInterfaces, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.SuperInterfaces['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19091,11 +19086,11 @@ export namespace SuperInterfaces {
 
 export namespace TypeList {
 	export type Config = ConfigFor<TSKindId.TypeList>;
-	export interface Bound extends BoundOf<T.TypeList, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TypeList, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TypeList['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.TypeList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.TypeList, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TypeList['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19129,11 +19124,11 @@ export namespace TypeList {
 
 export namespace Permits {
 	export type Config = ConfigFor<TSKindId.Permits>;
-	export interface Bound extends BoundOf<T.Permits, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Permits, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Permits['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Permits, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Permits, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Permits['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19148,11 +19143,11 @@ export namespace Permits {
 
 export namespace ClassBody {
 	export type Config = ConfigFor<TSKindId.ClassBody>;
-	export interface Bound extends BoundOf<T.ClassBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ClassBody, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ClassBody['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ClassBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ClassBody, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ClassBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19249,11 +19244,11 @@ export namespace ClassBody {
 
 export namespace StaticInitializer {
 	export type Config = ConfigFor<TSKindId.StaticInitializer>;
-	export interface Bound extends BoundOf<T.StaticInitializer, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.StaticInitializer, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.StaticInitializer['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.StaticInitializer, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.StaticInitializer, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.StaticInitializer['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19268,12 +19263,12 @@ export namespace StaticInitializer {
 
 export namespace ConstructorDeclaration {
 	export type Config = ConfigFor<TSKindId.ConstructorDeclaration>;
-	export interface Bound extends BoundOf<T.ConstructorDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ConstructorDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ConstructorDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ConstructorDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ConstructorDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ConstructorDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19288,11 +19283,11 @@ export namespace ConstructorDeclaration {
 
 export namespace ConstructorBody {
 	export type Config = ConfigFor<TSKindId.ConstructorBody>;
-	export interface Bound extends BoundOf<T.ConstructorBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ConstructorBody, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ConstructorBody['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ConstructorBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ConstructorBody, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ConstructorBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19307,12 +19302,12 @@ export namespace ConstructorBody {
 
 export namespace ExplicitConstructorInvocation {
 	export type Config = ConfigFor<TSKindId.ExplicitConstructorInvocation>;
-	export interface Bound extends BoundOf<T.ExplicitConstructorInvocation, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ExplicitConstructorInvocation, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ExplicitConstructorInvocation['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ExplicitConstructorInvocation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ExplicitConstructorInvocation, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ExplicitConstructorInvocation['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19327,11 +19322,11 @@ export namespace ExplicitConstructorInvocation {
 
 export namespace ScopedIdentifier {
 	export type Config = ConfigFor<TSKindId.ScopedIdentifier>;
-	export interface Bound extends BoundOf<T.ScopedIdentifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ScopedIdentifier, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ScopedIdentifier['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ScopedIdentifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ScopedIdentifier, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ScopedIdentifier['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19346,11 +19341,11 @@ export namespace ScopedIdentifier {
 
 export namespace FieldDeclaration {
 	export type Config = ConfigFor<TSKindId.FieldDeclaration>;
-	export interface Bound extends BoundOf<T.FieldDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.FieldDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.FieldDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.FieldDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.FieldDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.FieldDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19372,11 +19367,11 @@ export namespace FieldDeclaration {
 
 export namespace RecordDeclaration {
 	export type Config = ConfigFor<TSKindId.RecordDeclaration>;
-	export interface Bound extends BoundOf<T.RecordDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.RecordDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.RecordDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.RecordDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.RecordDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.RecordDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19391,12 +19386,12 @@ export namespace RecordDeclaration {
 
 export namespace AnnotationTypeDeclaration {
 	export type Config = ConfigFor<TSKindId.AnnotationTypeDeclaration>;
-	export interface Bound extends BoundOf<T.AnnotationTypeDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.AnnotationTypeDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.AnnotationTypeDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.AnnotationTypeDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.AnnotationTypeDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.AnnotationTypeDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19411,12 +19406,11 @@ export namespace AnnotationTypeDeclaration {
 
 export namespace AnnotationTypeBody {
 	export type Config = ConfigFor<TSKindId.AnnotationTypeBody>;
-	export interface Bound extends BoundOf<T.AnnotationTypeBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.AnnotationTypeBody, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.AnnotationTypeBody['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.AnnotationTypeBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.AnnotationTypeBody, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.AnnotationTypeBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19493,13 +19487,12 @@ export namespace AnnotationTypeBody {
 
 export namespace AnnotationTypeElementDeclaration {
 	export type Config = ConfigFor<TSKindId.AnnotationTypeElementDeclaration>;
-	export interface Bound
-		extends BoundOf<T.AnnotationTypeElementDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.AnnotationTypeElementDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.AnnotationTypeElementDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.AnnotationTypeElementDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.AnnotationTypeElementDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.AnnotationTypeElementDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19514,12 +19507,12 @@ export namespace AnnotationTypeElementDeclaration {
 
 export namespace InterfaceDeclaration {
 	export type Config = ConfigFor<TSKindId.InterfaceDeclaration>;
-	export interface Bound extends BoundOf<T.InterfaceDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.InterfaceDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.InterfaceDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.InterfaceDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.InterfaceDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.InterfaceDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19534,11 +19527,11 @@ export namespace InterfaceDeclaration {
 
 export namespace ExtendsInterfaces {
 	export type Config = ConfigFor<TSKindId.ExtendsInterfaces>;
-	export interface Bound extends BoundOf<T.ExtendsInterfaces, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ExtendsInterfaces, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ExtendsInterfaces['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ExtendsInterfaces, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ExtendsInterfaces, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ExtendsInterfaces['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19553,11 +19546,11 @@ export namespace ExtendsInterfaces {
 
 export namespace InterfaceBody {
 	export type Config = ConfigFor<TSKindId.InterfaceBody>;
-	export interface Bound extends BoundOf<T.InterfaceBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.InterfaceBody, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.InterfaceBody['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.InterfaceBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.InterfaceBody, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.InterfaceBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19638,12 +19631,12 @@ export namespace InterfaceBody {
 
 export namespace ConstantDeclaration {
 	export type Config = ConfigFor<TSKindId.ConstantDeclaration>;
-	export interface Bound extends BoundOf<T.ConstantDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ConstantDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ConstantDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ConstantDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ConstantDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ConstantDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19665,12 +19658,11 @@ export namespace ConstantDeclaration {
 
 export namespace VariableDeclarator {
 	export type Config = ConfigFor<TSKindId.VariableDeclarator>;
-	export interface Bound extends BoundOf<T.VariableDeclarator, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.VariableDeclarator, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.VariableDeclarator['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.VariableDeclarator, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.VariableDeclarator, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.VariableDeclarator['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19685,11 +19677,11 @@ export namespace VariableDeclarator {
 
 export namespace ArrayInitializer {
 	export type Config = ConfigFor<TSKindId.ArrayInitializer>;
-	export interface Bound extends BoundOf<T.ArrayInitializer, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ArrayInitializer, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ArrayInitializer['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ArrayInitializer, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ArrayInitializer, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ArrayInitializer['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19704,11 +19696,11 @@ export namespace ArrayInitializer {
 
 export namespace AnnotatedType {
 	export type Config = ConfigFor<TSKindId.AnnotatedType>;
-	export interface Bound extends BoundOf<T.AnnotatedType, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.AnnotatedType, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.AnnotatedType['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.AnnotatedType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.AnnotatedType, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.AnnotatedType['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19730,12 +19722,12 @@ export namespace AnnotatedType {
 
 export namespace ScopedTypeIdentifier {
 	export type Config = ConfigFor<TSKindId.ScopedTypeIdentifier>;
-	export interface Bound extends BoundOf<T.ScopedTypeIdentifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ScopedTypeIdentifier, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ScopedTypeIdentifier['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ScopedTypeIdentifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ScopedTypeIdentifier, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ScopedTypeIdentifier['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19750,11 +19742,11 @@ export namespace ScopedTypeIdentifier {
 
 export namespace GenericType {
 	export type Config = ConfigFor<TSKindId.GenericType>;
-	export interface Bound extends BoundOf<T.GenericType, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.GenericType, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.GenericType['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.GenericType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.GenericType, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.GenericType['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19769,11 +19761,11 @@ export namespace GenericType {
 
 export namespace ArrayType {
 	export type Config = ConfigFor<TSKindId.ArrayType>;
-	export interface Bound extends BoundOf<T.ArrayType, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ArrayType, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ArrayType['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ArrayType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ArrayType, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ArrayType['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19788,11 +19780,11 @@ export namespace ArrayType {
 
 export namespace FormalParameter {
 	export type Config = ConfigFor<TSKindId.FormalParameter>;
-	export interface Bound extends BoundOf<T.FormalParameter, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.FormalParameter, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.FormalParameter['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.FormalParameter, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.FormalParameter, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.FormalParameter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19807,11 +19799,11 @@ export namespace FormalParameter {
 
 export namespace ReceiverParameter {
 	export type Config = ConfigFor<TSKindId.ReceiverParameter>;
-	export interface Bound extends BoundOf<T.ReceiverParameter, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ReceiverParameter, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ReceiverParameter['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ReceiverParameter, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ReceiverParameter, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ReceiverParameter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19826,11 +19818,11 @@ export namespace ReceiverParameter {
 
 export namespace SpreadParameter {
 	export type Config = ConfigFor<TSKindId.SpreadParameter>;
-	export interface Bound extends BoundOf<T.SpreadParameter, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.SpreadParameter, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.SpreadParameter['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.SpreadParameter, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.SpreadParameter, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.SpreadParameter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19845,11 +19837,11 @@ export namespace SpreadParameter {
 
 export namespace Throws {
 	export type Config = ConfigFor<TSKindId.Throws>;
-	export interface Bound extends BoundOf<T.Throws, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Throws, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Throws['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Throws, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Throws, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Throws['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19883,12 +19875,12 @@ export namespace Throws {
 
 export namespace LocalVariableDeclaration {
 	export type Config = ConfigFor<TSKindId.LocalVariableDeclaration>;
-	export interface Bound extends BoundOf<T.LocalVariableDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.LocalVariableDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.LocalVariableDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.LocalVariableDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.LocalVariableDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.LocalVariableDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19910,11 +19902,11 @@ export namespace LocalVariableDeclaration {
 
 export namespace MethodDeclaration {
 	export type Config = ConfigFor<TSKindId.MethodDeclaration>;
-	export interface Bound extends BoundOf<T.MethodDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.MethodDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.MethodDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.MethodDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.MethodDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.MethodDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19929,12 +19921,12 @@ export namespace MethodDeclaration {
 
 export namespace CompactConstructorDeclaration {
 	export type Config = ConfigFor<TSKindId.CompactConstructorDeclaration>;
-	export interface Bound extends BoundOf<T.CompactConstructorDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CompactConstructorDeclaration, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CompactConstructorDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.CompactConstructorDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.CompactConstructorDeclaration, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CompactConstructorDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19954,7 +19946,7 @@ export namespace LineComment {
 			BoundOf<T.LineComment, BoundByKindId>,
 			NodeMethods<typeof ir>,
 			WithEdits<typeof ir, BoundByKindId>,
-			HoldsSource {
+			NodeMarker {
 		readonly $type: T.LineComment['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
@@ -19963,7 +19955,7 @@ export namespace LineComment {
 			ParsedOf<T.LineComment, ParsedByKindId>,
 			NodeMethods<typeof ir>,
 			WithEdits<typeof ir, BoundByKindId>,
-			HoldsSource,
+			NodeMarker,
 			HoldsTree {
 		readonly $type: T.LineComment['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
@@ -19984,7 +19976,7 @@ export namespace BlockComment {
 			BoundOf<T.BlockComment, BoundByKindId>,
 			NodeMethods<typeof ir>,
 			WithEdits<typeof ir, BoundByKindId>,
-			HoldsSource {
+			NodeMarker {
 		readonly $type: T.BlockComment['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
@@ -19993,7 +19985,7 @@ export namespace BlockComment {
 			ParsedOf<T.BlockComment, ParsedByKindId>,
 			NodeMethods<typeof ir>,
 			WithEdits<typeof ir, BoundByKindId>,
-			HoldsSource,
+			NodeMarker,
 			HoldsTree {
 		readonly $type: T.BlockComment['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
@@ -20014,12 +20006,12 @@ export namespace DecimalFloatingPointLiteralArm1 {
 			content: number | bigint;
 		}
 	>;
-	export interface Bound extends BoundOf<T.DecimalFloatingPointLiteralArm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.DecimalFloatingPointLiteralArm1, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.DecimalFloatingPointLiteralArm1['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.DecimalFloatingPointLiteralArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.DecimalFloatingPointLiteralArm1, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.DecimalFloatingPointLiteralArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20055,12 +20047,12 @@ export namespace DecimalFloatingPointLiteralArm2 {
 			content: number | bigint;
 		}
 	>;
-	export interface Bound extends BoundOf<T.DecimalFloatingPointLiteralArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.DecimalFloatingPointLiteralArm2, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.DecimalFloatingPointLiteralArm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.DecimalFloatingPointLiteralArm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.DecimalFloatingPointLiteralArm2, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.DecimalFloatingPointLiteralArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20095,12 +20087,12 @@ export namespace DecimalFloatingPointLiteralArm3Arm1 {
 		}
 	>;
 	export interface Bound
-		extends BoundOf<T.DecimalFloatingPointLiteralArm3Arm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		extends BoundOf<T.DecimalFloatingPointLiteralArm3Arm1, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.DecimalFloatingPointLiteralArm3Arm1['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.DecimalFloatingPointLiteralArm3Arm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.DecimalFloatingPointLiteralArm3Arm1, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.DecimalFloatingPointLiteralArm3Arm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20136,12 +20128,12 @@ export namespace DecimalFloatingPointLiteralArm3Arm2 {
 		}
 	>;
 	export interface Bound
-		extends BoundOf<T.DecimalFloatingPointLiteralArm3Arm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		extends BoundOf<T.DecimalFloatingPointLiteralArm3Arm2, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.DecimalFloatingPointLiteralArm3Arm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.DecimalFloatingPointLiteralArm3Arm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.DecimalFloatingPointLiteralArm3Arm2, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.DecimalFloatingPointLiteralArm3Arm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20172,12 +20164,12 @@ export namespace DecimalFloatingPointLiteralArm3Arm2 {
 
 export namespace HexFloatingPointLiteralArm2 {
 	export type Config = ConfigFor<TSKindId.HexFloatingPointLiteralArm2>;
-	export interface Bound extends BoundOf<T.HexFloatingPointLiteralArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.HexFloatingPointLiteralArm2, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.HexFloatingPointLiteralArm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.HexFloatingPointLiteralArm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.HexFloatingPointLiteralArm2, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.HexFloatingPointLiteralArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20192,12 +20184,11 @@ export namespace HexFloatingPointLiteralArm2 {
 
 export namespace EscapeSequenceArm1 {
 	export type Config = ConfigFor<TSKindId.EscapeSequenceArm1>;
-	export interface Bound extends BoundOf<T.EscapeSequenceArm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EscapeSequenceArm1, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EscapeSequenceArm1['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.EscapeSequenceArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.EscapeSequenceArm1, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EscapeSequenceArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20217,12 +20208,11 @@ export namespace EscapeSequenceArm2 {
 			content: number | bigint;
 		}
 	>;
-	export interface Bound extends BoundOf<T.EscapeSequenceArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EscapeSequenceArm2, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EscapeSequenceArm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.EscapeSequenceArm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.EscapeSequenceArm2, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EscapeSequenceArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20251,12 +20241,11 @@ export namespace EscapeSequenceArm2 {
 
 export namespace EscapeSequenceArm3 {
 	export type Config = ConfigFor<TSKindId.EscapeSequenceArm3>;
-	export interface Bound extends BoundOf<T.EscapeSequenceArm3, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EscapeSequenceArm3, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EscapeSequenceArm3['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.EscapeSequenceArm3, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.EscapeSequenceArm3, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EscapeSequenceArm3['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20271,12 +20260,11 @@ export namespace EscapeSequenceArm3 {
 
 export namespace EscapeSequenceArm4 {
 	export type Config = ConfigFor<TSKindId.EscapeSequenceArm4>;
-	export interface Bound extends BoundOf<T.EscapeSequenceArm4, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EscapeSequenceArm4, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EscapeSequenceArm4['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.EscapeSequenceArm4, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.EscapeSequenceArm4, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EscapeSequenceArm4['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20291,12 +20279,11 @@ export namespace EscapeSequenceArm4 {
 
 export namespace EscapeSequenceArm5 {
 	export type Config = ConfigFor<TSKindId.EscapeSequenceArm5>;
-	export interface Bound extends BoundOf<T.EscapeSequenceArm5, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EscapeSequenceArm5, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EscapeSequenceArm5['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.EscapeSequenceArm5, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.EscapeSequenceArm5, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EscapeSequenceArm5['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20311,12 +20298,12 @@ export namespace EscapeSequenceArm5 {
 
 export namespace ArrayCreationExpressionArm1 {
 	export type Config = ConfigFor<TSKindId.ArrayCreationExpressionArm1>;
-	export interface Bound extends BoundOf<T.ArrayCreationExpressionArm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ArrayCreationExpressionArm1, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ArrayCreationExpressionArm1['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ArrayCreationExpressionArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ArrayCreationExpressionArm1, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ArrayCreationExpressionArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20366,12 +20353,12 @@ export namespace ArrayCreationExpressionArm1 {
 
 export namespace ArrayCreationExpressionArm2 {
 	export type Config = ConfigFor<TSKindId.ArrayCreationExpressionArm2>;
-	export interface Bound extends BoundOf<T.ArrayCreationExpressionArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ArrayCreationExpressionArm2, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ArrayCreationExpressionArm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ArrayCreationExpressionArm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ArrayCreationExpressionArm2, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ArrayCreationExpressionArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20386,11 +20373,11 @@ export namespace ArrayCreationExpressionArm2 {
 
 export namespace Resources {
 	export type Config = ConfigFor<TSKindId.Resources>;
-	export interface Bound extends BoundOf<T.Resources, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Resources, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Resources['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Resources, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Resources, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Resources['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20449,11 +20436,11 @@ export namespace Resources {
 
 export namespace ElementValues {
 	export type Config = ConfigFor<TSKindId.ElementValues>;
-	export interface Bound extends BoundOf<T.ElementValues, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ElementValues, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ElementValues['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ElementValues, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ElementValues, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ElementValues['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20552,11 +20539,11 @@ export namespace ElementValues {
 
 export namespace EnumConstants {
 	export type Config = ConfigFor<TSKindId.EnumConstants>;
-	export interface Bound extends BoundOf<T.EnumConstants, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.EnumConstants, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.EnumConstants['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.EnumConstants, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.EnumConstants, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.EnumConstants['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20620,12 +20607,12 @@ export namespace EnumConstants {
 export namespace ExplicitConstructorInvocationArm1 {
 	export type Config = ConfigFor<TSKindId.ExplicitConstructorInvocationArm1>;
 	export interface Bound
-		extends BoundOf<T.ExplicitConstructorInvocationArm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		extends BoundOf<T.ExplicitConstructorInvocationArm1, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ExplicitConstructorInvocationArm1['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ExplicitConstructorInvocationArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ExplicitConstructorInvocationArm1, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ExplicitConstructorInvocationArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20641,12 +20628,12 @@ export namespace ExplicitConstructorInvocationArm1 {
 export namespace ExplicitConstructorInvocationArm2 {
 	export type Config = ConfigFor<TSKindId.ExplicitConstructorInvocationArm2>;
 	export interface Bound
-		extends BoundOf<T.ExplicitConstructorInvocationArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		extends BoundOf<T.ExplicitConstructorInvocationArm2, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ExplicitConstructorInvocationArm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ExplicitConstructorInvocationArm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ExplicitConstructorInvocationArm2, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ExplicitConstructorInvocationArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20661,12 +20648,12 @@ export namespace ExplicitConstructorInvocationArm2 {
 
 export namespace VariableInitializers {
 	export type Config = ConfigFor<TSKindId.VariableInitializers>;
-	export interface Bound extends BoundOf<T.VariableInitializers, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.VariableInitializers, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.VariableInitializers['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.VariableInitializers, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.VariableInitializers, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.VariableInitializers['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20749,12 +20736,12 @@ export namespace VariableInitializers {
 
 export namespace ObjectCreationExpressionArm {
 	export type Config = ConfigFor<TSKindId.ObjectCreationExpressionArm>;
-	export interface Bound extends BoundOf<T.ObjectCreationExpressionArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ObjectCreationExpressionArm, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ObjectCreationExpressionArm['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ObjectCreationExpressionArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.ObjectCreationExpressionArm, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ObjectCreationExpressionArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20769,12 +20756,12 @@ export namespace ObjectCreationExpressionArm {
 
 export namespace MethodInvocationArm {
 	export type Config = ConfigFor<TSKindId.MethodInvocationArm>;
-	export interface Bound extends BoundOf<T.MethodInvocationArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.MethodInvocationArm, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.MethodInvocationArm['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.MethodInvocationArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.MethodInvocationArm, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.MethodInvocationArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20789,11 +20776,11 @@ export namespace MethodInvocationArm {
 
 export namespace WildcardBoundsArm {
 	export type Config = ConfigFor<TSKindId.WildcardBoundsArm>;
-	export interface Bound extends BoundOf<T.WildcardBoundsArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.WildcardBoundsArm, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.WildcardBoundsArm['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.WildcardBoundsArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.WildcardBoundsArm, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.WildcardBoundsArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20808,11 +20795,11 @@ export namespace WildcardBoundsArm {
 
 export namespace SwitchLabelArm {
 	export type Config = ConfigFor<TSKindId.SwitchLabelArm>;
-	export interface Bound extends BoundOf<T.SwitchLabelArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.SwitchLabelArm, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.SwitchLabelArm['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.SwitchLabelArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.SwitchLabelArm, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.SwitchLabelArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20834,12 +20821,12 @@ export namespace SwitchLabelArm {
 
 export namespace RecordPatternComponentArm {
 	export type Config = ConfigFor<TSKindId.RecordPatternComponentArm>;
-	export interface Bound extends BoundOf<T.RecordPatternComponentArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.RecordPatternComponentArm, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.RecordPatternComponentArm['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.RecordPatternComponentArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.RecordPatternComponentArm, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.RecordPatternComponentArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20854,12 +20841,11 @@ export namespace RecordPatternComponentArm {
 
 export namespace AssertStatementArm {
 	export type Config = ConfigFor<TSKindId.AssertStatementArm>;
-	export interface Bound extends BoundOf<T.AssertStatementArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.AssertStatementArm, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.AssertStatementArm['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.AssertStatementArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.AssertStatementArm, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.AssertStatementArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20874,11 +20860,11 @@ export namespace AssertStatementArm {
 
 export namespace ResourceArm {
 	export type Config = ConfigFor<TSKindId.ResourceArm>;
-	export interface Bound extends BoundOf<T.ResourceArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ResourceArm, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ResourceArm['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ResourceArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ResourceArm, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ResourceArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20893,11 +20879,11 @@ export namespace ResourceArm {
 
 export namespace ForStatementArm {
 	export type Config = ConfigFor<TSKindId.ForStatementArm>;
-	export interface Bound extends BoundOf<T.ForStatementArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ForStatementArm, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ForStatementArm['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ForStatementArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ForStatementArm, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ForStatementArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20934,11 +20920,11 @@ export namespace ForStatementArm {
 
 export namespace QualifiedSuper {
 	export type Config = ConfigFor<TSKindId.QualifiedSuper>;
-	export interface Bound extends BoundOf<T.QualifiedSuper, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.QualifiedSuper, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.QualifiedSuper['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.QualifiedSuper, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.QualifiedSuper, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.QualifiedSuper['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20953,11 +20939,11 @@ export namespace QualifiedSuper {
 
 export namespace QualifiedThis {
 	export type Config = ConfigFor<TSKindId.QualifiedThis>;
-	export interface Bound extends BoundOf<T.QualifiedThis, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.QualifiedThis, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.QualifiedThis['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.QualifiedThis, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.QualifiedThis, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.QualifiedThis['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20972,12 +20958,12 @@ export namespace QualifiedThis {
 
 export namespace FormalParametersReceiver {
 	export type Config = ConfigFor<TSKindId.FormalParametersReceiver>;
-	export interface Bound extends BoundOf<T.FormalParametersReceiver, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.FormalParametersReceiver, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.FormalParametersReceiver['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.FormalParametersReceiver, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.FormalParametersReceiver, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.FormalParametersReceiver['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -20992,12 +20978,12 @@ export namespace FormalParametersReceiver {
 
 export namespace FormalParametersList {
 	export type Config = ConfigFor<TSKindId.FormalParametersList>;
-	export interface Bound extends BoundOf<T.FormalParametersList, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.FormalParametersList, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.FormalParametersList['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.FormalParametersList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.FormalParametersList, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.FormalParametersList['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -21012,11 +20998,11 @@ export namespace FormalParametersList {
 
 export namespace StringLiteralLine {
 	export type Config = ConfigFor<TSKindId.StringLiteralLine>;
-	export interface Bound extends BoundOf<T.StringLiteralLine, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.StringLiteralLine, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.StringLiteralLine['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.StringLiteralLine, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.StringLiteralLine, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.StringLiteralLine['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -21055,12 +21041,12 @@ export namespace StringLiteralLine {
 
 export namespace StringLiteralTextBlock {
 	export type Config = ConfigFor<TSKindId.StringLiteralTextBlock>;
-	export interface Bound extends BoundOf<T.StringLiteralTextBlock, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.StringLiteralTextBlock, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.StringLiteralTextBlock['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.StringLiteralTextBlock, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.StringLiteralTextBlock, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.StringLiteralTextBlock['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -21075,12 +21061,12 @@ export namespace StringLiteralTextBlock {
 
 export namespace TryStatementCatches {
 	export type Config = ConfigFor<TSKindId.TryStatementCatches>;
-	export interface Bound extends BoundOf<T.TryStatementCatches, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TryStatementCatches, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TryStatementCatches['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.TryStatementCatches, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.TryStatementCatches, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TryStatementCatches['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -21102,12 +21088,12 @@ export namespace TryStatementCatches {
 
 export namespace TryStatementFinally {
 	export type Config = ConfigFor<TSKindId.TryStatementFinally>;
-	export interface Bound extends BoundOf<T.TryStatementFinally, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TryStatementFinally, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TryStatementFinally['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.TryStatementFinally, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.TryStatementFinally, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TryStatementFinally['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -21122,12 +21108,12 @@ export namespace TryStatementFinally {
 
 export namespace UpdateExpressionPostfix {
 	export type Config = ConfigFor<TSKindId.UpdateExpressionPostfix>;
-	export interface Bound extends BoundOf<T.UpdateExpressionPostfix, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.UpdateExpressionPostfix, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.UpdateExpressionPostfix['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.UpdateExpressionPostfix, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.UpdateExpressionPostfix, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.UpdateExpressionPostfix['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -21142,12 +21128,12 @@ export namespace UpdateExpressionPostfix {
 
 export namespace UpdateExpressionPrefix {
 	export type Config = ConfigFor<TSKindId.UpdateExpressionPrefix>;
-	export interface Bound extends BoundOf<T.UpdateExpressionPrefix, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.UpdateExpressionPrefix, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.UpdateExpressionPrefix['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.UpdateExpressionPrefix, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.UpdateExpressionPrefix, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.UpdateExpressionPrefix['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -21338,12 +21324,12 @@ export namespace Dedent {
 
 export namespace HexIntegerLiteral {
 	export type Config = HexIntegerLiteralNs['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.HexIntegerLiteral;
 		$text(): string;
 	}
 	export interface Parsed
-		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.HexIntegerLiteral;
 		$text(): string;
 	}
@@ -21356,12 +21342,12 @@ export namespace HexIntegerLiteral {
 
 export namespace StringFragment {
 	export type Config = StringFragmentNs['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.StringFragment;
 		$text(): string;
 	}
 	export interface Parsed
-		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.StringFragment;
 		$text(): string;
 	}
@@ -21374,12 +21360,12 @@ export namespace StringFragment {
 
 export namespace MultilineStringFragment {
 	export type Config = MultilineStringFragmentNs['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.MultilineStringFragment;
 		$text(): string;
 	}
 	export interface Parsed
-		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.MultilineStringFragment;
 		$text(): string;
 	}
@@ -21392,12 +21378,12 @@ export namespace MultilineStringFragment {
 
 export namespace Identifier {
 	export type Config = IdentifierNs['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
 	export interface Parsed
-		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
@@ -21410,12 +21396,12 @@ export namespace Identifier {
 
 export namespace DecimalIntegerLiteralArm1 {
 	export type Config = DecimalIntegerLiteralArm1Ns['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.DecimalIntegerLiteralArm1;
 		$text(): string;
 	}
 	export interface Parsed
-		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.DecimalIntegerLiteralArm1;
 		$text(): string;
 	}
@@ -21428,12 +21414,12 @@ export namespace DecimalIntegerLiteralArm1 {
 
 export namespace DecimalIntegerLiteralArm2 {
 	export type Config = DecimalIntegerLiteralArm2Ns['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.DecimalIntegerLiteralArm2;
 		$text(): string;
 	}
 	export interface Parsed
-		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.DecimalIntegerLiteralArm2;
 		$text(): string;
 	}
@@ -21446,12 +21432,12 @@ export namespace DecimalIntegerLiteralArm2 {
 
 export namespace DecimalFloatingPointLiteralArm4Arm1 {
 	export type Config = DecimalFloatingPointLiteralArm4Arm1Ns['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.DecimalFloatingPointLiteralArm4Arm1;
 		$text(): string;
 	}
 	export interface Parsed
-		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.DecimalFloatingPointLiteralArm4Arm1;
 		$text(): string;
 	}
@@ -21464,12 +21450,12 @@ export namespace DecimalFloatingPointLiteralArm4Arm1 {
 
 export namespace DecimalFloatingPointLiteralArm4Arm2 {
 	export type Config = DecimalFloatingPointLiteralArm4Arm2Ns['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.DecimalFloatingPointLiteralArm4Arm2;
 		$text(): string;
 	}
 	export interface Parsed
-		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.DecimalFloatingPointLiteralArm4Arm2;
 		$text(): string;
 	}
@@ -21482,12 +21468,12 @@ export namespace DecimalFloatingPointLiteralArm4Arm2 {
 
 export namespace HexFloatingPointLiteralArm1 {
 	export type Config = HexFloatingPointLiteralArm1Ns['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.HexFloatingPointLiteralArm1;
 		$text(): string;
 	}
 	export interface Parsed
-		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.HexFloatingPointLiteralArm1;
 		$text(): string;
 	}
@@ -21500,12 +21486,12 @@ export namespace HexFloatingPointLiteralArm1 {
 
 export namespace TextBlockWhiteSpace {
 	export type Config = TextBlockWhiteSpaceNs['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.TextBlockWhiteSpace;
 		$text(): string;
 	}
 	export interface Parsed
-		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.TextBlockWhiteSpace;
 		$text(): string;
 	}

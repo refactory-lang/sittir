@@ -27,7 +27,7 @@ import {
 	listItems,
 	listIterator,
 	listOption,
-	listSeparator,
+	listSeparatorOf,
 	nodeEquals,
 	ownerElements,
 	ownerView,
@@ -437,6 +437,9 @@ function viewVarSpecList$varSpecs(this: RecordHandle) {
 function viewVarSpecList$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'varSpecs'), undefined);
 }
+function viewVarSpecList$separator(this: object): unknown {
+	return listSeparatorOf(this, TSKindId.SourceFileText);
+}
 function viewVarSpecList(data: RecordPosition, tree: TreeHandle): T.VarSpecList.Parsed {
 	const node = {
 		$type: TSKindId.VarSpecList as const,
@@ -478,7 +481,7 @@ function viewVarSpecList(data: RecordPosition, tree: TreeHandle): T.VarSpecList.
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
-		separator: listSeparator,
+		separator: viewVarSpecList$separator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -4847,6 +4850,9 @@ const viewImportSpecs$wrapper = {
 function viewImportSpecs$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewImportSpecs$wrapper);
 }
+function viewImportSpecs$separator(this: object): unknown {
+	return listSeparatorOf(this, TSKindId.SourceFileText);
+}
 function viewImportSpecs(data: RecordPosition, tree: TreeHandle): T.ImportSpecs.Parsed {
 	const node = {
 		$type: TSKindId.ImportSpecs as const,
@@ -4888,7 +4894,7 @@ function viewImportSpecs(data: RecordPosition, tree: TreeHandle): T.ImportSpecs.
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
-		separator: listSeparator,
+		separator: viewImportSpecs$separator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -5059,6 +5065,9 @@ function viewTypeDeclarationElements$items(this: RecordHandle) {
 function viewTypeDeclarationElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
 }
+function viewTypeDeclarationElements$separator(this: object): unknown {
+	return listSeparatorOf(this, TSKindId.SourceFileText);
+}
 function viewTypeDeclarationElements(data: RecordPosition, tree: TreeHandle): T.TypeDeclarationElements.Parsed {
 	const node = {
 		$type: TSKindId.TypeDeclarationElements as const,
@@ -5100,7 +5109,7 @@ function viewTypeDeclarationElements(data: RecordPosition, tree: TreeHandle): T.
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
-		separator: listSeparator,
+		separator: viewTypeDeclarationElements$separator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -5200,6 +5209,9 @@ function viewFieldDeclarations$items(this: RecordHandle) {
 function viewFieldDeclarations$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
 }
+function viewFieldDeclarations$separator(this: object): unknown {
+	return listSeparatorOf(this, TSKindId.SourceFileText);
+}
 function viewFieldDeclarations(data: RecordPosition, tree: TreeHandle): T.FieldDeclarations.Parsed {
 	const node = {
 		$type: TSKindId.FieldDeclarations as const,
@@ -5241,7 +5253,7 @@ function viewFieldDeclarations(data: RecordPosition, tree: TreeHandle): T.FieldD
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
-		separator: listSeparator,
+		separator: viewFieldDeclarations$separator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -5269,6 +5281,9 @@ function viewInterfaceElems$items(this: RecordHandle) {
 }
 function viewInterfaceElems$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
+}
+function viewInterfaceElems$separator(this: object): unknown {
+	return listSeparatorOf(this, TSKindId.SourceFileText);
 }
 function viewInterfaceElems(data: RecordPosition, tree: TreeHandle): T.InterfaceElems.Parsed {
 	const node = {
@@ -5311,7 +5326,7 @@ function viewInterfaceElems(data: RecordPosition, tree: TreeHandle): T.Interface
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
-		separator: listSeparator,
+		separator: viewInterfaceElems$separator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -5339,6 +5354,9 @@ function viewStatements$items(this: RecordHandle) {
 }
 function viewStatements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
+}
+function viewStatements$separator(this: object): unknown {
+	return listSeparatorOf(this, TSKindId.SourceFileText);
 }
 function viewStatements(data: RecordPosition, tree: TreeHandle): T.Statements.Parsed {
 	const node = {
@@ -5381,7 +5399,7 @@ function viewStatements(data: RecordPosition, tree: TreeHandle): T.Statements.Pa
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
-		separator: listSeparator,
+		separator: viewStatements$separator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -5763,6 +5781,9 @@ function viewConstDeclarationArm$constSpecs(this: RecordHandle) {
 function viewConstDeclarationArm$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'constSpecs'), undefined);
 }
+function viewConstDeclarationArm$separator(this: object): unknown {
+	return listSeparatorOf(this, TSKindId.SourceFileText);
+}
 function viewConstDeclarationArm(data: RecordPosition, tree: TreeHandle): T.ConstDeclarationArm.Parsed {
 	const node = {
 		$type: TSKindId.ConstDeclarationArm as const,
@@ -5804,7 +5825,7 @@ function viewConstDeclarationArm(data: RecordPosition, tree: TreeHandle): T.Cons
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
-		separator: listSeparator,
+		separator: viewConstDeclarationArm$separator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,

@@ -693,10 +693,10 @@ export declare const SIDE_FIELD_EDGES: number
 
 /**
  * r" A side record's fields after a list's settings, up to a parsed
- * r" node's run, the words a slot entry takes, a node's packed
- * r" word's kind mask and its alias and record bits, and the words
- * r" a run's row entry takes before its alias
- * r" (`arena::side::field`, `arena::side::RUN_ROW_WORDS`).
+ * r" node's run, the words a slot entry takes and the one that holds
+ * r" its separator, a node's packed word's kind mask and its alias
+ * r" and record bits, and the words a run's row entry takes before
+ * r" its alias (`arena::side::field`, `arena::side::RUN_ROW_WORDS`).
  */
 export declare const SIDE_FIELD_FLANKS: number
 
@@ -726,8 +726,6 @@ export declare const SIDE_FIELD_REPLACED: number
 export declare const SIDE_FIELD_RUN: number
 
 export declare const SIDE_FIELD_SEPARATOR_KIND: number
-
-export declare const SIDE_FIELD_SIDES: number
 
 export declare const SIDE_FIELD_SITES: number
 
@@ -764,6 +762,8 @@ export declare const SIDE_REPLACED_SLOT: number
 
 export declare const SIDE_SITE_SIDE_BITS: number
 
+export declare const SIDE_SLOT_ENTRY_SEPARATOR: number
+
 export declare const SIDE_TRAILING: number
 
 export declare const SIDE_WORDS_AT_SITE: number
@@ -773,8 +773,6 @@ export declare const SIDE_WORDS_EDGES: number
 export declare const SIDE_WORDS_READ: number
 
 export declare const SIDE_WORDS_REPLACED: number
-
-export declare const SIDE_WORDS_SIDES: number
 
 export declare const SIDE_WORDS_SITE: number
 

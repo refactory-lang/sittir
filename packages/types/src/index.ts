@@ -41,7 +41,7 @@ export type {
 	PortableSurface
 } from './portable.ts';
 export type { PortableDecimalParts, StepAnchor } from './query-plan.ts';
-import type { Admit, HoldsSource, ListItems, WithRefusedWords } from './node-surface.ts';
+import type { Admit, ListItems, NodeMarker, WithRefusedWords } from './node-surface.ts';
 import type { ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
 export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
@@ -1385,7 +1385,7 @@ export interface NodeNs<
 	Scalars = {},
 	Strings = {},
 	NsMap = {},
-	Bound = T & NodeMethods & HoldsTrivia & HoldsSource,
+	Bound = T & NodeMethods & HoldsTrivia & NodeMarker,
 	Bare extends string = never,
 	Kind extends number = never,
 	Parsed = Bound,

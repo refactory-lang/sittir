@@ -1,15 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { AnyUntypedNode } from '@sittir/types';
 import { inEngine } from '../src/engine-scope.ts';
-import { asReadOutput, carryParsed, holdParsedTree, isParsed } from '../src/node-data.ts';
+import { asReadOutput, holdParsedTree } from '../src/node-data.ts';
 import { mintTreeToken } from '../src/tree-token.ts';
 import { factoryNode } from './support/factory-node.ts';
 import { liveHandle } from './support/fake-engine.ts';
 import { withMembers as withMethods } from './support/members.ts';
-import * as utils from '../src/utils.ts';
 import {
 	isNode,
-	Source,
 	hasKind,
 	coerceBooleanKeywordStorage,
 	coerceBitflagStorage,
@@ -23,10 +21,6 @@ describe('@sittir/common/utils runtime surface', () => {
 		expect(typeof hasKind).toBe('function');
 		expect(typeof coerceBooleanKeywordStorage).toBe('function');
 		expect(typeof coerceBitflagStorage).toBe('function');
-	});
-
-	it('exports no guard that asks whether a parser or a builder made a node', () => {
-		expect(Object.keys(utils).filter((name) => name === 'isParsedNode' || name === 'isFactoryNode')).toEqual([]);
 	});
 
 	it('renders through the engine in scope', () => {
@@ -54,15 +48,10 @@ describe('@sittir/common/utils runtime surface', () => {
 		const read = { $type: 1, $text: 'x' };
 		holdParsedTree(asReadOutput(read), mintTreeToken(1));
 		expect(isNode(read)).toBe(true);
-		expect(isParsed(read)).toBe(true);
-		expect(isParsed({ ...read })).toBe(false);
+		expect(isNode({ ...read })).toBe(true);
 		expect(Object.keys(read)).toEqual(['$type', '$text']);
-		const frozen = carryParsed(read, Object.freeze({ $type: 1, $text: 'y' }));
-		expect(isParsed(frozen)).toBe(true);
-		expect(isParsed({ ...frozen })).toBe(false);
-		expect(isParsed({ $type: 1, $source: Source.Ts })).toBe(false);
 		expect(isNode(factoryNode({ $type: 1 }))).toBe(true);
-		expect(isNode({ $type: 1, $source: Source.Factory })).toBe(false);
+		expect(isNode({ $type: 1, $source: 2 })).toBe(false);
 		expect(isNode({ $type: 1, _name: 'x' })).toBe(false);
 		expect(hasKind({ kind: 'node' })).toBe(true);
 		expect(hasKind({ kind: 1 })).toBe(false);
@@ -84,7 +73,7 @@ describe('isErrorNode', () => {
 		expect(isErrorNode(factoryNode({ $type: ERROR_KIND_ID, $text: '1 $' }))).toBe(true);
 		expect(isErrorNode(factoryNode({ $type: 1, $text: 'x' }))).toBe(false);
 		expect(isErrorNode({ $type: ERROR_KIND_ID, $text: '1 $' })).toBe(false);
-		expect(isErrorNode({ $type: 1, $source: Source.Ts, $text: 'x' })).toBe(false);
+		expect(isErrorNode({ $type: 1, $source: 0, $text: 'x' })).toBe(false);
 		expect(isErrorNode(ERROR_KIND_ID)).toBe(false);
 	});
 });

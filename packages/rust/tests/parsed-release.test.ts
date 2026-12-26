@@ -62,6 +62,18 @@ describe.each(['arena', 'object'] as const)('a parsed root released, %s storage'
 		rs.release(kept);
 	});
 
+	it.each([['the first', 0], ['the second', 1]] as const)('leaves a parsed list two changed copies name to the other, when %s goes first', async (_, gone) => {
+		using rs: any = await createEngine(rust, { nodeStorage });
+		const source = 'fn a(x: u8 /* x */, y: u8,) { x; }\n';
+		const root: any = rs.parse(source);
+		const copies = ['b', 'c'].map((name) => items(root)[0].$with.name(rs.build.identifier(name)));
+		rs.release(root);
+		rs.release(copies[gone]);
+		rs.release(rs.parse(source.replaceAll('u8', 'i64')));
+		expect(String(copies[1 - gone]!.$render())).toBe(`fn ${'cb'[gone]}(x: u8 /* x */, y: u8,) { x; }`);
+		expect(() => rs.release(copies[1 - gone])).not.toThrow();
+	});
+
 	it('does nothing when released a second time', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage });
 		const root: any = rs.parse('fn a() {}\n');
@@ -95,6 +107,26 @@ describe('a parsed root released, arena storage', () => {
 		expect(chunks(rs)).toBeGreaterThan(before);
 		rs.release(kept);
 		expect(chunks(rs)).toBe(before);
+	});
+
+	it.each([['the first', 0], ['the second', 1]] as const)('frees the chunks two changed copies keep by one parsed list once both are released, when %s goes first', async (_, gone) => {
+		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
+		const run = (source: string): readonly [number, number, number] => {
+			const root: any = rs.parse(source);
+			const copies = ['b', 'c'].map((name) => items(root)[0].$with.name(rs.build.identifier(name)));
+			rs.release(root);
+			const both = chunks(rs);
+			rs.release(copies[gone]);
+			const one = chunks(rs);
+			rs.release(copies[1 - gone]);
+			return [both, one, chunks(rs)];
+		};
+		const parameters = Array.from({ length: 4000 }, (_, n) => `x${n}: u8`).join(', ');
+		const [, , before] = run(`fn a(${parameters}) {}\n`);
+		const [both, one, none] = run(`fn a(${parameters}) {}\n`);
+		expect(one).toBeGreaterThan(before);
+		expect(one).toBeLessThanOrEqual(both);
+		expect(none).toBe(before);
 	});
 
 	it('leaves a source parsed after it reading as itself, and its own views refused', async () => {

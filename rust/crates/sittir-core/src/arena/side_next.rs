@@ -1853,21 +1853,6 @@ mod tests {
     }
 
     #[test]
-    fn no_mask_tells_the_words_of_another_version_apart() {
-        let forms = forms();
-        let cells: Value = serde_json::from_str(include_str!("cell-forms.json")).expect("the fixture parses");
-        let refused = &forms["refusedByVersion"];
-        assert_ne!(number(&refused["version"]), RECORD_CODEC_VERSION);
-        assert_eq!(refused["sides"], cases(&cells, "sides").iter().map(|side| side["words"].clone()).collect::<Value>());
-        // A word of the place that version's record was rebuilt from is taken for the delimiters behind it.
-        let words = numbers(&refused["sides"][0]);
-        let mut image = BuiltImage::new();
-        let at = put(&mut image, &words);
-        assert_eq!(words.last(), Some(&2), "the delimiters its version wrote");
-        assert_eq!(SideRecord::read(&image, at).map(|side| side.delimiter), Ok(Some(Delimiter(5))));
-    }
-
-    #[test]
     fn a_read_s_own_side_record_takes_its_spans_and_starts_once_at_its_end() {
         let mut arena = Arena::new();
         let read = SideRecord::of_read(ENTRY, true).write_in(&mut arena).expect("written");

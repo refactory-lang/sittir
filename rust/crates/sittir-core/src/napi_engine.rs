@@ -925,10 +925,6 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const SIDE_WORDS_SPAN: u32 = $crate::arena::side::field::SPAN_WORDS;
             #[::napi_derive::napi]
-            pub const SIDE_FIELD_SIDES: u32 = $crate::arena::side::field::SIDES;
-            #[::napi_derive::napi]
-            pub const SIDE_WORDS_SIDES: u32 = $crate::arena::side::field::SIDES_WORDS;
-            #[::napi_derive::napi]
             pub const SIDE_FIELD_SOURCE: u32 = $crate::arena::side::field::SOURCE;
             #[::napi_derive::napi]
             pub const SIDE_WORDS_SOURCE: u32 = $crate::arena::side::field::SOURCE_WORDS;
@@ -989,16 +985,18 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const SIDE_REPLACED_SITE_SHIFT: u32 = $crate::arena::side::Replaced::SITE_SHIFT;
             /// A side record's fields after a list's settings, up to a parsed
-            /// node's run, the words a slot entry takes, a node's packed
-            /// word's kind mask and its alias and record bits, and the words
-            /// a run's row entry takes before its alias
-            /// (`arena::side::field`, `arena::side::RUN_ROW_WORDS`).
+            /// node's run, the words a slot entry takes and the one that holds
+            /// its separator, a node's packed word's kind mask and its alias
+            /// and record bits, and the words a run's row entry takes before
+            /// its alias (`arena::side::field`, `arena::side::RUN_ROW_WORDS`).
             #[::napi_derive::napi]
             pub const SIDE_FIELD_FLANKS: u32 = $crate::arena::side::field::FLANKS;
             #[::napi_derive::napi]
             pub const SIDE_FIELD_SLOTS: u32 = $crate::arena::side::field::SLOTS;
             #[::napi_derive::napi]
             pub const SIDE_WORDS_SLOT_ENTRY: u32 = $crate::arena::side::field::SLOT_ENTRY_WORDS;
+            #[::napi_derive::napi]
+            pub const SIDE_SLOT_ENTRY_SEPARATOR: u32 = $crate::arena::side::field::SLOT_ENTRY_SEPARATOR;
             #[::napi_derive::napi]
             pub const SIDE_FIELD_PARENT: u32 = $crate::arena::side::field::PARENT;
             #[::napi_derive::napi]

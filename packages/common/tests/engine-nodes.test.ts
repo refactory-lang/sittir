@@ -5,7 +5,6 @@ import { createRenderHandle } from '../src/engine.ts';
 import { inEngine, inTreeEngine, type EngineHandle } from '../src/engine-scope.ts';
 import { languageGuards } from '../src/language.ts';
 import { ERROR_KIND_ID } from '../src/error-kind.ts';
-import { Source } from '../src/source.ts';
 import { factoryNode } from './support/factory-node.ts';
 import { withMembers as withMethods } from './support/members.ts';
 import { asRead, triviaFacts } from './support/fake-engine.ts';
@@ -260,8 +259,8 @@ describe('the node guards of an engine', () => {
 
 	it('reject every value that carries no engine', async () => {
 		const engine = await engineOf(fakeLanguage('fake'));
-		const unstamped = withMethods({ $type: 1, $text: 'x', $source: Source.Factory } as unknown as AnyUntypedNode);
-		for (const value of [unstamped, { $type: 1, $source: Source.Factory }, 'x', 1, null, undefined]) {
+		const unbranded = withMethods({ $type: 1, $text: 'x', $source: 2 } as unknown as AnyUntypedNode);
+		for (const value of [unbranded, { $type: 1, $source: 2 }, 'x', 1, null, undefined]) {
 			expect(engine.isNode(value)).toBe(false);
 			expect(engine.isErrorNode(value)).toBe(false);
 		}
@@ -291,7 +290,7 @@ describe('the node guards of an engine', () => {
 		expect(engine.isEmptyNode(engine.build.group())).toBe(true);
 		expect(engine.isEmptyNode(engine.build.group(engine.build.leaf('a')))).toBe(false);
 		expect(engine.isEmptyNode(engine.build.leaf('a'))).toBe(false);
-		expect(engine.isEmptyNode({ $type: 3, $source: Source.Factory } as never)).toBe(false);
+		expect(engine.isEmptyNode({ $type: 3, $source: 2 } as never)).toBe(false);
 	});
 });
 
@@ -321,8 +320,8 @@ describe('the kind guards of an engine', () => {
 
 	it('reject every value that carries no engine', async () => {
 		const engine = await engineOf(fakeLanguage('fake'));
-		const unstamped = withMethods({ $type: 1, $text: 'x', $source: Source.Factory } as unknown as AnyUntypedNode);
-		for (const value of [unstamped, { $type: 1 }, 'x', 1, null, undefined]) {
+		const unbranded = withMethods({ $type: 1, $text: 'x', $source: 2 } as unknown as AnyUntypedNode);
+		for (const value of [unbranded, { $type: 1 }, 'x', 1, null, undefined]) {
 			expect(engine.is.leaf(value)).toBe(false);
 		}
 	});

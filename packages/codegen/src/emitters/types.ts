@@ -418,7 +418,7 @@ const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'HoldsTrivia',
 	'WithEdits',
 	'HoldsTree',
-	'HoldsSource',
+	'NodeMarker',
 	'SavesFile',
 	'TriviaSetter',
 	'GrammarInnerTrivia',
@@ -937,7 +937,7 @@ function nodeSurfaceInterfaces(node: AssembledNode, ctx: InnerSideCtx & { readon
 		}
 		return { kind: 'interface', name, exported, extends: heritage, members, verbatimMembers: surface.members };
 	};
-	const held = (base: 'Bound' | 'Parsed') => (base === 'Bound' ? [typeIdentifier('HoldsSource')] : [typeIdentifier('HoldsSource'), typeIdentifier('HoldsTree')]);
+	const held = (base: 'Bound' | 'Parsed') => (base === 'Bound' ? [typeIdentifier('NodeMarker')] : [typeIdentifier('NodeMarker'), typeIdentifier('HoldsTree')]);
 	if (main === undefined) return [emit('Bound', 'Bound', [...methods, ...held('Bound'), ...saves], false, typeIdentifier('this')), emit('Parsed', 'Parsed', [...methods, ...held('Parsed'), ...saves], false, typeIdentifier('this'))];
 	return (['Bound', 'Parsed'] as const).flatMap((base): NamespaceMember[] => {
 		const heritage = [genericType(base === 'Bound' ? 'BoundOf' : 'ParsedOf', main, byKindId(base)), ...methods, ...held(base), ...saves];

@@ -39,10 +39,6 @@ pub struct NodeLayout<T> {
     /// snapshot's, or those entries (`stamped_inner`). Every other node stamps
     /// none.
     pub flanks: crate::layout_kinds::Flanks,
-    /// The node a built node was rebuilt from (`$_layout.sides`). It names the
-    /// built node's frame as `at` names a read node's. The built node's sides
-    /// and slot layouts are the ones it holds itself.
-    pub sides: Option<NodeCoordinate>,
     /// A list's own choice for (`true`) or against a separator after its
     /// last item (`$_layout.trailing`), which its delimiters default takes
     /// when no setting says otherwise (`prepare::LayoutTarget::chosen_delimiter`):
@@ -81,13 +77,12 @@ pub struct NodeLayout<T> {
 
 impl<T: HeapBytes> HeapBytes for NodeLayout<T> {
     fn heap_bytes(&self) -> usize {
-        let Self { trivia, edges, at, span, flanks, sides, trailing: _, changed: crate::slot::ChangedEdges { leading: _, trailing: _ }, units, slots, captures, unit_rows } = self;
+        let Self { trivia, edges, at, span, flanks, trailing: _, changed: crate::slot::ChangedEdges { leading: _, trailing: _ }, units, slots, captures, unit_rows } = self;
         trivia.heap_bytes()
             + edges.heap_bytes()
             + at.heap_bytes()
             + span.heap_bytes()
             + flanks.heap_bytes()
-            + sides.heap_bytes()
             + units.heap_bytes()
             + slots.heap_bytes()
             + captures.heap_bytes()
@@ -355,7 +350,6 @@ impl<T> Default for NodeLayout<T> {
             at: None,
             span: None,
             flanks: crate::layout_kinds::Flanks::default(),
-            sides: None,
             trailing: None,
             changed: crate::slot::ChangedEdges { leading: false, trailing: false },
             units: Vec::new(),
@@ -546,7 +540,7 @@ impl<T: Render + TriviaSeam> NodeLayout<T> {
     ) -> RenderResult {
         let trivia = layout.and_then(|layout| layout.trivia.as_ref());
         let edges = layout.and_then(|layout| layout.edges).unwrap_or_default();
-        let origin = layout.and_then(|layout| layout.at.as_ref().or(layout.sides.as_ref())).map(crate::slot::NodeIdOrCoordinate::from);
+        let origin = layout.and_then(|layout| layout.at.as_ref()).map(crate::slot::NodeIdOrCoordinate::from);
         crate::stack::grown(|| render_framed(trivia, edges, kind, origin, role, w, body))
     }
 }
@@ -669,13 +663,6 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue
                     None => crate::layout_kinds::Flanks::default(),
                 },
                 changed: property(env, napi_val, c"changed")?.unwrap_or_default(),
-                sides: match property::<::napi::bindgen_prelude::Object>(env, napi_val, c"sides")? {
-                    Some(sides) => Some(
-                        crate::slot::coordinate_from_napi(env, ::napi::JsValue::raw(&sides))?
-                            .ok_or_else(|| ::napi::Error::from_reason("$_layout.sides carries no $treeHandle"))?,
-                    ),
-                    None => None,
-                },
                 trailing: property(env, napi_val, c"trailing")?,
                 units: property(env, napi_val, c"units")?.unwrap_or_default(),
                 slots: property(env, napi_val, c"slots")?.unwrap_or_default(),

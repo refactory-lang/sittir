@@ -15,8 +15,7 @@ import { CopyTokens, couldHold, ENTRY_HOLDS_NO_SIDES, inOwnWrappers, isSameItem,
 import { objectsOf } from './object-storage.ts';
 import type { TriviaSideName } from './read.ts';
 import { listSettingsOf } from './record-view.ts';
-import { Source } from './source.ts';
-import { SOURCE } from './source-stamp.ts';
+import { NODE_BRAND } from './node-brand.ts';
 import { spelledMember } from './spelled.ts';
 import { storedNodeOf, StoredNode } from './stored-node.ts';
 import { refusePartOfOpaque, storedSlotRead } from './stored-slot.ts';
@@ -110,8 +109,8 @@ class DraftView extends Part {
 		return () => edit;
 	}
 
-	get [SOURCE](): Source | undefined {
-		return DraftView.editOf(this).isGiven(this) ? Source.Factory : undefined;
+	get [NODE_BRAND](): true | undefined {
+		return DraftView.editOf(this).isGiven(this) ? true : undefined;
 	}
 
 	get $trivia(): DraftTrivia {

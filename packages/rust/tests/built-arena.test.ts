@@ -544,7 +544,7 @@ describe('a built arena', () => {
 		expect(copiedRun!.slice(1).filter((item) => builtRun!.includes(item))).toEqual([]);
 		const under = sideUnderRows(arena, side!);
 		expect([under === side, under === sideUnderRows(arena, ownSide!)]).toEqual([false, false]);
-		expect(decodeBuiltSide(arena.words(under, 1), wordOf(under, format!), format!)).toEqual({ sides: undefined, delimiter: Delimiter.Trailing, separator: undefined, slots: undefined });
+		expect(decodeBuiltSide(arena.words(under, 1), wordOf(under, format!), format!)).toEqual({ delimiter: Delimiter.Trailing, separator: undefined, slots: undefined });
 		arena.writeLeafSide(at, 2, 0, 'leading', [5]);
 		expect([at, copiedAt].map((holder) => arena.leafSide(holder, 2, 0, 'leading', null))).toEqual([[5], [3]]);
 	});

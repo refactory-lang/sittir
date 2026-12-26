@@ -1,8 +1,7 @@
 import type { CellSite } from './record-cell.ts';
-import type { AnyUntypedNode, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
+import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { keepsSource, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { arenaOf, carryParsed, carryPlace, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, PLAIN_KINDS, plainCoordinate, refuseErrorEntry, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, placeOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
-import { Source } from './source.ts';
+import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, PLAIN_KINDS, plainCoordinate, refuseErrorEntry, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, type EngineHandle, type TreeEngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
@@ -11,7 +10,7 @@ import { undoIfFillFails } from './list-fills.ts';
 import { childView, hydrateWith, isTypedNode, linked, linkOf, opaqueText, readChild, refusePartOfOpaque, standsAt, storedSlotRead, viewsOf, wasReadAt, type WrapNode } from './stored-slot.ts';
 import { objectDispose, objectsOf, type NodeData, type SlotChange } from './object-storage.ts';
 import { TREE, treeOf, treeTokenOf } from './tree-token.ts';
-import { SOURCE, sourceOf } from './source-stamp.ts';
+import { NODE_BRAND } from './node-brand.ts';
 import { spelledForm } from './interior.ts';
 import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
 import { readingStored, spelledMember } from './spelled.ts';
@@ -21,7 +20,7 @@ import { nodeEquals } from './equals.ts';
 import { cacheOf, chosenSeparatorOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
 import { draftInScope } from './draft.ts';
 import type { ListChange } from './draft-list.ts';
-import { calledOn, dataOf, HANDLE, INPUT, isObjectNode, isRecordPosition, optionSetter, RECEIVER, receiverOf, refuseExpired, SELF, setterOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
+import { calledOn, dataOf, HANDLE, INPUT, isHandle, isObjectNode, isRecordPosition, optionSetter, RECEIVER, receiverOf, refuseExpired, SELF, setterOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
 import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, isVerbatimPlace, patchCell, patchFlag, patchList, refuseArenaEntries, sideEntryOf, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
 
@@ -32,7 +31,6 @@ export { refuseJSON } from './json-refusal.ts';
 export { readStored, spelledMember } from './spelled.ts';
 import { EMPTY as NO_HOISTED_ITEMS, type HoistHop } from './hoist-read.ts';
 export { hoistRead, type HoistHop } from './hoist-read.ts';
-export { Source };
 export { ERROR_KIND_ID, ERROR_KIND_NAME } from './error-kind.ts';
 export type { ErrorNode };
 
@@ -183,7 +181,6 @@ export function leafView(data: NodeData, handle: EngineHandle | undefined, route
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -218,10 +215,6 @@ function rebuiltNode<R>(source: object, handle: EngineHandle | undefined, build:
 	const result = handle === undefined ? build() : inEngine(handle, build);
 	if (!isNode(result)) return result;
 	if ((result as object) !== node) nameEdit(result, node);
-	if (!isObjectNode(result)) {
-		carryParsed(node, result);
-		carryPlace(node, result);
-	}
 	const inner = sideOf(result, 'inner');
 	if (inner.length > 0 && !isEmptyNode(result)) {
 		const facts = handle?.current.trivia;
@@ -698,12 +691,8 @@ export function listOption(list: unknown, key: string, fallback: unknown): unkno
 	return (isRecordPosition(held) ? (held as Record<string, unknown>)[key] : held?.[`_${key}`]) ?? fallback;
 }
 
-export function listSeparatorOf(node: object): unknown {
-	return chosenSeparatorOf(node) ?? slotSeparatorOf(node);
-}
-
-export function listSeparator(this: object): unknown {
-	return listSeparatorOf(this);
+export function listSeparatorOf(node: object, fallback?: unknown): unknown {
+	return chosenSeparatorOf(node) ?? slotSeparatorOf(node) ?? (treeTokenOf(node) === undefined ? fallback : undefined);
 }
 
 export const isGroupConfig = (value: unknown, keys: readonly string[]): boolean =>
@@ -846,7 +835,7 @@ export function seatWith(
 export function isNode(v: unknown): v is AnyUntypedNode {
 	if (v === null || typeof v !== 'object') return false;
 	if (typeof (v as { readonly $type?: unknown }).$type !== 'number') return false;
-	return sourceOf(v) !== undefined || treeTokenOf(v) !== undefined;
+	return (v as Partial<NodeMarker>)[NODE_BRAND] === true || isHandle(v) || isObjectNode(v) || treeTokenOf(v) !== undefined;
 }
 
 export function describeValue(v: unknown): string {
@@ -1092,9 +1081,8 @@ export { admitChildren, engineArenaOf, currentHandle, dispatched, inEngine, hydr
 export { checkDelimited, type DelimitedSpec } from './delimited-check.ts';
 export { inTreeEngine } from './engine-scope.ts';
 export { metricsEnabled, recordFfi } from './metrics.ts';
-export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, layoutOf, writtenSides, carryPlace, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree, carryParsed, placeOf } from './node-data.ts';
+export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, layoutOf, writtenSides, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree } from './node-data.ts';
 export { TREE, holdTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
-export { SOURCE, sourceOf } from './source-stamp.ts';
 export { stageLeaf, stageNode } from './draft.ts';
 export type { DraftKinds } from './draft-kinds.ts';
 export { leafLiteral, leafText, type LeafLiteral } from './leaf-literal.ts';

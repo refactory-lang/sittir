@@ -11774,6 +11774,10 @@ The lines that make a list owner's view read as an array (`ListViewParts`): the 
 
 The same lines for a separated list that is the list itself. Its length, its options and its items come from its own data. The view takes the items the list was made from (`given`) and, where the list shows a wrapper's content in place of the wrapper, those contents (`contents`): then its index slots are filled at once (`holdBuiltItems`). A list that is read is given none and fills them at their first use. Its `separator` is the one its builder was given or its source spells (`listSeparatorOf`), else the kind's default for a list that was built.
 
+### `packages/codegen/src/emitters/node-members.ts::separatorLines`
+
+The `separator` member of a list's view as a function of its own, named after the view's other hoisted members; no line for a list without that option. `readOf` gives the body from the option's default, which is what both storages' views read where the list chose none and holds no parsed tree. `self` is the type the function's `this` has.
+
 ### `packages/codegen/src/emitters/kind-id-rust.ts::kindConstName`
 
 The Rust constant a kind has in `kind_ids.rs`: the screaming-snake name of its member and kind. `kind_ids.rs` and every generated attribute that names a kind take the name from here, so a kind has one spelling in native code.
@@ -14406,7 +14410,7 @@ Decides every block of a grammar's node tests from the node map: which kinds are
 
 An alias kind gets no test of its own: it is not on `ir`, and every parent test that seats one exercises its builder.
 
-Every node a test builds passes through the file's `expectBuiltNode`: `sourceOf` gives `Factory`, it has no `$source` member, `isNode` takes it, and its string-key twin (`Object.fromEntries(Object.entries(node))`), the same keys without the stamp, is no node. That pins the node fact for every built kind of the grammar.
+Every node a test builds passes through the file's `expectBuiltNode`: it has no `$source` member, `isNode` takes it, and its string-key twin (`Object.fromEntries(Object.entries(node))`), the same keys without what makes it a node, is none. That pins the node fact for every built kind of the grammar.
 
 #### body
 

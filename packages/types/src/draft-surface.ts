@@ -1,6 +1,6 @@
 import type { ArgsOf } from './index.ts';
 import type { GrammarTriviaEntry, TriviaItem } from './core-types.ts';
-import type { Admit, HoldsSource, HoldsTree, Seat } from './node-surface.ts';
+import type { Admit, NodeMarker, Seat } from './node-surface.ts';
 import type { ClearedBy, FlatHint, FlatKeyNames, FlatOf, IntersectionOf, IsBroadNumber, ListSlotHint, ListSlotsOf, ListViewHint, SlotHintsOf, SlotInput, SlotOptional, SlotRest } from './slot-hints.ts';
 
 declare const DraftMember: unique symbol;
@@ -19,7 +19,7 @@ export interface DraftNode<Kind extends number = number> {
 
 type DraftNodeOf<R> = R extends { readonly $type: infer Kind extends number } ? DraftNode<Kind> : R;
 
-type WithDrafts<V> = V extends HoldsSource | HoldsTree
+type WithDrafts<V> = V extends NodeMarker
 	? V | DraftNodeOf<V>
 	: V extends number
 		? IsBroadNumber<V> extends true
@@ -158,7 +158,7 @@ export interface DraftArray<E, Given = never> extends Array<DraftItem<E>> {
 type Lists<V> = V extends readonly unknown[] ? V : never;
 type Singles<V> = V extends readonly unknown[] ? never : Extract<V, object | number>;
 type ItemOf<V> = V extends readonly (infer E)[] ? E : ListItem<V>;
-type RowItem<Hint> = Hint extends ListSlotHint<infer Row> ? (Row extends readonly unknown[] ? (number extends Row['length'] ? Extract<Row[number], HoldsSource | HoldsTree | number> : never) : never) : never;
+type RowItem<Hint> = Hint extends ListSlotHint<infer Row> ? (Row extends readonly unknown[] ? (number extends Row['length'] ? Extract<Row[number], NodeMarker | number> : never) : never) : never;
 type ItemGiven<N, K> = (K extends keyof SlotHintsOf<N> ? ItemOf<Lists<NonNullable<SlotInput<N, K>>>> : never) | (K extends keyof ListSlotsOf<N> ? RowItem<ListSlotsOf<N>[K]> : never);
 type SlotRead<N, K> = K extends keyof N
 	? N[K] extends () => infer R

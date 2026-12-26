@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { markEdited, detachCoordinates, carryPlace, holdParsedTree, holdTree, PLAIN_KINDS, sideOf, toNodeData, treeHandleOf } from '../src/node-data.ts';
+import { markEdited, detachCoordinates, holdParsedTree, holdTree, PLAIN_KINDS, sideOf, toNodeData, treeHandleOf } from '../src/node-data.ts';
 import { mintTreeToken, registerTree, treeTokenOf } from '../src/tree-token.ts';
 
 // A coordinate crosses only while it holds its tree, so a copy of each
@@ -221,7 +221,6 @@ describe('sideOf', () => {
 		const read = { $type: 5, $_layout: { at: at(5, 4, 5) } };
 		holdTree(read, token);
 		const draft = markEdited({ ...read, $_layout: { ...read.$_layout, trivia: { trailing: [8] } } });
-		carryPlace(read, draft);
 		expect(sideOf(draft, 'trailing')).toEqual([8]);
 		expect(sideOf(draft, 'leading')).toEqual([]);
 		expect(sideOf({ $type: 5 }, 'leading')).toEqual([]);
@@ -252,14 +251,11 @@ describe('the edges of the render root', () => {
 });
 
 describe('a built node rebuilt from a parsed one', () => {
-	it('names that node for the sides it does not hold', () => {
+	it('crosses with what it holds, and names no other node', () => {
 		const { token } = tableTree(13);
 		const read = { $type: 5, $_layout: { at: at(5, 6, 7) } };
 		holdTree(read, token);
-		const draft = markEdited({ ...read, _a: 1 });
-		carryPlace(read, draft);
-		const out = toNodeData(draft as never, PLAIN_KINDS) as unknown as { $_layout: Record<string, unknown> };
-		expect(out.$_layout.sides).toEqual(at(5, 6, 7));
+		expect(toNodeData(markEdited({ ...read, _a: 1 }) as never, PLAIN_KINDS)).toEqual({ $type: 5, _a: 1 });
 	});
 });
 

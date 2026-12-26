@@ -9,8 +9,8 @@ export type { BranchHint, CountedHintOf, FlatHint, ListSlotHint, ListViewHint, L
 /** The member a parsed object holds its `TreeToken` under. Type-only: no value of it is exported. */
 export declare const TreeMember: unique symbol;
 
-/** The member a node holds its source stamp under. Type-only: no value of it is exported. */
-export declare const SourceMember: unique symbol;
+/** The brand a node carries. Type-only: no value of it is exported. */
+export declare const NodeBrand: unique symbol;
 /** The type-only key a fold's narrowed surface carries its narrowing under, so a node of it resolves to the same narrowing under another surface map. Nothing holds it at run time. */
 export declare const NarrowingMember: unique symbol;
 
@@ -37,9 +37,9 @@ export interface HoldsTree {
 	readonly [TreeMember]: TreeToken;
 }
 
-/** A node: an object a factory built or a parse read, stamped with which of them produced it; a copy keeps its stamp. Every `.Bound` and `.Parsed` node is one. */
-export interface HoldsSource {
-	readonly [SourceMember]: 0 | 2;
+/** A node: an object a builder or a parse gave, told from a plain object by its brand. Every `.Bound` and `.Parsed` node is one, and a leaf a builder made. */
+export interface NodeMarker {
+	readonly [NodeBrand]: true;
 }
 
 /**
@@ -49,7 +49,7 @@ export interface HoldsSource {
  * together with the first place it was put in. It holds no trivia and has no address, so it is never `$equals` a node;
  * the leaf read back from its holder is the kind's node, and trivia written through that read stays at that site.
  */
-export interface LeafLiteral<Kind extends number = number, Text extends string = string> extends HoldsSource {
+export interface LeafLiteral<Kind extends number = number, Text extends string = string> extends NodeMarker {
 	/** The leaf's kind id. */
 	readonly $type: Kind;
 	/**
@@ -99,7 +99,7 @@ export type NarrowTo<T, D extends number> = T extends number
 
 type WidenElements<R extends readonly unknown[], C> = [C] extends [never] ? R : { [I in keyof R]: R[I] | C };
 
-type NodeMarkerKeys = keyof HoldsSource | keyof HoldsTree;
+type NodeMarkerKeys = keyof NodeMarker | keyof HoldsTree;
 type NarrowingMarkers = NodeMarkerKeys | typeof refusedWords | typeof shadowedTexts;
 /** A node of kind `S` read as narrower than its kind: a slot in `Reads` reads as given there, and every other slot as `S` reads it. Its `$with` setters take what `S`'s take. Each returns the node with the slot read as the value given, as far as the value's type tells, and with the other slots' narrowings kept, except those that setting this slot clears. */
 export type Narrowed<S, R, Reads> = { readonly $with: NarrowedSetters<S, R, Reads> } & Omit<S, keyof Reads> & Reads & { readonly [NarrowingMember]?: Admit<R> };
@@ -199,7 +199,7 @@ type FoldNode<Given, Id, Facts extends FoldFacts, Held = FoldMember<Facts['nodes
 type FoldSurface<R, ByKindId> = 0 extends 1 & R ? R : FoldNodeSurface<Exclude<R, ListIn<R>>, ByKindId> | FoldListSurface<ListIn<R>, ByKindId>;
 type FoldListSurface<List extends readonly unknown[], ByKindId> = { readonly [I in keyof List]: FoldSurface<List[I], ByKindId> };
 type FoldNodeSurface<R, ByKindId> = R extends unknown ? (ReadsAsBound<R> extends true ? R : Resolve<R, ByKindId>) : never;
-type ReadsAsBound<R> = R extends HoldsTree ? false : R extends HoldsSource & { $render(): string; readonly [NarrowingMember]?: infer N } ? (unknown extends N ? false : true) : false;
+type ReadsAsBound<R> = R extends HoldsTree ? false : R extends NodeMarker & { $render(): string; readonly [NarrowingMember]?: infer N } ? (unknown extends N ? false : true) : false;
 type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
 
 /**
@@ -308,7 +308,7 @@ type FoldSpread<A, Self> = A extends readonly unknown[]
 			: A
 		: readonly A[number][]
 	: A;
-type FoldSelf<Id, SelfHeld extends boolean> = SelfHeld extends true ? { readonly $type: Id } & { readonly [K in keyof HoldsSource | keyof HoldsTree]?: never } : { readonly $type: Id };
+type FoldSelf<Id, SelfHeld extends boolean> = SelfHeld extends true ? { readonly $type: Id } & { readonly [K in NodeMarkerKeys]?: never } : { readonly $type: Id };
 /** What the arguments of a fold builder over a list give, as a config of its one slot `Slot`: past a leading options object when `Options`, the arguments, one array of them, or a lone config holding them when `Keyed`. A lone node or config of the fold `Id` itself is given as it is; where the fold holds its own kind (`SelfHeld`), such a node is an item. */
 export type FoldItems<A, Id, Slot extends PropertyKey, Options extends boolean = false, Keyed extends boolean = false, SelfHeld extends boolean = false> = FoldArguments<AfterOptions<A, Options>, Id, Slot, Keyed, SelfHeld>;
 /** What the one value of a fold builder over one slot `Slot` gives, as a config of that slot. A config that holds the slot, and a node or config of the fold `Id` itself, are given as they are; where the fold holds its own kind (`SelfHeld`), such a node is the slot's value. */
@@ -395,8 +395,6 @@ type AdmitNode<V> = V extends { readonly $type: infer Id extends number }
 	: V extends readonly unknown[]
 		? { [I in keyof V]: Admit<V[I]> }
 		: V;
-
-type NodeMarker = HoldsSource | HoldsTree;
 
 type IsOneOf<V, U> = true extends (U extends unknown ? IsExactly<V, U> : never) ? true : false;
 

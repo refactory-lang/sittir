@@ -15,7 +15,7 @@ import {
 	wordOf,
 	type RecordCell
 } from '@sittir/common/engine';
-import { builtSideWords, decodeBuiltSide, type BuiltSide } from '../../common/src/record-cell.ts';
+import { builtSideWords, decodeBuiltSide, storedSeparatorIn, type BuiltSide } from '../../common/src/record-cell.ts';
 import { getActiveBackend } from '../src/backend.ts';
 
 type Entry = Record<string, unknown> & {
@@ -128,8 +128,8 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		}
 	});
 
-	it("writes what a copy keeps of a side record, the node it was edited from, its list's settings and trailing choice, its document's flanks and its slots' layouts, and reads each back", () => {
-		const whole: BuiltSide = { sides: [9, 0, 0, 3, 8], delimiter: 2, separator: 5, trailingChoice: true, flanks: 1 + 8 * 2 ** 8, slots: [1, ...Array.from({ length: format!.sideRun.slots.words }, (_, n) => n + 1)] };
+	it("writes what a copy keeps of a side record, its list's settings and trailing choice, its document's flanks and its slots' layouts, and reads each back", () => {
+		const whole: BuiltSide = { delimiter: 2, separator: 5, trailingChoice: true, flanks: 1 + 8 * 2 ** 8, slots: [1, ...Array.from({ length: format!.sideRun.slots.words }, (_, n) => n + 1)] };
 		const fields = Object.keys(whole) as (keyof BuiltSide)[];
 		for (const trailingChoice of [true, false]) {
 			for (let held = 0; held < 2 ** fields.length; held++) {
@@ -137,7 +137,9 @@ describe('the record cell decoder reads what the native codec writes', () => {
 				expect(decodeBuiltSide([7, ...builtSideWords(side, format!)], 1, format!)).toEqual(side);
 			}
 		}
-		expect(builtSideWords({ sides: undefined, delimiter: undefined, separator: undefined, trailingChoice: false, flanks: undefined, slots: undefined }, format!)).toEqual([format!.sideTrailingChoice.bit]);
+		expect(builtSideWords({ delimiter: undefined, separator: undefined, trailingChoice: false, flanks: undefined, slots: undefined }, format!)).toEqual([format!.sideTrailingChoice.bit]);
+		expect(storedSeparatorIn(whole, format!)).toBe(3);
+		expect(storedSeparatorIn({ ...whole, slots: undefined }, format!)).toBeUndefined();
 		expect(() => decodeBuiltSide([format!.sideTrailingChoice.value], 0, format!)).toThrow("a trailing choice's value without the choice");
 	});
 });

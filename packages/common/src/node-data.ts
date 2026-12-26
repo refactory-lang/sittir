@@ -2,11 +2,11 @@ import type { AnyUntypedNode, ByteSpan, ErrorRegion, NodeLayout, NodeTrivia, Nod
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { packedSite, type CellSite, type NodeIdFormat } from './record-cell.ts';
 import { decodeIndex, isCoordinate, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
-import { assertHoldsTree, copyTreeToken, holdsTree, holdTreeOn, namesTree, nativeHandleOf, nodeNameOf, releaseTreeOn, treeOf, treeOfToken, treeTokenOf, type TreeToken } from './tree-token.ts';
+import { assertHoldsTree, copyTreeToken, holdsTree, holdTreeOn, nativeHandleOf, nodeNameOf, releaseTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
-import { dataOf, HANDLE_FIELDS, hasHolder, isLeafHandle, isParsedPosition, isRecordPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
+import { dataOf, HANDLE_FIELDS, hasHolder, isLeafHandle, isRecordPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
 import { hydrateStored, ownerOf } from './engine-scope.ts';
 import { routeReadOf, storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
@@ -141,50 +141,13 @@ export function asReadOutput<T extends object>(value: T): T & ReadOutput {
 	return value as T & ReadOutput;
 }
 
-/** `holdTree` for what a read returned: each object also records that a read produced it (`isParsed`). */
+/** `holdTree` for what a read returned. */
 export function holdParsedTree(value: ReadOutput, token: TreeToken): void {
-	forEachReadObject(value, (node) => holdParsed(node, token));
+	forEachReadObject(value, (node) => holdTreeOn(node, token));
 }
 
 export function holdParsedCoordinate(coordinate: NodeCoordinate, token: TreeToken): void {
-	if (typeof coordinate.$type === 'number') holdParsed(coordinate, token);
-}
-
-function holdParsed(node: object, token: TreeToken): void {
-	holdTreeOn(node, token);
-	markParsed(node);
-}
-
-const PARSED = Symbol('sittir.parsed');
-const parsedNonExtensible = new WeakSet<object>();
-
-type ReadStamped = { [PARSED]?: object };
-
-function markParsed(node: object): void {
-	const data = dataOf(node);
-	if (Object.isExtensible(data)) (data as ReadStamped)[PARSED] = data;
-	else parsedNonExtensible.add(data);
-}
-
-/** Whether a read produced `node`, or rebuilt it from one that did (`carryParsed`). A copy made any other way is not. */
-export function isParsed(node: object): boolean {
-	return isHeldParsed(node) || isParsedPosition(node);
-}
-
-export function isHeldParsed(node: object): boolean {
-	const data = dataOf(node);
-	return (data as ReadStamped)[PARSED] === data || parsedNonExtensible.has(data);
-}
-
-export function copiedData<T extends object>(data: T, tokens?: CopyTokens): T {
-	const copy = { ...data };
-	if ((copy as ReadStamped)[PARSED] === undefined) return copy;
-	(copy as ReadStamped)[PARSED] = undefined;
-	if (!isHeldParsed(data)) return copy;
-	markParsed(copy);
-	const source = places.get(data);
-	if (source !== undefined) places.set(copy, tokens === undefined ? source : { ...source, token: tokens.of(source.token) });
-	return copy;
+	if (typeof coordinate.$type === 'number') holdTreeOn(coordinate, token);
 }
 
 export class CopyTokens {
@@ -211,15 +174,9 @@ export function copiedPosition(data: object, tokens = new CopyTokens()): object 
 	const at = coordinateOf(data);
 	const token = at?.$treeHandle === undefined ? undefined : treeTokenOf(data);
 	if (token === undefined) return data;
-	const copy = isCoordinate(data) || holdsSlots(data) ? { ...at } : copiedData(data);
-	holdParsed(copy, tokens.of(token));
+	const copy = isCoordinate(data) || holdsSlots(data) ? { ...at } : { ...data };
+	holdTreeOn(copy, tokens.of(token));
 	return copy;
-}
-
-/** Make `to` count as read when `from` does, and return `to`: for a read node a wrap or a materialization rebuilds. */
-export function carryParsed<T>(from: object, to: T): T {
-	if (isParsed(from) && to !== null && typeof to === 'object') markParsed(to);
-	return to;
 }
 
 export function enterPath(path: Set<object>, value: object): void {
@@ -303,7 +260,7 @@ export function keyName(key: number, format: NodeIdFormat): { readonly node: num
 	return key >= 0 ? { node: key, site: 0 } : { node: Math.floor(-key / sites), site: -key % sites };
 }
 
-export function nodeKey(node: number, site: number, format: NodeIdFormat): number {
+function nodeKey(node: number, site: number, format: NodeIdFormat): number {
 	if (site === 0) return node;
 	if (node >= 2 ** format.holderBits) throw new Error(`the record at ${node} is past the ${2 ** format.holderBits} addresses a node's key holds`);
 	return -(node * 2 ** (format.itemBits + format.wordBits) + site);
@@ -374,57 +331,11 @@ export function markEdited<T extends object>(data: T): T {
 	return out;
 }
 
-/**
- * Where a node sits in the source it came from: the tree, held by its token,
- * and the node's coordinate there.
- */
-export interface SourceIdentity {
-	readonly token: TreeToken;
-	readonly index: number;
-	readonly treeHandle: number;
-	readonly end: number;
-	readonly span: { readonly start: number; readonly end: number };
-	readonly kind: number;
-}
-
-const places = new WeakMap<object, SourceIdentity>();
-
-/**
- * The source identity of a node: a read node's own coordinate and tree, or
- * the identity an edit carried forward from the node it rebuilt
- * (`carryPlace`). Evidence of layout only; nothing slices it.
- */
-export function placeOf(node: object): SourceIdentity | undefined {
-	const carried = places.get(dataOf(node));
-	if (carried !== undefined) return carried;
-	const token = treeTokenOf(node);
-	const at = coordinateOf(node);
-	if (token === undefined || at === undefined) return undefined;
-	return { token, index: coordinateIndex(at, treeOf(node)?.arena?.format.nodeId), treeHandle: at.$treeHandle, end: at.$end, span: at.$span, kind: at.$type };
-}
-
 export const ENTRY_HOLDS_NO_SIDES = 'an ERROR read as a side entry holds no sides: a side entry never holds sides of its own';
 
 export function refuseErrorEntry(node: object): void {
-	if ((node as { readonly $type?: unknown }).$type === ERROR_KIND_ID && placeOf(node) === undefined) throw new Error(ENTRY_HOLDS_NO_SIDES);
-}
-
-/** Make `to` keep the source identity `from` has: the node an edit rebuilt from it. */
-export function carryPlace(from: object, to: object, tokens?: CopyTokens): void {
-	const source = placeOf(from);
-	if (source !== undefined) places.set(dataOf(to), tokens === undefined ? source : { ...source, token: tokens.of(source.token) });
-}
-
-export function standFor(to: object, source: SourceIdentity | undefined): void {
-	if (source === undefined) return;
-	markParsed(to);
-	places.set(dataOf(to), source);
-}
-
-export function standForNothing(node: object): void {
-	const data = dataOf(node);
-	places.delete(data);
-	if (isHeldParsed(data)) (data as ReadStamped)[PARSED] = undefined;
+	const { $type, $link } = node as { readonly $type?: unknown; readonly $link?: object | null };
+	if ($type === ERROR_KIND_ID && coordinateOf(node) === undefined && ($link == null || hasHolder(node))) throw new Error(ENTRY_HOLDS_NO_SIDES);
 }
 
 /** A tree whose trivia table answers for a node: the tree and the node's index in it. */
@@ -444,11 +355,6 @@ function tableOf(tree: TreeHandle | undefined, index: number | undefined): Table
 export function tableAt(node: object, built: ArenaRef | undefined = arenaRefOf(node)): TableAt | undefined {
 	if (built === undefined) return tableOf(treeOf(node), indexOf(node));
 	return built.at === undefined ? undefined : { tree: built.arena.tree, index: built.at };
-}
-
-/** The tree of the node a source identity names, while it lives. */
-function sourceTree(source: SourceIdentity): TreeHandle | undefined {
-	return treeOfToken(source.token);
 }
 
 /**
@@ -509,16 +415,19 @@ export function layoutOf(node: object): CarriedLayout {
 
 /**
  * The separator a list writes between its items, as a grammar id: its tree's for a parsed list
- * (its slot's stored one, else the one the read-time options render), else that of the list it
- * was rebuilt from (`placeOf`); `undefined` when none answers.
+ * (its slot's stored one, else the one the read-time options render), else the one its own slot
+ * stores, which an edit carries; `undefined` when none answers.
  */
 export function slotSeparatorOf(node: object): number | undefined {
 	const tree = treeOf(node);
 	const index = indexOf(node);
 	if (tree?.slotSeparator !== undefined && index !== undefined) return tree.slotSeparator(index, tree.arena?.readOfView(node));
-	const source = placeOf(node);
-	const from = source === undefined ? undefined : sourceTree(source);
-	return source === undefined ? undefined : from?.slotSeparator?.(source.index, undefined);
+	const arena = arenaRefOf(node);
+	return arena?.at === undefined ? storedSeparator(layoutIn(node)?.slots) : arena.arena.storedSeparatorAt(arena.at);
+}
+
+function storedSeparator(slots: readonly unknown[] | undefined): number | undefined {
+	return (slots as readonly { readonly separator?: number }[] | undefined)?.find(({ separator }) => separator !== undefined)?.separator;
 }
 
 function heldUnitSides(node: object): readonly UnitSidesWire[] | undefined {
@@ -862,8 +771,7 @@ export function writtenSides(node: object, resolved?: ArenaRef): NodeTrivia | un
  * which the render slices from the source the engine still holds and frames
  * with the sides its tree's trivia table gives it; one whose range holds a
  * write is read there instead. A built node crosses as its storage and the
- * sides it holds, and names the node it was rebuilt from (`$_layout.sides`)
- * for the sides it does not hold.
+ * sides it holds.
  */
 export function toNodeData(node: AnyUntypedNode, view: KindView, owner?: object, named?: object[], crossed?: CrossedNode[]): AnyUntypedNode {
 	return toNodeValue(node, view, rootEdges(node), true, owner, named, crossed) as AnyUntypedNode;
@@ -948,10 +856,9 @@ export interface PointSpanData {
  * crosses with it, its list slots' stored layout (`slots`, as a read gives
  * it), a snapshot node's span, the flanks of a snapshot's root as its read
  * stamped them or those an edited root carries (`flanks`), a list's own
- * trailing choice (`trailing`), the node a built node takes its missing sides
- * and slots from (`sides`, a coordinate), and the edges whose neighbour
- * changed (`changed`), where its sides drop their layout runs. Absent when
- * the node has none of these.
+ * trailing choice (`trailing`), and the edges whose neighbour changed
+ * (`changed`), where its sides drop their layout runs. Absent when the node
+ * has none of these.
  */
 export interface NodeDataLayout {
 	trivia?: unknown;
@@ -960,7 +867,6 @@ export interface NodeDataLayout {
 	span?: PointSpanData;
 	flanks?: number;
 	trailing?: boolean;
-	sides?: Record<string, unknown>;
 	changed?: ChangedEdges;
 }
 
@@ -1080,7 +986,7 @@ function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
 	const edges = bears ? changed : NO_EDGES;
 	if (owner !== undefined && slot !== undefined) refuseOtherEngine(RENDERED_NODE, value, owner);
 	const built = arenaRefOf(value);
-	if (fold && built?.at !== undefined && !isParsed(value)) {
+	if (fold && built?.at !== undefined && treeTokenOf(value) === undefined) {
 		nameIn(walk, value);
 		return builtCrossing(built.at, value.$type, edges);
 	}
@@ -1134,12 +1040,7 @@ function finishNodeValue(value: Record<string, unknown>, out: Record<string, unk
 		setLayout(out, 'trivia', mapSideEntries(trivia as TriviaSides<unknown>, entryOf));
 	}
 	if (units !== undefined && units.length > 0) setLayout(out, 'units', mapUnitSides(units, entryOf));
-	const source = fold ? placeOf(value) : undefined;
-	if (source !== undefined && namesTree(source.token)) {
-		setLayout(out, 'sides', coordinateCrossing({ $treeHandle: source.treeHandle, $end: source.end, $span: source.span, $type: source.kind }, source.token, walk));
-	}
-	const layout = out.$_layout as NodeDataLayout | undefined;
-	if ((edges.leading || edges.trailing) && (layout?.trivia !== undefined || layout?.sides !== undefined)) setLayout(out, 'changed', edges);
+	if ((edges.leading || edges.trailing) && (out.$_layout as NodeDataLayout | undefined)?.trivia !== undefined) setLayout(out, 'changed', edges);
 	if (holdsSlots(out)) delete out.$text;
 }
 

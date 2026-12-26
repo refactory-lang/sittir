@@ -1,12 +1,11 @@
-import type { AnyUntypedNode, QuerySlotEntry } from '@sittir/types';
+import type { AnyUntypedNode, NodeMarker, QuerySlotEntry } from '@sittir/types';
 import { isFlagPlace, isVerbatimPlace, type Arena, type BuiltPlaceRow } from './built-arena.ts';
 import { hydrateOn, type TreeEngineHandle } from './engine-scope.ts';
 import { dataOf, HANDLE, isObjectNode, isRecordPosition, resolveRoot, type ObjectLink, type RecordPosition } from './handle.ts';
 import type { CopyTokens } from './node-data.ts';
 import { isCoordinate } from './read.ts';
 import { childPosition, recordCount, recordFlag, recordItem, recordLength, recordSlot } from './record-view.ts';
-import { Source } from './source.ts';
-import { SOURCE } from './source-stamp.ts';
+import { NODE_BRAND } from './node-brand.ts';
 import { hydrateWith, isTypedNode, linked, opaqueText, readChild, type WrapNode } from './stored-slot.ts';
 
 type Members = Readonly<Record<string, unknown>>;
@@ -66,7 +65,7 @@ export class ObjectNode extends StoredNode {
 	override kept(copies: CopyTokens | undefined): unknown {
 		const objects = this.#handle?.objects;
 		if (objects === undefined) return this.node;
-		return copies === undefined ? this.#stored : objects.copyOf(this.#stored, copies);
+		return objects.unrouted(copies === undefined ? this.#stored : objects.copyOf(this.#stored, copies));
 	}
 
 	slot([, , , key]: QuerySlotEntry): unknown {
@@ -86,7 +85,8 @@ export class ObjectNode extends StoredNode {
 		const objects = this.#handle?.objects;
 		if (objects === undefined) return super.keptItem(row, at, copies);
 		const stored = this.#itemAt(row[3], at);
-		return copies !== undefined && typeof stored === 'object' && stored !== null ? objects.copyOf(stored, copies) : stored;
+		if (typeof stored !== 'object' || stored === null) return stored;
+		return objects.unrouted(copies === undefined ? stored : objects.copyOf(stored, copies));
 	}
 
 	#itemAt(key: string, at: number): unknown {
@@ -191,8 +191,8 @@ export class AccessorNode extends StoredNode {
 	}
 }
 
-function bare({ $type, $tree, $at, $link, $cellWord, $item }: RecordPosition): RecordPosition & { readonly [SOURCE]: Source } {
-	return { $type, $tree, $at, $_layout: undefined, $link, $cellWord, $item, [SOURCE]: Source.Factory };
+function bare({ $type, $tree, $at, $link, $cellWord, $item }: RecordPosition): RecordPosition & NodeMarker {
+	return { $type, $tree, $at, $_layout: undefined, $link, $cellWord, $item, [NODE_BRAND]: true };
 }
 
 function recordNodeOf(position: RecordPosition, arena: Arena, node?: AnyUntypedNode): StoredNode {

@@ -27,14 +27,9 @@ import {
 } from '@sittir/common/utils';
 import { scopeBuilders } from '@sittir/common/engine';
 import {
-	carryParsed,
-	carryPlace,
 	carryRoute,
 	detachCoordinate,
 	holdsSlots,
-	SOURCE,
-	Source,
-	sourceOf,
 	holdTree,
 	holdTreeOn,
 	layoutOf,
@@ -964,15 +959,12 @@ function materializeValue(
 		const layout = { ...layoutOf(value), ...(materialized.$_layout as NodeLayout | undefined) };
 		if (Object.keys(layout).length > 0) materialized.$_layout = layout;
 	}
-	carryPlace(value, materialized);
-	const source = sourceOf(value);
-	if (source !== undefined) (materialized as { [SOURCE]?: Source })[SOURCE] = source;
 	if (detached && holdsSlots(materialized)) detachCoordinate(materialized);
 	if (token !== undefined) {
 		holdTreeOn(materialized, token);
 		carryRoute(value, materialized);
 	}
-	return carryParsed(value, materialized);
+	return materialized;
 }
 
 export function slotValuesOf(

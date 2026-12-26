@@ -575,7 +575,7 @@ A refusal's path one key or tuple index deeper, dotted, with no leading dot at t
 
 ### `packages/types/src/node-surface.ts::NodeMarker`
 
-What makes an object a node, for admission and for the refusal walk alike: a source stamp (`HoldsSource`) or a held tree (`HoldsTree`), the same fact `isNode` tests at run time. `Admit` requires it of a member with a numeric `$type`, the walk stops at a value that carries it (`MemberRefusals`), and a declared shape's members that carry it are nodes, not configs to check keys against (`Configs`). One definition serves all three. Neither member's symbol is exported as a value, so no literal carries one: a config that names `$render` or `$source` is still a config, and both keys are undeclared, refused like any other. No node has a `$source` member; provenance is read by `sourceOf`.
+What makes an object a node, for admission and for the refusal walk alike, the same fact `isNode` tests at run time. Every `.Bound` and `.Parsed` node and every leaf a builder made has it; a parsed node also holds its tree (`HoldsTree`). `Admit` requires it of a member with a numeric `$type`, the walk stops at a value that carries it (`MemberRefusals`), and a declared shape's members that carry it are nodes, not configs to check keys against (`Configs`). One definition serves all three. Its symbol (`NodeBrand`) is not exported as a value, so no literal carries it: a config that names `$render` is still a config, and the key is undeclared, refused like any other.
 
 ### `packages/types/src/node-surface.ts::ListOf`
 
@@ -1120,7 +1120,7 @@ The refusals a row adds to `RefusingInput`: `RefuseLoneList` and `RefuseNumericF
 
 ### `packages/types/src/node-surface.ts::LeafLiteral`
 
-The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the source mark (`HoldsSource`), so a slot admits it (`Admit`) as it admits a built node of the kind, and only the members a node has before it is placed: no `$trivia`, `$equals` or `$with`. `$type` and `$text` are read-only here, since the object itself isn't frozen; `$update` alone changes the text, so a `Text` literal says what the leaf was built with. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written. `Text` is the literal a word builder was given (its text parameter is `const`), which `WordRefusals` reads against the slot's words; text known only at run time leaves it `string`.
+The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the node's brand (`NodeMarker`), so a slot admits it (`Admit`) as it admits a built node of the kind, and only the members a node has before it is placed: no `$trivia`, `$equals` or `$with`. `$type` and `$text` are read-only here, since the object itself isn't frozen; `$update` alone changes the text, so a `Text` literal says what the leaf was built with. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written. `Text` is the literal a word builder was given (its text parameter is `const`), which `WordRefusals` reads against the slot's words; text known only at run time leaves it `string`.
 
 ### `packages/types/src/node-surface.ts::LeafLiteral::toString`
 

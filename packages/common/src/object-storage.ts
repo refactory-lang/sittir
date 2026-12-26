@@ -34,30 +34,22 @@ import {
 } from './handle.ts';
 import { isPlaced, notePlace, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import {
-	carryParsed,
-	carryPlace,
 	coordinateOf,
-	copiedData,
 	copiedPosition,
 	CopyTokens,
-	forEachReadObject,
 	isStorageKey,
 	keepName,
 	mapSideEntries,
 	mapUnitSides,
 	PLAIN_KINDS,
 	realignedUnits,
-	standForNothing,
 	storedLayoutOf,
 	toDetachedNodeData,
 	treeHandleOf,
 	type CarriedLayout,
-	type NodeDataLayout,
-	type ReadOutput
+	type NodeDataLayout
 } from './node-data.ts';
 import { flanksBeside, isCoordinate, type TriviaSideName } from './read.ts';
-import { Source } from './source.ts';
-import { SOURCE } from './source-stamp.ts';
 import { memberIn } from './spelled.ts';
 import { ObjectNode } from './stored-node.ts';
 import { linked } from './stored-slot.ts';
@@ -68,7 +60,6 @@ export interface NodeData {
 	$type: number;
 	$_layout?: (NodeDataLayout & { readonly at?: unknown }) | undefined;
 	[TREE]?: unknown;
-	[SOURCE]?: Source | undefined;
 	[slot: string]: unknown;
 }
 
@@ -119,18 +110,17 @@ const UNROUTED_NODE = '$update: this node was reached by no route from the root 
 const NOT_KEPT = '$update: the tree this node was read from was collected, because nothing kept its root: keep the root as long as you edit through its children';
 
 const isObject = (value: unknown): value is object => typeof value === 'object' && value !== null;
-const isBuilt = (value: object): value is NodeData => (value as NodeData)[SOURCE] === Source.Factory;
+const isBuilt = (value: object): value is NodeData => (value as NodeData)[TREE] == null;
 
 const isStart = (link: ObjectLink): link is ObjectRoot => 'born' in link;
 
+const isRouted = (value: object): boolean => isObjectNode(value) && value.$link != null;
 const entryKey = (entry: object): unknown => treeHandleOf(entry) ?? dataOf(entry);
 const heldEntries = (sides: readonly (TriviaSides<unknown> | null | undefined)[]): HeldEntries =>
 	new Map(sides.flatMap((side) => TRIVIA_SIDES.flatMap((name) => side?.[name] ?? [])).filter(isObject).map((entry) => [entryKey(entry), entry]));
 
 function ownData(node: object): NodeData {
-	const data = toDetachedNodeData(node as AnyUntypedNode, PLAIN_KINDS) as unknown as NodeData;
-	forEachReadObject(data as unknown as ReadOutput, (each) => void ((each as unknown as NodeData)[SOURCE] = Source.Factory));
-	return data;
+	return toDetachedNodeData(node as AnyUntypedNode, PLAIN_KINDS) as unknown as NodeData;
 }
 
 function newStart(born: number): ObjectRoot {
@@ -443,6 +433,10 @@ export class ObjectStorage {
 		return token === undefined || isCopyToken(token) ? value : copiedPosition(value);
 	}
 
+	unrouted(data: object): object {
+		return isBuilt(data) ? this.#handle!.view(data, this.#handle, null) : data;
+	}
+
 	#isOfReleased(link: ObjectLink | null | undefined): boolean {
 		return link != null && this.#receiver !== undefined && this.#receiver.born < 0 && heldRootOf(link) === this.#receiver;
 	}
@@ -478,13 +472,13 @@ export class ObjectStorage {
 	copyOf(data: object, tokens = new CopyTokens()): object {
 		if (!isBuilt(data)) return copiedPosition(data, tokens);
 		const open: NodeData[] = [];
-		const copy = this.#copied(data, open, tokens);
+		const copy = this.#copied(data, open);
 		for (let node = open.pop(); node !== undefined; node = open.pop()) this.#ownContent(node, open, tokens);
 		return copy;
 	}
 
-	#copied(data: NodeData, open: NodeData[], tokens: CopyTokens): NodeData {
-		const copy = copiedData(data, tokens);
+	#copied(data: NodeData, open: NodeData[]): NodeData {
+		const copy = { ...data };
 		open.push(copy);
 		return copy;
 	}
@@ -497,7 +491,7 @@ export class ObjectStorage {
 	#ownValue(value: unknown, open: NodeData[], tokens: CopyTokens): unknown {
 		if (!isObject(value)) return value;
 		if (Array.isArray(value)) return value.map((item) => this.#ownValue(item, open, tokens));
-		return isBuilt(value) ? this.#copied(value, open, tokens) : copiedPosition(value, tokens);
+		return isBuilt(value) ? this.#copied(value, open) : copiedPosition(value, tokens);
 	}
 
 	editing<T>(source: object, build: () => T): T {
@@ -555,14 +549,12 @@ export class ObjectStorage {
 		const handle = this.#handle!;
 		const start = startOf(handle);
 		const tokens = keeps ? undefined : new CopyTokens();
-		const made = copiedData(from, tokens);
+		const made = { ...from };
 		const layout = storedLayoutOf(source);
 		made.$type = kind;
 		made.$_layout = undefined;
 		if (!isBuilt(from)) for (const key of GIVEN_BY_READ) if (made[key] !== undefined) made[key] = undefined;
 		if (changes.length > 0 && made.$verbatim !== undefined) made.$verbatim = undefined;
-		made[SOURCE] = Source.Factory;
-		carryPlace(source, made, tokens);
 		if (survives) keepName(made, from);
 		if (tokens !== undefined) for (const key in from) if (isStorageKey(key) && !changes.some((change) => change.key === key)) made[key] = this.#ownCopy(from[key], tokens);
 		for (const { key, value } of changes) {
@@ -572,7 +564,7 @@ export class ObjectStorage {
 				continue;
 			}
 			if (typeof value === 'string' && typeof held === 'string' && memberIn(handle.querySlots[kind], key, held) === value) continue;
-			if (isObject(value) && isObject(held) && isSameData(held, dataOf(value))) made[key] = keeps && !isObjectNode(value) ? held : this.#ownCopy(held, tokens);
+			if (isObject(value) && isObject(held) && isSameData(held, dataOf(value))) made[key] = keeps && !isRouted(value) ? held : this.#ownCopy(held, tokens);
 			else made[key] = placeSlot(handle, kind, key, start, key, value);
 		}
 		if (options !== undefined) for (const [at, key] of (['_delimiter', '_separator'] as const).entries()) if (options[at] !== undefined || key in made) made[key] = options[at];
@@ -637,7 +629,7 @@ export class ObjectStorage {
 
 	#ownEntry(entry: object, placed: unknown): unknown {
 		if (!isObject(placed)) return placed;
-		if (isBuilt(placed)) return placed === entry ? this.copyOf(placed) : placed;
+		if (isBuilt(placed)) return !isRouted(entry) && placed === dataOf(entry) ? this.copyOf(placed) : placed;
 		return this.#handle !== undefined && keepsSource(this.#handle.current.trivia, (placed as NodeData).$type) ? placed : ownData(entry);
 	}
 
@@ -691,9 +683,7 @@ export class ObjectStorage {
 		this.#settleClaims(made, 0);
 		if (from !== data) {
 			for (const key of Object.keys(data)) if (!(key in from)) data[key] = undefined;
-			standForNothing(data);
 			Object.assign(data, from);
-			carryPlace(from, carryParsed(from, data));
 			view[INPUT] = data;
 		}
 		next.born = start.born;
@@ -722,7 +712,6 @@ export class ObjectStorage {
 		const fresh = this.#handle!.view(view[INPUT], this.#handle, view.$link ?? null) as Held;
 		takeMembers(view, fresh);
 		if (view.$cache !== fresh.$cache) view.$cache = fresh.$cache;
-		(view as unknown as NodeData)[SOURCE] = (fresh as unknown as NodeData)[SOURCE];
 	}
 
 	#dataAt(link: ObjectLink): NodeData | undefined {
@@ -909,7 +898,7 @@ function placeOne(handle: EngineHandle | undefined, kind: string | number, slot:
 	if (node[INPUT] === undefined) {
 		const text = node[LEAF_TEXT];
 		if (text !== undefined && own && holder !== null && !isPlaced(value as LeafLiteral)) objectsOf(handle).noteLeaf(value as LeafLiteral, holder, key, item);
-		return text === undefined ? objectsOf(handle).givenData(value) : { $type: node.$type, $text: text, $_layout: undefined, [SOURCE]: Source.Factory };
+		return text === undefined ? objectsOf(handle).givenData(value) : { $type: node.$type, $text: text, $_layout: undefined };
 	}
 	return objectsOf(handle).place(node as Held, holder, key, item, own);
 }

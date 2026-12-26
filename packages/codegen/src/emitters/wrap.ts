@@ -7,7 +7,7 @@ import { AbstractAssembledCompound, AssembledList, AssembledNonterminal, isNodeR
 import { envelopeListOf, envelopesOverList } from './node-projection.ts';
 import type { AssembledNode } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { interiorReadExpr, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, setterMember, triviaMembers, UPDATE_MEMBER_LINE, WITH_EDITS_MEMBER_LINE } from './node-members.ts';
+import { interiorReadExpr, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, separatorLines, setterMember, triviaMembers, UPDATE_MEMBER_LINE, WITH_EDITS_MEMBER_LINE } from './node-members.ts';
 import { viewedKinds, type ViewedNode } from './viewed-kinds.ts';
 import { DELIMITER_IMPORT, isMultiple, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankArmImports, blankForRead, spelledReadImports } from './shared.ts';
 import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
@@ -332,7 +332,7 @@ function selfListParts(node: AssembledList | AssembledAlias<AssembledList>, kind
 			throw new Error(`a record handle's list option '${key}' has no record reader: a parsed list's separator is its tree's`);
 		},
 		[`  node.length = recordLength(node, ${cellArgs(placeIn(places, self.storageKey), true)});`],
-		{ functions: [], value: 'listSeparator' }
+		{ functions: separatorLines(view, prefix, (fallback) => `listSeparatorOf(this, ${fallback})`, 'object'), value: `${prefix}$separator` }
 	);
 }
 
@@ -655,7 +655,7 @@ const WRAP_UTILS = [
 	'listItems',
 	'listIterator',
 	'listOption',
-	'listSeparator',
+	'listSeparatorOf',
 	'nodeEquals',
 	'ownerElements',
 	'ownerView',

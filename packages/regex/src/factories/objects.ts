@@ -19,10 +19,7 @@ import {
 	refuseJSON,
 	nodeEquals,
 	RECEIVER,
-	SOURCE,
-	Source,
 	HANDLE,
-	TREE,
 	INPUT,
 	ERROR_KIND_ID,
 	startOf,
@@ -94,8 +91,7 @@ export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bo
 		{
 			$type: TSKindId.Pattern as const,
 			_content: placeSlot(handle, 'pattern', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -121,7 +117,6 @@ function objectPattern$view(data: NodeData, handle: EngineHandle | undefined, ro
 		$withEdits: handleWithEdits,
 		$save: handleSave,
 		$errors: (data as { readonly $errors?: unknown }).$errors,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -148,8 +143,7 @@ export function buildAlternation(...args: unknown[]): T.Alternation.Bound {
 		{
 			$type: TSKindId.Alternation as const,
 			_terms: placeSlot(handle, 'alternation', 'terms', start, '_terms', _terms),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -173,7 +167,6 @@ function objectAlternation$view(data: NodeData, handle: EngineHandle | undefined
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -200,8 +193,7 @@ export function buildTerm(...args: unknown[]): T.Term.Bound {
 		{
 			$type: TSKindId.Term as const,
 			_term_group: placeSlot(handle, 'term', 'termGroups', start, '_term_group', _term_group),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -225,7 +217,6 @@ function objectTerm$view(data: NodeData, handle: EngineHandle | undefined, route
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -259,8 +250,7 @@ export function buildLookaroundAssertion(
 		{
 			$type: TSKindId.LookaroundAssertion as const,
 			_content: placeSlot(handle, 'lookaround_assertion', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -288,7 +278,6 @@ function objectLookaroundAssertion$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -312,8 +301,7 @@ export function buildLookaheadAssertion(config: T.LookaheadAssertion.Config): T.
 			$type: TSKindId.LookaheadAssertion as const,
 			_operator,
 			_pattern: placeSlot(handle, 'lookahead_assertion', 'pattern', start, '_pattern', _pattern),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -346,7 +334,6 @@ function objectLookaheadAssertion$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -370,8 +357,7 @@ export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): 
 			$type: TSKindId.LookbehindAssertion as const,
 			_operator,
 			_pattern: placeSlot(handle, 'lookbehind_assertion', 'pattern', start, '_pattern', _pattern),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -404,7 +390,6 @@ function objectLookbehindAssertion$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -436,8 +421,7 @@ export function buildCharacterClass(config: Partial<T.CharacterClass.Config> = {
 			_leading,
 			_class_atoms: placeSlot(handle, 'character_class', 'classAtoms', start, '_class_atoms', _class_atoms),
 			_trailing,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -473,7 +457,6 @@ function objectCharacterClass$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -508,8 +491,7 @@ export function buildPosixCharacterClass(value: Admit<T.PosixClassName>): T.Posi
 				'_posix_class_name',
 				_posix_class_name
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -537,7 +519,6 @@ function objectPosixCharacterClass$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -568,8 +549,7 @@ export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound
 			$type: TSKindId.ClassRange as const,
 			_start: placeSlot(handle, 'class_range', 'start', start, '_start', _start),
 			_end: placeSlot(handle, 'class_range', 'end', start, '_end', _end),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -597,7 +577,6 @@ function objectClassRange$view(data: NodeData, handle: EngineHandle | undefined,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -656,8 +635,7 @@ function _buildAnonymousCapturingGroup(value: Admit<T.Pattern>): T.AnonymousCapt
 		{
 			$type: TSKindId.AnonymousCapturingGroup as const,
 			_pattern: placeSlot(handle, 'anonymous_capturing_group', 'pattern', start, '_pattern', _pattern),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -688,7 +666,6 @@ function objectAnonymousCapturingGroup$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -716,8 +693,7 @@ export function buildNamedCapturingGroup(config: T.NamedCapturingGroup.Config): 
 			_operator,
 			_group_name: placeSlot(handle, 'named_capturing_group', 'groupName', start, '_group_name', _group_name),
 			_pattern: placeSlot(handle, 'named_capturing_group', 'pattern', start, '_pattern', _pattern),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -754,7 +730,6 @@ function objectNamedCapturingGroup$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -805,8 +780,7 @@ function _buildNonCapturingGroup(value: Admit<T.Pattern>): T.NonCapturingGroup.B
 		{
 			$type: TSKindId.NonCapturingGroup as const,
 			_pattern: placeSlot(handle, 'non_capturing_group', 'pattern', start, '_pattern', _pattern),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -835,7 +809,6 @@ function objectNonCapturingGroup$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -858,7 +831,7 @@ export function buildZeroOrMore(config: Partial<T.ZeroOrMore.Config> = {}): T.Ze
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectZeroOrMore$view(
-		{ $type: TSKindId.ZeroOrMore as const, _lazy, $_layout: undefined, [SOURCE]: Source.Factory },
+		{ $type: TSKindId.ZeroOrMore as const, _lazy, $_layout: undefined },
 		handle,
 		start
 	) as unknown as T.ZeroOrMore.Bound;
@@ -881,7 +854,6 @@ function objectZeroOrMore$view(data: NodeData, handle: EngineHandle | undefined,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -898,7 +870,7 @@ export function buildOneOrMore(config: Partial<T.OneOrMore.Config> = {}): T.OneO
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectOneOrMore$view(
-		{ $type: TSKindId.OneOrMore as const, _lazy, $_layout: undefined, [SOURCE]: Source.Factory },
+		{ $type: TSKindId.OneOrMore as const, _lazy, $_layout: undefined },
 		handle,
 		start
 	) as unknown as T.OneOrMore.Bound;
@@ -921,7 +893,6 @@ function objectOneOrMore$view(data: NodeData, handle: EngineHandle | undefined, 
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -938,7 +909,7 @@ export function buildOptional(config: Partial<T.Optional.Config> = {}): T.Option
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectOptional$view(
-		{ $type: TSKindId.Optional as const, _lazy, $_layout: undefined, [SOURCE]: Source.Factory },
+		{ $type: TSKindId.Optional as const, _lazy, $_layout: undefined },
 		handle,
 		start
 	) as unknown as T.Optional.Bound;
@@ -961,7 +932,6 @@ function objectOptional$view(data: NodeData, handle: EngineHandle | undefined, r
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -985,8 +955,7 @@ export function buildCountQuantifier(config: T.CountQuantifier.Config): T.CountQ
 			$type: TSKindId.CountQuantifier as const,
 			_content: placeSlot(handle, 'count_quantifier', 'content', start, '_content', _content),
 			_lazy,
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1018,7 +987,6 @@ function objectCountQuantifier$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1040,8 +1008,7 @@ export function buildBackreferenceEscape(value: Admit<T.GroupName>): T.Backrefer
 		{
 			$type: TSKindId.BackreferenceEscape as const,
 			_group_name: placeSlot(handle, 'backreference_escape', 'groupName', start, '_group_name', _group_name),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1069,7 +1036,6 @@ function objectBackreferenceEscape$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1091,8 +1057,7 @@ export function buildNamedGroupBackreference(value: Admit<T.GroupName>): T.Named
 		{
 			$type: TSKindId.NamedGroupBackreference as const,
 			_group_name: placeSlot(handle, 'named_group_backreference', 'groupName', start, '_group_name', _group_name),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1120,7 +1085,6 @@ function objectNamedGroupBackreference$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1150,8 +1114,7 @@ export function buildCharacterClassEscape(
 		{
 			$type: TSKindId.CharacterClassEscape as const,
 			_content: placeSlot(handle, 'character_class_escape', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1179,7 +1142,6 @@ function objectCharacterClassEscape$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1251,8 +1213,7 @@ export function buildUnicodePropertyValueExpression(
 				'_unicode_property_value',
 				_unicode_property_value
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1284,7 +1245,6 @@ function objectUnicodePropertyValueExpression$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1329,8 +1289,7 @@ export function buildIdentityEscape(input: string, affix: boolean = true): T.Ide
 		{
 			$type: TSKindId.IdentityEscape as const,
 			_content: placeSlot(handle, 'identity_escape', 'content', start, '_content', _content),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1355,7 +1314,6 @@ function objectIdentityEscape$view(data: NodeData, handle: EngineHandle | undefi
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1397,8 +1355,7 @@ export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
 			$type: TSKindId.TermGroup as const,
 			_content: placeSlot(handle, 'term_group', 'content', start, '_content', _content),
 			_quantifier: placeSlot(handle, 'term_group', 'quantifier', start, '_quantifier', _quantifier),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1426,7 +1383,6 @@ function objectTermGroup$view(data: NodeData, handle: EngineHandle | undefined, 
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1455,8 +1411,7 @@ export function buildCountQuantifierGroup(value?: Admit<T.DecimalDigits>): T.Cou
 				'_decimal_digits',
 				_decimal_digits
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1484,7 +1439,6 @@ function objectCountQuantifierGroup$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1528,8 +1482,7 @@ export function buildCountQuantifierArm(config: T.CountQuantifierArm.Config): T.
 				'_count_quantifier_group',
 				_count_quantifier_group
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1561,7 +1514,6 @@ function objectCountQuantifierArm$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1615,8 +1567,7 @@ export function buildCharacterClassEscapeArm(
 				'_unicode_property_value_expression',
 				_unicode_property_value_expression
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1648,7 +1599,6 @@ function objectCharacterClassEscapeArm$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1683,8 +1633,7 @@ export function buildUnicodePropertyValueExpressionGroup(
 				'_unicode_property_name',
 				_unicode_property_name
 			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1712,7 +1661,6 @@ function objectUnicodePropertyValueExpressionGroup$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1741,8 +1689,7 @@ export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Con
 			$type: TSKindId.InlineFlagsGroupEnable as const,
 			_enabled: placeSlot(handle, 'inline_flags_group_enable', 'enabled', start, '_enabled', _enabled),
 			_pattern: placeSlot(handle, 'inline_flags_group_enable', 'pattern', start, '_pattern', _pattern),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1777,7 +1724,6 @@ function objectInlineFlagsGroupEnable$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1809,8 +1755,7 @@ export function buildInlineFlagsGroupToggle(config: T.InlineFlagsGroupToggle.Con
 			_enabled: placeSlot(handle, 'inline_flags_group_toggle', 'enabled', start, '_enabled', _enabled),
 			_disabled: placeSlot(handle, 'inline_flags_group_toggle', 'disabled', start, '_disabled', _disabled),
 			_pattern: placeSlot(handle, 'inline_flags_group_toggle', 'pattern', start, '_pattern', _pattern),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1849,7 +1794,6 @@ function objectInlineFlagsGroupToggle$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1878,8 +1822,7 @@ export function buildInlineFlagsGroupDisable(
 			$type: TSKindId.InlineFlagsGroupDisable as const,
 			_disabled: placeSlot(handle, 'inline_flags_group_disable', 'disabled', start, '_disabled', _disabled),
 			_pattern: placeSlot(handle, 'inline_flags_group_disable', 'pattern', start, '_pattern', _pattern),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
+			$_layout: undefined
 		},
 		handle,
 		start
@@ -1914,7 +1857,6 @@ function objectInlineFlagsGroupDisable$view(
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose

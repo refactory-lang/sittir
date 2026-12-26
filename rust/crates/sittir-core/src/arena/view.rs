@@ -4,7 +4,7 @@
 //! prepared overlay; every word it reads is bounds-checked, and a cell no
 //! writer writes renders as a record refusal (`RenderError::Record`).
 
-use super::{Address, ArenaRead, ArenaError, Cell, CellShape, CellWord, ListCell, Prepared, PreparedNode, Sides};
+use super::{Address, ArenaRead, ArenaError, Cell, CellShape, CellWord, ListCell, Prepared, PreparedNode};
 use super::site::CellSite;
 use crate::layout::{list_units, render_framed, render_unit, BodyLayout, TriviaRole};
 use crate::options::Edges;
@@ -336,14 +336,12 @@ impl ParsedRow {
 /// from where it is kept: what its prepare left in the overlay (its sides,
 /// its units' sides, its slots' per-item separators), the edges the overlay
 /// gives it at its site (`Prepared::edges`), the edges its site marks
-/// changed, where its sides render without their layout runs, and where it
-/// came from, which frames it: a parsed node's row, or the node a built node
-/// was rebuilt from.
+/// changed, where its sides render without their layout runs, and, for a
+/// parsed node, the row it is, which frames it.
 pub struct RecordLayout<'a, T> {
     ctx: RecordCtx<'a, T>,
     place: PrepPlace,
     node: Option<&'a PreparedNode<T>>,
-    rebuilt_from: Option<Sides>,
     edges: Edges,
     changed: ChangedEdges,
 }
@@ -358,13 +356,12 @@ impl<T> Copy for RecordLayout<'_, T> {}
 
 impl<'a, T> RecordLayout<'a, T> {
     /// The layout of the node at `place`, held at `site`: `stored` is the
-    /// edges its record stores, `changed` the edges its site marks, and
-    /// `rebuilt_from` the node its side record names it rebuilt from.
+    /// edges its record stores, and `changed` the edges its site marks.
     #[must_use]
-    pub fn new(ctx: RecordCtx<'a, T>, place: PrepPlace, site: Option<Site<PrepPlace>>, stored: Edges, changed: ChangedEdges, rebuilt_from: Option<Sides>) -> Self {
+    pub fn new(ctx: RecordCtx<'a, T>, place: PrepPlace, site: Option<Site<PrepPlace>>, stored: Edges, changed: ChangedEdges) -> Self {
         let prepared = ctx.prepared;
         let node = prepared.node(place);
-        Self { ctx, place, node, rebuilt_from, edges: prepared.edges(stored, site, node), changed }
+        Self { ctx, place, node, edges: prepared.edges(stored, site, node), changed }
     }
 
     #[must_use]
@@ -394,15 +391,11 @@ impl<'a, T> RecordLayout<'a, T> {
         })
     }
 
-    /// Where a prepared node came from (`NodeLayout::at`, else
-    /// `NodeLayout::sides`): a parsed node, an envelope's content's envelope,
-    /// or the node a built node was rebuilt from.
+    /// Where a prepared node came from (`NodeLayout::at`): a parsed node, or
+    /// an envelope's content's envelope.
     fn origin(self) -> Option<NodeIdOrOwnedCoordinate> {
         self.node?;
-        match self.ctx.read_node(self.place) {
-            Some(id) => Some(NodeIdOrOwnedCoordinate::NodeId(id)),
-            None => self.rebuilt_from.map(Sides::at),
-        }
+        self.ctx.read_node(self.place).map(NodeIdOrOwnedCoordinate::NodeId)
     }
 
     fn trivia(self) -> Option<&'a NodeTrivia<T>> {
@@ -947,7 +940,7 @@ mod tests {
         node.separator_kind = Some(KindId(7));
         node.slot_mut(2).space_before = Some(KindId(8));
         node.slot_mut(2).space_after = Some(KindId(9));
-        let layout = RecordLayout::new(fixture.ctx(), place, None, Edges::default(), ChangedEdges::default(), None);
+        let layout = RecordLayout::new(fixture.ctx(), place, None, Edges::default(), ChangedEdges::default());
         assert_eq!(layout.separator_kind(None), Some(KindId(7)));
         assert_eq!(layout.separator_kind(Some(KindId(17))), Some(KindId(17)));
         assert_eq!(layout.space(2, true, None), Some(KindId(8)));

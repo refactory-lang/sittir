@@ -496,13 +496,13 @@ Renders through the calling engine's native instance, so that engine supplies re
 
 Parses and registers a native tree, retaining its token in the bound read closures. The returned root getter performs the first root read at the requested depth. Code retaining only the tree can query metadata, hydrate records and render natively without exporting root data. All root reads stamp the parse's error regions and share the depth cache.
 
-### `packages/common/src/source.ts::Source`
-
-Where a node came from, the value of its source stamp as `sourceOf` reports it: `Ts` for a node read from a tree-sitter parse, `Sg` for the ast-grep read path, `Factory` for a node a builder made. It is stamped once, where the node is created: by the reader (`holdParsedTree`), by the builders (`stampBuilt`), and onto a validator's copy made by string keys (`carrySourceStamp`). An edit keeps it (`$with` and `detachCoordinate` drop only coordinates), and so does a spread copy, so it records the node's origin, not whether it still holds a live tree handle. A node carries no `$source` member; `sourceOf` is the one read path. Rust's `enum Source` in sittir-core mirrors the values. The object `satisfies` a record of `HoldsSource`'s member type, so the type-level `0 | 1 | 2` union there stays the one declaration of the values.
-
 ### `packages/common/src/utils.ts::isNode`
 
-Whether a value is a sittir node, built or read: an object with a numeric `$type` that holds a source stamp (`sourceOf`) or a tree token (`treeTokenOf`). Nothing structural counts: storage (`_` keys), text, `$_layout` or a `$source` key make no node, so a factory config, a JSON copy or a string-key copy of a node is not one. It is the run-time side of the fact the types admit by (`NodeMarker`), so the two cannot disagree. A spread copy keeps the stamp, which is an enumerable symbol member. `isNodeValue` adds coordinates.
+Whether a value is a sittir node, built or parsed: an object with a numeric `$type` that is a view of a tree (`isObjectNode`, `isHandle`), holds a parsed tree (`treeTokenOf`), or carries the brand (`NODE_BRAND`). Nothing structural counts: storage (`_` keys), text, `$_layout` or a string key make no node, so a factory config, a JSON copy or a string-key copy of a node is not one. It is the run-time side of the fact the types admit by (`NodeMarker`), so the two cannot disagree. A spread copy keeps what the node holds, and stays one. The data object storage keeps under a view is none: it is read through its view. `isNodeValue` adds coordinates.
+
+### `packages/common/src/node-brand.ts::NODE_BRAND`
+
+The symbol of an object that is a node and has nothing else to show it: a leaf a builder made alone, a part of a draft while its callback runs, and a bare position an edit hands on. A view of a tree is known by its storage and a parsed node by its tree, so neither carries it, and generated code writes none. It says that the object is a node, not who made it.
 
 ### `packages/common/src/utils.ts::isErrorNode`
 
@@ -536,7 +536,7 @@ The kind membership table a `'runtime'` engine's structure verifier reads, with 
 
 ### `packages/common/src/verify-structure.ts::verifyStructure`
 
-`verifyStructure(value, table, seen)` checks a built node against the facts its generated types prove: each kind's row in the language's structure table (`StructureRow`). Each node's row is checked by `checkRow`: a required slot holds a value (`Missing required slot '<slot>' on <kind>`), a non-empty list holds an item (`<label>: requires at least one element`, an absent list included), a `final` list ends with a node of its last kind (`checkFinal`), and a node-only slot holds no bare text, through `rejectBareText` so the message is the builder's, no non-node value (`rejectNonNode`), and no node of a kind the slot does not admit (`rejectForeignKind`). A `runtime` engine therefore refuses a node of a kind the slot does not admit, with the strict factory's message. Booleans, kind ids and texts go through `requireScalar`. The row of an opaque token is not checked, since it has a text in place of slots. It walks depth-first through every slot value that is an object or an array, so a node is checked wherever it sits. It checks the node it is given whatever wrote it, and below it only the nodes a builder wrote: those whose source stamp is `Source.Factory` (`sourceOf`), and those a `$with` rebuild returned (`isRebuilt`), since a rebuild of a read node writes its slots but keeps its read provenance, from whichever engine ran it. A coordinate or an untouched read node it holds is the reader's shape, checked when it was read. A node of an arena, built or parsed, is skipped too (`isArenaNode`): a built record's builder checked its values as it wrote them. A node joins `seen` after it and everything under it pass, so one engine's per-engine set walks each built node once, and a refused node is refused again on the next walk. An engine in `verifyStructure: 'runtime'` mode runs it on the result of each top-level build and rebuild; in the default mode nothing calls it, and the native decode refuses a malformed node at render.
+`verifyStructure(value, table, seen)` checks a built node against the facts its generated types prove: each kind's row in the language's structure table (`StructureRow`). Each node's row is checked by `checkRow`: a required slot holds a value (`Missing required slot '<slot>' on <kind>`), a non-empty list holds an item (`<label>: requires at least one element`, an absent list included), a `final` list ends with a node of its last kind (`checkFinal`), and a node-only slot holds no bare text, through `rejectBareText` so the message is the builder's, no non-node value (`rejectNonNode`), and no node of a kind the slot does not admit (`rejectForeignKind`). A `runtime` engine therefore refuses a node of a kind the slot does not admit, with the strict factory's message. Booleans, kind ids and texts go through `requireScalar`. The row of an opaque token is not checked, since it has a text in place of slots. It walks depth-first through every slot value that is an object or an array, so a node is checked wherever it sits. It checks the node it is given whatever wrote it, and below it every node that holds no parsed tree (`treeTokenOf`): what a builder made and what an edit changed, whichever engine ran it. A coordinate or an untouched parsed node has the shape its parse checked. A node of an arena, built or parsed, is skipped too (`isArenaNode`): a built record's builder checked its values as it wrote them. A node joins `seen` after it and everything under it pass, so one engine's per-engine set walks each built node once, and a refused node is refused again on the next walk. An engine in `verifyStructure: 'runtime'` mode runs it on the result of each top-level build and rebuild; in the default mode nothing calls it, and the native decode refuses a malformed node at render.
 
 ### `packages/common/src/verify-structure.ts::checkInput`
 
@@ -736,13 +736,17 @@ What a parsed node's `$query` runs: the query facet its engine makes for it. It 
 
 ### `packages/common/src/utils.ts::rebuilt`
 
-What every `$with` setter and every draft runs its edit through. It runs the edit inside the node's own engine (or plainly, when the node has none), and gives the node the edit made what it keeps of the node it came from: that a read produced it (`carryParsed`), its source identity (`carryPlace`), and the comments and layout beside it, beside the tokens and leaves in its slots, and beside a new list or wrapper that took the place of one it held. The copy the edit starts from brings the comments and layout (`Arena::copy` and `Arena::view`, `ObjectStorage::setSlots`).
+What every `$with` setter and every draft runs its edit through. It runs the edit inside the node's own engine (or plainly, when the node has none), and gives the node the edit made what it keeps of the node it came from: the comments and layout beside it, beside the tokens and leaves in its slots, and beside a new list or wrapper that took the place of one it held. The copy the edit starts from brings the comments and layout (`Arena::copy` and `Arena::view`, `ObjectStorage::setSlots`).
 
-They are copied as the edit is made, and a render of the new node looks up nothing on the node it came from. So a comment written later on that node does not appear on the new one, and a side the caller cleared stays clear through the next edit.
+They are copied as the edit is made, and the new node names the one it came from nowhere: a render looks nothing up there, and the source of a file is free once no parsed node of it is left. So a comment written later on that node does not appear on the new one, and a side the caller cleared stays clear through the next edit.
 
 An edit whose result has content is refused while a comment or an `ERROR` is inside the node, and the call names the kind, in two cases. The node was empty: nothing says on which side of its first child it belongs. Or its kind has no inner side (`TriviaFacts.innerRegions`), as where the parser made up the only child: nothing would print it. Inner layout alone (whitespace and depth members, which cross as bare kinds) spelled the inside of the empty node, so a node that gains a child takes an empty inner side in its place: `{\n}` takes its first statement as `{}` does. A node that has content already, of a kind with an inner side, keeps that side: an `ERROR` that stands between two words of a parsed node lies there. The edited node returns through the handle's `settle`, so a `'runtime'` engine checks its structure, whether it was read or built.
 
 The whole call is one scope of the storage (`editing`), so an edit that is refused leaves nothing behind.
+
+### `packages/common/src/utils.ts::listSeparatorOf`
+
+The separator a list writes between its items, as its `separator()` answers it: the one its builder or a setter chose, else its source's (`slotSeparatorOf`), else, for a list that holds no parsed tree, `fallback`, the default its generated member names. Without a `fallback` it tells a chosen or source separator from none. A parsed list always answers its source's.
 
 ### `packages/common/src/utils.ts::triviaSide`
 
@@ -750,11 +754,7 @@ The whole call is one scope of the storage (`editing`), so an edit that is refus
 
 ### `packages/common/src/node-data.ts::holdParsedTree`
 
-`holdTree` for the objects a read returned, which is where read provenance starts (`carryParsed` passes it on to an object made from one): every object it visits also counts as read (`isParsed`), and is stamped `Source.Ts` (`stampSource`), so it stays a node after an edit drops its tree token. The engine's read sites call it; a caller that re-holds a copy calls `holdTree`, so the copy holds the tree without counting as read. Provenance is a symbol member naming the object itself. A spread copies members, so a copy carries the member, but it names the object it was copied from, and the copy does not count as read: a copy built with different trivia must not inherit a fact about its original. An object that takes no member (frozen or sealed) is kept in a weak set instead, which only such objects enter. A weak set holding every read object would put an entry per read in one module-wide table, which the engine rehashes at the first add after each collection.
-
-### `packages/common/src/node-data.ts::carryParsed`
-
-Carries read provenance from a read object to an object made from it that is the same node in another shape but holds no tree: an edit's result (`rebuilt`), and a leaf or token that takes the place of a read one in it (`ObjectStorage`), since an edit drops the tree token, and the validator's `materialize` copy, which is detached data and must not cross as a coordinate. Every other copy is not read.
+`holdTree` for the objects a read returned: every object it visits holds the tree, which is also what tells an untouched parsed node from a built one (`treeTokenOf`).
 
 ### `packages/common/src/node-data.ts::toDetachedNodeData`
 
@@ -762,32 +762,24 @@ The native node for data leaving the tree it was read from, such as a render fix
 
 ### `packages/common/src/node-data.ts::toNodeValue`
 
-The walk behind `toNodeData` and `toDetachedNodeData`. A parsed node of a live tree, and a coordinate a slot stores raw, crosses as its coordinate (`coordinateCrossing`) with the edges whose neighbour changed; the render frames it with the sides its tree's table gives it, and reads it into its native node when a write lies in its range. Detached, a coordinate is read into its node and walked like any other, every node crosses as the slots its reader gives (`storedSlotValues`), and its trivia entries and units are walked the same way, so no coordinate crosses. A built node crosses as its storage with the trivia it holds, names the node it was rebuilt from for the sides it does not hold (`$_layout.sides`), and names its changed edges (`$_layout.changed`) when it has sides for them to touch. Every other key a node's `$_layout` holds crosses as it is (`DECIDED_LAYOUT_KEYS` names the ones the walk decides), so a fact the native read writes, such as a snapshot's `span` and `flanks`, crosses back without the walk naming it; a fold crosses the `slots` it already holds: data a tool detached from its tree keeps the layout facts the tree would have given. A node crosses with the changed edges its holder judged only when it bears them (the entry itself, or the node a rebuilt wrapper holds, `evidenceOf`); a list node's edges are its holder's like any other node's. A node's source stamp does not cross: it is a symbol member, and nothing native reads it.
+The walk behind `toNodeData` and `toDetachedNodeData`. A parsed node of a live tree, and a coordinate a slot stores raw, crosses as its coordinate (`coordinateCrossing`) with the edges whose neighbour changed; the render frames it with the sides its tree's table gives it, and reads it into its native node when a write lies in its range. Detached, a coordinate is read into its node and walked like any other, every node crosses as the slots its reader gives (`storedSlotValues`), and its trivia entries and units are walked the same way, so no coordinate crosses. A built node crosses as its storage with the trivia it holds, and names its changed edges (`$_layout.changed`) when it has sides for them to touch. It names no node it was made from. Every other key a node's `$_layout` holds crosses as it is (`DECIDED_LAYOUT_KEYS` names the ones the walk decides), so a fact the native read writes, such as a snapshot's `span` and `flanks`, crosses back without the walk naming it; a fold crosses the `slots` it already holds: data a tool detached from its tree keeps the layout facts the tree would have given. A node crosses with the changed edges its holder judged only when it bears them (the entry itself, or the node a rebuilt wrapper holds, `evidenceOf`); a list node's edges are its holder's like any other node's.
 
 ### `packages/common/src/node-data.ts::evidenceOf`
 
-The node whose source identity stands for a list entry. A rebuild constructs some wrappers afresh around the one node they hold (an alias envelope, or a kind enrich mints, such as rust's `_attributed_parameter` around each parameter), so the entry itself has no source; the node it holds does. Two conditions, one per fact:
+The node that bears a list entry's changed edges. A rebuild constructs some wrappers afresh around the one node they hold (an alias envelope, or a kind enrich mints, such as rust's `_attributed_parameter` around each parameter), so the entry itself has no sides; the node it holds does. Two conditions, one per fact:
 
 - the entry's kind is one the view says a rebuild mints around one node (`KindView.isWrapper`), a classification stamped per grammar, never guessed from slot names;
 - the entry holds exactly one present node in its slots. Slots it leaves empty do not count, so a group whose optional slot is unfilled is still looked through; one holding two nodes is not. Its unslotted children (`$other`) never count.
 
-An entry with a coordinate is its own evidence. Adjacency is judged on these nodes on both sides of a gap.
-
-### `packages/common/src/node-data.ts::placeOf`
-
-Where a node sits in its source: a read node's own tree token, tree handle, end, span and stamped kind, or, for a node an edit rebuilt, the identity the edit carried forward from the node it replaced (`carryPlace`). It is evidence of layout only: an edited node never slices, but the render finds through it whether the list ended with a separator and where its lines began (`$_layout.sides`), and it can be judged adjacent to its neighbours. Its comments are its own (`rebuilt`). The identity is kept beside the node's data and not in it, so it never reaches the wire and a spread copy never inherits it; `$span` stays the public fact of a node whose text is its source's.
+An entry with a coordinate bears its own.
 
 ### `packages/common/src/node-data.ts::refuseErrorEntry`
 
-Refuses an `ERROR` that stands in no place of its own: a view of one read as a side entry. It is asked before its sides are written (`writeTrivia`) and before an update looks for its route (`heldTree`), so both answer with the reason (`ENTRY_HOLDS_NO_SIDES`) and not with a missing route. An `ERROR` that is a whole parse has a place, and takes sides as any root does.
+Refuses an `ERROR` that stands in no place of its own: a view of one read as a side entry. It is asked before its sides are written (`writeTrivia`) and before an update looks for its route (`heldTree`), so both answer with the reason (`ENTRY_HOLDS_NO_SIDES`) and not with a missing route. An `ERROR` that is a whole parse takes sides as any root does: it has a coordinate, or, once updated, the start of its own route.
 
 ### `packages/common/src/node-data.ts::ENTRY_HOLDS_NO_SIDES`
 
 The text of the refusal of sides for an `ERROR` that is a side entry, shared by `refuseErrorEntry` and a draft's `DraftEdit::setSides`, whose part of that kind has no node to ask about.
-
-### `packages/common/src/node-data.ts::copiedData`
-
-A copy of one node's stored data that shares its children. A copy of parsed data counts as parsed and has the same place in its source, neither of which a spread carries over. With `tokens` that place is named by the token the edit's copies hold (`CopyTokens`), so the copy's own sides are looked up where its children's are.
 
 ### `packages/common/src/node-data.ts::CopyTokens`
 
@@ -800,14 +792,6 @@ The token for copies of nodes that hold `token`: the same one at each call. Near
 ### `packages/common/src/node-data.ts::copiedPosition`
 
 A copy of a parsed node as object storage keeps it in a slot. It is the node's coordinate under a token of its own (`copyTreeToken`), and it reads on from the parsed tree, so a copy costs the same whatever lies below the node. A leaf brings the text it read along. A node with no coordinate has nothing to be told apart by and is answered as it is, and so is a node of arena storage: an engine's own builders copy its record, and a builder outside any engine goes on naming it.
-
-### `packages/common/src/node-data.ts::standFor`
-
-Makes `to` stand for the parsed node `source` identifies: one a parse produced, at that place in its source. For an arena view of an edited root, which says neither itself.
-
-### `packages/common/src/node-data.ts::standForNothing`
-
-Undoes what `carryParsed` and `carryPlace` wrote on a node's data: it no longer counts as read and has no place in a source.
 
 ### `packages/common/src/utils.ts::NodeAddress`
 
@@ -889,7 +873,7 @@ A list option an owner reads from its list's stored `_<option>`, or the option's
 
 ### `packages/common/src/node-data.ts::slotSeparatorOf`
 
-The separator a list writes between its items, as a grammar id: its live tree's for a parsed list (its slot's stored separator where its source's gaps differ from what the read-time options render, else the one those options render, which also answers a list with no gap to measure), else that of the list it was rebuilt from. Rebuilding a list with this separator reproduces its source's separators, since the stored separator is the majority of its gaps.
+The separator a list writes between its items, as a grammar id: its live tree's for a parsed list (its slot's stored separator where its source's gaps differ from what the read-time options render, else the one those options render, which also answers a list with no gap to measure), else the one its own slot stores, which an edit carries. An edited list whose source writes the default stores none, and answers `undefined`, as a list whose builder chose none; `listSeparatorOf` gives such a list its kind's default. Rebuilding a list with this separator reproduces its source's separators, since the stored separator is the majority of its gaps.
 
 ### `packages/common/src/node-data.ts::spanOf`
 
@@ -1027,7 +1011,7 @@ The `KindView` of data with no wrapper or list kinds: no for every kind.
 
 ### `packages/common/src/node-data.ts::DECIDED_LAYOUT_KEYS`
 
-The `$_layout` keys `toNodeValue` decides for itself: `at`, which a crossing never carries (an untouched node crosses as its coordinate, an edited one without it); `trivia`, `units`, `slots` and `sides`, which it derives from the node; and `changed`, which its holder judges. Every other key crosses as the node holds it, so the walk names no copy of `NodeLayout`'s shape and a key the native side adds crosses without a change here. Pinned by a test that walks a snapshot through `toNodeData` and refuses any `$_layout` key it drops.
+The `$_layout` keys `toNodeValue` decides for itself: `at`, which a crossing never carries (an untouched node crosses as its coordinate, an edited one without it); `trivia`, `units` and `slots`, which it derives from the node; `sides`, which no node crosses with; and `changed`, which its holder judges. Every other key crosses as the node holds it, so the walk names no copy of `NodeLayout`'s shape and a key the native side adds crosses without a change here. Pinned by a test that walks a snapshot through `toNodeData` and refuses any `$_layout` key it drops.
 
 ### `packages/common/src/node-data.ts::sourceTextOf`
 
@@ -1208,17 +1192,9 @@ The key of one side of a unit or leaf site in its holder's side record of rows (
 
 `siteKey` read back: the slot's stamped word, the item and the side a site's key holds, as native's `RowFields::site_of` reads it. Sites sort by key, so a holder's sites come grouped by word, then item, then side.
 
-### `packages/common/src/record-cell.ts::NamedSource`
-
-The parsed node a rebuilt record stands for, as its side record names it: the address of the node's holder, its site there (0 for the holder itself) and its span.
-
-### `packages/common/src/record-cell.ts::decodeSideSides`
-
-Reads the parsed node a record was rebuilt from out of the record's side record; `undefined` for a record that stands for none.
-
 ### `packages/common/src/record-cell.ts::decodeSideSource`
 
-Reads the address of the source entry a read's own side record names: the string chunk entry that holds the read's text. Native writes `source` right after `sides`, so its offset is the mask-selected sum of the words of the fields before it (`replaced`, `at`, `edges`, `span`, `sides`), the span's (`at`) from its `TextRef`'s head, with no walk past the slots or the node facts, whose widths vary. It returns undefined when the field is absent, as in a record's own side record and every built record, and rejects a truncated record.
+Reads the address of the source entry a read's own side record names: the string chunk entry that holds the read's text. Native writes `source` right after `span`, so its offset is the mask-selected sum of the words of the fields before it (`replaced`, `at`, `edges`, `span`), the span's (`at`) from its `TextRef`'s head, with no walk past the slots or the node facts, whose widths vary. It returns undefined when the field is absent, as in a record's own side record and every built record, and rejects a truncated record.
 
 ### `packages/common/src/record-cell.ts::decodeSideRead`
 
@@ -1226,9 +1202,13 @@ Reads the address of the read's own side record that a read record's side record
 
 ### `packages/common/src/record-cell.ts::BuiltSide`
 
-What a side record says of a record a copy of it must keep, as words: the parsed node it stands for (`sides`), the delimiters its list chose (`delimiter`), its separator, its list's own trailing choice (`trailingChoice`: `true` for a separator after its last item, `false` against one), the two gaps a document of comments alone has in its source, before its first comment and after its last (`flanks`), and its list slots' stored layout with its count first (`slots`). A read's side record holds more, its source, its run and its place in the read, which stay with the read's record. `undefined` for a field the record does not have.
+What a side record says of a record a copy of it must keep, as words: the delimiters its list chose (`delimiter`), its separator, its list's own trailing choice (`trailingChoice`: `true` for a separator after its last item, `false` against one), the two gaps a document of comments alone has in its source, before its first comment and after its last (`flanks`), and its list slots' stored layout with its count first (`slots`). A read's side record holds more, its source, its run and its place in the read, which stay with the read's record. `undefined` for a field the record does not have.
 
 The trailing choice is the list's own fact, apart from its delimiters setting: a read stamps it from the delimiters it finds in the source, a setting set and taken back leaves it, and it decides the last separator wherever no setting does. It takes no words, two bits of the mask, so every way a record is copied (`Arena::copy`, a copy into another tree, a list setting written, a document's flanks kept) carries it by keeping the `BuiltSide` it decoded. A list a builder makes has none, and a list put in the place of another keeps its own and takes nothing from the one that goes.
+
+### `packages/common/src/record-cell.ts::storedSeparatorIn`
+
+The separator a record's own list slots store, as a grammar id: the first slot entry that has one. `undefined` for a list that writes the default, whose entry stores none.
 
 ### `packages/common/src/record-cell.ts::decodeBuiltSide`
 
@@ -1265,10 +1245,6 @@ The side record field that holds a parsed record's span, as `cellFormatOf` lists
 ### `packages/common/src/record-cell.ts::builtUnitCell`
 
 The unit a cell naming a chunk-0 address holds: the address's word is the unit's kind, and the reserved offset `blankUnit` is the blank arm. A unit's cell is the same word in a builder's record and a read's, and `decodeCell` decodes it here.
-
-### `packages/common/src/source-stamp.ts::sourceOf`
-
-The one read of a node's provenance, public through `@sittir/common`: the stamp the node holds, or `undefined` for anything that is no node. It answers for every node sittir hands out, read, built or rebuilt, and for a spread copy of one, because it reads the stamp member itself rather than a member set per object. `isNode`, `verifyStructure` and `carrySourceStamp` read the stamp through it. It is distinct from `placeOf`, which says where in its source text a node sits.
 
 ### `packages/common/src/record-view.ts::engineSlotsOf`
 
@@ -1737,7 +1713,7 @@ The sides of a lone built leaf rendered as a root, which has no holder and so no
 
 ### `packages/common/src/built-arena.ts::refuseOtherEngine`
 
-The one check that a node belongs to the engine at hand: `value` is refused when the arena that holds it — the arena a builder wrote it into (`arenaRefOf`), else the arena its parsed tree was read into (`treeOf`) — is owned by an engine other than `owner`. The refusal names the holder (`holder`), the node's kind and whether the other engine parsed or built it, in one text for every caller: "… holds only nodes its own engine built or parsed, not a node of kind N another engine parsed|built". A value no arena holds (an object-storage node, a string, a plain object) passes; what such a value may be is the caller's to decide.
+The one check that a node belongs to the engine at hand: `value` is refused when the arena that holds it — the arena a builder wrote it into (`arenaRefOf`), else the arena its parsed tree was read into (`treeOf`) — is owned by an engine other than `owner`. The refusal names the holder (`holder`) and the node's kind and says what to do, in one text for every caller: "… holds only nodes its own engine built or parsed, and the node of kind N belongs to another engine: build or parse it with this one". A value no arena holds (an object-storage node, a string, a plain object) passes; what such a value may be is the caller's to decide.
 
 Two callers share it, so a tree never mixes arena engines whichever way it was built: the record writer (`cellOf`), for a child a builder in an engine's scope writes into a built record, and the crossing to native (`toNodeData`), for a child of a node a factory outside any engine built, which no admission saw. A whole node another live engine read or built still renders through `render`, which names its owning engine; only a child is refused.
 
@@ -1931,7 +1907,7 @@ The root of the tree a view belongs to (`heldRootOf`), which every view of one t
 
 ### `packages/common/src/built-arena.ts::Arena::rootOf`
 
-A view of the root a route starts at. For a built root the view also stands for the parsed node the root was rebuilt from (`standFor`), which its record names, so a second update keeps the layout the first one kept.
+A view of the root a route starts at.
 
 ### `packages/common/src/built-arena.ts::Arena::replaceRoot`
 
@@ -2095,7 +2071,7 @@ Whether two values are one item of a holder in `arena`, through whichever views 
 
 ### `packages/common/src/node-data.ts::NodeDataLayout`
 
-A node's layout as it crosses to native code as `$_layout`: the trivia that crosses with it, its list slots' stored layout, a snapshot node's span, a root's flanks, a list's own trailing choice (`trailing`), the node a built node was rebuilt from (`sides`, a coordinate) and the edges whose neighbour changed (`changed`). Native code reads it into `NodeLayout`. `trailing` is what a list in object storage carries in place of a record's two mask bits: an edit takes it from the list it changes, with the rest of that list's layout (`CarriedLayout`), so a parsed list's own last separator stays through any number of rebuilds and after its file is released, without native code looking the list up in its tree at render. Absent when the node has none of these.
+A node's layout as it crosses to native code as `$_layout`: the trivia that crosses with it, its list slots' stored layout, a snapshot node's span, a root's flanks, a list's own trailing choice (`trailing`) and the edges whose neighbour changed (`changed`). Native code reads it into `NodeLayout`. `trailing` is what a list in object storage carries in place of a record's two mask bits: an edit takes it from the list it changes, with the rest of that list's layout (`CarriedLayout`), so a parsed list's own last separator stays through any number of rebuilds and after its file is released, without native code looking the list up in its tree at render. Absent when the node has none of these.
 
 ### `packages/common/src/record-cell.ts::unpackedSite`
 
@@ -2501,7 +2477,7 @@ Checks one object node: its row (`checkRow`) when its `$type` has one, then each
 
 ### `packages/common/src/verify-structure.ts::verifyBuilt`
 
-Walks one slot value. An array is walked item by item. An object is verified only when its source stamp is `Source.Factory` (`sourceOf`); a read node, a coordinate or an object already in `seen` is skipped, and a non-object passes.
+Walks one slot value. An array is walked item by item. A node is verified only when it holds no parsed tree (`treeTokenOf`); an untouched parsed node, a coordinate or an object already in `seen` is skipped, and a non-object passes.
 
 ### `packages/common/src/verify-structure.ts::slotInput`
 
@@ -3555,11 +3531,11 @@ A stored node read slot by slot without making views of its children, which an e
 
 ### `packages/common/src/stored-node.ts::StoredNode::kept`
 
-What an edit stores for the node when it leaves it as it is. Without `copies` the node goes on at its place: arena storage gives its bare position, whose record the writer counts once more, and object storage what its holder stores. With `copies`, the tokens the edit's copies hold, the result must share nothing with the tree it came from: arena storage gives the node's view, which the writer copies as it copies any placed node, and object storage a copy.
+What an edit stores for the node when it leaves it as it is. Without `copies` the node goes on at its place: arena storage gives its bare position, whose record the writer counts once more, and object storage what its holder stores, built data under a view without a route (`ObjectStorage::unrouted`). With `copies`, the tokens the edit's copies hold, the result must share nothing with the tree it came from: arena storage gives the node's view, which the writer copies as it copies any placed node, and object storage a copy.
 
 ### `packages/common/src/stored-node.ts::StoredNode::keptItem`
 
-`kept` for one item of a slot. In object storage the item stays unread.
+`kept` for one item of a slot. In object storage a parsed item stays unread.
 
 ### `packages/common/src/stored-node.ts::StoredNode::slot`
 
@@ -3745,7 +3721,7 @@ A new value for one slot, named both by its number among its kind's places (`Are
 
 ### `packages/common/src/object-storage.ts::NodeData`
 
-A node as object storage keeps it: its kind, its slots under their storage keys, its layout (its sides, its units' sides and, for a read node, its position), the tree it was read from (`[TREE]`) and, on data a builder or an edit wrote, `[SOURCE]`, which is `Source.Factory`. It has no methods; `viewNode` shows it.
+A node as object storage keeps it: its kind, its slots under their storage keys, its layout (its sides, its units' sides and, for a read node, its position) and, on an untouched parsed node alone, the tree it was read from (`[TREE]`). Data without one was written by a builder or an edit. It has no methods; `viewNode` shows it.
 
 A slot or a side holds data, a coordinate or a plain value, never a view. What a tree keeps in memory is then what it is made of, whichever of its nodes callers have views of.
 
@@ -3826,6 +3802,10 @@ Notes the slot a leaf literal of this engine is put in as the leaf's first place
 ### `packages/common/src/object-storage.ts::ObjectStorage::copyOf`
 
 A copy of built data and of everything below it and on its sides, and of a parsed node as `place` copies it. The parsed nodes among them hold the tokens of `tokens`, one for each tree they are of. It keeps its own list of what is still to copy, so a deep tree cannot overflow the stack.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::unrouted`
+
+`data` as an edit gives it to the builder that writes its holder anew. A builder takes nodes and configurations, and built data alone is neither (`isNode`), so it goes under a view with no route. `place` takes the data out of such a view as it is, since it stands at no place yet, where it moves or copies what a routed view shows. A parsed node's data is known by the tree it holds and needs none.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::givenData`
 
