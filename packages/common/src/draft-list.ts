@@ -38,7 +38,9 @@ export class ListChange {
 	}
 
 	values(): unknown[] {
-		return this.pieces.flatMap((piece) => (isKeptRun(piece) ? [] : piece));
+		const values: unknown[] = [];
+		for (const piece of this.pieces) if (!isKeptRun(piece)) for (const value of piece) values.push(value);
+		return values;
 	}
 
 	withValues(values: readonly unknown[]): ListChange {
@@ -64,10 +66,7 @@ export class ListChange {
 	}
 }
 
-interface Run {
-	start: number;
-	length: number;
-}
+type Run = { -readonly [Key in keyof KeptRun]: KeptRun[Key] };
 
 class Added {
 	readonly value: unknown;
@@ -286,8 +285,9 @@ export class DraftList {
 	}
 
 	*parts(stays: (value: unknown) => boolean): Generator<KeptRun | DraftPlace | undefined> {
-		const leaving = [...this.#read].filter(([, value]) => !stays(value)).map(([at]) => at);
-		const cuts = [...new Set([...this.#replaced.keys(), ...leaving])].sort((one, other) => one - other);
+		const cuts = [...this.#replaced.keys()];
+		for (const [at, value] of this.#read) if (!this.#replaced.has(at) && !stays(value)) cuts.push(at);
+		if (cuts.length > 1) cuts.sort((one, other) => one - other);
 		const spans = this.#order === undefined ? [{ start: 0, length: this.#items.length }] : this.#order.spans();
 		for (const span of spans) {
 			if (Array.isArray(span)) {

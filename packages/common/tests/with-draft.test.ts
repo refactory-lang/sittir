@@ -497,6 +497,15 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				expect(names(made.edited)).toEqual(expected(original));
 			});
 
+			it.each([
+				[3, [0, 2]],
+				[4, []]
+			] as const)('of %i parameters replacing one reads the others below the length from which a list keeps runs, and none from it', (count, items) => {
+				const some = original.slice(0, count);
+				const made = counted(params(some), (draft) => draft.parameters, (xs, build) => void (xs[1] = x(build)), kinds().Parameter);
+				expect([made.items, names(made.edited)]).toEqual([items, some.with(1, 'x')]);
+			});
+
 			it.each(operations.filter(([label]) => ['replaces one', 'removes one', 'inserts one at the front', "changes one item's leaf"].includes(label)))('of 6,400 parameters with a trailing separator %s alike, and keeps the separator', (_, operation, items, views, expected) => {
 				const made = counted(params(original, true), (draft) => draft.parameters, operation, kinds().Parameter);
 				expect([made.items, made.views]).toEqual([items, views]);
@@ -504,14 +513,14 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				expect(text(made.edited)).toMatch(/: T,\) \{\}$/);
 			});
 
-			it("of 6,400 functions reads only the function whose list it changes, and makes a view of that function only", () => {
+			it("of 6,400 functions reads only the function whose short list it changes and the item in that list, and makes a view of that function only", () => {
 				const fns = original.map((name) => `fn ${name}(a: T) {}`);
 				const file = opened(fns.join('\n'), () => {
 					const { build } = engine as any;
 					return build.sourceFile({ statements: original.map((name) => build.functionItem({ name, parameters: [build.parameter({ name: 'a', type: 'T' })], body: build.block() })) });
 				}, true);
 				const made = counted(file, (draft) => draft.statements, (fs, build) => void fs[3200].parameters.push(x(build)), kinds().FunctionItem);
-				expect([made.items, made.views]).toEqual([[3200], 1]);
+				expect([made.items, made.views]).toEqual([[0, 3200], 1]);
 				const statements = made.edited.statements();
 				expect([statements.length, text(statements[3200]), text(statements[3199]), text(statements[3201])]).toEqual([COUNT, 'fn a3200(a: T, x: X) {}', 'fn a3199(a: T) {}', 'fn a3201(a: T) {}']);
 			});

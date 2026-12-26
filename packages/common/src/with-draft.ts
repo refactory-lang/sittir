@@ -165,6 +165,7 @@ const NEW_SLOTS: Slots = Object.freeze({});
 const SIDES: readonly string[] = TRIVIA_SIDES;
 const LEAF_SIDES = ['leading', 'trailing'] as const;
 const NO_ITEM = -1;
+const KEPT_RUNS_FROM = 4;
 
 const isSide = (key: string): key is TriviaSideName => SIDES.includes(key);
 
@@ -967,7 +968,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#keepsRuns(item: DraftItem, slot: string, list: DraftList, copies: CopyTokens | undefined): boolean {
-		return copies === undefined && item.base.form === 'node' && this.#handle.verifyStored === undefined && (!this.#holdsUnits(item.kind, slot) || !this.#placesUnitSides(item, slot, list, this.#storedUnits(item)));
+		return list.length >= KEPT_RUNS_FROM && copies === undefined && item.base.form === 'node' && this.#handle.verifyStored === undefined && (!this.#holdsUnits(item.kind, slot) || !this.#placesUnitSides(item, slot, list, this.#storedUnits(item)));
 	}
 
 	#listMade(item: DraftItem, slot: string, list: DraftList): ListChange {
