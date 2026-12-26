@@ -45,7 +45,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'clause.case.select': {
 			readonly communication:
 				| V.Read<GoMap, 'declaration.variable', 'receive_statement_define'>
-				| V.Read<GoMap, 'expression.assignment'>
+				| V.Read<GoMap, 'expression.assignment', 'receive_statement_assign'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.modulo'>
@@ -224,7 +224,6 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
-			readonly $forms: V.Form<never, 'communication'> | V.Form<'communication'>;
 		};
 		readonly 'clause.case.switch': {
 			readonly labels:
@@ -294,7 +293,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -543,7 +542,7 @@ export interface GoMap extends V.GrammarMap {
 							| V.Read<GoMap, 'type.channel.send_only'>
 							| V.Read<GoMap, 'type.declaration.interface'>
 							| V.Read<GoMap, 'type.expression.collection.list'>
-							| V.Read<GoMap, 'type.expression.collection.list.sized'>
+							| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 							| V.Read<GoMap, 'type.expression.collection.map'>
 							| V.Read<GoMap, 'type.expression.collection.object'>
 							| V.Read<GoMap, 'type.expression.function'>
@@ -610,7 +609,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -717,11 +716,14 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms:
+				| V.Form<never, 'names' | 'type' | 'values', {}, 'declarators', never, 'declarators'>
 				| V.Form<'declarators', 'names' | 'type' | 'values'>
 				| V.Form<never, 'declarators' | 'type' | 'values', {}, 'names'>
 				| V.Form<never, 'declarators', {}, 'names' | 'values'>;
 			readonly $arms: {
-				readonly const_declaration: V.Form<'declarators', 'names' | 'type' | 'values'>;
+				readonly const_declaration:
+					| V.Form<never, 'names' | 'type' | 'values', {}, 'declarators', never, 'declarators'>
+					| V.Form<'declarators', 'names' | 'type' | 'values'>;
 				readonly const_spec_explicit: V.Form<never, 'declarators', {}, 'names' | 'values'>;
 				readonly const_spec_implicit: V.Form<never, 'declarators' | 'type' | 'values', {}, 'names'>;
 			};
@@ -738,7 +740,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -858,7 +860,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -1689,7 +1691,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -1739,7 +1741,7 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'type.channel.send_only'>
 								| V.Read<GoMap, 'type.declaration.interface'>
 								| V.Read<GoMap, 'type.expression.collection.list'>
-								| V.Read<GoMap, 'type.expression.collection.list.sized'>
+								| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 								| V.Read<GoMap, 'type.expression.collection.map'>
 								| V.Read<GoMap, 'type.expression.collection.object'>
 								| V.Read<GoMap, 'type.expression.function'>
@@ -1792,7 +1794,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -1842,7 +1844,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -2346,11 +2348,8 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<'name', 'receiver'>;
-			readonly $arms: {
-				readonly method_declaration: V.Form<'name'>;
-				readonly method_elem: V.Form<'name', 'receiver' | 'statements'>;
-			};
+			readonly $forms: V.Form<'name'>;
+			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements'> };
 		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
@@ -2467,11 +2466,8 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<'name', 'receiver'>;
-			readonly $arms: {
-				readonly method_declaration: V.Form<'name'>;
-				readonly method_elem: V.Form<'name', 'receiver' | 'statements'>;
-			};
+			readonly $forms: V.Form<'name'>;
+			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements'> };
 		};
 		readonly 'declaration.member.method.signature.public': {
 			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
@@ -2588,11 +2584,8 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<'name', 'receiver'>;
-			readonly $arms: {
-				readonly method_declaration: V.Form<'name'>;
-				readonly method_elem: V.Form<'name', 'receiver' | 'statements'>;
-			};
+			readonly $forms: V.Form<'name'>;
+			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements'> };
 		};
 		readonly 'declaration.parameter': {
 			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
@@ -2605,7 +2598,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -2655,7 +2648,7 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'type.channel.send_only'>
 								| V.Read<GoMap, 'type.declaration.interface'>
 								| V.Read<GoMap, 'type.expression.collection.list'>
-								| V.Read<GoMap, 'type.expression.collection.list.sized'>
+								| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 								| V.Read<GoMap, 'type.expression.collection.map'>
 								| V.Read<GoMap, 'type.expression.collection.object'>
 								| V.Read<GoMap, 'type.expression.function'>
@@ -2705,7 +2698,7 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'type.channel.send_only'>
 								| V.Read<GoMap, 'type.declaration.interface'>
 								| V.Read<GoMap, 'type.expression.collection.list'>
-								| V.Read<GoMap, 'type.expression.collection.list.sized'>
+								| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 								| V.Read<GoMap, 'type.expression.collection.map'>
 								| V.Read<GoMap, 'type.expression.collection.object'>
 								| V.Read<GoMap, 'type.expression.function'>
@@ -2757,7 +2750,7 @@ export interface GoMap extends V.GrammarMap {
 							| V.Read<GoMap, 'type.channel.send_only'>
 							| V.Read<GoMap, 'type.declaration.interface'>
 							| V.Read<GoMap, 'type.expression.collection.list'>
-							| V.Read<GoMap, 'type.expression.collection.list.sized'>
+							| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 							| V.Read<GoMap, 'type.expression.collection.map'>
 							| V.Read<GoMap, 'type.expression.collection.object'>
 							| V.Read<GoMap, 'type.expression.function'>
@@ -2809,7 +2802,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -2858,7 +2851,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -2906,7 +2899,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -2954,7 +2947,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -3002,7 +2995,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.binary.logical.or'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -3058,7 +3051,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.binary.logical.or'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -3114,7 +3107,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.binary.logical.or'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -3173,7 +3166,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.type.type_alias'>
 				| V.Read<GoMap, 'declaration.type.type_alias.private'>
 				| V.Read<GoMap, 'declaration.type.type_alias.public'>;
-			readonly $forms: V.Form<'declarators'>;
+			readonly $forms: V.Form<never, never, {}, 'declarators', never, 'declarators'> | V.Form<'declarators'>;
 		};
 		readonly 'declaration.type.struct': {
 			readonly fields:
@@ -3214,7 +3207,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -3264,7 +3257,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -3314,7 +3307,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -3363,7 +3356,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.binary.logical.or'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -3400,7 +3393,7 @@ export interface GoMap extends V.GrammarMap {
 				| 'uintptr'
 				| T.FunctionType.Parsed;
 			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
-			readonly $forms: V.Form<never, never, {}, 'bounds' | 'names'>;
+			readonly $forms: V.Form<never, never, {}, 'bounds' | 'names', never, 'bounds'>;
 		};
 		readonly 'declaration.variable': {
 			readonly declarators:
@@ -3417,7 +3410,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -3524,13 +3517,23 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms:
+				| V.Form<never, 'names' | 'type' | 'values', {}, 'declarators', never, 'declarators'>
 				| V.Form<'declarators', 'names' | 'type' | 'values'>
 				| V.Form<never, 'declarators' | 'type', {}, 'names' | 'values'>
 				| V.Form<'type', 'declarators', {}, 'names'>;
 			readonly $arms: {
-				readonly receive_statement_define: V.Form<never, 'declarators' | 'type', {}, 'names' | 'values'>;
+				readonly receive_statement_define: V.Form<
+					never,
+					'declarators' | 'type',
+					{},
+					'names' | 'values',
+					never,
+					'values'
+				>;
 				readonly short_var_declaration: V.Form<never, 'declarators' | 'type', {}, 'names' | 'values'>;
-				readonly var_declaration: V.Form<'declarators', 'names' | 'type' | 'values'>;
+				readonly var_declaration:
+					| V.Form<never, 'names' | 'type' | 'values', {}, 'declarators', never, 'declarators'>
+					| V.Form<'declarators', 'names' | 'type' | 'values'>;
 				readonly var_spec_inferred: V.Form<never, 'declarators' | 'type', {}, 'names' | 'values'>;
 				readonly var_spec_typed: V.Form<'type', 'declarators', {}, 'names'>;
 			};
@@ -3547,7 +3550,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -3667,7 +3670,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -4135,6 +4138,9 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'targets' | 'values'>;
+			readonly $arms: {
+				readonly receive_statement_assign: V.Form<never, never, {}, 'targets' | 'values', never, 'values'>;
+			};
 		};
 		readonly 'expression.assignment.compound.add': {
 			readonly left:
@@ -8658,7 +8664,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -8783,7 +8789,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.binary.logical.or'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -9054,7 +9060,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.binary.logical.or'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -9172,7 +9178,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -9289,7 +9295,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -9732,7 +9738,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -9777,7 +9783,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -11130,9 +11136,9 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.member.method'>
 				| V.Read<GoMap, 'declaration.member.method.private'>
 				| V.Read<GoMap, 'declaration.member.method.public'>
-				| V.Read<GoMap, 'declaration.member.method.signature', 'method_declaration'>
-				| V.Read<GoMap, 'declaration.member.method.signature.private', 'method_declaration'>
-				| V.Read<GoMap, 'declaration.member.method.signature.public', 'method_declaration'>
+				| V.Read<GoMap, 'declaration.member.method.signature'>
+				| V.Read<GoMap, 'declaration.member.method.signature.private'>
+				| V.Read<GoMap, 'declaration.member.method.signature.public'>
 				| V.Read<GoMap, 'declaration.type.list'>
 				| V.Read<GoMap, 'declaration.variable', 'short_var_declaration' | 'var_declaration'>
 				| V.Read<GoMap, 'expression.assignment'>
@@ -11970,7 +11976,7 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'statement.import': {
 			readonly names: V.Read<GoMap, 'clause.import.wildcard'> | V.Read<GoMap, 'declaration.import.namespace'>;
-			readonly $forms: V.Form<'names'>;
+			readonly $forms: V.Form<never, never, {}, 'names', never, 'names'> | V.Form<'names'>;
 		};
 		readonly 'statement.labeled': {
 			readonly body:
@@ -12082,7 +12088,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly label: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
-			readonly $forms: V.Form<'label', 'body'> | V.Form<'body' | 'label'>;
+			readonly $forms: V.Form<'label'>;
 			readonly $arms: { readonly labeled_statement: V.Form<'body' | 'label'> };
 		};
 		readonly 'statement.loop': {
@@ -12866,7 +12872,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
-			readonly $forms: V.Form<'iterable'>;
+			readonly $forms: V.Form<'iterable', 'value'> | V.Form<'iterable' | 'key'>;
 		};
 		readonly 'statement.loop.while': {
 			readonly condition:
@@ -13597,7 +13603,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -13645,7 +13651,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -13693,7 +13699,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -13742,7 +13748,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.binary.logical.or'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -13794,7 +13800,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -13842,7 +13848,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -13890,7 +13896,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -13996,7 +14002,8 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
-			readonly $forms: V.Form<'element' | 'length'>;
+			readonly $forms: V.Form<'element'>;
+			readonly $arms: { readonly array_type: V.Form<'element' | 'length'> };
 		};
 		readonly 'type.expression.collection.map': {
 			readonly key:
@@ -14008,7 +14015,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -14053,7 +14060,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -14115,7 +14122,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.binary.logical.or'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -14163,7 +14170,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -14211,7 +14218,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -14299,7 +14306,7 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'type.channel.send_only'>
 								| V.Read<GoMap, 'type.declaration.interface'>
 								| V.Read<GoMap, 'type.expression.collection.list'>
-								| V.Read<GoMap, 'type.expression.collection.list.sized'>
+								| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 								| V.Read<GoMap, 'type.expression.collection.map'>
 								| V.Read<GoMap, 'type.expression.collection.object'>
 								| V.Read<GoMap, 'type.expression.function'>
@@ -14351,7 +14358,7 @@ export interface GoMap extends V.GrammarMap {
 							| V.Read<GoMap, 'type.channel.send_only'>
 							| V.Read<GoMap, 'type.declaration.interface'>
 							| V.Read<GoMap, 'type.expression.collection.list'>
-							| V.Read<GoMap, 'type.expression.collection.list.sized'>
+							| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 							| V.Read<GoMap, 'type.expression.collection.map'>
 							| V.Read<GoMap, 'type.expression.collection.object'>
 							| V.Read<GoMap, 'type.expression.function'>
@@ -14401,7 +14408,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
 				| V.Read<GoMap, 'type.expression.collection.map'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
@@ -25440,4 +25447,6 @@ export interface GoMap extends V.GrammarMap {
 			};
 		};
 	};
+	readonly bareTexts: {};
+	readonly onlyTexts: {};
 }

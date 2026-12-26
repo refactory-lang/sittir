@@ -247,7 +247,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -300,6 +300,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
+			readonly $forms:
+				| V.Form<'path', 'expression', { readonly arguments?: readonly []; readonly typeArguments?: readonly [] }>
+				| V.Form<'arguments' | 'path', 'expression'>
+				| V.Form<'expression', 'path', { readonly arguments?: readonly []; readonly typeArguments?: readonly [] }>;
 		};
 		readonly 'clause.case.label.default': {
 			readonly $text: PortableTexts['clause.case.label.default'];
@@ -548,7 +552,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<never, never, { readonly labels: ['default'] }> | V.Form<never, never, {}, 'labels'>;
+			readonly $forms:
+				| V.Form<never, never, { readonly labels: ['default'] }>
+				| V.Form<never, never, {}, 'labels', never, 'labels'>;
 		};
 		readonly 'clause.catch': {
 			readonly name:
@@ -718,7 +724,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -771,6 +777,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
+			readonly $forms: V.Form<never, 'type'> | V.Form<'name', never, {}, never, never, 'type'>;
 		};
 		readonly 'clause.export': {
 			readonly specifiers: V.Read<TypeScriptMap, 'clause.export.specifier'>;
@@ -832,7 +839,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -908,10 +915,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.function': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -934,7 +941,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -1135,10 +1142,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.function.signature': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -1161,7 +1168,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -1233,6 +1240,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly specifiers:
 				| V.Read<TypeScriptMap, 'declaration.import.namespace'>
 				| V.Read<TypeScriptMap, 'declaration.import.specifier'>;
+			readonly $forms: V.Form<'specifiers', 'name'> | V.Form<'name'>;
 		};
 		readonly 'declaration.import.namespace': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -1245,7 +1253,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.string'>
 				| 'default';
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-			readonly $forms: V.Form<'name', 'export'> | V.Form<'export' | 'name'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -1515,7 +1523,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -1839,7 +1847,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -2163,7 +2171,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -2487,7 +2495,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -2671,7 +2679,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -2855,7 +2863,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -3039,7 +3047,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -3223,7 +3231,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -3407,7 +3415,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -3591,7 +3599,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -3775,7 +3783,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -3959,7 +3967,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -5946,10 +5954,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.constructor': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -6095,10 +6103,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.constructor.private': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -6244,10 +6252,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.constructor.protected': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -6393,10 +6401,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.constructor.public': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -6749,7 +6757,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<'name', 'value'> | V.Form<'name' | 'value'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.field': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -6878,7 +6886,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -7164,7 +7172,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -7450,7 +7458,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -7736,7 +7744,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -8022,7 +8030,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -8308,7 +8316,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -8594,7 +8602,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -8880,7 +8888,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -9166,7 +9174,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -9452,7 +9460,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -9738,7 +9746,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -10024,7 +10032,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -10310,7 +10318,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -10493,7 +10501,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -10676,7 +10684,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -10859,7 +10867,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -11022,10 +11030,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -11048,7 +11056,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -11353,10 +11361,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -11379,7 +11387,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -11684,10 +11692,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -11710,7 +11718,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -12015,10 +12023,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -12041,7 +12049,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -12346,10 +12354,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -12372,7 +12380,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -12537,10 +12545,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -12563,7 +12571,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -12728,10 +12736,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -12754,7 +12762,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -12919,10 +12927,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -12945,7 +12953,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -13110,10 +13118,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -13136,7 +13144,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -13301,10 +13309,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -13327,7 +13335,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -13492,10 +13500,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -13518,7 +13526,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -13683,10 +13691,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -13709,7 +13717,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -13874,10 +13882,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -13900,7 +13908,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -14065,10 +14073,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -14091,7 +14099,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -14256,10 +14264,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -14282,7 +14290,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -14447,10 +14455,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -14473,7 +14481,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -14638,10 +14646,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -14664,7 +14672,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -14969,10 +14977,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -14995,7 +15003,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -15300,10 +15308,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -15326,7 +15334,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -15631,10 +15639,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -15657,7 +15665,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -15982,7 +15990,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -16268,7 +16276,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -16451,7 +16459,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -16634,7 +16642,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -16817,7 +16825,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -17000,7 +17008,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -17286,7 +17294,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -17572,7 +17580,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -17858,7 +17866,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -18019,10 +18027,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.signature.call': {
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -18045,7 +18053,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -18103,10 +18111,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.signature.construct': {
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -18128,7 +18136,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -18205,7 +18213,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -18280,7 +18288,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -19059,7 +19067,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -19112,25 +19120,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
+			readonly $forms: V.Form<'name'>;
 			readonly $arms: {
-				readonly optional_parameter: V.Form<'name'>;
-				readonly required_parameter: V.Form<
-					never,
-					never,
-					{
-						readonly name:
-							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
-							| V.Read<TypeScriptMap, 'expression.member'>
-							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Read<TypeScriptMap, 'identifier'>
-							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Read<TypeScriptMap, 'literal.null.undefined'>
-							| V.Read<TypeScriptMap, 'pattern.element.spread'>
-							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
-							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
-					}
-				>;
 				readonly setter_parameter: V.Form<
 					never,
 					'default',
@@ -19289,7 +19280,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -19342,25 +19333,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
+			readonly $forms: V.Form<'name'>;
 			readonly $arms: {
-				readonly optional_parameter: V.Form<'name'>;
-				readonly required_parameter: V.Form<
-					never,
-					never,
-					{
-						readonly name:
-							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
-							| V.Read<TypeScriptMap, 'expression.member'>
-							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Read<TypeScriptMap, 'identifier'>
-							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Read<TypeScriptMap, 'literal.null.undefined'>
-							| V.Read<TypeScriptMap, 'pattern.element.spread'>
-							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
-							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
-					}
-				>;
 				readonly setter_parameter: V.Form<
 					never,
 					'default',
@@ -19519,7 +19493,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -19572,25 +19546,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
+			readonly $forms: V.Form<'name'>;
 			readonly $arms: {
-				readonly optional_parameter: V.Form<'name'>;
-				readonly required_parameter: V.Form<
-					never,
-					never,
-					{
-						readonly name:
-							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
-							| V.Read<TypeScriptMap, 'expression.member'>
-							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Read<TypeScriptMap, 'identifier'>
-							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Read<TypeScriptMap, 'literal.null.undefined'>
-							| V.Read<TypeScriptMap, 'pattern.element.spread'>
-							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
-							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
-					}
-				>;
 				readonly setter_parameter: V.Form<
 					never,
 					'default',
@@ -19749,7 +19706,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -19802,25 +19759,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
+			readonly $forms: V.Form<'name'>;
 			readonly $arms: {
-				readonly optional_parameter: V.Form<'name'>;
-				readonly required_parameter: V.Form<
-					never,
-					never,
-					{
-						readonly name:
-							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
-							| V.Read<TypeScriptMap, 'expression.member'>
-							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Read<TypeScriptMap, 'identifier'>
-							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Read<TypeScriptMap, 'literal.null.undefined'>
-							| V.Read<TypeScriptMap, 'pattern.element.spread'>
-							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
-							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
-					}
-				>;
 				readonly setter_parameter: V.Form<
 					never,
 					'default',
@@ -19967,7 +19907,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20045,7 +19985,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20243,7 +20183,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20320,7 +20260,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20394,7 +20334,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20448,7 +20388,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-			readonly $forms: V.Form<'name'>;
+			readonly $forms: V.Form<'name', never, {}, never, never, 'bounds'>;
 		};
 		readonly 'declaration.variable': {
 			readonly declarators:
@@ -20480,7 +20420,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20638,7 +20578,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly $forms:
-				| V.Form<'name' | 'type', 'declarators' | 'value'>
 				| V.Form<
 						never,
 						'name' | 'type' | 'value',
@@ -20648,6 +20587,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 							)[];
 						},
+						'declarators',
+						never,
 						'declarators'
 				  >
 				| V.Form<
@@ -20665,8 +20606,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						},
 						'declarators'
 				  >
-				| V.Form<'name', 'declarators'>
-				| V.Form<'name', 'declarators' | 'type' | 'value'>;
+				| V.Form<'name', 'declarators'>;
 			readonly $arms: {
 				readonly for_binding: V.Form<'name', 'declarators' | 'type' | 'value'>;
 				readonly for_declaration_disposable: V.Form<
@@ -20678,6 +20618,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 						)[];
 					},
+					'declarators',
+					never,
 					'declarators'
 				>;
 				readonly for_initializer_disposable: V.Form<
@@ -20735,6 +20677,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 							)[];
 						},
+						'declarators',
+						never,
 						'declarators'
 				  >
 				| V.Form<
@@ -20762,6 +20706,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 						)[];
 					},
+					'declarators',
+					never,
 					'declarators'
 				>;
 				readonly for_initializer_block_scoped: V.Form<
@@ -20822,7 +20768,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20979,7 +20925,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<'name', 'type' | 'value'>;
+			readonly $forms: V.Form<'name'>;
 			readonly $arms: {
 				readonly for_binding: V.Form<'name', 'declarators' | 'type' | 'value'>;
 				readonly variable_declarator_plain: V.Form<'name', 'declarators'>;
@@ -21006,6 +20952,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 							)[];
 						},
+						'declarators',
+						never,
 						'declarators'
 				  >
 				| V.Form<
@@ -21033,6 +20981,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 						)[];
 					},
+					'declarators',
+					never,
 					'declarators'
 				>;
 				readonly for_initializer_block_scoped: V.Form<
@@ -21088,6 +21038,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 							)[];
 						},
+						'declarators',
+						never,
 						'declarators'
 				  >
 				| V.Form<
@@ -21115,6 +21067,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 						)[];
 					},
+					'declarators',
+					never,
 					'declarators'
 				>;
 				readonly for_initializer_function_scoped: V.Form<
@@ -21734,7 +21688,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -21815,7 +21769,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -21893,7 +21847,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -29655,7 +29609,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -29881,7 +29835,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -30002,7 +29956,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -30188,7 +30142,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -30418,7 +30372,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -30599,7 +30553,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -30828,7 +30782,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -30907,7 +30861,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -31487,10 +31441,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'expression.function': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -31513,7 +31467,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -31778,7 +31732,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -32112,10 +32066,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly returnType:
@@ -32139,7 +32093,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -32335,6 +32289,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
+			readonly $forms:
+				| V.Form<'body' | 'parameters', never, { readonly statements?: readonly [] }>
+				| V.Form<'parameters' | 'statements', 'body'>;
 		};
 		readonly 'expression.member': {
 			readonly object:
@@ -32388,6 +32345,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'expression.meta': {
 			readonly $text: PortableTexts['expression.meta'];
+			readonly $forms: never;
 		};
 		readonly 'expression.parenthesized': {
 			readonly expression:
@@ -34452,6 +34410,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'modifier.visibility': {
 			readonly $text: PortableTexts['modifier.visibility'];
+			readonly $forms: never;
 		};
 		readonly 'modifier.visibility.private': {
 			readonly $text: PortableTexts['modifier.visibility.private'];
@@ -35193,6 +35152,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
+			readonly $forms: V.Form<'declaration', 'value'> | V.Form<'value', 'declaration'>;
 		};
 		readonly 'statement.if': {
 			readonly alternative:
@@ -37539,6 +37499,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
+			readonly $forms: V.Form<never, never, {}, never, never, 'handlers'>;
 		};
 		readonly 'type.declaration.type_parameter': {
 			readonly bounds:
@@ -37562,7 +37523,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37616,11 +37577,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-			readonly $forms: V.Form<'bounds' | 'name'> | V.Form<'name'>;
-			readonly $arms: {
-				readonly infer_type: V.Form<'name'>;
-				readonly mapped_type_type_parameter: V.Form<'bounds' | 'name'>;
-			};
+			readonly $forms: V.Form<'name'>;
+			readonly $arms: { readonly mapped_type_type_parameter: V.Form<'bounds' | 'name'> };
 		};
 		readonly 'type.expression.binary.logical.and': {
 			readonly types:
@@ -37644,7 +37602,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -37716,7 +37674,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
@@ -37795,7 +37753,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37977,7 +37935,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38055,7 +38013,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38129,7 +38087,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38203,7 +38161,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38277,7 +38235,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38334,10 +38292,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.function': {
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -38360,7 +38318,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38419,10 +38377,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.function.constructor': {
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType: never;
 			readonly type:
@@ -38446,7 +38404,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38528,7 +38486,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38605,7 +38563,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38682,7 +38640,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38826,7 +38784,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -38898,7 +38856,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -38985,7 +38943,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39059,7 +39017,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39137,7 +39095,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39211,7 +39169,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39289,7 +39247,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39363,7 +39321,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39441,7 +39399,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39515,7 +39473,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39593,7 +39551,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39667,7 +39625,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39745,7 +39703,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39819,7 +39777,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39897,7 +39855,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39971,7 +39929,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -40049,7 +40007,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -40123,7 +40081,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -40201,7 +40159,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -40275,7 +40233,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -40353,7 +40311,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -40455,7 +40413,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -40508,7 +40466,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<'parameter'> | V.Form<'parameter' | 'type'>;
+			readonly $forms: V.Form<'parameter'>;
 		};
 		readonly 'type.primitive': {
 			readonly $text: PortableTexts['type.primitive'];
@@ -40565,7 +40523,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -73554,6 +73512,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string.text': 'text';
 			};
 		};
+	};
+	readonly bareTexts: {};
+	readonly onlyTexts: {
+		readonly 'expression.meta': PortableTexts['expression.meta'];
+		readonly 'modifier.visibility': PortableTexts['modifier.visibility'];
 	};
 }
 

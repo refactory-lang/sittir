@@ -184,7 +184,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly path: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
-			readonly $forms: V.Form<'path', 'arguments'> | V.Form<'arguments' | 'path'>;
+			readonly $forms: V.Form<'path'>;
 		};
 		readonly 'clause.case.label.default': {
 			readonly $text: PortableTexts['clause.case.label.default'];
@@ -422,7 +422,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.InterfaceDeclaration.Parsed
 				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
-			readonly $forms: V.Form<'labels'>;
+			readonly $forms: V.Form<'labels', 'guard'> | V.Form<never, never, {}, 'labels'>;
 		};
 		readonly 'clause.case.switch.rule': {
 			readonly body:
@@ -737,10 +737,19 @@ export interface JavaMap extends V.GrammarMap {
 				| T.InterfaceDeclaration.Parsed
 				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
-			readonly $forms: V.Form<'labels' | 'statements', 'body'> | V.Form<'labels'>;
+			readonly $forms:
+				| V.Form<'body' | 'labels', 'guard', { readonly statements?: readonly [] }>
+				| V.Form<'body', never, { readonly statements?: readonly [] }, 'labels'>
+				| V.Form<'labels', 'body' | 'guard', {}, 'statements', never, 'statements'>
+				| V.Form<never, 'body', {}, 'labels' | 'statements', never, 'statements'>
+				| V.Form<'labels' | 'statements', 'body' | 'guard'>
+				| V.Form<'statements', 'body', {}, 'labels'>;
 			readonly $arms: {
-				readonly switch_expression_rule: V.Form<'labels'>;
-				readonly switch_statement_rule: V.Form<'labels' | 'statements', 'body'>;
+				readonly switch_statement_rule:
+					| V.Form<'labels', 'body' | 'guard', {}, 'statements', never, 'statements'>
+					| V.Form<never, 'body', {}, 'labels' | 'statements', never, 'statements'>
+					| V.Form<'labels' | 'statements', 'body' | 'guard'>
+					| V.Form<'statements', 'body', {}, 'labels'>;
 			};
 		};
 		readonly 'clause.catch': {
@@ -835,7 +844,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short';
-			readonly $forms: V.Form<'name' | 'type'>;
+			readonly $forms: V.Form<'name', never, {}, 'type', never, 'type'>;
 		};
 		readonly 'clause.import.wildcard': {
 			readonly path: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
@@ -7047,8 +7056,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms:
 				| V.Form<'type', 'dimensions' | 'name' | 'value', {}, 'declarators'>
 				| V.Form<'name', 'attributes' | 'declarators' | 'type'>
-				| V.Form<'name' | 'type', 'declarators' | 'value'>
-				| V.Form<'name' | 'type' | 'value', 'declarators'>;
+				| V.Form<'name' | 'type', 'declarators'>;
 			readonly $arms: {
 				readonly enhanced_for_variable: V.Form<'name' | 'type', 'declarators' | 'value'>;
 				readonly local_variable_declaration: V.Form<'type', 'dimensions' | 'name' | 'value', {}, 'declarators'>;
@@ -7249,8 +7257,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms:
 				| V.Form<'attributes' | 'type', 'dimensions' | 'name' | 'value', {}, 'declarators'>
-				| V.Form<'attributes' | 'name' | 'type', 'declarators' | 'value'>
-				| V.Form<'attributes' | 'name' | 'type' | 'value', 'declarators'>;
+				| V.Form<'attributes' | 'name' | 'type', 'declarators'>;
 			readonly $arms: {
 				readonly enhanced_for_variable: V.Form<'attributes' | 'name' | 'type', 'declarators' | 'value'>;
 				readonly local_variable_declaration: V.Form<
@@ -11783,7 +11790,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short';
-			readonly $forms: V.Form<'arguments' | 'callee', 'typeArguments'> | V.Form<'arguments' | 'callee'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 			readonly $arms: {
 				readonly method_invocation: V.Form<
 					'arguments',
@@ -13214,7 +13221,11 @@ export interface JavaMap extends V.GrammarMap {
 				| T.InterfaceDeclaration.Parsed
 				| T.LocalVariableDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
-			readonly $forms: V.Form<'parameters'>;
+			readonly $forms:
+				| V.Form<'body', never, { readonly statements?: readonly [] }, 'parameters'>
+				| V.Form<'body' | 'parameters', never, { readonly statements?: readonly [] }>
+				| V.Form<'statements', 'body', {}, 'parameters'>
+				| V.Form<'parameters' | 'statements', 'body'>;
 		};
 		readonly 'expression.member': {
 			readonly object:
@@ -13263,10 +13274,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'identifier.super'>
 				| 'super'
 				| 'this';
-			readonly $forms:
-				| V.Form<'object', never, { readonly property: 'super' }>
-				| V.Form<'object', never, { readonly property: 'this' }>
-				| V.Form<'object' | 'property'>;
+			readonly $forms: V.Form<'object' | 'property'>;
 			readonly $arms: {
 				readonly field_access: V.Form<
 					never,
@@ -13716,9 +13724,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'index' | 'object'>;
 		};
 		readonly 'expression.switch': {
-			readonly cases:
-				| V.Read<JavaMap, 'clause.case.switch'>
-				| V.Read<JavaMap, 'clause.case.switch.rule', 'switch_expression_rule'>;
+			readonly cases: V.Read<JavaMap, 'clause.case.switch'> | V.Read<JavaMap, 'clause.case.switch.rule'>;
 			readonly value:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -14553,6 +14559,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.LocalVariableDeclaration.Parsed
 				| T.MethodDeclaration.Parsed
 				| T.RecordDeclaration.Parsed;
+			readonly $forms: V.Form<never, never, { readonly attributes?: readonly [] }> | V.Form<'package'>;
 		};
 		readonly identifier: {
 			readonly $forms: V.Form<'$value'>;
@@ -14615,7 +14622,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'literal.number.float': {
 			readonly suffix: 'D' | 'F' | 'd' | 'f';
-			readonly $forms: V.Form<'$value'> | V.Form<'$value' | 'suffix'>;
+			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'literal.number.float.hex': {
 			readonly suffix: 'D' | 'F' | 'd' | 'f';
@@ -15632,6 +15639,8 @@ export interface JavaMap extends V.GrammarMap {
 								| T.LocalVariableDeclaration.Parsed
 							)[];
 						},
+						'initializers',
+						never,
 						'initializers'
 				  >
 				| V.Form<
@@ -16790,6 +16799,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short';
+			readonly $forms: V.Form<never, 'lowerBound'> | V.Form<never, 'upperBound'>;
 		};
 	};
 	readonly inputs: {
@@ -29247,4 +29257,6 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 	};
+	readonly bareTexts: {};
+	readonly onlyTexts: {};
 }

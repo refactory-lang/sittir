@@ -76161,7 +76161,8 @@
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
-					"when": []
+					"when": [],
+					"fixedText": "this"
 				}
 			]
 		},
@@ -76173,7 +76174,8 @@
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
-					"when": []
+					"when": [],
+					"fixedText": "super"
 				}
 			]
 		},
@@ -77250,6 +77252,7 @@
 				{
 					"kind": 104,
 					"builder": "escapeSequence",
+					"numberTaken": true,
 					"slots": [],
 					"presets": [],
 					"modifiers": {},

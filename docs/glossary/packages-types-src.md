@@ -2080,7 +2080,31 @@ The block unsafe-code adds beneath `statement.block`.
 
 ### `packages/types/src/vocabulary/input.ts::BuildInput`
 
-The input type of the build for path `P` in grammar `G`: the input of what reads as that path (`FormsRead`), with its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms.
+The input type of the build for path `P` in grammar `G`: its structure (`StructureInput`), or its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms.
+
+### `packages/types/src/vocabulary/input.ts::StructureInput`
+
+A path's input as a structure: the input of what reads as that path (`FormsRead`), without the bare text a path made of text also takes. A build's item types name it where the slot takes no bare text (`ExactSet::structured`): the pieces of a python f-string, where `'a'` could be the string's text or an expression.
+
+### `packages/types/src/vocabulary/input.ts::AtSlot`
+
+What a map member `F` that is keyed by path and then by slot states for member `M` of the read `R`, or `None` where it states nothing. `Decided`, `Tails`, `Narrowings` and `BareText` are this over their own map members.
+
+### `packages/types/src/vocabulary/input.ts::BareText`
+
+The path a bare text stands for at member `M` of the read `R`, from the map's `bareTexts`, or `never` where the member takes none.
+
+### `packages/types/src/vocabulary/input.ts::HoldsOneAtMost`
+
+Whether a list type is an `AtMostOneArray` and no tuple of a known length. `MemberInput` makes the input of such a list by name (`AtMostOneInput`): mapped over its keys, its `length` would become a member like any other, and the list a plain one.
+
+### `packages/types/src/vocabulary/input.ts::AtMostOneInput`
+
+What a build takes for a list a read gives as `AtMostOneArray`: any array whose length the compiler doesn't know, and one known to hold no more than one item. `'1'?: never` refuses a written-out second item, and `'0'` makes the compiler read a literal as a tuple, so that it sees one. A second item in an array of unknown length is refused by the build, by name.
+
+### `packages/types/src/vocabulary/input.ts::TakesOneAtMost`
+
+Whether a list of an input type is an `AtMostOneInput`: it declares the member `'1'` as a tuple of two does, but no item there.
 
 ### `packages/types/src/vocabulary/input.ts::PathInput`
 
@@ -2116,7 +2140,7 @@ One slot of `ArmInput`: the vocabulary's slot type `V` with its values replaced 
 
 ### `packages/types/src/vocabulary/input.ts::ArmItems`
 
-A list type `A` with each item replaced by `E`, its shape kept: a mapped type over the list's own keys, so `readonly [X, ...X[]]` becomes `readonly [E, ...E[]]` and `readonly X[]` becomes `readonly E[]`, distributing over a union of lists. `ArmSlot` narrows a list slot through it, which keeps the length a vocabulary list requires (`NonEmptyArray`, `TwoOrMoreArray`). The vocabulary's lists hold one item type throughout, so replacing every position with `E` loses no positional distinction.
+A list type `A` with each item replaced by `E`, its shape kept: a mapped type over the list's own keys, so `readonly [X, ...X[]]` becomes `readonly [E, ...E[]]` and `readonly X[]` becomes `readonly E[]`, distributing over a union of lists. `ArmSlot` narrows a list slot through it, which keeps the length a vocabulary list requires (`NonEmptyArray`, `TwoOrMoreArray`). A list of one item at most is rebuilt as `AtMostOneInput` (`TakesOneAtMost`). The vocabulary's lists hold one item type throughout, so replacing every position with `E` loses no positional distinction.
 
 ### `packages/types/src/vocabulary/input.ts::InputLists`
 
@@ -2152,6 +2176,22 @@ The forms the grammar's map states at a path under `$arms`, for the named arms.
 
 What reads as the path `P`, by its forms: the whole path's where `A` is `never`, else those of the arms `A` names. `Read` and the input types take it, so a place's read and its input follow the same arms.
 
+### `packages/types/src/vocabulary/map.ts::Structure`
+
+A path's read as a structure, without the bare text (`Valued`) that `Read` adds for a path made of text. The map writes it at a slot that never reads a bare text (`ExactSet::structured`), so a read's type says which places hold `'a'` and which hold `{ $path, $value: 'a' }`.
+
+### `packages/types/src/vocabulary/map.ts::GrammarMap::bareTexts`
+
+For each path and slot that has no text of its own and yet takes a bare text, the path that text stands for (`ExactSet::textPath`): python's `literal.string` takes `elements: ['a']` as `literal.string.text`. A slot of a string with interpolations has no entry, since a bare text there could be its text or an expression.
+
+### `packages/types/src/vocabulary/map.ts::GrammarMap::onlyTexts`
+
+The paths that read as a text alone, although the vocabulary gives them a structure, with their texts: typescript's `expression.meta` reads as `'import.meta'` or `'new.target'`. No structure of such a path builds, so its `$forms` is `never`.
+
+### `packages/types/src/vocabulary/map.ts::OnlyText`
+
+The texts of a path that reads as a text alone (`GrammarMap::onlyTexts`), else `never`. `Read` and `BuildInput` take them in. It looks the path up by its key and tests no form, so that a type generic over the path can still index the read.
+
 ### `packages/types/src/vocabulary/map.ts::FormMisfit`
 
 A path's forms that name a member the path lacks, or narrow one to a type outside it: one misfit per member, and one for something that is no `Form`, reported at the member `N` (`$forms`, or `$arms.<name>` for an arm).
@@ -2166,7 +2206,7 @@ For a type `D` shaped `{ $path; $value: string }`, the text input of that path. 
 
 ### `packages/types/src/vocabulary/map.ts::Form`
 
-One build arm's form of a path, as a grammar map's `$forms` states it: `R` the members the arm requires present, `A` those it requires absent, `M` members it narrows to the types the arm admits, `N` the list members it requires to hold at least one item, and `T` those it requires to hold at least two. `Formed` applies a path's forms to its read and its input, so on both a member in `N` is a `NonEmptyArray` and one in `T` a `TwoOrMoreArray`.
+One build arm's form of a path, as a grammar map's `$forms` states it: `R` the members the arm requires present, `A` those it requires absent, `M` members it narrows to the types the arm admits, `N` the list members it requires to hold at least one item, `T` those it requires to hold at least two, and `O` those that hold one item at most. `Formed` applies a path's forms to its read and its input, so on both a member in `N` is a `NonEmptyArray` and one in `T` a `TwoOrMoreArray`, one in `O` an `AtMostOneArray`, and one in both `N` and `O` a tuple of one.
 
 ### `packages/types/src/vocabulary/map.ts::NonEmptyOf`
 
@@ -2176,13 +2216,25 @@ A list type as a `NonEmptyArray` of its items; any other type unchanged. A union
 
 A list type as a `TwoOrMoreArray` of its items; any other type unchanged, as `NonEmptyOf` leaves it.
 
+### `packages/types/src/vocabulary/map.ts::AtMostOneOf`
+
+A list type as an `AtMostOneArray` of its items; any other type unchanged, as `NonEmptyOf` leaves it.
+
+### `packages/types/src/vocabulary/map.ts::OneOf`
+
+A list type as the tuple of one of its items; any other type unchanged.
+
 ### `packages/types/src/vocabulary/map.ts::MemberOf`
 
 The type a form gives a member before its item count is applied: the form's own narrowed type where the form narrows the member in `M`, else the read's, without `undefined`.
 
 ### `packages/types/src/vocabulary/map.ts::FilledMembers`
 
-The members a form names in `N` or `T`, each required and typed `NonEmptyOf` or `TwoOrMoreOf` its type (`MemberOf`). A form with neither leaves its members as they are.
+The members a form names in `N` or `T`, each required and typed `NonEmptyOf` or `TwoOrMoreOf` its type (`MemberOf`). A member in `N` that holds one item at most is a tuple of one (`OneOf`). A form with neither leaves its members as they are.
+
+### `packages/types/src/vocabulary/map.ts::SingleMembers`
+
+The members a form names in `O` alone, each typed `AtMostOneOf` its type. One the form also requires is present, and any other stays as optional as the path declares it. A member the form names in `N` too is `FilledMembers`'.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/index.ts::ScopedVisibility`
 
@@ -2455,6 +2507,10 @@ The config objects among `C`, the members that are objects and not built nodes. 
 ### `packages/types/src/index.ts::TwoOrMoreArray`
 
 The list a rule that needs two items holds: two or more, never one (`readonly [T, T, ...T[]]`). A read of such a list and its slot type are this, as a never-empty list's are `NonEmptyArray`.
+
+### `packages/types/src/index.ts::AtMostOneArray`
+
+The list of a slot whose build route seats one item: that item, or none (`readonly T[] & { readonly length: 0 | 1 }`). It is no union of `[]` and `[T]`, because reads give it: `includes` on that union takes nothing but `never`, and this is one array type whose methods take a `T`. An input takes more (`AtMostOneInput`): an array of unknown length too.
 
 ### `packages/types/src/index.ts::TwoOrMoreArgs`
 

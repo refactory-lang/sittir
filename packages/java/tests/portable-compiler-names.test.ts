@@ -132,6 +132,14 @@ describe.each(Object.entries(engines))('java reads take the compiler names, and 
 		expect(clause('default')).toBe('default:');
 	});
 
+	it('builds a file without the package clause it was read with, and refuses attributes that have none', async () => {
+		const { read, build } = await runtime;
+		const { package: _package, ...rest } = read(engine.parse('package p;\nclass A {}\n') as never) as Read;
+		expect(rest.attributes).toEqual([]);
+		expect(withoutSpace(String(build(rest as never)))).toBe('classA{}');
+		expect(() => build({ ...rest, attributes: [{ $path: 'attribute', path: 'B' }] } as never)).toThrow('attributes builds only beside package');
+	});
+
 	it('takes constants or patterns in one label, and a guard after patterns only', () => {
 		const errors = (label: string): number => engine.parse(inMethod(`switch (x) { case ${label} -> g(); }`)).$errors.length;
 		for (const label of ['1, 2', 'null, default', 'A a', 'A a when b', 'A a, B c when b', 'P(int a) when b']) expect([label, errors(label)]).toEqual([label, 0]);

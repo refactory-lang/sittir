@@ -696,6 +696,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
+			readonly $forms: V.Form<never, never, {}, 'type', never, 'type'> | V.Form<never, 'name'>;
 		};
 		readonly 'clause.comprehension.for': {
 			readonly iterables:
@@ -1092,10 +1093,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly $forms:
-				| V.Form<'name' | 'value', 'type'>
-				| V.Form<'name' | 'type', 'value'>
-				| V.Form<'name' | 'type' | 'value'>;
+			readonly $forms: V.Form<'name' | 'type', 'value'> | V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.function': {
 			readonly decorators:
@@ -1448,7 +1446,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'declaration.type_parameter'>
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
 				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
-			readonly $forms: V.Form<'parameters', never, { readonly name: '__init__' }> | V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name' | 'parameters'>;
 			readonly $arms: {
 				readonly constructor_declaration: V.Form<'parameters', never, { readonly name: '__init__' }>;
 				readonly function_definition: V.Form<'parameters', never, { readonly name: V.Read<PythonMap, 'identifier'> }>;
@@ -4118,10 +4116,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly $forms:
-				| V.Form<'name' | 'type', 'default'>
-				| V.Form<'default' | 'name', 'type'>
-				| V.Form<'default' | 'name' | 'type'>;
+			readonly $forms: V.Form<'default' | 'name', 'type'> | V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.type.class': {
 			readonly bases:
@@ -4675,7 +4670,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
 			readonly name: V.Read<PythonMap, 'identifier'>;
-			readonly $forms: V.Form<'name'>;
+			readonly $forms: V.Form<'name', never, {}, never, never, 'bounds'>;
 		};
 		readonly 'declaration.type_parameter.parameters': {
 			readonly name: V.Read<PythonMap, 'identifier'>;
@@ -4887,10 +4882,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly $forms:
-				| V.Form<'name' | 'value', 'type'>
-				| V.Form<'name' | 'type', 'value'>
-				| V.Form<'name' | 'type' | 'value'>;
+			readonly $forms: V.Form<'name' | 'type', 'value'> | V.Form<'name' | 'value'>;
 		};
 		readonly 'element.comparator': {
 			readonly right:
@@ -15413,7 +15405,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>;
 			readonly $forms:
 				| V.Form<'name', never, { readonly qualifier?: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'> }>
-				| V.Form<'name', never, { readonly qualifier: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'> }>
 				| V.Form<
 						'name',
 						never,
@@ -15503,13 +15494,22 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'value'>;
 		};
 		readonly 'literal.string': {
-			readonly elements: V.Read<PythonMap, 'literal.string.escape'> | V.Read<PythonMap, 'literal.string.text'> | '\\';
+			readonly elements:
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
+				| '\\';
 		};
 		readonly 'literal.string.bytes': {
-			readonly elements: V.Read<PythonMap, 'literal.string.escape'> | V.Read<PythonMap, 'literal.string.text'> | '\\';
+			readonly elements:
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
+				| '\\';
 		};
 		readonly 'literal.string.bytes.multiline': {
-			readonly elements: V.Read<PythonMap, 'literal.string.escape'> | V.Read<PythonMap, 'literal.string.text'> | '\\';
+			readonly elements:
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
+				| '\\';
 		};
 		readonly 'literal.string.concatenated': {
 			readonly elements: never;
@@ -15541,76 +15541,82 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.string.interpolated': {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.interpolation'>
-				| V.Read<PythonMap, 'literal.string.escape'>
-				| V.Read<PythonMap, 'literal.string.text'>
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
 				| '\\'
 				| T.Interpolation.Parsed;
 		};
 		readonly 'literal.string.interpolated.deferred': {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.interpolation'>
-				| V.Read<PythonMap, 'literal.string.escape'>
-				| V.Read<PythonMap, 'literal.string.text'>
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
 				| '\\'
 				| T.Interpolation.Parsed;
 		};
 		readonly 'literal.string.interpolated.deferred.multiline': {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.interpolation'>
-				| V.Read<PythonMap, 'literal.string.escape'>
-				| V.Read<PythonMap, 'literal.string.text'>
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
 				| '\\'
 				| T.Interpolation.Parsed;
 		};
 		readonly 'literal.string.interpolated.deferred.raw': {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.interpolation'>
-				| V.Read<PythonMap, 'literal.string.escape'>
-				| V.Read<PythonMap, 'literal.string.text'>
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
 				| '\\'
 				| T.Interpolation.Parsed;
 		};
 		readonly 'literal.string.interpolated.deferred.raw.multiline': {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.interpolation'>
-				| V.Read<PythonMap, 'literal.string.escape'>
-				| V.Read<PythonMap, 'literal.string.text'>
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
 				| '\\'
 				| T.Interpolation.Parsed;
 		};
 		readonly 'literal.string.interpolated.multiline': {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.interpolation'>
-				| V.Read<PythonMap, 'literal.string.escape'>
-				| V.Read<PythonMap, 'literal.string.text'>
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
 				| '\\'
 				| T.Interpolation.Parsed;
 		};
 		readonly 'literal.string.interpolated.raw': {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.interpolation'>
-				| V.Read<PythonMap, 'literal.string.escape'>
-				| V.Read<PythonMap, 'literal.string.text'>
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
 				| '\\'
 				| T.Interpolation.Parsed;
 		};
 		readonly 'literal.string.interpolated.raw.multiline': {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.interpolation'>
-				| V.Read<PythonMap, 'literal.string.escape'>
-				| V.Read<PythonMap, 'literal.string.text'>
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
 				| '\\'
 				| T.Interpolation.Parsed;
 		};
 		readonly 'literal.string.multiline': {
-			readonly elements: V.Read<PythonMap, 'literal.string.escape'> | V.Read<PythonMap, 'literal.string.text'> | '\\';
+			readonly elements:
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
+				| '\\';
 		};
 		readonly 'literal.string.text': {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'literal.string.unicode': {
-			readonly elements: V.Read<PythonMap, 'literal.string.escape'> | V.Read<PythonMap, 'literal.string.text'> | '\\';
+			readonly elements:
+				| V.Structure<PythonMap, 'literal.string.escape'>
+				| V.Structure<PythonMap, 'literal.string.text'>
+				| '\\';
 		};
 		readonly 'pattern.declaration.variable': {
 			readonly name: V.Read<PythonMap, 'identifier'>;
@@ -17520,7 +17526,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly $forms: V.Form<'code'>;
+			readonly $forms: V.Form<'code', 'locals'> | V.Form<'code' | 'globals'>;
 		};
 		readonly 'statement.global': {
 			readonly names: V.Read<PythonMap, 'identifier'>;
@@ -39539,4 +39545,12 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 	};
+	readonly bareTexts: {
+		readonly 'literal.string': { readonly elements: 'literal.string.text' };
+		readonly 'literal.string.bytes': { readonly elements: 'literal.string.text' };
+		readonly 'literal.string.bytes.multiline': { readonly elements: 'literal.string.text' };
+		readonly 'literal.string.multiline': { readonly elements: 'literal.string.text' };
+		readonly 'literal.string.unicode': { readonly elements: 'literal.string.text' };
+	};
+	readonly onlyTexts: {};
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { modelRecord } from '../../../../__tests__/helpers/node-model-record.ts';
 import { type GrammarInput, readBindings, resolveRoutes, slotModelOf } from '../../../../bindings/index.ts';
 import { namespaceTree } from '../namespaces.ts';
-import { emitPortableSurface, type PortableSurfaceConfig } from '../surface.ts';
+import { emitPortableSurface, fixedTextsOf, type PortableSurfaceConfig } from '../surface.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 
 const input = async (scm: string): Promise<GrammarInput> => ({
@@ -30,13 +30,11 @@ const kindIdOf = (kind: string): string => `TSKindId.${kind[0]!.toUpperCase()}${
 const emit = async (scm: string, changed: Partial<PortableSurfaceConfig> = {}) =>
 	emitPortableSurface({
 		nodeType: 'TestNode',
-		claimedTexts: [],
 		namespaces: new Set(),
 		aliases: [],
 		root: namespaceTree(resolveRoutes(await input(scm)).readEntries),
 		kindIdOf,
-		fixedText: [],
-		literals: [],
+		textsOf: fixedTextsOf([], [], kindIdOf),
 		modifierTypes: [],
 		slotModifierTypes: [],
 		...changed
@@ -86,14 +84,14 @@ describe('emitPortableSurface', () => {
 	});
 
 	it('types a path by the fixed texts of the kinds read at or under it, but not by a literal kind\'s', async () => {
-		const text = await emit(SCM, { fixedText: [['TSKindId.Call', 'go'], ['TSKindId.Assign', '1']], literals: ['TSKindId.Assign'] });
+		const text = await emit(SCM, { textsOf: fixedTextsOf([['call', 'go'], ['assign', '1']], ['assign'], kindIdOf) });
 		expect(text).toContain('\t"expression.call": "go";');
 		expect(text).toContain('\t"expression": "go";');
 		expect(text).toContain('\t"expression.binary": never;');
 	});
 
 	it('types a path by the texts a claim reads as it or as a path beneath it', async () => {
-		const text = await emit(SCM, { claimedTexts: [['str', 'expression.call.nested'], ['int', 'expression.call']] });
+		const text = await emit(SCM, { textsOf: fixedTextsOf([], [], kindIdOf, [['str', 'expression.call.nested'], ['int', 'expression.call']]) });
 		expect(text).toContain('\t"expression.call.nested": "str";');
 		expect(text).toContain('\t"expression.call": "int" | "str";');
 		expect(text).toContain('\t"expression": "int" | "str";');

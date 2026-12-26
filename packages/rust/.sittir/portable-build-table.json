@@ -1919,12 +1919,6 @@
 							]
 						}
 					],
-					"holders": [
-						[
-							434,
-							"arms"
-						]
-					],
 					"valueless": true
 				},
 				{
@@ -88534,7 +88528,8 @@
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
-					"when": []
+					"when": [],
+					"fixedText": "self"
 				}
 			]
 		},

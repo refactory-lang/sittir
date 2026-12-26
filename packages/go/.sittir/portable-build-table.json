@@ -27385,6 +27385,7 @@
 				{
 					"kind": 106,
 					"builder": "escapeSequenceOctal",
+					"numberTaken": true,
 					"slots": [],
 					"presets": [],
 					"modifiers": {},

@@ -24,6 +24,7 @@ import {
 	noFormBuildsError,
 	partIs,
 	refuseOtherPath,
+	refuseOtherValue,
 	refuseUnheld,
 	spelledValueIs,
 	statedTextOf,
@@ -47,7 +48,7 @@ const missing = (owner: string): never => {
 };
 const onlyOf = <T>(owner: string, items: ReadonlyArray<T>): T => {
 	const item = items[0];
-	if (item === undefined || items.length > 1) throw new Error(owner + ' holds one value, not a list');
+	if (item === undefined || items.length > 1) throw new Error(owner + ' holds one value, not ' + items.length);
 	return item;
 };
 const dividedAt = <T>(owner: string, items: ReadonlyArray<T>, count: number | undefined) => {
@@ -7719,7 +7720,6 @@ type _I71 =
 type _I72 =
 	| ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$Slots>
 	| ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$292$Slots>
-	| ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$400$Slots>
 	| RustMap['nodes']['clause.case.match'];
 type _I73 =
 	| Text<RustMap, 'identifier'>
@@ -7838,22 +7838,19 @@ type clause_bounds_removed$Slots = {
 	readonly type: clause_bounds_removed$217_type$Item;
 };
 type clause_case_match$Slots = {
-	readonly attributes: clause_case_match$401_attributes$Item;
-	readonly body: clause_case_match$401_body$Item | clause_case_match$401_body$kind$Item;
-	readonly guard: clause_case_match$401_guard$Item;
-	readonly pattern: clause_case_match$401_pattern$Item;
+	readonly attributes: clause_case_match$400_attributes$Item | clause_case_match$401_attributes$Item;
+	readonly body:
+		| clause_case_match$400_body$Item
+		| clause_case_match$401_body$Item
+		| clause_case_match$401_body$kind$Item;
+	readonly guard: clause_case_match$400_guard$Item | clause_case_match$401_guard$Item;
+	readonly pattern: clause_case_match$400_pattern$Item | clause_case_match$401_pattern$Item;
 };
 type clause_case_match$292$Slots = {
 	readonly attributes: clause_case_match$292_attributes$Item;
 	readonly body: clause_case_match$292_body$Item;
 	readonly guard: clause_case_match$292_guard$Item;
 	readonly pattern: clause_case_match$292_pattern$Item;
-};
-type clause_case_match$400$Slots = {
-	readonly attributes: clause_case_match$400_attributes$Item;
-	readonly body: clause_case_match$400_body$Item;
-	readonly guard: clause_case_match$400_guard$Item;
-	readonly pattern: clause_case_match$400_pattern$Item;
 };
 type clause_case_match$401_400_292$Slots = {
 	readonly attributes:
@@ -9331,8 +9328,15 @@ const argument$431_attributes = (value: argument$Slots['attributes']) => {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('argument.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('argument.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('argument.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('argument.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('argument.attributes', value);
+	}
 };
 type argument$431_value$Item = _I1 | RustMap['narrowings']['argument']['value']['identifier.qualified'];
 const argument$431_value = (value: argument$Slots['value']) => {
@@ -9373,7 +9377,7 @@ const argument$431_value = (value: argument$Slots['value']) => {
 			return value;
 		return unseated('argument.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('argument.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('argument.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -9728,7 +9732,7 @@ const attribute$192_path = (value: attribute$Slots['path']) => {
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('attribute.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('attribute.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('attribute.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -9742,6 +9746,7 @@ const attribute$192_path = (value: attribute$Slots['path']) => {
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords5, 'Attribute.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('attribute.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -9761,7 +9766,7 @@ const attribute$192_tokens = (value: attribute$192_tokens$Item) => {
 		if (seated(value, [257, 414, 415, 416])) return value;
 		return unseated('attribute.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('attribute.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('attribute.tokens', value);
 	switch (value.$path) {
 		case 'brace':
 		case 'macro.group.brace':
@@ -9815,7 +9820,7 @@ const attribute$192_value = (value: attribute$Slots['value']) => {
 			return value;
 		return unseated('attribute.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('attribute.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('attribute.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -10156,7 +10161,7 @@ const clause_bounds_higher_ranked$216_type = (value: clause_bounds_higher_ranked
 		if (seated(value, [1, 243, 262, 386])) return value;
 		return unseated('clause.bounds.higher_ranked.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.bounds.higher_ranked.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.bounds.higher_ranked.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'HigherRankedTraitBound.type'));
@@ -10188,7 +10193,7 @@ const clause_bounds_higher_ranked$216_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('clause.bounds.higher_ranked.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.bounds.higher_ranked.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.bounds.higher_ranked.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -10293,7 +10298,7 @@ const clause_bounds_removed$217_type = (value: clause_bounds_removed$Slots['type
 			return value;
 		return unseated('clause.bounds.removed.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.bounds.removed.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.bounds.removed.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'RemovedTraitBound.type'));
@@ -10353,11 +10358,12 @@ const clause_bounds_use$246_bounds$item = (value: clause_bounds_use$246_bounds$i
 		if (seated(value, [1, 237])) return value;
 		return unseated('clause.bounds.use.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.bounds.use.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.bounds.use.bounds', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'UseBoundsElements.items'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.bounds.use.bounds', value);
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
@@ -10377,12 +10383,18 @@ const clause_case_match$292_attributes = (value: clause_case_match$401_400_292$S
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('clause.case.match.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.attributes', value);
-	{
-		if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
-		if ((value.$modifiers ?? []).includes('inner'))
-			return b.innerAttributeItem(attribute$192(withoutFlags(value, ['inner'])));
-		throw new Error("attribute: no seat of attributes's seats sets the modifiers it states");
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.case.match.attributes', value);
+		case 'attribute': {
+			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
+			if ((value.$modifiers ?? []).includes('inner'))
+				return b.innerAttributeItem(attribute$192(withoutFlags(value, ['inner'])));
+			throw new Error("attribute: no seat of attributes's seats sets the modifiers it states");
+		}
+		default:
+			return unbuilt('clause.case.match.attributes', value);
 	}
 };
 type clause_case_match$292_body$Item = _I1 | RustMap['narrowings']['clause.case.match']['body']['identifier.qualified'];
@@ -10424,7 +10436,7 @@ const clause_case_match$292_body = (value: clause_case_match$401_400_292$Slots['
 			return value;
 		return unseated('clause.case.match.body', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.body', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.body', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -10790,7 +10802,7 @@ const clause_case_match$292_guard = (value: clause_case_match$401_400_292$Slots[
 			return value;
 		return unseated('clause.case.match.guard', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.guard', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.guard', value);
 	switch (value.$path) {
 		case 'let':
 		case 'clause.let':
@@ -11163,7 +11175,7 @@ const clause_case_match$292_pattern = (value: clause_case_match$401_400_292$Slot
 			return value;
 		return unseated('clause.case.match.pattern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.pattern', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MatchPattern.pattern'));
@@ -11316,12 +11328,18 @@ const clause_case_match$400_attributes = (value: clause_case_match$401_400_292$S
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('clause.case.match.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.attributes', value);
-	{
-		if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
-		if ((value.$modifiers ?? []).includes('inner'))
-			return b.innerAttributeItem(attribute$192(withoutFlags(value, ['inner'])));
-		throw new Error("attribute: no seat of attributes's seats sets the modifiers it states");
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.case.match.attributes', value);
+		case 'attribute': {
+			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
+			if ((value.$modifiers ?? []).includes('inner'))
+				return b.innerAttributeItem(attribute$192(withoutFlags(value, ['inner'])));
+			throw new Error("attribute: no seat of attributes's seats sets the modifiers it states");
+		}
+		default:
+			return unbuilt('clause.case.match.attributes', value);
 	}
 };
 type clause_case_match$400_body$Item = _I1 | RustMap['narrowings']['clause.case.match']['body']['identifier.qualified'];
@@ -11363,7 +11381,7 @@ const clause_case_match$400_body = (value: clause_case_match$401_400_292$Slots['
 			return value;
 		return unseated('clause.case.match.body', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.body', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.body', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -11729,7 +11747,7 @@ const clause_case_match$400_guard = (value: clause_case_match$401_400_292$Slots[
 			return value;
 		return unseated('clause.case.match.guard', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.guard', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.guard', value);
 	switch (value.$path) {
 		case 'let':
 		case 'clause.let':
@@ -12102,7 +12120,7 @@ const clause_case_match$400_pattern = (value: clause_case_match$401_400_292$Slot
 			return value;
 		return unseated('clause.case.match.pattern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.pattern', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MatchPattern.pattern'));
@@ -12255,12 +12273,18 @@ const clause_case_match$401_attributes = (value: clause_case_match$401_400_292$S
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('clause.case.match.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.attributes', value);
-	{
-		if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
-		if ((value.$modifiers ?? []).includes('inner'))
-			return b.innerAttributeItem(attribute$192(withoutFlags(value, ['inner'])));
-		throw new Error("attribute: no seat of attributes's seats sets the modifiers it states");
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.case.match.attributes', value);
+		case 'attribute': {
+			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
+			if ((value.$modifiers ?? []).includes('inner'))
+				return b.innerAttributeItem(attribute$192(withoutFlags(value, ['inner'])));
+			throw new Error("attribute: no seat of attributes's seats sets the modifiers it states");
+		}
+		default:
+			return unbuilt('clause.case.match.attributes', value);
 	}
 };
 type clause_case_match$401_body$Item = _I10;
@@ -12278,7 +12302,7 @@ const clause_case_match$401_body = (value: clause_case_match$401_400_292$Slots['
 		if (seated(value, [284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310])) return value;
 		return unseated('clause.case.match.body', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.body', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.body', value);
 	switch (value.$path) {
 		case 'block':
 		case 'statement.block':
@@ -12329,7 +12353,7 @@ const clause_case_match$401_body$kind = (value: clause_case_match$401_400_292$Sl
 		return undefined;
 	}
 	if (isNode(value)) return value.$type;
-	if (value === null || value === undefined) return undefined;
+	if (value === null || typeof value !== 'object') return undefined;
 	switch (value.$path) {
 		case 'block':
 		case 'statement.block':
@@ -12409,7 +12433,7 @@ const clause_case_match$401_guard = (value: clause_case_match$401_400_292$Slots[
 			return value;
 		return unseated('clause.case.match.guard', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.guard', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.guard', value);
 	switch (value.$path) {
 		case 'let':
 		case 'clause.let':
@@ -12782,7 +12806,7 @@ const clause_case_match$401_pattern = (value: clause_case_match$401_400_292$Slot
 			return value;
 		return unseated('clause.case.match.pattern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.case.match.pattern', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MatchPattern.pattern'));
@@ -12955,7 +12979,7 @@ const clause_import_list$226_items = (value: clause_import_list$Slots['items']) 
 		if (seated(value, [1, 129, 130, 225, 226, 227, 228, 260, 493])) return value;
 		return unseated('clause.import.list.items', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.import.list.items', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.import.list.items', value);
 	switch (value.$path) {
 		case 'list':
 		case 'clause.import.list':
@@ -12999,8 +13023,15 @@ const clause_import_list_scoped$225_list = (value: clause_import_list_scoped$Slo
 		if (seated(value, [226])) return value;
 		return unseated('clause.import.list.scoped.list', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.import.list.scoped.list', value);
-	return clause_import_list$226(value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.import.list.scoped.list', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.list.scoped.list', value);
+		case 'clause.import.list':
+			return clause_import_list$226(value);
+		default:
+			return unbuilt('clause.import.list.scoped.list', value);
+	}
 };
 type clause_import_list_scoped$225_path$Item =
 	| _I2
@@ -13034,7 +13065,7 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('clause.import.list.scoped.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.import.list.scoped.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.import.list.scoped.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -13048,6 +13079,7 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'ScopedUseList.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.list.scoped.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -13087,7 +13119,7 @@ const clause_import_wildcard$228_path = (value: clause_import_wildcard$Slots['pa
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('clause.import.wildcard.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.import.wildcard.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.import.wildcard.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -13101,6 +13133,7 @@ const clause_import_wildcard$228_path = (value: clause_import_wildcard$Slots['pa
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'UseWildcardGroup.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.wildcard.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -13148,7 +13181,7 @@ const clause_let$285_pattern = (value: clause_let$Slots['pattern']) => {
 			return value;
 		return unseated('clause.let.pattern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.let.pattern', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.let.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'LetCondition.pattern'));
@@ -13328,7 +13361,7 @@ const clause_let$285_value = (value: clause_let$Slots['value']) => {
 			return value;
 		return unseated('clause.let.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.let.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.let.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -13692,7 +13725,7 @@ const clause_let_chain$286_left = (value: clause_let_chain$Slots['left']) => {
 			return value;
 		return unseated('clause.let.chain.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.let.chain.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.let.chain.left', value);
 	switch (value.$path) {
 		case 'let':
 		case 'clause.let':
@@ -14064,7 +14097,7 @@ const clause_let_chain$286_rights = (value: clause_let_chain$Slots['rights']) =>
 			return value;
 		return unseated('clause.let.chain.rights', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.let.chain.rights', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.let.chain.rights', value);
 	switch (value.$path) {
 		case 'let':
 		case 'clause.let':
@@ -14406,7 +14439,7 @@ const declaration_constant$205_name = (value: declaration_constant$205_name$Item
 		if (seated(value, [1])) return value;
 		return unseated('declaration.constant.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.name'));
@@ -14480,7 +14513,7 @@ const declaration_constant$205_type = (value: declaration_constant$Slots['type']
 			return value;
 		return unseated('declaration.constant.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.type'));
@@ -14572,7 +14605,7 @@ const declaration_constant$205_value = (value: declaration_constant$Slots['value
 			return value;
 		return unseated('declaration.constant.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -14911,7 +14944,7 @@ const declaration_constant_private$205_name = (value: declaration_constant_priva
 		if (seated(value, [1])) return value;
 		return unseated('declaration.constant.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.name'));
@@ -14985,7 +15018,7 @@ const declaration_constant_private$205_type = (value: declaration_constant_priva
 			return value;
 		return unseated('declaration.constant.private.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.private.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.type'));
@@ -15077,7 +15110,7 @@ const declaration_constant_private$205_value = (value: declaration_constant_priv
 			return value;
 		return unseated('declaration.constant.private.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.private.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.private.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -15416,7 +15449,7 @@ const declaration_constant_public$205_name = (value: declaration_constant_public
 		if (seated(value, [1])) return value;
 		return unseated('declaration.constant.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.name'));
@@ -15490,7 +15523,7 @@ const declaration_constant_public$205_type = (value: declaration_constant_public
 			return value;
 		return unseated('declaration.constant.public.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.type'));
@@ -15582,7 +15615,7 @@ const declaration_constant_public$205_value = (value: declaration_constant_publi
 			return value;
 		return unseated('declaration.constant.public.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -15921,7 +15954,7 @@ const declaration_constant_public_internal$205_name = (value: declaration_consta
 		if (seated(value, [1])) return value;
 		return unseated('declaration.constant.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.internal.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.name'));
@@ -15995,7 +16028,7 @@ const declaration_constant_public_internal$205_type = (value: declaration_consta
 			return value;
 		return unseated('declaration.constant.public.internal.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.internal.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.internal.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.type'));
@@ -16087,7 +16120,7 @@ const declaration_constant_public_internal$205_value = (value: declaration_const
 			return value;
 		return unseated('declaration.constant.public.internal.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.internal.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.internal.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -16426,7 +16459,7 @@ const declaration_constant_public_parent$205_name = (value: declaration_constant
 		if (seated(value, [1])) return value;
 		return unseated('declaration.constant.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.parent.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.name'));
@@ -16500,7 +16533,7 @@ const declaration_constant_public_parent$205_type = (value: declaration_constant
 			return value;
 		return unseated('declaration.constant.public.parent.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.parent.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.parent.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.type'));
@@ -16592,7 +16625,7 @@ const declaration_constant_public_parent$205_value = (value: declaration_constan
 			return value;
 		return unseated('declaration.constant.public.parent.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.parent.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.parent.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -16933,7 +16966,7 @@ const declaration_constant_public_restricted$205_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.constant.public.restricted.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.restricted.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.name'));
@@ -16975,7 +17008,7 @@ const declaration_constant_public_restricted$205_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.constant.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.restricted.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -16989,6 +17022,7 @@ const declaration_constant_public_restricted$205_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.constant.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -17064,7 +17098,7 @@ const declaration_constant_public_restricted$205_type = (
 			return value;
 		return unseated('declaration.constant.public.restricted.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.restricted.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.restricted.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstItem.type'));
@@ -17158,7 +17192,8 @@ const declaration_constant_public_restricted$205_value = (
 			return value;
 		return unseated('declaration.constant.public.restricted.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.constant.public.restricted.value', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.constant.public.restricted.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -17495,7 +17530,7 @@ const declaration_extension$212_bounds = (value: declaration_extension$Slots['bo
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.extension.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.extension.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.extension.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -17523,7 +17558,7 @@ const declaration_extension$212_implements = (value: declaration_extension$Slots
 		if (seated(value, [1, 243, 262])) return value;
 		return unseated('declaration.extension.implements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.extension.implements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.extension.implements', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ImplItemPositiveClause.trait'));
@@ -17553,7 +17588,7 @@ const declaration_extension$212_implements$1 = (value: declaration_extension$Slo
 		if (seated(value, [1, 243, 262])) return value;
 		return unseated('declaration.extension.implements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.extension.implements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.extension.implements', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ImplItemNegativeClause.trait'));
@@ -17594,7 +17629,7 @@ const declaration_extension$212_members$item = (value: declaration_extension$Slo
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.extension.members', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.extension.members', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.extension.members', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -18004,7 +18039,7 @@ const declaration_extension$212_type = (value: declaration_extension$Slots['type
 			return value;
 		return unseated('declaration.extension.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.extension.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.extension.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ImplItem.type'));
@@ -18068,7 +18103,7 @@ const declaration_extension$212_typeParameters$item = (value: declaration_extens
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.extension.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.extension.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.extension.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -18119,7 +18154,7 @@ const declaration_function$208_bounds = (value: declaration_function$Slots['boun
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -18143,8 +18178,15 @@ const declaration_function$208_extern = (value: declaration_function$208_extern$
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.extern', value);
+	}
 };
 type declaration_function$208_name$Item = _I14;
 const declaration_function$208_name = (value: declaration_function$208_name$Item) => {
@@ -18160,7 +18202,7 @@ const declaration_function$208_name = (value: declaration_function$208_name$Item
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
@@ -18240,7 +18282,7 @@ const declaration_function$208_parameters = (value: declaration_function$Slots['
 			return value;
 		return unseated('declaration.function.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -18399,7 +18441,7 @@ const declaration_function$208_parameters$1 = (value: declaration_function$Slots
 			return value;
 		return unseated('declaration.function.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -18499,26 +18541,33 @@ const declaration_function$208_receiver = (value: declaration_function$Slots['re
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.receiver', value);
+	}
 };
 type declaration_function$208_returnType$Item =
 	| _I15
@@ -18586,7 +18635,7 @@ const declaration_function$208_returnType = (value: declaration_function$Slots['
 			return value;
 		return unseated('declaration.function.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.returnType', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
@@ -18703,7 +18752,7 @@ const declaration_function$208_statements = (value: declaration_function$Slots['
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.function.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -19395,7 +19444,7 @@ const declaration_function$208_trailingExpression = (value: declaration_function
 			return value;
 		return unseated('declaration.function.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -19733,7 +19782,7 @@ const declaration_function$208_typeParameters = (value: declaration_function$Slo
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.function.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -19797,7 +19846,7 @@ const declaration_function$208_typeParameters$item = (value: declaration_functio
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -19848,7 +19897,7 @@ const declaration_function_private$208_bounds = (value: declaration_function_pri
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.private.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.private.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -19872,8 +19921,15 @@ const declaration_function_private$208_extern = (value: declaration_function_pri
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.private.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.private.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.private.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.private.extern', value);
+	}
 };
 type declaration_function_private$208_name$Item = _I14;
 const declaration_function_private$208_name = (value: declaration_function_private$208_name$Item) => {
@@ -19889,7 +19945,7 @@ const declaration_function_private$208_name = (value: declaration_function_priva
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
@@ -19969,7 +20025,7 @@ const declaration_function_private$208_parameters = (value: declaration_function
 			return value;
 		return unseated('declaration.function.private.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.private.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -20128,7 +20184,7 @@ const declaration_function_private$208_parameters$1 = (value: declaration_functi
 			return value;
 		return unseated('declaration.function.private.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.private.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -20228,26 +20284,33 @@ const declaration_function_private$208_receiver = (value: declaration_function_p
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.private.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.private.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.private.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.private.receiver', value);
+	}
 };
 type declaration_function_private$208_returnType$Item =
 	| _I15
@@ -20315,7 +20378,7 @@ const declaration_function_private$208_returnType = (value: declaration_function
 			return value;
 		return unseated('declaration.function.private.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.private.returnType', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
@@ -20432,7 +20495,7 @@ const declaration_function_private$208_statements = (value: declaration_function
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.function.private.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.private.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -21126,7 +21189,8 @@ const declaration_function_private$208_trailingExpression = (
 			return value;
 		return unseated('declaration.function.private.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.private.trailingExpression', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.private.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -21466,7 +21530,7 @@ const declaration_function_private$208_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.function.private.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.private.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -21532,7 +21596,7 @@ const declaration_function_private$208_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.private.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.private.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -21583,7 +21647,7 @@ const declaration_function_public$208_bounds = (value: declaration_function_publ
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -21607,8 +21671,15 @@ const declaration_function_public$208_extern = (value: declaration_function_publ
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.public.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.public.extern', value);
+	}
 };
 type declaration_function_public$208_name$Item = _I14;
 const declaration_function_public$208_name = (value: declaration_function_public$208_name$Item) => {
@@ -21624,7 +21695,7 @@ const declaration_function_public$208_name = (value: declaration_function_public
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
@@ -21704,7 +21775,7 @@ const declaration_function_public$208_parameters = (value: declaration_function_
 			return value;
 		return unseated('declaration.function.public.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -21863,7 +21934,7 @@ const declaration_function_public$208_parameters$1 = (value: declaration_functio
 			return value;
 		return unseated('declaration.function.public.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -21963,26 +22034,33 @@ const declaration_function_public$208_receiver = (value: declaration_function_pu
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.public.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.public.receiver', value);
+	}
 };
 type declaration_function_public$208_returnType$Item =
 	| _I15
@@ -22050,7 +22128,7 @@ const declaration_function_public$208_returnType = (value: declaration_function_
 			return value;
 		return unseated('declaration.function.public.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.returnType', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
@@ -22167,7 +22245,7 @@ const declaration_function_public$208_statements = (value: declaration_function_
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.function.public.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -22861,7 +22939,8 @@ const declaration_function_public$208_trailingExpression = (
 			return value;
 		return unseated('declaration.function.public.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.trailingExpression', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -23199,7 +23278,7 @@ const declaration_function_public$208_typeParameters = (value: declaration_funct
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.function.public.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -23265,7 +23344,7 @@ const declaration_function_public$208_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.public.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -23318,7 +23397,7 @@ const declaration_function_public_internal$208_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -23344,8 +23423,15 @@ const declaration_function_public_internal$208_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.public.internal.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.internal.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.internal.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.public.internal.extern', value);
+	}
 };
 type declaration_function_public_internal$208_name$Item = _I14;
 const declaration_function_public_internal$208_name = (value: declaration_function_public_internal$208_name$Item) => {
@@ -23361,7 +23447,7 @@ const declaration_function_public_internal$208_name = (value: declaration_functi
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
@@ -23446,7 +23532,8 @@ const declaration_function_public_internal$208_parameters = (
 			return value;
 		return unseated('declaration.function.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -23610,7 +23697,8 @@ const declaration_function_public_internal$208_parameters$1 = (
 			return value;
 		return unseated('declaration.function.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -23715,26 +23803,34 @@ const declaration_function_public_internal$208_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.public.internal.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.internal.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.internal.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.public.internal.receiver', value);
+	}
 };
 type declaration_function_public_internal$208_returnType$Item =
 	| _I15
@@ -23807,7 +23903,8 @@ const declaration_function_public_internal$208_returnType = (
 			return value;
 		return unseated('declaration.function.public.internal.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.returnType', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
@@ -23926,7 +24023,8 @@ const declaration_function_public_internal$208_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.function.public.internal.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.statements', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.internal.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -24620,7 +24718,7 @@ const declaration_function_public_internal$208_trailingExpression = (
 			return value;
 		return unseated('declaration.function.public.internal.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.public.internal.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -24964,7 +25062,7 @@ const declaration_function_public_internal$208_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.function.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -25034,7 +25132,7 @@ const declaration_function_public_internal$208_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -25086,7 +25184,7 @@ const declaration_function_public_parent$208_bounds = (value: declaration_functi
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -25110,8 +25208,15 @@ const declaration_function_public_parent$208_extern = (value: declaration_functi
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.public.parent.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.parent.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.parent.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.public.parent.extern', value);
+	}
 };
 type declaration_function_public_parent$208_name$Item = _I14;
 const declaration_function_public_parent$208_name = (value: declaration_function_public_parent$208_name$Item) => {
@@ -25127,7 +25232,7 @@ const declaration_function_public_parent$208_name = (value: declaration_function
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
@@ -25212,7 +25317,8 @@ const declaration_function_public_parent$208_parameters = (
 			return value;
 		return unseated('declaration.function.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -25376,7 +25482,8 @@ const declaration_function_public_parent$208_parameters$1 = (
 			return value;
 		return unseated('declaration.function.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -25478,26 +25585,33 @@ const declaration_function_public_parent$208_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.public.parent.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.parent.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.parent.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.public.parent.receiver', value);
+	}
 };
 type declaration_function_public_parent$208_returnType$Item =
 	| _I15
@@ -25570,7 +25684,8 @@ const declaration_function_public_parent$208_returnType = (
 			return value;
 		return unseated('declaration.function.public.parent.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.returnType', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.parent.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
@@ -25689,7 +25804,8 @@ const declaration_function_public_parent$208_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.function.public.parent.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.statements', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.parent.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -26383,7 +26499,7 @@ const declaration_function_public_parent$208_trailingExpression = (
 			return value;
 		return unseated('declaration.function.public.parent.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.public.parent.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -26727,7 +26843,8 @@ const declaration_function_public_parent$208_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.function.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -26796,7 +26913,8 @@ const declaration_function_public_parent$208_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -26852,7 +26970,8 @@ const declaration_function_public_restricted$208_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -26881,8 +27000,16 @@ const declaration_function_public_restricted$208_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.public.restricted.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.restricted.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.restricted.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.public.restricted.extern', value);
+	}
 };
 type declaration_function_public_restricted$208_name$Item = _I14;
 const declaration_function_public_restricted$208_name = (
@@ -26900,7 +27027,7 @@ const declaration_function_public_restricted$208_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.public.restricted.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
@@ -26985,7 +27112,8 @@ const declaration_function_public_restricted$208_parameters = (
 			return value;
 		return unseated('declaration.function.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -27149,7 +27277,8 @@ const declaration_function_public_restricted$208_parameters$1 = (
 			return value;
 		return unseated('declaration.function.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -27270,7 +27399,7 @@ const declaration_function_public_restricted$208_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.function.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -27284,6 +27413,7 @@ const declaration_function_public_restricted$208_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -27309,26 +27439,34 @@ const declaration_function_public_restricted$208_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.public.restricted.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.restricted.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.restricted.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.public.restricted.receiver', value);
+	}
 };
 type declaration_function_public_restricted$208_returnType$Item =
 	| _I15
@@ -27401,7 +27539,8 @@ const declaration_function_public_restricted$208_returnType = (
 			return value;
 		return unseated('declaration.function.public.restricted.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.returnType', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.restricted.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
@@ -27520,7 +27659,8 @@ const declaration_function_public_restricted$208_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.function.public.restricted.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.statements', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.public.restricted.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -28214,7 +28354,7 @@ const declaration_function_public_restricted$208_trailingExpression = (
 			return value;
 		return unseated('declaration.function.public.restricted.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.public.restricted.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -28558,7 +28698,7 @@ const declaration_function_public_restricted$208_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.function.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -28628,7 +28768,7 @@ const declaration_function_public_restricted$208_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -28680,7 +28820,7 @@ const declaration_function_signature$209_bounds = (value: declaration_function_s
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -28704,8 +28844,15 @@ const declaration_function_signature$209_extern = (value: declaration_function_s
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.signature.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.signature.extern', value);
+	}
 };
 type declaration_function_signature$209_name$Item = _I14;
 const declaration_function_signature$209_name = (value: declaration_function_signature$209_name$Item) => {
@@ -28721,7 +28868,7 @@ const declaration_function_signature$209_name = (value: declaration_function_sig
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.signature.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
@@ -28801,7 +28948,7 @@ const declaration_function_signature$209_parameters = (value: declaration_functi
 			return value;
 		return unseated('declaration.function.signature.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -28960,7 +29107,7 @@ const declaration_function_signature$209_parameters$1 = (value: declaration_func
 			return value;
 		return unseated('declaration.function.signature.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -29060,26 +29207,33 @@ const declaration_function_signature$209_receiver = (value: declaration_function
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.signature.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.signature.receiver', value);
+	}
 };
 type declaration_function_signature$209_returnType$Item =
 	| _I15
@@ -29147,7 +29301,7 @@ const declaration_function_signature$209_returnType = (value: declaration_functi
 			return value;
 		return unseated('declaration.function.signature.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.returnType', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
@@ -29216,7 +29370,8 @@ const declaration_function_signature$209_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.signature.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -29272,7 +29427,8 @@ const declaration_function_signature_private$209_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.private.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.private.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -29301,8 +29457,16 @@ const declaration_function_signature_private$209_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.signature.private.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.private.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.private.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.private.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.signature.private.extern', value);
+	}
 };
 type declaration_function_signature_private$209_name$Item = _I14;
 const declaration_function_signature_private$209_name = (
@@ -29320,7 +29484,7 @@ const declaration_function_signature_private$209_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.signature.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
@@ -29405,7 +29569,8 @@ const declaration_function_signature_private$209_parameters = (
 			return value;
 		return unseated('declaration.function.signature.private.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.private.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -29569,7 +29734,8 @@ const declaration_function_signature_private$209_parameters$1 = (
 			return value;
 		return unseated('declaration.function.signature.private.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.private.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -29674,26 +29840,34 @@ const declaration_function_signature_private$209_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.signature.private.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.private.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.private.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.private.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.signature.private.receiver', value);
+	}
 };
 type declaration_function_signature_private$209_returnType$Item =
 	| _I15
@@ -29766,7 +29940,8 @@ const declaration_function_signature_private$209_returnType = (
 			return value;
 		return unseated('declaration.function.signature.private.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.private.returnType', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.private.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
@@ -29835,7 +30010,7 @@ const declaration_function_signature_private$209_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.signature.private.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -29892,7 +30067,8 @@ const declaration_function_signature_public$209_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.public.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -29921,8 +30097,16 @@ const declaration_function_signature_public$209_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.signature.public.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.public.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.public.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.signature.public.extern', value);
+	}
 };
 type declaration_function_signature_public$209_name$Item = _I14;
 const declaration_function_signature_public$209_name = (value: declaration_function_signature_public$209_name$Item) => {
@@ -29938,7 +30122,7 @@ const declaration_function_signature_public$209_name = (value: declaration_funct
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.signature.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
@@ -30023,7 +30207,8 @@ const declaration_function_signature_public$209_parameters = (
 			return value;
 		return unseated('declaration.function.signature.public.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.public.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -30187,7 +30372,8 @@ const declaration_function_signature_public$209_parameters$1 = (
 			return value;
 		return unseated('declaration.function.signature.public.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.public.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -30292,26 +30478,34 @@ const declaration_function_signature_public$209_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.signature.public.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.public.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.public.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.signature.public.receiver', value);
+	}
 };
 type declaration_function_signature_public$209_returnType$Item =
 	| _I15
@@ -30384,7 +30578,8 @@ const declaration_function_signature_public$209_returnType = (
 			return value;
 		return unseated('declaration.function.signature.public.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.public.returnType', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.public.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
@@ -30453,7 +30648,7 @@ const declaration_function_signature_public$209_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.signature.public.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -30510,7 +30705,7 @@ const declaration_function_signature_public_internal$209_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -30540,9 +30735,16 @@ const declaration_function_signature_public_internal$209_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.signature.public.internal.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.internal.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.internal.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.signature.public.internal.extern', value);
+	}
 };
 type declaration_function_signature_public_internal$209_name$Item = _I14;
 const declaration_function_signature_public_internal$209_name = (
@@ -30563,7 +30765,7 @@ const declaration_function_signature_public_internal$209_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.signature.public.internal.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -30649,7 +30851,7 @@ const declaration_function_signature_public_internal$209_parameters = (
 			return value;
 		return unseated('declaration.function.signature.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -30814,7 +31016,7 @@ const declaration_function_signature_public_internal$209_parameters$1 = (
 			return value;
 		return unseated('declaration.function.signature.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -30920,27 +31122,34 @@ const declaration_function_signature_public_internal$209_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.signature.public.internal.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.internal.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.internal.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.signature.public.internal.receiver', value);
+	}
 };
 type declaration_function_signature_public_internal$209_returnType$Item =
 	| _I15
@@ -31013,7 +31222,7 @@ const declaration_function_signature_public_internal$209_returnType = (
 			return value;
 		return unseated('declaration.function.signature.public.internal.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -31083,7 +31292,7 @@ const declaration_function_signature_public_internal$209_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.signature.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -31140,7 +31349,7 @@ const declaration_function_signature_public_parent$209_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -31170,9 +31379,16 @@ const declaration_function_signature_public_parent$209_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.signature.public.parent.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.parent.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.parent.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.signature.public.parent.extern', value);
+	}
 };
 type declaration_function_signature_public_parent$209_name$Item = _I14;
 const declaration_function_signature_public_parent$209_name = (
@@ -31193,7 +31409,8 @@ const declaration_function_signature_public_parent$209_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.signature.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.function.signature.public.parent.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.function.signature.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
@@ -31278,7 +31495,7 @@ const declaration_function_signature_public_parent$209_parameters = (
 			return value;
 		return unseated('declaration.function.signature.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -31443,7 +31660,7 @@ const declaration_function_signature_public_parent$209_parameters$1 = (
 			return value;
 		return unseated('declaration.function.signature.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -31549,27 +31766,34 @@ const declaration_function_signature_public_parent$209_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.signature.public.parent.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.parent.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.parent.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.signature.public.parent.receiver', value);
+	}
 };
 type declaration_function_signature_public_parent$209_returnType$Item =
 	| _I15
@@ -31642,7 +31866,7 @@ const declaration_function_signature_public_parent$209_returnType = (
 			return value;
 		return unseated('declaration.function.signature.public.parent.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.parent.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -31712,7 +31936,7 @@ const declaration_function_signature_public_parent$209_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.signature.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -31769,7 +31993,7 @@ const declaration_function_signature_public_restricted$209_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -31799,9 +32023,16 @@ const declaration_function_signature_public_restricted$209_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.function.signature.public.restricted.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.restricted.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.restricted.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.function.signature.public.restricted.extern', value);
+	}
 };
 type declaration_function_signature_public_restricted$209_name$Item = _I14;
 const declaration_function_signature_public_restricted$209_name = (
@@ -31822,7 +32053,7 @@ const declaration_function_signature_public_restricted$209_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.function.signature.public.restricted.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -31908,7 +32139,7 @@ const declaration_function_signature_public_restricted$209_parameters = (
 			return value;
 		return unseated('declaration.function.signature.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -32073,7 +32304,7 @@ const declaration_function_signature_public_restricted$209_parameters$1 = (
 			return value;
 		return unseated('declaration.function.signature.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -32198,7 +32429,7 @@ const declaration_function_signature_public_restricted$209_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.function.signature.public.restricted.path', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -32213,6 +32444,7 @@ const declaration_function_signature_public_restricted$209_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -32238,27 +32470,34 @@ const declaration_function_signature_public_restricted$209_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.function.signature.public.restricted.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.restricted.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.restricted.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.function.signature.public.restricted.receiver', value);
+	}
 };
 type declaration_function_signature_public_restricted$209_returnType$Item =
 	| _I15
@@ -32331,7 +32570,7 @@ const declaration_function_signature_public_restricted$209_returnType = (
 			return value;
 		return unseated('declaration.function.signature.public.restricted.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.restricted.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -32401,7 +32640,7 @@ const declaration_function_signature_public_restricted$209_typeParameters$item =
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.function.signature.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -32463,7 +32702,7 @@ const declaration_import_package$204_module = (value: declaration_import_package
 		if (seated(value, [1, 128])) return value;
 		return unseated('declaration.import.package.module', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.module', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.module', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'self')
@@ -32487,7 +32726,7 @@ const declaration_import_package$204_name = (value: declaration_import_package$2
 		if (seated(value, [1])) return value;
 		return unseated('declaration.import.package.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ExternCrateDeclaration.name'));
@@ -32517,7 +32756,7 @@ const declaration_import_package_private$204_module = (value: declaration_import
 		if (seated(value, [1, 128])) return value;
 		return unseated('declaration.import.package.private.module', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.private.module', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.private.module', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'self')
@@ -32541,7 +32780,7 @@ const declaration_import_package_private$204_name = (value: declaration_import_p
 		if (seated(value, [1])) return value;
 		return unseated('declaration.import.package.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ExternCrateDeclaration.name'));
@@ -32571,7 +32810,7 @@ const declaration_import_package_public$204_module = (value: declaration_import_
 		if (seated(value, [1, 128])) return value;
 		return unseated('declaration.import.package.public.module', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.public.module', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.public.module', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'self')
@@ -32595,7 +32834,7 @@ const declaration_import_package_public$204_name = (value: declaration_import_pa
 		if (seated(value, [1])) return value;
 		return unseated('declaration.import.package.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ExternCrateDeclaration.name'));
@@ -32630,7 +32869,8 @@ const declaration_import_package_public_internal$204_module = (
 		if (seated(value, [1, 128])) return value;
 		return unseated('declaration.import.package.public.internal.module', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.public.internal.module', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.import.package.public.internal.module', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'self')
@@ -32659,7 +32899,8 @@ const declaration_import_package_public_internal$204_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.import.package.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.public.internal.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.import.package.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ExternCrateDeclaration.name'));
@@ -32694,7 +32935,8 @@ const declaration_import_package_public_parent$204_module = (
 		if (seated(value, [1, 128])) return value;
 		return unseated('declaration.import.package.public.parent.module', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.public.parent.module', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.import.package.public.parent.module', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'self')
@@ -32723,7 +32965,8 @@ const declaration_import_package_public_parent$204_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.import.package.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.public.parent.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.import.package.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ExternCrateDeclaration.name'));
@@ -32758,7 +33001,7 @@ const declaration_import_package_public_restricted$204_module = (
 		if (seated(value, [1, 128])) return value;
 		return unseated('declaration.import.package.public.restricted.module', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.import.package.public.restricted.module', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -32788,7 +33031,8 @@ const declaration_import_package_public_restricted$204_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.import.package.public.restricted.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.public.restricted.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.import.package.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ExternCrateDeclaration.name'));
@@ -32833,7 +33077,8 @@ const declaration_import_package_public_restricted$204_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.import.package.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.package.public.restricted.path', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.import.package.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -32847,6 +33092,7 @@ const declaration_import_package_public_restricted$204_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.package.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -32868,7 +33114,7 @@ const declaration_import_specifier$227_name = (value: declaration_import_specifi
 		if (seated(value, [1])) return value;
 		return unseated('declaration.import.specifier.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.specifier.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.specifier.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'UseAsClause.name'));
@@ -32908,7 +33154,7 @@ const declaration_import_specifier$227_path = (value: declaration_import_specifi
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.import.specifier.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.specifier.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.specifier.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -32922,6 +33168,7 @@ const declaration_import_specifier$227_path = (value: declaration_import_specifi
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'UseAsClause.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.specifier.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -32943,7 +33190,7 @@ const declaration_macro$419_name = (value: declaration_macro$419_name$Item) => {
 		if (seated(value, [1])) return value;
 		return unseated('declaration.macro.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroDefinitionParen.name'));
@@ -32963,8 +33210,15 @@ const declaration_macro$419_rules$item = (value: declaration_macro$Slots['rules'
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.rules', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.rules', value);
-	return macro_clause_case_match$181(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.rules', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.rules', value);
+		case 'macro.clause.case.match':
+			return macro_clause_case_match$181(value);
+		default:
+			return unbuilt('declaration.macro.rules', value);
+	}
 };
 type declaration_macro$420_name$Item = _I14;
 const declaration_macro$420_name = (value: declaration_macro$420_name$Item) => {
@@ -32980,7 +33234,7 @@ const declaration_macro$420_name = (value: declaration_macro$420_name$Item) => {
 		if (seated(value, [1])) return value;
 		return unseated('declaration.macro.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroDefinitionBracket.name'));
@@ -33000,8 +33254,15 @@ const declaration_macro$420_rules$item = (value: declaration_macro$Slots['rules'
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.rules', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.rules', value);
-	return macro_clause_case_match$181(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.rules', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.rules', value);
+		case 'macro.clause.case.match':
+			return macro_clause_case_match$181(value);
+		default:
+			return unbuilt('declaration.macro.rules', value);
+	}
 };
 type declaration_macro$421_name$Item = _I14;
 const declaration_macro$421_name = (value: declaration_macro$421_name$Item) => {
@@ -33017,7 +33278,7 @@ const declaration_macro$421_name = (value: declaration_macro$421_name$Item) => {
 		if (seated(value, [1])) return value;
 		return unseated('declaration.macro.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroDefinitionBrace.name'));
@@ -33037,8 +33298,15 @@ const declaration_macro$421_rules$item = (value: declaration_macro$Slots['rules'
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.rules', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.rules', value);
-	return macro_clause_case_match$181(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.rules', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.rules', value);
+		case 'macro.clause.case.match':
+			return macro_clause_case_match$181(value);
+		default:
+			return unbuilt('declaration.macro.rules', value);
+	}
 };
 type declaration_macro_brace$421_name$Item = _I14;
 const declaration_macro_brace$421_name = (value: declaration_macro_brace$421_name$Item) => {
@@ -33054,7 +33322,7 @@ const declaration_macro_brace$421_name = (value: declaration_macro_brace$421_nam
 		if (seated(value, [1])) return value;
 		return unseated('declaration.macro.brace.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.brace.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.brace.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroDefinitionBrace.name'));
@@ -33074,8 +33342,15 @@ const declaration_macro_brace$421_rules$item = (value: declaration_macro_brace$S
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.brace.rules', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.brace.rules', value);
-	return macro_clause_case_match$181(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.brace.rules', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.brace.rules', value);
+		case 'macro.clause.case.match':
+			return macro_clause_case_match$181(value);
+		default:
+			return unbuilt('declaration.macro.brace.rules', value);
+	}
 };
 type declaration_macro_bracket$420_name$Item = _I14;
 const declaration_macro_bracket$420_name = (value: declaration_macro_bracket$420_name$Item) => {
@@ -33091,7 +33366,7 @@ const declaration_macro_bracket$420_name = (value: declaration_macro_bracket$420
 		if (seated(value, [1])) return value;
 		return unseated('declaration.macro.bracket.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.bracket.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.bracket.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroDefinitionBracket.name'));
@@ -33111,8 +33386,15 @@ const declaration_macro_bracket$420_rules$item = (value: declaration_macro_brack
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.bracket.rules', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.bracket.rules', value);
-	return macro_clause_case_match$181(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.bracket.rules', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.bracket.rules', value);
+		case 'macro.clause.case.match':
+			return macro_clause_case_match$181(value);
+		default:
+			return unbuilt('declaration.macro.bracket.rules', value);
+	}
 };
 type declaration_macro_paren$419_name$Item = _I14;
 const declaration_macro_paren$419_name = (value: declaration_macro_paren$419_name$Item) => {
@@ -33128,7 +33410,7 @@ const declaration_macro_paren$419_name = (value: declaration_macro_paren$419_nam
 		if (seated(value, [1])) return value;
 		return unseated('declaration.macro.paren.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.paren.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.paren.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroDefinitionParen.name'));
@@ -33148,8 +33430,15 @@ const declaration_macro_paren$419_rules$item = (value: declaration_macro_paren$S
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.paren.rules', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.macro.paren.rules', value);
-	return macro_clause_case_match$181(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.paren.rules', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.paren.rules', value);
+		case 'macro.clause.case.match':
+			return macro_clause_case_match$181(value);
+		default:
+			return unbuilt('declaration.macro.paren.rules', value);
+	}
 };
 type declaration_member_enum_member$200_attributes$Item = _I0;
 const declaration_member_enum_member$200_attributes = (value: declaration_member_enum_member$Slots['attributes']) => {
@@ -33163,8 +33452,15 @@ const declaration_member_enum_member$200_attributes = (value: declaration_member
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.attributes', value);
+	}
 };
 type declaration_member_enum_member$200_name$Item = _I14;
 const declaration_member_enum_member$200_name = (value: declaration_member_enum_member$200_name$Item) => {
@@ -33180,7 +33476,7 @@ const declaration_member_enum_member$200_name = (value: declaration_member_enum_
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
@@ -33229,7 +33525,7 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 			return value;
 		return unseated('declaration.member.enum_member.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -33571,8 +33867,16 @@ const declaration_member_enum_member_private$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.private.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.private.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.enum_member.private.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.private.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.private.attributes', value);
+	}
 };
 type declaration_member_enum_member_private$200_name$Item = _I14;
 const declaration_member_enum_member_private$200_name = (
@@ -33590,7 +33894,7 @@ const declaration_member_enum_member_private$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
@@ -33641,7 +33945,8 @@ const declaration_member_enum_member_private$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.private.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.private.value', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.enum_member.private.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -33983,8 +34288,16 @@ const declaration_member_enum_member_public$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.public.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.public.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.enum_member.public.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.public.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.public.attributes', value);
+	}
 };
 type declaration_member_enum_member_public$200_name$Item = _I14;
 const declaration_member_enum_member_public$200_name = (value: declaration_member_enum_member_public$200_name$Item) => {
@@ -34000,7 +34313,7 @@ const declaration_member_enum_member_public$200_name = (value: declaration_membe
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
@@ -34051,7 +34364,7 @@ const declaration_member_enum_member_public$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.public.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.public.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.public.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -34393,9 +34706,16 @@ const declaration_member_enum_member_public_internal$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.public.internal.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.public.internal.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.public.internal.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.public.internal.attributes', value);
+	}
 };
 type declaration_member_enum_member_public_internal$200_name$Item = _I14;
 const declaration_member_enum_member_public_internal$200_name = (
@@ -34416,7 +34736,7 @@ const declaration_member_enum_member_public_internal$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.public.internal.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -34468,7 +34788,7 @@ const declaration_member_enum_member_public_internal$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.public.internal.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.public.internal.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -34811,9 +35131,16 @@ const declaration_member_enum_member_public_parent$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.public.parent.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.public.parent.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.public.parent.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.public.parent.attributes', value);
+	}
 };
 type declaration_member_enum_member_public_parent$200_name$Item = _I14;
 const declaration_member_enum_member_public_parent$200_name = (
@@ -34834,7 +35161,8 @@ const declaration_member_enum_member_public_parent$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.public.parent.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.enum_member.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
@@ -34885,7 +35213,7 @@ const declaration_member_enum_member_public_parent$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.public.parent.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.public.parent.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -35228,9 +35556,16 @@ const declaration_member_enum_member_public_restricted$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.public.restricted.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.public.restricted.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.public.restricted.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.public.restricted.attributes', value);
+	}
 };
 type declaration_member_enum_member_public_restricted$200_name$Item = _I14;
 const declaration_member_enum_member_public_restricted$200_name = (
@@ -35251,7 +35586,7 @@ const declaration_member_enum_member_public_restricted$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.public.restricted.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -35297,7 +35632,7 @@ const declaration_member_enum_member_public_restricted$200_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.member.enum_member.public.restricted.path', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -35312,6 +35647,7 @@ const declaration_member_enum_member_public_restricted$200_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -35362,7 +35698,7 @@ const declaration_member_enum_member_public_restricted$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.public.restricted.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.public.restricted.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -35705,8 +36041,16 @@ const declaration_member_enum_member_struct$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.struct.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.enum_member.struct.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.struct.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.struct.attributes', value);
+	}
 };
 type declaration_member_enum_member_struct$200_fields$item$Item = _I25;
 const declaration_member_enum_member_struct$200_fields$item = (
@@ -35726,7 +36070,8 @@ const declaration_member_enum_member_struct$200_fields$item = (
 		if (seated(value, [202])) return value;
 		return unseated('declaration.member.enum_member.struct.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.struct.fields', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.enum_member.struct.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -35812,7 +36157,7 @@ const declaration_member_enum_member_struct$200_name = (value: declaration_membe
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.struct.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.struct.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.struct.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
@@ -35863,7 +36208,7 @@ const declaration_member_enum_member_struct$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.struct.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.struct.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.struct.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -36205,9 +36550,16 @@ const declaration_member_enum_member_struct_private$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.private.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.private.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.struct.private.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.struct.private.attributes', value);
+	}
 };
 type declaration_member_enum_member_struct_private$200_fields$item$Item = _I25;
 const declaration_member_enum_member_struct_private$200_fields$item = (
@@ -36227,7 +36579,7 @@ const declaration_member_enum_member_struct_private$200_fields$item = (
 		if (seated(value, [202])) return value;
 		return unseated('declaration.member.enum_member.struct.private.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.private.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -36319,7 +36671,7 @@ const declaration_member_enum_member_struct_private$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.struct.private.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -36371,7 +36723,7 @@ const declaration_member_enum_member_struct_private$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.struct.private.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.private.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -36714,9 +37066,16 @@ const declaration_member_enum_member_struct_public$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.public.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.struct.public.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.struct.public.attributes', value);
+	}
 };
 type declaration_member_enum_member_struct_public$200_fields$item$Item = _I25;
 const declaration_member_enum_member_struct_public$200_fields$item = (
@@ -36736,7 +37095,7 @@ const declaration_member_enum_member_struct_public$200_fields$item = (
 		if (seated(value, [202])) return value;
 		return unseated('declaration.member.enum_member.struct.public.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -36828,7 +37187,8 @@ const declaration_member_enum_member_struct_public$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.struct.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.struct.public.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.enum_member.struct.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
@@ -36879,7 +37239,7 @@ const declaration_member_enum_member_struct_public$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.struct.public.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -37222,9 +37582,17 @@ const declaration_member_enum_member_struct_public_internal$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.public.internal.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.internal.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.enum_member.struct.public.internal.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.struct.public.internal.attributes', value);
+	}
 };
 type declaration_member_enum_member_struct_public_internal$200_fields$item$Item = _I25;
 const declaration_member_enum_member_struct_public_internal$200_fields$item = (
@@ -37244,7 +37612,7 @@ const declaration_member_enum_member_struct_public_internal$200_fields$item = (
 		if (seated(value, [202])) return value;
 		return unseated('declaration.member.enum_member.struct.public.internal.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.internal.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -37336,7 +37704,7 @@ const declaration_member_enum_member_struct_public_internal$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.struct.public.internal.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -37388,7 +37756,7 @@ const declaration_member_enum_member_struct_public_internal$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.struct.public.internal.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.internal.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -37731,9 +38099,16 @@ const declaration_member_enum_member_struct_public_parent$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.public.parent.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.parent.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.struct.public.parent.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.struct.public.parent.attributes', value);
+	}
 };
 type declaration_member_enum_member_struct_public_parent$200_fields$item$Item = _I25;
 const declaration_member_enum_member_struct_public_parent$200_fields$item = (
@@ -37753,7 +38128,7 @@ const declaration_member_enum_member_struct_public_parent$200_fields$item = (
 		if (seated(value, [202])) return value;
 		return unseated('declaration.member.enum_member.struct.public.parent.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.parent.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -37845,7 +38220,7 @@ const declaration_member_enum_member_struct_public_parent$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.struct.public.parent.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -37897,7 +38272,7 @@ const declaration_member_enum_member_struct_public_parent$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.struct.public.parent.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.parent.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -38240,9 +38615,17 @@ const declaration_member_enum_member_struct_public_restricted$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.public.restricted.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.restricted.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.enum_member.struct.public.restricted.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.struct.public.restricted.attributes', value);
+	}
 };
 type declaration_member_enum_member_struct_public_restricted$200_fields$item$Item = _I25;
 const declaration_member_enum_member_struct_public_restricted$200_fields$item = (
@@ -38262,7 +38645,7 @@ const declaration_member_enum_member_struct_public_restricted$200_fields$item = 
 		if (seated(value, [202])) return value;
 		return unseated('declaration.member.enum_member.struct.public.restricted.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.restricted.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -38354,7 +38737,7 @@ const declaration_member_enum_member_struct_public_restricted$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.struct.public.restricted.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -38400,7 +38783,7 @@ const declaration_member_enum_member_struct_public_restricted$200_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.member.enum_member.struct.public.restricted.path', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -38415,6 +38798,7 @@ const declaration_member_enum_member_struct_public_restricted$200_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.struct.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -38465,7 +38849,7 @@ const declaration_member_enum_member_struct_public_restricted$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.struct.public.restricted.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.restricted.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -38808,8 +39192,16 @@ const declaration_member_enum_member_tuple$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.tuple.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.enum_member.tuple.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.tuple.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.tuple.attributes', value);
+	}
 };
 type declaration_member_enum_member_tuple$200_fields$item$Item = _I26;
 const declaration_member_enum_member_tuple$200_fields$item = (
@@ -38825,7 +39217,7 @@ const declaration_member_enum_member_tuple$200_fields$item = (
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.tuple.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.tuple.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -38863,7 +39255,7 @@ const declaration_member_enum_member_tuple$200_name = (value: declaration_member
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.tuple.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.tuple.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.tuple.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
@@ -38912,7 +39304,7 @@ const declaration_member_enum_member_tuple$200_value = (value: declaration_membe
 			return value;
 		return unseated('declaration.member.enum_member.tuple.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.tuple.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.tuple.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -39254,9 +39646,16 @@ const declaration_member_enum_member_tuple_private$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.private.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.private.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.tuple.private.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.tuple.private.attributes', value);
+	}
 };
 type declaration_member_enum_member_tuple_private$200_fields$item$Item = _I26;
 const declaration_member_enum_member_tuple_private$200_fields$item = (
@@ -39275,7 +39674,7 @@ const declaration_member_enum_member_tuple_private$200_fields$item = (
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.private.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.private.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -39319,7 +39718,8 @@ const declaration_member_enum_member_tuple_private$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.tuple.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.tuple.private.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.enum_member.tuple.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
@@ -39370,7 +39770,7 @@ const declaration_member_enum_member_tuple_private$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.tuple.private.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.private.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -39713,9 +40113,16 @@ const declaration_member_enum_member_tuple_public$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.public.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.tuple.public.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.tuple.public.attributes', value);
+	}
 };
 type declaration_member_enum_member_tuple_public$200_fields$item$Item = _I26;
 const declaration_member_enum_member_tuple_public$200_fields$item = (
@@ -39734,7 +40141,7 @@ const declaration_member_enum_member_tuple_public$200_fields$item = (
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -39778,7 +40185,8 @@ const declaration_member_enum_member_tuple_public$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.tuple.public.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.enum_member.tuple.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
@@ -39829,7 +40237,8 @@ const declaration_member_enum_member_tuple_public$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.tuple.public.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.tuple.public.value', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.enum_member.tuple.public.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -40171,9 +40580,17 @@ const declaration_member_enum_member_tuple_public_internal$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.public.internal.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.internal.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.enum_member.tuple.public.internal.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.tuple.public.internal.attributes', value);
+	}
 };
 type declaration_member_enum_member_tuple_public_internal$200_fields$item$Item = _I26;
 const declaration_member_enum_member_tuple_public_internal$200_fields$item = (
@@ -40192,7 +40609,7 @@ const declaration_member_enum_member_tuple_public_internal$200_fields$item = (
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.internal.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.internal.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -40236,7 +40653,7 @@ const declaration_member_enum_member_tuple_public_internal$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.internal.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -40288,7 +40705,7 @@ const declaration_member_enum_member_tuple_public_internal$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.tuple.public.internal.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.internal.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -40631,9 +41048,16 @@ const declaration_member_enum_member_tuple_public_parent$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.public.parent.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.parent.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.tuple.public.parent.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.tuple.public.parent.attributes', value);
+	}
 };
 type declaration_member_enum_member_tuple_public_parent$200_fields$item$Item = _I26;
 const declaration_member_enum_member_tuple_public_parent$200_fields$item = (
@@ -40652,7 +41076,7 @@ const declaration_member_enum_member_tuple_public_parent$200_fields$item = (
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.parent.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.parent.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -40696,7 +41120,7 @@ const declaration_member_enum_member_tuple_public_parent$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.parent.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -40748,7 +41172,7 @@ const declaration_member_enum_member_tuple_public_parent$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.tuple.public.parent.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.parent.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -41091,9 +41515,17 @@ const declaration_member_enum_member_tuple_public_restricted$200_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.public.restricted.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.restricted.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.enum_member.tuple.public.restricted.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.enum_member.tuple.public.restricted.attributes', value);
+	}
 };
 type declaration_member_enum_member_tuple_public_restricted$200_fields$item$Item = _I26;
 const declaration_member_enum_member_tuple_public_restricted$200_fields$item = (
@@ -41112,7 +41544,7 @@ const declaration_member_enum_member_tuple_public_restricted$200_fields$item = (
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.restricted.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.restricted.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -41156,7 +41588,7 @@ const declaration_member_enum_member_tuple_public_restricted$200_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.restricted.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -41202,7 +41634,7 @@ const declaration_member_enum_member_tuple_public_restricted$200_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.restricted.path', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -41217,6 +41649,7 @@ const declaration_member_enum_member_tuple_public_restricted$200_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.tuple.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -41267,7 +41700,7 @@ const declaration_member_enum_member_tuple_public_restricted$200_value = (
 			return value;
 		return unseated('declaration.member.enum_member.tuple.public.restricted.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.restricted.value', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -41605,8 +42038,15 @@ const declaration_member_field$202_attributes = (value: declaration_member_field
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.attributes', value);
+	}
 };
 type declaration_member_field$202_name$Item = _I14;
 const declaration_member_field$202_name = (value: declaration_member_field$202_name$Item) => {
@@ -41622,7 +42062,7 @@ const declaration_member_field$202_name = (value: declaration_member_field$202_n
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.field.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.name'));
@@ -41696,7 +42136,7 @@ const declaration_member_field$202_type = (value: declaration_member_field$202_4
 			return value;
 		return unseated('declaration.member.field.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
@@ -41759,8 +42199,15 @@ const declaration_member_field$432_attributes = (value: declaration_member_field
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.attributes', value);
+	}
 };
 type declaration_member_field$432_type$Item =
 	| _I15
@@ -41828,7 +42275,7 @@ const declaration_member_field$432_type = (value: declaration_member_field$202_4
 			return value;
 		return unseated('declaration.member.field.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'AttributedOrderedField.type'));
@@ -41893,8 +42340,15 @@ const declaration_member_field_private$202_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.private.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.private.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.private.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.private.attributes', value);
+	}
 };
 type declaration_member_field_private$202_name$Item = _I14;
 const declaration_member_field_private$202_name = (value: declaration_member_field_private$202_name$Item) => {
@@ -41910,7 +42364,7 @@ const declaration_member_field_private$202_name = (value: declaration_member_fie
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.field.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.name'));
@@ -41984,7 +42438,7 @@ const declaration_member_field_private$202_type = (value: declaration_member_fie
 			return value;
 		return unseated('declaration.member.field.private.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.private.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
@@ -42049,8 +42503,15 @@ const declaration_member_field_private$432_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.private.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.private.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.private.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.private.attributes', value);
+	}
 };
 type declaration_member_field_private$432_type$Item =
 	| _I15
@@ -42118,7 +42579,7 @@ const declaration_member_field_private$432_type = (value: declaration_member_fie
 			return value;
 		return unseated('declaration.member.field.private.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.private.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'AttributedOrderedField.type'));
@@ -42183,8 +42644,15 @@ const declaration_member_field_public$202_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.public.attributes', value);
+	}
 };
 type declaration_member_field_public$202_name$Item = _I14;
 const declaration_member_field_public$202_name = (value: declaration_member_field_public$202_name$Item) => {
@@ -42200,7 +42668,7 @@ const declaration_member_field_public$202_name = (value: declaration_member_fiel
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.field.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.name'));
@@ -42274,7 +42742,7 @@ const declaration_member_field_public$202_type = (value: declaration_member_fiel
 			return value;
 		return unseated('declaration.member.field.public.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
@@ -42339,8 +42807,15 @@ const declaration_member_field_public$432_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.public.attributes', value);
+	}
 };
 type declaration_member_field_public$432_type$Item =
 	| _I15
@@ -42408,7 +42883,7 @@ const declaration_member_field_public$432_type = (value: declaration_member_fiel
 			return value;
 		return unseated('declaration.member.field.public.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'AttributedOrderedField.type'));
@@ -42476,9 +42951,16 @@ const declaration_member_field_public_internal$202_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.internal.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.field.public.internal.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.internal.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.public.internal.attributes', value);
+	}
 };
 type declaration_member_field_public_internal$202_name$Item = _I14;
 const declaration_member_field_public_internal$202_name = (
@@ -42499,7 +42981,8 @@ const declaration_member_field_public_internal$202_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.field.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.internal.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.name'));
@@ -42578,7 +43061,8 @@ const declaration_member_field_public_internal$202_type = (
 			return value;
 		return unseated('declaration.member.field.public.internal.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.internal.type', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.public.internal.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
@@ -42646,9 +43130,16 @@ const declaration_member_field_public_internal$432_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.internal.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.field.public.internal.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.internal.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.public.internal.attributes', value);
+	}
 };
 type declaration_member_field_public_internal$432_type$Item =
 	| _I15
@@ -42721,7 +43212,8 @@ const declaration_member_field_public_internal$432_type = (
 			return value;
 		return unseated('declaration.member.field.public.internal.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.internal.type', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.public.internal.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'AttributedOrderedField.type'));
@@ -42789,8 +43281,16 @@ const declaration_member_field_public_parent$202_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.parent.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.parent.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.public.parent.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.parent.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.public.parent.attributes', value);
+	}
 };
 type declaration_member_field_public_parent$202_name$Item = _I14;
 const declaration_member_field_public_parent$202_name = (
@@ -42808,7 +43308,7 @@ const declaration_member_field_public_parent$202_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.field.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.parent.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.name'));
@@ -42884,7 +43384,7 @@ const declaration_member_field_public_parent$202_type = (
 			return value;
 		return unseated('declaration.member.field.public.parent.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.parent.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.parent.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
@@ -42952,8 +43452,16 @@ const declaration_member_field_public_parent$432_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.parent.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.parent.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.public.parent.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.parent.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.public.parent.attributes', value);
+	}
 };
 type declaration_member_field_public_parent$432_type$Item =
 	| _I15
@@ -43023,7 +43531,7 @@ const declaration_member_field_public_parent$432_type = (
 			return value;
 		return unseated('declaration.member.field.public.parent.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.parent.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.parent.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'AttributedOrderedField.type'));
@@ -43091,9 +43599,16 @@ const declaration_member_field_public_restricted$202_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.restricted.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.field.public.restricted.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.restricted.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.public.restricted.attributes', value);
+	}
 };
 type declaration_member_field_public_restricted$202_name$Item = _I14;
 const declaration_member_field_public_restricted$202_name = (
@@ -43114,7 +43629,8 @@ const declaration_member_field_public_restricted$202_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.field.public.restricted.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.restricted.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.name'));
@@ -43159,7 +43675,8 @@ const declaration_member_field_public_restricted$202_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.member.field.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.restricted.path', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -43173,6 +43690,7 @@ const declaration_member_field_public_restricted$202_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -43251,7 +43769,8 @@ const declaration_member_field_public_restricted$202_type = (
 			return value;
 		return unseated('declaration.member.field.public.restricted.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.restricted.type', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.public.restricted.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
@@ -43319,9 +43838,16 @@ const declaration_member_field_public_restricted$432_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.restricted.attributes', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.field.public.restricted.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.restricted.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.member.field.public.restricted.attributes', value);
+	}
 };
 type declaration_member_field_public_restricted$432_path$Item =
 	| _I2
@@ -43360,7 +43886,8 @@ const declaration_member_field_public_restricted$432_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.member.field.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.restricted.path', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -43374,6 +43901,7 @@ const declaration_member_field_public_restricted$432_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -43452,7 +43980,8 @@ const declaration_member_field_public_restricted$432_type = (
 			return value;
 		return unseated('declaration.member.field.public.restricted.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.restricted.type', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.public.restricted.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'AttributedOrderedField.type'));
@@ -43515,7 +44044,7 @@ const declaration_member_method$492_bounds = (value: declaration_member_method$S
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -43539,8 +44068,15 @@ const declaration_member_method$492_extern = (value: declaration_member_method$4
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.extern', value);
+	}
 };
 type declaration_member_method$492_name$Item = _I14;
 const declaration_member_method$492_name = (value: declaration_member_method$492_name$Item) => {
@@ -43556,7 +44092,7 @@ const declaration_member_method$492_name = (value: declaration_member_method$492
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
@@ -43636,7 +44172,7 @@ const declaration_member_method$492_parameters = (value: declaration_member_meth
 			return value;
 		return unseated('declaration.member.method.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -43736,26 +44272,33 @@ const declaration_member_method$492_receiver = (value: declaration_member_method
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.receiver', value);
+	}
 };
 type declaration_member_method$492_returnType$Item =
 	| _I15
@@ -43823,7 +44366,7 @@ const declaration_member_method$492_returnType = (value: declaration_member_meth
 			return value;
 		return unseated('declaration.member.method.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.returnType', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
@@ -43940,7 +44483,7 @@ const declaration_member_method$492_statements = (value: declaration_member_meth
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -44634,7 +45177,8 @@ const declaration_member_method$492_trailingExpression = (
 			return value;
 		return unseated('declaration.member.method.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.trailingExpression', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -44972,7 +45516,7 @@ const declaration_member_method$492_typeParameters = (value: declaration_member_
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -45038,7 +45582,7 @@ const declaration_member_method$492_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -45089,7 +45633,7 @@ const declaration_member_method_private$492_bounds = (value: declaration_member_
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.private.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -45113,8 +45657,15 @@ const declaration_member_method_private$492_extern = (value: declaration_member_
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.private.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.private.extern', value);
+	}
 };
 type declaration_member_method_private$492_name$Item = _I14;
 const declaration_member_method_private$492_name = (value: declaration_member_method_private$492_name$Item) => {
@@ -45130,7 +45681,7 @@ const declaration_member_method_private$492_name = (value: declaration_member_me
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
@@ -45215,7 +45766,8 @@ const declaration_member_method_private$492_parameters = (
 			return value;
 		return unseated('declaration.member.method.private.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -45379,7 +45931,8 @@ const declaration_member_method_private$492_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.private.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -45479,26 +46032,33 @@ const declaration_member_method_private$492_receiver = (value: declaration_membe
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.private.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.private.receiver', value);
+	}
 };
 type declaration_member_method_private$492_returnType$Item =
 	| _I15
@@ -45571,7 +46131,8 @@ const declaration_member_method_private$492_returnType = (
 			return value;
 		return unseated('declaration.member.method.private.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.returnType', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.private.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
@@ -45690,7 +46251,8 @@ const declaration_member_method_private$492_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.private.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.statements', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.private.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -46384,7 +46946,7 @@ const declaration_member_method_private$492_trailingExpression = (
 			return value;
 		return unseated('declaration.member.method.private.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -46728,7 +47290,8 @@ const declaration_member_method_private$492_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.private.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -46797,7 +47360,8 @@ const declaration_member_method_private$492_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.private.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -46848,7 +47412,7 @@ const declaration_member_method_public$492_bounds = (value: declaration_member_m
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -46872,8 +47436,15 @@ const declaration_member_method_public$492_extern = (value: declaration_member_m
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.public.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.public.extern', value);
+	}
 };
 type declaration_member_method_public$492_name$Item = _I14;
 const declaration_member_method_public$492_name = (value: declaration_member_method_public$492_name$Item) => {
@@ -46889,7 +47460,7 @@ const declaration_member_method_public$492_name = (value: declaration_member_met
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
@@ -46971,7 +47542,7 @@ const declaration_member_method_public$492_parameters = (
 			return value;
 		return unseated('declaration.member.method.public.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -47132,7 +47703,7 @@ const declaration_member_method_public$492_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.public.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -47232,26 +47803,33 @@ const declaration_member_method_public$492_receiver = (value: declaration_member
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.public.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.public.receiver', value);
+	}
 };
 type declaration_member_method_public$492_returnType$Item =
 	| _I15
@@ -47321,7 +47899,7 @@ const declaration_member_method_public$492_returnType = (
 			return value;
 		return unseated('declaration.member.method.public.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.returnType', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
@@ -47440,7 +48018,7 @@ const declaration_member_method_public$492_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.public.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -48134,7 +48712,7 @@ const declaration_member_method_public$492_trailingExpression = (
 			return value;
 		return unseated('declaration.member.method.public.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -48478,7 +49056,8 @@ const declaration_member_method_public$492_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.public.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -48547,7 +49126,8 @@ const declaration_member_method_public$492_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.public.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -48603,7 +49183,8 @@ const declaration_member_method_public_internal$492_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.internal.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -48632,8 +49213,16 @@ const declaration_member_method_public_internal$492_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.public.internal.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.internal.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.internal.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.internal.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.public.internal.extern', value);
+	}
 };
 type declaration_member_method_public_internal$492_name$Item = _I14;
 const declaration_member_method_public_internal$492_name = (
@@ -48654,7 +49243,8 @@ const declaration_member_method_public_internal$492_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.internal.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
@@ -48739,7 +49329,7 @@ const declaration_member_method_public_internal$492_parameters = (
 			return value;
 		return unseated('declaration.member.method.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -48904,7 +49494,7 @@ const declaration_member_method_public_internal$492_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -49010,27 +49600,34 @@ const declaration_member_method_public_internal$492_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.public.internal.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.internal.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.public.internal.receiver', value);
+	}
 };
 type declaration_member_method_public_internal$492_returnType$Item =
 	| _I15
@@ -49103,7 +49700,7 @@ const declaration_member_method_public_internal$492_returnType = (
 			return value;
 		return unseated('declaration.member.method.public.internal.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -49223,7 +49820,7 @@ const declaration_member_method_public_internal$492_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.public.internal.statements', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
@@ -49918,7 +50515,7 @@ const declaration_member_method_public_internal$492_trailingExpression = (
 			return value;
 		return unseated('declaration.member.method.public.internal.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -50262,7 +50859,7 @@ const declaration_member_method_public_internal$492_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -50332,7 +50929,7 @@ const declaration_member_method_public_internal$492_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -50389,7 +50986,8 @@ const declaration_member_method_public_parent$492_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.parent.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -50418,8 +51016,16 @@ const declaration_member_method_public_parent$492_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.public.parent.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.parent.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.parent.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.parent.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.public.parent.extern', value);
+	}
 };
 type declaration_member_method_public_parent$492_name$Item = _I14;
 const declaration_member_method_public_parent$492_name = (
@@ -50440,7 +51046,8 @@ const declaration_member_method_public_parent$492_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.parent.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
@@ -50525,7 +51132,7 @@ const declaration_member_method_public_parent$492_parameters = (
 			return value;
 		return unseated('declaration.member.method.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -50690,7 +51297,7 @@ const declaration_member_method_public_parent$492_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -50796,26 +51403,34 @@ const declaration_member_method_public_parent$492_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.public.parent.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.parent.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.parent.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.parent.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.public.parent.receiver', value);
+	}
 };
 type declaration_member_method_public_parent$492_returnType$Item =
 	| _I15
@@ -50888,7 +51503,7 @@ const declaration_member_method_public_parent$492_returnType = (
 			return value;
 		return unseated('declaration.member.method.public.parent.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.parent.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -51008,7 +51623,7 @@ const declaration_member_method_public_parent$492_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.public.parent.statements', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.parent.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
@@ -51703,7 +52318,7 @@ const declaration_member_method_public_parent$492_trailingExpression = (
 			return value;
 		return unseated('declaration.member.method.public.parent.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.parent.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -52047,7 +52662,7 @@ const declaration_member_method_public_parent$492_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -52117,7 +52732,7 @@ const declaration_member_method_public_parent$492_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -52174,7 +52789,7 @@ const declaration_member_method_public_restricted$492_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -52204,9 +52819,16 @@ const declaration_member_method_public_restricted$492_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.public.restricted.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.restricted.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.public.restricted.extern', value);
+	}
 };
 type declaration_member_method_public_restricted$492_name$Item = _I14;
 const declaration_member_method_public_restricted$492_name = (
@@ -52227,7 +52849,8 @@ const declaration_member_method_public_restricted$492_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.public.restricted.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.restricted.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
@@ -52312,7 +52935,7 @@ const declaration_member_method_public_restricted$492_parameters = (
 			return value;
 		return unseated('declaration.member.method.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -52477,7 +53100,7 @@ const declaration_member_method_public_restricted$492_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -52602,7 +53225,8 @@ const declaration_member_method_public_restricted$492_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.member.method.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.restricted.path', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -52616,6 +53240,7 @@ const declaration_member_method_public_restricted$492_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -52641,27 +53266,34 @@ const declaration_member_method_public_restricted$492_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.public.restricted.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.restricted.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.public.restricted.receiver', value);
+	}
 };
 type declaration_member_method_public_restricted$492_returnType$Item =
 	| _I15
@@ -52734,7 +53366,7 @@ const declaration_member_method_public_restricted$492_returnType = (
 			return value;
 		return unseated('declaration.member.method.public.restricted.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -52854,7 +53486,7 @@ const declaration_member_method_public_restricted$492_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.public.restricted.statements', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
@@ -53549,7 +54181,7 @@ const declaration_member_method_public_restricted$492_trailingExpression = (
 			return value;
 		return unseated('declaration.member.method.public.restricted.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -53893,7 +54525,7 @@ const declaration_member_method_public_restricted$492_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -53963,7 +54595,7 @@ const declaration_member_method_public_restricted$492_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -54015,7 +54647,7 @@ const declaration_member_method_signature$494_bounds = (value: declaration_membe
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.signature.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -54039,8 +54671,15 @@ const declaration_member_method_signature$494_extern = (value: declaration_membe
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.signature.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.extern', value);
+	}
 };
 type declaration_member_method_signature$494_name$Item = _I14;
 const declaration_member_method_signature$494_name = (value: declaration_member_method_signature$494_name$Item) => {
@@ -54056,7 +54695,7 @@ const declaration_member_method_signature$494_name = (value: declaration_member_
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.signature.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
@@ -54141,7 +54780,8 @@ const declaration_member_method_signature$494_parameters = (
 			return value;
 		return unseated('declaration.member.method.signature.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -54305,7 +54945,8 @@ const declaration_member_method_signature$494_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.signature.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.parameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -54410,26 +55051,34 @@ const declaration_member_method_signature$494_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.receiver', value);
+	}
 };
 type declaration_member_method_signature$494_returnType$Item =
 	| _I15
@@ -54502,7 +55151,8 @@ const declaration_member_method_signature$494_returnType = (
 			return value;
 		return unseated('declaration.member.method.signature.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.returnType', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
@@ -54571,7 +55221,7 @@ const declaration_member_method_signature$494_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -54628,7 +55278,7 @@ const declaration_member_method_signature_private$494_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.private.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -54658,9 +55308,16 @@ const declaration_member_method_signature_private$494_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.private.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.private.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.private.extern', value);
+	}
 };
 type declaration_member_method_signature_private$494_name$Item = _I14;
 const declaration_member_method_signature_private$494_name = (
@@ -54681,7 +55338,8 @@ const declaration_member_method_signature_private$494_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.private.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
@@ -54766,7 +55424,7 @@ const declaration_member_method_signature_private$494_parameters = (
 			return value;
 		return unseated('declaration.member.method.signature.private.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -54931,7 +55589,7 @@ const declaration_member_method_signature_private$494_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.signature.private.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -55037,27 +55695,34 @@ const declaration_member_method_signature_private$494_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.private.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.private.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.private.receiver', value);
+	}
 };
 type declaration_member_method_signature_private$494_returnType$Item =
 	| _I15
@@ -55130,7 +55795,7 @@ const declaration_member_method_signature_private$494_returnType = (
 			return value;
 		return unseated('declaration.member.method.signature.private.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -55200,7 +55865,7 @@ const declaration_member_method_signature_private$494_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.private.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -55257,7 +55922,8 @@ const declaration_member_method_signature_public$494_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.public.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -55286,8 +55952,16 @@ const declaration_member_method_signature_public$494_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.public.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.public.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.public.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.public.extern', value);
+	}
 };
 type declaration_member_method_signature_public$494_name$Item = _I14;
 const declaration_member_method_signature_public$494_name = (
@@ -55308,7 +55982,8 @@ const declaration_member_method_signature_public$494_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.public.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
@@ -55393,7 +56068,7 @@ const declaration_member_method_signature_public$494_parameters = (
 			return value;
 		return unseated('declaration.member.method.signature.public.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -55558,7 +56233,7 @@ const declaration_member_method_signature_public$494_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.signature.public.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -55664,27 +56339,34 @@ const declaration_member_method_signature_public$494_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.public.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.public.receiver', value);
+	}
 };
 type declaration_member_method_signature_public$494_returnType$Item =
 	| _I15
@@ -55757,7 +56439,7 @@ const declaration_member_method_signature_public$494_returnType = (
 			return value;
 		return unseated('declaration.member.method.signature.public.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -55827,7 +56509,7 @@ const declaration_member_method_signature_public$494_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.public.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -55884,7 +56566,7 @@ const declaration_member_method_signature_public_internal$494_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -55914,9 +56596,16 @@ const declaration_member_method_signature_public_internal$494_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.public.internal.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.internal.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.internal.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.public.internal.extern', value);
+	}
 };
 type declaration_member_method_signature_public_internal$494_name$Item = _I14;
 const declaration_member_method_signature_public_internal$494_name = (
@@ -55937,7 +56626,7 @@ const declaration_member_method_signature_public_internal$494_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.public.internal.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -56023,7 +56712,7 @@ const declaration_member_method_signature_public_internal$494_parameters = (
 			return value;
 		return unseated('declaration.member.method.signature.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -56188,7 +56877,7 @@ const declaration_member_method_signature_public_internal$494_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.signature.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -56294,27 +56983,34 @@ const declaration_member_method_signature_public_internal$494_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.public.internal.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.internal.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.internal.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.public.internal.receiver', value);
+	}
 };
 type declaration_member_method_signature_public_internal$494_returnType$Item =
 	| _I15
@@ -56387,7 +57083,7 @@ const declaration_member_method_signature_public_internal$494_returnType = (
 			return value;
 		return unseated('declaration.member.method.signature.public.internal.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -56457,7 +57153,7 @@ const declaration_member_method_signature_public_internal$494_typeParameters$ite
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -56514,7 +57210,7 @@ const declaration_member_method_signature_public_parent$494_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -56544,9 +57240,16 @@ const declaration_member_method_signature_public_parent$494_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.public.parent.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parent.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.parent.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.public.parent.extern', value);
+	}
 };
 type declaration_member_method_signature_public_parent$494_name$Item = _I14;
 const declaration_member_method_signature_public_parent$494_name = (
@@ -56567,7 +57270,7 @@ const declaration_member_method_signature_public_parent$494_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.public.parent.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -56653,7 +57356,7 @@ const declaration_member_method_signature_public_parent$494_parameters = (
 			return value;
 		return unseated('declaration.member.method.signature.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -56818,7 +57521,7 @@ const declaration_member_method_signature_public_parent$494_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.signature.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -56924,27 +57627,34 @@ const declaration_member_method_signature_public_parent$494_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.public.parent.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parent.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.parent.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.public.parent.receiver', value);
+	}
 };
 type declaration_member_method_signature_public_parent$494_returnType$Item =
 	| _I15
@@ -57017,7 +57727,7 @@ const declaration_member_method_signature_public_parent$494_returnType = (
 			return value;
 		return unseated('declaration.member.method.signature.public.parent.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parent.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -57087,7 +57797,7 @@ const declaration_member_method_signature_public_parent$494_typeParameters$item 
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -57144,7 +57854,7 @@ const declaration_member_method_signature_public_restricted$494_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -57174,9 +57884,16 @@ const declaration_member_method_signature_public_restricted$494_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.public.restricted.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.restricted.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.restricted.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.public.restricted.extern', value);
+	}
 };
 type declaration_member_method_signature_public_restricted$494_name$Item = _I14;
 const declaration_member_method_signature_public_restricted$494_name = (
@@ -57197,7 +57914,7 @@ const declaration_member_method_signature_public_restricted$494_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.public.restricted.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -57283,7 +58000,7 @@ const declaration_member_method_signature_public_restricted$494_parameters = (
 			return value;
 		return unseated('declaration.member.method.signature.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -57448,7 +58165,7 @@ const declaration_member_method_signature_public_restricted$494_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.signature.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -57573,7 +58290,7 @@ const declaration_member_method_signature_public_restricted$494_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.member.method.signature.public.restricted.path', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -57588,6 +58305,7 @@ const declaration_member_method_signature_public_restricted$494_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -57613,27 +58331,34 @@ const declaration_member_method_signature_public_restricted$494_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.public.restricted.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.restricted.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.restricted.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.public.restricted.receiver', value);
+	}
 };
 type declaration_member_method_signature_public_restricted$494_returnType$Item =
 	| _I15
@@ -57706,7 +58431,7 @@ const declaration_member_method_signature_public_restricted$494_returnType = (
 			return value;
 		return unseated('declaration.member.method.signature.public.restricted.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.restricted.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -57776,7 +58501,7 @@ const declaration_member_method_signature_public_restricted$494_typeParameters$i
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -57833,7 +58558,8 @@ const declaration_member_method_signature_static$494_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.static.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.static.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -57862,8 +58588,16 @@ const declaration_member_method_signature_static$494_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.static.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.static.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.static.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.extern', value);
+	}
 };
 type declaration_member_method_signature_static$494_name$Item = _I14;
 const declaration_member_method_signature_static$494_name = (
@@ -57884,7 +58618,8 @@ const declaration_member_method_signature_static$494_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.static.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.static.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.static.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
@@ -57969,7 +58704,7 @@ const declaration_member_method_signature_static$494_parameters = (
 			return value;
 		return unseated('declaration.member.method.signature.static.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -58134,7 +58869,7 @@ const declaration_member_method_signature_static$494_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.signature.static.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -58240,27 +58975,34 @@ const declaration_member_method_signature_static$494_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.static.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.static.receiver', value);
+	}
 };
 type declaration_member_method_signature_static$494_returnType$Item =
 	| _I15
@@ -58333,7 +59075,7 @@ const declaration_member_method_signature_static$494_returnType = (
 			return value;
 		return unseated('declaration.member.method.signature.static.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -58403,7 +59145,7 @@ const declaration_member_method_signature_static$494_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.static.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -58460,7 +59202,7 @@ const declaration_member_method_signature_static_private$494_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.private.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -58490,9 +59232,16 @@ const declaration_member_method_signature_static_private$494_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.static.private.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.private.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.private.extern', value);
+	}
 };
 type declaration_member_method_signature_static_private$494_name$Item = _I14;
 const declaration_member_method_signature_static_private$494_name = (
@@ -58513,7 +59262,7 @@ const declaration_member_method_signature_static_private$494_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.static.private.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -58599,7 +59348,7 @@ const declaration_member_method_signature_static_private$494_parameters = (
 			return value;
 		return unseated('declaration.member.method.signature.static.private.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -58764,7 +59513,7 @@ const declaration_member_method_signature_static_private$494_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.signature.static.private.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -58870,27 +59619,34 @@ const declaration_member_method_signature_static_private$494_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.static.private.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.private.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.static.private.receiver', value);
+	}
 };
 type declaration_member_method_signature_static_private$494_returnType$Item =
 	| _I15
@@ -58963,7 +59719,7 @@ const declaration_member_method_signature_static_private$494_returnType = (
 			return value;
 		return unseated('declaration.member.method.signature.static.private.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -59033,7 +59789,7 @@ const declaration_member_method_signature_static_private$494_typeParameters$item
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.static.private.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -59090,7 +59846,7 @@ const declaration_member_method_signature_static_public$494_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.public.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -59120,9 +59876,16 @@ const declaration_member_method_signature_static_public$494_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.static.public.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.public.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.extern', value);
+	}
 };
 type declaration_member_method_signature_static_public$494_name$Item = _I14;
 const declaration_member_method_signature_static_public$494_name = (
@@ -59143,7 +59906,7 @@ const declaration_member_method_signature_static_public$494_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.static.public.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -59229,7 +59992,7 @@ const declaration_member_method_signature_static_public$494_parameters = (
 			return value;
 		return unseated('declaration.member.method.signature.static.public.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -59394,7 +60157,7 @@ const declaration_member_method_signature_static_public$494_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.signature.static.public.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -59500,27 +60263,34 @@ const declaration_member_method_signature_static_public$494_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.static.public.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.public.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.receiver', value);
+	}
 };
 type declaration_member_method_signature_static_public$494_returnType$Item =
 	| _I15
@@ -59593,7 +60363,7 @@ const declaration_member_method_signature_static_public$494_returnType = (
 			return value;
 		return unseated('declaration.member.method.signature.static.public.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -59663,7 +60433,7 @@ const declaration_member_method_signature_static_public$494_typeParameters$item 
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.static.public.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -59720,7 +60490,7 @@ const declaration_member_method_signature_static_public_internal$494_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -59750,9 +60520,17 @@ const declaration_member_method_signature_static_public_internal$494_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.static.public.internal.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.internal.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.internal.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.internal.extern', value);
+	}
 };
 type declaration_member_method_signature_static_public_internal$494_name$Item = _I14;
 const declaration_member_method_signature_static_public_internal$494_name = (
@@ -59773,7 +60551,7 @@ const declaration_member_method_signature_static_public_internal$494_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.static.public.internal.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -59859,7 +60637,7 @@ const declaration_member_method_signature_static_public_internal$494_parameters 
 			return value;
 		return unseated('declaration.member.method.signature.static.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -60024,7 +60802,7 @@ const declaration_member_method_signature_static_public_internal$494_parameters$
 			return value;
 		return unseated('declaration.member.method.signature.static.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -60130,27 +60908,35 @@ const declaration_member_method_signature_static_public_internal$494_receiver = 
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.static.public.internal.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.internal.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.internal.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.internal.receiver', value);
+	}
 };
 type declaration_member_method_signature_static_public_internal$494_returnType$Item =
 	| _I15
@@ -60223,7 +61009,7 @@ const declaration_member_method_signature_static_public_internal$494_returnType 
 			return value;
 		return unseated('declaration.member.method.signature.static.public.internal.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -60293,7 +61079,7 @@ const declaration_member_method_signature_static_public_internal$494_typeParamet
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.static.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -60350,7 +61136,7 @@ const declaration_member_method_signature_static_public_parent$494_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -60380,9 +61166,17 @@ const declaration_member_method_signature_static_public_parent$494_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.static.public.parent.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parent.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.parent.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.parent.extern', value);
+	}
 };
 type declaration_member_method_signature_static_public_parent$494_name$Item = _I14;
 const declaration_member_method_signature_static_public_parent$494_name = (
@@ -60403,7 +61197,7 @@ const declaration_member_method_signature_static_public_parent$494_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.static.public.parent.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -60489,7 +61283,7 @@ const declaration_member_method_signature_static_public_parent$494_parameters = 
 			return value;
 		return unseated('declaration.member.method.signature.static.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -60654,7 +61448,7 @@ const declaration_member_method_signature_static_public_parent$494_parameters$1 
 			return value;
 		return unseated('declaration.member.method.signature.static.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -60760,27 +61554,35 @@ const declaration_member_method_signature_static_public_parent$494_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.static.public.parent.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parent.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.parent.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.parent.receiver', value);
+	}
 };
 type declaration_member_method_signature_static_public_parent$494_returnType$Item =
 	| _I15
@@ -60853,7 +61655,7 @@ const declaration_member_method_signature_static_public_parent$494_returnType = 
 			return value;
 		return unseated('declaration.member.method.signature.static.public.parent.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parent.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -60923,7 +61725,7 @@ const declaration_member_method_signature_static_public_parent$494_typeParameter
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.static.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -60980,7 +61782,7 @@ const declaration_member_method_signature_static_public_restricted$494_bounds = 
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -61010,9 +61812,17 @@ const declaration_member_method_signature_static_public_restricted$494_extern = 
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.signature.static.public.restricted.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.restricted.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.restricted.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.restricted.extern', value);
+	}
 };
 type declaration_member_method_signature_static_public_restricted$494_name$Item = _I14;
 const declaration_member_method_signature_static_public_restricted$494_name = (
@@ -61033,7 +61843,7 @@ const declaration_member_method_signature_static_public_restricted$494_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.signature.static.public.restricted.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -61119,7 +61929,7 @@ const declaration_member_method_signature_static_public_restricted$494_parameter
 			return value;
 		return unseated('declaration.member.method.signature.static.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -61284,7 +62094,7 @@ const declaration_member_method_signature_static_public_restricted$494_parameter
 			return value;
 		return unseated('declaration.member.method.signature.static.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -61409,7 +62219,7 @@ const declaration_member_method_signature_static_public_restricted$494_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.member.method.signature.static.public.restricted.path', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -61424,6 +62234,8 @@ const declaration_member_method_signature_static_public_restricted$494_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -61449,27 +62261,35 @@ const declaration_member_method_signature_static_public_restricted$494_receiver 
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.signature.static.public.restricted.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.restricted.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.restricted.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.restricted.receiver', value);
+	}
 };
 type declaration_member_method_signature_static_public_restricted$494_returnType$Item =
 	| _I15
@@ -61542,7 +62362,7 @@ const declaration_member_method_signature_static_public_restricted$494_returnTyp
 			return value;
 		return unseated('declaration.member.method.signature.static.public.restricted.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.restricted.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -61612,7 +62432,7 @@ const declaration_member_method_signature_static_public_restricted$494_typeParam
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.signature.static.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -61664,7 +62484,7 @@ const declaration_member_method_static$492_bounds = (value: declaration_member_m
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -61688,8 +62508,15 @@ const declaration_member_method_static$492_extern = (value: declaration_member_m
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.static.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.static.extern', value);
+	}
 };
 type declaration_member_method_static$492_name$Item = _I14;
 const declaration_member_method_static$492_name = (value: declaration_member_method_static$492_name$Item) => {
@@ -61705,7 +62532,7 @@ const declaration_member_method_static$492_name = (value: declaration_member_met
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.static.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
@@ -61787,7 +62614,7 @@ const declaration_member_method_static$492_parameters = (
 			return value;
 		return unseated('declaration.member.method.static.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -61948,7 +62775,7 @@ const declaration_member_method_static$492_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.static.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -62048,26 +62875,33 @@ const declaration_member_method_static$492_receiver = (value: declaration_member
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.static.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.static.receiver', value);
+	}
 };
 type declaration_member_method_static$492_returnType$Item =
 	| _I15
@@ -62137,7 +62971,7 @@ const declaration_member_method_static$492_returnType = (
 			return value;
 		return unseated('declaration.member.method.static.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.returnType', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
@@ -62256,7 +63090,7 @@ const declaration_member_method_static$492_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.static.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -62950,7 +63784,7 @@ const declaration_member_method_static$492_trailingExpression = (
 			return value;
 		return unseated('declaration.member.method.static.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -63294,7 +64128,8 @@ const declaration_member_method_static$492_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.static.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.static.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -63363,7 +64198,8 @@ const declaration_member_method_static$492_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.static.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.static.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -63419,7 +64255,8 @@ const declaration_member_method_static_private$492_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.private.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.private.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.static.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -63448,8 +64285,16 @@ const declaration_member_method_static_private$492_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.static.private.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.private.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.static.private.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.static.private.extern', value);
+	}
 };
 type declaration_member_method_static_private$492_name$Item = _I14;
 const declaration_member_method_static_private$492_name = (
@@ -63470,7 +64315,8 @@ const declaration_member_method_static_private$492_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.static.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.private.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.static.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
@@ -63555,7 +64401,7 @@ const declaration_member_method_static_private$492_parameters = (
 			return value;
 		return unseated('declaration.member.method.static.private.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -63720,7 +64566,7 @@ const declaration_member_method_static_private$492_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.static.private.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -63826,26 +64672,34 @@ const declaration_member_method_static_private$492_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.static.private.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.private.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.static.private.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.static.private.receiver', value);
+	}
 };
 type declaration_member_method_static_private$492_returnType$Item =
 	| _I15
@@ -63918,7 +64772,7 @@ const declaration_member_method_static_private$492_returnType = (
 			return value;
 		return unseated('declaration.member.method.static.private.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -64038,7 +64892,7 @@ const declaration_member_method_static_private$492_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.static.private.statements', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
@@ -64733,7 +65587,7 @@ const declaration_member_method_static_private$492_trailingExpression = (
 			return value;
 		return unseated('declaration.member.method.static.private.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -65077,7 +65931,7 @@ const declaration_member_method_static_private$492_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.static.private.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -65147,7 +66001,7 @@ const declaration_member_method_static_private$492_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.static.private.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -65204,7 +66058,8 @@ const declaration_member_method_static_public$492_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.public.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.static.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -65233,8 +66088,16 @@ const declaration_member_method_static_public$492_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.static.public.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.public.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.static.public.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.static.public.extern', value);
+	}
 };
 type declaration_member_method_static_public$492_name$Item = _I14;
 const declaration_member_method_static_public$492_name = (
@@ -65255,7 +66118,8 @@ const declaration_member_method_static_public$492_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.static.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.public.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.static.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
@@ -65340,7 +66204,7 @@ const declaration_member_method_static_public$492_parameters = (
 			return value;
 		return unseated('declaration.member.method.static.public.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -65505,7 +66369,7 @@ const declaration_member_method_static_public$492_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.static.public.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -65611,26 +66475,34 @@ const declaration_member_method_static_public$492_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.static.public.receiver', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.public.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.static.public.receiver', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.static.public.receiver', value);
+	}
 };
 type declaration_member_method_static_public$492_returnType$Item =
 	| _I15
@@ -65703,7 +66575,7 @@ const declaration_member_method_static_public$492_returnType = (
 			return value;
 		return unseated('declaration.member.method.static.public.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -65823,7 +66695,7 @@ const declaration_member_method_static_public$492_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.static.public.statements', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
@@ -66518,7 +67390,7 @@ const declaration_member_method_static_public$492_trailingExpression = (
 			return value;
 		return unseated('declaration.member.method.static.public.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -66862,7 +67734,7 @@ const declaration_member_method_static_public$492_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.static.public.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -66932,7 +67804,7 @@ const declaration_member_method_static_public$492_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.static.public.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -66989,7 +67861,7 @@ const declaration_member_method_static_public_internal$492_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -67019,9 +67891,16 @@ const declaration_member_method_static_public_internal$492_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.static.public.internal.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.internal.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.static.public.internal.extern', value);
+	}
 };
 type declaration_member_method_static_public_internal$492_name$Item = _I14;
 const declaration_member_method_static_public_internal$492_name = (
@@ -67042,7 +67921,7 @@ const declaration_member_method_static_public_internal$492_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.static.public.internal.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -67128,7 +68007,7 @@ const declaration_member_method_static_public_internal$492_parameters = (
 			return value;
 		return unseated('declaration.member.method.static.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -67293,7 +68172,7 @@ const declaration_member_method_static_public_internal$492_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.static.public.internal.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -67399,27 +68278,34 @@ const declaration_member_method_static_public_internal$492_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.static.public.internal.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.internal.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.static.public.internal.receiver', value);
+	}
 };
 type declaration_member_method_static_public_internal$492_returnType$Item =
 	| _I15
@@ -67492,7 +68378,7 @@ const declaration_member_method_static_public_internal$492_returnType = (
 			return value;
 		return unseated('declaration.member.method.static.public.internal.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -67612,7 +68498,7 @@ const declaration_member_method_static_public_internal$492_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.static.public.internal.statements', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
@@ -68307,7 +69193,7 @@ const declaration_member_method_static_public_internal$492_trailingExpression = 
 			return value;
 		return unseated('declaration.member.method.static.public.internal.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -68651,7 +69537,7 @@ const declaration_member_method_static_public_internal$492_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.static.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -68721,7 +69607,7 @@ const declaration_member_method_static_public_internal$492_typeParameters$item =
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.static.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -68778,7 +69664,7 @@ const declaration_member_method_static_public_parent$492_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -68808,9 +69694,16 @@ const declaration_member_method_static_public_parent$492_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.static.public.parent.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parent.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.parent.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.static.public.parent.extern', value);
+	}
 };
 type declaration_member_method_static_public_parent$492_name$Item = _I14;
 const declaration_member_method_static_public_parent$492_name = (
@@ -68831,7 +69724,7 @@ const declaration_member_method_static_public_parent$492_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.static.public.parent.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -68917,7 +69810,7 @@ const declaration_member_method_static_public_parent$492_parameters = (
 			return value;
 		return unseated('declaration.member.method.static.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -69082,7 +69975,7 @@ const declaration_member_method_static_public_parent$492_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.static.public.parent.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parent.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -69188,27 +70081,34 @@ const declaration_member_method_static_public_parent$492_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.static.public.parent.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parent.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.parent.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.static.public.parent.receiver', value);
+	}
 };
 type declaration_member_method_static_public_parent$492_returnType$Item =
 	| _I15
@@ -69281,7 +70181,7 @@ const declaration_member_method_static_public_parent$492_returnType = (
 			return value;
 		return unseated('declaration.member.method.static.public.parent.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parent.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -69401,7 +70301,7 @@ const declaration_member_method_static_public_parent$492_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.static.public.parent.statements', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parent.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
@@ -70096,7 +70996,7 @@ const declaration_member_method_static_public_parent$492_trailingExpression = (
 			return value;
 		return unseated('declaration.member.method.static.public.parent.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parent.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -70440,7 +71340,7 @@ const declaration_member_method_static_public_parent$492_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.static.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -70510,7 +71410,7 @@ const declaration_member_method_static_public_parent$492_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.static.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -70567,7 +71467,7 @@ const declaration_member_method_static_public_restricted$492_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -70597,9 +71497,16 @@ const declaration_member_method_static_public_restricted$492_extern = (
 		if (seated(value, [233])) return value;
 		return unseated('declaration.member.method.static.public.restricted.extern', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.extern', value);
-	return modifier_extern$233(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.restricted.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.member.method.static.public.restricted.extern', value);
+	}
 };
 type declaration_member_method_static_public_restricted$492_name$Item = _I14;
 const declaration_member_method_static_public_restricted$492_name = (
@@ -70620,7 +71527,7 @@ const declaration_member_method_static_public_restricted$492_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.member.method.static.public.restricted.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -70706,7 +71613,7 @@ const declaration_member_method_static_public_restricted$492_parameters = (
 			return value;
 		return unseated('declaration.member.method.static.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -70871,7 +71778,7 @@ const declaration_member_method_static_public_restricted$492_parameters$1 = (
 			return value;
 		return unseated('declaration.member.method.static.public.restricted.parameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
@@ -70996,7 +71903,7 @@ const declaration_member_method_static_public_restricted$492_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.member.method.static.public.restricted.path', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -71011,6 +71918,7 @@ const declaration_member_method_static_public_restricted$492_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -71036,27 +71944,34 @@ const declaration_member_method_static_public_restricted$492_receiver = (
 		if (seated(value, [450])) return { receiver: value };
 		return unseated('declaration.member.method.static.public.restricted.receiver', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.receiver', value);
-	if (value.type !== undefined && value.lifetime === undefined)
-		return {
-			content: declaration_parameter_receiver$449(value),
-			attributeItem:
-				(value.attributes ?? []).length === 0
-					? undefined
-					: declaration_parameter_receiver$449_attributes(
-							onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-						)
-		};
-	return {
-		content: declaration_parameter_receiver$230(value),
-		attributeItem:
-			(value.attributes ?? []).length === 0
-				? undefined
-				: declaration_parameter_receiver$230_attributes(
-						onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
-					)
-	};
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.restricted.receiver', value);
+		case 'declaration.parameter.receiver':
+			if (value.type !== undefined && value.lifetime === undefined)
+				return {
+					content: declaration_parameter_receiver$449(value),
+					attributeItem:
+						(value.attributes ?? []).length === 0
+							? undefined
+							: declaration_parameter_receiver$449_attributes(
+									onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+								)
+				};
+			return {
+				content: declaration_parameter_receiver$230(value),
+				attributeItem:
+					(value.attributes ?? []).length === 0
+						? undefined
+						: declaration_parameter_receiver$230_attributes(
+								onlyOf('declaration.parameter.receiver.attributes', value.attributes ?? [])
+							)
+			};
+		default:
+			return unbuilt('declaration.member.method.static.public.restricted.receiver', value);
+	}
 };
 type declaration_member_method_static_public_restricted$492_returnType$Item =
 	| _I15
@@ -71129,7 +72044,7 @@ const declaration_member_method_static_public_restricted$492_returnType = (
 			return value;
 		return unseated('declaration.member.method.static.public.restricted.returnType', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -71249,7 +72164,7 @@ const declaration_member_method_static_public_restricted$492_statements = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.method.static.public.restricted.statements', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
@@ -71944,7 +72859,7 @@ const declaration_member_method_static_public_restricted$492_trailingExpression 
 			return value;
 		return unseated('declaration.member.method.static.public.restricted.trailingExpression', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -72288,7 +73203,7 @@ const declaration_member_method_static_public_restricted$492_typeParameters = (
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
 		return unseated('declaration.member.method.static.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -72358,7 +73273,7 @@ const declaration_member_method_static_public_restricted$492_typeParameters$item
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.member.method.static.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -72412,7 +73327,7 @@ const declaration_module$390_name = (value: declaration_module$390_name$Item) =>
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemExternal.name'));
@@ -72434,7 +73349,7 @@ const declaration_module$391_name = (value: declaration_module$391_name$Item) =>
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemInline.name'));
@@ -72469,7 +73384,7 @@ const declaration_module$391_statements$item = (value: declaration_module$Slots[
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.module.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -72807,8 +73722,15 @@ const declaration_module_foreign$194_extern = (value: declaration_module_foreign
 		if (seated(value, [233])) return value;
 		return unseated('declaration.module.foreign.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.foreign.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.foreign.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.module.foreign.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('declaration.module.foreign.extern', value);
+	}
 };
 type declaration_module_foreign$194_statements$item$Item = _I27;
 const declaration_module_foreign$194_statements$item = (value: declaration_module_foreign$Slots['statements']) => {
@@ -72837,7 +73759,7 @@ const declaration_module_foreign$194_statements$item = (value: declaration_modul
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.module.foreign.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.foreign.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.foreign.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -73177,7 +74099,7 @@ const declaration_module_private$390_name = (value: declaration_module_private$3
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemExternal.name'));
@@ -73199,7 +74121,7 @@ const declaration_module_private$391_name = (value: declaration_module_private$3
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemInline.name'));
@@ -73234,7 +74156,7 @@ const declaration_module_private$391_statements$item = (value: declaration_modul
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.module.private.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.private.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.private.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -73574,7 +74496,7 @@ const declaration_module_public$390_name = (value: declaration_module_public$390
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemExternal.name'));
@@ -73596,7 +74518,7 @@ const declaration_module_public$391_name = (value: declaration_module_public$391
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemInline.name'));
@@ -73631,7 +74553,7 @@ const declaration_module_public$391_statements$item = (value: declaration_module
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.module.public.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -73971,7 +74893,7 @@ const declaration_module_public_internal$390_name = (value: declaration_module_p
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.internal.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemExternal.name'));
@@ -73993,7 +74915,7 @@ const declaration_module_public_internal$391_name = (value: declaration_module_p
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.internal.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemInline.name'));
@@ -74033,7 +74955,8 @@ const declaration_module_public_internal$391_statements$item = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.module.public.internal.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.internal.statements', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.module.public.internal.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -74373,7 +75296,7 @@ const declaration_module_public_parent$390_name = (value: declaration_module_pub
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.parent.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemExternal.name'));
@@ -74395,7 +75318,7 @@ const declaration_module_public_parent$391_name = (value: declaration_module_pub
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.parent.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemInline.name'));
@@ -74432,7 +75355,7 @@ const declaration_module_public_parent$391_statements$item = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.module.public.parent.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.parent.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.parent.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -74772,7 +75695,7 @@ const declaration_module_public_restricted$390_name = (value: declaration_module
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.public.restricted.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.restricted.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemExternal.name'));
@@ -74812,7 +75735,7 @@ const declaration_module_public_restricted$390_path = (value: declaration_module
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.module.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.restricted.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -74826,6 +75749,7 @@ const declaration_module_public_restricted$390_path = (value: declaration_module
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.module.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -74847,7 +75771,7 @@ const declaration_module_public_restricted$391_name = (value: declaration_module
 		if (seated(value, [1])) return value;
 		return unseated('declaration.module.public.restricted.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.restricted.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ModItemInline.name'));
@@ -74887,7 +75811,7 @@ const declaration_module_public_restricted$391_path = (value: declaration_module
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.module.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.restricted.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -74901,6 +75825,7 @@ const declaration_module_public_restricted$391_path = (value: declaration_module
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.module.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -74940,7 +75865,8 @@ const declaration_module_public_restricted$391_statements$item = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.module.public.restricted.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.module.public.restricted.statements', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.module.public.restricted.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -75278,8 +76204,15 @@ const declaration_parameter$232_attributes = (value: declaration_parameter$486_2
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.parameter.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.parameter.attributes', value);
+	}
 };
 type declaration_parameter$232_name$Item =
 	| _I28
@@ -75320,7 +76253,7 @@ const declaration_parameter$232_name = (value: declaration_parameter$486_232_430
 			return value;
 		return unseated('declaration.parameter.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Parameter.name'));
@@ -75524,7 +76457,7 @@ const declaration_parameter$232_type = (value: declaration_parameter$486_232_430
 			return value;
 		return unseated('declaration.parameter.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Parameter.type'));
@@ -75587,8 +76520,15 @@ const declaration_parameter$430_attributes = (value: declaration_parameter$486_2
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.parameter.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.parameter.attributes', value);
+	}
 };
 const declaration_parameter$430_attributes$only = (
 	value: ArmInput<
@@ -75672,7 +76612,7 @@ const declaration_parameter$430_type = (value: declaration_parameter$486_232_430
 			return value;
 		return unseated('declaration.parameter.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, '_')
@@ -75767,7 +76707,7 @@ const declaration_parameter$486_name = (value: declaration_parameter$486_232_430
 			return value;
 		return unseated('declaration.parameter.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ClosureParameter.content'));
@@ -75920,8 +76860,15 @@ const declaration_parameter_receiver$230_attributes = (value: declaration_parame
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.parameter.receiver.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.receiver.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.receiver.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.parameter.receiver.attributes', value);
+	}
 };
 type declaration_parameter_receiver$230_lifetime$Item = _I30;
 const declaration_parameter_receiver$230_lifetime = (value: declaration_parameter_receiver$230_lifetime$Item) => {
@@ -75935,8 +76882,15 @@ const declaration_parameter_receiver$230_lifetime = (value: declaration_paramete
 		if (seated(value, [237])) return value;
 		return unseated('declaration.parameter.receiver.lifetime', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.receiver.lifetime', value);
-	return identifier_lifetime$237(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.lifetime', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.receiver.lifetime', value);
+		case 'identifier.lifetime':
+			return identifier_lifetime$237(value);
+		default:
+			return unbuilt('declaration.parameter.receiver.lifetime', value);
+	}
 };
 type declaration_parameter_receiver$449_attributes$Item = _I0;
 const declaration_parameter_receiver$449_attributes = (value: declaration_parameter_receiver$Slots['attributes']) => {
@@ -75950,8 +76904,15 @@ const declaration_parameter_receiver$449_attributes = (value: declaration_parame
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.parameter.receiver.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.receiver.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.receiver.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.parameter.receiver.attributes', value);
+	}
 };
 type declaration_parameter_receiver$449_type$Item =
 	| _I15
@@ -76019,7 +76980,7 @@ const declaration_parameter_receiver$449_type = (value: declaration_parameter_re
 			return value;
 		return unseated('declaration.parameter.receiver.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.receiver.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ReceiverParameterDeclaration.type'));
@@ -76082,8 +77043,15 @@ const declaration_parameter_variadic$231_attributes = (value: declaration_parame
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.parameter.variadic.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.variadic.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.variadic.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.variadic.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.parameter.variadic.attributes', value);
+	}
 };
 type declaration_parameter_variadic$231_pattern$Item =
 	| _I28
@@ -76124,7 +77092,7 @@ const declaration_parameter_variadic$231_pattern = (value: declaration_parameter
 			return value;
 		return unseated('declaration.parameter.variadic.pattern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.variadic.pattern', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.variadic.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'VariadicParameter.pattern'));
@@ -76274,7 +77242,7 @@ const declaration_type_enum$198_bounds = (value: declaration_type_enum$Slots['bo
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -76299,7 +77267,7 @@ const declaration_type_enum$198_members$item = (value: declaration_type_enum$Slo
 		if (seated(value, [200])) return value;
 		return unseated('declaration.type.enum.members', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.members', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.members', value);
 	switch (value.$path) {
 		case 'enum_member':
 		case 'declaration.member.enum_member':
@@ -76517,7 +77485,7 @@ const declaration_type_enum$198_name = (value: declaration_type_enum$198_name$It
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.enum.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumItem.name'));
@@ -76538,7 +77506,7 @@ const declaration_type_enum$198_typeParameters$item = (value: declaration_type_e
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.enum.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -76589,7 +77557,7 @@ const declaration_type_enum_private$198_bounds = (value: declaration_type_enum_p
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.private.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.private.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -76614,7 +77582,7 @@ const declaration_type_enum_private$198_members$item = (value: declaration_type_
 		if (seated(value, [200])) return value;
 		return unseated('declaration.type.enum.private.members', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.private.members', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.private.members', value);
 	switch (value.$path) {
 		case 'enum_member':
 		case 'declaration.member.enum_member':
@@ -76832,7 +77800,7 @@ const declaration_type_enum_private$198_name = (value: declaration_type_enum_pri
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.enum.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumItem.name'));
@@ -76858,7 +77826,8 @@ const declaration_type_enum_private$198_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.enum.private.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.private.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -76909,7 +77878,7 @@ const declaration_type_enum_public$198_bounds = (value: declaration_type_enum_pu
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -76934,7 +77903,7 @@ const declaration_type_enum_public$198_members$item = (value: declaration_type_e
 		if (seated(value, [200])) return value;
 		return unseated('declaration.type.enum.public.members', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.members', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.members', value);
 	switch (value.$path) {
 		case 'enum_member':
 		case 'declaration.member.enum_member':
@@ -77152,7 +78121,7 @@ const declaration_type_enum_public$198_name = (value: declaration_type_enum_publ
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.enum.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumItem.name'));
@@ -77175,7 +78144,7 @@ const declaration_type_enum_public$198_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.enum.public.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -77231,7 +78200,8 @@ const declaration_type_enum_public_internal$198_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.internal.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -77261,7 +78231,8 @@ const declaration_type_enum_public_internal$198_members$item = (
 		if (seated(value, [200])) return value;
 		return unseated('declaration.type.enum.public.internal.members', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.internal.members', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.public.internal.members', value);
 	switch (value.$path) {
 		case 'enum_member':
 		case 'declaration.member.enum_member':
@@ -77479,7 +78450,7 @@ const declaration_type_enum_public_internal$198_name = (value: declaration_type_
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.enum.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.internal.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumItem.name'));
@@ -77505,7 +78476,7 @@ const declaration_type_enum_public_internal$198_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.enum.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.enum.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -77557,7 +78528,7 @@ const declaration_type_enum_public_parent$198_bounds = (value: declaration_type_
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.parent.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -77584,7 +78555,7 @@ const declaration_type_enum_public_parent$198_members$item = (
 		if (seated(value, [200])) return value;
 		return unseated('declaration.type.enum.public.parent.members', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.parent.members', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.parent.members', value);
 	switch (value.$path) {
 		case 'enum_member':
 		case 'declaration.member.enum_member':
@@ -77802,7 +78773,7 @@ const declaration_type_enum_public_parent$198_name = (value: declaration_type_en
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.enum.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.parent.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumItem.name'));
@@ -77828,7 +78799,7 @@ const declaration_type_enum_public_parent$198_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.enum.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.enum.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -77885,7 +78856,8 @@ const declaration_type_enum_public_restricted$198_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.restricted.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -77915,7 +78887,8 @@ const declaration_type_enum_public_restricted$198_members$item = (
 		if (seated(value, [200])) return value;
 		return unseated('declaration.type.enum.public.restricted.members', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.restricted.members', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.public.restricted.members', value);
 	switch (value.$path) {
 		case 'enum_member':
 		case 'declaration.member.enum_member':
@@ -78138,7 +79111,8 @@ const declaration_type_enum_public_restricted$198_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.enum.public.restricted.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.restricted.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumItem.name'));
@@ -78183,7 +79157,8 @@ const declaration_type_enum_public_restricted$198_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.type.enum.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.restricted.path', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -78197,6 +79172,7 @@ const declaration_type_enum_public_restricted$198_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.enum.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -78222,7 +79198,7 @@ const declaration_type_enum_public_restricted$198_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.enum.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.enum.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -78274,7 +79250,7 @@ const declaration_type_interface_trait$213_bounds = (value: declaration_type_int
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.trait.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -78354,7 +79330,7 @@ const declaration_type_interface_trait$213_extends$item = (
 			return value;
 		return unseated('declaration.type.interface.trait.extends', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.extends', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.trait.extends', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -78438,7 +79414,7 @@ const declaration_type_interface_trait$213_members$item = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type.interface.trait.members', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.members', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.trait.members', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -78814,7 +79790,7 @@ const declaration_type_interface_trait$213_name = (value: declaration_type_inter
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.interface.trait.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.trait.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TraitItem.name'));
@@ -78840,7 +79816,8 @@ const declaration_type_interface_trait$213_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.interface.trait.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.interface.trait.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -78896,7 +79873,8 @@ const declaration_type_interface_trait_private$213_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.private.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.private.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.interface.trait.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -78979,7 +79957,8 @@ const declaration_type_interface_trait_private$213_extends$item = (
 			return value;
 		return unseated('declaration.type.interface.trait.private.extends', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.private.extends', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.interface.trait.private.extends', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -79066,7 +80045,8 @@ const declaration_type_interface_trait_private$213_members$item = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type.interface.trait.private.members', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.private.members', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.interface.trait.private.members', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -79447,7 +80427,8 @@ const declaration_type_interface_trait_private$213_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.interface.trait.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.private.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.interface.trait.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TraitItem.name'));
@@ -79473,7 +80454,7 @@ const declaration_type_interface_trait_private$213_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.interface.trait.private.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -79530,7 +80511,8 @@ const declaration_type_interface_trait_public$213_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.public.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.interface.trait.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -79613,7 +80595,8 @@ const declaration_type_interface_trait_public$213_extends$item = (
 			return value;
 		return unseated('declaration.type.interface.trait.public.extends', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.public.extends', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.interface.trait.public.extends', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -79700,7 +80683,8 @@ const declaration_type_interface_trait_public$213_members$item = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type.interface.trait.public.members', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.public.members', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.interface.trait.public.members', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -80081,7 +81065,8 @@ const declaration_type_interface_trait_public$213_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.interface.trait.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.public.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.interface.trait.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TraitItem.name'));
@@ -80107,7 +81092,7 @@ const declaration_type_interface_trait_public$213_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.interface.trait.public.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -80164,7 +81149,7 @@ const declaration_type_interface_trait_public_internal$213_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -80248,7 +81233,7 @@ const declaration_type_interface_trait_public_internal$213_extends$item = (
 			return value;
 		return unseated('declaration.type.interface.trait.public.internal.extends', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.internal.extends', value);
 	switch (value.$path) {
 		case 'higher_ranked':
@@ -80336,7 +81321,7 @@ const declaration_type_interface_trait_public_internal$213_members$item = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type.interface.trait.public.internal.members', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.internal.members', value);
 	switch (value.$path) {
 		case 'attribute': {
@@ -80718,7 +81703,7 @@ const declaration_type_interface_trait_public_internal$213_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.interface.trait.public.internal.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -80745,7 +81730,7 @@ const declaration_type_interface_trait_public_internal$213_typeParameters$item =
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.interface.trait.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -80802,7 +81787,7 @@ const declaration_type_interface_trait_public_parent$213_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -80886,7 +81871,7 @@ const declaration_type_interface_trait_public_parent$213_extends$item = (
 			return value;
 		return unseated('declaration.type.interface.trait.public.parent.extends', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.parent.extends', value);
 	switch (value.$path) {
 		case 'higher_ranked':
@@ -80974,7 +81959,7 @@ const declaration_type_interface_trait_public_parent$213_members$item = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type.interface.trait.public.parent.members', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.parent.members', value);
 	switch (value.$path) {
 		case 'attribute': {
@@ -81356,7 +82341,7 @@ const declaration_type_interface_trait_public_parent$213_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.interface.trait.public.parent.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -81383,7 +82368,7 @@ const declaration_type_interface_trait_public_parent$213_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.interface.trait.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -81440,7 +82425,7 @@ const declaration_type_interface_trait_public_restricted$213_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -81524,7 +82509,7 @@ const declaration_type_interface_trait_public_restricted$213_extends$item = (
 			return value;
 		return unseated('declaration.type.interface.trait.public.restricted.extends', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.restricted.extends', value);
 	switch (value.$path) {
 		case 'higher_ranked':
@@ -81612,7 +82597,7 @@ const declaration_type_interface_trait_public_restricted$213_members$item = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type.interface.trait.public.restricted.members', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.restricted.members', value);
 	switch (value.$path) {
 		case 'attribute': {
@@ -81994,7 +82979,7 @@ const declaration_type_interface_trait_public_restricted$213_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.interface.trait.public.restricted.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -82040,7 +83025,7 @@ const declaration_type_interface_trait_public_restricted$213_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.type.interface.trait.public.restricted.path', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -82055,6 +83040,7 @@ const declaration_type_interface_trait_public_restricted$213_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.interface.trait.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -82080,7 +83066,7 @@ const declaration_type_interface_trait_public_restricted$213_typeParameters$item
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.interface.trait.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -82132,8 +83118,15 @@ const declaration_type_parameter$220_attributes = (value: declaration_type_param
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type_parameter.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type_parameter.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.type_parameter.attributes', value);
+	}
 };
 type declaration_type_parameter$220_bounds$item$Item =
 	| _I32
@@ -82201,7 +83194,7 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 			return value;
 		return unseated('declaration.type_parameter.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.bounds', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -82322,7 +83315,7 @@ const declaration_type_parameter$220_default = (value: declaration_type_paramete
 			return value;
 		return unseated('declaration.type_parameter.default', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.default', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.default', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeParameter.default'));
@@ -82387,7 +83380,7 @@ const declaration_type_parameter$220_name = (value: declaration_type_parameter$2
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type_parameter.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeParameter.name'));
@@ -82412,8 +83405,16 @@ const declaration_type_parameter_lifetime$221_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type_parameter.lifetime.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.lifetime.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type_parameter.lifetime.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type_parameter.lifetime.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.type_parameter.lifetime.attributes', value);
+	}
 };
 type declaration_type_parameter_lifetime$221_bounds$item$Item =
 	| _I32
@@ -82483,7 +83484,7 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 			return value;
 		return unseated('declaration.type_parameter.lifetime.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.lifetime.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.lifetime.bounds', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -82550,8 +83551,15 @@ const declaration_type_parameter_lifetime$221_name = (value: declaration_type_pa
 		if (seated(value, [237])) return value;
 		return unseated('declaration.type_parameter.lifetime.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.lifetime.name', value);
-	return identifier_lifetime$237(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.lifetime.name', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type_parameter.lifetime.name', value);
+		case 'identifier.lifetime':
+			return identifier_lifetime$237(value);
+		default:
+			return unbuilt('declaration.type_parameter.lifetime.name', value);
+	}
 };
 type declaration_type_parameter_value$219_attributes$Item = _I0;
 const declaration_type_parameter_value$219_attributes = (
@@ -82567,8 +83575,15 @@ const declaration_type_parameter_value$219_attributes = (
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type_parameter.value.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.value.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.value.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type_parameter.value.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('declaration.type_parameter.value.attributes', value);
+	}
 };
 type declaration_type_parameter_value$219_default$Item = _I34;
 const declaration_type_parameter_value$219_default = (value: declaration_type_parameter_value$Slots['default']) => {
@@ -82600,7 +83615,7 @@ const declaration_type_parameter_value$219_default = (value: declaration_type_pa
 			return value;
 		return unseated('declaration.type_parameter.value.default', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.value.default', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.value.default', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstParameter.default'));
@@ -82701,7 +83716,7 @@ const declaration_type_parameter_value$219_name = (value: declaration_type_param
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type_parameter.value.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.value.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.value.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstParameter.name'));
@@ -82775,7 +83790,7 @@ const declaration_type_parameter_value$219_type = (value: declaration_type_param
 			return value;
 		return unseated('declaration.type_parameter.value.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.value.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.value.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstParameter.type'));
@@ -82838,7 +83853,7 @@ const declaration_type_struct$425_bounds = (value: declaration_type_struct$Slots
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -82863,7 +83878,7 @@ const declaration_type_struct$425_fields$item = (value: declaration_type_struct$
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.struct.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -82943,7 +83958,7 @@ const declaration_type_struct$425_fields$kind = (
 		return undefined;
 	}
 	if (isNode(value)) return value.$type;
-	if (value === null || value === undefined) return undefined;
+	if (value === null || typeof value !== 'object') return undefined;
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -82981,7 +83996,7 @@ const declaration_type_struct$425_name = (value: declaration_type_struct$425_nam
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemNamed.name'));
@@ -83002,7 +84017,7 @@ const declaration_type_struct$425_typeParameters$item = (value: declaration_type
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -83053,7 +84068,7 @@ const declaration_type_struct$426_bounds = (value: declaration_type_struct$Slots
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -83077,7 +84092,7 @@ const declaration_type_struct$426_fields$item = (value: declaration_type_struct$
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -83109,7 +84124,7 @@ const declaration_type_struct$426_fields$kind = (
 		return undefined;
 	}
 	if (isNode(value)) return value.$type;
-	if (value === null || value === undefined) return undefined;
+	if (value === null || typeof value !== 'object') return undefined;
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -83147,7 +84162,7 @@ const declaration_type_struct$426_name = (value: declaration_type_struct$426_nam
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemTuple.name'));
@@ -83168,7 +84183,7 @@ const declaration_type_struct$426_typeParameters$item = (value: declaration_type
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -83221,7 +84236,7 @@ const declaration_type_struct$427_name = (value: declaration_type_struct$427_nam
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
@@ -83242,7 +84257,7 @@ const declaration_type_struct$427_typeParameters$item = (value: declaration_type
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -83293,7 +84308,7 @@ const declaration_type_struct_private$425_bounds = (value: declaration_type_stru
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.private.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.private.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -83318,7 +84333,7 @@ const declaration_type_struct_private$425_fields$item = (value: declaration_type
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.struct.private.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.private.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.private.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -83404,7 +84419,7 @@ const declaration_type_struct_private$425_name = (value: declaration_type_struct
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemNamed.name'));
@@ -83430,7 +84445,8 @@ const declaration_type_struct_private$425_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.private.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.private.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -83481,7 +84497,7 @@ const declaration_type_struct_public$425_bounds = (value: declaration_type_struc
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -83506,7 +84522,7 @@ const declaration_type_struct_public$425_fields$item = (value: declaration_type_
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.struct.public.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.public.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -83592,7 +84608,7 @@ const declaration_type_struct_public$425_name = (value: declaration_type_struct_
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemNamed.name'));
@@ -83618,7 +84634,8 @@ const declaration_type_struct_public$425_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.public.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -83674,7 +84691,8 @@ const declaration_type_struct_public_internal$425_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.internal.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -83704,7 +84722,8 @@ const declaration_type_struct_public_internal$425_fields$item = (
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.struct.public.internal.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.internal.fields', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.public.internal.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -83795,7 +84814,8 @@ const declaration_type_struct_public_internal$425_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.internal.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemNamed.name'));
@@ -83821,7 +84841,7 @@ const declaration_type_struct_public_internal$425_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -83878,7 +84898,8 @@ const declaration_type_struct_public_parent$425_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.parent.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -83908,7 +84929,8 @@ const declaration_type_struct_public_parent$425_fields$item = (
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.struct.public.parent.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.parent.fields', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.public.parent.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -83994,7 +85016,7 @@ const declaration_type_struct_public_parent$425_name = (value: declaration_type_
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.parent.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemNamed.name'));
@@ -84020,7 +85042,7 @@ const declaration_type_struct_public_parent$425_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -84077,7 +85099,8 @@ const declaration_type_struct_public_restricted$425_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.restricted.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -84107,7 +85130,8 @@ const declaration_type_struct_public_restricted$425_fields$item = (
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.struct.public.restricted.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.restricted.fields', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.public.restricted.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -84198,7 +85222,8 @@ const declaration_type_struct_public_restricted$425_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.public.restricted.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.restricted.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemNamed.name'));
@@ -84243,7 +85268,8 @@ const declaration_type_struct_public_restricted$425_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.type.struct.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.restricted.path', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -84257,6 +85283,7 @@ const declaration_type_struct_public_restricted$425_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.struct.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -84282,7 +85309,7 @@ const declaration_type_struct_public_restricted$425_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -84334,7 +85361,7 @@ const declaration_type_struct_tuple$426_bounds = (value: declaration_type_struct
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -84358,7 +85385,7 @@ const declaration_type_struct_tuple$426_fields$item = (value: declaration_type_s
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -84396,7 +85423,7 @@ const declaration_type_struct_tuple$426_name = (value: declaration_type_struct_t
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.tuple.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemTuple.name'));
@@ -84422,7 +85449,8 @@ const declaration_type_struct_tuple$426_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.tuple.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.tuple.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -84478,7 +85506,8 @@ const declaration_type_struct_tuple_private$426_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.private.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.private.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.tuple.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -84507,7 +85536,8 @@ const declaration_type_struct_tuple_private$426_fields$item = (
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.private.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.private.fields', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.tuple.private.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -84545,7 +85575,7 @@ const declaration_type_struct_tuple_private$426_name = (value: declaration_type_
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.tuple.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemTuple.name'));
@@ -84571,7 +85601,7 @@ const declaration_type_struct_tuple_private$426_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.tuple.private.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -84625,7 +85655,7 @@ const declaration_type_struct_tuple_public$426_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.public.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -84651,7 +85681,7 @@ const declaration_type_struct_tuple_public$426_fields$item = (
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.public.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.public.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.public.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -84689,7 +85719,7 @@ const declaration_type_struct_tuple_public$426_name = (value: declaration_type_s
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.tuple.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemTuple.name'));
@@ -84715,7 +85745,7 @@ const declaration_type_struct_tuple_public$426_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.tuple.public.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -84772,7 +85802,7 @@ const declaration_type_struct_tuple_public_internal$426_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -84802,7 +85832,7 @@ const declaration_type_struct_tuple_public_internal$426_fields$item = (
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.public.internal.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.internal.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -84846,7 +85876,7 @@ const declaration_type_struct_tuple_public_internal$426_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.tuple.public.internal.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -84873,7 +85903,7 @@ const declaration_type_struct_tuple_public_internal$426_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.tuple.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -84930,7 +85960,7 @@ const declaration_type_struct_tuple_public_parent$426_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -84960,7 +85990,7 @@ const declaration_type_struct_tuple_public_parent$426_fields$item = (
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.public.parent.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.parent.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -85004,7 +86034,8 @@ const declaration_type_struct_tuple_public_parent$426_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.tuple.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.public.parent.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.tuple.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemTuple.name'));
@@ -85030,7 +86061,7 @@ const declaration_type_struct_tuple_public_parent$426_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.tuple.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -85087,7 +86118,7 @@ const declaration_type_struct_tuple_public_restricted$426_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -85117,7 +86148,7 @@ const declaration_type_struct_tuple_public_restricted$426_fields$item = (
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.public.restricted.fields', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.restricted.fields', value);
 	switch (value.$path) {
 		case 'field':
@@ -85161,7 +86192,7 @@ const declaration_type_struct_tuple_public_restricted$426_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.tuple.public.restricted.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -85207,7 +86238,7 @@ const declaration_type_struct_tuple_public_restricted$426_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.type.struct.tuple.public.restricted.path', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -85222,6 +86253,7 @@ const declaration_type_struct_tuple_public_restricted$426_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.struct.tuple.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -85247,7 +86279,7 @@ const declaration_type_struct_tuple_public_restricted$426_typeParameters$item = 
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.tuple.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -85301,7 +86333,7 @@ const declaration_type_struct_unit$427_name = (value: declaration_type_struct_un
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.unit.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.unit.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.unit.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
@@ -85324,7 +86356,7 @@ const declaration_type_struct_unit$427_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.unit.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.unit.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.unit.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -85377,7 +86409,7 @@ const declaration_type_struct_unit_private$427_name = (value: declaration_type_s
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.unit.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.unit.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.unit.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
@@ -85403,7 +86435,7 @@ const declaration_type_struct_unit_private$427_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.unit.private.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.unit.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -85457,7 +86489,7 @@ const declaration_type_struct_unit_public$427_name = (value: declaration_type_st
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.unit.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.unit.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.unit.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
@@ -85483,7 +86515,7 @@ const declaration_type_struct_unit_public$427_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.unit.public.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.unit.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -85542,7 +86574,8 @@ const declaration_type_struct_unit_public_internal$427_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.unit.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.unit.public.internal.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.unit.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
@@ -85568,7 +86601,7 @@ const declaration_type_struct_unit_public_internal$427_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.unit.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.unit.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -85627,7 +86660,8 @@ const declaration_type_struct_unit_public_parent$427_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.unit.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.struct.unit.public.parent.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.unit.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
@@ -85653,7 +86687,7 @@ const declaration_type_struct_unit_public_parent$427_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.unit.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.unit.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -85712,7 +86746,7 @@ const declaration_type_struct_unit_public_restricted$427_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.struct.unit.public.restricted.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.unit.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -85758,7 +86792,7 @@ const declaration_type_struct_unit_public_restricted$427_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.type.struct.unit.public.restricted.path', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.unit.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -85773,6 +86807,7 @@ const declaration_type_struct_unit_public_restricted$427_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.struct.unit.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -85798,7 +86833,7 @@ const declaration_type_struct_unit_public_restricted$427_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.struct.unit.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.unit.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -85850,7 +86885,7 @@ const declaration_type_type_alias$207_bounds = (value: declaration_type_type_ali
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -85874,7 +86909,7 @@ const declaration_type_type_alias$207_bounds$1 = (value: declaration_type_type_a
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -85900,7 +86935,7 @@ const declaration_type_type_alias$207_name = (value: declaration_type_type_alias
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.type_alias.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
@@ -85923,7 +86958,7 @@ const declaration_type_type_alias$207_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.type_alias.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -86028,7 +87063,7 @@ const declaration_type_type_alias$207_value = (value: declaration_type_type_alia
 			return value;
 		return unseated('declaration.type.type_alias.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.value', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
@@ -86098,7 +87133,8 @@ const declaration_type_type_alias_associated$214_bounds$1 = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.associated.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.associated.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.type_alias.associated.bounds', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -86227,7 +87263,8 @@ const declaration_type_type_alias_associated$214_bounds$item = (
 			return value;
 		return unseated('declaration.type.type_alias.associated.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.associated.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.type_alias.associated.bounds', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -86303,7 +87340,7 @@ const declaration_type_type_alias_associated$214_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.type_alias.associated.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.associated.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.associated.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'AssociatedType.name'));
@@ -86329,7 +87366,7 @@ const declaration_type_type_alias_associated$214_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.type_alias.associated.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.associated.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -86381,7 +87418,7 @@ const declaration_type_type_alias_private$207_bounds = (value: declaration_type_
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.private.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.private.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -86407,7 +87444,7 @@ const declaration_type_type_alias_private$207_bounds$1 = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.private.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.private.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -86433,7 +87470,7 @@ const declaration_type_type_alias_private$207_name = (value: declaration_type_ty
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.type_alias.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
@@ -86459,7 +87496,7 @@ const declaration_type_type_alias_private$207_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.type_alias.private.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -86565,7 +87602,7 @@ const declaration_type_type_alias_private$207_value = (value: declaration_type_t
 			return value;
 		return unseated('declaration.type.type_alias.private.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.private.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.private.value', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
@@ -86628,7 +87665,7 @@ const declaration_type_type_alias_public$207_bounds = (value: declaration_type_t
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -86652,7 +87689,7 @@ const declaration_type_type_alias_public$207_bounds$1 = (value: declaration_type
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -86678,7 +87715,7 @@ const declaration_type_type_alias_public$207_name = (value: declaration_type_typ
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.type_alias.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
@@ -86704,7 +87741,8 @@ const declaration_type_type_alias_public$207_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.type_alias.public.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.type_alias.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -86809,7 +87847,7 @@ const declaration_type_type_alias_public$207_value = (value: declaration_type_ty
 			return value;
 		return unseated('declaration.type.type_alias.public.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.public.value', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
@@ -86877,7 +87915,7 @@ const declaration_type_type_alias_public_internal$207_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -86907,7 +87945,7 @@ const declaration_type_type_alias_public_internal$207_bounds$1 = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -86939,7 +87977,8 @@ const declaration_type_type_alias_public_internal$207_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.type_alias.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.internal.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.type_alias.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
@@ -86965,7 +88004,7 @@ const declaration_type_type_alias_public_internal$207_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.type_alias.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -87076,7 +88115,8 @@ const declaration_type_type_alias_public_internal$207_value = (
 			return value;
 		return unseated('declaration.type.type_alias.public.internal.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.internal.value', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.type_alias.public.internal.value', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
@@ -87144,7 +88184,8 @@ const declaration_type_type_alias_public_parent$207_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.parent.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.type_alias.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -87173,7 +88214,8 @@ const declaration_type_type_alias_public_parent$207_bounds$1 = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.parent.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.type_alias.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -87204,7 +88246,8 @@ const declaration_type_type_alias_public_parent$207_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.type_alias.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.parent.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.type_alias.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
@@ -87230,7 +88273,7 @@ const declaration_type_type_alias_public_parent$207_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.type_alias.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -87341,7 +88384,8 @@ const declaration_type_type_alias_public_parent$207_value = (
 			return value;
 		return unseated('declaration.type.type_alias.public.parent.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.parent.value', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.type_alias.public.parent.value', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
@@ -87409,7 +88453,7 @@ const declaration_type_type_alias_public_restricted$207_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -87439,7 +88483,7 @@ const declaration_type_type_alias_public_restricted$207_bounds$1 = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
@@ -87471,7 +88515,7 @@ const declaration_type_type_alias_public_restricted$207_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.type_alias.public.restricted.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -87517,7 +88561,7 @@ const declaration_type_type_alias_public_restricted$207_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.type.type_alias.public.restricted.path', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -87532,6 +88576,7 @@ const declaration_type_type_alias_public_restricted$207_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.type_alias.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -87557,7 +88602,7 @@ const declaration_type_type_alias_public_restricted$207_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.type_alias.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -87668,7 +88713,7 @@ const declaration_type_type_alias_public_restricted$207_value = (
 			return value;
 		return unseated('declaration.type.type_alias.public.restricted.value', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.restricted.value', value);
 	switch (value.$path) {
 		case 'identifier':
@@ -87732,7 +88777,7 @@ const declaration_type_union$197_bounds = (value: declaration_type_union$Slots['
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -87757,7 +88802,7 @@ const declaration_type_union$197_fields$item = (value: declaration_type_union$Sl
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.union.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -87843,7 +88888,7 @@ const declaration_type_union$197_name = (value: declaration_type_union$197_name$
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.union.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'UnionItem.name'));
@@ -87864,7 +88909,7 @@ const declaration_type_union$197_typeParameters$item = (value: declaration_type_
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.union.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -87915,7 +88960,7 @@ const declaration_type_union_private$197_bounds = (value: declaration_type_union
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.private.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.private.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.private.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -87940,7 +88985,7 @@ const declaration_type_union_private$197_fields$item = (value: declaration_type_
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.union.private.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.private.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.private.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -88026,7 +89071,7 @@ const declaration_type_union_private$197_name = (value: declaration_type_union_p
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.union.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'UnionItem.name'));
@@ -88052,7 +89097,8 @@ const declaration_type_union_private$197_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.union.private.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.private.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.union.private.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -88103,7 +89149,7 @@ const declaration_type_union_public$197_bounds = (value: declaration_type_union_
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.public.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.public.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -88128,7 +89174,7 @@ const declaration_type_union_public$197_fields$item = (value: declaration_type_u
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.union.public.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.public.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -88214,7 +89260,7 @@ const declaration_type_union_public$197_name = (value: declaration_type_union_pu
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.union.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'UnionItem.name'));
@@ -88240,7 +89286,8 @@ const declaration_type_union_public$197_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.union.public.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.typeParameters', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.union.public.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -88296,7 +89343,8 @@ const declaration_type_union_public_internal$197_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.public.internal.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.internal.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.union.public.internal.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -88326,7 +89374,8 @@ const declaration_type_union_public_internal$197_fields$item = (
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.union.public.internal.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.internal.fields', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.union.public.internal.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -88414,7 +89463,7 @@ const declaration_type_union_public_internal$197_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.union.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.internal.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'UnionItem.name'));
@@ -88440,7 +89489,7 @@ const declaration_type_union_public_internal$197_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.union.public.internal.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.union.public.internal.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -88494,7 +89543,7 @@ const declaration_type_union_public_parent$197_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.public.parent.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.parent.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.public.parent.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -88521,7 +89570,7 @@ const declaration_type_union_public_parent$197_fields$item = (
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.union.public.parent.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.parent.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.public.parent.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -88607,7 +89656,7 @@ const declaration_type_union_public_parent$197_name = (value: declaration_type_u
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.union.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.parent.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'UnionItem.name'));
@@ -88633,7 +89682,7 @@ const declaration_type_union_public_parent$197_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.union.public.parent.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.union.public.parent.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -88690,7 +89739,8 @@ const declaration_type_union_public_restricted$197_bounds = (
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.public.restricted.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.restricted.bounds', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.union.public.restricted.bounds', value);
 	switch (value.$path) {
 		case 'predicate':
 		case 'element.predicate':
@@ -88720,7 +89770,8 @@ const declaration_type_union_public_restricted$197_fields$item = (
 		if (seated(value, [202])) return value;
 		return unseated('declaration.type.union.public.restricted.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.restricted.fields', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.union.public.restricted.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
@@ -88811,7 +89862,8 @@ const declaration_type_union_public_restricted$197_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type.union.public.restricted.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.restricted.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.union.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'UnionItem.name'));
@@ -88856,7 +89908,8 @@ const declaration_type_union_public_restricted$197_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.type.union.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.restricted.path', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.union.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -88870,6 +89923,7 @@ const declaration_type_union_public_restricted$197_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.union.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -88895,7 +89949,7 @@ const declaration_type_union_public_restricted$197_typeParameters$item = (
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('declaration.type.union.public.restricted.typeParameters', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.union.public.restricted.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
@@ -88952,7 +90006,7 @@ const declaration_variable$206_name = (value: declaration_variable$Slots['name']
 		if (seated(value, [1])) return value;
 		return unseated('declaration.variable.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.name'));
@@ -89026,7 +90080,7 @@ const declaration_variable$206_type = (value: declaration_variable$Slots['type']
 			return value;
 		return unseated('declaration.variable.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.type'));
@@ -89118,7 +90172,7 @@ const declaration_variable$206_value = (value: declaration_variable$Slots['value
 			return value;
 		return unseated('declaration.variable.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -89455,8 +90509,15 @@ const declaration_variable$222_alternative = (value: declaration_variable$Slots[
 		if (seated(value, [310])) return value;
 		return unseated('declaration.variable.alternative', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.alternative', value);
-	return statement_block$310(value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.alternative', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.variable.alternative', value);
+		case 'statement.block':
+			return statement_block$310(value);
+		default:
+			return unbuilt('declaration.variable.alternative', value);
+	}
 };
 type declaration_variable$222_name$Item =
 	| _I9
@@ -89500,7 +90561,7 @@ const declaration_variable$222_name = (value: declaration_variable$Slots['name']
 			return value;
 		return unseated('declaration.variable.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'LetDeclaration.name'));
@@ -89707,7 +90768,7 @@ const declaration_variable$222_type = (value: declaration_variable$Slots['type']
 			return value;
 		return unseated('declaration.variable.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'LetDeclaration.type'));
@@ -89799,7 +90860,7 @@ const declaration_variable$222_value = (value: declaration_variable$Slots['value
 			return value;
 		return unseated('declaration.variable.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -90138,7 +91199,7 @@ const declaration_variable_private$206_name = (value: declaration_variable_priva
 		if (seated(value, [1])) return value;
 		return unseated('declaration.variable.private.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.private.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.private.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.name'));
@@ -90212,7 +91273,7 @@ const declaration_variable_private$206_type = (value: declaration_variable_priva
 			return value;
 		return unseated('declaration.variable.private.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.private.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.type'));
@@ -90304,7 +91365,7 @@ const declaration_variable_private$206_value = (value: declaration_variable_priv
 			return value;
 		return unseated('declaration.variable.private.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.private.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.private.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -90643,7 +91704,7 @@ const declaration_variable_public$206_name = (value: declaration_variable_public
 		if (seated(value, [1])) return value;
 		return unseated('declaration.variable.public.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.name'));
@@ -90717,7 +91778,7 @@ const declaration_variable_public$206_type = (value: declaration_variable_public
 			return value;
 		return unseated('declaration.variable.public.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.type'));
@@ -90809,7 +91870,7 @@ const declaration_variable_public$206_value = (value: declaration_variable_publi
 			return value;
 		return unseated('declaration.variable.public.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -91148,7 +92209,7 @@ const declaration_variable_public_internal$206_name = (value: declaration_variab
 		if (seated(value, [1])) return value;
 		return unseated('declaration.variable.public.internal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.internal.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.name'));
@@ -91222,7 +92283,7 @@ const declaration_variable_public_internal$206_type = (value: declaration_variab
 			return value;
 		return unseated('declaration.variable.public.internal.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.internal.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.internal.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.type'));
@@ -91314,7 +92375,7 @@ const declaration_variable_public_internal$206_value = (value: declaration_varia
 			return value;
 		return unseated('declaration.variable.public.internal.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.internal.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.internal.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -91653,7 +92714,7 @@ const declaration_variable_public_parent$206_name = (value: declaration_variable
 		if (seated(value, [1])) return value;
 		return unseated('declaration.variable.public.parent.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.parent.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.parent.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.name'));
@@ -91727,7 +92788,7 @@ const declaration_variable_public_parent$206_type = (value: declaration_variable
 			return value;
 		return unseated('declaration.variable.public.parent.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.parent.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.parent.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.type'));
@@ -91819,7 +92880,7 @@ const declaration_variable_public_parent$206_value = (value: declaration_variabl
 			return value;
 		return unseated('declaration.variable.public.parent.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.parent.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.parent.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -92160,7 +93221,7 @@ const declaration_variable_public_restricted$206_name = (
 		if (seated(value, [1])) return value;
 		return unseated('declaration.variable.public.restricted.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.restricted.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.restricted.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.name'));
@@ -92202,7 +93263,7 @@ const declaration_variable_public_restricted$206_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('declaration.variable.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.restricted.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -92216,6 +93277,7 @@ const declaration_variable_public_restricted$206_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.variable.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -92291,7 +93353,7 @@ const declaration_variable_public_restricted$206_type = (
 			return value;
 		return unseated('declaration.variable.public.restricted.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.restricted.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.restricted.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StaticItem.type'));
@@ -92385,7 +93447,8 @@ const declaration_variable_public_restricted$206_value = (
 			return value;
 		return unseated('declaration.variable.public.restricted.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.public.restricted.value', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.variable.public.restricted.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -92722,8 +93785,15 @@ const element_attributed$369_attributes = (value: element_attributed$Slots['attr
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('element.attributed.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.attributed.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('element.attributed.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('element.attributed.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('element.attributed.attributes', value);
+	}
 };
 type element_attributed$369_value$Item =
 	| _I1
@@ -92766,7 +93836,7 @@ const element_attributed$369_value = (value: element_attributed$Slots['value']) 
 			return value;
 		return unseated('element.attributed.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.attributed.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.attributed.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -93157,7 +94227,7 @@ const element_predicate$389_bounded = (value: element_predicate$Slots['bounded']
 			return value;
 		return unseated('element.predicate.bounded', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.predicate.bounded', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.predicate.bounded', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'WherePredicateTypeBound.bounded'));
@@ -93274,7 +94344,7 @@ const element_predicate$389_bounds$item = (value: element_predicate$Slots['bound
 			return value;
 		return unseated('element.predicate.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.predicate.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.predicate.bounds', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -93342,7 +94412,7 @@ const element_predicate$389_typeParameters$item = (value: element_predicate$Slot
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('element.predicate.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.predicate.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.predicate.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -93393,8 +94463,15 @@ const element_predicate_lifetime$388_bounded = (value: element_predicate_lifetim
 		if (seated(value, [237])) return value;
 		return unseated('element.predicate.lifetime.bounded', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.predicate.lifetime.bounded', value);
-	return identifier_lifetime$237(value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.predicate.lifetime.bounded', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('element.predicate.lifetime.bounded', value);
+		case 'identifier.lifetime':
+			return identifier_lifetime$237(value);
+		default:
+			return unbuilt('element.predicate.lifetime.bounded', value);
+	}
 };
 type element_predicate_lifetime$388_bounds$item$Item =
 	| _I32
@@ -93462,7 +94539,7 @@ const element_predicate_lifetime$388_bounds$item = (value: element_predicate_lif
 			return value;
 		return unseated('element.predicate.lifetime.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.predicate.lifetime.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.predicate.lifetime.bounds', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -93558,7 +94635,7 @@ const element_struct_base$283_value = (value: element_struct_base$Slots['value']
 			return value;
 		return unseated('element.struct.base.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.struct.base.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.struct.base.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -93895,8 +94972,15 @@ const element_struct_field$281_attributes = (value: element_struct_field$Slots['
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('element.struct.field.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.struct.field.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('element.struct.field.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('element.struct.field.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('element.struct.field.attributes', value);
+	}
 };
 type element_struct_field$281_name$Item = _I39;
 const element_struct_field$281_name = (value: element_struct_field$281_name$Item) => {
@@ -93912,7 +94996,7 @@ const element_struct_field$281_name = (value: element_struct_field$281_name$Item
 		if (seated(value, [1])) return value;
 		return unseated('element.struct.field.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.struct.field.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.struct.field.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ShorthandFieldInitializer.name'));
@@ -93944,8 +95028,15 @@ const element_struct_field$282_attributes = (value: element_struct_field$Slots['
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('element.struct.field.attributes', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.struct.field.attributes', value);
-	return b.attributeItem(attribute$192(value));
+	if (value === null || typeof value !== 'object') return unbuilt('element.struct.field.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('element.struct.field.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$192(value));
+		default:
+			return unbuilt('element.struct.field.attributes', value);
+	}
 };
 type element_struct_field$282_name$Item = _I39;
 const element_struct_field$282_name = (value: element_struct_field$282_name$Item) => {
@@ -93964,7 +95055,7 @@ const element_struct_field$282_name = (value: element_struct_field$282_name$Item
 		if (seated(value, [1, 141, 142, 143, 144, 328])) return value;
 		return unseated('element.struct.field.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.struct.field.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.struct.field.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldInitializer.name'));
@@ -94025,7 +95116,7 @@ const element_struct_field$282_value = (value: element_struct_field$Slots['value
 			return value;
 		return unseated('element.struct.field.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.struct.field.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.struct.field.value', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -94424,7 +95515,7 @@ const element_type_argument$433_argument = (value: element_type_argument$Slots['
 			return value;
 		return unseated('element.type_argument.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.type_argument.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.type_argument.argument', value);
 	switch (value.$path) {
 		case 'type_binding':
 		case 'element.type_binding':
@@ -94623,7 +95714,7 @@ const element_type_argument$433_bounds = (value: element_type_argument$Slots['bo
 			return value;
 		return unseated('element.type_argument.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.type_argument.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.type_argument.bounds', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -94692,7 +95783,7 @@ const element_type_binding$248_associatedType = (value: element_type_binding$248
 		if (seated(value, [1])) return value;
 		return unseated('element.type_binding.associatedType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.type_binding.associatedType', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.type_binding.associatedType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeBinding.associatedType'));
@@ -94766,7 +95857,7 @@ const element_type_binding$248_type = (value: element_type_binding$Slots['type']
 			return value;
 		return unseated('element.type_binding.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.type_binding.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.type_binding.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeBinding.type'));
@@ -94829,8 +95920,15 @@ const element_type_binding$248_typeArguments$item = (value: element_type_binding
 		if (seated(value, [433])) return value;
 		return unseated('element.type_binding.typeArguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('element.type_binding.typeArguments', value);
-	return element_type_argument$433(value);
+	if (value === null || typeof value !== 'object') return unbuilt('element.type_binding.typeArguments', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('element.type_binding.typeArguments', value);
+		case 'element.type_argument':
+			return element_type_argument$433(value);
+		default:
+			return unbuilt('element.type_binding.typeArguments', value);
+	}
 };
 type expression_assignment$268_left$Item =
 	| _I1
@@ -94873,7 +95971,7 @@ const expression_assignment$268_left = (value: expression_assignment$Slots['left
 			return value;
 		return unseated('expression.assignment.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -95239,7 +96337,7 @@ const expression_assignment$268_right = (value: expression_assignment$Slots['rig
 			return value;
 		return unseated('expression.assignment.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -95605,7 +96703,7 @@ const expression_assignment_compound_add$269_left = (value: expression_assignmen
 			return value;
 		return unseated('expression.assignment.compound.add.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.add.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.add.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -95971,7 +97069,7 @@ const expression_assignment_compound_add$269_right = (value: expression_assignme
 			return value;
 		return unseated('expression.assignment.compound.add.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.add.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.add.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -96339,7 +97437,8 @@ const expression_assignment_compound_bitwise_and$269_left = (
 			return value;
 		return unseated('expression.assignment.compound.bitwise_and.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_and.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_and.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -96707,7 +97806,8 @@ const expression_assignment_compound_bitwise_and$269_right = (
 			return value;
 		return unseated('expression.assignment.compound.bitwise_and.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -97075,7 +98175,8 @@ const expression_assignment_compound_bitwise_or$269_left = (
 			return value;
 		return unseated('expression.assignment.compound.bitwise_or.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_or.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_or.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -97443,7 +98544,8 @@ const expression_assignment_compound_bitwise_or$269_right = (
 			return value;
 		return unseated('expression.assignment.compound.bitwise_or.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -97811,7 +98913,8 @@ const expression_assignment_compound_bitwise_xor$269_left = (
 			return value;
 		return unseated('expression.assignment.compound.bitwise_xor.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -98179,7 +99282,8 @@ const expression_assignment_compound_bitwise_xor$269_right = (
 			return value;
 		return unseated('expression.assignment.compound.bitwise_xor.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -98545,7 +99649,7 @@ const expression_assignment_compound_divide$269_left = (value: expression_assign
 			return value;
 		return unseated('expression.assignment.compound.divide.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.divide.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.divide.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -98913,7 +100017,7 @@ const expression_assignment_compound_divide$269_right = (
 			return value;
 		return unseated('expression.assignment.compound.divide.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.divide.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.divide.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -99279,7 +100383,7 @@ const expression_assignment_compound_modulo$269_left = (value: expression_assign
 			return value;
 		return unseated('expression.assignment.compound.modulo.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.modulo.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.modulo.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -99647,7 +100751,7 @@ const expression_assignment_compound_modulo$269_right = (
 			return value;
 		return unseated('expression.assignment.compound.modulo.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.modulo.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.modulo.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -100015,7 +101119,8 @@ const expression_assignment_compound_multiply$269_left = (
 			return value;
 		return unseated('expression.assignment.compound.multiply.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.multiply.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.multiply.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -100383,7 +101488,8 @@ const expression_assignment_compound_multiply$269_right = (
 			return value;
 		return unseated('expression.assignment.compound.multiply.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.multiply.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.multiply.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -100751,7 +101857,8 @@ const expression_assignment_compound_shift_left$269_left = (
 			return value;
 		return unseated('expression.assignment.compound.shift_left.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.shift_left.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.shift_left.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -101119,7 +102226,8 @@ const expression_assignment_compound_shift_left$269_right = (
 			return value;
 		return unseated('expression.assignment.compound.shift_left.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.shift_left.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.shift_left.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -101487,7 +102595,8 @@ const expression_assignment_compound_shift_right$269_left = (
 			return value;
 		return unseated('expression.assignment.compound.shift_right.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.shift_right.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.shift_right.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -101855,7 +102964,8 @@ const expression_assignment_compound_shift_right$269_right = (
 			return value;
 		return unseated('expression.assignment.compound.shift_right.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.shift_right.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.shift_right.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -102223,7 +103333,8 @@ const expression_assignment_compound_subtract$269_left = (
 			return value;
 		return unseated('expression.assignment.compound.subtract.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.subtract.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.subtract.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -102591,7 +103702,8 @@ const expression_assignment_compound_subtract$269_right = (
 			return value;
 		return unseated('expression.assignment.compound.subtract.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.subtract.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.subtract.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -102957,7 +104069,7 @@ const expression_await$304_expression = (value: expression_await$Slots['expressi
 			return value;
 		return unseated('expression.await.expression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.await.expression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.await.expression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -103323,7 +104435,7 @@ const expression_binary_arithmetic_add$267_left = (value: expression_binary_arit
 			return value;
 		return unseated('expression.binary.arithmetic.add.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.add.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.add.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -103689,7 +104801,7 @@ const expression_binary_arithmetic_add$267_right = (value: expression_binary_ari
 			return value;
 		return unseated('expression.binary.arithmetic.add.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.add.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.add.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -104055,7 +105167,7 @@ const expression_binary_arithmetic_divide$267_left = (value: expression_binary_a
 			return value;
 		return unseated('expression.binary.arithmetic.divide.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.divide.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.divide.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -104421,7 +105533,7 @@ const expression_binary_arithmetic_divide$267_right = (value: expression_binary_
 			return value;
 		return unseated('expression.binary.arithmetic.divide.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.divide.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.divide.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -104787,7 +105899,7 @@ const expression_binary_arithmetic_modulo$267_left = (value: expression_binary_a
 			return value;
 		return unseated('expression.binary.arithmetic.modulo.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.modulo.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.modulo.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -105153,7 +106265,7 @@ const expression_binary_arithmetic_modulo$267_right = (value: expression_binary_
 			return value;
 		return unseated('expression.binary.arithmetic.modulo.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.modulo.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.modulo.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -105519,7 +106631,7 @@ const expression_binary_arithmetic_multiply$267_left = (value: expression_binary
 			return value;
 		return unseated('expression.binary.arithmetic.multiply.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.multiply.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.multiply.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -105887,7 +106999,7 @@ const expression_binary_arithmetic_multiply$267_right = (
 			return value;
 		return unseated('expression.binary.arithmetic.multiply.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.multiply.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.multiply.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -106253,7 +107365,7 @@ const expression_binary_arithmetic_subtract$267_left = (value: expression_binary
 			return value;
 		return unseated('expression.binary.arithmetic.subtract.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.subtract.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.subtract.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -106621,7 +107733,7 @@ const expression_binary_arithmetic_subtract$267_right = (
 			return value;
 		return unseated('expression.binary.arithmetic.subtract.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.subtract.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.subtract.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -106987,7 +108099,7 @@ const expression_binary_bitwise_and$267_left = (value: expression_binary_bitwise
 			return value;
 		return unseated('expression.binary.bitwise.and.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.and.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.and.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -107353,7 +108465,7 @@ const expression_binary_bitwise_and$267_right = (value: expression_binary_bitwis
 			return value;
 		return unseated('expression.binary.bitwise.and.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.and.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.and.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -107719,7 +108831,7 @@ const expression_binary_bitwise_or$267_left = (value: expression_binary_bitwise_
 			return value;
 		return unseated('expression.binary.bitwise.or.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.or.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.or.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -108085,7 +109197,7 @@ const expression_binary_bitwise_or$267_right = (value: expression_binary_bitwise
 			return value;
 		return unseated('expression.binary.bitwise.or.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.or.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.or.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -108451,7 +109563,7 @@ const expression_binary_bitwise_xor$267_left = (value: expression_binary_bitwise
 			return value;
 		return unseated('expression.binary.bitwise.xor.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.xor.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.xor.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -108817,7 +109929,7 @@ const expression_binary_bitwise_xor$267_right = (value: expression_binary_bitwis
 			return value;
 		return unseated('expression.binary.bitwise.xor.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.xor.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.xor.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -109183,7 +110295,7 @@ const expression_binary_comparison_equal$267_left = (value: expression_binary_co
 			return value;
 		return unseated('expression.binary.comparison.equal.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.equal.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.equal.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -109549,7 +110661,7 @@ const expression_binary_comparison_equal$267_right = (value: expression_binary_c
 			return value;
 		return unseated('expression.binary.comparison.equal.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.equal.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.equal.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -109915,7 +111027,7 @@ const expression_binary_comparison_greater$267_left = (value: expression_binary_
 			return value;
 		return unseated('expression.binary.comparison.greater.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.greater.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.greater.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -110281,7 +111393,7 @@ const expression_binary_comparison_greater$267_right = (value: expression_binary
 			return value;
 		return unseated('expression.binary.comparison.greater.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.greater.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.greater.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -110649,7 +111761,8 @@ const expression_binary_comparison_greater_equal$267_left = (
 			return value;
 		return unseated('expression.binary.comparison.greater_equal.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.greater_equal.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.comparison.greater_equal.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -111017,7 +112130,8 @@ const expression_binary_comparison_greater_equal$267_right = (
 			return value;
 		return unseated('expression.binary.comparison.greater_equal.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.greater_equal.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.comparison.greater_equal.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -111383,7 +112497,7 @@ const expression_binary_comparison_less$267_left = (value: expression_binary_com
 			return value;
 		return unseated('expression.binary.comparison.less.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.less.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.less.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -111749,7 +112863,7 @@ const expression_binary_comparison_less$267_right = (value: expression_binary_co
 			return value;
 		return unseated('expression.binary.comparison.less.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.less.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.less.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -112117,7 +113231,8 @@ const expression_binary_comparison_less_equal$267_left = (
 			return value;
 		return unseated('expression.binary.comparison.less_equal.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.less_equal.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.comparison.less_equal.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -112485,7 +113600,8 @@ const expression_binary_comparison_less_equal$267_right = (
 			return value;
 		return unseated('expression.binary.comparison.less_equal.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.less_equal.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.comparison.less_equal.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -112853,7 +113969,7 @@ const expression_binary_comparison_not_equal$267_left = (
 			return value;
 		return unseated('expression.binary.comparison.not_equal.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.not_equal.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.not_equal.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -113221,7 +114337,8 @@ const expression_binary_comparison_not_equal$267_right = (
 			return value;
 		return unseated('expression.binary.comparison.not_equal.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.not_equal.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.comparison.not_equal.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -113587,7 +114704,7 @@ const expression_binary_logical_and$267_left = (value: expression_binary_logical
 			return value;
 		return unseated('expression.binary.logical.and.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.logical.and.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.logical.and.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -113953,7 +115070,7 @@ const expression_binary_logical_and$267_right = (value: expression_binary_logica
 			return value;
 		return unseated('expression.binary.logical.and.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.logical.and.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.logical.and.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -114319,7 +115436,7 @@ const expression_binary_logical_or$267_left = (value: expression_binary_logical_
 			return value;
 		return unseated('expression.binary.logical.or.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.logical.or.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.logical.or.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -114685,7 +115802,7 @@ const expression_binary_logical_or$267_right = (value: expression_binary_logical
 			return value;
 		return unseated('expression.binary.logical.or.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.logical.or.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.logical.or.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -115051,7 +116168,7 @@ const expression_binary_shift_left$267_count = (value: expression_binary_shift_l
 			return value;
 		return unseated('expression.binary.shift.left.count', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.shift.left.count', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.shift.left.count', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -115417,7 +116534,7 @@ const expression_binary_shift_left$267_operand = (value: expression_binary_shift
 			return value;
 		return unseated('expression.binary.shift.left.operand', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.shift.left.operand', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.shift.left.operand', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -115783,7 +116900,7 @@ const expression_binary_shift_right$267_count = (value: expression_binary_shift_
 			return value;
 		return unseated('expression.binary.shift.right.count', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.shift.right.count', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.shift.right.count', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -116149,7 +117266,7 @@ const expression_binary_shift_right$267_operand = (value: expression_binary_shif
 			return value;
 		return unseated('expression.binary.shift.right.operand', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.shift.right.operand', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.shift.right.operand', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -116528,7 +117645,7 @@ const expression_call$273_arguments = (value: expression_call$Slots['arguments']
 			return b.arguments(b.argumentsElements(value));
 		return unseated('expression.call.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.arguments', value);
 	switch (value.$path) {
 		case 'argument':
 			return b.arguments(b.argumentsElements(argument$431(value)));
@@ -116902,7 +118019,7 @@ const expression_call$273_arguments$item = (value: expression_call$Slots['argume
 			return value;
 		return unseated('expression.call.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.arguments', value);
 	switch (value.$path) {
 		case 'argument':
 			return argument$431(value);
@@ -117270,7 +118387,7 @@ const expression_call$273_callee = (value: expression_call$Slots['callee']) => {
 			return value;
 		return unseated('expression.call.callee', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.callee', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.callee', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -117595,7 +118712,7 @@ const expression_call$273_callee$1 = (value: expression_call$Slots['callee']) =>
 		if (seated(value, [1])) return value;
 		return unseated('expression.call.callee', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.callee', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.callee', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -117843,8 +118960,15 @@ const expression_call$273_typeArguments$item = (value: expression_call$Slots['ty
 		if (seated(value, [433])) return value;
 		return unseated('expression.call.typeArguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.typeArguments', value);
-	return element_type_argument$433(value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.typeArguments', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.typeArguments', value);
+		case 'element.type_argument':
+			return element_type_argument$433(value);
+		default:
+			return unbuilt('expression.call.typeArguments', value);
+	}
 };
 type expression_call_macro$256_arguments$Item = _I3;
 const expression_call_macro$256_arguments = (value: expression_call_macro$256_arguments$Item) => {
@@ -117858,7 +118982,7 @@ const expression_call_macro$256_arguments = (value: expression_call_macro$256_ar
 		if (seated(value, [257, 414, 415, 416])) return value;
 		return unseated('expression.call.macro.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.macro.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.macro.arguments', value);
 	switch (value.$path) {
 		case 'brace':
 		case 'macro.group.brace':
@@ -117889,11 +119013,12 @@ const expression_call_macro$256_callee = (value: expression_call_macro$Slots['ca
 		if (seated(value, [1, 260])) return value;
 		return unseated('expression.call.macro.callee', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.macro.callee', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.macro.callee', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroInvocation.callee'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.macro.callee', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -117955,7 +119080,7 @@ const expression_call_member$273_arguments = (value: expression_call_member$Slot
 			return b.arguments(b.argumentsElements(value));
 		return unseated('expression.call.member.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.member.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.arguments', value);
 	switch (value.$path) {
 		case 'argument':
 			return b.arguments(b.argumentsElements(argument$431(value)));
@@ -118329,7 +119454,7 @@ const expression_call_member$273_arguments$item = (value: expression_call_member
 			return value;
 		return unseated('expression.call.member.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.member.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.arguments', value);
 	switch (value.$path) {
 		case 'argument':
 			return argument$431(value);
@@ -118668,8 +119793,15 @@ const expression_call_member$273_callee = (value: expression_call_member$Slots['
 		if (seated(value, [305])) return value;
 		return unseated('expression.call.member.callee', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.member.callee', value);
-	return expression_member$305(value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.callee', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.member.callee', value);
+		case 'expression.member':
+			return expression_member$305(value);
+		default:
+			return unbuilt('expression.call.member.callee', value);
+	}
 };
 type expression_call_member$273_callee$1$Item = _I45;
 const expression_call_member$273_callee$1 = (value: expression_call_member$Slots['callee']) => {
@@ -118683,8 +119815,15 @@ const expression_call_member$273_callee$1 = (value: expression_call_member$Slots
 		if (seated(value, [305])) return value;
 		return unseated('expression.call.member.callee', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.member.callee', value);
-	return expression_member$305(value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.callee', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.member.callee', value);
+		case 'expression.member':
+			return expression_member$305(value);
+		default:
+			return unbuilt('expression.call.member.callee', value);
+	}
 };
 type expression_call_member$273_typeArguments$item$Item = _I41;
 const expression_call_member$273_typeArguments$item = (value: expression_call_member$Slots['typeArguments']) => {
@@ -118698,8 +119837,15 @@ const expression_call_member$273_typeArguments$item = (value: expression_call_me
 		if (seated(value, [433])) return value;
 		return unseated('expression.call.member.typeArguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.member.typeArguments', value);
-	return element_type_argument$433(value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.typeArguments', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.member.typeArguments', value);
+		case 'element.type_argument':
+			return element_type_argument$433(value);
+		default:
+			return unbuilt('expression.call.member.typeArguments', value);
+	}
 };
 type expression_call_qualified$273_arguments$item$Item =
 	| _I42
@@ -118743,7 +119889,7 @@ const expression_call_qualified$273_arguments$item = (value: expression_call_qua
 			return value;
 		return unseated('expression.call.qualified.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.qualified.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.qualified.arguments', value);
 	switch (value.$path) {
 		case 'argument':
 			return argument$431(value);
@@ -119084,8 +120230,15 @@ const expression_call_qualified$273_callee = (value: expression_call_qualified$S
 		if (seated(value, [260])) return value;
 		return unseated('expression.call.qualified.callee', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.qualified.callee', value);
-	return identifier_qualified$260(value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.qualified.callee', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.qualified.callee', value);
+		case 'identifier.qualified':
+			return identifier_qualified$260(value);
+		default:
+			return unbuilt('expression.call.qualified.callee', value);
+	}
 };
 type expression_call_qualified$273_callee$1$Item =
 	| ArmInput<PathInput<RustMap, 'identifier.qualified', never, 'scoped_identifier'>, identifier_qualified$260$Slots>
@@ -119101,8 +120254,15 @@ const expression_call_qualified$273_callee$1 = (value: expression_call_qualified
 		if (seated(value, [260])) return value;
 		return unseated('expression.call.qualified.callee', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.qualified.callee', value);
-	return identifier_qualified$260(value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.qualified.callee', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.qualified.callee', value);
+		case 'identifier.qualified':
+			return identifier_qualified$260(value);
+		default:
+			return unbuilt('expression.call.qualified.callee', value);
+	}
 };
 type expression_call_qualified$273_typeArguments$item$Item = _I41;
 const expression_call_qualified$273_typeArguments$item = (value: expression_call_qualified$Slots['typeArguments']) => {
@@ -119116,8 +120276,15 @@ const expression_call_qualified$273_typeArguments$item = (value: expression_call
 		if (seated(value, [433])) return value;
 		return unseated('expression.call.qualified.typeArguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.qualified.typeArguments', value);
-	return element_type_argument$433(value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.qualified.typeArguments', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.qualified.typeArguments', value);
+		case 'element.type_argument':
+			return element_type_argument$433(value);
+		default:
+			return unbuilt('expression.call.qualified.typeArguments', value);
+	}
 };
 type expression_cast_conversion$270_expression$Item =
 	| _I1
@@ -119160,7 +120327,7 @@ const expression_cast_conversion$270_expression = (value: expression_cast_conver
 			return value;
 		return unseated('expression.cast.conversion.expression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.cast.conversion.expression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.cast.conversion.expression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -119551,7 +120718,7 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$S
 			return value;
 		return unseated('expression.cast.conversion.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.cast.conversion.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.cast.conversion.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeCastExpression.type'));
@@ -119643,7 +120810,7 @@ const expression_collection_list$445_elements$item = (value: expression_collecti
 			return value;
 		return unseated('expression.collection.list.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.collection.list.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.collection.list.elements', value);
 	switch (value.$path) {
 		case 'attributed':
 		case 'element.attributed':
@@ -120012,7 +121179,7 @@ const expression_collection_list_repeat$444_element = (value: expression_collect
 			return value;
 		return unseated('expression.collection.list.repeat.element', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.collection.list.repeat.element', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.collection.list.repeat.element', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -120378,7 +121545,7 @@ const expression_collection_list_repeat$444_length = (value: expression_collecti
 			return value;
 		return unseated('expression.collection.list.repeat.length', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.collection.list.repeat.length', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.collection.list.repeat.length', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -120715,7 +121882,7 @@ const expression_collection_struct$279_fields$item = (value: expression_collecti
 		if (seated(value, [281, 282, 283])) return value;
 		return unseated('expression.collection.struct.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.collection.struct.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.collection.struct.fields', value);
 	switch (value.$path) {
 		case 'base':
 		case 'element.struct.base':
@@ -120744,7 +121911,7 @@ const expression_collection_struct$279_type = (value: expression_collection_stru
 		if (seated(value, [1, 244, 261])) return value;
 		return unseated('expression.collection.struct.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.collection.struct.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.collection.struct.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructExpression.type'));
@@ -120799,7 +121966,7 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 			return value;
 		return unseated('expression.collection.tuple.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.collection.tuple.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.collection.tuple.elements', value);
 	switch (value.$path) {
 		case 'attributed':
 		case 'element.attributed':
@@ -121143,7 +122310,7 @@ const expression_instantiation$242_function = (value: expression_instantiation$S
 		if (seated(value, [1, 260, 305])) return value;
 		return unseated('expression.instantiation.function', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.instantiation.function', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.function', value);
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -121169,8 +122336,15 @@ const expression_instantiation$242_typeArguments$item = (value: expression_insta
 		if (seated(value, [433])) return value;
 		return unseated('expression.instantiation.typeArguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.instantiation.typeArguments', value);
-	return element_type_argument$433(value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.typeArguments', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.instantiation.typeArguments', value);
+		case 'element.type_argument':
+			return element_type_argument$433(value);
+		default:
+			return unbuilt('expression.instantiation.typeArguments', value);
+	}
 };
 type expression_lambda$375_parameters$Item = _I50;
 const expression_lambda$375_parameters = (value: expression_lambda$Slots['parameters']) => {
@@ -121186,14 +122360,23 @@ const expression_lambda$375_parameters = (value: expression_lambda$Slots['parame
 		if (seated(value, [232, 486])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
-	if (spelledValueIs(value.name, 'self', false))
-		throw new Error('portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot');
-	if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
-		return b.closureParameters(declaration_parameter$486(value));
-	{
-		if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
-		return b.closureParameters(declaration_parameter$232(value));
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value);
+		case 'declaration.parameter':
+			if (spelledValueIs(value.name, 'self', false))
+				throw new Error(
+					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
+				);
+			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+				return b.closureParameters(declaration_parameter$486(value));
+			{
+				if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
+				return b.closureParameters(declaration_parameter$232(value));
+			}
+		default:
+			return unbuilt('expression.lambda.parameters', value);
 	}
 };
 type expression_lambda$375_parameters$item$Item = _I50;
@@ -121209,14 +122392,23 @@ const expression_lambda$375_parameters$item = (value: expression_lambda$Slots['p
 		if (seated(value, [232, 486])) return value;
 		return unseated('expression.lambda.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
-	if (spelledValueIs(value.name, 'self', false))
-		throw new Error('portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot');
-	if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
-		return declaration_parameter$486(value);
-	{
-		if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
-		return declaration_parameter$232(value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value);
+		case 'declaration.parameter':
+			if (spelledValueIs(value.name, 'self', false))
+				throw new Error(
+					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
+				);
+			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+				return declaration_parameter$486(value);
+			{
+				if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
+				return declaration_parameter$232(value);
+			}
+		default:
+			return unbuilt('expression.lambda.parameters', value);
 	}
 };
 type expression_lambda$375_returnType$Item =
@@ -121285,7 +122477,7 @@ const expression_lambda$375_returnType = (value: expression_lambda$Slots['return
 			return value;
 		return unseated('expression.lambda.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.returnType', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ClosureExpressionBlock.returnType'));
@@ -121402,7 +122594,7 @@ const expression_lambda$375_statements = (value: expression_lambda$Slots['statem
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('expression.lambda.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -122094,7 +123286,7 @@ const expression_lambda$375_trailingExpression = (value: expression_lambda$Slots
 			return value;
 		return unseated('expression.lambda.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -122464,7 +123656,7 @@ const expression_lambda$376_body = (value: expression_lambda$Slots['body']) => {
 			return value;
 		return unseated('expression.lambda.body', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.body', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.body', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -122802,14 +123994,23 @@ const expression_lambda$376_parameters = (value: expression_lambda$Slots['parame
 		if (seated(value, [232, 486])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
-	if (spelledValueIs(value.name, 'self', false))
-		throw new Error('portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot');
-	if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
-		return b.closureParameters(declaration_parameter$486(value));
-	{
-		if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
-		return b.closureParameters(declaration_parameter$232(value));
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value);
+		case 'declaration.parameter':
+			if (spelledValueIs(value.name, 'self', false))
+				throw new Error(
+					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
+				);
+			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+				return b.closureParameters(declaration_parameter$486(value));
+			{
+				if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
+				return b.closureParameters(declaration_parameter$232(value));
+			}
+		default:
+			return unbuilt('expression.lambda.parameters', value);
 	}
 };
 type expression_lambda$376_parameters$item$Item = _I50;
@@ -122825,14 +124026,23 @@ const expression_lambda$376_parameters$item = (value: expression_lambda$Slots['p
 		if (seated(value, [232, 486])) return value;
 		return unseated('expression.lambda.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
-	if (spelledValueIs(value.name, 'self', false))
-		throw new Error('portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot');
-	if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
-		return declaration_parameter$486(value);
-	{
-		if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
-		return declaration_parameter$232(value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value);
+		case 'declaration.parameter':
+			if (spelledValueIs(value.name, 'self', false))
+				throw new Error(
+					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
+				);
+			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+				return declaration_parameter$486(value);
+			{
+				if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
+				return declaration_parameter$232(value);
+			}
+		default:
+			return unbuilt('expression.lambda.parameters', value);
 	}
 };
 type expression_lambda$376_statements$Item =
@@ -122901,7 +124111,7 @@ const expression_lambda$376_statements = (value: expression_lambda$Slots['statem
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('expression.lambda.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -123593,7 +124803,7 @@ const expression_lambda$376_trailingExpression = (value: expression_lambda$Slots
 			return value;
 		return unseated('expression.lambda.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -123959,7 +125169,7 @@ const expression_member$305_object = (value: expression_member$Slots['object']) 
 			return value;
 		return unseated('expression.member.object', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.member.object', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.member.object', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -124301,7 +125511,7 @@ const expression_member$305_property = (value: expression_member$305_property$It
 		if (seated(value, [1, 141, 142, 143, 144, 328])) return value;
 		return unseated('expression.member.property', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.member.property', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.member.property', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldExpression.property'));
@@ -124362,7 +125572,7 @@ const expression_parenthesized$276_expression = (value: expression_parenthesized
 			return value;
 		return unseated('expression.parenthesized.expression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.parenthesized.expression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.parenthesized.expression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -124728,7 +125938,7 @@ const expression_propagate$265_argument = (value: expression_propagate$Slots['ar
 			return value;
 		return unseated('expression.propagate.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.propagate.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.propagate.argument', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -125092,7 +126302,7 @@ const expression_range$396_start = (value: expression_range$Slots['start']) => {
 			return value;
 		return unseated('expression.range.start', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.range.start', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.range.start', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -125456,7 +126666,7 @@ const expression_range$397_end = (value: expression_range$Slots['end']) => {
 			return value;
 		return unseated('expression.range.end', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.range.end', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.range.end', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -125822,7 +127032,7 @@ const expression_range_exclusive$395_end = (value: expression_range_exclusive$Sl
 			return value;
 		return unseated('expression.range.exclusive.end', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.range.exclusive.end', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.range.exclusive.end', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -126188,7 +127398,7 @@ const expression_range_exclusive$395_start = (value: expression_range_exclusive$
 			return value;
 		return unseated('expression.range.exclusive.start', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.range.exclusive.start', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.range.exclusive.start', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -126554,7 +127764,7 @@ const expression_range_exclusive$396_start = (value: expression_range_exclusive$
 			return value;
 		return unseated('expression.range.exclusive.start', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.range.exclusive.start', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.range.exclusive.start', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -126920,7 +128130,7 @@ const expression_range_exclusive$397_end = (value: expression_range_exclusive$Sl
 			return value;
 		return unseated('expression.range.exclusive.end', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.range.exclusive.end', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.range.exclusive.end', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -127286,7 +128496,7 @@ const expression_range_inclusive$395_end = (value: expression_range_inclusive$Sl
 			return value;
 		return unseated('expression.range.inclusive.end', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.range.inclusive.end', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.range.inclusive.end', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -127652,7 +128862,7 @@ const expression_range_inclusive$395_start = (value: expression_range_inclusive$
 			return value;
 		return unseated('expression.range.inclusive.start', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.range.inclusive.start', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.range.inclusive.start', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -128018,7 +129228,7 @@ const expression_range_inclusive_legacy$395_end = (value: expression_range_inclu
 			return value;
 		return unseated('expression.range.inclusive.legacy.end', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.range.inclusive.legacy.end', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.range.inclusive.legacy.end', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -128384,7 +129594,7 @@ const expression_range_inclusive_legacy$395_start = (value: expression_range_inc
 			return value;
 		return unseated('expression.range.inclusive.legacy.start', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.range.inclusive.legacy.start', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.range.inclusive.legacy.start', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -128750,7 +129960,7 @@ const expression_reference$377_argument = (value: expression_reference$Slots['ar
 			return value;
 		return unseated('expression.reference.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.reference.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.reference.argument', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -129116,7 +130326,7 @@ const expression_reference$378_argument = (value: expression_reference$Slots['ar
 			return value;
 		return unseated('expression.reference.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.reference.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.reference.argument', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -129482,7 +130692,7 @@ const expression_reference$379_argument = (value: expression_reference$Slots['ar
 			return value;
 		return unseated('expression.reference.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.reference.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.reference.argument', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -129848,7 +131058,7 @@ const expression_reference$380_argument = (value: expression_reference$Slots['ar
 			return value;
 		return unseated('expression.reference.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.reference.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.reference.argument', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -130214,7 +131424,7 @@ const expression_subscript$303_index = (value: expression_subscript$Slots['index
 			return value;
 		return unseated('expression.subscript.index', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.subscript.index', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.subscript.index', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -130580,7 +131790,7 @@ const expression_subscript$303_object = (value: expression_subscript$Slots['obje
 			return value;
 		return unseated('expression.subscript.object', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.subscript.object', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.subscript.object', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -130946,7 +132156,7 @@ const expression_unary_deref$264_argument = (value: expression_unary_deref$Slots
 			return value;
 		return unseated('expression.unary.deref.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.unary.deref.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.unary.deref.argument', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -131312,7 +132522,7 @@ const expression_unary_negation$264_argument = (value: expression_unary_negation
 			return value;
 		return unseated('expression.unary.negation.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.unary.negation.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.unary.negation.argument', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -131678,7 +132888,7 @@ const expression_unary_not$264_argument = (value: expression_unary_not$Slots['ar
 			return value;
 		return unseated('expression.unary.not.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.unary.not.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.unary.not.argument', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -132044,7 +133254,7 @@ const expression_yield$272_expression = (value: expression_yield$Slots['expressi
 			return value;
 		return unseated('expression.yield.expression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.yield.expression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.yield.expression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -132380,7 +133590,7 @@ const file$176_shebang = (value: file$176_shebang$Item) => {
 	if (isNode(value)) {
 		return unseated('file.shebang', value);
 	}
-	if (value === null || value === undefined) return unbuilt('file.shebang', value);
+	if (value === null || typeof value !== 'object') return unbuilt('file.shebang', value);
 	throw new Error('file.shebang takes no structure');
 };
 type file$176_statements$Item = _I22 | RustMap['narrowings']['file']['statements']['identifier.qualified'];
@@ -132447,7 +133657,7 @@ const file$176_statements = (value: file$Slots['statements']) => {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('file.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('file.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('file.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -133112,7 +134322,7 @@ const identifier_label$300_name = (value: identifier_label$300_name$Item) => {
 		if (seated(value, [1])) return value;
 		return unseated('identifier.label.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('identifier.label.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('identifier.label.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Label.name'));
@@ -133134,7 +134344,7 @@ const identifier_lifetime$237_name = (value: identifier_lifetime$237_name$Item) 
 		if (seated(value, [1])) return value;
 		return unseated('identifier.lifetime.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('identifier.lifetime.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('identifier.lifetime.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords4, 'Lifetime.name'));
@@ -133164,7 +134374,7 @@ const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item
 		if (seated(value, [1, 129])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('identifier.qualified.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -133207,7 +134417,7 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$
 		if (seated(value, [1, 129, 130, 236, 244, 260, 493])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
-	if (value === null || value === undefined) return unbuilt('identifier.qualified.qualifier', value);
+	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -133245,7 +134455,7 @@ const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item
 		if (seated(value, [1])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('identifier.qualified.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.name'));
@@ -133285,7 +134495,7 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$
 		if (seated(value, [1, 129, 130, 236, 244, 260, 493])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
-	if (value === null || value === undefined) return unbuilt('identifier.qualified.qualifier', value);
+	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -133325,7 +134535,7 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 		if (seated(value, [1])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('identifier.qualified.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ScopedTypeIdentifier.name'));
@@ -133365,7 +134575,7 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slot
 		if (seated(value, [1, 129, 130, 236, 243, 244, 260, 493])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
-	if (value === null || value === undefined) return unbuilt('identifier.qualified.qualifier', value);
+	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -133404,7 +134614,7 @@ const literal_character$145_content = (value: literal_character$145_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$147_content$Item = _I55;
@@ -133419,7 +134629,7 @@ const literal_character$147_content = (value: literal_character$147_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$148_content$Item = _I55;
@@ -133434,7 +134644,7 @@ const literal_character$148_content = (value: literal_character$148_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$149_content$Item = _I55;
@@ -133449,7 +134659,7 @@ const literal_character$149_content = (value: literal_character$149_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$150_content$Item = _I55;
@@ -133464,7 +134674,7 @@ const literal_character$150_content = (value: literal_character$150_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_number_float$162_suffix$Item = string;
@@ -133478,7 +134688,7 @@ const literal_number_float$162_suffix = (value: literal_number_float$162_suffix$
 	if (isNode(value)) {
 		return unseated('literal.number.float.suffix', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.number.float.suffix', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.number.float.suffix', value);
 	throw new Error('literal.number.float.suffix takes no structure');
 };
 type literal_number_integer$141_suffix$Item = _I56;
@@ -133492,7 +134702,7 @@ const literal_number_integer$141_suffix = (value: literal_number_integer$141_suf
 	if (isNode(value)) {
 		return unseated('literal.number.integer.suffix', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.number.integer.suffix', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.number.integer.suffix', value);
 	throw new Error('literal.number.integer.suffix takes no structure');
 };
 type literal_number_integer_binary$143_suffix$Item = _I56;
@@ -133506,7 +134716,7 @@ const literal_number_integer_binary$143_suffix = (value: literal_number_integer_
 	if (isNode(value)) {
 		return unseated('literal.number.integer.binary.suffix', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.number.integer.binary.suffix', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.number.integer.binary.suffix', value);
 	throw new Error('literal.number.integer.binary.suffix takes no structure');
 };
 type literal_number_integer_hex$142_suffix$Item = _I56;
@@ -133520,7 +134730,7 @@ const literal_number_integer_hex$142_suffix = (value: literal_number_integer_hex
 	if (isNode(value)) {
 		return unseated('literal.number.integer.hex.suffix', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.number.integer.hex.suffix', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.number.integer.hex.suffix', value);
 	throw new Error('literal.number.integer.hex.suffix takes no structure');
 };
 type literal_number_integer_octal$144_suffix$Item = _I56;
@@ -133534,7 +134744,7 @@ const literal_number_integer_octal$144_suffix = (value: literal_number_integer_o
 	if (isNode(value)) {
 		return unseated('literal.number.integer.octal.suffix', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.number.integer.octal.suffix', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.number.integer.octal.suffix', value);
 	throw new Error('literal.number.integer.octal.suffix takes no structure');
 };
 type literal_number_negative$327_value$Item = _I57;
@@ -133552,7 +134762,7 @@ const literal_number_negative$327_value = (value: literal_number_negative$327_va
 		if (seated(value, [141, 142, 143, 144, 162, 328])) return value;
 		return unseated('literal.number.negative.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.number.negative.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.number.negative.value', value);
 	switch (value.$path) {
 		case 'float':
 		case 'literal.number.float':
@@ -133586,7 +134796,7 @@ const literal_string$329_elements = (value: literal_string$329_elements$Item) =>
 		if (seated(value, [151, 152, 153, 154, 157, 332])) return value;
 		return unseated('literal.string.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.string.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.string.elements', value);
 	switch (value.$path) {
 		case 'escape':
 		case 'literal.string.escape':
@@ -133623,7 +134833,7 @@ const literal_string_bytes$329_elements = (value: literal_string_bytes$329_eleme
 		if (seated(value, [151, 152, 153, 154, 157, 332])) return value;
 		return unseated('literal.string.bytes.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.string.bytes.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.string.bytes.elements', value);
 	switch (value.$path) {
 		case 'escape':
 		case 'literal.string.escape':
@@ -133660,7 +134870,7 @@ const literal_string_c$329_elements = (value: literal_string_c$329_elements$Item
 		if (seated(value, [151, 152, 153, 154, 157, 332])) return value;
 		return unseated('literal.string.c.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.string.c.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.string.c.elements', value);
 	switch (value.$path) {
 		case 'escape':
 		case 'literal.string.escape':
@@ -133700,7 +134910,7 @@ const macro_clause_case_match$181_matcher = (value: macro_clause_case_match$181_
 		if (seated(value, [183, 408, 409, 410])) return value;
 		return unseated('macro.clause.case.match.matcher', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.clause.case.match.matcher', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.clause.case.match.matcher', value);
 	switch (value.$path) {
 		case 'brace':
 		case 'macro.token_tree.brace':
@@ -133731,7 +134941,7 @@ const macro_clause_case_match$181_transcriber = (value: macro_clause_case_match$
 		if (seated(value, [187, 411, 412, 413])) return value;
 		return unseated('macro.clause.case.match.transcriber', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.clause.case.match.transcriber', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.clause.case.match.transcriber', value);
 	switch (value.$path) {
 		case 'brace':
 		case 'macro.token_tree.brace':
@@ -134007,7 +135217,7 @@ const macro_group$414_tokens = (value: macro_group$414_tokens$Item) => {
 			return b.nonSpecialToken(value);
 		return unseated('macro.group.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.group.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.group.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -134428,7 +135638,7 @@ const macro_group$415_tokens = (value: macro_group$415_tokens$Item) => {
 			return b.nonSpecialToken(value);
 		return unseated('macro.group.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.group.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.group.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -134849,7 +136059,7 @@ const macro_group$416_tokens = (value: macro_group$416_tokens$Item) => {
 			return b.nonSpecialToken(value);
 		return unseated('macro.group.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.group.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.group.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -135270,7 +136480,7 @@ const macro_group_brace$416_tokens = (value: macro_group_brace$416_tokens$Item) 
 			return b.nonSpecialToken(value);
 		return unseated('macro.group.brace.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.group.brace.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.group.brace.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -135691,7 +136901,7 @@ const macro_group_bracket$415_tokens = (value: macro_group_bracket$415_tokens$It
 			return b.nonSpecialToken(value);
 		return unseated('macro.group.bracket.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.group.bracket.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.group.bracket.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -136112,7 +137322,7 @@ const macro_group_paren$414_tokens = (value: macro_group_paren$414_tokens$Item) 
 			return b.nonSpecialToken(value);
 		return unseated('macro.group.paren.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.group.paren.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.group.paren.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -136284,7 +137494,7 @@ const macro_identifier_metavariable_block$184_name = (value: macro_identifier_me
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.block.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.block.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.identifier.metavariable.block.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136309,7 +137519,8 @@ const macro_identifier_metavariable_expression$184_name = (
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.expression.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.expression.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('macro.identifier.metavariable.expression.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136334,7 +137545,7 @@ const macro_identifier_metavariable_expression_edition_2021$184_name = (
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.expression.edition_2021.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('macro.identifier.metavariable.expression.edition_2021.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
@@ -136360,7 +137571,8 @@ const macro_identifier_metavariable_identifier$184_name = (
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.identifier.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.identifier.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('macro.identifier.metavariable.identifier.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136380,7 +137592,7 @@ const macro_identifier_metavariable_item$184_name = (value: macro_identifier_met
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.item.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.item.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.identifier.metavariable.item.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136402,7 +137614,7 @@ const macro_identifier_metavariable_lifetime$184_name = (
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.lifetime.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.lifetime.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.identifier.metavariable.lifetime.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136422,7 +137634,7 @@ const macro_identifier_metavariable_literal$184_name = (value: macro_identifier_
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.literal.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.literal.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.identifier.metavariable.literal.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136442,7 +137654,7 @@ const macro_identifier_metavariable_meta$184_name = (value: macro_identifier_met
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.meta.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.meta.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.identifier.metavariable.meta.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136462,7 +137674,7 @@ const macro_identifier_metavariable_path$184_name = (value: macro_identifier_met
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.path.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.path.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.identifier.metavariable.path.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136482,7 +137694,7 @@ const macro_identifier_metavariable_pattern$184_name = (value: macro_identifier_
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.pattern.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.pattern.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.identifier.metavariable.pattern.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136507,7 +137719,7 @@ const macro_identifier_metavariable_pattern_parameter$184_name = (
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.pattern.parameter.name', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('macro.identifier.metavariable.pattern.parameter.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
@@ -136533,7 +137745,8 @@ const macro_identifier_metavariable_statement$184_name = (
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.statement.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.statement.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('macro.identifier.metavariable.statement.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136558,7 +137771,8 @@ const macro_identifier_metavariable_token_tree$184_name = (
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.token_tree.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.token_tree.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('macro.identifier.metavariable.token_tree.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136578,7 +137792,7 @@ const macro_identifier_metavariable_type$184_name = (value: macro_identifier_met
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.type.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.type.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.identifier.metavariable.type.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136603,7 +137817,8 @@ const macro_identifier_metavariable_visibility$184_name = (
 		if (seated(value, [131])) return value;
 		return unseated('macro.identifier.metavariable.visibility.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.identifier.metavariable.visibility.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('macro.identifier.metavariable.visibility.name', value);
 	switch (value.$path) {
 		case 'macro.identifier.metavariable':
 			return macro_identifier_metavariable$131(value);
@@ -136624,7 +137839,7 @@ const macro_repetition_one_or_more$185_separator = (value: macro_repetition_one_
 		if (seated(value, [11])) return value;
 		return unseated('macro.repetition.one_or_more.separator', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.one_or_more.separator', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.one_or_more.separator', value);
 	throw new Error('macro.repetition.one_or_more.separator takes no structure');
 };
 type macro_repetition_one_or_more$185_tokens$Item =
@@ -136890,7 +138105,7 @@ const macro_repetition_one_or_more$185_tokens = (value: macro_repetition_one_or_
 			return b.nonSpecialToken(value);
 		return unseated('macro.repetition.one_or_more.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.one_or_more.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.one_or_more.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -137120,7 +138335,7 @@ const macro_repetition_one_or_more$188_separator = (value: macro_repetition_one_
 		if (seated(value, [11])) return value;
 		return unseated('macro.repetition.one_or_more.separator', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.one_or_more.separator', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.one_or_more.separator', value);
 	throw new Error('macro.repetition.one_or_more.separator takes no structure');
 };
 type macro_repetition_one_or_more$188_tokens$Item =
@@ -137386,7 +138601,7 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			return b.nonSpecialToken(value);
 		return unseated('macro.repetition.one_or_more.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.one_or_more.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.one_or_more.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -137571,7 +138786,7 @@ const macro_repetition_zero_or_more$185_separator = (value: macro_repetition_zer
 		if (seated(value, [11])) return value;
 		return unseated('macro.repetition.zero_or_more.separator', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_more.separator', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_more.separator', value);
 	throw new Error('macro.repetition.zero_or_more.separator takes no structure');
 };
 type macro_repetition_zero_or_more$185_tokens$Item =
@@ -137837,7 +139052,7 @@ const macro_repetition_zero_or_more$185_tokens = (value: macro_repetition_zero_o
 			return b.nonSpecialToken(value);
 		return unseated('macro.repetition.zero_or_more.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_more.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_more.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -138067,7 +139282,7 @@ const macro_repetition_zero_or_more$188_separator = (value: macro_repetition_zer
 		if (seated(value, [11])) return value;
 		return unseated('macro.repetition.zero_or_more.separator', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_more.separator', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_more.separator', value);
 	throw new Error('macro.repetition.zero_or_more.separator takes no structure');
 };
 type macro_repetition_zero_or_more$188_tokens$Item =
@@ -138333,7 +139548,7 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			return b.nonSpecialToken(value);
 		return unseated('macro.repetition.zero_or_more.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_more.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_more.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -138518,7 +139733,7 @@ const macro_repetition_zero_or_one$185_separator = (value: macro_repetition_zero
 		if (seated(value, [11])) return value;
 		return unseated('macro.repetition.zero_or_one.separator', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_one.separator', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_one.separator', value);
 	throw new Error('macro.repetition.zero_or_one.separator takes no structure');
 };
 type macro_repetition_zero_or_one$185_tokens$Item =
@@ -138784,7 +139999,7 @@ const macro_repetition_zero_or_one$185_tokens = (value: macro_repetition_zero_or
 			return b.nonSpecialToken(value);
 		return unseated('macro.repetition.zero_or_one.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_one.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_one.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -139014,7 +140229,7 @@ const macro_repetition_zero_or_one$188_separator = (value: macro_repetition_zero
 		if (seated(value, [11])) return value;
 		return unseated('macro.repetition.zero_or_one.separator', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_one.separator', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_one.separator', value);
 	throw new Error('macro.repetition.zero_or_one.separator takes no structure');
 };
 type macro_repetition_zero_or_one$188_tokens$Item =
@@ -139280,7 +140495,7 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			return b.nonSpecialToken(value);
 		return unseated('macro.repetition.zero_or_one.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_one.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_one.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -139715,7 +140930,7 @@ const macro_token_tree_brace$410_tokens = (value: macro_token_tree_brace$410_tok
 			return b.nonSpecialToken(value);
 		return unseated('macro.token_tree.brace.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.token_tree.brace.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.brace.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -140195,7 +141410,7 @@ const macro_token_tree_brace$413_tokens = (value: macro_token_tree_brace$413$Slo
 			return b.nonSpecialToken(value);
 		return unseated('macro.token_tree.brace.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.token_tree.brace.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.brace.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -140630,7 +141845,7 @@ const macro_token_tree_bracket$409_tokens = (value: macro_token_tree_bracket$409
 			return b.nonSpecialToken(value);
 		return unseated('macro.token_tree.bracket.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.token_tree.bracket.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.bracket.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -141110,7 +142325,7 @@ const macro_token_tree_bracket$412_tokens = (value: macro_token_tree_bracket$412
 			return b.nonSpecialToken(value);
 		return unseated('macro.token_tree.bracket.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.token_tree.bracket.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.bracket.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -141545,7 +142760,7 @@ const macro_token_tree_paren$408_tokens = (value: macro_token_tree_paren$408_tok
 			return b.nonSpecialToken(value);
 		return unseated('macro.token_tree.paren.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.token_tree.paren.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.paren.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -142025,7 +143240,7 @@ const macro_token_tree_paren$411_tokens = (value: macro_token_tree_paren$411$Slo
 			return b.nonSpecialToken(value);
 		return unseated('macro.token_tree.paren.tokens', value);
 	}
-	if (value === null || value === undefined) return unbuilt('macro.token_tree.paren.tokens', value);
+	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.paren.tokens', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
@@ -142209,7 +143424,7 @@ const modifier_extern$233_abi = (value: modifier_extern$233_abi$Item) => {
 		if (seated(value, [329])) return value;
 		return unseated('modifier.extern.abi', value);
 	}
-	if (value === null || value === undefined) return unbuilt('modifier.extern.abi', value);
+	if (value === null || typeof value !== 'object') return unbuilt('modifier.extern.abi', value);
 	switch (value.$path) {
 		case 'string':
 		case 'literal.string':
@@ -142258,7 +143473,7 @@ const modifier_visibility_public_restricted$385$234_path = (
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('modifier.visibility.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('modifier.visibility.public.restricted.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('modifier.visibility.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -142272,6 +143487,7 @@ const modifier_visibility_public_restricted$385$234_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('modifier.visibility.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -142293,7 +143509,7 @@ const pattern_declaration_variable$319_name = (value: pattern_declaration_variab
 		if (seated(value, [1])) return value;
 		return unseated('pattern.declaration.variable.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.declaration.variable.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MutPattern.name'));
@@ -142340,7 +143556,7 @@ const pattern_declaration_variable$319_pattern = (value: pattern_declaration_var
 			return value;
 		return unseated('pattern.declaration.variable.pattern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.declaration.variable.pattern', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MutPattern.pattern'));
@@ -142492,7 +143708,7 @@ const pattern_declaration_variable$321_name = (value: pattern_declaration_variab
 		if (seated(value, [1])) return value;
 		return unseated('pattern.declaration.variable.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.declaration.variable.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'RefPattern.name'));
@@ -142539,7 +143755,7 @@ const pattern_declaration_variable$321_pattern = (value: pattern_declaration_var
 			return value;
 		return unseated('pattern.declaration.variable.pattern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.declaration.variable.pattern', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'RefPattern.pattern'));
@@ -142691,7 +143907,7 @@ const pattern_declaration_variable$322_name = (value: pattern_declaration_variab
 		if (seated(value, [1])) return value;
 		return unseated('pattern.declaration.variable.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.declaration.variable.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'CapturedPattern.name'));
@@ -142738,7 +143954,7 @@ const pattern_declaration_variable$322_pattern = (value: pattern_declaration_var
 			return value;
 		return unseated('pattern.declaration.variable.pattern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.declaration.variable.pattern', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'CapturedPattern.pattern'));
@@ -142890,7 +144106,7 @@ const pattern_element_struct_field$417_member = (value: pattern_element_struct_f
 		if (seated(value, [1])) return value;
 		return unseated('pattern.element.struct.field.member', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.element.struct.field.member', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.struct.field.member', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldPatternShorthand.member'));
@@ -142912,7 +144128,7 @@ const pattern_element_struct_field$418_member = (value: pattern_element_struct_f
 		if (seated(value, [1])) return value;
 		return unseated('pattern.element.struct.field.member', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.element.struct.field.member', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.struct.field.member', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldPatternNamed.member'));
@@ -142962,7 +144178,7 @@ const pattern_element_struct_field$418_pattern = (value: pattern_element_struct_
 			return value;
 		return unseated('pattern.element.struct.field.pattern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.element.struct.field.pattern', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.struct.field.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldPatternNamed.pattern'));
@@ -143144,7 +144360,8 @@ const pattern_expression_binary_logical_or$441_patterns = (
 			return value;
 		return unseated('pattern.expression.binary.logical.or.patterns', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('pattern.expression.binary.logical.or.patterns', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'OrPatternElements.items'));
@@ -143326,7 +144543,7 @@ const pattern_expression_call_construct$315_arguments$item = (
 			return value;
 		return unseated('pattern.expression.call.construct.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.call.construct.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.call.construct.arguments', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Patterns.items'));
@@ -143483,7 +144700,7 @@ const pattern_expression_call_construct$315_type = (value: pattern_expression_ca
 		if (seated(value, [1, 244, 260])) return value;
 		return unseated('pattern.expression.call.construct.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.call.construct.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.call.construct.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TupleStructPattern.type'));
@@ -143516,7 +144733,7 @@ const pattern_expression_call_construct$316_fields$item = (
 		if (seated(value, [317, 318, 417, 418])) return value;
 		return unseated('pattern.expression.call.construct.fields', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.call.construct.fields', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.call.construct.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'pattern.element.struct.field':
@@ -143542,7 +144759,7 @@ const pattern_expression_call_construct$316_type = (value: pattern_expression_ca
 		if (seated(value, [1, 244, 261])) return value;
 		return unseated('pattern.expression.call.construct.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.call.construct.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.call.construct.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'StructPattern.type'));
@@ -143568,7 +144785,7 @@ const pattern_expression_call_macro$490_arguments = (value: pattern_expression_c
 		if (seated(value, [257, 414, 415, 416])) return value;
 		return unseated('pattern.expression.call.macro.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.call.macro.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.call.macro.arguments', value);
 	switch (value.$path) {
 		case 'brace':
 		case 'macro.group.brace':
@@ -143599,11 +144816,12 @@ const pattern_expression_call_macro$490_callee = (value: pattern_expression_call
 		if (seated(value, [1, 260])) return value;
 		return unseated('pattern.expression.call.macro.callee', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.call.macro.callee', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.call.macro.callee', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroPattern.callee'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('pattern.expression.call.macro.callee', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -143655,7 +144873,7 @@ const pattern_expression_collection_list$314_elements$item = (
 			return value;
 		return unseated('pattern.expression.collection.list.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.collection.list.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.collection.list.elements', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Patterns.items'));
@@ -143840,7 +145058,8 @@ const pattern_expression_collection_tuple$313_elements$item = (
 			return value;
 		return unseated('pattern.expression.collection.tuple.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.collection.tuple.elements', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('pattern.expression.collection.tuple.elements', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TuplePatternElements.items'));
@@ -143997,11 +145216,12 @@ const pattern_expression_instantiation$312_type = (value: pattern_expression_ins
 		if (seated(value, [1, 260])) return value;
 		return unseated('pattern.expression.instantiation.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.instantiation.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.instantiation.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'GenericPattern.type'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('pattern.expression.instantiation.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -144026,8 +145246,16 @@ const pattern_expression_instantiation$312_typeArguments$item = (
 		if (seated(value, [433])) return value;
 		return unseated('pattern.expression.instantiation.typeArguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.instantiation.typeArguments', value);
-	return element_type_argument$433(value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('pattern.expression.instantiation.typeArguments', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('pattern.expression.instantiation.typeArguments', value);
+		case 'element.type_argument':
+			return element_type_argument$433(value);
+		default:
+			return unbuilt('pattern.expression.instantiation.typeArguments', value);
+	}
 };
 type pattern_expression_parenthesized$439_pattern$Item =
 	| _I9
@@ -144071,7 +145299,7 @@ const pattern_expression_parenthesized$439_pattern = (value: pattern_expression_
 		if (seated(value, [318, 355])) return b.orPatternPrefix(value);
 		return unseated('pattern.expression.parenthesized.pattern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.parenthesized.pattern', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.parenthesized.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ParenthesizedPattern.pattern'));
@@ -144260,7 +145488,7 @@ const pattern_expression_range$424_start = (value: pattern_expression_range$Slot
 			return value;
 		return unseated('pattern.expression.range.start', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.range.start', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.range.start', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -144404,7 +145632,7 @@ const pattern_expression_range_exclusive$422_end = (value: pattern_expression_ra
 			return value;
 		return unseated('pattern.expression.range.exclusive.end', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.range.exclusive.end', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.range.exclusive.end', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -144548,7 +145776,7 @@ const pattern_expression_range_exclusive$423_end = (value: pattern_expression_ra
 			return value;
 		return unseated('pattern.expression.range.exclusive.end', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.range.exclusive.end', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.range.exclusive.end', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -144692,7 +145920,7 @@ const pattern_expression_range_exclusive$423_start = (value: pattern_expression_
 			return value;
 		return unseated('pattern.expression.range.exclusive.start', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.range.exclusive.start', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.range.exclusive.start', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -144836,7 +146064,7 @@ const pattern_expression_range_exclusive$424_start = (value: pattern_expression_
 			return value;
 		return unseated('pattern.expression.range.exclusive.start', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.range.exclusive.start', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.range.exclusive.start', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -144980,7 +146208,7 @@ const pattern_expression_range_inclusive$422_end = (value: pattern_expression_ra
 			return value;
 		return unseated('pattern.expression.range.inclusive.end', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.range.inclusive.end', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.range.inclusive.end', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -145124,7 +146352,7 @@ const pattern_expression_range_inclusive$423_end = (value: pattern_expression_ra
 			return value;
 		return unseated('pattern.expression.range.inclusive.end', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.range.inclusive.end', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.range.inclusive.end', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -145268,7 +146496,7 @@ const pattern_expression_range_inclusive$423_start = (value: pattern_expression_
 			return value;
 		return unseated('pattern.expression.range.inclusive.start', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.range.inclusive.start', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.range.inclusive.start', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -145414,7 +146642,8 @@ const pattern_expression_range_inclusive_legacy$423_end = (
 			return value;
 		return unseated('pattern.expression.range.inclusive.legacy.end', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.range.inclusive.legacy.end', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('pattern.expression.range.inclusive.legacy.end', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -145560,7 +146789,8 @@ const pattern_expression_range_inclusive_legacy$423_start = (
 			return value;
 		return unseated('pattern.expression.range.inclusive.legacy.start', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.range.inclusive.legacy.start', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('pattern.expression.range.inclusive.legacy.start', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -145695,7 +146925,7 @@ const pattern_expression_reference$323_pattern = (value: pattern_expression_refe
 			return value;
 		return unseated('pattern.expression.reference.pattern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.reference.pattern', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.reference.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ReferencePattern.pattern'));
@@ -145887,7 +147117,7 @@ const pattern_statement_block_const$487_statements = (value: pattern_statement_b
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('pattern.statement.block.const.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.statement.block.const.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.statement.block.const.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -146581,7 +147811,8 @@ const pattern_statement_block_const$487_trailingExpression = (
 			return value;
 		return unseated('pattern.statement.block.const.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.statement.block.const.trailingExpression', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('pattern.statement.block.const.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -146918,8 +148149,15 @@ const statement_block$310_label = (value: statement_block$310_label$Item) => {
 		if (seated(value, [300])) return value;
 		return unseated('statement.block.label', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.label', value);
-	return identifier_label$300(value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.label', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.block.label', value);
+		case 'identifier.label':
+			return identifier_label$300(value);
+		default:
+			return unbuilt('statement.block.label', value);
+	}
 };
 type statement_block$310_statements$Item =
 	| _I22
@@ -146987,7 +148225,7 @@ const statement_block$310_statements = (value: statement_block$Slots['statements
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('statement.block.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -147679,7 +148917,7 @@ const statement_block$310_trailingExpression = (value: statement_block$Slots['tr
 			return value;
 		return unseated('statement.block.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -148070,7 +149308,7 @@ const statement_block_async$307_statements = (value: statement_block_async$Slots
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('statement.block.async.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.async.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.async.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -148762,7 +150000,7 @@ const statement_block_async$307_trailingExpression = (value: statement_block_asy
 			return value;
 		return unseated('statement.block.async.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.async.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.async.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -149153,7 +150391,7 @@ const statement_block_const$297_statements = (value: statement_block_const$Slots
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('statement.block.const.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.const.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.const.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -149845,7 +151083,7 @@ const statement_block_const$297_trailingExpression = (value: statement_block_con
 			return value;
 		return unseated('statement.block.const.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.const.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.const.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -150236,7 +151474,7 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('statement.block.generator.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.generator.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.generator.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -150930,7 +152168,8 @@ const statement_block_generator$308_trailingExpression = (
 			return value;
 		return unseated('statement.block.generator.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.generator.trailingExpression', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('statement.block.generator.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -151321,7 +152560,7 @@ const statement_block_try$309_statements = (value: statement_block_try$Slots['st
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('statement.block.try.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.try.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.try.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -152013,7 +153252,7 @@ const statement_block_try$309_trailingExpression = (value: statement_block_try$S
 			return value;
 		return unseated('statement.block.try.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.try.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.try.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -152404,7 +153643,7 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$Slo
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('statement.block.unsafe.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.unsafe.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.unsafe.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -153096,7 +154335,7 @@ const statement_block_unsafe$306_trailingExpression = (value: statement_block_un
 			return value;
 		return unseated('statement.block.unsafe.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.unsafe.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.unsafe.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -153462,7 +154701,7 @@ const statement_break$301_expression = (value: statement_break$Slots['expression
 			return value;
 		return unseated('statement.break.expression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.break.expression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.break.expression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -153799,8 +155038,15 @@ const statement_break$301_label = (value: statement_break$301_label$Item) => {
 		if (seated(value, [300])) return value;
 		return unseated('statement.break.label', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.break.label', value);
-	return identifier_label$300(value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.break.label', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.break.label', value);
+		case 'identifier.label':
+			return identifier_label$300(value);
+		default:
+			return unbuilt('statement.break.label', value);
+	}
 };
 type statement_continue$302_label$Item = _I70;
 const statement_continue$302_label = (value: statement_continue$302_label$Item) => {
@@ -153814,8 +155060,15 @@ const statement_continue$302_label = (value: statement_continue$302_label$Item) 
 		if (seated(value, [300])) return value;
 		return unseated('statement.continue.label', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.continue.label', value);
-	return identifier_label$300(value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.continue.label', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.continue.label', value);
+		case 'identifier.label':
+			return identifier_label$300(value);
+		default:
+			return unbuilt('statement.continue.label', value);
+	}
 };
 type statement_if$284_alternative$Item = _I71;
 const statement_if$284_alternative = (value: statement_if$Slots['alternative']) => {
@@ -153829,7 +155082,7 @@ const statement_if$284_alternative = (value: statement_if$Slots['alternative']) 
 		if (seated(value, [284, 310])) return value;
 		return unseated('statement.if.alternative', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.if.alternative', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.if.alternative', value);
 	switch (value.$path) {
 		case 'block':
 		case 'statement.block':
@@ -153888,7 +155141,7 @@ const statement_if$284_condition = (value: statement_if$Slots['condition']) => {
 			return value;
 		return unseated('statement.if.condition', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.if.condition', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.if.condition', value);
 	switch (value.$path) {
 		case 'let':
 		case 'clause.let':
@@ -154285,7 +155538,7 @@ const statement_if$284_statements = (value: statement_if$Slots['statements']) =>
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('statement.if.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.if.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.if.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -154977,7 +156230,7 @@ const statement_if$284_trailingExpression = (value: statement_if$Slots['trailing
 			return value;
 		return unseated('statement.if.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.if.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.if.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -155334,7 +156587,7 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 		if (seated(value, [1, 129, 130, 225, 226, 227, 228, 260, 493])) return value;
 		return unseated('statement.import.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.import.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.import.argument', value);
 	switch (value.$path) {
 		case 'list':
 		case 'clause.import.list':
@@ -155398,7 +156651,7 @@ const statement_import_private$223_argument = (value: statement_import_private$S
 		if (seated(value, [1, 129, 130, 225, 226, 227, 228, 260, 493])) return value;
 		return unseated('statement.import.private.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.import.private.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.import.private.argument', value);
 	switch (value.$path) {
 		case 'list':
 		case 'clause.import.list':
@@ -155462,7 +156715,7 @@ const statement_import_public$223_argument = (value: statement_import_public$Slo
 		if (seated(value, [1, 129, 130, 225, 226, 227, 228, 260, 493])) return value;
 		return unseated('statement.import.public.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.import.public.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.import.public.argument', value);
 	switch (value.$path) {
 		case 'list':
 		case 'clause.import.list':
@@ -155526,7 +156779,7 @@ const statement_import_public_internal$223_argument = (value: statement_import_p
 		if (seated(value, [1, 129, 130, 225, 226, 227, 228, 260, 493])) return value;
 		return unseated('statement.import.public.internal.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.import.public.internal.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.import.public.internal.argument', value);
 	switch (value.$path) {
 		case 'list':
 		case 'clause.import.list':
@@ -155590,7 +156843,7 @@ const statement_import_public_parent$223_argument = (value: statement_import_pub
 		if (seated(value, [1, 129, 130, 225, 226, 227, 228, 260, 493])) return value;
 		return unseated('statement.import.public.parent.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.import.public.parent.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.import.public.parent.argument', value);
 	switch (value.$path) {
 		case 'list':
 		case 'clause.import.list':
@@ -155656,7 +156909,7 @@ const statement_import_public_restricted$223_argument = (
 		if (seated(value, [1, 129, 130, 225, 226, 227, 228, 260, 493])) return value;
 		return unseated('statement.import.public.restricted.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.import.public.restricted.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.import.public.restricted.argument', value);
 	switch (value.$path) {
 		case 'list':
 		case 'clause.import.list':
@@ -155720,7 +156973,7 @@ const statement_import_public_restricted$223_path = (value: statement_import_pub
 		if (seated(value, [1, 129, 130, 260, 493])) return value;
 		return unseated('statement.import.public.restricted.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.import.public.restricted.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.import.public.restricted.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
@@ -155734,6 +156987,7 @@ const statement_import_public_restricted$223_path = (value: statement_import_pub
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.import.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -155753,8 +157007,15 @@ const statement_loop$295_label = (value: statement_loop$295_label$Item) => {
 		if (seated(value, [300])) return value;
 		return unseated('statement.loop.label', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.label', value);
-	return identifier_label$300(value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.label', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.loop.label', value);
+		case 'identifier.label':
+			return identifier_label$300(value);
+		default:
+			return unbuilt('statement.loop.label', value);
+	}
 };
 type statement_loop$295_statements$Item =
 	| _I22
@@ -155822,7 +157083,7 @@ const statement_loop$295_statements = (value: statement_loop$Slots['statements']
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('statement.loop.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -156514,7 +157775,7 @@ const statement_loop$295_trailingExpression = (value: statement_loop$Slots['trai
 			return value;
 		return unseated('statement.loop.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -156880,7 +158141,7 @@ const statement_loop_for_each$296_iterable = (value: statement_loop_for_each$Slo
 			return value;
 		return unseated('statement.loop.for_each.iterable', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.for_each.iterable', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.iterable', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -157217,8 +158478,15 @@ const statement_loop_for_each$296_label = (value: statement_loop_for_each$296_la
 		if (seated(value, [300])) return value;
 		return unseated('statement.loop.for_each.label', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.for_each.label', value);
-	return identifier_label$300(value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.label', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.loop.for_each.label', value);
+		case 'identifier.label':
+			return identifier_label$300(value);
+		default:
+			return unbuilt('statement.loop.for_each.label', value);
+	}
 };
 type statement_loop_for_each$296_statements$Item =
 	| _I22
@@ -157286,7 +158554,7 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$S
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('statement.loop.for_each.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.for_each.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -157979,7 +159247,7 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$Slots
 			return value;
 		return unseated('statement.loop.for_each.target', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.for_each.target', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.target', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ForExpression.target'));
@@ -158161,7 +159429,7 @@ const statement_loop_for_each$296_trailingExpression = (value: statement_loop_fo
 			return value;
 		return unseated('statement.loop.for_each.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.for_each.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -158527,7 +159795,7 @@ const statement_loop_while$294_condition = (value: statement_loop_while$Slots['c
 			return value;
 		return unseated('statement.loop.while.condition', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.while.condition', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.condition', value);
 	switch (value.$path) {
 		case 'let':
 		case 'clause.let':
@@ -158870,8 +160138,15 @@ const statement_loop_while$294_label = (value: statement_loop_while$294_label$It
 		if (seated(value, [300])) return value;
 		return unseated('statement.loop.while.label', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.while.label', value);
-	return identifier_label$300(value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.label', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.loop.while.label', value);
+		case 'identifier.label':
+			return identifier_label$300(value);
+		default:
+			return unbuilt('statement.loop.while.label', value);
+	}
 };
 type statement_loop_while$294_statements$Item =
 	| _I22
@@ -158939,7 +160214,7 @@ const statement_loop_while$294_statements = (value: statement_loop_while$Slots['
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('statement.loop.while.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.while.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.statements', value);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
@@ -159631,7 +160906,7 @@ const statement_loop_while$294_trailingExpression = (value: statement_loop_while
 			return value;
 		return unseated('statement.loop.while.trailingExpression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.loop.while.trailingExpression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.trailingExpression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -159968,17 +161243,24 @@ const statement_match$289_arms = (value: statement_match$Slots['arms']) => {
 		if (seated(value, [291, 400, 401])) return value;
 		return unseated('statement.match.arms', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.match.arms', value);
-	if (
-		(value.body === undefined ||
-			[284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310].includes(
-				clause_case_match$401_body$kind(value.body) ?? -1
-			)) &&
-		value.body !== undefined &&
-		value.pattern !== undefined
-	)
-		return clause_case_match$401(value);
-	return clause_case_match$400(value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.match.arms', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.match.arms', value);
+		case 'clause.case.match':
+			if (
+				(value.body === undefined ||
+					[284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310].includes(
+						clause_case_match$401_body$kind(value.body) ?? -1
+					)) &&
+				value.body !== undefined &&
+				value.pattern !== undefined
+			)
+				return clause_case_match$401(value);
+			return clause_case_match$400(value);
+		default:
+			return unbuilt('statement.match.arms', value);
+	}
 };
 type statement_match$289_arms$last$Item = _I72;
 const statement_match$289_arms$last = (value: statement_match$Slots['arms']) => {
@@ -159992,8 +161274,15 @@ const statement_match$289_arms$last = (value: statement_match$Slots['arms']) => 
 		if (seated(value, [292])) return value;
 		return unseated('statement.match.arms', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.match.arms', value);
-	return clause_case_match$292(value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.match.arms', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.match.arms', value);
+		case 'clause.case.match':
+			return clause_case_match$292(value);
+		default:
+			return unbuilt('statement.match.arms', value);
+	}
 };
 type statement_match$289_subject$Item =
 	| _I1
@@ -160036,7 +161325,7 @@ const statement_match$289_subject = (value: statement_match$Slots['subject']) =>
 			return value;
 		return unseated('statement.match.subject', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.match.subject', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.match.subject', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -160402,7 +161691,7 @@ const statement_return$271_expression = (value: statement_return$Slots['expressi
 			return value;
 		return unseated('statement.return.expression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.return.expression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.return.expression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -160741,7 +162030,7 @@ const type_abstract$252_bounds = (value: type_abstract$Slots['bounds']) => {
 		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 386, 435])) return value;
 		return unseated('type.abstract.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.abstract.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.abstract.bounds', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -160787,7 +162076,7 @@ const type_dynamic$253_bounds = (value: type_dynamic$Slots['bounds']) => {
 		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 386, 435])) return value;
 		return unseated('type.dynamic.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.dynamic.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.dynamic.bounds', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -160835,7 +162124,7 @@ const type_dynamic_bare$245_bounds = (value: type_dynamic_bare$Slots['bounds']) 
 		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 386, 435])) return value;
 		return unseated('type.dynamic.bare.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.dynamic.bare.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.dynamic.bare.bounds', value);
 	switch (value.$path) {
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
@@ -160879,7 +162168,7 @@ const type_expression_call_macro$491_arguments = (value: type_expression_call_ma
 		if (seated(value, [257, 414, 415, 416])) return value;
 		return unseated('type.expression.call.macro.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.call.macro.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.call.macro.arguments', value);
 	switch (value.$path) {
 		case 'brace':
 		case 'macro.group.brace':
@@ -160910,11 +162199,12 @@ const type_expression_call_macro$491_callee = (value: type_expression_call_macro
 		if (seated(value, [1, 260])) return value;
 		return unseated('type.expression.call.macro.callee', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.call.macro.callee', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.call.macro.callee', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroType.callee'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.call.macro.callee', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -160988,7 +162278,7 @@ const type_expression_collection_list$364_element = (value: type_expression_coll
 			return value;
 		return unseated('type.expression.collection.list.element', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.collection.list.element', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.collection.list.element', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'SliceType.element'));
@@ -161110,7 +162400,8 @@ const type_expression_collection_list_sized$238_element = (
 			return value;
 		return unseated('type.expression.collection.list.sized.element', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.collection.list.sized.element', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('type.expression.collection.list.sized.element', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ArrayType.element'));
@@ -161204,7 +162495,8 @@ const type_expression_collection_list_sized$238_length = (
 			return value;
 		return unseated('type.expression.collection.list.sized.length', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.collection.list.sized.length', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('type.expression.collection.list.sized.length', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -161595,7 +162887,7 @@ const type_expression_collection_tuple$240_elements = (value: type_expression_co
 			return value;
 		return unseated('type.expression.collection.tuple.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.collection.tuple.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.collection.tuple.elements', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TupleTypeElements.items'));
@@ -161718,7 +163010,7 @@ const type_expression_function$386_parameters = (value: type_expression_function
 			return value;
 		return unseated('type.expression.function.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.function.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -161871,7 +163163,7 @@ const type_expression_function$386_returnType = (value: type_expression_function
 			return value;
 		return unseated('type.expression.function.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.function.returnType', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionTypeTrait.returnType'));
@@ -161938,11 +163230,12 @@ const type_expression_function$386_trait = (value: type_expression_function$Slot
 		if (seated(value, [1, 262])) return value;
 		return unseated('type.expression.function.trait', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.function.trait', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.trait', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionTypeTrait.trait'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.function.trait', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -161962,8 +163255,15 @@ const type_expression_function$387_extern = (value: type_expression_function$387
 		if (seated(value, [233])) return value;
 		return unseated('type.expression.function.extern', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.function.extern', value);
-	return modifier_extern$233(value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.extern', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.function.extern', value);
+		case 'modifier.extern':
+			return modifier_extern$233(value);
+		default:
+			return unbuilt('type.expression.function.extern', value);
+	}
 };
 type type_expression_function$387_parameters$Item =
 	| _I20
@@ -162037,7 +163337,7 @@ const type_expression_function$387_parameters = (value: type_expression_function
 			return value;
 		return unseated('type.expression.function.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.function.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -162190,7 +163490,7 @@ const type_expression_function$387_returnType = (value: type_expression_function
 			return value;
 		return unseated('type.expression.function.returnType', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.function.returnType', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionTypePointer.returnType'));
@@ -162254,7 +163554,7 @@ const type_expression_function$387_typeParameters$item = (value: type_expression
 		if (seated(value, [219, 220, 221])) return value;
 		return unseated('type.expression.function.typeParameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.function.typeParameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.typeParameters', value);
 	switch (value.$path) {
 		case 'type_parameter':
 		case 'declaration.type_parameter':
@@ -162309,11 +163609,12 @@ const type_expression_instantiation$243_type = (value: type_expression_instantia
 		if (seated(value, [1, 262])) return value;
 		return unseated('type.expression.instantiation.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'GenericType.type'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -162335,8 +163636,15 @@ const type_expression_instantiation$243_typeArguments$item = (
 		if (seated(value, [433])) return value;
 		return unseated('type.expression.instantiation.typeArguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.typeArguments', value);
-	return element_type_argument$433(value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.typeArguments', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.typeArguments', value);
+		case 'element.type_argument':
+			return element_type_argument$433(value);
+		default:
+			return unbuilt('type.expression.instantiation.typeArguments', value);
+	}
 };
 type type_expression_instantiation_turbofish$244_type$Item =
 	| _I44
@@ -162359,11 +163667,13 @@ const type_expression_instantiation_turbofish$244_type = (
 		if (seated(value, [1, 260])) return value;
 		return unseated('type.expression.instantiation.turbofish.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.turbofish.type', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('type.expression.instantiation.turbofish.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'GenericTypeWithTurbofish.type'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.turbofish.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -162388,9 +163698,16 @@ const type_expression_instantiation_turbofish$244_typeArguments$item = (
 		if (seated(value, [433])) return value;
 		return unseated('type.expression.instantiation.turbofish.typeArguments', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('type.expression.instantiation.turbofish.typeArguments', value);
-	return element_type_argument$433(value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.turbofish.typeArguments', value);
+		case 'element.type_argument':
+			return element_type_argument$433(value);
+		default:
+			return unbuilt('type.expression.instantiation.turbofish.typeArguments', value);
+	}
 };
 type type_expression_parenthesized$362_type$Item =
 	| _I15
@@ -162458,7 +163775,7 @@ const type_expression_parenthesized$362_type = (value: type_expression_parenthes
 			return value;
 		return unseated('type.expression.parenthesized.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.parenthesized.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.parenthesized.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ParenthesizedType.type'));
@@ -162525,7 +163842,7 @@ const type_expression_parenthesized$435_type = (value: type_expression_parenthes
 		if (seated(value, [1, 243, 245, 262, 386])) return value;
 		return unseated('type.expression.parenthesized.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.parenthesized.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.parenthesized.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ParenthesizedTraitBound.type'));
@@ -162557,8 +163874,15 @@ const type_expression_reference$249_lifetime = (value: type_expression_reference
 		if (seated(value, [237])) return value;
 		return unseated('type.expression.reference.lifetime', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.reference.lifetime', value);
-	return identifier_lifetime$237(value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.reference.lifetime', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.reference.lifetime', value);
+		case 'identifier.lifetime':
+			return identifier_lifetime$237(value);
+		default:
+			return unbuilt('type.expression.reference.lifetime', value);
+	}
 };
 type type_expression_reference$249_type$Item =
 	| _I15
@@ -162626,7 +163950,7 @@ const type_expression_reference$249_type = (value: type_expression_reference$Slo
 			return value;
 		return unseated('type.expression.reference.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.reference.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.reference.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ReferenceType.type'));
@@ -162743,7 +164067,7 @@ const type_expression_reference_raw$392_type = (value: type_expression_reference
 			return value;
 		return unseated('type.expression.reference.raw.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.reference.raw.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.reference.raw.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'PointerTypeImmutable.type'));
@@ -162860,7 +164184,7 @@ const type_expression_reference_raw$393_type = (value: type_expression_reference
 			return value;
 		return unseated('type.expression.reference.raw.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.reference.raw.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.reference.raw.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'PointerTypeMutable.type'));
@@ -162975,7 +164299,7 @@ const type_qualified$236_trait = (value: type_qualified$Slots['trait']) => {
 			return value;
 		return unseated('type.qualified.trait', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.qualified.trait', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.qualified.trait', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'BracketedType.trait'));
@@ -163085,7 +164409,7 @@ const type_qualified$236_type = (value: type_qualified$Slots['type']) => {
 			return value;
 		return unseated('type.qualified.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.qualified.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.qualified.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'BracketedType.type'));
@@ -163138,6 +164462,7 @@ const type_qualified$236_type = (value: type_qualified$Slots['type']) => {
 };
 const argument$431 = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$Slots>) => {
 	refuseUnheld('argument', input, ['attributes', 'value']);
+	if (input.attributes === undefined) return missing('argument.attributes');
 	return {
 		attributeItems: (input.attributes ?? []).map(argument$431_attributes),
 		expression: argument$431_value(input.value)
@@ -163167,6 +164492,7 @@ const clause_bounds_higher_ranked$216 = (
 	input: ArmInput<PathInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
 ): ReturnType<typeof b.higherRankedTraitBound> => {
 	refuseUnheld('clause.bounds.higher_ranked', input, ['type', 'typeParameters']);
+	if (input.typeParameters === undefined) return missing('clause.bounds.higher_ranked.typeParameters');
 	return b.higherRankedTraitBound({
 		typeParameters: b.typeParameters(
 			b.typeParametersElements(
@@ -163450,6 +164776,7 @@ const declaration_extension$212 = (
 		['bounds', 'implements', 'members', 'type', 'typeParameters'],
 		['negative', 'unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.extension.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -163581,6 +164908,7 @@ const declaration_function$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -163732,6 +165060,7 @@ const declaration_function_private$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.private.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -163887,6 +165216,7 @@ const declaration_function_public$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.public.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -164042,6 +165372,7 @@ const declaration_function_public_internal$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.public.internal.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -164209,6 +165540,7 @@ const declaration_function_public_parent$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.public.parent.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -164369,6 +165701,7 @@ const declaration_function_public_restricted$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.public.restricted.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -164530,6 +165863,7 @@ const declaration_function_signature$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -164639,6 +165973,7 @@ const declaration_function_signature_private$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -164754,6 +166089,7 @@ const declaration_function_signature_public$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -164869,6 +166205,7 @@ const declaration_function_signature_public_internal$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -164990,6 +166327,7 @@ const declaration_function_signature_public_parent$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.public.parent.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -165107,6 +166445,7 @@ const declaration_function_signature_public_restricted$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -166017,6 +167356,7 @@ const declaration_member_method$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -166049,9 +167389,7 @@ const declaration_member_method$492 = (
 			b.parametersElementsReceiver({
 				...(input.receiver === undefined
 					? missing('declaration.member.method.receiver')
-					: typeof input.receiver === 'string'
-						? b.selfParameter(input.receiver)
-						: declaration_member_method$492_receiver(input.receiver)),
+					: declaration_member_method$492_receiver(input.receiver)),
 				parametersElementsReceiverGroup: holdsNone(
 					'declaration.member.method.parameters',
 					parameters$first,
@@ -166114,6 +167452,7 @@ const declaration_member_method_private$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.private.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -166269,6 +167608,7 @@ const declaration_member_method_public$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.public.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -166424,6 +167764,7 @@ const declaration_member_method_public_internal$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.public.internal.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -166593,6 +167934,7 @@ const declaration_member_method_public_parent$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.public.parent.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -166761,6 +168103,7 @@ const declaration_member_method_public_restricted$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.public.restricted.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -166924,6 +168267,7 @@ const declaration_member_method_signature$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167037,6 +168381,7 @@ const declaration_member_method_signature_private$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167154,6 +168499,7 @@ const declaration_member_method_signature_public$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167271,6 +168617,7 @@ const declaration_member_method_signature_public_internal$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167404,6 +168751,7 @@ const declaration_member_method_signature_public_parent$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.parent.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167537,6 +168885,8 @@ const declaration_member_method_signature_public_restricted$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167674,6 +169024,7 @@ const declaration_member_method_signature_static$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167789,6 +169140,7 @@ const declaration_member_method_signature_static_private$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167922,6 +169274,7 @@ const declaration_member_method_signature_static_public$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168059,6 +169412,8 @@ const declaration_member_method_signature_static_public_internal$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.static.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168198,6 +169553,8 @@ const declaration_member_method_signature_static_public_parent$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.static.public.parent.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168339,6 +169696,8 @@ const declaration_member_method_signature_static_public_restricted$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.static.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168496,6 +169855,7 @@ const declaration_member_method_static$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168649,6 +170009,7 @@ const declaration_member_method_static_private$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.private.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168818,6 +170179,7 @@ const declaration_member_method_static_public$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.public.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168989,6 +170351,7 @@ const declaration_member_method_static_public_internal$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.public.internal.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -169178,6 +170541,7 @@ const declaration_member_method_static_public_parent$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.public.parent.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -169356,6 +170720,7 @@ const declaration_member_method_static_public_restricted$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.public.restricted.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -169535,6 +170900,7 @@ const declaration_module$391 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module', input, ['name', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -169551,6 +170917,7 @@ const declaration_module_foreign$194 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.foreign', 'foreign'>, declaration_module_foreign$Slots>
 ): ReturnType<typeof b.foreignModItem> => {
 	refuseUnheld('declaration.module.foreign', input, ['extern', 'statements'], ['unsafe']);
+	if (input.statements === undefined) return missing('declaration.module.foreign.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.foreignModItem({
@@ -169580,6 +170947,7 @@ const declaration_module_private$391 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.private', input, ['name', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.private.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -169612,6 +170980,7 @@ const declaration_module_public$391 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.public', input, ['name', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.public.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -169650,6 +171019,7 @@ const declaration_module_public_internal$391 = (
 	>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.public.internal', input, ['name', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.public.internal.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -169688,6 +171058,7 @@ const declaration_module_public_parent$391 = (
 	>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.public.parent', input, ['name', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.public.parent.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -169728,6 +171099,7 @@ const declaration_module_public_restricted$391 = (
 	>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.public.restricted', input, ['name', 'path', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.public.restricted.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -169760,6 +171132,7 @@ const declaration_parameter$430 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$486_232_430$Slots>
 ) => {
 	refuseUnheld('declaration.parameter', input, ['attributes', 'type']);
+	if (input.attributes === undefined) return missing('declaration.parameter.attributes');
 	const attributes$only = declaration_parameter$430_attributes$only(input.attributes);
 	if (attributes$only !== undefined)
 		return {
@@ -169767,6 +171140,8 @@ const declaration_parameter$430 = (
 			content:
 				input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$430_type(input.type)
 		};
+	if ((input.attributes ?? []).length > 1)
+		throw new Error('declaration.parameter.attributes holds one value, not ' + (input.attributes ?? []).length);
 	throw noFormBuildsError('rust', 'declaration.parameter', input, []);
 };
 const declaration_parameter$486 = (
@@ -169813,6 +171188,7 @@ const declaration_type_enum$198 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld('declaration.type.enum', input, ['bounds', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.enum.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -169854,6 +171230,7 @@ const declaration_type_enum_private$198 = (
 	>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld('declaration.type.enum.private', input, ['bounds', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.enum.private.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -169897,6 +171274,7 @@ const declaration_type_enum_public$198 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld('declaration.type.enum.public', input, ['bounds', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.enum.public.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -169943,6 +171321,7 @@ const declaration_type_enum_public_internal$198 = (
 	>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld('declaration.type.enum.public.internal', input, ['bounds', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.enum.public.internal.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -169989,6 +171368,7 @@ const declaration_type_enum_public_parent$198 = (
 	>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld('declaration.type.enum.public.parent', input, ['bounds', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.enum.public.parent.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -170041,6 +171421,7 @@ const declaration_type_enum_public_restricted$198 = (
 		'path',
 		'typeParameters'
 	]);
+	if (input.members === undefined) return missing('declaration.type.enum.public.restricted.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -170094,6 +171475,7 @@ const declaration_type_interface_trait$213 = (
 		['bounds', 'extends', 'members', 'name', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -170151,6 +171533,7 @@ const declaration_type_interface_trait_private$213 = (
 		['bounds', 'extends', 'members', 'name', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.private.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -170209,6 +171592,7 @@ const declaration_type_interface_trait_public$213 = (
 		['bounds', 'extends', 'members', 'name', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.public.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -170267,6 +171651,7 @@ const declaration_type_interface_trait_public_internal$213 = (
 		['bounds', 'extends', 'members', 'name', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.public.internal.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -170325,6 +171710,7 @@ const declaration_type_interface_trait_public_parent$213 = (
 		['bounds', 'extends', 'members', 'name', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.public.parent.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -170383,6 +171769,7 @@ const declaration_type_interface_trait_public_restricted$213 = (
 		['bounds', 'extends', 'members', 'name', 'path', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.public.restricted.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -170494,6 +171881,7 @@ const declaration_type_struct$425 = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseUnheld('declaration.type.struct', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -170539,6 +171927,7 @@ const declaration_type_struct$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -170609,6 +171998,7 @@ const declaration_type_struct_private$425 = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseUnheld('declaration.type.struct.private', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.private.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -170655,6 +172045,7 @@ const declaration_type_struct_public$425 = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseUnheld('declaration.type.struct.public', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.public.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -170701,6 +172092,7 @@ const declaration_type_struct_public_internal$425 = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseUnheld('declaration.type.struct.public.internal', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.public.internal.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -170747,6 +172139,7 @@ const declaration_type_struct_public_parent$425 = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseUnheld('declaration.type.struct.public.parent', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.public.parent.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -170799,6 +172192,7 @@ const declaration_type_struct_public_restricted$425 = (
 		'path',
 		'typeParameters'
 	]);
+	if (input.fields === undefined) return missing('declaration.type.struct.public.restricted.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -170847,6 +172241,7 @@ const declaration_type_struct_tuple$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct.tuple', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -170892,6 +172287,7 @@ const declaration_type_struct_tuple_private$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct.tuple.private', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.private.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -170938,6 +172334,7 @@ const declaration_type_struct_tuple_public$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct.tuple.public', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.public.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -170984,6 +172381,7 @@ const declaration_type_struct_tuple_public_internal$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct.tuple.public.internal', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.public.internal.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171030,6 +172428,7 @@ const declaration_type_struct_tuple_public_parent$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct.tuple.public.parent', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.public.parent.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171082,6 +172481,7 @@ const declaration_type_struct_tuple_public_restricted$426 = (
 		'path',
 		'typeParameters'
 	]);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.public.restricted.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171742,6 +173142,7 @@ const declaration_type_union$197 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
 ): ReturnType<typeof b.unionItem> => {
 	refuseUnheld('declaration.type.union', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.union.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171783,6 +173184,7 @@ const declaration_type_union_private$197 = (
 	>
 ): ReturnType<typeof b.unionItem> => {
 	refuseUnheld('declaration.type.union.private', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.union.private.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171829,6 +173231,7 @@ const declaration_type_union_public$197 = (
 	>
 ): ReturnType<typeof b.unionItem> => {
 	refuseUnheld('declaration.type.union.public', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.union.public.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171875,6 +173278,7 @@ const declaration_type_union_public_internal$197 = (
 	>
 ): ReturnType<typeof b.unionItem> => {
 	refuseUnheld('declaration.type.union.public.internal', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.union.public.internal.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171921,6 +173325,7 @@ const declaration_type_union_public_parent$197 = (
 	>
 ): ReturnType<typeof b.unionItem> => {
 	refuseUnheld('declaration.type.union.public.parent', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.union.public.parent.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171973,6 +173378,7 @@ const declaration_type_union_public_restricted$197 = (
 		'path',
 		'typeParameters'
 	]);
+	if (input.fields === undefined) return missing('declaration.type.union.public.restricted.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -172169,6 +173575,7 @@ const element_attributed$369 = (
 	input: ArmInput<PathInput<RustMap, 'element.attributed', 'attributed'>, element_attributed$Slots>
 ): ReturnType<typeof b.attributedElement> => {
 	refuseUnheld('element.attributed', input, ['attributes', 'value']);
+	if (input.attributes === undefined) return missing('element.attributed.attributes');
 	return b.attributedElement({
 		attributes: atLeast(
 			'element.attributed.attributes',
@@ -172182,6 +173589,7 @@ const element_predicate$389 = (
 	input: ArmInput<PathInput<RustMap, 'element.predicate', 'predicate'>, element_predicate$Slots>
 ): ReturnType<typeof b.wherePredicateTypeBound> => {
 	refuseUnheld('element.predicate', input, ['bounded', 'bounds', 'typeParameters']);
+	if (input.bounds === undefined) return missing('element.predicate.bounds');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	return b.wherePredicateTypeBound({
@@ -172206,6 +173614,7 @@ const element_predicate_lifetime$388 = (
 	>
 ): ReturnType<typeof b.wherePredicateLifetime> => {
 	refuseUnheld('element.predicate.lifetime', input, ['bounded', 'bounds']);
+	if (input.bounds === undefined) return missing('element.predicate.lifetime.bounds');
 	return b.wherePredicateLifetime({
 		bounded: element_predicate_lifetime$388_bounded(input.bounded),
 		bounds: b.traitBounds(
@@ -172755,6 +174164,7 @@ const expression_call$273 = (
 	input: ArmInput<PathInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.callExpression> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee', 'typeArguments']);
+	if (input.arguments === undefined) return missing('expression.call.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	if ((input.typeArguments ?? []).length === 0)
@@ -172779,7 +174189,8 @@ const expression_call$273 = (
 			(input.typeArguments !== undefined &&
 				!(Array.isArray(input.typeArguments) && input.typeArguments.length === 0))) &&
 		((input.typeArguments ?? []).length === 0 || input.callee !== undefined)
-	)
+	) {
+		if (input.typeArguments === undefined) return missing('expression.call.typeArguments');
 		return b.callExpression({
 			arguments: listed(input.arguments)
 				? b.arguments(
@@ -172807,6 +174218,7 @@ const expression_call$273 = (
 				)
 			})
 		});
+	}
 	throw noFormBuildsError('rust', 'expression.call', input, []);
 };
 const expression_call_macro$256 = (
@@ -172822,6 +174234,7 @@ const expression_call_member$273 = (
 	input: ArmInput<PathInput<RustMap, 'expression.call.member', 'call.member' | 'member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.callExpression> => {
 	refuseUnheld('expression.call.member', input, ['arguments', 'callee', 'typeArguments']);
+	if (input.arguments === undefined) return missing('expression.call.member.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	if ((input.typeArguments ?? []).length === 0)
@@ -172847,7 +174260,8 @@ const expression_call_member$273 = (
 			(input.typeArguments !== undefined &&
 				!(Array.isArray(input.typeArguments) && input.typeArguments.length === 0))) &&
 		((input.typeArguments ?? []).length === 0 || input.callee !== undefined)
-	)
+	) {
+		if (input.typeArguments === undefined) return missing('expression.call.member.typeArguments');
 		return b.callExpression({
 			arguments: listed(input.arguments)
 				? b.arguments(
@@ -172876,6 +174290,7 @@ const expression_call_member$273 = (
 				)
 			})
 		});
+	}
 	throw noFormBuildsError('rust', 'expression.call.member', input, []);
 };
 const expression_call_qualified$273 = (
@@ -172885,6 +174300,7 @@ const expression_call_qualified$273 = (
 	>
 ): ReturnType<typeof b.callExpression> => {
 	refuseUnheld('expression.call.qualified', input, ['arguments', 'callee', 'typeArguments']);
+	if (input.arguments === undefined) return missing('expression.call.qualified.arguments');
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
 	if ((input.typeArguments ?? []).length === 0)
@@ -172904,7 +174320,8 @@ const expression_call_qualified$273 = (
 			(input.typeArguments !== undefined &&
 				!(Array.isArray(input.typeArguments) && input.typeArguments.length === 0))) &&
 		((input.typeArguments ?? []).length === 0 || input.callee !== undefined)
-	)
+	) {
+		if (input.typeArguments === undefined) return missing('expression.call.qualified.typeArguments');
 		return b.callExpression({
 			arguments: b.arguments(
 				holdsNone('expression.call.qualified.arguments', arguments$first, input.arguments ?? [])
@@ -172927,6 +174344,7 @@ const expression_call_qualified$273 = (
 				)
 			})
 		});
+	}
 	throw noFormBuildsError('rust', 'expression.call.qualified', input, []);
 };
 const expression_cast_conversion$270 = (
@@ -172972,6 +174390,7 @@ const expression_collection_struct$279 = (
 	>
 ): ReturnType<typeof b.structExpression> => {
 	refuseUnheld('expression.collection.struct', input, ['fields', 'type']);
+	if (input.fields === undefined) return missing('expression.collection.struct.fields');
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.structExpression({
@@ -172993,6 +174412,7 @@ const expression_collection_tuple$277 = (
 	>
 ): ReturnType<typeof b.tupleExpression> => {
 	refuseUnheld('expression.collection.tuple', input, ['elements']);
+	if (input.elements === undefined) return missing('expression.collection.tuple.elements');
 	return b.tupleExpression(
 		b.tupleExpressionElements(
 			...atLeast(
@@ -173007,6 +174427,7 @@ const expression_instantiation$242 = (
 	input: ArmInput<PathInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 ): ReturnType<typeof b.genericFunction> => {
 	refuseUnheld('expression.instantiation', input, ['function', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('expression.instantiation.typeArguments');
 	return b.genericFunction({
 		function: expression_instantiation$242_function(input.function),
 		typeArguments: b.typeArguments(
@@ -173029,6 +174450,8 @@ const expression_lambda$375 = (
 		['parameters', 'returnType', 'statements', 'trailingExpression'],
 		['async', 'move', 'static']
 	);
+	if (input.parameters === undefined) return missing('expression.lambda.parameters');
+	if (input.statements === undefined) return missing('expression.lambda.statements');
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -173071,9 +174494,13 @@ const expression_lambda$376 = (
 		['body', 'parameters', 'statements', 'trailingExpression'],
 		['async', 'move', 'static']
 	);
+	if (input.parameters === undefined) return missing('expression.lambda.parameters');
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
-	if (input.statements === undefined && input.trailingExpression === undefined)
+	if (
+		(input.statements === undefined || (input.body !== undefined && (input.statements ?? []).length === 0)) &&
+		input.trailingExpression === undefined
+	)
 		return b.closureExpressionExpr({
 			parameters: listed(input.parameters)
 				? holdsNone('expression.lambda.parameters', parameters$first, listed(input.parameters) ? input.parameters : [])
@@ -173090,7 +174517,8 @@ const expression_lambda$376 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			move: (input.$modifiers ?? []).includes('move')
 		});
-	if (input.body === undefined)
+	if (input.body === undefined) {
+		if (input.statements === undefined) return missing('expression.lambda.statements');
 		return b.closureExpressionExpr({
 			parameters: listed(input.parameters)
 				? holdsNone('expression.lambda.parameters', parameters$first, listed(input.parameters) ? input.parameters : [])
@@ -173114,6 +174542,7 @@ const expression_lambda$376 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			move: (input.$modifiers ?? []).includes('move')
 		});
+	}
 	throw noFormBuildsError('rust', 'expression.lambda', input, []);
 };
 const expression_member$305 = (
@@ -173360,6 +174789,7 @@ const identifier_qualified$262 = (
 };
 const identifier_receiver$128 = (input: PathInput<RustMap, 'identifier.receiver'>) => {
 	refuseUnheld('identifier.receiver', input, ['$value']);
+	refuseOtherValue('identifier.receiver', input, 'self');
 	return 128;
 };
 const literal_boolean$118 = (input: PathInput<RustMap, 'literal.boolean'>) => {
@@ -173372,10 +174802,12 @@ const literal_boolean$119 = (input: PathInput<RustMap, 'literal.boolean'>) => {
 };
 const literal_boolean_false$119 = (input: PathInput<RustMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
+	refuseOtherValue('literal.boolean.false', input, false);
 	return 119;
 };
 const literal_boolean_true$118 = (input: PathInput<RustMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
+	refuseOtherValue('literal.boolean.true', input, true);
 	return 118;
 };
 const literal_character$145 = (
@@ -173924,6 +175356,7 @@ const pattern_expression_binary_logical_or$441 = (
 	>
 ): ReturnType<typeof b.orPatternList> => {
 	refuseUnheld('pattern.expression.binary.logical.or', input, ['patterns']);
+	if (input.patterns === undefined) return missing('pattern.expression.binary.logical.or.patterns');
 	return b.orPatternList(
 		b.orPatternElements(
 			...atLeast(
@@ -173941,6 +175374,7 @@ const pattern_expression_call_construct$315 = (
 	>
 ): ReturnType<typeof b.tupleStructPattern> => {
 	refuseUnheld('pattern.expression.call.construct', input, ['arguments', 'type']);
+	if (input.arguments === undefined) return missing('pattern.expression.call.construct.arguments');
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
 	return b.tupleStructPattern({
@@ -173963,6 +175397,7 @@ const pattern_expression_call_construct$316 = (
 	>
 ): ReturnType<typeof b.structPattern> => {
 	refuseUnheld('pattern.expression.call.construct', input, ['fields', 'type']);
+	if (input.fields === undefined) return missing('pattern.expression.call.construct.fields');
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.structPattern({
@@ -174030,6 +175465,7 @@ const pattern_expression_instantiation$312 = (
 	>
 ): ReturnType<typeof b.genericPattern> => {
 	refuseUnheld('pattern.expression.instantiation', input, ['type', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('pattern.expression.instantiation.typeArguments');
 	return b.genericPattern({
 		type: pattern_expression_instantiation$312_type(input.type),
 		typeArguments: b.typeArguments(
@@ -174356,6 +175792,8 @@ const statement_if$284 = (
 			}),
 			alternative: alternative$only === undefined ? undefined : b.elseClause(alternative$only)
 		});
+	if ((input.alternative ?? []).length > 1)
+		throw new Error('statement.if.alternative holds one value, not ' + (input.alternative ?? []).length);
 	throw noFormBuildsError('rust', 'statement.if', input, []);
 };
 const statement_import$223 = (
@@ -174514,6 +175952,7 @@ const statement_match$289 = (
 	input: ArmInput<PathInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
 ): ReturnType<typeof b.matchExpression> => {
 	refuseUnheld('statement.match', input, ['arms', 'subject']);
+	if (input.arms === undefined) return missing('statement.match.arms');
 	const arms$last = (input.arms ?? []).at(-1);
 	const arms$before = (input.arms ?? []).slice(0, -1);
 	return b.matchExpression({
@@ -174536,6 +175975,7 @@ const type_abstract$252 = (
 	input: ArmInput<PathInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
 ): ReturnType<typeof b.abstractType> => {
 	refuseUnheld('type.abstract', input, ['bounds']);
+	if (input.bounds === undefined) return missing('type.abstract.bounds');
 	return b.abstractType(
 		b.abstractTypeElements(...atLeast('type.abstract.bounds', 1, (input.bounds ?? []).map(type_abstract$252_bounds)))
 	);
@@ -174544,6 +175984,7 @@ const type_dynamic$253 = (
 	input: ArmInput<PathInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
 ): ReturnType<typeof b.dynamicType> => {
 	refuseUnheld('type.dynamic', input, ['bounds']);
+	if (input.bounds === undefined) return missing('type.dynamic.bounds');
 	return b.dynamicType(
 		b.dynamicTypeElements(...atLeast('type.dynamic.bounds', 1, (input.bounds ?? []).map(type_dynamic$253_bounds)))
 	);
@@ -174552,6 +175993,7 @@ const type_dynamic_bare$245 = (
 	input: ArmInput<PathInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
 ): ReturnType<typeof b.boundedType> => {
 	refuseUnheld('type.dynamic.bare', input, ['bounds']);
+	if (input.bounds === undefined) return missing('type.dynamic.bare.bounds');
 	return b.boundedType(
 		b.boundedTypeElements(
 			...atLeast('type.dynamic.bare.bounds', 1, (input.bounds ?? []).map(type_dynamic_bare$245_bounds))
@@ -174589,7 +176031,10 @@ const type_expression_collection_list_sized$238 = (
 			input.element === undefined
 				? missing('type.expression.collection.list.sized.element')
 				: type_expression_collection_list_sized$238_element(input.element),
-		length: type_expression_collection_list_sized$238_length(input.length)
+		length:
+			input.length === undefined
+				? missing('type.expression.collection.list.sized.length')
+				: type_expression_collection_list_sized$238_length(input.length)
 	});
 };
 const type_expression_collection_tuple$240 = (
@@ -174599,6 +176044,7 @@ const type_expression_collection_tuple$240 = (
 	>
 ): ReturnType<typeof b.tupleType> => {
 	refuseUnheld('type.expression.collection.tuple', input, ['elements']);
+	if (input.elements === undefined) return missing('type.expression.collection.tuple.elements');
 	return b.tupleType(
 		b.tupleTypeElements(
 			...atLeast(
@@ -174613,6 +176059,7 @@ const type_expression_function$386 = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionTypeTrait> => {
 	refuseUnheld('type.expression.function', input, ['parameters', 'returnType', 'trait']);
+	if (input.parameters === undefined) return missing('type.expression.function.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	return b.functionTypeTrait({
@@ -174635,6 +176082,7 @@ const type_expression_function$387 = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionTypePointer> => {
 	refuseUnheld('type.expression.function', input, ['extern', 'parameters', 'returnType', 'typeParameters'], ['unsafe']);
+	if (input.parameters === undefined) return missing('type.expression.function.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -174672,6 +176120,7 @@ const type_expression_instantiation$243 = (
 	>
 ): ReturnType<typeof b.genericType> => {
 	refuseUnheld('type.expression.instantiation', input, ['type', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('type.expression.instantiation.typeArguments');
 	return b.genericType({
 		type:
 			input.type === undefined
@@ -174695,6 +176144,7 @@ const type_expression_instantiation_turbofish$244 = (
 	>
 ): ReturnType<typeof b.genericTypeWithTurbofish> => {
 	refuseUnheld('type.expression.instantiation.turbofish', input, ['type', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('type.expression.instantiation.turbofish.typeArguments');
 	return b.genericTypeWithTurbofish({
 		type: type_expression_instantiation_turbofish$244_type(input.type),
 		typeArguments: b.typeArguments(
@@ -174932,9 +176382,18 @@ const clause_bounds_use = (input: PathInput<RustMap, 'clause.bounds.use'>): Retu
 };
 const clause_case_match = (
 	input: ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$Slots>
-): ReturnType<typeof b.matchArmBlock> => {
+): ReturnType<typeof b.matchArmBlock> | ReturnType<typeof b.matchArmExpression> => {
 	refuseOtherPath('clause.case.match', input);
-	return clause_case_match$401(input);
+	if (
+		(input.body === undefined ||
+			[284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310].includes(
+				clause_case_match$401_body$kind(input.body) ?? -1
+			)) &&
+		input.body !== undefined &&
+		input.pattern !== undefined
+	)
+		return clause_case_match$401(input);
+	return clause_case_match$400(input);
 };
 const clause_import_list = (
 	input: ArmInput<PathInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>
@@ -176591,7 +178050,7 @@ const expression_unary_not = (
 	return expression_unary_not$264(input);
 };
 const expression_unit = (input: PathInput<RustMap, 'expression.unit'>) => {
-	refuseOtherPath('expression.unit', input);
+	refuseOtherPath('expression.unit', input, ['()']);
 	return expression_unit$278(input);
 };
 const expression_yield = (
@@ -176605,7 +178064,7 @@ const file = (input: ArmInput<PathInput<RustMap, 'file'>, file$Slots>): ReturnTy
 	return file$176(input);
 };
 const identifier = (input: PathInput<RustMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	refuseOtherPath('identifier', input);
+	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
 };
 const identifier_label = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
@@ -176617,7 +178076,7 @@ const identifier_lifetime = (input: PathInput<RustMap, 'identifier.lifetime'>): 
 	return identifier_lifetime$237(input);
 };
 const identifier_receiver = (input: PathInput<RustMap, 'identifier.receiver'>) => {
-	refuseOtherPath('identifier.receiver', input);
+	refuseOtherPath('identifier.receiver', input, ['self']);
 	return identifier_receiver$128(input);
 };
 const literal_boolean = (input: PathInput<RustMap, 'literal.boolean'>) => {
@@ -176643,7 +178102,7 @@ const literal_character = (
 	| ReturnType<typeof b.charLiteralEscapedUnicodeBraced>
 	| ReturnType<typeof b.charLiteralEscapedUnicodeFixed>
 	| ReturnType<typeof b.charLiteral.empty> => {
-	refuseOtherPath('literal.character', input);
+	refuseOtherPath('literal.character', input, true);
 	if (
 		(typeof input.content !== 'string'
 			? !partIs(input.content, 'literal.string.escape')
@@ -176764,7 +178223,7 @@ const literal_string_raw = (input: PathInput<RustMap, 'literal.string.raw'>): Re
 	return literal_string_raw$330(input);
 };
 const literal_string_text = (input: PathInput<RustMap, 'literal.string.text'>): ReturnType<typeof b.stringContent> => {
-	refuseOtherPath('literal.string.text', input);
+	refuseOtherPath('literal.string.text', input, true);
 	return literal_string_text$157(input);
 };
 const macro_clause_case_match = (
@@ -177089,7 +178548,7 @@ const modifier_visibility_public = (
 	return modifier_visibility_public$385$234(input);
 };
 const modifier_visibility_public_internal = (input: PathInput<RustMap, 'modifier.visibility.public.internal'>) => {
-	refuseOtherPath('modifier.visibility.public.internal', input);
+	refuseOtherPath('modifier.visibility.public.internal', input, ['crate']);
 	if (input === 'crate') return modifier_visibility_public_internal$488(input);
 	return modifier_visibility_public_internal$385$234(input);
 };
@@ -177123,7 +178582,7 @@ const pattern_declaration_variable = (
 	return pattern_declaration_variable$322(input);
 };
 const pattern_element_struct_base = (input: PathInput<RustMap, 'pattern.element.struct.base'>) => {
-	refuseOtherPath('pattern.element.struct.base', input);
+	refuseOtherPath('pattern.element.struct.base', input, ['..']);
 	return pattern_element_struct_base$318(input);
 };
 const pattern_element_struct_field = (
@@ -177231,7 +178690,7 @@ const pattern_statement_block_const = (
 	return pattern_statement_block_const$487(input);
 };
 const pattern_wildcard = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
-	refuseOtherPath('pattern.wildcard', input);
+	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$438(input);
 };
 const statement_block = (
@@ -177283,7 +178742,7 @@ const statement_continue = (
 	return statement_continue$302(input);
 };
 const statement_empty = (input: PathInput<RustMap, 'statement.empty'>) => {
-	refuseOtherPath('statement.empty', input);
+	refuseOtherPath('statement.empty', input, [';']);
 	return statement_empty$178(input);
 };
 const statement_if = (
@@ -177441,11 +178900,30 @@ const type_expression_reference_raw = (
 	return type_expression_reference_raw$392(input);
 };
 const type_expression_unit = (input: PathInput<RustMap, 'type.expression.unit'>) => {
-	refuseOtherPath('type.expression.unit', input);
+	refuseOtherPath('type.expression.unit', input, ['()']);
 	return type_expression_unit$241(input);
 };
 const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {
-	refuseOtherPath('type.primitive', input);
+	refuseOtherPath('type.primitive', input, [
+		'!',
+		'bool',
+		'char',
+		'f32',
+		'f64',
+		'i128',
+		'i16',
+		'i32',
+		'i64',
+		'i8',
+		'isize',
+		'str',
+		'u128',
+		'u16',
+		'u32',
+		'u64',
+		'u8',
+		'usize'
+	]);
 	if (input === 'u8') return type_primitive$61(input);
 	if (input === 'i8') return type_primitive$62(input);
 	if (input === 'u16') return type_primitive$63(input);
@@ -177466,63 +178944,63 @@ const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {
 	throw noFormBuildsError('rust', 'type.primitive', input, []);
 };
 const type_primitive_boolean = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
-	refuseOtherPath('type.primitive.boolean', input);
+	refuseOtherPath('type.primitive.boolean', input, ['bool']);
 	return type_primitive_boolean$75(input);
 };
 const type_primitive_character = (input: PathInput<RustMap, 'type.primitive.character'>) => {
-	refuseOtherPath('type.primitive.character', input);
+	refuseOtherPath('type.primitive.character', input, ['char']);
 	return type_primitive_character$77(input);
 };
 const type_primitive_floating_float32 = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
-	refuseOtherPath('type.primitive.floating.float32', input);
+	refuseOtherPath('type.primitive.floating.float32', input, ['f32']);
 	return type_primitive_floating_float32$73(input);
 };
 const type_primitive_floating_float64 = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
-	refuseOtherPath('type.primitive.floating.float64', input);
+	refuseOtherPath('type.primitive.floating.float64', input, ['f64']);
 	return type_primitive_floating_float64$74(input);
 };
 const type_primitive_integral_int128 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
-	refuseOtherPath('type.primitive.integral.int128', input);
+	refuseOtherPath('type.primitive.integral.int128', input, ['i128', 'u128']);
 	if (input === 'u128') return type_primitive_integral_int128$69(input);
 	if (input === 'i128') return type_primitive_integral_int128$70(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int128', input, []);
 };
 const type_primitive_integral_int16 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
-	refuseOtherPath('type.primitive.integral.int16', input);
+	refuseOtherPath('type.primitive.integral.int16', input, ['i16', 'u16']);
 	if (input === 'u16') return type_primitive_integral_int16$63(input);
 	if (input === 'i16') return type_primitive_integral_int16$64(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int16', input, []);
 };
 const type_primitive_integral_int32 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
-	refuseOtherPath('type.primitive.integral.int32', input);
+	refuseOtherPath('type.primitive.integral.int32', input, ['i32', 'u32']);
 	if (input === 'u32') return type_primitive_integral_int32$65(input);
 	if (input === 'i32') return type_primitive_integral_int32$66(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int32', input, []);
 };
 const type_primitive_integral_int64 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
-	refuseOtherPath('type.primitive.integral.int64', input);
+	refuseOtherPath('type.primitive.integral.int64', input, ['i64', 'u64']);
 	if (input === 'u64') return type_primitive_integral_int64$67(input);
 	if (input === 'i64') return type_primitive_integral_int64$68(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int64', input, []);
 };
 const type_primitive_integral_int8 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
-	refuseOtherPath('type.primitive.integral.int8', input);
+	refuseOtherPath('type.primitive.integral.int8', input, ['i8', 'u8']);
 	if (input === 'u8') return type_primitive_integral_int8$61(input);
 	if (input === 'i8') return type_primitive_integral_int8$62(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int8', input, []);
 };
 const type_primitive_integral_size = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
-	refuseOtherPath('type.primitive.integral.size', input);
+	refuseOtherPath('type.primitive.integral.size', input, ['isize', 'usize']);
 	if (input === 'isize') return type_primitive_integral_size$71(input);
 	if (input === 'usize') return type_primitive_integral_size$72(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.size', input, []);
 };
 const type_primitive_never = (input: PathInput<RustMap, 'type.primitive.never'>) => {
-	refuseOtherPath('type.primitive.never', input);
+	refuseOtherPath('type.primitive.never', input, ['!']);
 	return type_primitive_never$251(input);
 };
 const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'>) => {
-	refuseOtherPath('type.primitive.string', input);
+	refuseOtherPath('type.primitive.string', input, ['str']);
 	return type_primitive_string$76(input);
 };
 const type_qualified = (

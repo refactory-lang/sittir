@@ -46307,7 +46307,8 @@
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
-					"when": []
+					"when": [],
+					"fixedText": "this"
 				}
 			]
 		},
@@ -46319,7 +46320,8 @@
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
-					"when": []
+					"when": [],
+					"fixedText": "super"
 				}
 			]
 		},
@@ -47372,6 +47374,7 @@
 				{
 					"kind": 143,
 					"builder": "escapeSequenceOctal",
+					"numberTaken": true,
 					"slots": [],
 					"presets": [],
 					"modifiers": {},

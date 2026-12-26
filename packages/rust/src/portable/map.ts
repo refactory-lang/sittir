@@ -252,7 +252,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<'path'>;
+			readonly $forms: V.Form<'path', 'tokens'> | V.Form<'path', 'value'>;
 		};
 		readonly 'clause.bounds.higher_ranked': {
 			readonly type:
@@ -7853,7 +7853,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'type'>;
@@ -7912,7 +7912,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'type'>;
@@ -7971,7 +7971,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'type'>;
@@ -8030,7 +8030,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'type'>;
@@ -8089,7 +8089,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'type'>;
@@ -8155,7 +8155,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'path' | 'type'> | V.Form<'path' | 'type', 'name'>;
+			readonly $forms: V.Form<'path' | 'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'path' | 'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'path' | 'type'>;
@@ -14767,7 +14767,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.foreign': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
@@ -14968,7 +14968,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -15068,7 +15068,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public.internal': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -15168,7 +15168,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public.parent': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -15268,7 +15268,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public.restricted': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -15375,7 +15375,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name' | 'path', 'statements'> | V.Form<'name' | 'path' | 'statements'>;
+			readonly $forms: V.Form<'name' | 'path'>;
 		};
 		readonly 'declaration.parameter': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -15476,12 +15476,11 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
 			readonly $forms:
-				| V.Form<'type', never, { readonly name: 'self' }>
 				| V.Form<'name', 'attributes' | 'type'>
 				| V.Form<'name' | 'type'>
-				| V.Form<'attributes' | 'type', 'name'>;
+				| V.Form<'attributes' | 'type', 'name', {}, never, never, 'attributes'>;
 			readonly $arms: {
-				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name'>;
+				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name', {}, never, never, 'attributes'>;
 				readonly closure_parameter: V.Form<'name', 'attributes' | 'type'>;
 				readonly parameter: V.Form<
 					never,
@@ -18143,7 +18142,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<'name' | 'type', 'alternative'> | V.Form<'name'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.variable.private': {
 			readonly alternative: never;
@@ -19474,7 +19473,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<'name', 'value'> | V.Form<'name' | 'value'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'element.type_argument': {
 			readonly argument:
@@ -28105,7 +28104,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<'parameters', 'returnType'> | V.Form<'parameters', 'body'>;
+			readonly $forms:
+				| V.Form<'body' | 'parameters', 'returnType' | 'trailingExpression', { readonly statements?: readonly [] }>
+				| V.Form<'parameters' | 'statements', 'body'>;
 		};
 		readonly 'expression.member': {
 			readonly object:
@@ -28667,7 +28668,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<never, 'end' | 'start'> | V.Form<'start', 'end'> | V.Form<'end', 'start'>;
+			readonly $forms: V.Form<never, 'end'> | V.Form<'end', 'start'>;
 		};
 		readonly 'expression.range.exclusive': {
 			readonly end:
@@ -28886,11 +28887,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms:
-				| V.Form<never, 'end' | 'start'>
-				| V.Form<'start', 'end'>
-				| V.Form<'end', 'start'>
-				| V.Form<'end' | 'start'>;
 		};
 		readonly 'expression.range.inclusive': {
 			readonly end:
@@ -30532,7 +30528,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'literal.character': {
 			readonly content: V.Read<RustMap, 'literal.string.escape'> | string;
-			readonly $forms: V.Form<'content', '$value'> | V.Form<'$value', 'content'>;
+			readonly $forms: V.Form<'content', '$value'>;
 		};
 		readonly 'literal.number.float': {
 			readonly suffix: string;
@@ -32831,7 +32827,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<'name' | 'pattern'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'pattern.element.struct.base': {
 			readonly $text: PortableTexts['pattern.element.struct.base'];
@@ -32883,7 +32879,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'member', 'pattern'> | V.Form<'member' | 'pattern'>;
+			readonly $forms: V.Form<'member'>;
 		};
 		readonly 'pattern.expression.binary.logical.or': {
 			readonly patterns:
@@ -33274,7 +33270,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'start', 'end'> | V.Form<'end', 'start'> | V.Form<'end' | 'start'>;
+			readonly $forms: V.Form<'end', 'start'> | V.Form<'start'>;
 		};
 		readonly 'pattern.expression.range.inclusive': {
 			readonly end:
@@ -33337,7 +33333,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'end', 'start'> | V.Form<'end' | 'start'>;
+			readonly $forms: V.Form<'end'>;
 		};
 		readonly 'pattern.expression.range.inclusive.legacy': {
 			readonly end:
@@ -36181,7 +36177,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<'condition'>;
+			readonly $forms: V.Form<'condition', never, {}, never, never, 'alternative'>;
 		};
 		readonly 'statement.import': {
 			readonly argument:
@@ -67710,4 +67706,6 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 	};
+	readonly bareTexts: {};
+	readonly onlyTexts: {};
 }

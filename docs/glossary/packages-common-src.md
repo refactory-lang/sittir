@@ -1659,7 +1659,11 @@ Refuses a structure that states something its builder doesn't place: a slot, a m
 
 ### `packages/common/src/portable/structures.ts::refuseOtherPath`
 
-Refuses a `null` in place of the structure, and a structure given to the build function of `path` whose `$path` names another path, or the same one by its short name: a build at the root has no slot that could tell what a short name means. Leaving `$path` out is fine. A nested structure doesn't come here, since the slot that holds it chooses the function by its `$path`.
+Refuses a `null` in place of the structure, and a structure given to the build function of `path` whose `$path` names another path, or the same one by its short name: a build at the root has no slot that could tell what a short name means. Leaving `$path` out is fine. A bare value in place of the structure is refused by name too: a text unless `texts` holds it (`true` where the path takes any text), and a number, a boolean, a list or nothing always. A nested structure doesn't come here, since the slot that holds it chooses the function by its `$path`.
+
+### `packages/common/src/portable/structures.ts::refuseOtherValue`
+
+Refuses a `$value` other than the path's own at a path made of one fixed text or value: `literal.boolean.false` takes no `$value` but `false`, and rust's `identifier.receiver` none but `'self'`. Such a path is built from its kind alone, so another value would be dropped and the wrong code written. A structure that leaves `$value` out builds, and so does one that states the value its read gives. A generated build calls it for an arm with a literal (`PortableBuildArm::literal`) that no pick test tells apart, and for one with a fixed text (`PortableBuildArm::fixedText`).
 
 ### `packages/common/src/portable/structures.ts::unrouted`
 
@@ -1679,7 +1683,7 @@ Raises that a slot, or a path's own build function, doesn't take what it is give
 
 ### `packages/common/src/portable/facts.ts::literalValueIs`
 
-Whether a structure's `$value` is the value a literal arm declares (`PortableBuildArm.literal.value`): the same boolean or number, or a bigint equal to an integer literal, since an integer read can give a bigint. Both readers pick a literal arm with it: the generated build's pick test.
+Whether a structure's `$value` is the value a literal arm declares (`PortableBuildArm.literal.value`): the same boolean, number or text, or a bigint equal to an integer literal, since an integer read can give a bigint. The generated build picks a literal arm with it, and refuses another value at a path of one value with it (`refuseOtherValue`).
 
 ### `packages/common/src/portable/facts.ts::tooFewError`
 

@@ -31557,6 +31557,7 @@
 				{
 					"kind": 107,
 					"builder": "escapeSequenceOctal",
+					"numberTaken": true,
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
