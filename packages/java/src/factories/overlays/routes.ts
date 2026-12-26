@@ -243,8 +243,10 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildMethodReference']>
 	) => ReturnType<Builders['buildMethodReference']>;
-	readonly methodReference$this: <const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'object'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'object'>>,
+	readonly methodReference$this: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMethodReference']>[0]>, 'object'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMethodReference']>[0]>, 'object'>>,
 		options?: OptionsArg<Builders['buildMethodReference']>
 	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$qualifiedThis: <
@@ -365,8 +367,10 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildMethodReference']>
 	) => ReturnType<Builders['buildMethodReference']>;
-	readonly methodReference$super: <const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'object'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'object'>>,
+	readonly methodReference$super: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMethodReference']>[0]>, 'object'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMethodReference']>[0]>, 'object'>>,
 		options?: OptionsArg<Builders['buildMethodReference']>
 	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$literal$decimalInteger: <

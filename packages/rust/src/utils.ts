@@ -1191,7 +1191,12 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'UnionItem.body', 'a built FieldDeclarationList', [201]]
 		],
 		hoisted: [
-			['visibilityModifier', 'UnionItem.visibilityModifier', 'a built VisibilityModifier', [234, 385]],
+			[
+				'visibilityModifier',
+				'UnionItem.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			],
 			['typeParameters', 'UnionItem.typeParameters', 'a built TypeParameters', [1, 218, 219, 220, 221, 237, 344, 446]],
 			['body', 'UnionItem.body', 'a built FieldDeclarationList', [201, 202, 341, 428]]
 		],
@@ -1218,7 +1223,12 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'EnumItem.body', 'a built EnumVariantList', [199]]
 		],
 		hoisted: [
-			['visibilityModifier', 'EnumItem.visibilityModifier', 'a built VisibilityModifier', [234, 385]],
+			[
+				'visibilityModifier',
+				'EnumItem.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			],
 			['typeParameters', 'EnumItem.typeParameters', 'a built TypeParameters', [1, 218, 219, 220, 221, 237, 344, 446]],
 			['body', 'EnumItem.body', 'a built EnumVariantList', [1, 199, 200, 340, 429]]
 		],
@@ -1246,7 +1256,14 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'EnumVariant.body', 'a built FieldDeclarationList / OrderedFieldDeclarationList', [201, 203]],
 			['_value', 'EnumVariant.value', 'a built Expression', [255]]
 		],
-		hoisted: [['visibilityModifier', 'EnumVariant.visibilityModifier', 'a built VisibilityModifier', [234, 385]]],
+		hoisted: [
+			[
+				'visibilityModifier',
+				'EnumVariant.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			]
+		],
 		folds: [['_value', 'enum_variant.value', 260, ['scoped_identifier']]],
 		config: ['visibilityModifier', 'name', 'body', 'value']
 	},
@@ -1273,7 +1290,14 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'FieldDeclaration.name', 'buildIdentifier(\u2026)', [1]],
 			['_type', 'FieldDeclaration.type', 'a built Type', [235]]
 		],
-		hoisted: [['visibilityModifier', 'FieldDeclaration.visibilityModifier', 'a built VisibilityModifier', [234, 385]]],
+		hoisted: [
+			[
+				'visibilityModifier',
+				'FieldDeclaration.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			]
+		],
 		folds: [['_type', 'field_declaration.type', 260, ['scoped_type_identifier']]],
 		config: ['visibilityModifier', 'name', 'type']
 	},
@@ -1288,7 +1312,10 @@ export const structure: StructureTable = Object.freeze({
 				'elements',
 				'OrderedFieldDeclarationList.elements',
 				'a built OrderedFieldDeclarationListElements',
-				[235, 342, 432]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 240, 241, 243, 245, 249, 251,
+					252, 253, 260, 342, 361, 362, 364, 386, 387, 392, 393, 432, 491
+				]
 			]
 		],
 		config: ['elements']
@@ -1307,7 +1334,12 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'ExternCrateDeclaration.name', 'buildIdentifier(\u2026)', [1]]
 		],
 		hoisted: [
-			['visibilityModifier', 'ExternCrateDeclaration.visibilityModifier', 'a built VisibilityModifier', [234, 385]]
+			[
+				'visibilityModifier',
+				'ExternCrateDeclaration.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			]
 		],
 		config: ['visibilityModifier', 'module', 'name']
 	},
@@ -1329,7 +1361,14 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'ConstItem.type', 'a built Type', [235]],
 			['_value', 'ConstItem.value', 'a built Expression', [255]]
 		],
-		hoisted: [['visibilityModifier', 'ConstItem.visibilityModifier', 'a built VisibilityModifier', [234, 385]]],
+		hoisted: [
+			[
+				'visibilityModifier',
+				'ConstItem.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			]
+		],
 		folds: [
 			['_type', 'const_item.type', 260, ['scoped_type_identifier']],
 			['_value', 'const_item.value', 260, ['scoped_identifier']]
@@ -1360,7 +1399,14 @@ export const structure: StructureTable = Object.freeze({
 			['_by_reference', 'StaticItem.byReference'],
 			['_mutable', 'StaticItem.mutable']
 		],
-		hoisted: [['visibilityModifier', 'StaticItem.visibilityModifier', 'a built VisibilityModifier', [234, 385]]],
+		hoisted: [
+			[
+				'visibilityModifier',
+				'StaticItem.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			]
+		],
 		folds: [
 			['_type', 'static_item.type', 260, ['scoped_type_identifier']],
 			['_value', 'static_item.value', 260, ['scoped_identifier']]
@@ -1390,7 +1436,12 @@ export const structure: StructureTable = Object.freeze({
 			['_trailing_where_clause', 'TypeItem.trailingWhereClause', 'a built WhereClause', [210]]
 		],
 		hoisted: [
-			['visibilityModifier', 'TypeItem.visibilityModifier', 'a built VisibilityModifier', [234, 385]],
+			[
+				'visibilityModifier',
+				'TypeItem.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			],
 			['typeParameters', 'TypeItem.typeParameters', 'a built TypeParameters', [1, 218, 219, 220, 221, 237, 344, 446]]
 		],
 		folds: [['_value', 'type_item.value', 260, ['scoped_type_identifier']]],
@@ -1434,7 +1485,12 @@ export const structure: StructureTable = Object.freeze({
 			['_unsafe', 'FunctionItem.unsafe']
 		],
 		hoisted: [
-			['visibilityModifier', 'FunctionItem.visibilityModifier', 'a built VisibilityModifier', [234, 385]],
+			[
+				'visibilityModifier',
+				'FunctionItem.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			],
 			[
 				'typeParameters',
 				'FunctionItem.typeParameters',
@@ -1445,7 +1501,10 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'FunctionItem.parameters',
 				'a built Parameters',
-				[229, 230, 231, 232, 235, 346, 430, 449, 450, 451]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 229, 230, 231, 232, 235, 238, 240, 241,
+					243, 245, 249, 251, 252, 253, 260, 346, 361, 362, 364, 386, 387, 392, 393, 430, 449, 450, 451, 491
+				]
 			]
 		],
 		folds: [['_return_type', 'function_item.returnType', 260, ['scoped_type_identifier']]],
@@ -1499,7 +1558,12 @@ export const structure: StructureTable = Object.freeze({
 			['_unsafe', 'FunctionSignatureItem.unsafe']
 		],
 		hoisted: [
-			['visibilityModifier', 'FunctionSignatureItem.visibilityModifier', 'a built VisibilityModifier', [234, 385]],
+			[
+				'visibilityModifier',
+				'FunctionSignatureItem.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			],
 			[
 				'typeParameters',
 				'FunctionSignatureItem.typeParameters',
@@ -1510,7 +1574,10 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'FunctionSignatureItem.parameters',
 				'a built Parameters',
-				[229, 230, 231, 232, 235, 346, 430, 449, 450, 451]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 229, 230, 231, 232, 235, 238, 240, 241,
+					243, 245, 249, 251, 252, 253, 260, 346, 361, 362, 364, 386, 387, 392, 393, 430, 449, 450, 451, 491
+				]
 			]
 		],
 		folds: [['_return_type', 'function_signature_item.returnType', 260, ['scoped_type_identifier']]],
@@ -1588,7 +1655,12 @@ export const structure: StructureTable = Object.freeze({
 		],
 		booleans: [['_unsafe', 'TraitItem.unsafe']],
 		hoisted: [
-			['visibilityModifier', 'TraitItem.visibilityModifier', 'a built VisibilityModifier', [234, 385]],
+			[
+				'visibilityModifier',
+				'TraitItem.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			],
 			['typeParameters', 'TraitItem.typeParameters', 'a built TypeParameters', [1, 218, 219, 220, 221, 237, 344, 446]],
 			['bounds', 'TraitItem.bounds', 'a built TraitBounds', [215, 216, 217, 237, 436]]
 		],
@@ -1762,7 +1834,14 @@ export const structure: StructureTable = Object.freeze({
 			['_visibility_modifier', 'UseDeclaration.visibilityModifier', 'a built VisibilityModifier', [234]],
 			['_argument', 'UseDeclaration.argument', 'buildIdentifier(\u2026)', [1, 129, 130, 225, 226, 227, 228, 260, 493]]
 		],
-		hoisted: [['visibilityModifier', 'UseDeclaration.visibilityModifier', 'a built VisibilityModifier', [234, 385]]],
+		hoisted: [
+			[
+				'visibilityModifier',
+				'UseDeclaration.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			]
+		],
 		folds: [['_argument', 'use_declaration.argument', 260, ['scoped_identifier']]],
 		config: ['visibilityModifier', 'argument']
 	},
@@ -1928,7 +2007,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_elements', 'elements']],
 		single: [['_elements', 'TupleType.elements']],
 		nodeOnly: [['_elements', 'TupleType.elements', 'a built TupleTypeElements', [363]]],
-		hoisted: [['elements', 'TupleType.elements', 'a built TupleTypeElements', [235, 363]]],
+		hoisted: [['elements', 'TupleType.elements', 'a built TupleTypeElements', [235, 361, 363]]],
 		config: ['elements']
 	},
 	242: {
@@ -1950,7 +2029,11 @@ export const structure: StructureTable = Object.freeze({
 				'typeArguments',
 				'GenericFunction.typeArguments',
 				'a built TypeArguments',
-				[235, 237, 247, 248, 310, 325, 348, 433]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 118, 119, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 235, 237, 238, 240, 241, 243, 245, 247, 248, 249, 251, 252, 253, 260, 310, 325, 329,
+					330, 348, 361, 362, 364, 386, 387, 392, 393, 433, 491
+				]
 			]
 		],
 		folds: [['_function', 'generic_function.function', 260, ['scoped_identifier']]],
@@ -1971,7 +2054,16 @@ export const structure: StructureTable = Object.freeze({
 			['_type_arguments', 'GenericType.typeArguments', 'a built TypeArguments', [247]]
 		],
 		hoisted: [
-			['typeArguments', 'GenericType.typeArguments', 'a built TypeArguments', [235, 237, 247, 248, 310, 325, 348, 433]]
+			[
+				'typeArguments',
+				'GenericType.typeArguments',
+				'a built TypeArguments',
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 118, 119, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 235, 237, 238, 240, 241, 243, 245, 247, 248, 249, 251, 252, 253, 260, 310, 325, 329,
+					330, 348, 361, 362, 364, 386, 387, 392, 393, 433, 491
+				]
+			]
 		],
 		folds: [['_type', 'generic_type.type', 260, ['scoped_type_identifier']]],
 		config: ['type', 'typeArguments']
@@ -1995,7 +2087,11 @@ export const structure: StructureTable = Object.freeze({
 				'typeArguments',
 				'GenericTypeWithTurbofish.typeArguments',
 				'a built TypeArguments',
-				[235, 237, 247, 248, 310, 325, 348, 433]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 118, 119, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 235, 237, 238, 240, 241, 243, 245, 247, 248, 249, 251, 252, 253, 260, 310, 325, 329,
+					330, 348, 361, 362, 364, 386, 387, 392, 393, 433, 491
+				]
 			]
 		],
 		folds: [['_type', 'generic_type_with_turbofish.type', 260, ['scoped_identifier']]],
@@ -2011,7 +2107,10 @@ export const structure: StructureTable = Object.freeze({
 				'elements',
 				'BoundedType.elements',
 				'a built BoundedTypeElements',
-				[1, 129, 216, 217, 237, 243, 246, 260, 361, 386, 435]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 129, 216, 217, 237, 238, 240, 241, 243,
+					246, 249, 251, 252, 253, 260, 347, 361, 362, 364, 386, 392, 393, 435, 491
+				]
 			]
 		],
 		config: ['elements']
@@ -2029,7 +2128,16 @@ export const structure: StructureTable = Object.freeze({
 		single: [['_elements', 'TypeArguments.elements']],
 		nodeOnly: [['_elements', 'TypeArguments.elements', 'a built TypeArgumentsElements', [348]]],
 		hoisted: [
-			['elements', 'TypeArguments.elements', 'a built TypeArgumentsElements', [235, 237, 248, 310, 325, 348, 433]]
+			[
+				'elements',
+				'TypeArguments.elements',
+				'a built TypeArgumentsElements',
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 118, 119, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 235, 237, 238, 240, 241, 243, 245, 248, 249, 251, 252, 253, 260, 310, 325, 329, 330,
+					348, 361, 362, 364, 386, 387, 392, 393, 433, 491
+				]
+			]
 		],
 		config: ['elements']
 	},
@@ -2050,7 +2158,16 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'TypeBinding.type', 'a built Type', [235]]
 		],
 		hoisted: [
-			['typeArguments', 'TypeBinding.typeArguments', 'a built TypeArguments', [235, 237, 247, 248, 310, 325, 348, 433]]
+			[
+				'typeArguments',
+				'TypeBinding.typeArguments',
+				'a built TypeArguments',
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 118, 119, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 235, 237, 238, 240, 241, 243, 245, 247, 248, 249, 251, 252, 253, 260, 310, 325, 329,
+					330, 348, 361, 362, 364, 386, 387, 392, 393, 433, 491
+				]
+			]
 		],
 		folds: [['_type', 'type_binding.type', 260, ['scoped_type_identifier']]],
 		config: ['associatedType', 'typeArguments', 'type']
@@ -2081,7 +2198,10 @@ export const structure: StructureTable = Object.freeze({
 				'elements',
 				'AbstractType.elements',
 				'a built AbstractTypeElements',
-				[1, 129, 216, 217, 237, 243, 246, 260, 360, 386, 435]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 129, 216, 217, 237, 238, 240, 241, 243,
+					246, 249, 251, 252, 253, 260, 347, 360, 362, 364, 386, 392, 393, 435, 491
+				]
 			]
 		],
 		config: ['elements']
@@ -2096,7 +2216,10 @@ export const structure: StructureTable = Object.freeze({
 				'elements',
 				'DynamicType.elements',
 				'a built DynamicTypeElements',
-				[1, 129, 216, 217, 237, 243, 246, 260, 359, 386, 435]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 129, 216, 217, 237, 238, 240, 241, 243,
+					246, 249, 251, 252, 253, 260, 347, 359, 362, 364, 386, 392, 393, 435, 491
+				]
 			]
 		],
 		config: ['elements']
@@ -2301,7 +2424,18 @@ export const structure: StructureTable = Object.freeze({
 			],
 			['_arguments', 'CallExpression.arguments', 'a built Arguments', [274]]
 		],
-		hoisted: [['arguments', 'CallExpression.arguments', 'a built Arguments', [255, 274, 349, 431]]],
+		hoisted: [
+			[
+				'arguments',
+				'CallExpression.arguments',
+				'a built Arguments',
+				[
+					1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 264, 265, 267,
+					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 301, 302, 303, 304, 305,
+					306, 307, 308, 309, 310, 329, 330, 349, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 431, 444, 445
+				]
+			]
+		],
 		folds: [['_function', 'call_expression.function', 260, ['scoped_identifier']]],
 		config: ['function', 'arguments']
 	},
@@ -2309,7 +2443,18 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'arguments',
 		single: [['_elements', 'Arguments.elements']],
 		nodeOnly: [['_elements', 'Arguments.elements', 'a built ArgumentsElements', [349]]],
-		hoisted: [['elements', 'Arguments.elements', 'a built ArgumentsElements', [255, 349, 431]]],
+		hoisted: [
+			[
+				'elements',
+				'Arguments.elements',
+				'a built ArgumentsElements',
+				[
+					1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 264, 265, 267,
+					268, 269, 270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 301, 302, 303, 304, 305, 306,
+					307, 308, 309, 310, 329, 330, 349, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 431, 444, 445
+				]
+			]
+		],
 		config: ['elements']
 	},
 	276: {
@@ -2342,7 +2487,18 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'StructExpression.type', 'buildIdentifier(\u2026)', [1, 244, 260]],
 			['_body', 'StructExpression.body', 'a built FieldInitializerList', [280]]
 		],
-		hoisted: [['body', 'StructExpression.body', 'a built FieldInitializerList', [1, 280, 281, 282, 283, 350]]],
+		hoisted: [
+			[
+				'body',
+				'StructExpression.body',
+				'a built FieldInitializerList',
+				[
+					1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268,
+					269, 270, 271, 272, 273, 276, 277, 278, 279, 280, 281, 282, 283, 284, 289, 294, 295, 296, 297, 301, 302, 303,
+					304, 305, 306, 307, 308, 309, 310, 329, 330, 350, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 444, 445
+				]
+			]
+		],
 		folds: [['_type', 'struct_expression.type', 260, ['scoped_type_identifier_in_expression_position']]],
 		config: ['type', 'body']
 	},
@@ -2355,7 +2511,11 @@ export const structure: StructureTable = Object.freeze({
 				'initializers',
 				'FieldInitializerList.initializers',
 				'a built FieldInitializerListElements',
-				[1, 281, 282, 283, 350]
+				[
+					1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268,
+					269, 270, 271, 272, 273, 276, 277, 278, 279, 281, 282, 283, 284, 289, 294, 295, 296, 297, 301, 302, 303, 304,
+					305, 306, 307, 308, 309, 310, 329, 330, 350, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 444, 445
+				]
 			]
 		],
 		config: ['initializers']
@@ -2740,7 +2900,11 @@ export const structure: StructureTable = Object.freeze({
 				'typeArguments',
 				'GenericPattern.typeArguments',
 				'a built TypeArguments',
-				[235, 237, 247, 248, 310, 325, 348, 433]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 118, 119, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 235, 237, 238, 240, 241, 243, 245, 247, 248, 249, 251, 252, 253, 260, 310, 325, 329,
+					330, 348, 361, 362, 364, 386, 387, 392, 393, 433, 491
+				]
 			]
 		],
 		folds: [['_type', 'generic_pattern.type', 260, ['scoped_identifier']]],
@@ -2750,14 +2914,14 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'tuple_pattern',
 		single: [['_elements', 'TuplePattern.elements']],
 		nodeOnly: [['_elements', 'TuplePattern.elements', 'a built TuplePatternElements', [443]]],
-		hoisted: [['elements', 'TuplePattern.elements', 'a built TuplePatternElements', [311, 443]]],
+		hoisted: [['elements', 'TuplePattern.elements', 'a built TuplePatternElements', [311, 354, 443]]],
 		config: ['elements']
 	},
 	314: {
 		kind: 'slice_pattern',
 		single: [['_elements', 'SlicePattern.elements']],
 		nodeOnly: [['_elements', 'SlicePattern.elements', 'a built Patterns', [351]]],
-		hoisted: [['elements', 'SlicePattern.elements', 'a built Patterns', [311, 351]]],
+		hoisted: [['elements', 'SlicePattern.elements', 'a built Patterns', [311, 351, 354]]],
 		config: ['elements']
 	},
 	315: {
@@ -2771,7 +2935,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'TupleStructPattern.type', 'buildIdentifier(\u2026)', [1, 244, 260]],
 			['_arguments', 'TupleStructPattern.arguments', 'a built Patterns', [351]]
 		],
-		hoisted: [['arguments', 'TupleStructPattern.arguments', 'a built Patterns', [311, 351]]],
+		hoisted: [['arguments', 'TupleStructPattern.arguments', 'a built Patterns', [311, 351, 354]]],
 		folds: [['_type', 'tuple_struct_pattern.type', 260, ['scoped_identifier']]],
 		config: ['type', 'arguments']
 	},
@@ -2786,7 +2950,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'StructPattern.type', 'buildIdentifier(\u2026)', [1, 244, 260]],
 			['_fields', 'StructPattern.fields', 'a built StructPatternElements', [352]]
 		],
-		hoisted: [['fields', 'StructPattern.fields', 'a built StructPatternElements', [317, 352]]],
+		hoisted: [['fields', 'StructPattern.fields', 'a built StructPatternElements', [1, 317, 352]]],
 		folds: [['_type', 'struct_pattern.type', 260, ['scoped_type_identifier_in_expression_position']]],
 		config: ['type', 'fields']
 	},
@@ -3134,7 +3298,17 @@ export const structure: StructureTable = Object.freeze({
 			['_async', 'ClosureExpressionBlock.async'],
 			['_move', 'ClosureExpressionBlock.move']
 		],
-		hoisted: [['parameters', 'ClosureExpressionBlock.parameters', 'a built ClosureParameters', [232, 299, 311, 486]]],
+		hoisted: [
+			[
+				'parameters',
+				'ClosureExpressionBlock.parameters',
+				'a built ClosureParameters',
+				[
+					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 232, 260, 299, 311, 312, 313, 314, 315,
+					316, 318, 319, 321, 322, 323, 327, 329, 330, 354, 422, 423, 424, 438, 439, 441, 442, 486, 487, 490
+				]
+			]
+		],
 		folds: [['_return_type', 'closure_expression_block.returnType', 260, ['scoped_type_identifier']]],
 		config: ['static', 'async', 'move', 'parameters', 'returnType', 'body']
 	},
@@ -3160,7 +3334,17 @@ export const structure: StructureTable = Object.freeze({
 			['_async', 'ClosureExpressionExpr.async'],
 			['_move', 'ClosureExpressionExpr.move']
 		],
-		hoisted: [['parameters', 'ClosureExpressionExpr.parameters', 'a built ClosureParameters', [232, 299, 311, 486]]],
+		hoisted: [
+			[
+				'parameters',
+				'ClosureExpressionExpr.parameters',
+				'a built ClosureParameters',
+				[
+					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 232, 260, 299, 311, 312, 313, 314, 315,
+					316, 318, 319, 321, 322, 323, 327, 329, 330, 354, 422, 423, 424, 438, 439, 441, 442, 486, 487, 490
+				]
+			]
+		],
 		folds: [['_body', 'closure_expression_expr.body', 260, ['scoped_identifier']]],
 		config: ['static', 'async', 'move', 'parameters', 'body']
 	},
@@ -3276,7 +3460,10 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'FunctionTypeTrait.parameters',
 				'a built Parameters',
-				[229, 230, 231, 232, 235, 346, 430, 449, 450, 451]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 229, 230, 231, 232, 235, 238, 240, 241,
+					243, 245, 249, 251, 252, 253, 260, 346, 361, 362, 364, 386, 387, 392, 393, 430, 449, 450, 451, 491
+				]
 			]
 		],
 		folds: [
@@ -3313,7 +3500,10 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'FunctionTypePointer.parameters',
 				'a built Parameters',
-				[229, 230, 231, 232, 235, 346, 430, 449, 450, 451]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 229, 230, 231, 232, 235, 238, 240, 241,
+					243, 245, 249, 251, 252, 253, 260, 346, 361, 362, 364, 386, 387, 392, 393, 430, 449, 450, 451, 491
+				]
 			]
 		],
 		folds: [['_return_type', 'function_type_pointer.returnType', 260, ['scoped_type_identifier']]],
@@ -3375,7 +3565,14 @@ export const structure: StructureTable = Object.freeze({
 			['_visibility_modifier', 'ModItemExternal.visibilityModifier', 'a built VisibilityModifier', [234]],
 			['_name', 'ModItemExternal.name', 'buildIdentifier(\u2026)', [1]]
 		],
-		hoisted: [['visibilityModifier', 'ModItemExternal.visibilityModifier', 'a built VisibilityModifier', [234, 385]]],
+		hoisted: [
+			[
+				'visibilityModifier',
+				'ModItemExternal.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			]
+		],
 		config: ['visibilityModifier', 'name']
 	},
 	391: {
@@ -3394,7 +3591,14 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'ModItemInline.name', 'buildIdentifier(\u2026)', [1]],
 			['_body', 'ModItemInline.body', 'a built DeclarationList', [195]]
 		],
-		hoisted: [['visibilityModifier', 'ModItemInline.visibilityModifier', 'a built VisibilityModifier', [234, 385]]],
+		hoisted: [
+			[
+				'visibilityModifier',
+				'ModItemInline.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			]
+		],
 		config: ['visibilityModifier', 'name', 'body']
 	},
 	392: {
@@ -3822,7 +4026,12 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'StructItemNamed.body', 'a built FieldDeclarationList', [201]]
 		],
 		hoisted: [
-			['visibilityModifier', 'StructItemNamed.visibilityModifier', 'a built VisibilityModifier', [234, 385]],
+			[
+				'visibilityModifier',
+				'StructItemNamed.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			],
 			[
 				'typeParameters',
 				'StructItemNamed.typeParameters',
@@ -3854,14 +4063,27 @@ export const structure: StructureTable = Object.freeze({
 			['_where_clause', 'StructItemTuple.whereClause', 'a built WhereClause', [210]]
 		],
 		hoisted: [
-			['visibilityModifier', 'StructItemTuple.visibilityModifier', 'a built VisibilityModifier', [234, 385]],
+			[
+				'visibilityModifier',
+				'StructItemTuple.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			],
 			[
 				'typeParameters',
 				'StructItemTuple.typeParameters',
 				'a built TypeParameters',
 				[1, 218, 219, 220, 221, 237, 344, 446]
 			],
-			['body', 'StructItemTuple.body', 'a built OrderedFieldDeclarationList', [203, 235, 342, 432]]
+			[
+				'body',
+				'StructItemTuple.body',
+				'a built OrderedFieldDeclarationList',
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 203, 235, 238, 240, 241, 243, 245, 249,
+					251, 252, 253, 260, 342, 361, 362, 364, 386, 387, 392, 393, 432, 491
+				]
+			]
 		],
 		config: ['visibilityModifier', 'name', 'typeParameters', 'body', 'whereClause']
 	},
@@ -3879,7 +4101,12 @@ export const structure: StructureTable = Object.freeze({
 			['_type_parameters', 'StructItemUnit.typeParameters', 'a built TypeParameters', [218]]
 		],
 		hoisted: [
-			['visibilityModifier', 'StructItemUnit.visibilityModifier', 'a built VisibilityModifier', [234, 385]],
+			[
+				'visibilityModifier',
+				'StructItemUnit.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			],
 			[
 				'typeParameters',
 				'StructItemUnit.typeParameters',
@@ -3978,7 +4205,12 @@ export const structure: StructureTable = Object.freeze({
 				'a built AttributeItem',
 				[1, 129, 130, 190, 192, 260, 493]
 			],
-			['visibilityModifier', 'AttributedOrderedField.visibilityModifier', 'a built VisibilityModifier', [234, 385]]
+			[
+				'visibilityModifier',
+				'AttributedOrderedField.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			]
 		],
 		folds: [['_type', 'attributed_ordered_field.type', 260, ['scoped_type_identifier']]],
 		config: ['attributeItems', 'visibilityModifier', 'type'],
@@ -4204,7 +4436,15 @@ export const structure: StructureTable = Object.freeze({
 		single: [['_elements', 'ParametersElementsReceiverGroup.elements']],
 		nodeOnly: [['_elements', 'ParametersElementsReceiverGroup.elements', 'a built ParametersElements', [346]]],
 		hoisted: [
-			['elements', 'ParametersElementsReceiverGroup.elements', 'a built ParametersElements', [231, 232, 235, 346, 430]]
+			[
+				'elements',
+				'ParametersElementsReceiverGroup.elements',
+				'a built ParametersElements',
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 136, 231, 232, 235, 238, 240, 241, 243,
+					245, 249, 251, 252, 253, 260, 346, 361, 362, 364, 386, 387, 392, 393, 430, 491
+				]
+			]
 		],
 		config: ['elements']
 	},
@@ -4295,7 +4535,12 @@ export const structure: StructureTable = Object.freeze({
 			['_unsafe', 'MethodDeclaration.unsafe']
 		],
 		hoisted: [
-			['visibilityModifier', 'MethodDeclaration.visibilityModifier', 'a built VisibilityModifier', [234, 385]],
+			[
+				'visibilityModifier',
+				'MethodDeclaration.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			],
 			[
 				'typeParameters',
 				'MethodDeclaration.typeParameters',
@@ -4306,7 +4551,10 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'MethodDeclaration.parameters',
 				'a built Parameters',
-				[229, 230, 231, 232, 235, 346, 430, 449, 450, 451]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 229, 230, 231, 232, 235, 238, 240, 241,
+					243, 245, 249, 251, 252, 253, 260, 346, 361, 362, 364, 386, 387, 392, 393, 430, 449, 450, 451, 491
+				]
 			]
 		],
 		folds: [['_return_type', 'method_declaration.returnType', 260, ['scoped_type_identifier']]],
@@ -4360,7 +4608,12 @@ export const structure: StructureTable = Object.freeze({
 			['_unsafe', 'SignatureMethodDeclaration.unsafe']
 		],
 		hoisted: [
-			['visibilityModifier', 'SignatureMethodDeclaration.visibilityModifier', 'a built VisibilityModifier', [234, 385]],
+			[
+				'visibilityModifier',
+				'SignatureMethodDeclaration.visibilityModifier',
+				'a built VisibilityModifier',
+				[129, 130, 234, 383, 384, 385, 493]
+			],
 			[
 				'typeParameters',
 				'SignatureMethodDeclaration.typeParameters',
@@ -4371,7 +4624,10 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'SignatureMethodDeclaration.parameters',
 				'a built Parameters',
-				[229, 230, 231, 232, 235, 346, 430, 449, 450, 451]
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 229, 230, 231, 232, 235, 238, 240, 241,
+					243, 245, 249, 251, 252, 253, 260, 346, 361, 362, 364, 386, 387, 392, 393, 430, 449, 450, 451, 491
+				]
 			]
 		],
 		folds: [['_return_type', 'signature_method_declaration.returnType', 260, ['scoped_type_identifier']]],

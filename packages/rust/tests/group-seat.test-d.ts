@@ -46,6 +46,16 @@ export function aMatchBlocksArmsAreOneListEndingWithTheLastArm(arms: T.MatchBloc
 	expectTrue<Equals<Extract<Before, { readonly $type: T.LastMatchArm['$type'] }>, never>>();
 }
 
+export function aMatchTakesItsArmsOnlyWithTheLastOneLast(match: T.MatchExpression.Bound, arm: T.MatchArmBlock.Bound, last: T.LastMatchArm.Bound): void {
+	match.$with.body([arm, last]);
+	match.$with.body([last]);
+	match.$with.body([]);
+	// @ts-expect-error the last arm is missing
+	match.$with.body([arm]);
+	// @ts-expect-error the last arm is not last
+	match.$with.body([last, arm]);
+}
+
 export function wholeGroupBySlotOrFlattenedKeysCompile(): void {
 	const body = engine.build.identifier('v');
 	const whole = engine.build.matchPattern({ pattern: engine.build.identifier('p') });

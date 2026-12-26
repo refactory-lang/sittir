@@ -179,6 +179,8 @@ typescript.build.declaration.function(one);   // function one() {‚èé  return 1;‚
 | per slot, its exact kinds where they are fewer than the vocabulary's | a rust `static` is named by an identifier only |
 | per path: its forms, the texts it takes, its modifiers, its facts, the nodes that read as it | |
 
+A language's package exports its map under its name (the user, 2026-12-26), for lines such as `V.BuildInput<PythonMap, 'clause.catch'>`: `import type { PythonMap } from '@sittir/python'`.
+
 - **A read type and an input type.** Only the read type is written. The input type is derived from it, so everything that can be read can be built.
 - **A map may narrow, never widen, and never take away.** One that is wider than the vocabulary doesn't compile. What a language lacks is a feature it doesn't have, and the error names that feature.
 - **Features are the unit.** A language that has a feature has all of it. Where a language would have only a part, the feature is split. Features extend each other without limit, and a feature that only combines others is a *composition*, such as c-like or object-oriented. There is no language that has everything.

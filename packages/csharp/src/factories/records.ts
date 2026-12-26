@@ -85,6 +85,56 @@ import {
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
 import * as O from './objects.js';
+import {
+	placeEach,
+	place0,
+	placeStatement,
+	place2,
+	place3,
+	placeDeclarationListBody,
+	place8,
+	place9,
+	place10,
+	placeTypeParameterConstraint,
+	place12,
+	place13,
+	place14,
+	place17,
+	place18,
+	place19,
+	place20,
+	place21,
+	place22,
+	place26,
+	place27,
+	place28,
+	place29,
+	place32,
+	place33,
+	placePattern,
+	place34,
+	place36,
+	place37,
+	place38,
+	place40,
+	place41,
+	place42,
+	place43,
+	place44,
+	place45,
+	place49,
+	place50,
+	place53,
+	place56,
+	place57,
+	place58,
+	place59,
+	place60,
+	place61,
+	place62,
+	place63,
+	place64
+} from './objects.js';
 
 import {
 	_reservedWordList_buildIdentifier,
@@ -266,7 +316,7 @@ function withCompilationUnit(node: object, setter: string, args: readonly unknow
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildCompilationUnit$set(node, 'topLevelItems', { topLevelItems: restItems(values) })
+						buildCompilationUnit$set(node, 'topLevelItems', { topLevelItems: placeEach(restItems(values), place0) })
 					)
 			);
 	}
@@ -308,7 +358,7 @@ function withGlobalStatement(node: object, setter: string, args: readonly unknow
 	switch (setter) {
 		case 'statement':
 			return applySetter(args, (value: Admit<NonNullable<T.Statement>>) =>
-				rebuilt(node, handle, () => buildGlobalStatement$patch(node, value))
+				rebuilt(node, handle, () => buildGlobalStatement$patch(node, placeStatement(value)))
 			);
 	}
 	throw new Error(`global_statement has no $with.${setter}`);
@@ -596,9 +646,10 @@ function withGlobalAttribute(node: object, setter: string, args: readonly unknow
 				'_attributes',
 				'items',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -610,8 +661,10 @@ function withGlobalAttribute(node: object, setter: string, args: readonly unknow
 									kind: TSKindId.Attributes as const,
 									items: 'items',
 									optional: false,
-									make: buildAttributes,
-									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } }
+									make: (...items: never[]) =>
+										(buildAttributes as unknown as (...items: never[]) => never)(...placeEach(items, place62)),
+									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } },
+									forms: []
 								},
 								(value: Admit<NonNullable<T.GlobalAttribute.Config>['attributes']>) =>
 									buildGlobalAttribute$set(node, 'attributes', { attributes: value })
@@ -620,11 +673,11 @@ function withGlobalAttribute(node: object, setter: string, args: readonly unknow
 					),
 				undefined,
 				(args: readonly never[]) => [
-					((v: readonly never[]) => (buildAttributes as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
+					((v: readonly never[]) =>
+						(buildAttributes as unknown as (...items: never[]) => never)(...(placeEach(v, place62) as never[])))(args)
 				],
-				TSKindId.Attributes
+				[TSKindId.Attributes],
+				[TSKindId.Attributes]
 			);
 	}
 	throw new Error(`global_attribute has no $with.${setter}`);
@@ -733,10 +786,13 @@ function withAttribute(node: object, setter: string, args: readonly unknown[]): 
 							items: 'attributeArguments',
 							optional: true,
 							empty: () => buildAttributeArgumentList(),
-							make: buildAttributeArgumentList
+							make: (...items: never[]) =>
+								(buildAttributeArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place3)),
+							forms: [],
+							alone: [TSKindId.AttributeArgumentList]
 						},
 						(value?: Admit<T.AttributeArgumentList>) =>
-							buildAttribute$set(node, 'attributeArgumentList', { attributeArgumentList: value })
+							buildAttribute$set(node, 'attributeArgumentList', { attributeArgumentList: place2(value) })
 					)
 				)
 			);
@@ -797,7 +853,7 @@ function withAttributeArgumentList(node: object, setter: string, args: readonly 
 	switch (setter) {
 		case 'attributeArguments':
 			return applySetter(args, (...vs: Admit<T.AttributeArgument>[]) =>
-				rebuilt(node, handle, () => buildAttributeArgumentList$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildAttributeArgumentList$patch(node, ...placeEach(restItems(vs), place3)))
 			);
 	}
 	throw new Error(`attribute_argument_list has no $with.${setter}`);
@@ -1031,9 +1087,10 @@ function withAttributeList(node: object, setter: string, args: readonly unknown[
 				'_attributes',
 				'items',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1045,8 +1102,10 @@ function withAttributeList(node: object, setter: string, args: readonly unknown[
 									kind: TSKindId.Attributes as const,
 									items: 'items',
 									optional: false,
-									make: buildAttributes,
-									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } }
+									make: (...items: never[]) =>
+										(buildAttributes as unknown as (...items: never[]) => never)(...placeEach(items, place62)),
+									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } },
+									forms: []
 								},
 								(value: Admit<NonNullable<T.AttributeList.Config>['attributes']>) =>
 									buildAttributeList$set(node, 'attributes', { attributes: value })
@@ -1055,11 +1114,11 @@ function withAttributeList(node: object, setter: string, args: readonly unknown[
 					),
 				undefined,
 				(args: readonly never[]) => [
-					((v: readonly never[]) => (buildAttributes as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
+					((v: readonly never[]) =>
+						(buildAttributes as unknown as (...items: never[]) => never)(...(placeEach(v, place62) as never[])))(args)
 				],
-				TSKindId.Attributes
+				[TSKindId.Attributes],
+				[TSKindId.Attributes]
 			);
 	}
 	throw new Error(`attribute_list has no $with.${setter}`);
@@ -1275,9 +1334,10 @@ function withNamespaceDeclaration(node: object, setter: string, args: readonly u
 				'_body',
 				'declarations',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1289,7 +1349,8 @@ function withNamespaceDeclaration(node: object, setter: string, args: readonly u
 									kind: TSKindId.DeclarationList as const,
 									items: 'declarations',
 									optional: false,
-									make: buildDeclarationList
+									make: buildDeclarationList,
+									forms: []
 								},
 								(value: Admit<NonNullable<T.NamespaceDeclaration.Config>['body']>) =>
 									buildNamespaceDeclaration$set(node, 'body', { body: value })
@@ -1303,7 +1364,8 @@ function withNamespaceDeclaration(node: object, setter: string, args: readonly u
 							? buildDeclarationList()
 							: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.DeclarationList
+				[TSKindId.DeclarationList],
+				[TSKindId.DeclarationList]
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.Semi | null) =>
@@ -1612,9 +1674,28 @@ function withClassDeclaration(node: object, setter: string, args: readonly unkno
 				)
 			);
 		case 'declarationListBody':
-			return applySetter(args, (value: Admit<NonNullable<T.ClassDeclaration.Config>['declarationListBody']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildClassDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'declarationListBody',
+							kind: TSKindId.DeclarationListBodyWithBody as const,
+							items: 'body',
+							optional: false,
+							make: (...items: never[]) =>
+								buildDeclarationListBodyWithBody(
+									(buildDeclarationList as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true,
+							alone: [TSKindId.DeclarationList]
+						},
+						(value: Admit<NonNullable<T.ClassDeclaration.Config>['declarationListBody']>) =>
+							buildClassDeclaration$set(node, 'declarationListBody', {
+								declarationListBody: placeDeclarationListBody(value)
+							})
+					)
 				)
 			);
 	}
@@ -1899,9 +1980,28 @@ function withStructDeclaration(node: object, setter: string, args: readonly unkn
 				)
 			);
 		case 'declarationListBody':
-			return applySetter(args, (value: Admit<NonNullable<T.StructDeclaration.Config>['declarationListBody']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildStructDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'declarationListBody',
+							kind: TSKindId.DeclarationListBodyWithBody as const,
+							items: 'body',
+							optional: false,
+							make: (...items: never[]) =>
+								buildDeclarationListBodyWithBody(
+									(buildDeclarationList as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true,
+							alone: [TSKindId.DeclarationList]
+						},
+						(value: Admit<NonNullable<T.StructDeclaration.Config>['declarationListBody']>) =>
+							buildStructDeclaration$set(node, 'declarationListBody', {
+								declarationListBody: placeDeclarationListBody(value)
+							})
+					)
 				)
 			);
 	}
@@ -2007,9 +2107,10 @@ function withEnumMemberDeclarationList(node: object, setter: string, args: reado
 				'_elements',
 				'items',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2021,7 +2122,11 @@ function withEnumMemberDeclarationList(node: object, setter: string, args: reado
 									kind: TSKindId.EnumMemberDeclarationListElements as const,
 									items: 'items',
 									optional: true,
-									make: buildEnumMemberDeclarationListElements
+									make: (...items: never[]) =>
+										(buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(
+											...placeEach(items, place63)
+										),
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.EnumMemberDeclarationListElements>>) =>
 									_buildEnumMemberDeclarationList$patch(node, value)
@@ -2033,11 +2138,12 @@ function withEnumMemberDeclarationList(node: object, setter: string, args: reado
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
+							: (buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place63) as never[])
+								))(args)
 				],
-				TSKindId.EnumMemberDeclarationListElements
+				[TSKindId.EnumMemberDeclarationListElements],
+				[TSKindId.EnumMemberDeclarationListElements]
 			);
 	}
 	throw new Error(`enum_member_declaration_list has no $with.${setter}`);
@@ -2501,9 +2607,10 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 				'_type_parameters',
 				'typeParameters',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2515,7 +2622,9 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 									kind: TSKindId.TypeParameterList as const,
 									items: 'typeParameters',
 									optional: true,
-									make: buildTypeParameterList
+									make: (...items: never[]) =>
+										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10)),
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['typeParameters']>) =>
 									buildInterfaceDeclaration$set(node, 'typeParameters', { typeParameters: value })
@@ -2527,9 +2636,12 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildTypeParameterList as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place10) as never[])
+								))(args)
 				],
-				TSKindId.TypeParameterList
+				[TSKindId.TypeParameterList],
+				[TSKindId.TypeParameterList]
 			);
 		case 'baseList':
 			return hoistedWith(
@@ -2538,9 +2650,10 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 				'_base_list',
 				'types',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2552,7 +2665,8 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 									kind: TSKindId.BaseList as const,
 									items: 'types',
 									optional: true,
-									make: buildBaseList
+									make: buildBaseList,
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['baseList']>) =>
 									buildInterfaceDeclaration$set(node, 'baseList', { baseList: value })
@@ -2566,7 +2680,8 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 						args
 					)
 				],
-				TSKindId.BaseList
+				[TSKindId.BaseList],
+				[TSKindId.BaseList]
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -2577,9 +2692,28 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 				)
 			);
 		case 'declarationListBody':
-			return applySetter(args, (value: Admit<NonNullable<T.InterfaceDeclaration.Config>['declarationListBody']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildInterfaceDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'declarationListBody',
+							kind: TSKindId.DeclarationListBodyWithBody as const,
+							items: 'body',
+							optional: false,
+							make: (...items: never[]) =>
+								buildDeclarationListBodyWithBody(
+									(buildDeclarationList as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true,
+							alone: [TSKindId.DeclarationList]
+						},
+						(value: Admit<NonNullable<T.InterfaceDeclaration.Config>['declarationListBody']>) =>
+							buildInterfaceDeclaration$set(node, 'declarationListBody', {
+								declarationListBody: placeDeclarationListBody(value)
+							})
+					)
 				)
 			);
 	}
@@ -2908,9 +3042,10 @@ function withDelegateDeclaration(node: object, setter: string, args: readonly un
 				'_type_parameters',
 				'typeParameters',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2922,7 +3057,9 @@ function withDelegateDeclaration(node: object, setter: string, args: readonly un
 									kind: TSKindId.TypeParameterList as const,
 									items: 'typeParameters',
 									optional: true,
-									make: buildTypeParameterList
+									make: (...items: never[]) =>
+										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10)),
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.DelegateDeclaration.Config>['typeParameters']>) =>
 									buildDelegateDeclaration$set(node, 'typeParameters', { typeParameters: value })
@@ -2934,9 +3071,12 @@ function withDelegateDeclaration(node: object, setter: string, args: readonly un
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildTypeParameterList as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place10) as never[])
+								))(args)
 				],
-				TSKindId.TypeParameterList
+				[TSKindId.TypeParameterList],
+				[TSKindId.TypeParameterList]
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -2945,9 +3085,10 @@ function withDelegateDeclaration(node: object, setter: string, args: readonly un
 				'_parameters',
 				'elements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2959,7 +3100,9 @@ function withDelegateDeclaration(node: object, setter: string, args: readonly un
 									kind: TSKindId.ParameterList as const,
 									items: 'elements',
 									optional: false,
-									make: buildParameterList
+									make: (...items: never[]) =>
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.DelegateDeclaration.Config>['parameters']>) =>
 									buildDelegateDeclaration$set(node, 'parameters', { parameters: value })
@@ -2971,9 +3114,12 @@ function withDelegateDeclaration(node: object, setter: string, args: readonly un
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+						args
+					)
 				],
-				TSKindId.ParameterList
+				[TSKindId.ParameterList],
+				[TSKindId.ParameterList]
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -3293,9 +3439,28 @@ function withRecordDeclaration(node: object, setter: string, args: readonly unkn
 				)
 			);
 		case 'declarationListBody':
-			return applySetter(args, (value: Admit<NonNullable<T.RecordDeclaration.Config>['declarationListBody']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildRecordDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'declarationListBody',
+							kind: TSKindId.DeclarationListBodyWithBody as const,
+							items: 'body',
+							optional: false,
+							make: (...items: never[]) =>
+								buildDeclarationListBodyWithBody(
+									(buildDeclarationList as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true,
+							alone: [TSKindId.DeclarationList]
+						},
+						(value: Admit<NonNullable<T.RecordDeclaration.Config>['declarationListBody']>) =>
+							buildRecordDeclaration$set(node, 'declarationListBody', {
+								declarationListBody: placeDeclarationListBody(value)
+							})
+					)
 				)
 			);
 	}
@@ -3440,9 +3605,10 @@ function withPrimaryConstructorBaseType(node: object, setter: string, args: read
 				'_argument_list',
 				'arguments',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3454,7 +3620,9 @@ function withPrimaryConstructorBaseType(node: object, setter: string, args: read
 									kind: TSKindId.ArgumentList as const,
 									items: 'arguments',
 									optional: false,
-									make: buildArgumentList
+									make: (...items: never[]) =>
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.PrimaryConstructorBaseType.Config>['argumentList']>) =>
 									buildPrimaryConstructorBaseType$set(node, 'argumentList', { argumentList: value })
@@ -3466,9 +3634,12 @@ function withPrimaryConstructorBaseType(node: object, setter: string, args: read
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(
+						args
+					)
 				],
-				TSKindId.ArgumentList
+				[TSKindId.ArgumentList],
+				[TSKindId.ArgumentList]
 			);
 	}
 	throw new Error(`primary_constructor_base_type has no $with.${setter}`);
@@ -3516,7 +3687,7 @@ function withTypeParameterList(node: object, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'typeParameters':
 			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.TypeParameter>>) =>
-				rebuilt(node, handle, () => buildTypeParameterList$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildTypeParameterList$patch(node, ...placeEach(restItems(vs), place10)))
 			);
 	}
 	throw new Error(`type_parameter_list has no $with.${setter}`);
@@ -3825,7 +3996,7 @@ function withTypeParameterConstraintsClause(node: object, setter: string, args: 
 				) =>
 					rebuilt(node, handle, () =>
 						buildTypeParameterConstraintsClause$set(node, 'typeParameterConstraints', {
-							typeParameterConstraints: restItems(values)
+							typeParameterConstraints: placeEach(restItems(values), placeTypeParameterConstraint)
 						})
 					)
 			);
@@ -4158,6 +4329,7 @@ function withOperatorDeclaration(node: object, setter: string, args: readonly un
 				'_explicit_interface_specifier',
 				'name',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -4172,7 +4344,8 @@ function withOperatorDeclaration(node: object, setter: string, args: readonly un
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => buildExplicitInterfaceSpecifier(v), TSKindId.ExplicitInterfaceSpecifier)
 					),
-				TSKindId.ExplicitInterfaceSpecifier
+				[TSKindId.ExplicitInterfaceSpecifier],
+				[]
 			);
 		case 'checked':
 			return applySetter(args, (value?: Admit<NonNullable<T.OperatorDeclaration.Config>['checked']>) =>
@@ -4189,9 +4362,10 @@ function withOperatorDeclaration(node: object, setter: string, args: readonly un
 				'_parameters',
 				'elements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4203,7 +4377,9 @@ function withOperatorDeclaration(node: object, setter: string, args: readonly un
 									kind: TSKindId.ParameterList as const,
 									items: 'elements',
 									optional: false,
-									make: buildParameterList
+									make: (...items: never[]) =>
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.OperatorDeclaration.Config>['parameters']>) =>
 									buildOperatorDeclaration$set(node, 'parameters', { parameters: value })
@@ -4215,13 +4391,16 @@ function withOperatorDeclaration(node: object, setter: string, args: readonly un
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+						args
+					)
 				],
-				TSKindId.ParameterList
+				[TSKindId.ParameterList],
+				[TSKindId.ParameterList]
 			);
 		case 'body':
 			return applySetter(args, (value?: Admit<T.Block | T.ArrowExpressionClause>) =>
-				rebuilt(node, handle, () => buildOperatorDeclaration$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildOperatorDeclaration$set(node, 'body', { body: place12(value) }))
 			);
 	}
 	throw new Error(`operator_declaration has no $with.${setter}`);
@@ -4548,7 +4727,9 @@ function withConversionOperatorDeclaration(node: object, setter: string, args: r
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildConversionOperatorDeclaration$set(node, 'elements', { elements: restItems(values) })
+						buildConversionOperatorDeclaration$set(node, 'elements', {
+							elements: placeEach(restItems(values), place13)
+						})
 					)
 			);
 		case 'type':
@@ -4562,9 +4743,10 @@ function withConversionOperatorDeclaration(node: object, setter: string, args: r
 				'_parameters',
 				'elements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4576,7 +4758,9 @@ function withConversionOperatorDeclaration(node: object, setter: string, args: r
 									kind: TSKindId.ParameterList as const,
 									items: 'elements',
 									optional: false,
-									make: buildParameterList
+									make: (...items: never[]) =>
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.ConversionOperatorDeclaration.Config>['parameters']>) =>
 									buildConversionOperatorDeclaration$set(node, 'parameters', { parameters: value })
@@ -4588,13 +4772,16 @@ function withConversionOperatorDeclaration(node: object, setter: string, args: r
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+						args
+					)
 				],
-				TSKindId.ParameterList
+				[TSKindId.ParameterList],
+				[TSKindId.ParameterList]
 			);
 		case 'body':
 			return applySetter(args, (value?: Admit<T.Block | T.ArrowExpressionClause>) =>
-				rebuilt(node, handle, () => buildConversionOperatorDeclaration$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildConversionOperatorDeclaration$set(node, 'body', { body: place12(value) }))
 			);
 	}
 	throw new Error(`conversion_operator_declaration has no $with.${setter}`);
@@ -5078,9 +5265,10 @@ function withConstructorDeclaration(node: object, setter: string, args: readonly
 				'_parameters',
 				'elements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5092,7 +5280,9 @@ function withConstructorDeclaration(node: object, setter: string, args: readonly
 									kind: TSKindId.ParameterList as const,
 									items: 'elements',
 									optional: false,
-									make: buildParameterList
+									make: (...items: never[]) =>
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
 									buildConstructorDeclaration$set(node, 'parameters', { parameters: value })
@@ -5104,9 +5294,12 @@ function withConstructorDeclaration(node: object, setter: string, args: readonly
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+						args
+					)
 				],
-				TSKindId.ParameterList
+				[TSKindId.ParameterList],
+				[TSKindId.ParameterList]
 			);
 		case 'constructorInitializer':
 			return applySetter(args, (value?: Admit<T.ConstructorInitializer>) =>
@@ -5116,7 +5309,7 @@ function withConstructorDeclaration(node: object, setter: string, args: readonly
 			);
 		case 'body':
 			return applySetter(args, (value?: Admit<T.Block | T.ArrowExpressionClause>) =>
-				rebuilt(node, handle, () => buildConstructorDeclaration$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildConstructorDeclaration$set(node, 'body', { body: place12(value) }))
 			);
 	}
 	throw new Error(`constructor_declaration has no $with.${setter}`);
@@ -5354,9 +5547,10 @@ function withDestructorDeclaration(node: object, setter: string, args: readonly 
 				'_parameters',
 				'elements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5368,7 +5562,9 @@ function withDestructorDeclaration(node: object, setter: string, args: readonly 
 									kind: TSKindId.ParameterList as const,
 									items: 'elements',
 									optional: false,
-									make: buildParameterList
+									make: (...items: never[]) =>
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.DestructorDeclaration.Config>['parameters']>) =>
 									buildDestructorDeclaration$set(node, 'parameters', { parameters: value })
@@ -5380,13 +5576,16 @@ function withDestructorDeclaration(node: object, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+						args
+					)
 				],
-				TSKindId.ParameterList
+				[TSKindId.ParameterList],
+				[TSKindId.ParameterList]
 			);
 		case 'body':
 			return applySetter(args, (value?: Admit<T.Block | T.ArrowExpressionClause>) =>
-				rebuilt(node, handle, () => buildDestructorDeclaration$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildDestructorDeclaration$set(node, 'body', { body: place12(value) }))
 			);
 	}
 	throw new Error(`destructor_declaration has no $with.${setter}`);
@@ -5767,6 +5966,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				'_explicit_interface_specifier',
 				'name',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -5781,7 +5981,8 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => buildExplicitInterfaceSpecifier(v), TSKindId.ExplicitInterfaceSpecifier)
 					),
-				TSKindId.ExplicitInterfaceSpecifier
+				[TSKindId.ExplicitInterfaceSpecifier],
+				[]
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -5794,9 +5995,10 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				'_type_parameters',
 				'typeParameters',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5808,7 +6010,9 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 									kind: TSKindId.TypeParameterList as const,
 									items: 'typeParameters',
 									optional: true,
-									make: buildTypeParameterList
+									make: (...items: never[]) =>
+										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10)),
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.MethodDeclaration.Config>['typeParameters']>) =>
 									buildMethodDeclaration$set(node, 'typeParameters', { typeParameters: value })
@@ -5820,9 +6024,12 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildTypeParameterList as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place10) as never[])
+								))(args)
 				],
-				TSKindId.TypeParameterList
+				[TSKindId.TypeParameterList],
+				[TSKindId.TypeParameterList]
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -5831,9 +6038,10 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				'_parameters',
 				'elements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5845,7 +6053,9 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 									kind: TSKindId.ParameterList as const,
 									items: 'elements',
 									optional: false,
-									make: buildParameterList
+									make: (...items: never[]) =>
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.MethodDeclaration.Config>['parameters']>) =>
 									buildMethodDeclaration$set(node, 'parameters', { parameters: value })
@@ -5857,9 +6067,12 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+						args
+					)
 				],
-				TSKindId.ParameterList
+				[TSKindId.ParameterList],
+				[TSKindId.ParameterList]
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -5871,7 +6084,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 			);
 		case 'body':
 			return applySetter(args, (value?: Admit<T.Block | T.ArrowExpressionClause>) =>
-				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'body', { body: place12(value) }))
 			);
 	}
 	throw new Error(`method_declaration has no $with.${setter}`);
@@ -6122,6 +6335,7 @@ function withEventDeclaration(node: object, setter: string, args: readonly unkno
 				'_explicit_interface_specifier',
 				'name',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -6136,7 +6350,8 @@ function withEventDeclaration(node: object, setter: string, args: readonly unkno
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => buildExplicitInterfaceSpecifier(v), TSKindId.ExplicitInterfaceSpecifier)
 					),
-				TSKindId.ExplicitInterfaceSpecifier
+				[TSKindId.ExplicitInterfaceSpecifier],
+				[]
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -6154,9 +6369,12 @@ function withEventDeclaration(node: object, setter: string, args: readonly unkno
 							items: 'accessorDeclarations',
 							optional: true,
 							empty: () => buildAccessorList(),
-							make: buildAccessorList
+							make: buildAccessorList,
+							forms: [],
+							alone: [TSKindId.AccessorList]
 						},
-						(value?: Admit<T.AccessorList>) => buildEventDeclaration$set(node, 'accessors', { accessors: value })
+						(value?: Admit<T.AccessorList>) =>
+							buildEventDeclaration$set(node, 'accessors', { accessors: place14(value) })
 					)
 				)
 			);
@@ -6562,7 +6780,7 @@ function withAccessorDeclaration(node: object, setter: string, args: readonly un
 			);
 		case 'body':
 			return applySetter(args, (value?: Admit<T.Block | T.ArrowExpressionClause>) =>
-				rebuilt(node, handle, () => buildAccessorDeclaration$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildAccessorDeclaration$set(node, 'body', { body: place12(value) }))
 			);
 	}
 	throw new Error(`accessor_declaration has no $with.${setter}`);
@@ -6843,6 +7061,7 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 				'_explicit_interface_specifier',
 				'name',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -6857,7 +7076,8 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => buildExplicitInterfaceSpecifier(v), TSKindId.ExplicitInterfaceSpecifier)
 					),
-				TSKindId.ExplicitInterfaceSpecifier
+				[TSKindId.ExplicitInterfaceSpecifier],
+				[]
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -6866,9 +7086,10 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 				'_parameters',
 				'elements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6880,7 +7101,11 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 									kind: TSKindId.BracketedParameterList as const,
 									items: 'elements',
 									optional: false,
-									make: buildBracketedParameterList
+									make: (...items: never[]) =>
+										(buildBracketedParameterList as unknown as (...items: never[]) => never)(
+											...placeEach(items, place17)
+										),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.IndexerDeclaration.Config>['parameters']>) =>
 									buildIndexerDeclaration$set(node, 'parameters', { parameters: value })
@@ -6892,9 +7117,12 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildBracketedParameterList()
-							: (buildBracketedParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildBracketedParameterList as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place17) as never[])
+								))(args)
 				],
-				TSKindId.BracketedParameterList
+				[TSKindId.BracketedParameterList],
+				[TSKindId.BracketedParameterList]
 			);
 		case 'accessors': {
 			const inputs = builtInputs(node);
@@ -6910,13 +7138,15 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 							items: 'accessorDeclarations',
 							optional: true,
 							empty: () => buildAccessorList(),
-							make: buildAccessorList
+							make: buildAccessorList,
+							forms: [],
+							alone: [TSKindId.AccessorList]
 						},
 						(value: Admit<T.AccessorList>) =>
 							fillsSlot(value)
-								? buildIndexerDeclaration$patch(node, { ...config, value: undefined, accessors: value })
+								? buildIndexerDeclaration$patch(node, { ...config, value: undefined, accessors: place14(value) })
 								: (refuseLostArm(node, handle, '_accessors', false),
-									buildIndexerDeclaration$patch(node, { ...config, accessors: value }))
+									buildIndexerDeclaration$patch(node, { ...config, accessors: place14(value) }))
 					)
 				)
 			);
@@ -6930,6 +7160,7 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 				'_value',
 				'expression',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -6945,7 +7176,8 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildArrowExpressionClause(v), TSKindId.ArrowExpressionClause)),
-				TSKindId.ArrowExpressionClause
+				[TSKindId.ArrowExpressionClause],
+				[]
 			);
 		}
 	}
@@ -6995,7 +7227,7 @@ function withBracketedParameterList(node: object, setter: string, args: readonly
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: Admit<T.Parameter | T.ParameterArray>[]) =>
-				rebuilt(node, handle, () => buildBracketedParameterList$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildBracketedParameterList$patch(node, ...placeEach(restItems(vs), place17)))
 			);
 	}
 	throw new Error(`bracketed_parameter_list has no $with.${setter}`);
@@ -7250,6 +7482,7 @@ function withPropertyDeclaration(node: object, setter: string, args: readonly un
 				'_explicit_interface_specifier',
 				'name',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -7264,7 +7497,8 @@ function withPropertyDeclaration(node: object, setter: string, args: readonly un
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => buildExplicitInterfaceSpecifier(v), TSKindId.ExplicitInterfaceSpecifier)
 					),
-				TSKindId.ExplicitInterfaceSpecifier
+				[TSKindId.ExplicitInterfaceSpecifier],
+				[]
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -7272,7 +7506,7 @@ function withPropertyDeclaration(node: object, setter: string, args: readonly un
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<T.PropertyDeclarationArm | T.ArrowExpressionClause>) =>
-				rebuilt(node, handle, () => buildPropertyDeclaration$set(node, 'content', { content: value }))
+				rebuilt(node, handle, () => buildPropertyDeclaration$set(node, 'content', { content: place18(value) }))
 			);
 	}
 	throw new Error(`property_declaration has no $with.${setter}`);
@@ -7369,7 +7603,7 @@ function withParameterList(node: object, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: Admit<T.Parameter | T.ParameterArray>[]) =>
-				rebuilt(node, handle, () => buildParameterList$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildParameterList$patch(node, ...placeEach(restItems(vs), place17)))
 			);
 	}
 	throw new Error(`parameter_list has no $with.${setter}`);
@@ -7877,9 +8111,10 @@ function withConstructorInitializer(node: object, setter: string, args: readonly
 				'_argument_list',
 				'arguments',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7891,7 +8126,9 @@ function withConstructorInitializer(node: object, setter: string, args: readonly
 									kind: TSKindId.ArgumentList as const,
 									items: 'arguments',
 									optional: false,
-									make: buildArgumentList
+									make: (...items: never[]) =>
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.ConstructorInitializer.Config>['argumentList']>) =>
 									buildConstructorInitializer$set(node, 'argumentList', { argumentList: value })
@@ -7903,9 +8140,12 @@ function withConstructorInitializer(node: object, setter: string, args: readonly
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(
+						args
+					)
 				],
-				TSKindId.ArgumentList
+				[TSKindId.ArgumentList],
+				[TSKindId.ArgumentList]
 			);
 	}
 	throw new Error(`constructor_initializer has no $with.${setter}`);
@@ -7954,7 +8194,7 @@ function withArgumentList(node: object, setter: string, args: readonly unknown[]
 	switch (setter) {
 		case 'arguments':
 			return applySetter(args, (...vs: Admit<T.Argument>[]) =>
-				rebuilt(node, handle, () => buildArgumentList$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildArgumentList$patch(node, ...placeEach(restItems(vs), place19)))
 			);
 	}
 	throw new Error(`argument_list has no $with.${setter}`);
@@ -8157,7 +8397,7 @@ function withBlock(node: object, setter: string, args: readonly unknown[]): unkn
 	switch (setter) {
 		case 'statements':
 			return applySetter(args, (...vs: Admit<T.Statement>[]) =>
-				rebuilt(node, handle, () => buildBlock$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildBlock$patch(node, ...placeEach(restItems(vs), placeStatement)))
 			);
 	}
 	throw new Error(`block has no $with.${setter}`);
@@ -8309,7 +8549,9 @@ function withVariableDeclaration(node: object, setter: string, args: readonly un
 		case 'variableDeclarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildVariableDeclaration$set(node, 'variableDeclarators', { variableDeclarators: restItems(values) })
+					buildVariableDeclaration$set(node, 'variableDeclarators', {
+						variableDeclarators: placeEach(restItems(values), place20)
+					})
 				)
 			);
 	}
@@ -8433,7 +8675,7 @@ function withUsingVariableDeclaration(node: object, setter: string, args: readon
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.UsingVariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
 					buildUsingVariableDeclaration$set(node, 'usingVariableDeclarators', {
-						usingVariableDeclarators: restItems(values)
+						usingVariableDeclarators: placeEach(restItems(values), place21)
 					})
 				)
 			);
@@ -8594,8 +8836,24 @@ function withVariableDeclarator(node: object, setter: string, args: readonly unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.TuplePattern | T.Identifier>) =>
-				rebuilt(node, handle, () => buildVariableDeclarator$set(node, 'content', { content: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.TuplePattern as const,
+							items: 'elements',
+							nests: true,
+							optional: false,
+							make: buildTuplePattern,
+							arrays: true
+						},
+						(value: Admit<T.TuplePattern | T.Identifier>) =>
+							buildVariableDeclarator$set(node, 'content', { content: place22(value) })
+					)
+				)
 			);
 		case 'bracketedArgumentList':
 			return hoistedWith(
@@ -8604,9 +8862,10 @@ function withVariableDeclarator(node: object, setter: string, args: readonly unk
 				'_bracketed_argument_list',
 				'arguments',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8618,8 +8877,13 @@ function withVariableDeclarator(node: object, setter: string, args: readonly unk
 									kind: TSKindId.BracketedArgumentList as const,
 									items: 'arguments',
 									optional: true,
-									make: buildBracketedArgumentList,
-									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
+									make: (...items: never[]) =>
+										(buildBracketedArgumentList as unknown as (...items: never[]) => never)(
+											...placeEach(items, place19)
+										),
+									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
+									forms: [],
+									inner: TSKindId.Arguments
 								},
 								(value?: Admit<NonNullable<T.VariableDeclarator.Config>['bracketedArgumentList']>) =>
 									buildVariableDeclarator$set(node, 'bracketedArgumentList', { bracketedArgumentList: value })
@@ -8634,10 +8898,11 @@ function withVariableDeclarator(node: object, setter: string, args: readonly unk
 							: buildBracketedArgumentList(
 									isNodeOfKind(v, TSKindId.Arguments)
 										? (v as never)
-										: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
+										: (buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[]))
 								))(wholeOr(args, [TSKindId.Arguments]))
 				],
-				TSKindId.BracketedArgumentList
+				[TSKindId.BracketedArgumentList],
+				[TSKindId.Arguments]
 			);
 		case 'expression':
 			return applySetter(args, (value?: Admit<NonNullable<T.VariableDeclarator.Config>['expression']>) =>
@@ -8847,9 +9112,10 @@ function withBracketedArgumentList(node: object, setter: string, args: readonly 
 				'_arguments',
 				'items',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8861,8 +9127,10 @@ function withBracketedArgumentList(node: object, setter: string, args: readonly 
 									kind: TSKindId.Arguments as const,
 									items: 'items',
 									optional: false,
-									make: buildArguments,
-									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
+									make: (...items: never[]) =>
+										(buildArguments as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
+									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
+									forms: []
 								},
 								(value: Admit<NonNullable<T.Arguments>>) => _buildBracketedArgumentList$patch(node, value)
 							)
@@ -8870,11 +9138,11 @@ function withBracketedArgumentList(node: object, setter: string, args: readonly 
 					),
 				undefined,
 				(args: readonly never[]) => [
-					((v: readonly never[]) => (buildArguments as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
+					((v: readonly never[]) =>
+						(buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(args)
 				],
-				TSKindId.Arguments
+				[TSKindId.Arguments],
+				[TSKindId.Arguments]
 			);
 	}
 	throw new Error(`bracketed_argument_list has no $with.${setter}`);
@@ -9290,9 +9558,10 @@ function withArrayType(node: object, setter: string, args: readonly unknown[]): 
 				'_rank',
 				'expressions',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9304,7 +9573,8 @@ function withArrayType(node: object, setter: string, args: readonly unknown[]): 
 									kind: TSKindId.ArrayRankSpecifier as const,
 									items: 'expressions',
 									optional: false,
-									make: buildArrayRankSpecifier
+									make: buildArrayRankSpecifier,
+									forms: []
 								},
 								(value: Admit<NonNullable<T.ArrayType.Config>['rank']>) =>
 									buildArrayType$set(node, 'rank', { rank: value })
@@ -9318,7 +9588,8 @@ function withArrayType(node: object, setter: string, args: readonly unknown[]): 
 							? buildArrayRankSpecifier()
 							: (buildArrayRankSpecifier as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.ArrayRankSpecifier
+				[TSKindId.ArrayRankSpecifier],
+				[TSKindId.ArrayRankSpecifier]
 			);
 	}
 	throw new Error(`array_type has no $with.${setter}`);
@@ -9827,16 +10098,33 @@ function withFunctionPointerType(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'callingConvention':
-			return applySetter(args, (value?: Admit<T.CallingConvention>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildFunctionPointerType$set(node, 'callingConvention', { callingConvention: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'callingConvention',
+							kind: TSKindId.CallingConvention as const,
+							items: 'callingConventionArm',
+							optional: true,
+							make: (...items: never[]) =>
+								buildCallingConvention(
+									(buildCallingConventionArm as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true,
+							alone: [TSKindId.CallingConventionArm]
+						},
+						(value?: Admit<T.CallingConvention>) =>
+							buildFunctionPointerType$set(node, 'callingConvention', { callingConvention: place26(value) })
+					)
 				)
 			);
 		case 'functionPointerParameters':
 			return applySetter(args, (...values: Admit<T.FunctionPointerParameter[]>) =>
 				rebuilt(node, handle, () =>
 					buildFunctionPointerType$set(node, 'functionPointerParameters', {
-						functionPointerParameters: restItems(values)
+						functionPointerParameters: placeEach(restItems(values), place27)
 					})
 				)
 			);
@@ -9900,10 +10188,12 @@ function withCallingConvention(node: object, setter: string, args: readonly unkn
 							items: 'elements',
 							optional: false,
 							make: buildCallingConventionArm,
-							units: [TSKindId.ManagedKeyword]
+							forms: [],
+							units: [TSKindId.ManagedKeyword],
+							alone: [TSKindId.CallingConventionArm]
 						},
 						(value: Admit<NonNullable<TSKindId.ManagedKeyword | T.CallingConventionArm>>) =>
-							buildCallingConvention$patch(node, value)
+							buildCallingConvention$patch(node, place28(value))
 					)
 				)
 			);
@@ -10184,7 +10474,7 @@ function withTupleType(node: object, setter: string, args: readonly unknown[]): 
 	switch (setter) {
 		case 'tupleElements':
 			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.TupleElement>>) =>
-				rebuilt(node, handle, () => buildTupleType$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildTupleType$patch(node, ...placeEach(restItems(vs), place29)))
 			);
 	}
 	throw new Error(`tuple_type has no $with.${setter}`);
@@ -10398,9 +10688,10 @@ function withCheckedStatement(node: object, setter: string, args: readonly unkno
 				'_block',
 				'statements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -10413,7 +10704,9 @@ function withCheckedStatement(node: object, setter: string, args: readonly unkno
 									items: 'statements',
 									nests: true,
 									optional: false,
-									make: buildBlock
+									make: (...items: never[]) =>
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.CheckedStatement.Config>['block']>) =>
 									buildCheckedStatement$set(node, 'block', { block: value })
@@ -10423,11 +10716,14 @@ function withCheckedStatement(node: object, setter: string, args: readonly unkno
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						v.length === 0 ? buildBlock() : (buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(
+						v.length === 0
+							? buildBlock()
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
-				TSKindId.Block,
+				[TSKindId.Block],
+				[],
 				undefined,
 				true
 			);
@@ -10520,7 +10816,7 @@ function withDoStatement(node: object, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.DoStatement.Config>['body']>) =>
-				rebuilt(node, handle, () => buildDoStatement$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildDoStatement$set(node, 'body', { body: placeStatement(value) }))
 			);
 		case 'condition':
 			return applySetter(args, (value: Admit<NonNullable<T.DoStatement.Config>['condition']>) =>
@@ -10711,7 +11007,7 @@ function withFixedStatement(node: object, setter: string, args: readonly unknown
 			);
 		case 'statement':
 			return applySetter(args, (value: Admit<NonNullable<T.FixedStatement.Config>['statement']>) =>
-				rebuilt(node, handle, () => buildFixedStatement$set(node, 'statement', { statement: value }))
+				rebuilt(node, handle, () => buildFixedStatement$set(node, 'statement', { statement: placeStatement(value) }))
 			);
 	}
 	throw new Error(`fixed_statement has no $with.${setter}`);
@@ -10882,9 +11178,10 @@ function withForStatement(node: object, setter: string, args: readonly unknown[]
 				'_initializer',
 				'contents',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -10896,7 +11193,8 @@ function withForStatement(node: object, setter: string, args: readonly unknown[]
 									kind: TSKindId.ForStatementConditionsInitializer as const,
 									items: 'contents',
 									optional: true,
-									make: buildForStatementConditionsInitializer
+									make: buildForStatementConditionsInitializer,
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.ForStatement.Config>['initializer']>) =>
 									buildForStatement$set(node, 'initializer', { initializer: value })
@@ -10912,7 +11210,8 @@ function withForStatement(node: object, setter: string, args: readonly unknown[]
 						args
 					)
 				],
-				TSKindId.ForStatementConditionsInitializer
+				[TSKindId.ForStatementConditionsInitializer],
+				[TSKindId.ForStatementConditionsInitializer]
 			);
 		case 'condition':
 			return applySetter(args, (value?: Admit<NonNullable<T.ForStatement.Config>['condition']>) =>
@@ -10929,7 +11228,7 @@ function withForStatement(node: object, setter: string, args: readonly unknown[]
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.ForStatement.Config>['body']>) =>
-				rebuilt(node, handle, () => buildForStatement$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildForStatement$set(node, 'body', { body: placeStatement(value) }))
 			);
 	}
 	throw new Error(`for_statement has no $with.${setter}`);
@@ -11068,7 +11367,7 @@ function withLockStatement(node: object, setter: string, args: readonly unknown[
 			);
 		case 'statement':
 			return applySetter(args, (value: Admit<NonNullable<T.LockStatement.Config>['statement']>) =>
-				rebuilt(node, handle, () => buildLockStatement$set(node, 'statement', { statement: value }))
+				rebuilt(node, handle, () => buildLockStatement$set(node, 'statement', { statement: placeStatement(value) }))
 			);
 	}
 	throw new Error(`lock_statement has no $with.${setter}`);
@@ -11273,7 +11572,10 @@ function withSwitchSection(node: object, setter: string, args: readonly unknown[
 					...values: Admit<
 						Extract<NonNullable<NonNullable<T.SwitchSection.Config>['statements']>, readonly unknown[]>[number][]
 					>
-				) => rebuilt(node, handle, () => buildSwitchSection$set(node, 'statements', { statements: restItems(values) }))
+				) =>
+					rebuilt(node, handle, () =>
+						buildSwitchSection$set(node, 'statements', { statements: placeEach(restItems(values), placeStatement) })
+					)
 			);
 	}
 	throw new Error(`switch_section has no $with.${setter}`);
@@ -11467,9 +11769,10 @@ function withTryStatement(node: object, setter: string, args: readonly unknown[]
 				'_body',
 				'statements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -11482,7 +11785,9 @@ function withTryStatement(node: object, setter: string, args: readonly unknown[]
 									items: 'statements',
 									nests: true,
 									optional: false,
-									make: buildBlock
+									make: (...items: never[]) =>
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.TryStatement.Config>['body']>) =>
 									buildTryStatement$set(node, 'body', { body: value })
@@ -11492,11 +11797,14 @@ function withTryStatement(node: object, setter: string, args: readonly unknown[]
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						v.length === 0 ? buildBlock() : (buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(
+						v.length === 0
+							? buildBlock()
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
-				TSKindId.Block,
+				[TSKindId.Block],
+				[],
 				undefined,
 				true
 			);
@@ -11505,8 +11813,35 @@ function withTryStatement(node: object, setter: string, args: readonly unknown[]
 				rebuilt(node, handle, () => buildTryStatement$set(node, 'catchClauses', { catchClauses: restItems(values) }))
 			);
 		case 'finallyClause':
-			return applySetter(args, (value?: Admit<T.FinallyClause>) =>
-				rebuilt(node, handle, () => buildTryStatement$set(node, 'finallyClause', { finallyClause: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'finallyClause',
+							kind: TSKindId.FinallyClause as const,
+							items: 'block',
+							optional: true,
+							empty: () => buildFinallyClause(),
+							make: (...items: never[]) =>
+								items.length === 0
+									? (buildFinallyClause as unknown as (...items: never[]) => never)()
+									: (buildFinallyClause as unknown as (...items: never[]) => never)(
+											(
+												((...items: never[]) =>
+													(buildBlock as unknown as (...items: never[]) => never)(
+														...placeEach(items, placeStatement)
+													)) as unknown as (...items: never[]) => never
+											)(...items)
+										),
+							arrays: true,
+							inner: TSKindId.Block
+						},
+						(value?: Admit<T.FinallyClause>) =>
+							buildTryStatement$set(node, 'finallyClause', { finallyClause: place32(value) })
+					)
+				)
 			);
 	}
 	throw new Error(`try_statement has no $with.${setter}`);
@@ -11619,7 +11954,9 @@ function withCatchClause(node: object, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...values: Admit<(T.CatchDeclaration | T.CatchFilterClause)[]>) =>
-				rebuilt(node, handle, () => buildCatchClause$set(node, 'elements', { elements: restItems(values) }))
+				rebuilt(node, handle, () =>
+					buildCatchClause$set(node, 'elements', { elements: placeEach(restItems(values), place33) })
+				)
 			);
 		case 'body':
 			return hoistedWith(
@@ -11628,9 +11965,10 @@ function withCatchClause(node: object, setter: string, args: readonly unknown[])
 				'_body',
 				'statements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -11643,7 +11981,9 @@ function withCatchClause(node: object, setter: string, args: readonly unknown[])
 									items: 'statements',
 									nests: true,
 									optional: false,
-									make: buildBlock
+									make: (...items: never[]) =>
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.CatchClause.Config>['body']>) =>
 									buildCatchClause$set(node, 'body', { body: value })
@@ -11653,11 +11993,14 @@ function withCatchClause(node: object, setter: string, args: readonly unknown[])
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						v.length === 0 ? buildBlock() : (buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(
+						v.length === 0
+							? buildBlock()
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
-				TSKindId.Block,
+				[TSKindId.Block],
+				[],
 				undefined,
 				true
 			);
@@ -11876,9 +12219,10 @@ function withFinallyClause(node: object, setter: string, args: readonly unknown[
 				'_block',
 				'statements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -11891,7 +12235,9 @@ function withFinallyClause(node: object, setter: string, args: readonly unknown[
 									items: 'statements',
 									nests: true,
 									optional: false,
-									make: buildBlock
+									make: (...items: never[]) =>
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.Block>>) => _buildFinallyClause$patch(node, value)
 							)
@@ -11900,11 +12246,14 @@ function withFinallyClause(node: object, setter: string, args: readonly unknown[
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						v.length === 0 ? buildBlock() : (buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(
+						v.length === 0
+							? buildBlock()
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
-				TSKindId.Block,
+				[TSKindId.Block],
+				[],
 				undefined,
 				true
 			);
@@ -11989,9 +12338,10 @@ function withUnsafeStatement(node: object, setter: string, args: readonly unknow
 				'_block',
 				'statements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -12004,7 +12354,9 @@ function withUnsafeStatement(node: object, setter: string, args: readonly unknow
 									items: 'statements',
 									nests: true,
 									optional: false,
-									make: buildBlock
+									make: (...items: never[]) =>
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.Block>>) => _buildUnsafeStatement$patch(node, value)
 							)
@@ -12013,11 +12365,14 @@ function withUnsafeStatement(node: object, setter: string, args: readonly unknow
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						v.length === 0 ? buildBlock() : (buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(
+						v.length === 0
+							? buildBlock()
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
-				TSKindId.Block,
+				[TSKindId.Block],
+				[],
 				undefined,
 				true
 			);
@@ -12136,7 +12491,7 @@ function withUsingStatement(node: object, setter: string, args: readonly unknown
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.UsingStatement.Config>['body']>) =>
-				rebuilt(node, handle, () => buildUsingStatement$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildUsingStatement$set(node, 'body', { body: placeStatement(value) }))
 			);
 	}
 	throw new Error(`using_statement has no $with.${setter}`);
@@ -12282,7 +12637,7 @@ function withForeachStatement(node: object, setter: string, args: readonly unkno
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.ForeachStatement.Config>['body']>) =>
-				rebuilt(node, handle, () => buildForeachStatement$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildForeachStatement$set(node, 'body', { body: placeStatement(value) }))
 			);
 	}
 	throw new Error(`foreach_statement has no $with.${setter}`);
@@ -12474,7 +12829,7 @@ function withLabeledStatement(node: object, setter: string, args: readonly unkno
 			);
 		case 'statement':
 			return applySetter(args, (value: Admit<NonNullable<T.LabeledStatement.Config>['statement']>) =>
-				rebuilt(node, handle, () => buildLabeledStatement$set(node, 'statement', { statement: value }))
+				rebuilt(node, handle, () => buildLabeledStatement$set(node, 'statement', { statement: placeStatement(value) }))
 			);
 	}
 	throw new Error(`labeled_statement has no $with.${setter}`);
@@ -12602,11 +12957,11 @@ function withIfStatement(node: object, setter: string, args: readonly unknown[])
 			);
 		case 'consequence':
 			return applySetter(args, (value: Admit<NonNullable<T.IfStatement.Config>['consequence']>) =>
-				rebuilt(node, handle, () => buildIfStatement$set(node, 'consequence', { consequence: value }))
+				rebuilt(node, handle, () => buildIfStatement$set(node, 'consequence', { consequence: placeStatement(value) }))
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<NonNullable<T.IfStatement.Config>['alternative']>) =>
-				rebuilt(node, handle, () => buildIfStatement$set(node, 'alternative', { alternative: value }))
+				rebuilt(node, handle, () => buildIfStatement$set(node, 'alternative', { alternative: placeStatement(value) }))
 			);
 	}
 	throw new Error(`if_statement has no $with.${setter}`);
@@ -12699,7 +13054,7 @@ function withWhileStatement(node: object, setter: string, args: readonly unknown
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.WhileStatement.Config>['body']>) =>
-				rebuilt(node, handle, () => buildWhileStatement$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildWhileStatement$set(node, 'body', { body: placeStatement(value) }))
 			);
 	}
 	throw new Error(`while_statement has no $with.${setter}`);
@@ -13255,9 +13610,10 @@ function withLocalFunctionStatement(node: object, setter: string, args: readonly
 				'_type_parameters',
 				'typeParameters',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13269,7 +13625,9 @@ function withLocalFunctionStatement(node: object, setter: string, args: readonly
 									kind: TSKindId.TypeParameterList as const,
 									items: 'typeParameters',
 									optional: true,
-									make: buildTypeParameterList
+									make: (...items: never[]) =>
+										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10)),
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.LocalFunctionStatement.Config>['typeParameters']>) =>
 									buildLocalFunctionStatement$set(node, 'typeParameters', { typeParameters: value })
@@ -13281,9 +13639,12 @@ function withLocalFunctionStatement(node: object, setter: string, args: readonly
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildTypeParameterList as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place10) as never[])
+								))(args)
 				],
-				TSKindId.TypeParameterList
+				[TSKindId.TypeParameterList],
+				[TSKindId.TypeParameterList]
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -13292,9 +13653,10 @@ function withLocalFunctionStatement(node: object, setter: string, args: readonly
 				'_parameters',
 				'elements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13306,7 +13668,9 @@ function withLocalFunctionStatement(node: object, setter: string, args: readonly
 									kind: TSKindId.ParameterList as const,
 									items: 'elements',
 									optional: false,
-									make: buildParameterList
+									make: (...items: never[]) =>
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.LocalFunctionStatement.Config>['parameters']>) =>
 									buildLocalFunctionStatement$set(node, 'parameters', { parameters: value })
@@ -13318,9 +13682,12 @@ function withLocalFunctionStatement(node: object, setter: string, args: readonly
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+						args
+					)
 				],
-				TSKindId.ParameterList
+				[TSKindId.ParameterList],
+				[TSKindId.ParameterList]
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -13332,7 +13699,7 @@ function withLocalFunctionStatement(node: object, setter: string, args: readonly
 			);
 		case 'body':
 			return applySetter(args, (value?: Admit<T.Block | T.ArrowExpressionClause>) =>
-				rebuilt(node, handle, () => buildLocalFunctionStatement$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildLocalFunctionStatement$set(node, 'body', { body: place12(value) }))
 			);
 	}
 	throw new Error(`local_function_statement has no $with.${setter}`);
@@ -13473,15 +13840,29 @@ function withParenthesizedPatternWithDesignation(node: object, setter: string, a
 	switch (setter) {
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.ParenthesizedPatternWithDesignation.Config>['pattern']>) =>
-				rebuilt(node, handle, () => buildParenthesizedPatternWithDesignation$set(node, 'pattern', { pattern: value }))
+				rebuilt(node, handle, () =>
+					buildParenthesizedPatternWithDesignation$set(node, 'pattern', { pattern: placePattern(value) })
+				)
 			);
 		case 'variableDesignation':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<T.ParenthesizedPatternWithDesignation.Config>['variableDesignation']>) =>
-					rebuilt(node, handle, () =>
-						buildParenthesizedPatternWithDesignation$set(node, 'variableDesignation', { variableDesignation: value })
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'variableDesignation',
+							kind: TSKindId.ParenthesizedVariableDesignation as const,
+							items: 'variableDesignations',
+							nests: true,
+							optional: false,
+							make: buildParenthesizedVariableDesignation,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.ParenthesizedPatternWithDesignation.Config>['variableDesignation']>) =>
+							buildParenthesizedPatternWithDesignation$set(node, 'variableDesignation', { variableDesignation: value })
 					)
+				)
 			);
 	}
 	throw new Error(`parenthesized_pattern_with_designation has no $with.${setter}`);
@@ -13565,7 +13946,7 @@ function withParenthesizedPattern(node: object, setter: string, args: readonly u
 	switch (setter) {
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildParenthesizedPattern$patch(node, value))
+				rebuilt(node, handle, () => buildParenthesizedPattern$patch(node, placePattern(value)))
 			);
 	}
 	throw new Error(`parenthesized_pattern has no $with.${setter}`);
@@ -13618,15 +13999,29 @@ function withVarPattern(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'variableDesignation':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						NonNullable<
-							(TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>
-						>
-					>
-				) => rebuilt(node, handle, () => buildVarPattern$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'variableDesignation',
+							kind: TSKindId.ParenthesizedVariableDesignation as const,
+							items: 'variableDesignations',
+							nests: true,
+							optional: false,
+							make: buildParenthesizedVariableDesignation,
+							arrays: true
+						},
+						(
+							value: Admit<
+								NonNullable<
+									(TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>
+								>
+							>
+						) => buildVarPattern$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`var_pattern has no $with.${setter}`);
@@ -13783,9 +14178,13 @@ function withListPattern(node: object, setter: string, args: readonly unknown[])
 							kind: TSKindId.ListPatternElements as const,
 							items: 'items',
 							optional: true,
-							make: buildListPatternElements
+							make: (...items: never[]) =>
+								(buildListPatternElements as unknown as (...items: never[]) => never)(...placeEach(items, place64)),
+							forms: [],
+							alone: [TSKindId.ListPatternElements]
 						},
-						(value?: Admit<T.ListPatternElements>) => buildListPattern$set(node, 'elements', { elements: value })
+						(value?: Admit<T.ListPatternElements>) =>
+							buildListPattern$set(node, 'elements', { elements: place34(value) })
 					)
 				)
 			);
@@ -13796,6 +14195,7 @@ function withListPattern(node: object, setter: string, args: readonly unknown[])
 				'_variable_designation',
 				'content',
 				true,
+				false,
 				{
 					kind: TSKindId.ParenthesizedVariableDesignation as const,
 					items: 'variableDesignations',
@@ -13829,7 +14229,8 @@ function withListPattern(node: object, setter: string, args: readonly unknown[])
 						)
 					),
 				undefined,
-				TSKindId.VariableDesignation
+				[TSKindId.VariableDesignation],
+				[]
 			);
 	}
 	throw new Error(`list_pattern has no $with.${setter}`);
@@ -14027,11 +14428,14 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 							items: 'subpatterns',
 							optional: true,
 							empty: () => buildPositionalPatternClause(),
-							make: buildPositionalPatternClause
+							make: (...items: never[]) =>
+								(buildPositionalPatternClause as unknown as (...items: never[]) => never)(...placeEach(items, place38)),
+							forms: [],
+							alone: [TSKindId.PositionalPatternClause]
 						},
 						(value?: Admit<T.PositionalPatternClause>) => (
 							fillsSlot(value) || refuseLostArm(node, handle, '_positional_pattern_clause', false),
-							buildRecursivePattern$set(node, 'positionalPatternClause', { positionalPatternClause: value })
+							buildRecursivePattern$set(node, 'positionalPatternClause', { positionalPatternClause: place36(value) })
 						)
 					)
 				)
@@ -14048,20 +14452,42 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 							items: 'subpatterns',
 							optional: true,
 							empty: () => buildPropertyPatternClause(),
-							make: buildPropertyPatternClause,
-							element: { make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } }
+							make: (...items: never[]) =>
+								(buildPropertyPatternClause as unknown as (...items: never[]) => never)(...placeEach(items, place38)),
+							element: {
+								make: buildSubpattern,
+								wrapper: { kind: TSKindId.Subpattern, content: 'pattern', place: placePattern }
+							},
+							forms: [],
+							inner: TSKindId.Subpatterns,
+							alone: [TSKindId.Subpatterns]
 						},
 						(value?: Admit<T.PropertyPatternClause>) => (
 							fillsSlot(value) || refuseLostArm(node, handle, '_property_pattern_clause', false),
-							buildRecursivePattern$set(node, 'propertyPatternClause', { propertyPatternClause: value })
+							buildRecursivePattern$set(node, 'propertyPatternClause', { propertyPatternClause: place37(value) })
 						)
 					)
 				)
 			);
 		case 'variableDesignation':
-			return applySetter(args, (value?: Admit<NonNullable<T.RecursivePattern.Config>['variableDesignation']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildRecursivePattern$set(node, 'variableDesignation', { variableDesignation: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'variableDesignation',
+							kind: TSKindId.ParenthesizedVariableDesignation as const,
+							items: 'variableDesignations',
+							nests: true,
+							optional: true,
+							empty: () => buildParenthesizedVariableDesignation(),
+							make: buildParenthesizedVariableDesignation,
+							arrays: true
+						},
+						(value?: Admit<NonNullable<T.RecursivePattern.Config>['variableDesignation']>) =>
+							buildRecursivePattern$set(node, 'variableDesignation', { variableDesignation: value })
+					)
 				)
 			);
 	}
@@ -14111,7 +14537,7 @@ function withPositionalPatternClause(node: object, setter: string, args: readonl
 	switch (setter) {
 		case 'subpatterns':
 			return applySetter(args, (...vs: Admit<T.Subpattern>[]) =>
-				rebuilt(node, handle, () => buildPositionalPatternClause$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildPositionalPatternClause$patch(node, ...placeEach(restItems(vs), place38)))
 			);
 	}
 	throw new Error(`positional_pattern_clause has no $with.${setter}`);
@@ -14208,9 +14634,10 @@ function withPropertyPatternClause(node: object, setter: string, args: readonly 
 				'_subpatterns',
 				'items',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -14222,8 +14649,13 @@ function withPropertyPatternClause(node: object, setter: string, args: readonly 
 									kind: TSKindId.Subpatterns as const,
 									items: 'items',
 									optional: true,
-									make: buildSubpatterns,
-									element: { make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } }
+									make: (...items: never[]) =>
+										(buildSubpatterns as unknown as (...items: never[]) => never)(...placeEach(items, place38)),
+									element: {
+										make: buildSubpattern,
+										wrapper: { kind: TSKindId.Subpattern, content: 'pattern', place: placePattern }
+									},
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.Subpatterns>>) => _buildPropertyPatternClause$patch(node, value)
 							)
@@ -14234,9 +14666,12 @@ function withPropertyPatternClause(node: object, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildSubpatterns as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildSubpatterns as unknown as (...items: never[]) => never)(...(placeEach(v, place38) as never[])))(
+						args
+					)
 				],
-				TSKindId.Subpatterns
+				[TSKindId.Subpatterns],
+				[TSKindId.Subpatterns]
 			);
 	}
 	throw new Error(`property_pattern_clause has no $with.${setter}`);
@@ -14329,7 +14764,7 @@ function withSubpattern(node: object, setter: string, args: readonly unknown[]):
 			);
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.Subpattern.Config>['pattern']>) =>
-				rebuilt(node, handle, () => buildSubpattern$set(node, 'pattern', { pattern: value }))
+				rebuilt(node, handle, () => buildSubpattern$set(node, 'pattern', { pattern: placePattern(value) }))
 			);
 	}
 	throw new Error(`subpattern has no $with.${setter}`);
@@ -14462,7 +14897,7 @@ function withNegatedPattern(node: object, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildNegatedPattern$patch(node, value))
+				rebuilt(node, handle, () => buildNegatedPattern$patch(node, placePattern(value)))
 			);
 	}
 	throw new Error(`negated_pattern has no $with.${setter}`);
@@ -14549,11 +14984,11 @@ function withAndPattern(node: object, setter: string, args: readonly unknown[]):
 	switch (setter) {
 		case 'left':
 			return applySetter(args, (value: Admit<NonNullable<T.AndPattern.Config>['left']>) =>
-				rebuilt(node, handle, () => buildAndPattern$set(node, 'left', { left: value }))
+				rebuilt(node, handle, () => buildAndPattern$set(node, 'left', { left: placePattern(value) }))
 			);
 		case 'right':
 			return applySetter(args, (value: Admit<NonNullable<T.AndPattern.Config>['right']>) =>
-				rebuilt(node, handle, () => buildAndPattern$set(node, 'right', { right: value }))
+				rebuilt(node, handle, () => buildAndPattern$set(node, 'right', { right: placePattern(value) }))
 			);
 	}
 	throw new Error(`and_pattern has no $with.${setter}`);
@@ -14640,11 +15075,11 @@ function withOrPattern(node: object, setter: string, args: readonly unknown[]): 
 	switch (setter) {
 		case 'left':
 			return applySetter(args, (value: Admit<NonNullable<T.OrPattern.Config>['left']>) =>
-				rebuilt(node, handle, () => buildOrPattern$set(node, 'left', { left: value }))
+				rebuilt(node, handle, () => buildOrPattern$set(node, 'left', { left: placePattern(value) }))
 			);
 		case 'right':
 			return applySetter(args, (value: Admit<NonNullable<T.OrPattern.Config>['right']>) =>
-				rebuilt(node, handle, () => buildOrPattern$set(node, 'right', { right: value }))
+				rebuilt(node, handle, () => buildOrPattern$set(node, 'right', { right: placePattern(value) }))
 			);
 	}
 	throw new Error(`or_pattern has no $with.${setter}`);
@@ -14761,9 +15196,23 @@ function withDeclarationPattern(node: object, setter: string, args: readonly unk
 				rebuilt(node, handle, () => buildDeclarationPattern$set(node, 'type', { type: value }))
 			);
 		case 'variableDesignation':
-			return applySetter(args, (value: Admit<NonNullable<T.DeclarationPattern.Config>['variableDesignation']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildDeclarationPattern$set(node, 'variableDesignation', { variableDesignation: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'variableDesignation',
+							kind: TSKindId.ParenthesizedVariableDesignation as const,
+							items: 'variableDesignations',
+							nests: true,
+							optional: false,
+							make: buildParenthesizedVariableDesignation,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.DeclarationPattern.Config>['variableDesignation']>) =>
+							buildDeclarationPattern$set(node, 'variableDesignation', { variableDesignation: value })
+					)
 				)
 			);
 	}
@@ -14809,10 +15258,24 @@ function withVariableDesignation(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>>) =>
-					rebuilt(node, handle, () => buildVariableDesignation$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.ParenthesizedVariableDesignation as const,
+							items: 'variableDesignations',
+							nests: true,
+							optional: false,
+							make: buildParenthesizedVariableDesignation,
+							arrays: true
+						},
+						(value: Admit<NonNullable<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>>) =>
+							buildVariableDesignation$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`_variable_designation has no $with.${setter}`);
@@ -15012,7 +15475,7 @@ function withAssignmentExpression(node: object, setter: string, args: readonly u
 	switch (setter) {
 		case 'left':
 			return applySetter(args, (value: Admit<NonNullable<T.AssignmentExpression.Config>['left']>) =>
-				rebuilt(node, handle, () => buildAssignmentExpression$set(node, 'left', { left: value }))
+				rebuilt(node, handle, () => buildAssignmentExpression$set(node, 'left', { left: place40(value) }))
 			);
 		case 'operator':
 			return applySetter(args, (value: Admit<NonNullable<T.AssignmentExpression.Config>['operator']>) =>
@@ -15704,13 +16167,13 @@ function withQueryExpression(node: object, setter: string, args: readonly unknow
 				args,
 				(...values: Admit<(T.FromClause | T.JoinClause | T.LetClause | T.OrderByClause | T.WhereClause)[]>) =>
 					rebuilt(node, handle, () =>
-						buildQueryExpression$set(node, 'queryClauses', { queryClauses: restItems(values) })
+						buildQueryExpression$set(node, 'queryClauses', { queryClauses: placeEach(restItems(values), place41) })
 					)
 			);
 		case 'selectOrGroupClause':
 			return applySetter(args, (value: Admit<T.GroupClause | T.SelectClause>) =>
 				rebuilt(node, handle, () =>
-					buildQueryExpression$set(node, 'selectOrGroupClause', { selectOrGroupClause: value })
+					buildQueryExpression$set(node, 'selectOrGroupClause', { selectOrGroupClause: place42(value) })
 				)
 			);
 		case 'queryBodyGroups':
@@ -16063,7 +16526,7 @@ function withJoinClause(node: object, setter: string, args: readonly unknown[]):
 			);
 		case 'joinIntoClause':
 			return applySetter(args, (value?: Admit<T.JoinIntoClause>) =>
-				rebuilt(node, handle, () => buildJoinClause$set(node, 'joinIntoClause', { joinIntoClause: value }))
+				rebuilt(node, handle, () => buildJoinClause$set(node, 'joinIntoClause', { joinIntoClause: place43(value) }))
 			);
 	}
 	throw new Error(`join_clause has no $with.${setter}`);
@@ -16245,7 +16708,7 @@ function withOrderByClause(node: object, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'orderings':
 			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Ordering>>) =>
-				rebuilt(node, handle, () => buildOrderByClause$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildOrderByClause$patch(node, ...placeEach(restItems(vs), place44)))
 			);
 	}
 	throw new Error(`order_by_clause has no $with.${setter}`);
@@ -16673,7 +17136,7 @@ function withConditionalAccessExpression(node: object, setter: string, args: rea
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<T.MemberBindingExpression | T.ElementBindingExpression>) =>
-				rebuilt(node, handle, () => buildConditionalAccessExpression$set(node, 'content', { content: value }))
+				rebuilt(node, handle, () => buildConditionalAccessExpression$set(node, 'content', { content: place45(value) }))
 			);
 	}
 	throw new Error(`conditional_access_expression has no $with.${setter}`);
@@ -16963,7 +17426,7 @@ function withIsPatternExpression(node: object, setter: string, args: readonly un
 			);
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.IsPatternExpression.Config>['pattern']>) =>
-				rebuilt(node, handle, () => buildIsPatternExpression$set(node, 'pattern', { pattern: value }))
+				rebuilt(node, handle, () => buildIsPatternExpression$set(node, 'pattern', { pattern: placePattern(value) }))
 			);
 	}
 	throw new Error(`is_pattern_expression has no $with.${setter}`);
@@ -17292,9 +17755,10 @@ function withInvocationExpression(node: object, setter: string, args: readonly u
 				'_arguments',
 				'arguments',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -17306,7 +17770,9 @@ function withInvocationExpression(node: object, setter: string, args: readonly u
 									kind: TSKindId.ArgumentList as const,
 									items: 'arguments',
 									optional: false,
-									make: buildArgumentList
+									make: (...items: never[]) =>
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.InvocationExpression.Config>['arguments']>) =>
 									buildInvocationExpression$set(node, 'arguments', { arguments: value })
@@ -17318,9 +17784,12 @@ function withInvocationExpression(node: object, setter: string, args: readonly u
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(
+						args
+					)
 				],
-				TSKindId.ArgumentList
+				[TSKindId.ArgumentList],
+				[TSKindId.ArgumentList]
 			);
 	}
 	throw new Error(`invocation_expression has no $with.${setter}`);
@@ -17453,9 +17922,10 @@ function withSwitchExpression(node: object, setter: string, args: readonly unkno
 				'_switch_expression_arms',
 				'items',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -17467,7 +17937,8 @@ function withSwitchExpression(node: object, setter: string, args: readonly unkno
 									kind: TSKindId.SwitchExpressionArms as const,
 									items: 'items',
 									optional: true,
-									make: buildSwitchExpressionArms
+									make: buildSwitchExpressionArms,
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.SwitchExpression.Config>['switchExpressionArms']>) =>
 									buildSwitchExpression$set(node, 'switchExpressionArms', { switchExpressionArms: value })
@@ -17481,7 +17952,8 @@ function withSwitchExpression(node: object, setter: string, args: readonly unkno
 							? undefined
 							: (buildSwitchExpressionArms as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.SwitchExpressionArms
+				[TSKindId.SwitchExpressionArms],
+				[TSKindId.SwitchExpressionArms]
 			);
 	}
 	throw new Error(`switch_expression has no $with.${setter}`);
@@ -17608,7 +18080,7 @@ function withSwitchExpressionArm(node: object, setter: string, args: readonly un
 	switch (setter) {
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.SwitchExpressionArm.Config>['pattern']>) =>
-				rebuilt(node, handle, () => buildSwitchExpressionArm$set(node, 'pattern', { pattern: value }))
+				rebuilt(node, handle, () => buildSwitchExpressionArm$set(node, 'pattern', { pattern: placePattern(value) }))
 			);
 		case 'whenClause':
 			return hoistedWith(
@@ -17617,6 +18089,7 @@ function withSwitchExpressionArm(node: object, setter: string, args: readonly un
 				'_when_clause',
 				'expression',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -17627,7 +18100,8 @@ function withSwitchExpressionArm(node: object, setter: string, args: readonly un
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildWhenClause(v), TSKindId.WhenClause)),
-				TSKindId.WhenClause
+				[TSKindId.WhenClause],
+				[]
 			);
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.SwitchExpressionArm.Config>['expression']>) =>
@@ -17895,9 +18369,10 @@ function withElementAccessExpression(node: object, setter: string, args: readonl
 				'_subscript',
 				'arguments',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -17909,8 +18384,13 @@ function withElementAccessExpression(node: object, setter: string, args: readonl
 									kind: TSKindId.BracketedArgumentList as const,
 									items: 'arguments',
 									optional: false,
-									make: buildBracketedArgumentList,
-									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
+									make: (...items: never[]) =>
+										(buildBracketedArgumentList as unknown as (...items: never[]) => never)(
+											...placeEach(items, place19)
+										),
+									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
+									forms: [],
+									inner: TSKindId.Arguments
 								},
 								(value: Admit<NonNullable<T.ElementAccessExpression.Config>['subscript']>) =>
 									buildElementAccessExpression$set(node, 'subscript', { subscript: value })
@@ -17923,10 +18403,11 @@ function withElementAccessExpression(node: object, setter: string, args: readonl
 						buildBracketedArgumentList(
 							isNodeOfKind(v, TSKindId.Arguments)
 								? (v as never)
-								: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
+								: (buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[]))
 						))(wholeOr(args, [TSKindId.Arguments]))
 				],
-				TSKindId.BracketedArgumentList
+				[TSKindId.BracketedArgumentList],
+				[TSKindId.Arguments]
 			);
 	}
 	throw new Error(`element_access_expression has no $with.${setter}`);
@@ -18458,6 +18939,7 @@ function withInterpolation(node: object, setter: string, args: readonly unknown[
 				'_interpolation_alignment_clause',
 				'expression',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -18472,7 +18954,8 @@ function withInterpolation(node: object, setter: string, args: readonly unknown[
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => buildInterpolationAlignmentClause(v), TSKindId.InterpolationAlignmentClause)
 					),
-				TSKindId.InterpolationAlignmentClause
+				[TSKindId.InterpolationAlignmentClause],
+				[]
 			);
 		case 'interpolationFormatClause':
 			return applySetter(args, (value?: Admit<T.InterpolationFormatClause>) =>
@@ -18890,10 +19373,13 @@ function withObjectCreationExpression(node: object, setter: string, args: readon
 							items: 'arguments',
 							optional: true,
 							empty: () => buildArgumentList(),
-							make: buildArgumentList
+							make: (...items: never[]) =>
+								(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
+							forms: [],
+							alone: [TSKindId.ArgumentList]
 						},
 						(value?: Admit<T.ArgumentList>) =>
-							buildObjectCreationExpression$set(node, 'arguments', { arguments: value })
+							buildObjectCreationExpression$set(node, 'arguments', { arguments: place9(value) })
 					)
 				)
 			);
@@ -18910,10 +19396,13 @@ function withObjectCreationExpression(node: object, setter: string, args: readon
 							nests: true,
 							optional: true,
 							empty: () => buildInitializerExpression(),
-							make: buildInitializerExpression
+							make: buildInitializerExpression,
+							forms: [],
+							inner: TSKindId.Expressions,
+							alone: [TSKindId.Expressions]
 						},
 						(value?: Admit<T.InitializerExpression>) =>
-							buildObjectCreationExpression$set(node, 'initializer', { initializer: value })
+							buildObjectCreationExpression$set(node, 'initializer', { initializer: place49(value) })
 					)
 				)
 			);
@@ -19231,8 +19720,25 @@ function withLambdaExpression(node: object, setter: string, args: readonly unkno
 				rebuilt(node, handle, () => buildLambdaExpression$set(node, 'type', { type: value }))
 			);
 		case 'parameters':
-			return applySetter(args, (value: Admit<T.ParameterList | T.Identifier>) =>
-				rebuilt(node, handle, () => buildLambdaExpression$set(node, 'parameters', { parameters: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'parameters',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: false,
+							make: (...items: never[]) =>
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
+							arrays: true,
+							alone: [TSKindId.ParameterList]
+						},
+						(value: Admit<T.ParameterList | T.Identifier>) =>
+							buildLambdaExpression$set(node, 'parameters', { parameters: place50(value) })
+					)
+				)
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.LambdaExpression.Config>['body']>) =>
@@ -19355,10 +19861,13 @@ function withArrayCreationExpression(node: object, setter: string, args: readonl
 							nests: true,
 							optional: true,
 							empty: () => buildInitializerExpression(),
-							make: buildInitializerExpression
+							make: buildInitializerExpression,
+							forms: [],
+							inner: TSKindId.Expressions,
+							alone: [TSKindId.Expressions]
 						},
 						(value?: Admit<T.InitializerExpression>) =>
-							buildArrayCreationExpression$set(node, 'initializerExpression', { initializerExpression: value })
+							buildArrayCreationExpression$set(node, 'initializerExpression', { initializerExpression: place49(value) })
 					)
 				)
 			);
@@ -19549,10 +20058,13 @@ function withAnonymousMethodExpression(node: object, setter: string, args: reado
 							items: 'elements',
 							optional: true,
 							empty: () => buildParameterList(),
-							make: buildParameterList
+							make: (...items: never[]) =>
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
+							forms: [],
+							alone: [TSKindId.ParameterList]
 						},
 						(value?: Admit<T.ParameterList>) =>
-							buildAnonymousMethodExpression$set(node, 'parameters', { parameters: value })
+							buildAnonymousMethodExpression$set(node, 'parameters', { parameters: place8(value) })
 					)
 				)
 			);
@@ -19563,9 +20075,10 @@ function withAnonymousMethodExpression(node: object, setter: string, args: reado
 				'_block',
 				'statements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19578,7 +20091,9 @@ function withAnonymousMethodExpression(node: object, setter: string, args: reado
 									items: 'statements',
 									nests: true,
 									optional: false,
-									make: buildBlock
+									make: (...items: never[]) =>
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.AnonymousMethodExpression.Config>['block']>) =>
 									buildAnonymousMethodExpression$set(node, 'block', { block: value })
@@ -19588,11 +20103,14 @@ function withAnonymousMethodExpression(node: object, setter: string, args: reado
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						v.length === 0 ? buildBlock() : (buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(
+						v.length === 0
+							? buildBlock()
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
-				TSKindId.Block,
+				[TSKindId.Block],
+				[],
 				undefined,
 				true
 			);
@@ -19711,9 +20229,10 @@ function withAnonymousObjectCreationExpression(node: object, setter: string, arg
 				'_anonymous_object_member_declarators',
 				'items',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19726,7 +20245,8 @@ function withAnonymousObjectCreationExpression(node: object, setter: string, arg
 									items: 'items',
 									optional: true,
 									make: buildAnonymousObjectMemberDeclarators,
-									element: { keys: ['name', 'value'], make: buildAnonymousObjectMemberDeclaratorArm }
+									element: { keys: ['name', 'value'], make: buildAnonymousObjectMemberDeclaratorArm },
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.AnonymousObjectMemberDeclarators>>) =>
 									_buildAnonymousObjectCreationExpression$patch(node, value)
@@ -19742,7 +20262,8 @@ function withAnonymousObjectCreationExpression(node: object, setter: string, arg
 						args
 					)
 				],
-				TSKindId.AnonymousObjectMemberDeclarators
+				[TSKindId.AnonymousObjectMemberDeclarators],
+				[TSKindId.AnonymousObjectMemberDeclarators]
 			);
 	}
 	throw new Error(`anonymous_object_creation_expression has no $with.${setter}`);
@@ -19902,9 +20423,10 @@ function withImplicitArrayCreationExpression(node: object, setter: string, args:
 				'_initializer_expression',
 				'expressions',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19917,7 +20439,9 @@ function withImplicitArrayCreationExpression(node: object, setter: string, args:
 									items: 'expressions',
 									nests: true,
 									optional: false,
-									make: buildInitializerExpression
+									make: buildInitializerExpression,
+									forms: [],
+									inner: TSKindId.Expressions
 								},
 								(value: Admit<NonNullable<T.ImplicitArrayCreationExpression.Config>['initializerExpression']>) =>
 									buildImplicitArrayCreationExpression$set(node, 'initializerExpression', {
@@ -19937,7 +20461,8 @@ function withImplicitArrayCreationExpression(node: object, setter: string, args:
 										: (buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
 								))(wholeOr(args, [TSKindId.Expressions]))
 				],
-				TSKindId.InitializerExpression,
+				[TSKindId.InitializerExpression],
+				[TSKindId.Expressions],
 				undefined,
 				true
 			);
@@ -20090,9 +20615,10 @@ function withImplicitObjectCreationExpression(node: object, setter: string, args
 				'_argument_list',
 				'arguments',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -20104,7 +20630,9 @@ function withImplicitObjectCreationExpression(node: object, setter: string, args
 									kind: TSKindId.ArgumentList as const,
 									items: 'arguments',
 									optional: false,
-									make: buildArgumentList
+									make: (...items: never[]) =>
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.ImplicitObjectCreationExpression.Config>['argumentList']>) =>
 									buildImplicitObjectCreationExpression$set(node, 'argumentList', { argumentList: value })
@@ -20116,9 +20644,12 @@ function withImplicitObjectCreationExpression(node: object, setter: string, args
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(
+						args
+					)
 				],
-				TSKindId.ArgumentList
+				[TSKindId.ArgumentList],
+				[TSKindId.ArgumentList]
 			);
 		case 'initializerExpression':
 			return applySetter(args, (...args: unknown[]) =>
@@ -20133,10 +20664,15 @@ function withImplicitObjectCreationExpression(node: object, setter: string, args
 							nests: true,
 							optional: true,
 							empty: () => buildInitializerExpression(),
-							make: buildInitializerExpression
+							make: buildInitializerExpression,
+							forms: [],
+							inner: TSKindId.Expressions,
+							alone: [TSKindId.Expressions]
 						},
 						(value?: Admit<T.InitializerExpression>) =>
-							buildImplicitObjectCreationExpression$set(node, 'initializerExpression', { initializerExpression: value })
+							buildImplicitObjectCreationExpression$set(node, 'initializerExpression', {
+								initializerExpression: place49(value)
+							})
 					)
 				)
 			);
@@ -20245,9 +20781,10 @@ function withImplicitStackallocExpression(node: object, setter: string, args: re
 				'_initializer_expression',
 				'expressions',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -20260,7 +20797,9 @@ function withImplicitStackallocExpression(node: object, setter: string, args: re
 									items: 'expressions',
 									nests: true,
 									optional: false,
-									make: buildInitializerExpression
+									make: buildInitializerExpression,
+									forms: [],
+									inner: TSKindId.Expressions
 								},
 								(value: Admit<NonNullable<T.InitializerExpression>>) =>
 									_buildImplicitStackallocExpression$patch(node, value)
@@ -20278,7 +20817,8 @@ function withImplicitStackallocExpression(node: object, setter: string, args: re
 										: (buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
 								))(wholeOr(args, [TSKindId.Expressions]))
 				],
-				TSKindId.InitializerExpression,
+				[TSKindId.InitializerExpression],
+				[TSKindId.Expressions],
 				undefined,
 				true
 			);
@@ -20379,12 +20919,33 @@ function withCollectionExpression(node: object, setter: string, args: readonly u
 				'_collection_elements',
 				'items',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.CollectionElements>>) =>
-						rebuilt(node, handle, () => _buildCollectionExpression$patch(node, value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'collectionElements',
+									kind: TSKindId.CollectionElements as const,
+									items: 'items',
+									optional: true,
+									make: (...items: never[]) =>
+										(buildCollectionElements as unknown as (...items: never[]) => never)(
+											...(((args: readonly never[]) =>
+												args.map((v) =>
+													wrapHoisted(v, (v: never) => buildCollectionElement(place53(v)), TSKindId.CollectionElement)
+												))(items) as never[])
+										),
+									arrays: true
+								},
+								(value?: Admit<NonNullable<T.CollectionElements>>) => _buildCollectionExpression$patch(node, value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -20392,10 +20953,13 @@ function withCollectionExpression(node: object, setter: string, args: readonly u
 						v.length === 0
 							? undefined
 							: (buildCollectionElements as unknown as (...items: never[]) => never)(
-									...(v.map((item) => wrapHoisted(item, buildCollectionElement, TSKindId.CollectionElement)) as never[])
+									...(placeEach(v, place53).map((item) =>
+										wrapHoisted(item, buildCollectionElement, TSKindId.CollectionElement)
+									) as never[])
 								))(args)
 				],
-				TSKindId.CollectionElements
+				[TSKindId.CollectionElements],
+				[TSKindId.CollectionElements]
 			);
 	}
 	throw new Error(`collection_expression has no $with.${setter}`);
@@ -20439,7 +21003,7 @@ function withCollectionElement(node: object, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<T.ExpressionElement | T.SpreadElement>) =>
-				rebuilt(node, handle, () => buildCollectionElement$patch(node, value))
+				rebuilt(node, handle, () => buildCollectionElement$patch(node, place53(value)))
 			);
 	}
 	throw new Error(`collection_element has no $with.${setter}`);
@@ -20618,9 +21182,10 @@ function withInitializerExpression(node: object, setter: string, args: readonly 
 				'_expressions',
 				'items',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -20632,7 +21197,8 @@ function withInitializerExpression(node: object, setter: string, args: readonly 
 									kind: TSKindId.Expressions as const,
 									items: 'items',
 									optional: true,
-									make: buildExpressions
+									make: buildExpressions,
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.Expressions>>) => _buildInitializerExpression$patch(node, value)
 							)
@@ -20645,7 +21211,8 @@ function withInitializerExpression(node: object, setter: string, args: readonly 
 							? undefined
 							: (buildExpressions as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Expressions
+				[TSKindId.Expressions],
+				[TSKindId.Expressions]
 			);
 	}
 	throw new Error(`initializer_expression has no $with.${setter}`);
@@ -20914,9 +21481,10 @@ function withWithExpression(node: object, setter: string, args: readonly unknown
 				'_with_initializers',
 				'items',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -20928,7 +21496,8 @@ function withWithExpression(node: object, setter: string, args: readonly unknown
 									kind: TSKindId.WithInitializers as const,
 									items: 'items',
 									optional: true,
-									make: buildWithInitializers
+									make: buildWithInitializers,
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.WithExpression.Config>['withInitializers']>) =>
 									buildWithExpression$set(node, 'withInitializers', { withInitializers: value })
@@ -20942,7 +21511,8 @@ function withWithExpression(node: object, setter: string, args: readonly unknown
 							? undefined
 							: (buildWithInitializers as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.WithInitializers
+				[TSKindId.WithInitializers],
+				[TSKindId.WithInitializers]
 			);
 	}
 	throw new Error(`with_expression has no $with.${setter}`);
@@ -21461,10 +22031,13 @@ function withStackallocExpression(node: object, setter: string, args: readonly u
 							nests: true,
 							optional: true,
 							empty: () => buildInitializerExpression(),
-							make: buildInitializerExpression
+							make: buildInitializerExpression,
+							forms: [],
+							inner: TSKindId.Expressions,
+							alone: [TSKindId.Expressions]
 						},
 						(value?: Admit<T.InitializerExpression>) =>
-							buildStackallocExpression$set(node, 'initializerExpression', { initializerExpression: value })
+							buildStackallocExpression$set(node, 'initializerExpression', { initializerExpression: place49(value) })
 					)
 				)
 			);
@@ -21618,7 +22191,7 @@ function withTupleExpression(node: object, setter: string, args: readonly unknow
 	switch (setter) {
 		case 'arguments':
 			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.Argument>>) =>
-				rebuilt(node, handle, () => buildTupleExpression$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildTupleExpression$patch(node, ...placeEach(restItems(vs), place19)))
 			);
 	}
 	throw new Error(`tuple_expression has no $with.${setter}`);
@@ -22870,7 +23443,9 @@ function withPreprocIfInTopLevel(node: object, setter: string, args: readonly un
 						Extract<NonNullable<NonNullable<T.PreprocIfInTopLevel.Config>['elements']>, readonly unknown[]>[number][]
 					>
 				) =>
-					rebuilt(node, handle, () => buildPreprocIfInTopLevel$set(node, 'elements', { elements: restItems(values) }))
+					rebuilt(node, handle, () =>
+						buildPreprocIfInTopLevel$set(node, 'elements', { elements: placeEach(restItems(values), place56) })
+					)
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<T.PreprocElseInTopLevel | T.PreprocElifInTopLevel>) =>
@@ -22988,7 +23563,7 @@ function withPreprocElseInTopLevel(node: object, setter: string, args: readonly 
 						| T.FileScopedNamespaceDeclaration
 						| T.Statement
 					>[]
-				) => rebuilt(node, handle, () => buildPreprocElseInTopLevel$patch(node, ...restItems(vs)))
+				) => rebuilt(node, handle, () => buildPreprocElseInTopLevel$patch(node, ...placeEach(restItems(vs), place56)))
 			);
 	}
 	throw new Error(`preproc_else_in_top_level has no $with.${setter}`);
@@ -23177,7 +23752,9 @@ function withPreprocElifInTopLevel(node: object, setter: string, args: readonly 
 						Extract<NonNullable<NonNullable<T.PreprocElifInTopLevel.Config>['elements']>, readonly unknown[]>[number][]
 					>
 				) =>
-					rebuilt(node, handle, () => buildPreprocElifInTopLevel$set(node, 'elements', { elements: restItems(values) }))
+					rebuilt(node, handle, () =>
+						buildPreprocElifInTopLevel$set(node, 'elements', { elements: placeEach(restItems(values), place56) })
+					)
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<T.PreprocElseInTopLevel | T.PreprocElifInTopLevel>) =>
@@ -23359,7 +23936,9 @@ function withPreprocIfInExpression(node: object, setter: string, args: readonly 
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<T.PreprocElseInExpression | T.PreprocElifInExpression>) =>
-				rebuilt(node, handle, () => buildPreprocIfInExpression$set(node, 'alternative', { alternative: value }))
+				rebuilt(node, handle, () =>
+					buildPreprocIfInExpression$set(node, 'alternative', { alternative: place57(value) })
+				)
 			);
 	}
 	throw new Error(`preproc_if_in_expression has no $with.${setter}`);
@@ -23583,7 +24162,9 @@ function withPreprocElifInExpression(node: object, setter: string, args: readonl
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<T.PreprocElseInExpression | T.PreprocElifInExpression>) =>
-				rebuilt(node, handle, () => buildPreprocElifInExpression$set(node, 'alternative', { alternative: value }))
+				rebuilt(node, handle, () =>
+					buildPreprocElifInExpression$set(node, 'alternative', { alternative: place57(value) })
+				)
 			);
 	}
 	throw new Error(`preproc_elif_in_expression has no $with.${setter}`);
@@ -23762,7 +24343,9 @@ function withPreprocIfInEnumMemberDeclaration(node: object, setter: string, args
 		case 'enumMemberDeclaration':
 			return applySetter(args, (value?: Admit<T.EnumMemberDeclaration>) =>
 				rebuilt(node, handle, () =>
-					buildPreprocIfInEnumMemberDeclaration$set(node, 'enumMemberDeclaration', { enumMemberDeclaration: value })
+					buildPreprocIfInEnumMemberDeclaration$set(node, 'enumMemberDeclaration', {
+						enumMemberDeclaration: place58(value)
+					})
 				)
 			);
 		case 'alternative':
@@ -23770,7 +24353,7 @@ function withPreprocIfInEnumMemberDeclaration(node: object, setter: string, args
 				args,
 				(value?: Admit<T.PreprocElseInEnumMemberDeclaration | T.PreprocElifInEnumMemberDeclaration>) =>
 					rebuilt(node, handle, () =>
-						buildPreprocIfInEnumMemberDeclaration$set(node, 'alternative', { alternative: value })
+						buildPreprocIfInEnumMemberDeclaration$set(node, 'alternative', { alternative: place59(value) })
 					)
 			);
 	}
@@ -23798,9 +24381,7 @@ export function buildPreprocElseInEnumMemberDeclaration(...args: unknown[]) {
 		);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.EnumMemberDeclaration as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -23868,7 +24449,7 @@ function withPreprocElseInEnumMemberDeclaration(node: object, setter: string, ar
 	switch (setter) {
 		case 'enumMemberDeclaration':
 			return applySetter(args, (value?: Admit<T.EnumMemberDeclaration>) =>
-				rebuilt(node, handle, () => _buildPreprocElseInEnumMemberDeclaration$patch(node, value))
+				rebuilt(node, handle, () => _buildPreprocElseInEnumMemberDeclaration$patch(node, place58(value)))
 			);
 	}
 	throw new Error(`preproc_else_in_enum_member_declaration has no $with.${setter}`);
@@ -24051,7 +24632,9 @@ function withPreprocElifInEnumMemberDeclaration(node: object, setter: string, ar
 		case 'enumMemberDeclaration':
 			return applySetter(args, (value?: Admit<T.EnumMemberDeclaration>) =>
 				rebuilt(node, handle, () =>
-					buildPreprocElifInEnumMemberDeclaration$set(node, 'enumMemberDeclaration', { enumMemberDeclaration: value })
+					buildPreprocElifInEnumMemberDeclaration$set(node, 'enumMemberDeclaration', {
+						enumMemberDeclaration: place58(value)
+					})
 				)
 			);
 		case 'alternative':
@@ -24059,7 +24642,7 @@ function withPreprocElifInEnumMemberDeclaration(node: object, setter: string, ar
 				args,
 				(value?: Admit<T.PreprocElseInEnumMemberDeclaration | T.PreprocElifInEnumMemberDeclaration>) =>
 					rebuilt(node, handle, () =>
-						buildPreprocElifInEnumMemberDeclaration$set(node, 'alternative', { alternative: value })
+						buildPreprocElifInEnumMemberDeclaration$set(node, 'alternative', { alternative: place59(value) })
 					)
 			);
 	}
@@ -24242,7 +24825,9 @@ function withPreprocIfInAttributeList(node: object, setter: string, args: readon
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList>) =>
-				rebuilt(node, handle, () => buildPreprocIfInAttributeList$set(node, 'alternative', { alternative: value }))
+				rebuilt(node, handle, () =>
+					buildPreprocIfInAttributeList$set(node, 'alternative', { alternative: place60(value) })
+				)
 			);
 	}
 	throw new Error(`preproc_if_in_attribute_list has no $with.${setter}`);
@@ -24265,9 +24850,7 @@ export function buildPreprocElseInAttributeList(...args: unknown[]) {
 		return _buildPreprocElseInAttributeList(args[0] as Parameters<typeof _buildPreprocElseInAttributeList>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.AttributeList as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -24509,7 +25092,9 @@ function withPreprocElifInAttributeList(node: object, setter: string, args: read
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList>) =>
-				rebuilt(node, handle, () => buildPreprocElifInAttributeList$set(node, 'alternative', { alternative: value }))
+				rebuilt(node, handle, () =>
+					buildPreprocElifInAttributeList$set(node, 'alternative', { alternative: place60(value) })
+				)
 			);
 	}
 	throw new Error(`preproc_elif_in_attribute_list has no $with.${setter}`);
@@ -25139,7 +25724,7 @@ function withPreprocLine(node: object, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.PreprocLine.Config>['content']>) =>
-				rebuilt(node, handle, () => buildPreprocLine$set(node, 'content', { content: value }))
+				rebuilt(node, handle, () => buildPreprocLine$set(node, 'content', { content: place61(value) }))
 			);
 		case 'preprocIfText2':
 			return applySetter(args, (value: Admit<T.PreprocIfText2>) =>
@@ -27393,10 +27978,14 @@ function withAttributes(node: object, setter: string, args: readonly unknown[]):
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
-										_buildAttributes$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										_buildAttributes$set(
+											node,
+											'items',
+											placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place62)
+										),
 										vs[0] as object
 									)
-								: _buildAttributes$set(node, 'items', restItems(vs))
+								: _buildAttributes$set(node, 'items', placeEach(restItems(vs), place62))
 					)
 				)
 			);
@@ -27568,11 +28157,11 @@ function withEnumMemberDeclarationListElements(node: object, setter: string, arg
 									_buildEnumMemberDeclarationListElements$set(
 										node,
 										'items',
-										restItems(vs.slice(1)) as unknown as typeof vs
+										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place63)
 									),
 									vs[0] as object
 								)
-							: _buildEnumMemberDeclarationListElements$set(node, 'items', restItems(vs))
+							: _buildEnumMemberDeclarationListElements$set(node, 'items', placeEach(restItems(vs), place63))
 					)
 			);
 		case 'delimiter':
@@ -27741,10 +28330,14 @@ function withArguments(node: object, setter: string, args: readonly unknown[]): 
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
-										_buildArguments$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										_buildArguments$set(
+											node,
+											'items',
+											placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place19)
+										),
 										vs[0] as object
 									)
-								: _buildArguments$set(node, 'items', restItems(vs))
+								: _buildArguments$set(node, 'items', placeEach(restItems(vs), place19))
 					)
 				)
 			);
@@ -27958,10 +28551,14 @@ function withListPatternElements(node: object, setter: string, args: readonly un
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
-								_buildListPatternElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+								_buildListPatternElements$set(
+									node,
+									'items',
+									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place64)
+								),
 								vs[0] as object
 							)
-						: _buildListPatternElements$set(node, 'items', restItems(vs))
+						: _buildListPatternElements$set(node, 'items', placeEach(restItems(vs), place64))
 				)
 			);
 		case 'delimiter':
@@ -28123,7 +28720,11 @@ function withSubpatterns(node: object, setter: string, args: readonly unknown[])
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } },
+						{
+							slot: 'items',
+							make: buildSubpattern,
+							wrapper: { kind: TSKindId.Subpattern, content: 'pattern', place: placePattern }
+						},
 						(...vs: NonEmptyArray<Admit<T.Subpattern | T.Pattern>>) =>
 							typeof vs[0] === 'object' &&
 							vs[0] !== null &&
@@ -28131,10 +28732,14 @@ function withSubpatterns(node: object, setter: string, args: readonly unknown[])
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
-										_buildSubpatterns$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										_buildSubpatterns$set(
+											node,
+											'items',
+											placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place38)
+										),
 										vs[0] as object
 									)
-								: _buildSubpatterns$set(node, 'items', restItems(vs))
+								: _buildSubpatterns$set(node, 'items', placeEach(restItems(vs), place38))
 					)
 				)
 			);
@@ -28611,9 +29216,10 @@ function withCollectionElements(node: object, setter: string, args: readonly unk
 				'_item',
 				'content',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.CollectionElement>>) =>
 						rebuilt(node, handle, () =>
@@ -28631,8 +29237,9 @@ function withCollectionElements(node: object, setter: string, args: readonly unk
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildCollectionElement(v), TSKindId.CollectionElement)),
-				TSKindId.CollectionElement
+					args.map((v) => wrapHoisted(v, (v: never) => buildCollectionElement(place53(v)), TSKindId.CollectionElement)),
+				[TSKindId.CollectionElement],
+				[]
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -29711,9 +30318,10 @@ function withPropertyDeclarationArm(node: object, setter: string, args: readonly
 				'_accessors',
 				'accessorDeclarations',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -29725,7 +30333,8 @@ function withPropertyDeclarationArm(node: object, setter: string, args: readonly
 									kind: TSKindId.AccessorList as const,
 									items: 'accessorDeclarations',
 									optional: false,
-									make: buildAccessorList
+									make: buildAccessorList,
+									forms: []
 								},
 								(value: Admit<NonNullable<T.PropertyDeclarationArm.Config>['accessors']>) =>
 									buildPropertyDeclarationArm$set(node, 'accessors', { accessors: value })
@@ -29739,7 +30348,8 @@ function withPropertyDeclarationArm(node: object, setter: string, args: readonly
 							? buildAccessorList()
 							: (buildAccessorList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.AccessorList
+				[TSKindId.AccessorList],
+				[TSKindId.AccessorList]
 			);
 		case 'value':
 			return applySetter(args, (value?: Admit<NonNullable<T.PropertyDeclarationArm.Config>['value']>) =>
@@ -29942,8 +30552,24 @@ function withForeachStatementInitializerArm(node: object, setter: string, args: 
 				rebuilt(node, handle, () => buildForeachStatementInitializerArm$set(node, 'type', { type: value }))
 			);
 		case 'left':
-			return applySetter(args, (value: Admit<T.Identifier | T.TuplePattern>) =>
-				rebuilt(node, handle, () => buildForeachStatementInitializerArm$set(node, 'left', { left: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'left',
+							kind: TSKindId.TuplePattern as const,
+							items: 'elements',
+							nests: true,
+							optional: false,
+							make: buildTuplePattern,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.TuplePattern>) =>
+							buildForeachStatementInitializerArm$set(node, 'left', { left: place22(value) })
+					)
+				)
 			);
 	}
 	throw new Error(`foreach_statement_initializer_arm has no $with.${setter}`);
@@ -30150,13 +30776,13 @@ function withQueryBodyGroup(node: object, setter: string, args: readonly unknown
 				args,
 				(...values: Admit<(T.FromClause | T.JoinClause | T.LetClause | T.OrderByClause | T.WhereClause)[]>) =>
 					rebuilt(node, handle, () =>
-						buildQueryBodyGroup$set(node, 'queryClauses', { queryClauses: restItems(values) })
+						buildQueryBodyGroup$set(node, 'queryClauses', { queryClauses: placeEach(restItems(values), place41) })
 					)
 			);
 		case 'selectOrGroupClause':
 			return applySetter(args, (value: Admit<T.GroupClause | T.SelectClause>) =>
 				rebuilt(node, handle, () =>
-					buildQueryBodyGroup$set(node, 'selectOrGroupClause', { selectOrGroupClause: value })
+					buildQueryBodyGroup$set(node, 'selectOrGroupClause', { selectOrGroupClause: place42(value) })
 				)
 			);
 	}
@@ -30305,7 +30931,7 @@ function withSlicePattern(node: object, setter: string, args: readonly unknown[]
 	switch (setter) {
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildSlicePattern$patch(node, value))
+				rebuilt(node, handle, () => buildSlicePattern$patch(node, placePattern(value)))
 			);
 	}
 	throw new Error(`slice_pattern has no $with.${setter}`);
@@ -30522,9 +31148,10 @@ function withSwitchStatementParenthesized(node: object, setter: string, args: re
 				'_body',
 				'switchSections',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -30536,7 +31163,8 @@ function withSwitchStatementParenthesized(node: object, setter: string, args: re
 									kind: TSKindId.SwitchBody as const,
 									items: 'switchSections',
 									optional: false,
-									make: buildSwitchBody
+									make: buildSwitchBody,
+									forms: []
 								},
 								(value: Admit<NonNullable<T.SwitchStatementParenthesized.Config>['body']>) =>
 									buildSwitchStatementParenthesized$set(node, 'body', { body: value })
@@ -30550,7 +31178,8 @@ function withSwitchStatementParenthesized(node: object, setter: string, args: re
 							? buildSwitchBody()
 							: (buildSwitchBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.SwitchBody
+				[TSKindId.SwitchBody],
+				[TSKindId.SwitchBody]
 			);
 	}
 	throw new Error(`switch_statement_parenthesized has no $with.${setter}`);
@@ -30692,9 +31321,10 @@ function withSwitchStatementTuple(node: object, setter: string, args: readonly u
 				'_value',
 				'arguments',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -30707,7 +31337,9 @@ function withSwitchStatementTuple(node: object, setter: string, args: readonly u
 									items: 'arguments',
 									nests: true,
 									optional: false,
-									make: buildTupleExpression
+									make: (...items: never[]) =>
+										(buildTupleExpression as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
+									forms: []
 								},
 								(value: Admit<NonNullable<T.SwitchStatementTuple.Config>['value']>) =>
 									buildSwitchStatementTuple$set(node, 'value', { value: value })
@@ -30717,9 +31349,12 @@ function withSwitchStatementTuple(node: object, setter: string, args: readonly u
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildTupleExpression as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+						(buildTupleExpression as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(
+						args
+					)
 				],
-				TSKindId.TupleExpression
+				[TSKindId.TupleExpression],
+				[TSKindId.TupleExpression]
 			);
 		case 'body':
 			return hoistedWith(
@@ -30728,9 +31363,10 @@ function withSwitchStatementTuple(node: object, setter: string, args: readonly u
 				'_body',
 				'switchSections',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -30742,7 +31378,8 @@ function withSwitchStatementTuple(node: object, setter: string, args: readonly u
 									kind: TSKindId.SwitchBody as const,
 									items: 'switchSections',
 									optional: false,
-									make: buildSwitchBody
+									make: buildSwitchBody,
+									forms: []
 								},
 								(value: Admit<NonNullable<T.SwitchStatementTuple.Config>['body']>) =>
 									buildSwitchStatementTuple$set(node, 'body', { body: value })
@@ -30756,7 +31393,8 @@ function withSwitchStatementTuple(node: object, setter: string, args: readonly u
 							? buildSwitchBody()
 							: (buildSwitchBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.SwitchBody
+				[TSKindId.SwitchBody],
+				[TSKindId.SwitchBody]
 			);
 	}
 	throw new Error(`switch_statement_tuple has no $with.${setter}`);
@@ -31182,9 +31820,10 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 				'_base_list',
 				'types',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -31196,7 +31835,8 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 									kind: TSKindId.BaseList as const,
 									items: 'types',
 									optional: true,
-									make: buildBaseList
+									make: buildBaseList,
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.EnumDeclarationWithBody.Config>['baseList']>) =>
 									buildEnumDeclarationWithBody$set(node, 'baseList', { baseList: value })
@@ -31210,7 +31850,8 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 						args
 					)
 				],
-				TSKindId.BaseList
+				[TSKindId.BaseList],
+				[TSKindId.BaseList]
 			);
 		case 'body':
 			return hoistedWith(
@@ -31219,9 +31860,10 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 				'_body',
 				'elements',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -31233,7 +31875,12 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 									kind: TSKindId.EnumMemberDeclarationList as const,
 									items: 'elements',
 									optional: false,
-									make: buildEnumMemberDeclarationList
+									make: (...items: never[]) =>
+										(buildEnumMemberDeclarationList as unknown as (...items: never[]) => never)(
+											...placeEach(items, place63)
+										),
+									forms: [],
+									inner: TSKindId.EnumMemberDeclarationListElements
 								},
 								(value: Admit<NonNullable<T.EnumDeclarationWithBody.Config>['body']>) =>
 									buildEnumDeclarationWithBody$set(node, 'body', { body: value })
@@ -31249,11 +31896,12 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 									isNodeOfKind(v, TSKindId.EnumMemberDeclarationListElements)
 										? (v as never)
 										: (buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(
-												...(v as never[])
+												...(placeEach(v, place63) as never[])
 											)
 								))(wholeOr(args, [TSKindId.EnumMemberDeclarationListElements]))
 				],
-				TSKindId.EnumMemberDeclarationList
+				[TSKindId.EnumMemberDeclarationList],
+				[TSKindId.EnumMemberDeclarationListElements]
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.Semi | null) =>
@@ -31479,9 +32127,10 @@ function withEnumDeclarationWithoutBody(node: object, setter: string, args: read
 				'_base_list',
 				'types',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -31493,7 +32142,8 @@ function withEnumDeclarationWithoutBody(node: object, setter: string, args: read
 									kind: TSKindId.BaseList as const,
 									items: 'types',
 									optional: true,
-									make: buildBaseList
+									make: buildBaseList,
+									forms: []
 								},
 								(value?: Admit<NonNullable<T.EnumDeclarationWithoutBody.Config>['baseList']>) =>
 									buildEnumDeclarationWithoutBody$set(node, 'baseList', { baseList: value })
@@ -31507,7 +32157,8 @@ function withEnumDeclarationWithoutBody(node: object, setter: string, args: read
 						args
 					)
 				],
-				TSKindId.BaseList
+				[TSKindId.BaseList],
+				[TSKindId.BaseList]
 			);
 	}
 	throw new Error(`enum_declaration_without_body has no $with.${setter}`);
@@ -31664,9 +32315,10 @@ function withDeclarationListBodyWithBody(node: object, setter: string, args: rea
 				'_body',
 				'declarations',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -31678,7 +32330,8 @@ function withDeclarationListBodyWithBody(node: object, setter: string, args: rea
 									kind: TSKindId.DeclarationList as const,
 									items: 'declarations',
 									optional: false,
-									make: buildDeclarationList
+									make: buildDeclarationList,
+									forms: []
 								},
 								(value: Admit<NonNullable<T.DeclarationList>>) =>
 									_buildDeclarationListBodyWithBody$set(node, 'body', value)
@@ -31692,7 +32345,8 @@ function withDeclarationListBodyWithBody(node: object, setter: string, args: rea
 							? buildDeclarationList()
 							: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.DeclarationList
+				[TSKindId.DeclarationList],
+				[TSKindId.DeclarationList]
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.Semi | null) =>
@@ -32191,7 +32845,7 @@ function withSwitchSectionCase(node: object, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.SwitchSectionCase.Config>['pattern']>) =>
-				rebuilt(node, handle, () => buildSwitchSectionCase$set(node, 'pattern', { pattern: value }))
+				rebuilt(node, handle, () => buildSwitchSectionCase$set(node, 'pattern', { pattern: placePattern(value) }))
 			);
 		case 'whenClause':
 			return hoistedWith(
@@ -32200,6 +32854,7 @@ function withSwitchSectionCase(node: object, setter: string, args: readonly unkn
 				'_when_clause',
 				'expression',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -32210,7 +32865,8 @@ function withSwitchSectionCase(node: object, setter: string, args: readonly unkn
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildWhenClause(v), TSKindId.WhenClause)),
-				TSKindId.WhenClause
+				[TSKindId.WhenClause],
+				[]
 			);
 	}
 	throw new Error(`switch_section_case has no $with.${setter}`);
@@ -32764,9 +33420,10 @@ function withElementBindingExpression(node: object, setter: string, args: readon
 				'_arguments',
 				'items',
 				false,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -32778,8 +33435,10 @@ function withElementBindingExpression(node: object, setter: string, args: readon
 									kind: TSKindId.Arguments as const,
 									items: 'items',
 									optional: false,
-									make: buildArguments,
-									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
+									make: (...items: never[]) =>
+										(buildArguments as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
+									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
+									forms: []
 								},
 								(value: Admit<NonNullable<T.Arguments>>) => _buildElementBindingExpression$patch(node, value)
 							)
@@ -32787,11 +33446,11 @@ function withElementBindingExpression(node: object, setter: string, args: readon
 					),
 				undefined,
 				(args: readonly never[]) => [
-					((v: readonly never[]) => (buildArguments as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
+					((v: readonly never[]) =>
+						(buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(args)
 				],
-				TSKindId.Arguments
+				[TSKindId.Arguments],
+				[TSKindId.Arguments]
 			);
 	}
 	throw new Error(`element_binding_expression has no $with.${setter}`);

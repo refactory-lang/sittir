@@ -468,6 +468,14 @@ export function tupleSeatOf(node: AssembledNode, nodeMap: NodeMap): readonly Fla
 	return seats;
 }
 
+export function configTupleSeatsOf(node: AssembledNode, nodeMap: NodeMap): readonly FlattenSeat[] {
+	return classifyFactoryShape(node, nodeMap) === 'forwarded' ? [] : tupleSeatOf(node, nodeMap);
+}
+
+export function configTupleKindAt(node: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap): AssembledNode | undefined {
+	return exportedIrKeyOf(node) === undefined ? undefined : configTupleSeatsOf(node, nodeMap).find((seat) => seat.slot.name === slot.name)?.group;
+}
+
 export interface SeatSource {
 	readonly subs: readonly SubFactory[];
 	readonly flattens?: readonly FlattenSeat[];

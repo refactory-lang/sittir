@@ -733,7 +733,18 @@ export const structure: StructureTable = Object.freeze({
 			['_package', 'SourceFile.package', 'a built PackageClause', [146]],
 			['_statements', 'SourceFile.statements', 'a built SourceFileStatements', [260]]
 		],
-		hoisted: [['statements', 'SourceFile.statements', 'a built SourceFileStatements', [147, 157, 158, 188, 260]]],
+		hoisted: [
+			[
+				'statements',
+				'SourceFile.statements',
+				'a built SourceFileStatements',
+				[
+					1, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131,
+					132, 133, 134, 147, 148, 150, 157, 158, 188, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246,
+					247, 248, 249, 250, 260, 272, 273, 291, 292
+				]
+			]
+		],
 		config: ['package', 'statements']
 	},
 	146: {
@@ -772,7 +783,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'import_spec_list',
 		single: [['_import_specs', 'ImportSpecList.importSpecs']],
 		nodeOnly: [['_import_specs', 'ImportSpecList.importSpecs', 'a built ImportSpecs', [250]]],
-		hoisted: [['importSpecs', 'ImportSpecList.importSpecs', 'a built ImportSpecs', [148, 239, 240, 250]]],
+		hoisted: [['importSpecs', 'ImportSpecList.importSpecs', 'a built ImportSpecs', [86, 148, 239, 240, 250]]],
 		config: ['importSpecs']
 	},
 	152: {
@@ -1185,7 +1196,14 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_members', 'members']],
 		single: [['_members', 'StructType.members']],
 		nodeOnly: [['_members', 'StructType.members', 'a built FieldDeclarationList', [178]]],
-		hoisted: [['members', 'StructType.members', 'a built FieldDeclarationList', [178, 179, 254]]],
+		hoisted: [
+			[
+				'members',
+				'StructType.members',
+				'a built FieldDeclarationList',
+				[1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 170, 172, 178, 179, 238, 254]
+			]
+		],
 		config: ['members']
 	},
 	177: {
@@ -1209,14 +1227,31 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'field_declaration_list',
 		single: [['_field_declarations', 'FieldDeclarationList.fieldDeclarations']],
 		nodeOnly: [['_field_declarations', 'FieldDeclarationList.fieldDeclarations', 'a built FieldDeclarations', [254]]],
-		hoisted: [['fieldDeclarations', 'FieldDeclarationList.fieldDeclarations', 'a built FieldDeclarations', [179, 254]]],
+		hoisted: [
+			[
+				'fieldDeclarations',
+				'FieldDeclarationList.fieldDeclarations',
+				'a built FieldDeclarations',
+				[1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 170, 172, 179, 238, 254]
+			]
+		],
 		config: ['fieldDeclarations']
 	},
 	180: {
 		kind: 'interface_type',
 		single: [['_interface_elems', 'InterfaceType.interfaceElems']],
 		nodeOnly: [['_interface_elems', 'InterfaceType.interfaceElems', 'a built InterfaceElems', [255]]],
-		hoisted: [['interfaceElems', 'InterfaceType.interfaceElems', 'a built InterfaceElems', [181, 182, 255]]],
+		hoisted: [
+			[
+				'interfaceElems',
+				'InterfaceType.interfaceElems',
+				'a built InterfaceElems',
+				[
+					1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 180,
+					181, 182, 183, 185, 238, 255, 274, 275, 276, 302
+				]
+			]
+		],
 		config: ['interfaceElems']
 	},
 	181: {
@@ -1339,7 +1374,18 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'block',
 		single: [['_statements', 'Block.statements']],
 		nodeOnly: [['_statements', 'Block.statements', 'a built StatementList', [187]]],
-		hoisted: [['statements', 'Block.statements', 'a built StatementList', [187, 188, 199]]],
+		hoisted: [
+			[
+				'statements',
+				'Block.statements',
+				'a built StatementList',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249, 272,
+					273, 291, 292
+				]
+			]
+		],
 		config: ['statements']
 	},
 	187: {
@@ -1498,7 +1544,18 @@ export const structure: StructureTable = Object.freeze({
 			['_consequence', 'IfStatement.consequence', 'a built Block', [186]],
 			['_alternative', 'IfStatement.alternative', 'a built Block / IfStatement', [186, 207]]
 		],
-		hoisted: [['consequence', 'IfStatement.consequence', 'a built Block', [186, 187, 188, 199]]],
+		hoisted: [
+			[
+				'consequence',
+				'IfStatement.consequence',
+				'a built Block',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 186, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249,
+					272, 273, 291, 292
+				]
+			]
+		],
 		config: ['initializer', 'condition', 'consequence', 'alternative']
 	},
 	209: {
@@ -1542,7 +1599,16 @@ export const structure: StructureTable = Object.freeze({
 		],
 		hoisted: [
 			['labels', 'ExpressionCase.labels', 'a built ExpressionList', [167, 219]],
-			['statements', 'ExpressionCase.statements', 'a built StatementList', [187, 188, 199]]
+			[
+				'statements',
+				'ExpressionCase.statements',
+				'a built StatementList',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249, 272,
+					273, 291, 292
+				]
+			]
 		],
 		config: ['labels', 'statements']
 	},
@@ -1550,7 +1616,18 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'default_case',
 		single: [['_statements', 'DefaultCase.statements']],
 		nodeOnly: [['_statements', 'DefaultCase.statements', 'a built StatementList', [187]]],
-		hoisted: [['statements', 'DefaultCase.statements', 'a built StatementList', [187, 188, 199]]],
+		hoisted: [
+			[
+				'statements',
+				'DefaultCase.statements',
+				'a built StatementList',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249, 272,
+					273, 291, 292
+				]
+			]
+		],
 		config: ['statements']
 	},
 	214: {
@@ -1586,7 +1663,18 @@ export const structure: StructureTable = Object.freeze({
 			],
 			['_statements', 'TypeCase.statements', 'a built StatementList', [187]]
 		],
-		hoisted: [['statements', 'TypeCase.statements', 'a built StatementList', [187, 188, 199]]],
+		hoisted: [
+			[
+				'statements',
+				'TypeCase.statements',
+				'a built StatementList',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249, 272,
+					273, 291, 292
+				]
+			]
+		],
 		config: ['labels', 'statements'],
 		lists: [['labels', false, 'key']]
 	},
@@ -1606,7 +1694,18 @@ export const structure: StructureTable = Object.freeze({
 			['_communication', 'CommunicationCase.communication', 'a built SendStatement / ReceiveStatement', [192, 193]],
 			['_statements', 'CommunicationCase.statements', 'a built StatementList', [187]]
 		],
-		hoisted: [['statements', 'CommunicationCase.statements', 'a built StatementList', [187, 188, 199]]],
+		hoisted: [
+			[
+				'statements',
+				'CommunicationCase.statements',
+				'a built StatementList',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249, 272,
+					273, 291, 292
+				]
+			]
+		],
 		config: ['communication', 'statements']
 	},
 	220: {
@@ -1761,14 +1860,36 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'CompositeLiteral.type', 'buildIdentifier(\u2026)', [1, 170, 173, 174, 175, 176, 183, 238]],
 			['_body', 'CompositeLiteral.body', 'a built LiteralValue', [232]]
 		],
-		hoisted: [['body', 'CompositeLiteral.body', 'a built LiteralValue', [232, 233, 234, 258]]],
+		hoisted: [
+			[
+				'body',
+				'CompositeLiteral.body',
+				'a built LiteralValue',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 220, 225, 226, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 239, 240, 246, 247, 248, 249, 258,
+					272, 273, 291, 292, 298
+				]
+			]
+		],
 		config: ['type', 'body']
 	},
 	232: {
 		kind: 'literal_value',
 		single: [['_elements', 'LiteralValue.elements']],
 		nodeOnly: [['_elements', 'LiteralValue.elements', 'a built LiteralValueElements', [258]]],
-		hoisted: [['elements', 'LiteralValue.elements', 'a built LiteralValueElements', [233, 234, 258]]],
+		hoisted: [
+			[
+				'elements',
+				'LiteralValue.elements',
+				'a built LiteralValueElements',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 220, 225, 226, 228, 229, 230, 231, 233, 234, 235, 236, 237, 239, 240, 246, 247, 248, 249, 258, 272,
+					273, 291, 292, 298
+				]
+			]
+		],
 		config: ['elements']
 	},
 	233: {
@@ -1814,7 +1935,18 @@ export const structure: StructureTable = Object.freeze({
 			['_results', 'FuncLiteral.results', 'a built ParameterList / ParameterDeclaration', [161, 162]],
 			['_body', 'FuncLiteral.body', 'a built Block', [186]]
 		],
-		hoisted: [['body', 'FuncLiteral.body', 'a built Block', [186, 187, 188, 199]]],
+		hoisted: [
+			[
+				'body',
+				'FuncLiteral.body',
+				'a built Block',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 186, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249,
+					272, 273, 291, 292
+				]
+			]
+		],
 		folds: [
 			[
 				'_results',
@@ -2291,7 +2423,18 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_body', 'body']],
 		single: [['_body', 'ForStatementBare.body']],
 		nodeOnly: [['_body', 'ForStatementBare.body', 'a built Block', [186]]],
-		hoisted: [['body', 'ForStatementBare.body', 'a built Block', [186, 187, 188, 199]]],
+		hoisted: [
+			[
+				'body',
+				'ForStatementBare.body',
+				'a built Block',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 186, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249,
+					272, 273, 291, 292
+				]
+			]
+		],
 		config: ['body']
 	},
 	283: {
@@ -2308,7 +2451,18 @@ export const structure: StructureTable = Object.freeze({
 			['_condition', 'ForStatementCondition.condition', 'a built Expression', [219]],
 			['_body', 'ForStatementCondition.body', 'a built Block', [186]]
 		],
-		hoisted: [['body', 'ForStatementCondition.body', 'a built Block', [186, 187, 188, 199]]],
+		hoisted: [
+			[
+				'body',
+				'ForStatementCondition.body',
+				'a built Block',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 186, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249,
+					272, 273, 291, 292
+				]
+			]
+		],
 		config: ['condition', 'body']
 	},
 	284: {
@@ -2325,7 +2479,18 @@ export const structure: StructureTable = Object.freeze({
 			['_clause', 'ForStatementClause.clause', 'a built ForClause', [209]],
 			['_body', 'ForStatementClause.body', 'a built Block', [186]]
 		],
-		hoisted: [['body', 'ForStatementClause.body', 'a built Block', [186, 187, 188, 199]]],
+		hoisted: [
+			[
+				'body',
+				'ForStatementClause.body',
+				'a built Block',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 186, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249,
+					272, 273, 291, 292
+				]
+			]
+		],
 		config: ['clause', 'body']
 	},
 	285: {
@@ -2342,7 +2507,18 @@ export const structure: StructureTable = Object.freeze({
 			['_clause', 'ForStatementRange.clause', 'a built RangeClause', [210]],
 			['_body', 'ForStatementRange.body', 'a built Block', [186]]
 		],
-		hoisted: [['body', 'ForStatementRange.body', 'a built Block', [186, 187, 188, 199]]],
+		hoisted: [
+			[
+				'body',
+				'ForStatementRange.body',
+				'a built Block',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 186, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249,
+					272, 273, 291, 292
+				]
+			]
+		],
 		config: ['clause', 'body']
 	},
 	287: {
@@ -2466,7 +2642,18 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'elided_literal_value',
 		single: [['_elements', 'ElidedLiteralValue.elements']],
 		nodeOnly: [['_elements', 'ElidedLiteralValue.elements', 'a built LiteralValueElements', [258]]],
-		hoisted: [['elements', 'ElidedLiteralValue.elements', 'a built LiteralValueElements', [233, 234, 258]]],
+		hoisted: [
+			[
+				'elements',
+				'ElidedLiteralValue.elements',
+				'a built LiteralValueElements',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 220, 225, 226, 228, 229, 230, 231, 233, 234, 235, 236, 237, 239, 240, 246, 247, 248, 249, 258, 272,
+					273, 291, 292, 298
+				]
+			]
+		],
 		config: ['elements']
 	},
 	299: {
@@ -2506,7 +2693,18 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'default_communication_case',
 		single: [['_statements', 'DefaultCommunicationCase.statements']],
 		nodeOnly: [['_statements', 'DefaultCommunicationCase.statements', 'a built StatementList', [187]]],
-		hoisted: [['statements', 'DefaultCommunicationCase.statements', 'a built StatementList', [187, 188, 199]]],
+		hoisted: [
+			[
+				'statements',
+				'DefaultCommunicationCase.statements',
+				'a built StatementList',
+				[
+					1, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 187, 188, 199, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 246, 247, 248, 249, 272,
+					273, 291, 292
+				]
+			]
+		],
 		config: ['statements']
 	},
 	302: {

@@ -152,6 +152,7 @@ export type Structure<G extends GrammarMap, P extends keyof Paths<G>, A extends 
 
 /**
  * What the portable reader returns for the path `P` in the language whose map is `G`: `V.Read<PythonMap, 'expression.call'>`.
+ * Each language's package exports its map: `import type { PythonMap } from '@sittir/python'`.
  *
  * Some paths read from several kinds of node, and a place may hold only some of them. The generated map writes those kinds
  * as the third argument. To name what a place holds, index the place instead of writing kinds yourself:

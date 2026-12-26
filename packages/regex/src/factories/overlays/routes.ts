@@ -108,15 +108,17 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly unicodeCharacterEscape: Overlay.Routes<Builders>['characterClassEscape$unicodeCharacterEscape'];
 	};
 	readonly namedCapturingGroup$lparenQmarkLt: <
-		const V extends OmitEach<ArgsOf<Builders['buildNamedCapturingGroup']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildNamedCapturingGroup']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildNamedCapturingGroup']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildNamedCapturingGroup']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildNamedCapturingGroup']>
 	) => ReturnType<Builders['buildNamedCapturingGroup']>;
 	readonly namedCapturingGroup$lparenQmarkPLt: <
-		const V extends OmitEach<ArgsOf<Builders['buildNamedCapturingGroup']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildNamedCapturingGroup']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildNamedCapturingGroup']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildNamedCapturingGroup']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildNamedCapturingGroup']>
 	) => ReturnType<Builders['buildNamedCapturingGroup']>;
 	readonly namedCapturingGroup: Builders['buildNamedCapturingGroup'] & {

@@ -8,7 +8,7 @@ import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
 import { deriveSurface } from '../../compiler/model/surface.ts';
 import { compoundStructureRow } from '../factories.ts';
-import { defaultArrayKind } from '../shared.ts';
+import { defaultArrayKind } from '../../compiler/model/from.ts';
 import { emitTypes } from '../types.ts';
 
 const RULES = [
@@ -52,7 +52,7 @@ describe('a separated list without a trailing separator, the default beside a fo
 	};
 
 	it('is what an array builds there', () => {
-		expect(defaultArrayKind(slotOf('wrapped', 'elements'), grammar.nodeMap, grammar.kindEntries)?.kind).toBe('names');
+		expect(defaultArrayKind(slotOf('wrapped', 'elements'), grammar.nodeMap)?.kind).toBe('names');
 	});
 
 	it("is typed there by the list's own slot, which its row does not name", () => {
@@ -60,8 +60,8 @@ describe('a separated list without a trailing separator, the default beside a fo
 		expect(emitTypes({ grammar: 'demo', nodeMap, generatedIdTables }).replace(/\s+/g, ' ')).toContain('elements?: BareArray<Names, "item"> | readonly []');
 	});
 
-	it('is not, where the default writes text of its own around the list', () => {
-		expect(defaultArrayKind(slotOf('quote', 'text'), grammar.nodeMap, grammar.kindEntries)).toBeUndefined();
+	it('is what an array builds there too, where the default writes text of its own around the list', () => {
+		expect(defaultArrayKind(slotOf('quote', 'text'), grammar.nodeMap)?.kind).toBe('quoted');
 	});
 
 	it.each(['method', 'record'])("lets the %s's slot take the items when the structure is verified", (holder) => {

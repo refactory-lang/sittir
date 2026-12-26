@@ -72,21 +72,21 @@ describe('arm.default reaches the emitted resolver as a hoist target', () => {
 	it('passes the declared arm as the resolver call default', () => {
 		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(true, kindEntries))});
 
-		expect(clauseResolverCall(src)).toContain('"_impl_positive")');
+		expect(clauseResolverCall(src)).toMatch(/\(value, _K\d+, _K\d+, "_impl_positive"[,)]/);
 	});
 
 	it('emits a three-argument call when no arm is declared', () => {
 		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(false, kindEntries))});
 
 		const call = clauseResolverCall(src);
-		expect(call).not.toContain('"_impl_positive")');
-		expect(call).not.toContain('"_impl_negative")');
+		expect(call).not.toMatch(/\(value, _K\d+, _K\d+, "_impl_positive"[,)]/);
+		expect(call).not.toMatch(/"_impl_negative"[,)]/);
 	});
 
 	it('never nominates an arm the author did not declare', () => {
 		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(true, kindEntries))});
 
-		expect(clauseResolverCall(src)).not.toContain('"_impl_negative")');
+		expect(clauseResolverCall(src)).not.toMatch(/"_impl_negative"[,)]/);
 	});
 
 	it('makes both arms string-capable through the bare-input closure', () => {

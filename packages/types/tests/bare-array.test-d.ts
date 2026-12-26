@@ -37,7 +37,7 @@ interface Listed {
 	readonly $type: Kind.Listed;
 	readonly _elements?: Names | Lead;
 	readonly __slotNames__?: { readonly _elements: 'elements' };
-	readonly __looseHints__?: { readonly elements?: BareArray<Names> | readonly [] };
+	readonly __looseHints__?: { readonly elements?: BareArray<Names, 'items'> | readonly [] };
 	readonly elements: () => Names | Lead | undefined;
 }
 /** Holds the same list, with a row that says nothing. */

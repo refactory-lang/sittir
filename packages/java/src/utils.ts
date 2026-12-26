@@ -1094,7 +1094,7 @@ export const structure: StructureTable = Object.freeze({
 			['_callee', 'MethodInvocation.callee', 'buildIdentifier(\u2026)', [1, 327]],
 			['_arguments', 'MethodInvocation.arguments', 'a built ArgumentList', [188]]
 		],
-		hoisted: [['arguments', 'MethodInvocation.arguments', 'a built ArgumentList', [167, 188]]],
+		hoisted: [['arguments', 'MethodInvocation.arguments', 'a built ArgumentList', [167, 183, 188, 331]]],
 		config: ['callee', 'arguments']
 	},
 	188: {
@@ -1172,7 +1172,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'SwitchExpression.body', 'a built SwitchExpressionBlock', [342]]
 		],
 		hoisted: [
-			['value', 'SwitchExpression.value', 'a built ParenthesizedExpression', [167, 180]],
+			['value', 'SwitchExpression.value', 'a built ParenthesizedExpression', [167, 180, 183, 331]],
 			['body', 'SwitchExpression.body', 'a built SwitchExpressionBlock', [194, 195, 306, 342]]
 		],
 		config: ['value', 'body']
@@ -1227,7 +1227,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'RecordPattern.type', 'buildIdentifier(\u2026)', [1, 284]],
 			['_arguments', 'RecordPattern.arguments', 'a built RecordPatternBody', [199]]
 		],
-		hoisted: [['arguments', 'RecordPattern.arguments', 'a built RecordPatternBody', [198, 199, 200]]],
+		hoisted: [['arguments', 'RecordPattern.arguments', 'a built RecordPatternBody', [64, 197, 198, 199, 200]]],
 		config: ['type', 'arguments']
 	},
 	199: {
@@ -1306,7 +1306,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'DoStatement.body', 'a built Statement', [202]],
 			['_condition', 'DoStatement.condition', 'a built ParenthesizedExpression', [180]]
 		],
-		hoisted: [['condition', 'DoStatement.condition', 'a built ParenthesizedExpression', [167, 180]]],
+		hoisted: [['condition', 'DoStatement.condition', 'a built ParenthesizedExpression', [167, 180, 183, 331]]],
 		config: ['body', 'condition']
 	},
 	208: {
@@ -1349,8 +1349,8 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'SynchronizedStatement.body', 'a built Block', [203]]
 		],
 		hoisted: [
-			['value', 'SynchronizedStatement.value', 'a built ParenthesizedExpression', [167, 180]],
-			['body', 'SynchronizedStatement.body', 'a built Block', [202, 203]]
+			['value', 'SynchronizedStatement.value', 'a built ParenthesizedExpression', [167, 180, 183, 331]],
+			['body', 'SynchronizedStatement.body', 'a built Block', [169, 182, 183, 187, 202, 203, 331, 337, 338]]
 		],
 		config: ['value', 'body']
 	},
@@ -1375,7 +1375,7 @@ export const structure: StructureTable = Object.freeze({
 			['_parameter', 'CatchClause.parameter', 'a built CatchFormalParameter', [216]],
 			['_body', 'CatchClause.body', 'a built Block', [203]]
 		],
-		hoisted: [['body', 'CatchClause.body', 'a built Block', [202, 203]]],
+		hoisted: [['body', 'CatchClause.body', 'a built Block', [169, 182, 183, 187, 202, 203, 331, 337, 338]]],
 		config: ['parameter', 'body']
 	},
 	216: {
@@ -1396,7 +1396,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'CatchFormalParameter.name', 'buildIdentifier(\u2026)', [1, 64]],
 			['_dimensions', 'CatchFormalParameter.dimensions', 'a built Dimensions', [192]]
 		],
-		hoisted: [['dimensions', 'CatchFormalParameter.dimensions', 'a built Dimensions', [192, 315]]],
+		hoisted: [['dimensions', 'CatchFormalParameter.dimensions', 'a built Dimensions', [1, 192, 227, 228, 265, 315]]],
 		config: ['modifiers', 'type', 'name', 'dimensions']
 	},
 	218: {
@@ -1404,7 +1404,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_body', 'body']],
 		single: [['_body', 'FinallyClause.body']],
 		nodeOnly: [['_body', 'FinallyClause.body', 'a built Block', [203]]],
-		hoisted: [['body', 'FinallyClause.body', 'a built Block', [202, 203]]],
+		hoisted: [['body', 'FinallyClause.body', 'a built Block', [169, 182, 183, 187, 202, 203, 331, 337, 338]]],
 		config: ['body']
 	},
 	219: {
@@ -1431,7 +1431,7 @@ export const structure: StructureTable = Object.freeze({
 				'a built ResourceSpecification',
 				[1, 184, 220, 221, 300, 332]
 			],
-			['body', 'TryWithResourcesStatement.body', 'a built Block', [202, 203]]
+			['body', 'TryWithResourcesStatement.body', 'a built Block', [169, 182, 183, 187, 202, 203, 331, 337, 338]]
 		],
 		config: ['resources', 'body', 'handlers', 'finallyClause'],
 		lists: [['handlers', false, 'key']]
@@ -1467,7 +1467,7 @@ export const structure: StructureTable = Object.freeze({
 			['_consequence', 'IfStatement.consequence', 'a built Statement', [202]],
 			['_alternative', 'IfStatement.alternative', 'a built Statement', [202]]
 		],
-		hoisted: [['condition', 'IfStatement.condition', 'a built ParenthesizedExpression', [167, 180]]],
+		hoisted: [['condition', 'IfStatement.condition', 'a built ParenthesizedExpression', [167, 180, 183, 331]]],
 		config: ['condition', 'consequence', 'alternative']
 	},
 	223: {
@@ -1484,7 +1484,7 @@ export const structure: StructureTable = Object.freeze({
 			['_condition', 'WhileStatement.condition', 'a built ParenthesizedExpression', [180]],
 			['_body', 'WhileStatement.body', 'a built Statement', [202]]
 		],
-		hoisted: [['condition', 'WhileStatement.condition', 'a built ParenthesizedExpression', [167, 180]]],
+		hoisted: [['condition', 'WhileStatement.condition', 'a built ParenthesizedExpression', [167, 180, 183, 331]]],
 		config: ['condition', 'body']
 	},
 	224: {
@@ -1552,7 +1552,14 @@ export const structure: StructureTable = Object.freeze({
 			['_path', 'Annotation.path', 'buildIdentifier(\u2026)', [1, 265]],
 			['_arguments', 'Annotation.arguments', 'a built AnnotationArgumentList', [229]]
 		],
-		hoisted: [['arguments', 'Annotation.arguments', 'a built AnnotationArgumentList', [167, 227, 228, 229, 230, 232]]],
+		hoisted: [
+			[
+				'arguments',
+				'Annotation.arguments',
+				'a built AnnotationArgumentList',
+				[167, 183, 227, 228, 229, 230, 232, 301, 331]
+			]
+		],
 		config: ['path', 'arguments']
 	},
 	229: {
@@ -1597,7 +1604,7 @@ export const structure: StructureTable = Object.freeze({
 				'elementValues',
 				'ElementValueArrayInitializer.elementValues',
 				'a built ElementValues',
-				[167, 227, 228, 232, 301]
+				[167, 183, 227, 228, 232, 301, 331]
 			]
 		],
 		config: ['elementValues']
@@ -1619,7 +1626,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'ModuleDeclaration.body', 'a built ModuleBody', [235]]
 		],
 		booleans: [['_reflective', 'ModuleDeclaration.reflective']],
-		hoisted: [['body', 'ModuleDeclaration.body', 'a built ModuleBody', [235, 236]]],
+		hoisted: [['body', 'ModuleDeclaration.body', 'a built ModuleBody', [1, 235, 236, 265]]],
 		config: ['attributes', 'reflective', 'name', 'body'],
 		lists: [['attributes', false, 'key']]
 	},
@@ -1888,7 +1895,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_body', 'body']],
 		single: [['_body', 'StaticInitializer.body']],
 		nodeOnly: [['_body', 'StaticInitializer.body', 'a built Block', [203]]],
-		hoisted: [['body', 'StaticInitializer.body', 'a built Block', [202, 203]]],
+		hoisted: [['body', 'StaticInitializer.body', 'a built Block', [169, 182, 183, 187, 202, 203, 331, 337, 338]]],
 		config: ['body']
 	},
 	261: {
@@ -1923,7 +1930,12 @@ export const structure: StructureTable = Object.freeze({
 				[281, 290, 291, 292, 293, 313, 346]
 			],
 			['thrown', 'ConstructorDeclaration.thrown', 'a built Throws', [280, 294]],
-			['body', 'ConstructorDeclaration.body', 'a built ConstructorBody', [202, 263, 264]]
+			[
+				'body',
+				'ConstructorDeclaration.body',
+				'a built ConstructorBody',
+				[169, 182, 183, 187, 202, 263, 264, 331, 337, 338]
+			]
 		],
 		config: ['modifiers', 'typeParameters', 'name', 'parameters', 'thrown', 'body']
 	},
@@ -2068,7 +2080,9 @@ export const structure: StructureTable = Object.freeze({
 				[167, 227, 228, 232]
 			]
 		],
-		hoisted: [['dimensions', 'AnnotationTypeElementDeclaration.dimensions', 'a built Dimensions', [192, 315]]],
+		hoisted: [
+			['dimensions', 'AnnotationTypeElementDeclaration.dimensions', 'a built Dimensions', [1, 192, 227, 228, 265, 315]]
+		],
 		config: ['modifiers', 'returnType', 'name', 'dimensions', 'defaultValue']
 	},
 	272: {
@@ -2150,7 +2164,7 @@ export const structure: StructureTable = Object.freeze({
 			['_dimensions', 'VariableDeclarator.dimensions', 'a built Dimensions', [192]],
 			['_value', 'VariableDeclarator.value', 'a built Expression / ArrayInitializer', [167, 279]]
 		],
-		hoisted: [['dimensions', 'VariableDeclarator.dimensions', 'a built Dimensions', [192, 315]]],
+		hoisted: [['dimensions', 'VariableDeclarator.dimensions', 'a built Dimensions', [1, 192, 227, 228, 265, 315]]],
 		config: ['name', 'dimensions', 'value']
 	},
 	279: {
@@ -2160,7 +2174,12 @@ export const structure: StructureTable = Object.freeze({
 			['_variable_initializers', 'ArrayInitializer.variableInitializers', 'a built VariableInitializers', [303]]
 		],
 		hoisted: [
-			['variableInitializers', 'ArrayInitializer.variableInitializers', 'a built VariableInitializers', [167, 279, 303]]
+			[
+				'variableInitializers',
+				'ArrayInitializer.variableInitializers',
+				'a built VariableInitializers',
+				[167, 183, 279, 303, 331]
+			]
 		],
 		config: ['variableInitializers']
 	},
@@ -2256,7 +2275,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'FormalParameter.name', 'buildIdentifier(\u2026)', [1, 64]],
 			['_dimensions', 'FormalParameter.dimensions', 'a built Dimensions', [192]]
 		],
-		hoisted: [['dimensions', 'FormalParameter.dimensions', 'a built Dimensions', [192, 315]]],
+		hoisted: [['dimensions', 'FormalParameter.dimensions', 'a built Dimensions', [1, 192, 227, 228, 265, 315]]],
 		config: ['modifiers', 'type', 'name', 'dimensions']
 	},
 	292: {
@@ -2347,7 +2366,7 @@ export const structure: StructureTable = Object.freeze({
 		hoisted: [
 			['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParameters', [1, 252, 253]],
 			['parameters', 'MethodDeclaration.parameters', 'a built FormalParameters', [281, 290, 291, 292, 293, 313, 346]],
-			['dimensions', 'MethodDeclaration.dimensions', 'a built Dimensions', [192, 315]],
+			['dimensions', 'MethodDeclaration.dimensions', 'a built Dimensions', [1, 192, 227, 228, 265, 315]],
 			['thrown', 'MethodDeclaration.thrown', 'a built Throws', [280, 294]]
 		],
 		config: [
@@ -2383,7 +2402,9 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'CompactConstructorDeclaration.name', 'buildIdentifier(\u2026)', [1]],
 			['_body', 'CompactConstructorDeclaration.body', 'a built Block', [203]]
 		],
-		hoisted: [['body', 'CompactConstructorDeclaration.body', 'a built Block', [202, 203]]],
+		hoisted: [
+			['body', 'CompactConstructorDeclaration.body', 'a built Block', [169, 182, 183, 187, 202, 203, 331, 337, 338]]
+		],
 		config: ['modifiers', 'name', 'body']
 	},
 	300: {
@@ -2517,7 +2538,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'EnhancedForVariable.name', 'buildIdentifier(\u2026)', [1, 64]],
 			['_dimensions', 'EnhancedForVariable.dimensions', 'a built Dimensions', [192]]
 		],
-		hoisted: [['dimensions', 'EnhancedForVariable.dimensions', 'a built Dimensions', [192, 315]]],
+		hoisted: [['dimensions', 'EnhancedForVariable.dimensions', 'a built Dimensions', [1, 192, 227, 228, 265, 315]]],
 		config: ['modifiers', 'type', 'name', 'dimensions']
 	},
 	317: {
@@ -2565,7 +2586,9 @@ export const structure: StructureTable = Object.freeze({
 			['_lengths', 'ArrayCreationExpressionSized.lengths', 'a built DimensionsExpr', [167, 179]],
 			['_dimensions', 'ArrayCreationExpressionSized.dimensions', 'a built Dimensions', [192]]
 		],
-		hoisted: [['dimensions', 'ArrayCreationExpressionSized.dimensions', 'a built Dimensions', [192, 315]]],
+		hoisted: [
+			['dimensions', 'ArrayCreationExpressionSized.dimensions', 'a built Dimensions', [1, 192, 227, 228, 265, 315]]
+		],
 		config: ['attributes', 'type', 'lengths', 'dimensions'],
 		lists: [
 			['attributes', false, 'key'],
@@ -2601,8 +2624,13 @@ export const structure: StructureTable = Object.freeze({
 			['_value', 'ArrayCreationExpressionInitialized.value', 'a built ArrayInitializer', [279]]
 		],
 		hoisted: [
-			['dimensions', 'ArrayCreationExpressionInitialized.dimensions', 'a built Dimensions', [192, 315]],
-			['value', 'ArrayCreationExpressionInitialized.value', 'a built ArrayInitializer', [167, 279, 303]]
+			[
+				'dimensions',
+				'ArrayCreationExpressionInitialized.dimensions',
+				'a built Dimensions',
+				[1, 192, 227, 228, 265, 315]
+			],
+			['value', 'ArrayCreationExpressionInitialized.value', 'a built ArrayInitializer', [167, 183, 279, 303, 331]]
 		],
 		config: ['attributes', 'type', 'dimensions', 'value'],
 		lists: [['attributes', false, 'key']]
@@ -2626,7 +2654,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		hoisted: [
 			['labels', 'CaseLabelPattern.labels', 'a built Pattern', [196, 197, 198]],
-			['guard', 'CaseLabelPattern.guard', 'a built Guard', [167, 201]]
+			['guard', 'CaseLabelPattern.guard', 'a built Guard', [167, 183, 201, 331]]
 		],
 		config: ['labels', 'guard'],
 		lists: [['labels', false, 'key']]
@@ -2675,7 +2703,9 @@ export const structure: StructureTable = Object.freeze({
 			['_arguments', 'ExplicitConstructorInvocationUnqualified.arguments', 'a built ArgumentList', [188]]
 		],
 		kindIds: [['_callee', 'ExplicitConstructorInvocationUnqualified.callee', [115, 299]]],
-		hoisted: [['arguments', 'ExplicitConstructorInvocationUnqualified.arguments', 'a built ArgumentList', [167, 188]]],
+		hoisted: [
+			['arguments', 'ExplicitConstructorInvocationUnqualified.arguments', 'a built ArgumentList', [167, 183, 188, 331]]
+		],
 		folds: [
 			[
 				'_type_arguments',
@@ -2702,7 +2732,9 @@ export const structure: StructureTable = Object.freeze({
 			['_callee', 'ExplicitConstructorInvocationQualified.callee', 'a built QualifiedSuperConstructor', [312]],
 			['_arguments', 'ExplicitConstructorInvocationQualified.arguments', 'a built ArgumentList', [188]]
 		],
-		hoisted: [['arguments', 'ExplicitConstructorInvocationQualified.arguments', 'a built ArgumentList', [167, 188]]],
+		hoisted: [
+			['arguments', 'ExplicitConstructorInvocationQualified.arguments', 'a built ArgumentList', [167, 183, 188, 331]]
+		],
 		config: ['callee', 'arguments']
 	},
 	330: {
@@ -2742,7 +2774,9 @@ export const structure: StructureTable = Object.freeze({
 			['_arguments', 'ObjectCreationExpressionQualified.arguments', 'a built ArgumentList', [188]],
 			['_body', 'ObjectCreationExpressionQualified.body', 'a built ClassBody', [259]]
 		],
-		hoisted: [['arguments', 'ObjectCreationExpressionQualified.arguments', 'a built ArgumentList', [167, 188]]],
+		hoisted: [
+			['arguments', 'ObjectCreationExpressionQualified.arguments', 'a built ArgumentList', [167, 183, 188, 331]]
+		],
 		folds: [
 			[
 				'_type_arguments',
@@ -2777,7 +2811,7 @@ export const structure: StructureTable = Object.freeze({
 			['_dimensions', 'ResourceDeclaration.dimensions', 'a built Dimensions', [192]],
 			['_value', 'ResourceDeclaration.value', 'a built Expression', [167]]
 		],
-		hoisted: [['dimensions', 'ResourceDeclaration.dimensions', 'a built Dimensions', [192, 315]]],
+		hoisted: [['dimensions', 'ResourceDeclaration.dimensions', 'a built Dimensions', [1, 192, 227, 228, 265, 315]]],
 		config: ['modifiers', 'type', 'name', 'dimensions', 'value']
 	},
 	333: {
@@ -2804,7 +2838,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'TryStatementCatches.body', 'a built Block', [203]],
 			['_handlers', 'TryStatementCatches.handlers', 'a built CatchClause', [215]]
 		],
-		hoisted: [['body', 'TryStatementCatches.body', 'a built Block', [202, 203]]],
+		hoisted: [['body', 'TryStatementCatches.body', 'a built Block', [169, 182, 183, 187, 202, 203, 331, 337, 338]]],
 		config: ['body', 'handlers'],
 		lists: [['handlers', false, 'key']]
 	},
@@ -2824,8 +2858,13 @@ export const structure: StructureTable = Object.freeze({
 			['_finally_clause', 'TryStatementFinally.finallyClause', 'a built FinallyClause', [218]]
 		],
 		hoisted: [
-			['body', 'TryStatementFinally.body', 'a built Block', [202, 203]],
-			['finallyClause', 'TryStatementFinally.finallyClause', 'a built FinallyClause', [202, 203, 218]]
+			['body', 'TryStatementFinally.body', 'a built Block', [169, 182, 183, 187, 202, 203, 331, 337, 338]],
+			[
+				'finallyClause',
+				'TryStatementFinally.finallyClause',
+				'a built FinallyClause',
+				[169, 182, 183, 187, 202, 203, 218, 331, 337, 338]
+			]
 		],
 		config: ['body', 'handlers', 'finallyClause'],
 		lists: [['handlers', false, 'key']]
@@ -2880,7 +2919,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'SwitchStatement.body', 'a built SwitchStatementBlock', [343]]
 		],
 		hoisted: [
-			['value', 'SwitchStatement.value', 'a built ParenthesizedExpression', [167, 180]],
+			['value', 'SwitchStatement.value', 'a built ParenthesizedExpression', [167, 180, 183, 331]],
 			['body', 'SwitchStatement.body', 'a built SwitchStatementBlock', [194, 195, 307, 343]]
 		],
 		config: ['value', 'body']

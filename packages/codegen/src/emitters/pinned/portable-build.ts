@@ -1414,12 +1414,12 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const mixedArity = (arm: PortableBuildArm, slot: PortableSlotRoute): boolean => isListed(slot) && (arities.get(slot) === 'list' || (!givens.has(slot) && arm.slots.some((other) => other.name === slot.name && !isListed(other))));
 	const itemsOf = (arm: PortableBuildArm, slot: PortableSlotRoute, given: Primary): Primary => (mixedArity(arm, slot) ? paren(ternary(call(id(uses('listed')), given), given, t.array())) : listOf(given));
 	const pathOfArm = new Map(Object.entries(table.paths).flatMap(([path, row]) => row.arms.map((arm) => [arm, path] as const)));
-	const holdsOne = (arm: PortableBuildArm, slot: PortableSlotRoute): boolean =>
+	const takesListOfOne = (arm: PortableBuildArm, slot: PortableSlotRoute): boolean =>
 		input.slots[pathOfArm.get(sourceOf(arm)) ?? '']?.[slot.name]?.lists === true && arm.slots.every((other) => other.name !== slot.name || !takesList(other));
 	const absent = (arm: PortableBuildArm, slot: PortableSlotRoute, value: Primary): Operand => {
 		const given = dot(value, slot.name);
 		const unstated = binary(given, '===', id('undefined'));
-		if (holdsOne(arm, slot)) return paren(binary(unstated, '||', paren(and([call(id(uses('listed')), given), binary(dot(given, 'length'), '<', num(1))])!)));
+		if (takesListOfOne(arm, slot)) return paren(binary(unstated, '||', paren(and([call(id(uses('listed')), given), binary(dot(given, 'length'), '<', num(1))])!)));
 		if (!isListed(slot) || slot.emptyContainer === true) return unstated;
 		return mixedArity(arm, slot) ? paren(binary(unstated, '||', paren(and([call(id(uses('listed')), given), binary(dot(given, 'length'), '===', num(0))])!))) : binary(dot(listOf(given), 'length'), '===', num(0));
 	};
@@ -1488,7 +1488,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const given = givens.get(route)?.value ?? dot(value, slot.name);
 		const listName = givenNameOf(route);
 		const where = str(`${owner}.${slot.name}`);
-		const unstated = holdsOne(arm, route) ? absent(arm, route, value) : binary(given, '===', id('undefined'));
+		const unstated = takesListOfOne(arm, route) ? absent(arm, route, value) : binary(given, '===', id('undefined'));
 		const isList = () => call(id(uses('listed')), given);
 		const missing = () => call(id(uses('missing')), where);
 		const fromList = (item: string) => (input.slots[owner]?.[slot.name]?.lists === true ? call(id(item), call(id(uses('onlyOf')), where, given)) : call(id(uses('unlisted')), where));
