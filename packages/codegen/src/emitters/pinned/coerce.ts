@@ -107,9 +107,10 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		const leave = t.breakStatement();
 		const orLeave = (value: Expression | undefined): Statement => (value === undefined ? leave : ret(value)) as Statement;
 		const ids = item.ids.length === 0 ? [] : [chosen(v, [[item.ids.map(refOf), [ret(placedBy(item.idsPlaced ? place : undefined, v))]]])];
-		const fixed = item.fixed.map(({ text: spelling, becomes }) => {
-			const value = becomes.result === 'refused' ? call(id('_member' satisfies CoerceHelper), where, str(spelling), str('member' in becomes.member! ? becomes.member.member : String(becomes.member!.id))) : textResult(becomes);
-			return [[str(spelling)], [ret(value)]] as const;
+		const memberCall = (helper: CoerceHelper, spelling: string, member: KindRefInput) => call(id(helper), where, str(spelling), str('member' in member ? member.member : String(member.id)));
+		const fixed = item.fixed.map(({ text: spelling, becomes, refusedVerifying }) => {
+			const built = orLeave(becomes?.result === 'refused' ? memberCall('_member', spelling, becomes.member!) : becomes === undefined ? undefined : textResult(becomes));
+			return [[str(spelling)], [...(refusedVerifying === undefined ? [] : [t.expressionStatement(memberCall('_memberVerified', spelling, refusedVerifying))]), built]] as const;
 		});
 		const patterns = lexedRuns(item.patterns).flatMap((run, index): Statement[] => {
 			if ('becomes' in run) {
@@ -247,6 +248,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		_refuse: () => declared('_refuse', [['v', unknownType], ['where', stringType], ['takes', stringType]], kinds.NeverKeyword as never, raise(text(where, ': takes ', id('takes'), ', not ', ternary(typeIs(v, 'string'), call(dot(id('JSON'), 'stringify'), v), call(id('describeValue'), v))))),
 
 		_member: () => declared('_member', [['where', stringType], ['text', stringType], ['member', stringType]], kinds.NeverKeyword as never, raise(text(where, ": '", id('text'), "' is an enum member, given by its kind id: kinds.", id('member')))),
+		_memberVerified: () => declared('_memberVerified', [['where', stringType], ['text', stringType], ['member', stringType]], kinds.VoidKeyword as never, when(isDefined(t.memberExpression({ object: call(id('currentHandle')), operator: '?.', property: 'admit' })), t.expressionStatement(call(id('_member'), where, id('text'), id('member'))))),
 		_word: () => {
 			const refusing = t.functionType({ parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'text', type: t.typeAnnotation(stringType) }))), returnType: union([stringType, t.literalType(t.undefined)]) } as never) as TypeNode;
 			return declared('_word', [['text', stringType], ['refused', refusing], ['where', stringType]], stringType, constant('reason', call(id('refused'), id('text'))), when(isDefined(id('reason')), raise(text(where, ": '", id('text'), "' ", id('reason')))), ret(id('text')));

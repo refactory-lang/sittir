@@ -710,8 +710,9 @@ export interface EngineSettings<API extends LanguageAPI> {
 	/**
 	 * Whether a built node's structure is checked at run time. `'compileTimeOnly'` (the default) trusts the generated types for
 	 * required slots, non-empty lists and slots that take a built node. `'runtime'` also checks them when a node is built or
-	 * rebuilt, and throws naming the kind and the slot. Text checks (leaf patterns, reserved and keyword words), coordinate
-	 * checks and read checks run in both modes.
+	 * rebuilt, and throws naming the kind and the slot. The loose builders then also refuse the text of an enum member wherever
+	 * the types do (`'true'` where `kinds.TrueKeyword` is meant); by default such a text builds the leaf it matches. Text checks
+	 * (leaf patterns, reserved and keyword words), coordinate checks and read checks run in both modes.
 	 */
 	readonly verifyStructure?: 'compileTimeOnly' | 'runtime';
 }

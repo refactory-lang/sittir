@@ -10,6 +10,16 @@ describe.each(['object', 'arena'] as const)('a member text in a slot beside a no
 		expect(() => rs.build.nonSpecialToken({ content: '+' as never })).toThrow(`NonSpecialToken.content: '+' is an enum member, given by its kind id: kinds.Plus`);
 	});
 
+	it('is refused by an engine that verifies structure at run time, in every form of the input, where a leaf matches it too', async () => {
+		using verifying = await createEngine(rust, { nodeStorage, verifyStructure: 'runtime' });
+		const refusal = `NonSpecialToken.content: 'true' is an enum member, given by its kind id: kinds.TrueKeyword`;
+		expect(() => verifying.build.nonSpecialToken({ content: 'true' as never })).toThrow(refusal);
+		expect(() => verifying.build.nonSpecialToken('true' as never)).toThrow(refusal);
+		expect(verifying.render(verifying.build.nonSpecialToken({ content: verifying.kinds.TrueKeyword })).toString()).toBe('true');
+		expect(verifying.render(verifying.build.nonSpecialToken({ content: 'bool' })).toString()).toBe('bool');
+		expect(verifying.render(verifying.build.nonSpecialToken({ content: 'truth' })).toString()).toBe('truth');
+	});
+
 	it('builds as the leaf that matches it, and takes a keyword the slot holds', () => {
 		expect(rs.render(rs.build.nonSpecialToken({ content: 'true' as never })).toString()).toBe('true');
 		expect(rs.render(rs.build.nonSpecialToken({ content: 'bool' })).toString()).toBe('bool');

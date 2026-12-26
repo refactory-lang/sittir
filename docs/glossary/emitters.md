@@ -5541,7 +5541,7 @@ The member texts of the enum arms of a slot that also admits an arm of another s
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedTextIdPairs`
 
-Each shadowed member text of a slot with that member's kind id. The coercer emits them as a function, not a constant, and passes it to the resolvers, which call it only on a line that is about to throw, to say which slot refused the text and which kind id names the member. An accepted input builds none of it.
+Each shadowed member text of a slot with that member's kind id. `slot-functions.ts::SlotFunctions::slot` gives each its own case in the slot's function: refused in either mode where no leaf of the slot takes the text, and only by an engine that verifies structure at run time where one does. The refusal names the slot and the member's kind id.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedSlotTexts`
 
@@ -8924,7 +8924,7 @@ What a text becomes: a stored id, a node from a strict builder, what a loose bui
 
 ### `packages/codegen/src/emitters/inputs/coerce.ts::FixedText`
 
-One text and what it becomes.
+One text and what it becomes. `refusedVerifying` is the member a text spells where the types refuse it and a leaf of the slot takes it all the same: the function calls `_memberVerified`, which throws under an engine that verifies structure at run time. Without `becomes`, the text then goes on to the patterns, as any other text does.
 
 ### `packages/codegen/src/emitters/inputs/coerce.ts::PatternText`
 
