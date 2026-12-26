@@ -2,11 +2,21 @@
  * tree-sitter-rust 0.24.2 src/scanner.c, MIT licence,
  * Copyright (c) 2017 Maxim Sokolov.
  *
- * One change:
+ * Each change states its cause:
  *
  * 1. misreads-valid-syntax, `br"  lead"` (a raw_string_literal): upstream skips
  *    whitespace before it scans a raw string's content, so the content reads as
  *    `lead`, which is another value. The content is scanned before the skip.
+ *
+ * 2. rejects-valid-syntax, a block comment such as the one in
+ *    `fn f() { /\*是个*\/ }`: upstream cuts each character to its low byte, so
+ *    `是` (U+662F) counts as `/` and `个` (U+4E2A) as `*`. The whole character
+ *    is compared.
+ *
+ * 3. misreads-valid-syntax, `1._x()` (a call_expression): upstream ends an
+ *    integer before `.` only where a letter follows, so a method whose name
+ *    starts with `_` reads as a suffix of the float `1.`. Every character that
+ *    can start a name counts.
  */
 #include "tree_sitter/alloc.h"
 #include "tree_sitter/parser.h"
@@ -143,8 +153,8 @@ static inline bool process_float_literal(TSLexer *lexer) {
     if (lexer->lookahead == '.') {
         has_fraction = true;
         advance(lexer);
-        if (iswalpha(lexer->lookahead)) {
-            // The dot is followed by a letter: 1.max(2) => not a float but an integer
+        if (iswalpha(lexer->lookahead) || lexer->lookahead == '_' || lexer->lookahead > 127) {
+            // The dot is followed by a name: 1.max(2) => not a float but an integer
             return false;
         }
 
@@ -222,14 +232,14 @@ typedef struct {
     unsigned nestingDepth;
 } BlockCommentProcessing;
 
-static inline void process_left_forward_slash(BlockCommentProcessing *processing, char current) {
+static inline void process_left_forward_slash(BlockCommentProcessing *processing, int32_t current) {
     if (current == '*') {
         processing->nestingDepth += 1;
     }
     processing->state = Continuing;
 };
 
-static inline void process_left_asterisk(BlockCommentProcessing *processing, char current, TSLexer *lexer) {
+static inline void process_left_asterisk(BlockCommentProcessing *processing, int32_t current, TSLexer *lexer) {
     if (current == '*') {
         lexer->mark_end(lexer);
         processing->state = LeftAsterisk;
@@ -243,7 +253,7 @@ static inline void process_left_asterisk(BlockCommentProcessing *processing, cha
     processing->state = Continuing;
 }
 
-static inline void process_continuing(BlockCommentProcessing *processing, char current) {
+static inline void process_continuing(BlockCommentProcessing *processing, int32_t current) {
     switch (current) {
         case '/':
             processing->state = LeftForwardSlash;
@@ -255,7 +265,7 @@ static inline void process_continuing(BlockCommentProcessing *processing, char c
 }
 
 static inline bool process_block_comment(TSLexer *lexer, const bool *valid_symbols) {
-    char first = (char)lexer->lookahead;
+    int32_t first = lexer->lookahead;
     // The first character is stored so we can safely advance inside
     // these if blocks. However, because we only store one, we can only
     // safely advance 1 time. Since there's a chance that an advance could
@@ -315,7 +325,7 @@ static inline bool process_block_comment(TSLexer *lexer, const bool *valid_symbo
             // as we force an advance in the above code when we are checking if we
             // need to handle a block comment inner or outer doc comment signifier
             // node
-            first = (char)lexer->lookahead;
+            first = lexer->lookahead;
             switch (processing.state) {
                 case LeftForwardSlash:
                     process_left_forward_slash(&processing, first);
