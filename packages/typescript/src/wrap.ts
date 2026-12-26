@@ -507,6 +507,7 @@ function wrapExportSpecifier$with(node: Held, setter: string, args: readonly unk
 							kind: TSKindId.StringDouble as const,
 							items: 'elements',
 							optional: true,
+							empty: () => RAW.buildStringDouble(),
 							make: RAW.buildStringDouble,
 							arrays: true,
 							alone: [TSKindId.StringDouble]
@@ -17190,6 +17191,7 @@ function wrapExportStatementDefaultFromNamed$with(node: Held, setter: string, ar
 							kind: TSKindId.StringDouble as const,
 							items: 'elements',
 							optional: true,
+							empty: () => RAW.buildStringDouble(),
 							make: RAW.buildStringDouble,
 							arrays: true,
 							alone: [TSKindId.StringDouble]

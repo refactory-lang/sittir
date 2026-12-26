@@ -1070,6 +1070,7 @@ function buildMissingNode$with(node: Held, setter: string, args: readonly unknow
 							kind: TSKindId.String as const,
 							items: 'stringContent',
 							optional: true,
+							empty: () => buildString(),
 							make: buildString,
 							arrays: true,
 							inner: TSKindId.StringContent,

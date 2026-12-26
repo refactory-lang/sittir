@@ -3070,7 +3070,7 @@ export interface ExportSpecifier {
 		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
-			readonly alias: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs>, true>;
+			readonly alias: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
 	};
 	readonly typeOnly: () => boolean;
@@ -12396,7 +12396,7 @@ export interface ExportStatementDefaultFromNamed {
 		};
 		readonly $listSlots: {
 			readonly exportClause: ListSlotHint<T.ExportClause.BuildArgs | [readonly []]>;
-			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs>, true>;
+			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
 	};
 	readonly exportClause: () => readonly ExportSpecifier[];

@@ -684,6 +684,7 @@ function withExportSpecifier(node: object, setter: string, args: readonly unknow
 							kind: TSKindId.StringDouble as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildStringDouble(),
 							make: buildStringDouble,
 							arrays: true,
 							alone: [TSKindId.StringDouble]
@@ -26577,6 +26578,7 @@ function withExportStatementDefaultFromNamed(node: object, setter: string, args:
 							kind: TSKindId.StringDouble as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildStringDouble(),
 							make: buildStringDouble,
 							arrays: true,
 							alone: [TSKindId.StringDouble]

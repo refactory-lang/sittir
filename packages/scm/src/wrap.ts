@@ -716,6 +716,7 @@ function wrapMissingNode$with(node: Held, setter: string, args: readonly unknown
 							kind: TSKindId.String as const,
 							items: 'stringContent',
 							optional: true,
+							empty: () => RAW.buildString(),
 							make: RAW.buildString,
 							arrays: true,
 							inner: TSKindId.StringContent,

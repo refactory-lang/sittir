@@ -8069,6 +8069,10 @@ The only kind a slot holds, as the forms of it the slot takes, or the kind itsel
 
 One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `takerWithLeading` is the list the node goes into instead when it has leading trivia: it is set where the list opens on a new line and its items take the node, while `taker` keeps the node on the line it opens on. Python's `while a: foo` is such a slot: a comment before `foo` ends that line, so `foo` would stand outside the loop. `nodePlacementsAt` lists the placements.
 
+### `packages/codegen/src/compiler/model/from.ts::opensAndCloses`
+
+Whether the kind's rule starts and ends with fixed text, as a string between its quotes. Such a kind has a place inside it even with nothing there, also where no comment can stand in it.
+
 ### `packages/codegen/src/compiler/model/from.ts::placedSlotOf`
 
 The slot of a kind that a node or a word put into the kind goes to: the slot its builder fills from a bare value (`bareSlotOf`), the content slot of a kind that adds no text of its own (`heldContentSlot`), else the one slot its items repeat in. `undefined` for a kind that takes neither alone. That includes a kind with one required slot whose builder takes no bare value and which writes more than that slot: typescript's `import_attribute` would turn the word `with` into `with {}`.

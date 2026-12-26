@@ -1118,7 +1118,7 @@ export function coerceToGrouping(input: T.Grouping.Loose): ReturnType<typeof F.b
 
 export function resolveMissingNode_name(value: T.MissingNode.LooseConfig['name']): Admit<T.MissingNode['_name']> {
 	return _resolveOne<T.Identifier | T.String>(
-		_filled(value),
+		value,
 		_K4,
 		_K6,
 		undefined,

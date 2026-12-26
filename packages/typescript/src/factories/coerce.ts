@@ -3712,7 +3712,7 @@ export function resolveExportSpecifier_alias(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.DefaultKeyword], () =>
 				_resolveOne<T.Identifier | T.String | TSKindId.DefaultKeyword>(
-					_filled(value),
+					value,
 					_K3,
 					_super_string,
 					'string_double',
@@ -13437,7 +13437,7 @@ export function resolveExportStatementDefaultFromNamed_source(
 	value: T.ExportStatementDefaultFromNamed.LooseConfig['source']
 ): Admit<T.ExportStatementDefaultFromNamed['_source']> {
 	return _resolveOne<T.String>(
-		_filled(value),
+		value,
 		_K2,
 		_super_string,
 		'string_double',

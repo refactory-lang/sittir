@@ -105,7 +105,7 @@ import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, cl
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
 import { bareTextTables, isAffixedLeaf } from '../compiler/model/bare-text.ts';
-import { arrayKindAt, bareContentSlot, bareNodeKindsOf, holdsList, slotResolverKinds, soleKindOf, wrapsChildren } from '../compiler/model/from.ts';
+import { arrayKindAt, bareContentSlot, bareNodeKindsOf, holdsList, opensAndCloses, slotResolverKinds, soleKindOf, wrapsChildren } from '../compiler/model/from.ts';
 import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
@@ -798,8 +798,9 @@ export function emptyArrayIsAbsent(slot: AssembledNonterminal, ctx: InnerSideCtx
 export function standsEmpty(kind: AssembledNode, ctx: InnerSideCtx, holder?: AssembledNonterminal, within: ReadonlySet<AssembledNode> = new Set()): boolean {
 	if (holder !== undefined && needsMoreWhenHeld(kind, holder, ctx.nodeMap)) return false;
 	if (emptyForms(ctx).has(kind.kind)) return true;
-	const needed = within.has(kind) ? [] : storageNodeOf(kind).slots.filter((slot) => !canBeEmpty(slot));
-	return needed.length > 0 && needed.every((slot) => {
+	if (within.has(kind)) return false;
+	const needed = storageNodeOf(kind).slots.filter((slot) => !canBeEmpty(slot));
+	return needed.length === 0 ? opensAndCloses(kind.kind, ctx.nodeMap) : needed.every((slot) => {
 		const only = soleKindOf(slot, ctx.nodeMap);
 		return only !== undefined && standsEmpty(only, ctx, slot, new Set([...within, kind]));
 	});
