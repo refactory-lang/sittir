@@ -26,7 +26,7 @@ describe('descriptorEmitInput', () => {
 	});
 
 	it("names the portable surface's and guards' modules for a bound grammar", () => {
-		expect(descriptorEmitInput({ grammar: 'rust', nodeMap: { fileTypes: ['rs'] } as never, portable: true }).portable).toEqual({ surface: './portable/index.js', is: './portable/is.js' });
+		expect(descriptorEmitInput({ grammar: 'rust', nodeMap: { fileTypes: ['rs'] } as never, portable: true }).portable).toEqual({ surface: './portable/index.js', is: './portable/is.js', map: { module: './portable/map.js', name: 'RustMap' } });
 	});
 });
 
