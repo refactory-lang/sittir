@@ -239,6 +239,7 @@
 (if_statement consequence: (block statements: (_) @statements))
 (if_statement consequence: (_) @statements)
 (if_statement alternative: (block statements: (_) @alternative))
+(if_statement alternative: (if_statement) @alternative)
 (if_statement alternative: (_) @alternative)
 (while_statement) @statement.loop.while
 (while_statement body: (block statements: (_) @statements))

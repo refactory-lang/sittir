@@ -292,18 +292,6 @@ function givesWay(branch: string, defaultArm: string, nodeMap: NodeMap): boolean
 	return answer;
 }
 
-export function kindsGivingWay(nodeMap: NodeMap): ReadonlyMap<string, ReadonlySet<string>> {
-	const giving = new Map<string, Set<string>>();
-	for (const node of nodeMap.nodes.values())
-		for (const slot of storageNodeOf(node).slots) {
-			const defaultArm = defaultArmKindOf(slot, nodeMap);
-			if (defaultArm === undefined) continue;
-			for (const branch of slotResolverKinds(slot, nodeMap).branchKinds)
-				if (givesWay(branch, defaultArm, nodeMap)) (giving.get(defaultArm) ?? giving.set(defaultArm, new Set()).get(defaultArm)!).add(branch);
-		}
-	return giving;
-}
-
 export function kindsTakenByDefault(kind: string, nodeMap: NodeMap): ReadonlySet<string> {
 	return holdsList(nodeMap.nodes.get(kind)!, nodeMap) ? NO_KINDS : new Set([...kindsTakenBare(kind, nodeMap), ...(kindsTakenAlone(nodeMap).get(kind) ?? [])]);
 }

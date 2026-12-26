@@ -16,7 +16,8 @@ import { admitsOnlyWhitespace, lineEndingsOf } from './line-endings.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
 import { stampBareRoutes } from './bare-text.ts';
-import { collectKindEntries, findKindEntry } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry, hasCatalogEntry } from './kind-discriminant.ts';
+import { classifyFromEmission } from './shared.ts';
 import type {
 	ArmRoutes,
 	FlattenedVariantParent,
@@ -144,6 +145,7 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 			textLeavesThrough: transparentEnvelopeTextLeaves(node, nodeMap),
 			interiorPart: parts.length === 1 && parts[0]!.flag !== true ? parts[0]!.name : undefined,
 			factoryShape: factory.factoryShapes[kind],
+			coercer: hasCatalogEntry(kindEntries, kind) && classifyFromEmission(kind, node, { nodeMap, kindEntries }) === 'emit' ? node.fromFunctionName : undefined,
 			forwardsTo: factory.forwardsTo[kind],
 			forwardsArguments: factory.forwardsArguments.has(kind),
 			factoryFields: factory.factoryFields[kind],

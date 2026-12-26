@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts';
-import { emitFrom } from '../../../__tests__/helpers/emit-from.ts';
 import { bareNodeKindsOf } from '../from.ts';
 import { storageNodeOf } from '../node-map.ts';
 
@@ -21,12 +20,9 @@ const RULES = [
 	'fragment: () => /[0-9]+/'
 ];
 
-const assembled = async (edits: string) => {
-	const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: RULES.join(', ') }, edits);
-	return assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
-};
 const nodesTakenAt = async (edits: string, kind: string, name: string): Promise<readonly string[]> => {
-	const { nodeMap } = await assembled(edits);
+	const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: RULES.join(', ') }, edits);
+	const { nodeMap } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	const slot = storageNodeOf(nodeMap.nodes.get(kind)!).slots.find((held) => held.name === name)!;
 	return [...bareNodeKindsOf(slot, nodeMap)!].sort();
 };
@@ -43,16 +39,5 @@ describe('a lone node in a slot that declares a default', () => {
 
 	it('goes into the only kind that can hold it where no default is declared', async () => {
 		expect(await nodesTakenAt('', 'rule', 'body')).toEqual(['sum']);
-	});
-
-	it('is routed by the coercer as the types say', async () => {
-		const { nodeMap, generatedIdTables } = await assembled(DEFAULTS);
-		const src = emitFrom({ grammar: 'demo', nodeMap, generatedIdTables });
-		const bodyOf = (name: string): string => {
-			const start = src.indexOf(`function ${name}(`);
-			return src.slice(start, src.indexOf('\n}', start));
-		};
-		expect([...bodyOf('_givesWay').matchAll(/case "(\w+)":/g)].map(([, kind]) => kind)).toEqual(['expression_statement', 'throw_statement']);
-		expect(bodyOf('_placeKind')).toContain('_givesWay(defaultArm, arms[0]) ? undefined : arms[0]');
 	});
 });

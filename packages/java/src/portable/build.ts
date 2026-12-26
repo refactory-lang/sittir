@@ -7950,7 +7950,7 @@ type statement_break$Slots = {
 	readonly expression: statement_break$211_expression$Item;
 };
 type statement_if$Slots = {
-	readonly alternative: statement_if$222_alternative$Item;
+	readonly alternative: statement_if$222_alternative$1$Item;
 	readonly condition: statement_if$222_condition$Item;
 	readonly statements: statement_if$222_statements$Item;
 };
@@ -67187,8 +67187,8 @@ const statement_continue$209_label = (value: statement_continue$209_label$Item) 
 			return unbuilt('statement.continue.label', value);
 	}
 };
-type statement_if$222_alternative$Item = _I6;
-const statement_if$222_alternative = (value: statement_if$Slots['alternative']) => {
+type statement_if$222_alternative$1$Item = _I6;
+const statement_if$222_alternative$1 = (value: statement_if$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -67422,6 +67422,24 @@ const statement_if$222_alternative = (value: statement_if$Slots['alternative']) 
 			return unbuilt('statement.if.alternative', value);
 		default:
 			return unbuilt('statement.if.alternative', value);
+	}
+};
+const statement_if$222_alternative$only = (
+	value: ArmInput<PathInput<JavaMap, 'statement.if', 'if'>, statement_if$Slots>['alternative']
+) => {
+	if (!listed(value) || value.length !== 1) return undefined;
+	const item: statement_if$Slots['alternative'] | undefined = value[0];
+	if (item === null || typeof item !== 'object') return undefined;
+	if (isNode(item)) {
+		if (seated(item, [222])) return item;
+		return undefined;
+	}
+	switch (item.$path) {
+		case 'if':
+		case 'statement.if':
+			return statement_if$222(item);
+		default:
+			return undefined;
 	}
 };
 type statement_if$222_condition$Item = _I60;
@@ -82478,6 +82496,17 @@ const statement_if$222 = (
 	if (input.statements === undefined) return missing('statement.if.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
+	{
+		const alternative$only = statement_if$222_alternative$only(input.alternative);
+		if (alternative$only !== undefined)
+			return b.ifStatement({
+				condition: statement_if$222_condition(input.condition),
+				alternative: alternative$only,
+				consequence: holdsNone('statement.if.statements', statements$first, input.statements ?? [])
+					? b.block()
+					: b.block(statement_if$222_statements(statements$first), ...statements$rest.map(statement_if$222_statements))
+			});
+	}
 	return b.ifStatement({
 		condition: statement_if$222_condition(input.condition),
 		consequence: holdsNone('statement.if.statements', statements$first, input.statements ?? [])
@@ -82486,7 +82515,7 @@ const statement_if$222 = (
 		alternative:
 			input.alternative === undefined
 				? undefined
-				: b.block(...(input.alternative ?? []).map(statement_if$222_alternative))
+				: b.block(...(input.alternative ?? []).map(statement_if$222_alternative$1))
 	});
 };
 const statement_import$244 = (

@@ -277,8 +277,7 @@ function wrapString$with(node: Held, setter: string, args: readonly unknown[]): 
 									kind: TSKindId.StringContent as const,
 									items: 'contents',
 									optional: true,
-									make: RAW.buildStringContent,
-									forms: []
+									make: RAW.buildStringContent
 								},
 								(v: NonNullable<T.String['_string_content']>) =>
 									wrapString(
@@ -361,8 +360,7 @@ function wrapImmediateString$with(node: Held, setter: string, args: readonly unk
 									kind: TSKindId.StringContent as const,
 									items: 'contents',
 									optional: true,
-									make: RAW.buildStringContent,
-									forms: []
+									make: RAW.buildStringContent
 								},
 								(v: NonNullable<T.ImmediateString['_string_content']>) =>
 									wrapImmediateString(
@@ -1023,8 +1021,7 @@ function wrapPredicate$with(node: Held, setter: string, args: readonly unknown[]
 									make: (...items: never[]) =>
 										(RAW.buildParameters as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place1)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.Predicate['_parameters']>) =>
 									wrapPredicate(

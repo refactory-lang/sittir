@@ -1,7 +1,7 @@
 import type { TriviaSetter } from './core-types.ts';
 import type { NonEmptyArray, NonEmptyArgs, RefuseNumeric, TwoOrMoreArray, TwoOrMoreArgs } from './index.ts';
 import type { KeysOfUnion } from 'type-fest';
-import type { IsExactly, ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
+import type { IsExactly, IsKindConstant, ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 
 /** The member a parsed object holds its `TreeToken` under. Type-only: no value of it is exported. */
 export declare const TreeMember: unique symbol;
@@ -162,7 +162,7 @@ type NarrowedSetters<S, R, Reads> = {
 	readonly [P in keyof SlotHintsOf<S> & keyof MembersOf<S, '$with'>]: (SlotRest<S, P> extends true ? NarrowedItemsSetter<S, R, Reads, P> : NarrowedValueSetter<S, R, Reads, P>) &
 		(P extends keyof ListSlotsOf<S> ? (ListSlotsOf<S>[P] extends ListSlotHint<infer Args, infer Cleared> ? ClearingSetter<Cleared, SetNarrowed<S, R, Reads, P, undefined>> & OpenItemsSetter<S, P, Cleared, SetNarrowed<S, R, Reads, P, unknown>> & NarrowedRowSetter<S, R, Reads, P, Args> & (<const A extends PlacedRows<S, P, Args>>(...args: A) => SetNarrowed<S, R, Reads, P, unknown>) : unknown) : unknown);
 };
-type NarrowedValueSetter<S, R, Reads, P extends keyof SlotHintsOf<S>> = (<V extends Admit<SlotInput<S, P>>>(value: V & RefuseUndeclared<V, RefusedWordsAt<S, P, ReadAt<Reads, P>>>) => SetNarrowed<S, R, Reads, P, V>) &
+type NarrowedValueSetter<S, R, Reads, P extends keyof SlotHintsOf<S>> = (<V extends Admit<SlotInput<S, P>>>(value: V & RefuseUndeclared<V, RefusedWordsAt<S, P, ReadAt<Reads, P>>> & RefuseOtherKinds<V, SlotInput<S, P>>) => SetNarrowed<S, R, Reads, P, V>) &
 	([PlacedAt<S, P>] extends [never] ? unknown : (placed: PlacedAt<S, P>) => SetNarrowed<S, R, Reads, P, unknown>) &
 	(SlotOptional<S, P> extends true ? () => SetNarrowed<S, R, Reads, P, undefined> : unknown);
 type NarrowedItemsSetter<S, R, Reads, P extends keyof SlotHintsOf<S>> = AdmittedItems<S, P> extends infer Items extends readonly unknown[]
@@ -488,7 +488,7 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 			? WordRefusals<V, Declared, Path>
 			: OpenedRefusals<V, Declared, Signed, Depth, Path>
 	: V extends string | number | bigint | boolean
-		? NegativeRefusals<V, Declared, Signed, Path> | TextRefusals<V, Declared, Path>
+		? NegativeRefusals<V, Declared, Signed, Path> | TextRefusals<V, Declared, Path> | KindRefusals<V, Declared, Path>
 		: V extends object
 			? [keyof V] extends [never]
 				? never
@@ -622,6 +622,24 @@ type NegativeRefusals<V, Declared, Signed extends boolean, Path extends string> 
 					: `a negative number is a unary minus applied to a positive literal: ${Path}`
 				: never
 			: never;
+
+type KindRefusals<V, Declared, Path extends string> = [Shaped<Declared>] extends [never]
+	? never
+	: V extends number
+		? IsKindConstant<V> extends true
+			? V extends HeldKinds<Declared>
+				? never
+				: V extends KindsBesideNumbers<Declared>
+					? AtPath<'a kind this slot does not hold, where it takes a number', Path>
+					: never
+			: never
+		: never;
+
+type AtPath<Reason extends string, Path extends string> = Path extends '' ? Reason : `${Reason}: ${Path}`;
+
+type KindsBesideNumbers<Declared> = Declared extends number ? (0.5 extends Declared ? (Declared extends { readonly __besideKinds__?: infer Ids } ? Exclude<Ids, undefined> : never) : never) : never;
+
+type HeldKinds<Declared> = Declared extends number ? (0.5 extends Declared ? never : Declared) : never;
 
 type OpenedRefusals<V, Declared, Signed extends boolean, Depth extends readonly 0[], Path extends string> =
 	IsOneOf<V, Declared> extends true
@@ -862,7 +880,8 @@ export type RefusingConfig<Config, Slots, N = unknown> = (Config extends unknown
 	: never) &
 	RefuseUndeclared<Slots, { [K in keyof Slots]: RefusedWordsAt<N, K> }>;
 
-type AdmitsOne<Input, Result, Declared> = <V extends Input>(value: V & RefuseUndeclared<V, Declared>) => Result;
+type AdmitsOne<Input, Result, Declared> = <V extends Input>(value: V & RefuseUndeclared<V, Declared> & RefuseOtherKinds<V, Input>) => Result;
+type RefuseOtherKinds<V, Input> = [KindRefusals<V, Input, ''>] extends [never] ? unknown : { readonly refused: KindRefusals<V, Input, ''> };
 type AdmitsList<Inputs extends readonly unknown[], Result, Declared> = <const A extends Inputs>(values: A & RefuseUndeclared<A, Declared>) => Result;
 type AdmitsEach<Inputs extends readonly unknown[], Result, Declared> = <A extends Inputs>(...values: A & RefuseUndeclared<A, Declared>) => Result;
 

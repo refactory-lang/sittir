@@ -77,8 +77,8 @@ describe('a separated list without a trailing separator, the default beside a fo
 
 	it('tells its kind to the wrapper, which holds several, where the copy at the slot holds only the list', () => {
 		const text = emitFrom({ grammar: 'demo', nodeMap: grammar.nodeMap, generatedIdTables: grammar.generatedIdTables }).replace(/\s+/g, ' ');
-		const resolverOf = (kind: string): string => new RegExp(`function resolve${kind}_parameters\\(.*?\\{ return (.*?;) \\}`).exec(text)![1]!;
-		expect(resolverOf('Record')).toContain('taggedContent(value, "elements", TSKindId.Wrapped, TSKindId.Names)');
-		expect(resolverOf('Method')).not.toContain('taggedContent');
+		const builtBy = (factory: string): string => new RegExp(`return F\\.${factory}\\((.*?)\\);`).exec(text)![1]!;
+		expect(builtBy('buildRecord')).toMatch(/^_resolve_\w+\(taggedContent\(configFieldOr\(input, "parameters", .*\), "elements", TSKindId\.Wrapped, TSKindId\.Names\)/);
+		expect(builtBy('buildMethod')).not.toContain('taggedContent');
 	});
 });

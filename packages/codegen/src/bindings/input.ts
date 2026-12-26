@@ -28,7 +28,7 @@ export function resolvedModelNodes(entries: readonly NodeModelEntry[]): readonly
 		const storage = byKind.get(entry.storageNode);
 		if (storage === undefined) throw new Error(`node model: alias '${entry.kind}' names storage '${entry.storageNode}', which has no entry`);
 		const { modelType: _alias, ...identity } = entry;
-		return { ...storage, builderPath: undefined, builderPathAlternates: undefined, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
+		return { ...storage, builderPath: undefined, builderPathAlternates: undefined, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, coercer: undefined, ...identity };
 	});
 }
 

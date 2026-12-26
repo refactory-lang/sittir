@@ -6637,6 +6637,14 @@ A row's member is named from its model kind (`modelKindOfEntry`, so a renamed ro
 	   `_is_not` ← `"is not"`) is reachable only when steps 1-3 all miss. */
 ```
 
+### `packages/codegen/src/compiler/model/kind-discriminant.ts::aliasIdsOf`
+
+The second id of each kind a parse may report under another id than its own (`parseId`). An id that is some kind's own is left out.
+
+### `packages/codegen/src/compiler/model/kind-discriminant.ts::kindNamesById`
+
+Every kind id with the model's name for it, the second ids included.
+
 ### `packages/codegen/src/compiler/model/kind-discriminant.ts::hasCatalogEntry`
 
 ```text
@@ -7936,8 +7944,7 @@ The catalog id of a kind. A kind with no entry or no id fails, naming the site t
  *
  * @remarks
  * Anonymous tokens have no factory binding and are skipped. Unknown kinds
- * (not in the node map) are treated as branch kinds so they go through
- * `_resolveByKind`.
+ * (not in the node map) are treated as branch kinds, which go to a builder.
  *
  * @param expanded - Concrete kind strings (already deduplicated / supertype-expanded).
  * @param nodeMap - The assembled node map.
@@ -7948,7 +7955,7 @@ The catalog id of a kind. A kind with no entry or no id fails, naming the site t
 #### body
 
 ```text
-// Unknown kind — treat as branch so it goes through _resolveByKind
+// Unknown kind — treat as branch so it goes to a builder
 ```
 
 #### body
@@ -8037,7 +8044,7 @@ The node kinds a slot of several kinds takes besides those it holds: the kinds o
 The node kinds a slot takes besides those it holds, each with the one of the slot's kinds it is put into (`taker`). It is the one answer to where a node goes: the types, the routes and the generated placement functions (`emitters/place.ts`) all read it, so a builder, a setter and a parsed node's setter put a node into the same kind. At a slot that holds one kind, that kind takes the node. At a slot of several, the kind is chosen in this order:
 
 1. the only kind that takes the node and writes nothing of its own (`kindsTakenAlone`);
-2. the only kind that takes it bare (`kindsTakenBare`), unless that one gives way to the slot's default (`kindsGivingWay`): then no kind takes the node;
+2. the only kind that takes it bare (`kindsTakenBare`), unless that one gives way to the slot's default (`givesWay`): then no kind takes the node;
 3. the slot's declared default, when that takes it and holds no list;
 4. the kind an array builds at the slot (`arrayKindAt`), when the node can be one of its items (`kindsTakenAsItem`): the node alone is then a list of one.
 
@@ -8099,15 +8106,15 @@ For each kind, the node kinds it takes without writing anything of its own: what
 
 The model asks it to choose a slot's kind for a node or a text. The coercer has the same answer as code for a text (`_takesAlone`); for a node it calls the slot's placement function.
 
-### `packages/codegen/src/compiler/model/from.ts::kindsGivingWay`
+### `packages/codegen/src/compiler/model/from.ts::givesWay`
 
-For each kind that is a slot's declared default, the kinds beside it in such a slot that give way to it: those that write text of their own and whose content slot holds some of the kinds the default's holds. Where both take expressions, the default says which expressions stand in the slot. A node that the default refuses is then refused, though the other kind could hold it: java's `throw` holds every expression, but a sum given as the arm of a switch that runs statements is no `throw`. A default that takes other nodes than its neighbour says nothing about the neighbour's, so a computed key beside a quoted one still takes an expression. A default that holds a list has none, because it only says which kind an array builds.
+Whether a kind gives way to a slot's declared default: it writes text of its own, and its content slot holds some of the kinds the default's holds. Where both take expressions, the default says which expressions stand in the slot. A node that the default refuses is then refused, though the other kind could hold it: java's `throw` holds every expression, but a sum given as the arm of a switch that runs statements is no `throw`. A default that takes other nodes than its neighbour says nothing about the neighbour's, so a computed key beside a quoted one still takes an expression. Nothing gives way to a default that holds a list, because that default only says which kind an array builds.
 
-The model asks it when it chooses a slot's kind for a lone node, and the coercer has the same answer as code (`_givesWay`).
+The model asks it when it chooses a slot's kind for a lone node (`takerOf`), and the slot's placement function is generated from that choice.
 
 ### `packages/codegen/src/compiler/model/from.ts::addsNoText`
 
-Whether a kind writes nothing but what it holds: a compound with one content slot, every other slot optional, whose rule writes no fixed text, or a separated list that writes one item without a separator. Such a kind can't be told from its content by its text, so it never gives way to a slot's default (`kindsGivingWay`), an array at a slot reaches the list inside it (`shared.ts::defaultArrayKind`), and a claim that fixes its content's text fixes its own (`overlays/portable/build.ts::portableBuildTable`).
+Whether a kind writes nothing but what it holds: a compound with one content slot, every other slot optional, whose rule writes no fixed text, or a separated list that writes one item without a separator. Such a kind can't be told from its content by its text, so it never gives way to a slot's default (`givesWay`), an array at a slot reaches the list inside it (`shared.ts::defaultArrayKind`), and a claim that fixes its content's text fixes its own (`overlays/portable/build.ts::portableBuildTable`).
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByDefault`
 
@@ -8246,7 +8253,7 @@ A list's admitted kinds are its content slot's kinds plus, when that slot holds 
 
 ### `packages/codegen/src/compiler/model/from.ts::slotResolverKinds`
 
-A slot's resolver kinds: its kind names expanded through supertypes (`expandAndDedupeContentTypes`) and split into leaf, branch and token kinds (`classifyKindsForResolver`). `resolveFieldCall` emits the `_resolveOne` call from it, and the overlap tool reads a slot's text candidates from it.
+A slot's resolver kinds: its kind names expanded through supertypes (`expandAndDedupeContentTypes`) and split into leaf, branch and token kinds (`classifyKindsForResolver`). `SlotFunctions` works out a slot's function from it, and the overlap tool reads a slot's text candidates from it.
 
 ### `packages/codegen/src/compiler/model/from.ts::transparentEnvelopeTextLeaves`
 
@@ -8383,7 +8390,7 @@ The display names a node of this kind is shown as besides its own, sorted, undef
  * They agree today, and each is a one-line delegation because of that.
  * The names exist so they can stop agreeing: widening the shared
  * classifier for one consumer used to re-shape the other three silently —
- * narrowing it once emptied `_wrapKindIds` and broke array auto-wrap at
+ * narrowing it once left no kind an array builds and broke array auto-wrap at
  * runtime, and re-broadening it moved named kinds into the child coercer
  * and cost them their dual-surface tolerance. A consumer whose question
  * changes now edits its own predicate.

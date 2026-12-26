@@ -183,8 +183,7 @@ function wrapSourceFile$with(node: Held, setter: string, args: readonly unknown[
 									make: (...items: never[]) =>
 										(RAW.buildSourceFileStatements as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place41)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.SourceFile['_statements']>) =>
 									wrapSourceFile(
@@ -502,8 +501,7 @@ function wrapImportSpecList$with(node: Held, setter: string, args: readonly unkn
 									element: {
 										make: RAW.buildImportSpec,
 										wrapper: { kind: TSKindId.ImportSpec, content: 'module', place: RAW.place3 }
-									},
-									forms: []
+									}
 								},
 								(v: NonNullable<T.ImportSpecList['_import_specs']>) =>
 									wrapImportSpecList(
@@ -757,8 +755,7 @@ function wrapVarSpecList$with(node: Held, setter: string, args: readonly unknown
 									kind: TSKindId.VarSpecs as const,
 									items: 'items',
 									optional: true,
-									make: RAW.buildVarSpecs,
-									forms: []
+									make: RAW.buildVarSpecs
 								},
 								(v: NonNullable<T.VarSpecList['_var_specs']>) =>
 									wrapVarSpecList(
@@ -862,7 +859,6 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 									items: 'typeParameterDeclarations',
 									optional: true,
 									make: RAW.buildTypeParameterList,
-									forms: [],
 									inner: TSKindId.TypeParameterDeclarations
 								},
 								(v: NonNullable<T.FunctionDeclaration['_type_parameters']>) =>
@@ -916,7 +912,6 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place37)
 										),
-									forms: [],
 									inner: TSKindId.ParameterListElements
 								},
 								(v: NonNullable<T.FunctionDeclaration['_parameters']>) =>
@@ -989,7 +984,6 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 							empty: () => RAW.buildBlock(),
 							make: (...items: never[]) =>
 								(RAW.buildBlock as unknown as (...items: never[]) => never)(...RAW.placeEach(items, RAW.place23)),
-							forms: [],
 							inner: TSKindId.StatementList,
 							alone: [TSKindId.StatementList]
 						},
@@ -1084,7 +1078,6 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place37)
 										),
-									forms: [],
 									inner: TSKindId.ParameterListElements
 								},
 								(v: NonNullable<T.MethodDeclaration['_receiver']>) =>
@@ -1146,7 +1139,6 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place37)
 										),
-									forms: [],
 									inner: TSKindId.ParameterListElements
 								},
 								(v: NonNullable<T.MethodDeclaration['_parameters']>) =>
@@ -1219,7 +1211,6 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 							empty: () => RAW.buildBlock(),
 							make: (...items: never[]) =>
 								(RAW.buildBlock as unknown as (...items: never[]) => never)(...RAW.placeEach(items, RAW.place23)),
-							forms: [],
 							inner: TSKindId.StatementList,
 							alone: [TSKindId.StatementList]
 						},
@@ -1349,8 +1340,7 @@ function wrapTypeParameterList$with(node: Held, setter: string, args: readonly u
 									kind: TSKindId.TypeParameterDeclarations as const,
 									items: 'items',
 									optional: false,
-									make: RAW.buildTypeParameterDeclarations,
-									forms: []
+									make: RAW.buildTypeParameterDeclarations
 								},
 								(v: NonNullable<T.TypeParameterList['_type_parameter_declarations']>) =>
 									wrapTypeParameterList(
@@ -1568,8 +1558,7 @@ function wrapParameterList$with(node: Held, setter: string, args: readonly unkno
 									make: (...items: never[]) =>
 										(RAW.buildParameterListElements as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place37)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.ParameterList['_elements']>) =>
 									wrapParameterList(
@@ -1792,7 +1781,6 @@ function wrapTypeAlias$with(node: Held, setter: string, args: readonly unknown[]
 									items: 'typeParameterDeclarations',
 									optional: true,
 									make: RAW.buildTypeParameterList,
-									forms: [],
 									inner: TSKindId.TypeParameterDeclarations
 								},
 								(v: NonNullable<T.TypeAlias['_type_parameters']>) =>
@@ -1963,7 +1951,6 @@ function wrapTypeSpec$with(node: Held, setter: string, args: readonly unknown[])
 									items: 'typeParameterDeclarations',
 									optional: true,
 									make: RAW.buildTypeParameterList,
-									forms: [],
 									inner: TSKindId.TypeParameterDeclarations
 								},
 								(v: NonNullable<T.TypeSpec['_type_parameters']>) =>
@@ -2570,7 +2557,6 @@ function wrapStructType$with(node: Held, setter: string, args: readonly unknown[
 										(RAW.buildFieldDeclarationList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.placeFieldDeclaration)
 										),
-									forms: [],
 									inner: TSKindId.FieldDeclarations
 								},
 								(v: NonNullable<T.StructType['_members']>) =>
@@ -2751,8 +2737,7 @@ function wrapFieldDeclarationList$with(node: Held, setter: string, args: readonl
 									make: (...items: never[]) =>
 										(RAW.buildFieldDeclarations as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.placeFieldDeclaration)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.FieldDeclarationList['_field_declarations']>) =>
 									wrapFieldDeclarationList(
@@ -2886,8 +2871,7 @@ function wrapInterfaceType$with(node: Held, setter: string, args: readonly unkno
 									make: (...items: never[]) =>
 										(RAW.buildInterfaceElems as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place39)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.InterfaceType['_interface_elems']>) =>
 									wrapInterfaceType(
@@ -2992,7 +2976,6 @@ function wrapMethodElem$with(node: Held, setter: string, args: readonly unknown[
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place37)
 										),
-									forms: [],
 									inner: TSKindId.ParameterListElements
 								},
 								(v: NonNullable<T.MethodElem['_parameters']>) =>
@@ -3210,7 +3193,6 @@ function wrapFunctionType$with(node: Held, setter: string, args: readonly unknow
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place37)
 										),
-									forms: [],
 									inner: TSKindId.ParameterListElements
 								},
 								(v: NonNullable<T.FunctionType['_parameters']>) =>
@@ -3374,8 +3356,7 @@ function wrapBlock$with(node: Held, setter: string, args: readonly unknown[]): u
 									make: (...items: never[]) =>
 										(RAW.buildStatementList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place23)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.Block['_statements']>) =>
 									wrapBlock({ ...$edited(data), _statements: admitSlot(handle, TSKindId.Block, 'statements', v) }, tree)
@@ -3823,7 +3804,6 @@ function wrapShortVarDeclaration$with(node: Held, setter: string, args: readonly
 							items: 'identifiers',
 							optional: false,
 							make: RAW.buildIdentifierList,
-							forms: [],
 							alone: [TSKindId.IdentifierList]
 						},
 						(v: NonNullable<T.ShortVarDeclaration['_names']>) =>
@@ -3856,8 +3836,7 @@ function wrapShortVarDeclaration$with(node: Held, setter: string, args: readonly
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
-									make: RAW.buildExpressionList,
-									forms: []
+									make: RAW.buildExpressionList
 								},
 								(v: NonNullable<T.ShortVarDeclaration['_values']>) =>
 									wrapShortVarDeclaration(
@@ -4174,8 +4153,7 @@ function wrapReturnStatement$with(node: Held, setter: string, args: readonly unk
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: true,
-									make: RAW.buildExpressionList,
-									forms: []
+									make: RAW.buildExpressionList
 								},
 								(v: NonNullable<T.ReturnStatement['_values']>) =>
 									wrapReturnStatement(
@@ -4375,7 +4353,6 @@ function wrapIfStatement$with(node: Held, setter: string, args: readonly unknown
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildBlock as unknown as (...items: never[]) => never)(...RAW.placeEach(items, RAW.place23)),
-									forms: [],
 									inner: TSKindId.StatementList
 								},
 								(v: NonNullable<T.IfStatement['_consequence']>) =>
@@ -4632,8 +4609,7 @@ function wrapExpressionCase$with(node: Held, setter: string, args: readonly unkn
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
-									make: RAW.buildExpressionList,
-									forms: []
+									make: RAW.buildExpressionList
 								},
 								(v: NonNullable<T.ExpressionCase['_labels']>) =>
 									wrapExpressionCase(
@@ -4676,8 +4652,7 @@ function wrapExpressionCase$with(node: Held, setter: string, args: readonly unkn
 									make: (...items: never[]) =>
 										(RAW.buildStatementList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place23)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.ExpressionCase['_statements']>) =>
 									wrapExpressionCase(
@@ -4813,8 +4788,7 @@ function wrapDefaultCase$with(node: Held, setter: string, args: readonly unknown
 									make: (...items: never[]) =>
 										(RAW.buildStatementList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place23)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.DefaultCase['_statements']>) =>
 									wrapDefaultCase(
@@ -4996,8 +4970,7 @@ function wrapTypeCase$with(node: Held, setter: string, args: readonly unknown[])
 									make: (...items: never[]) =>
 										(RAW.buildStatementList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place23)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.TypeCase['_statements']>) =>
 									wrapTypeCase(
@@ -5150,8 +5123,7 @@ function wrapCommunicationCase$with(node: Held, setter: string, args: readonly u
 									make: (...items: never[]) =>
 										(RAW.buildStatementList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place23)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.CommunicationCase['_statements']>) =>
 									wrapCommunicationCase(
@@ -5536,8 +5508,7 @@ function wrapArgumentList$with(node: Held, setter: string, args: readonly unknow
 									kind: TSKindId.ArgumentListElements as const,
 									items: 'items',
 									optional: true,
-									make: RAW.buildArgumentListElements,
-									forms: []
+									make: RAW.buildArgumentListElements
 								},
 								(v: NonNullable<T.ArgumentList['_elements']>) =>
 									wrapArgumentList(
@@ -5893,8 +5864,7 @@ function wrapTypeInstantiationExpression$with(node: Held, setter: string, args: 
 									kind: TSKindId.Types as const,
 									items: 'items',
 									optional: false,
-									make: RAW.buildTypes,
-									forms: []
+									make: RAW.buildTypes
 								},
 								(v: NonNullable<T.TypeInstantiationExpression['_type_arguments']>) =>
 									wrapTypeInstantiationExpression(
@@ -5993,7 +5963,6 @@ function wrapCompositeLiteral$with(node: Held, setter: string, args: readonly un
 										(RAW.buildLiteralValue as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place40)
 										),
-									forms: [],
 									inner: TSKindId.LiteralValueElements
 								},
 								(v: NonNullable<T.CompositeLiteral['_body']>) =>
@@ -6128,8 +6097,7 @@ function wrapLiteralValue$with(node: Held, setter: string, args: readonly unknow
 									make: (...items: never[]) =>
 										(RAW.buildLiteralValueElements as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place40)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.LiteralValue['_elements']>) =>
 									wrapLiteralValue(
@@ -6530,7 +6498,6 @@ function wrapFuncLiteral$with(node: Held, setter: string, args: readonly unknown
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place37)
 										),
-									forms: [],
 									inner: TSKindId.ParameterListElements
 								},
 								(v: NonNullable<T.FuncLiteral['_parameters']>) =>
@@ -6610,7 +6577,6 @@ function wrapFuncLiteral$with(node: Held, setter: string, args: readonly unknown
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildBlock as unknown as (...items: never[]) => never)(...RAW.placeEach(items, RAW.place23)),
-									forms: [],
 									inner: TSKindId.StatementList
 								},
 								(v: NonNullable<T.FuncLiteral['_body']>) =>
@@ -8390,8 +8356,7 @@ function wrapConstSpecList$with(node: Held, setter: string, args: readonly unkno
 									kind: TSKindId.ConstSpecs as const,
 									items: 'items',
 									optional: true,
-									make: RAW.buildConstSpecs,
-									forms: []
+									make: RAW.buildConstSpecs
 								},
 								(v: NonNullable<T.ConstSpecList['_const_specs']>) =>
 									wrapConstSpecList(
@@ -8771,8 +8736,7 @@ function wrapTypeSpecList$with(node: Held, setter: string, args: readonly unknow
 									kind: TSKindId.TypeSpecs as const,
 									items: 'items',
 									optional: true,
-									make: RAW.buildTypeSpecs,
-									forms: []
+									make: RAW.buildTypeSpecs
 								},
 								(v: NonNullable<T.TypeSpecList['_type_specs']>) =>
 									wrapTypeSpecList(
@@ -9035,8 +8999,7 @@ function wrapAssignmentStatementPlain$with(node: Held, setter: string, args: rea
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
-									make: RAW.buildExpressionList,
-									forms: []
+									make: RAW.buildExpressionList
 								},
 								(v: NonNullable<T.AssignmentStatementPlain['_targets']>) =>
 									wrapAssignmentStatementPlain(
@@ -9076,8 +9039,7 @@ function wrapAssignmentStatementPlain$with(node: Held, setter: string, args: rea
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
-									make: RAW.buildExpressionList,
-									forms: []
+									make: RAW.buildExpressionList
 								},
 								(v: NonNullable<T.AssignmentStatementPlain['_values']>) =>
 									wrapAssignmentStatementPlain(
@@ -9398,7 +9360,6 @@ function wrapCallExpressionCall$with(node: Held, setter: string, args: readonly 
 									items: 'elements',
 									optional: false,
 									make: RAW.buildArgumentList,
-									forms: [],
 									inner: TSKindId.ArgumentListElements
 								},
 								(v: NonNullable<T.CallExpressionCall['_arguments']>) =>
@@ -9787,8 +9748,7 @@ function wrapConstSpecExplicit$with(node: Held, setter: string, args: readonly u
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
-									make: RAW.buildExpressionList,
-									forms: []
+									make: RAW.buildExpressionList
 								},
 								(v: NonNullable<T.ConstSpecExplicit['_values']>) =>
 									wrapConstSpecExplicit(
@@ -10524,7 +10484,6 @@ function wrapForStatementBare$with(node: Held, setter: string, args: readonly un
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildBlock as unknown as (...items: never[]) => never)(...RAW.placeEach(items, RAW.place23)),
-									forms: [],
 									inner: TSKindId.StatementList
 								},
 								(v: NonNullable<T.ForStatementBare['_body']>) =>
@@ -10636,7 +10595,6 @@ function wrapForStatementCondition$with(node: Held, setter: string, args: readon
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildBlock as unknown as (...items: never[]) => never)(...RAW.placeEach(items, RAW.place23)),
-									forms: [],
 									inner: TSKindId.StatementList
 								},
 								(v: NonNullable<T.ForStatementCondition['_body']>) =>
@@ -10745,7 +10703,6 @@ function wrapForStatementClause$with(node: Held, setter: string, args: readonly 
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildBlock as unknown as (...items: never[]) => never)(...RAW.placeEach(items, RAW.place23)),
-									forms: [],
 									inner: TSKindId.StatementList
 								},
 								(v: NonNullable<T.ForStatementClause['_body']>) =>
@@ -10857,7 +10814,6 @@ function wrapForStatementRange$with(node: Held, setter: string, args: readonly u
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildBlock as unknown as (...items: never[]) => never)(...RAW.placeEach(items, RAW.place23)),
-									forms: [],
 									inner: TSKindId.StatementList
 								},
 								(v: NonNullable<T.ForStatementRange['_body']>) =>
@@ -12400,8 +12356,7 @@ function wrapVarSpecTyped$with(node: Held, setter: string, args: readonly unknow
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: true,
-									make: RAW.buildExpressionList,
-									forms: []
+									make: RAW.buildExpressionList
 								},
 								(v: NonNullable<T.VarSpecTyped['_values']>) =>
 									wrapVarSpecTyped(
@@ -12498,8 +12453,7 @@ function wrapVarSpecInferred$with(node: Held, setter: string, args: readonly unk
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
-									make: RAW.buildExpressionList,
-									forms: []
+									make: RAW.buildExpressionList
 								},
 								(v: NonNullable<T.VarSpecInferred['_values']>) =>
 									wrapVarSpecInferred(
@@ -12625,8 +12579,7 @@ function wrapElidedLiteralValue$with(node: Held, setter: string, args: readonly 
 									make: (...items: never[]) =>
 										(RAW.buildLiteralValueElements as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place40)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.ElidedLiteralValue['_elements']>) =>
 									wrapElidedLiteralValue(
@@ -12719,8 +12672,7 @@ function wrapReceiveStatementAssign$with(node: Held, setter: string, args: reado
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
-									make: RAW.buildExpressionList,
-									forms: []
+									make: RAW.buildExpressionList
 								},
 								(v: NonNullable<T.ReceiveStatementAssign['_targets']>) =>
 									wrapReceiveStatementAssign(
@@ -12808,7 +12760,6 @@ function wrapReceiveStatementDefine$with(node: Held, setter: string, args: reado
 							items: 'identifiers',
 							optional: false,
 							make: RAW.buildIdentifierList,
-							forms: [],
 							alone: [TSKindId.IdentifierList]
 						},
 						(v: NonNullable<T.ReceiveStatementDefine['_names']>) =>
@@ -12938,8 +12889,7 @@ function wrapDefaultCommunicationCase$with(node: Held, setter: string, args: rea
 									make: (...items: never[]) =>
 										(RAW.buildStatementList as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place23)
-										),
-									forms: []
+										)
 								},
 								(v: NonNullable<T.DefaultCommunicationCase['_statements']>) =>
 									wrapDefaultCommunicationCase(

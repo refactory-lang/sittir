@@ -549,8 +549,7 @@ function buildString$with(node: Held, setter: string, args: readonly unknown[]):
 									kind: TSKindId.StringContent as const,
 									items: 'contents',
 									optional: true,
-									make: buildStringContent,
-									forms: []
+									make: buildStringContent
 								},
 								(value?: Admit<NonNullable<T.StringContent>>) => _buildString(value)
 							)
@@ -663,8 +662,7 @@ function buildImmediateString$with(node: Held, setter: string, args: readonly un
 									kind: TSKindId.StringContent as const,
 									items: 'contents',
 									optional: true,
-									make: buildStringContent,
-									forms: []
+									make: buildStringContent
 								},
 								(value?: Admit<NonNullable<T.StringContent>>) => _buildImmediateString(value)
 							)
@@ -1389,8 +1387,7 @@ function buildPredicate$with(node: Held, setter: string, args: readonly unknown[
 									items: 'elements',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildParameters as unknown as (...items: never[]) => never)(...placeEach(items, place1)),
-									forms: []
+										(buildParameters as unknown as (...items: never[]) => never)(...placeEach(items, place1))
 								},
 								(value?: Admit<NonNullable<T.Predicate.Config>['parameters']>) =>
 									buildPredicate({ ...config, parameters: value })

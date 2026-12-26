@@ -1,6 +1,6 @@
 import { CHOICE, FIELD, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
+import { looseModule } from '../../__tests__/helpers/loose-module.ts';
 import { AssembledBranch, AssembledEnum, AssembledKeyword, AssembledSupertype } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { SeqRule } from '@sittir/model/rule';
@@ -14,8 +14,6 @@ import { emitTypes } from '../types.ts';
  * A JavaScript boolean resolves to the grammar's own true/false kind id,
  * found in the model: the enum of the two texts (rust `boolean_literal`),
  * or the two keyword kinds carrying them (typescript, python's `True`).
- * The leaf registry never carries an enum, so a registry lookup by name
- * left a bare boolean unresolved (docs/factory-surface-issues.md, L8).
  */
 const slotRule: SeqRule<'link'> = {
 	type: SEQ,
@@ -78,10 +76,10 @@ describe('a boolean resolves to the enum member of the two texts', () => {
 		});
 	});
 
-	it('emits the member ids, never a registry lookup', () => {
-		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
-		expect(emitted).toContain('if (typeof v === "boolean") return v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword;');
-		expect(emitted).not.toContain('_leafRegistry["boolean_literal"]');
+	it('builds with the id of the member that spells it', () => {
+		const { loose, kinds } = looseModule({ grammar: 'synth', nodeMap, generatedIdTables });
+		expect(loose.coerceToLetDeclaration!({ value: true })).toMatchObject({ builder: 'buildLetDeclaration', args: [kinds.TrueKeyword] });
+		expect(loose.coerceToLetDeclaration!({ value: false })).toMatchObject({ args: [kinds.FalseKeyword] });
 	});
 	it('emits one literal-valued scalar row per boolean member', () => {
 		const emitted = emitTypes({ grammar: 'synth', nodeMap, generatedIdTables });
@@ -126,9 +124,10 @@ describe('a boolean resolves to the keyword kinds of the two texts, whatever the
 		});
 	});
 
-	it('emits the keyword ids', () => {
-		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
-		expect(emitted).toContain('if (typeof v === "boolean") return v ? TSKindId.True : TSKindId.False;');
+	it('builds with the id of the keyword that spells it', () => {
+		const { loose, kinds } = looseModule({ grammar: 'synth', nodeMap, generatedIdTables });
+		expect(loose.coerceToLetDeclaration!({ value: true })).toMatchObject({ builder: 'buildLetDeclaration', args: [kinds.True] });
+		expect(loose.coerceToLetDeclaration!({ value: false })).toMatchObject({ args: [kinds.False] });
 	});
 	it('emits literal-valued scalar rows for keyword kinds', () => {
 		const emitted = emitTypes({ grammar: 'synth', nodeMap, generatedIdTables });
@@ -138,7 +137,7 @@ describe('a boolean resolves to the keyword kinds of the two texts, whatever the
 	});
 });
 
-describe('a grammar with no scalar kinds emits no scalar resolver', () => {
+describe('a grammar with no scalar kinds', () => {
 	const entries: KindEnumEntry[] = [
 		{ id: 1, lexicalRank: 1, kind: 'mode', member: 'Mode' },
 		{ id: 2, lexicalRank: 2, kind: 'let_declaration', member: 'LetDeclaration' }
@@ -167,9 +166,9 @@ describe('a grammar with no scalar kinds emits no scalar resolver', () => {
 	return makeNodeMapWith(nodes);
 	}, kindIdTablesOf(entries));
 
-	it('emits neither the resolver nor the branch that calls it', () => {
+	it('refuses a boolean', () => {
 		expect(scalarLeafKinds(nodeMap).boolean).toBeUndefined();
-		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
-		expect(emitted).not.toContain('_resolveScalar');
+		const { loose } = looseModule({ grammar: 'synth', nodeMap, generatedIdTables });
+		expect(() => loose.coerceToLetDeclaration!({ value: true })).toThrow(/LetDeclaration\.value: takes/);
 	});
 });

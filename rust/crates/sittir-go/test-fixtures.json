@@ -4769,6 +4769,121 @@
     "wrappedText": "a()\nx := T { a: b }\n"
   },
   {
+    "expectedOutput": "\npackage main\n\nfunc f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n",
+    "grammar": "go",
+    "input": {
+      "$errors": [],
+      "$type": 145,
+      "_package": {
+        "$type": 146,
+        "_name": {
+          "$text": "main",
+          "$type": 1
+        },
+        "_terminator": 89
+      },
+      "_statements": {
+        "$type": 260,
+        "_delimiter": 2,
+        "_item": [
+          {
+            "$type": 157,
+            "_body": {
+              "$type": 186
+            },
+            "_name": {
+              "$text": "f1",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 161,
+              "_elements": {
+                "$type": 252,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 163,
+                    "_name": {
+                      "$text": "a",
+                      "$type": 1
+                    },
+                    "_type": {
+                      "$type": 172,
+                      "_type": 17
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$type": 157,
+            "_body": {
+              "$type": 186
+            },
+            "_name": {
+              "$text": "f2",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 161,
+              "_elements": {
+                "$type": 252,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 162,
+                    "_name": [
+                      {
+                        "$text": "a",
+                        "$type": 1
+                      }
+                    ],
+                    "_type": 17
+                  },
+                  {
+                    "$type": 163,
+                    "_name": {
+                      "$text": "b",
+                      "$type": 1
+                    },
+                    "_type": 17
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$type": 157,
+            "_body": {
+              "$type": 186
+            },
+            "_name": {
+              "$text": "f3",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 161,
+              "_elements": {
+                "$type": 252,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 163,
+                    "_type": 15
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\npackage main\n\nfunc f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file package: (package_clause name: (identifier) terminator: (line_break)) statements: (source_file_statements item: (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (variadic_parameter_declaration name: (identifier) type: (pointer_type type: (primitive_type))))) body: (block)) (source_file_text) item: (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (primitive_type)) item: (variadic_parameter_declaration name: (identifier) type: (primitive_type)))) body: (block)) (source_file_text) item: (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (variadic_parameter_declaration type: (primitive_type)))) body: (block)) (source_file_text)))",
     "expectedSourceOut": "\npackage main\n\nfunc f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n",
@@ -4806,6 +4921,109 @@
     "wrappedText": "package main\n\n"
   },
   {
+    "expectedOutput": "func f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n",
+    "grammar": "go",
+    "input": {
+      "$type": 260,
+      "_delimiter": 2,
+      "_item": [
+        {
+          "$type": 157,
+          "_body": {
+            "$type": 186
+          },
+          "_name": {
+            "$text": "f1",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 161,
+            "_elements": {
+              "$type": 252,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 163,
+                  "_name": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type": {
+                    "$type": 172,
+                    "_type": 17
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "$type": 157,
+          "_body": {
+            "$type": 186
+          },
+          "_name": {
+            "$text": "f2",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 161,
+            "_elements": {
+              "$type": 252,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 162,
+                  "_name": [
+                    {
+                      "$text": "a",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": 17
+                },
+                {
+                  "$type": 163,
+                  "_name": {
+                    "$text": "b",
+                    "$type": 1
+                  },
+                  "_type": 17
+                }
+              ]
+            }
+          }
+        },
+        {
+          "$type": 157,
+          "_body": {
+            "$type": 186
+          },
+          "_name": {
+            "$text": "f3",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 161,
+            "_elements": {
+              "$type": 252,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 163,
+                  "_type": 15
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file_statements",
+    "source": "\npackage main\n\nfunc f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file_statements item: (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (variadic_parameter_declaration name: (identifier) type: (pointer_type type: (primitive_type))))) body: (block)) (source_file_text) item: (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (primitive_type)) item: (variadic_parameter_declaration name: (identifier) type: (primitive_type)))) body: (block)) (source_file_text) item: (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (variadic_parameter_declaration type: (primitive_type)))) body: (block)) (source_file_text))",
     "expectedSourceOut": "func f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n",
@@ -4815,6 +5033,43 @@
     "sourceIn": "func f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n",
     "wrappedOffset": 0,
     "wrappedText": "func f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n"
+  },
+  {
+    "expectedOutput": "func f1(a ...*int) {}",
+    "grammar": "go",
+    "input": {
+      "$type": 157,
+      "_body": {
+        "$type": 186
+      },
+      "_name": {
+        "$text": "f1",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 161,
+        "_elements": {
+          "$type": 252,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 163,
+              "_name": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_type": {
+                "$type": 172,
+                "_type": 17
+              }
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "function_declaration",
+    "source": "\npackage main\n\nfunc f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n"
   },
   {
     "edits": [],
@@ -4828,6 +5083,50 @@
     "wrappedText": "func f1(a ...*int) {}\n"
   },
   {
+    "expectedOutput": "func f2(a int, b ...int) {}",
+    "grammar": "go",
+    "input": {
+      "$type": 157,
+      "_body": {
+        "$type": 186
+      },
+      "_name": {
+        "$text": "f2",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 161,
+        "_elements": {
+          "$type": 252,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 162,
+              "_name": [
+                {
+                  "$text": "a",
+                  "$type": 1
+                }
+              ],
+              "_type": 17
+            },
+            {
+              "$type": 163,
+              "_name": {
+                "$text": "b",
+                "$type": 1
+              },
+              "_type": 17
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "function_declaration",
+    "source": "\npackage main\n\nfunc f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (primitive_type)) item: (variadic_parameter_declaration name: (identifier) type: (primitive_type)))) body: (block))",
     "expectedSourceOut": "func f2(a int, b ...int) {}",
@@ -4837,6 +5136,36 @@
     "sourceIn": "func f2(a int, b ...int) {}",
     "wrappedOffset": 0,
     "wrappedText": "func f2(a int, b ...int) {}\n"
+  },
+  {
+    "expectedOutput": "func f3(...bool) {}",
+    "grammar": "go",
+    "input": {
+      "$type": 157,
+      "_body": {
+        "$type": 186
+      },
+      "_name": {
+        "$text": "f3",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 161,
+        "_elements": {
+          "$type": 252,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 163,
+              "_type": 15
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "function_declaration",
+    "source": "\npackage main\n\nfunc f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n"
   },
   {
     "edits": [],
@@ -5168,15 +5497,14 @@
     "wrappedText": "func g() *int {\n\treturn new(T)\n}\n"
   },
   {
-    "edits": [],
-    "expectedReparseTree": "(block)",
-    "expectedSourceOut": "{}",
+    "expectedOutput": "{}",
     "grammar": "go",
-    "kind": "roundtrip",
+    "input": {
+      "$type": 186
+    },
+    "kind": "render",
     "pattern": "block",
-    "sourceIn": "{}",
-    "wrappedOffset": 10,
-    "wrappedText": "func f1() {}\n"
+    "source": "\npackage main\n\nfunc f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n"
   },
   {
     "edits": [],
@@ -5188,6 +5516,37 @@
     "sourceIn": "{}",
     "wrappedOffset": 10,
     "wrappedText": "func f1() {}\n"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "go",
+    "input": {
+      "$type": 186
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\npackage main\n\nfunc f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block)",
+    "expectedSourceOut": "{}",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{}",
+    "wrappedOffset": 10,
+    "wrappedText": "func f1() {}\n"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "go",
+    "input": {
+      "$type": 186
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\npackage main\n\nfunc f1(a ...*int) {}\nfunc f2(a int, b ...int) {}\nfunc f3(...bool) {}\n"
   },
   {
     "edits": [],
@@ -5229,6 +5588,191 @@
     "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (a int) M1()\nfunc (p *T1) M1()\n"
   },
   {
+    "expectedOutput": "\npackage main\n\nfunc (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n",
+    "grammar": "go",
+    "input": {
+      "$errors": [],
+      "$type": 145,
+      "_package": {
+        "$type": 146,
+        "_name": {
+          "$text": "main",
+          "$type": 1
+        },
+        "_terminator": 89
+      },
+      "_statements": {
+        "$type": 260,
+        "_delimiter": 2,
+        "_item": [
+          {
+            "$type": 158,
+            "_body": {
+              "$type": 186
+            },
+            "_name": {
+              "$text": "Equals",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 161,
+              "_elements": {
+                "$type": 252,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 162,
+                    "_name": [
+                      {
+                        "$text": "other",
+                        "$type": 1
+                      }
+                    ],
+                    "_type": {
+                      "$text": "Person",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            },
+            "_receiver": {
+              "$type": 161,
+              "_elements": {
+                "$type": 252,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 162,
+                    "_name": [
+                      {
+                        "$text": "self",
+                        "$type": 1
+                      }
+                    ],
+                    "_type": {
+                      "$text": "Person",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            },
+            "_results": {
+              "$type": 162,
+              "_name": [],
+              "_type": 15
+            }
+          },
+          {
+            "$type": 158,
+            "_body": {
+              "$type": 186
+            },
+            "_name": {
+              "$text": "ObjxMap",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 161,
+              "_elements": {
+                "$type": 252,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 163,
+                    "_name": {
+                      "$text": "optionalDefault",
+                      "$type": 1
+                    },
+                    "_type": {
+                      "$type": 168,
+                      "_type": {
+                        "$text": "Map",
+                        "$type": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "_receiver": {
+              "$type": 161,
+              "_elements": {
+                "$type": 252,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 162,
+                    "_name": [
+                      {
+                        "$text": "v",
+                        "$type": 1
+                      }
+                    ],
+                    "_type": {
+                      "$type": 172,
+                      "_type": {
+                        "$text": "Value",
+                        "$type": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "_results": {
+              "$type": 162,
+              "_name": [],
+              "_type": {
+                "$text": "Map",
+                "$type": 1
+              }
+            }
+          },
+          {
+            "$type": 158,
+            "_name": {
+              "$text": "M1",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 161
+            },
+            "_receiver": {
+              "$type": 161,
+              "_elements": {
+                "$type": 252,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 162,
+                    "_name": [
+                      {
+                        "$text": "p",
+                        "$type": 1
+                      }
+                    ],
+                    "_type": {
+                      "$type": 172,
+                      "_type": {
+                        "$text": "T1",
+                        "$type": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\npackage main\n\nfunc (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file package: (package_clause name: (identifier) terminator: (line_break)) statements: (source_file_statements item: (method_declaration receiver: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) results: (parameter_declaration type: (primitive_type)) body: (block)) (source_file_text) item: (method_declaration receiver: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (pointer_type type: (identifier))))) name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (variadic_parameter_declaration name: (identifier) type: (parenthesized_type type: (identifier))))) results: (parameter_declaration type: (identifier)) body: (block)) (source_file_text) item: (method_declaration receiver: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (pointer_type type: (identifier))))) name: (identifier) parameters: (parameter_list)) (source_file_text)))",
     "expectedSourceOut": "\npackage main\n\nfunc (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n",
@@ -5266,6 +5810,179 @@
     "wrappedText": "package main\n\n"
   },
   {
+    "expectedOutput": "func (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n",
+    "grammar": "go",
+    "input": {
+      "$type": 260,
+      "_delimiter": 2,
+      "_item": [
+        {
+          "$type": 158,
+          "_body": {
+            "$type": 186
+          },
+          "_name": {
+            "$text": "Equals",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 161,
+            "_elements": {
+              "$type": 252,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 162,
+                  "_name": [
+                    {
+                      "$text": "other",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": {
+                    "$text": "Person",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          },
+          "_receiver": {
+            "$type": 161,
+            "_elements": {
+              "$type": 252,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 162,
+                  "_name": [
+                    {
+                      "$text": "self",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": {
+                    "$text": "Person",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          },
+          "_results": {
+            "$type": 162,
+            "_name": [],
+            "_type": 15
+          }
+        },
+        {
+          "$type": 158,
+          "_body": {
+            "$type": 186
+          },
+          "_name": {
+            "$text": "ObjxMap",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 161,
+            "_elements": {
+              "$type": 252,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 163,
+                  "_name": {
+                    "$text": "optionalDefault",
+                    "$type": 1
+                  },
+                  "_type": {
+                    "$type": 168,
+                    "_type": {
+                      "$text": "Map",
+                      "$type": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "_receiver": {
+            "$type": 161,
+            "_elements": {
+              "$type": 252,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 162,
+                  "_name": [
+                    {
+                      "$text": "v",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": {
+                    "$type": 172,
+                    "_type": {
+                      "$text": "Value",
+                      "$type": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "_results": {
+            "$type": 162,
+            "_name": [],
+            "_type": {
+              "$text": "Map",
+              "$type": 1
+            }
+          }
+        },
+        {
+          "$type": 158,
+          "_name": {
+            "$text": "M1",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 161
+          },
+          "_receiver": {
+            "$type": 161,
+            "_elements": {
+              "$type": 252,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 162,
+                  "_name": [
+                    {
+                      "$text": "p",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": {
+                    "$type": 172,
+                    "_type": {
+                      "$text": "T1",
+                      "$type": 1
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file_statements",
+    "source": "\npackage main\n\nfunc (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file_statements item: (method_declaration receiver: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) results: (parameter_declaration type: (primitive_type)) body: (block)) (source_file_text) item: (method_declaration receiver: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (pointer_type type: (identifier))))) name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (variadic_parameter_declaration name: (identifier) type: (parenthesized_type type: (identifier))))) results: (parameter_declaration type: (identifier)) body: (block)) (source_file_text) item: (method_declaration receiver: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (pointer_type type: (identifier))))) name: (identifier) parameters: (parameter_list)) (source_file_text))",
     "expectedSourceOut": "func (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n",
@@ -5277,6 +5994,72 @@
     "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n"
   },
   {
+    "expectedOutput": "func (self Person) Equals(other Person) bool {}",
+    "grammar": "go",
+    "input": {
+      "$type": 158,
+      "_body": {
+        "$type": 186
+      },
+      "_name": {
+        "$text": "Equals",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 161,
+        "_elements": {
+          "$type": 252,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 162,
+              "_name": [
+                {
+                  "$text": "other",
+                  "$type": 1
+                }
+              ],
+              "_type": {
+                "$text": "Person",
+                "$type": 1
+              }
+            }
+          ]
+        }
+      },
+      "_receiver": {
+        "$type": 161,
+        "_elements": {
+          "$type": 252,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 162,
+              "_name": [
+                {
+                  "$text": "self",
+                  "$type": 1
+                }
+              ],
+              "_type": {
+                "$text": "Person",
+                "$type": 1
+              }
+            }
+          ]
+        }
+      },
+      "_results": {
+        "$type": 162,
+        "_name": [],
+        "_type": 15
+      }
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\npackage main\n\nfunc (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(method_declaration receiver: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) results: (parameter_declaration type: (primitive_type)) body: (block))",
     "expectedSourceOut": "func (self Person) Equals(other Person) bool {}",
@@ -5286,6 +6069,79 @@
     "sourceIn": "func (self Person) Equals(other Person) bool {}",
     "wrappedOffset": 48,
     "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (self Person) Equals(other Person) bool {}\nfunc (p *T1) M1()\n"
+  },
+  {
+    "expectedOutput": "func (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}",
+    "grammar": "go",
+    "input": {
+      "$type": 158,
+      "_body": {
+        "$type": 186
+      },
+      "_name": {
+        "$text": "ObjxMap",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 161,
+        "_elements": {
+          "$type": 252,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 163,
+              "_name": {
+                "$text": "optionalDefault",
+                "$type": 1
+              },
+              "_type": {
+                "$type": 168,
+                "_type": {
+                  "$text": "Map",
+                  "$type": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "_receiver": {
+        "$type": 161,
+        "_elements": {
+          "$type": 252,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 162,
+              "_name": [
+                {
+                  "$text": "v",
+                  "$type": 1
+                }
+              ],
+              "_type": {
+                "$type": 172,
+                "_type": {
+                  "$text": "Value",
+                  "$type": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "_results": {
+        "$type": 162,
+        "_name": [],
+        "_type": {
+          "$text": "Map",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\npackage main\n\nfunc (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n"
   },
   {
     "edits": [],
@@ -5951,6 +6807,16 @@
     "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (p *T1) M1()\nfunc (p *T1) M1()\n"
   },
   {
+    "expectedOutput": "{}",
+    "grammar": "go",
+    "input": {
+      "$type": 186
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\npackage main\n\nfunc (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(block)",
     "expectedSourceOut": "{}",
@@ -5960,6 +6826,16 @@
     "sourceIn": "{}",
     "wrappedOffset": 10,
     "wrappedText": "func f1() {}\n"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "go",
+    "input": {
+      "$type": 186
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\npackage main\n\nfunc (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n"
   },
   {
     "edits": [],
@@ -6528,7 +7404,7 @@
     "wrappedText": "type (\n\ta b\nc d\n)\n"
   },
   {
-    "expectedOutput": "\npackage main\n\nfunc main() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}\n",
+    "expectedOutput": "\npackage main\n\nfunc main() {\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}\n",
     "grammar": "go",
     "input": {
       "$errors": [],
@@ -6675,13 +7551,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file package: (package_clause name: (identifier) terminator: (line_break)) statements: (source_file_statements item: (function_declaration name: (identifier) parameters: (parameter_list) body: (block statements: (statement_list item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))) (source_file_text) item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (identifier))))) (source_file_text) item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))) (source_file_text)))) (source_file_text)))",
-    "expectedSourceOut": "\npackage main\n\nfunc main() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}\n",
+    "expectedSourceOut": "\npackage main\n\nfunc main() {\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\npackage main\n\nfunc main() {\n  a(b, c...)\n\n  a(\n    b,\n    c,\n  )\n\n  a(\n    b,\n    c...,\n  )\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npackage main\n\nfunc main() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}\n"
+    "wrappedText": "\npackage main\n\nfunc main() {\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}\n"
   },
   {
     "expectedOutput": "package main\n\n",
@@ -6710,7 +7586,7 @@
     "wrappedText": "package main\n\n"
   },
   {
-    "expectedOutput": "func main() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}\n",
+    "expectedOutput": "func main() {\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}\n",
     "grammar": "go",
     "input": {
       "$type": 260,
@@ -6845,16 +7721,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file_statements item: (function_declaration name: (identifier) parameters: (parameter_list) body: (block statements: (statement_list item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))) (source_file_text) item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (identifier))))) (source_file_text) item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))) (source_file_text)))) (source_file_text))",
-    "expectedSourceOut": "func main() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}\n",
+    "expectedSourceOut": "func main() {\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file_statements",
     "sourceIn": "func main() {\n  a(b, c...)\n\n  a(\n    b,\n    c,\n  )\n\n  a(\n    b,\n    c...,\n  )\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "func main() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}\n"
+    "wrappedText": "func main() {\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}\n"
   },
   {
-    "expectedOutput": "func main() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}",
+    "expectedOutput": "func main() {\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}",
     "grammar": "go",
     "input": {
       "$type": 157,
@@ -6983,13 +7859,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(function_declaration name: (identifier) parameters: (parameter_list) body: (block statements: (statement_list item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))) (source_file_text) item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (identifier))))) (source_file_text) item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))) (source_file_text))))",
-    "expectedSourceOut": "func main() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}",
+    "expectedSourceOut": "func main() {\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "function_declaration",
     "sourceIn": "func main() {\n  a(b, c...)\n\n  a(\n    b,\n    c,\n  )\n\n  a(\n    b,\n    c...,\n  )\n}",
     "wrappedOffset": 0,
-    "wrappedText": "func main() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}\n"
+    "wrappedText": "func main() {\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}\n"
   },
   {
     "expectedOutput": "()",
@@ -7013,7 +7889,7 @@
     "wrappedText": "func f1() {}\n"
   },
   {
-    "expectedOutput": "{\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}",
+    "expectedOutput": "{\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}",
     "grammar": "go",
     "input": {
       "$type": 186,
@@ -7132,16 +8008,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(block statements: (statement_list item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))) (source_file_text) item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (identifier))))) (source_file_text) item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))) (source_file_text)))",
-    "expectedSourceOut": "{\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}",
+    "expectedSourceOut": "{\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  a(b, c...)\n\n  a(\n    b,\n    c,\n  )\n\n  a(\n    b,\n    c...,\n  )\n}",
     "wrappedOffset": 10,
-    "wrappedText": "func f1() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}\n"
+    "wrappedText": "func f1() {\n  a(b, c...)\n\n  a(b, c,)\n\n  a(b, c...,)\n}\n"
   },
   {
-    "expectedOutput": "a(b, c ...)\n\na(b, c,)\n\na(b, c ...,)\n",
+    "expectedOutput": "a(b, c...)\n\na(b, c,)\n\na(b, c...,)\n",
     "grammar": "go",
     "input": {
       "$type": 187,
@@ -7257,16 +8133,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))) (source_file_text) item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (identifier))))) (source_file_text) item: (expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))) (source_file_text))",
-    "expectedSourceOut": "a(b, c ...)\n\na(b, c,)\n\na(b, c ...,)\n",
+    "expectedSourceOut": "a(b, c...)\n\na(b, c,)\n\na(b, c...,)\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a(b, c...)\n\n  a(\n    b,\n    c,\n  )\n\n  a(\n    b,\n    c...,\n  )\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a(b, c ...)\n\na(b, c,)\n\na(b, c ...,)\n }\n"
+    "wrappedText": "func f1() { a(b, c...)\n\na(b, c,)\n\na(b, c...,)\n }\n"
   },
   {
-    "expectedOutput": "a(b, c ...)",
+    "expectedOutput": "a(b, c...)",
     "grammar": "go",
     "input": {
       "$type": 191,
@@ -7305,13 +8181,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier))))))",
-    "expectedSourceOut": "a(b, c ...)",
+    "expectedSourceOut": "a(b, c...)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "a(b, c...)",
     "wrappedOffset": 0,
-    "wrappedText": "a(b, c ...)\nx := T { a: b }\n"
+    "wrappedText": "a(b, c...)\nx := T { a: b }\n"
   },
   {
     "expectedOutput": "a(b, c,)",
@@ -7359,7 +8235,7 @@
     "wrappedText": "a(b, c,)\nx := T { a: b }\n"
   },
   {
-    "expectedOutput": "a(b, c ...,)",
+    "expectedOutput": "a(b, c...,)",
     "grammar": "go",
     "input": {
       "$type": 191,
@@ -7398,16 +8274,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier))))))",
-    "expectedSourceOut": "a(b, c ...,)",
+    "expectedSourceOut": "a(b, c...,)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "a(\n    b,\n    c...,\n  )",
     "wrappedOffset": 0,
-    "wrappedText": "a(b, c ...,)\nx := T { a: b }\n"
+    "wrappedText": "a(b, c...,)\nx := T { a: b }\n"
   },
   {
-    "expectedOutput": "a(b, c ...)",
+    "expectedOutput": "a(b, c...)",
     "grammar": "go",
     "input": {
       "$type": 273,
@@ -7443,13 +8319,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))",
-    "expectedSourceOut": "a(b, c ...)",
+    "expectedSourceOut": "a(b, c...)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "call_expression_call",
     "sourceIn": "a(b, c...)",
     "wrappedOffset": 0,
-    "wrappedText": "a(b, c ...)\nx := T { a: b }\n"
+    "wrappedText": "a(b, c...)\nx := T { a: b }\n"
   },
   {
     "expectedOutput": "a(b, c,)",
@@ -7494,7 +8370,7 @@
     "wrappedText": "a(b, c,)\nx := T { a: b }\n"
   },
   {
-    "expectedOutput": "a(b, c ...,)",
+    "expectedOutput": "a(b, c...,)",
     "grammar": "go",
     "input": {
       "$type": 273,
@@ -7530,16 +8406,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))",
-    "expectedSourceOut": "a(b, c ...,)",
+    "expectedSourceOut": "a(b, c...,)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "call_expression_call",
     "sourceIn": "a(\n    b,\n    c...,\n  )",
     "wrappedOffset": 0,
-    "wrappedText": "a(b, c ...,)\nx := T { a: b }\n"
+    "wrappedText": "a(b, c...,)\nx := T { a: b }\n"
   },
   {
-    "expectedOutput": "(b, c ...)",
+    "expectedOutput": "(b, c...)",
     "grammar": "go",
     "input": {
       "$type": 224,
@@ -7568,13 +8444,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier))))",
-    "expectedSourceOut": "(b, c ...)",
+    "expectedSourceOut": "(b, c...)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "argument_list",
     "sourceIn": "(b, c...)",
     "wrappedOffset": 1,
-    "wrappedText": "a(b, c ...)\nx := T { a: b }\n"
+    "wrappedText": "a(b, c...)\nx := T { a: b }\n"
   },
   {
     "expectedOutput": "(b, c,)",
@@ -7612,7 +8488,7 @@
     "wrappedText": "a(b, c,)\nx := T { a: b }\n"
   },
   {
-    "expectedOutput": "(b, c ...,)",
+    "expectedOutput": "(b, c...,)",
     "grammar": "go",
     "input": {
       "$type": 224,
@@ -7641,16 +8517,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier))))",
-    "expectedSourceOut": "(b, c ...,)",
+    "expectedSourceOut": "(b, c...,)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "argument_list",
     "sourceIn": "(\n    b,\n    c...,\n  )",
     "wrappedOffset": 1,
-    "wrappedText": "a(b, c ...,)\nx := T { a: b }\n"
+    "wrappedText": "a(b, c...,)\nx := T { a: b }\n"
   },
   {
-    "expectedOutput": "b, c ...",
+    "expectedOutput": "b, c...",
     "grammar": "go",
     "input": {
       "$type": 256,
@@ -7676,13 +8552,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))",
-    "expectedSourceOut": "b, c ...",
+    "expectedSourceOut": "b, c...",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "argument_list_elements",
     "sourceIn": "b, c...",
     "wrappedOffset": 2,
-    "wrappedText": "a(b, c ...)\nx := T { a: b }\n"
+    "wrappedText": "a(b, c...)\nx := T { a: b }\n"
   },
   {
     "expectedOutput": "b, c,",
@@ -7717,7 +8593,7 @@
     "wrappedText": "a(b, c,)\nx := T { a: b }\n"
   },
   {
-    "expectedOutput": "b, c ...,",
+    "expectedOutput": "b, c...,",
     "grammar": "go",
     "input": {
       "$type": 256,
@@ -7743,16 +8619,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))",
-    "expectedSourceOut": "b, c ...,",
+    "expectedSourceOut": "b, c...,",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "argument_list_elements",
     "sourceIn": "b,\n    c...,",
     "wrappedOffset": 2,
-    "wrappedText": "a(b, c ...,)\nx := T { a: b }\n"
+    "wrappedText": "a(b, c...,)\nx := T { a: b }\n"
   },
   {
-    "expectedOutput": "c ...",
+    "expectedOutput": "c...",
     "grammar": "go",
     "input": {
       "$type": 222,
@@ -7768,16 +8644,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(variadic_argument expression: (identifier))",
-    "expectedSourceOut": "c ...",
+    "expectedSourceOut": "c...",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "variadic_argument",
     "sourceIn": "c...",
     "wrappedOffset": 5,
-    "wrappedText": "a(b, c ...)\nx := T { a: b }\n"
+    "wrappedText": "a(b, c...)\nx := T { a: b }\n"
   },
   {
-    "expectedOutput": "c ...",
+    "expectedOutput": "c...",
     "grammar": "go",
     "input": {
       "$type": 222,
@@ -7793,13 +8669,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(variadic_argument expression: (identifier))",
-    "expectedSourceOut": "c ...",
+    "expectedSourceOut": "c...",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "variadic_argument",
     "sourceIn": "c...",
     "wrappedOffset": 5,
-    "wrappedText": "a(b, c ...)\nx := T { a: b }\n"
+    "wrappedText": "a(b, c...)\nx := T { a: b }\n"
   },
   {
     "expectedOutput": "\npackage main\n\nfunc main() {\n  a(b(c(d)))\n}\n",
@@ -30986,7 +31862,7 @@
     "wrappedText": "import()\nimport (\"fmt\")\nimport \"hello\"\n"
   },
   {
-    "expectedOutput": "\npackage main\n\nconst a1 = [...] int{1, 2, 3}\n",
+    "expectedOutput": "\npackage main\n\nconst a1 = [...]int{1, 2, 3}\n",
     "grammar": "go",
     "input": {
       "$errors": [],
@@ -31067,13 +31943,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file package: (package_clause name: (identifier) terminator: (line_break)) statements: (source_file_statements item: (const_declaration declarators: (const_spec_explicit name: (identifier) values: (expression_list expression: (composite_literal type: (implicit_length_array_type element: (primitive_type)) body: (literal_value elements: (literal_value_elements item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal)))))))) (source_file_text)))",
-    "expectedSourceOut": "\npackage main\n\nconst a1 = [...] int{1, 2, 3}\n",
+    "expectedSourceOut": "\npackage main\n\nconst a1 = [...]int{1, 2, 3}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\npackage main\n\nconst a1 = [...]int{1, 2, 3}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npackage main\n\nconst a1 = [...] int{1, 2, 3}\n"
+    "wrappedText": "\npackage main\n\nconst a1 = [...]int{1, 2, 3}\n"
   },
   {
     "expectedOutput": "package main\n\n",
@@ -31102,7 +31978,7 @@
     "wrappedText": "package main\n\n"
   },
   {
-    "expectedOutput": "const a1 = [...] int{1, 2, 3}\n",
+    "expectedOutput": "const a1 = [...]int{1, 2, 3}\n",
     "grammar": "go",
     "input": {
       "$type": 260,
@@ -31171,16 +32047,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file_statements item: (const_declaration declarators: (const_spec_explicit name: (identifier) values: (expression_list expression: (composite_literal type: (implicit_length_array_type element: (primitive_type)) body: (literal_value elements: (literal_value_elements item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal)))))))) (source_file_text))",
-    "expectedSourceOut": "const a1 = [...] int{1, 2, 3}\n",
+    "expectedSourceOut": "const a1 = [...]int{1, 2, 3}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file_statements",
     "sourceIn": "const a1 = [...]int{1, 2, 3}\n",
     "wrappedOffset": 0,
-    "wrappedText": "const a1 = [...] int{1, 2, 3}\n"
+    "wrappedText": "const a1 = [...]int{1, 2, 3}\n"
   },
   {
-    "expectedOutput": "const a1 = [...] int{1, 2, 3}",
+    "expectedOutput": "const a1 = [...]int{1, 2, 3}",
     "grammar": "go",
     "input": {
       "$type": 152,
@@ -31243,16 +32119,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(const_declaration declarators: (const_spec_explicit name: (identifier) values: (expression_list expression: (composite_literal type: (implicit_length_array_type element: (primitive_type)) body: (literal_value elements: (literal_value_elements item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal))))))))",
-    "expectedSourceOut": "const a1 = [...] int{1, 2, 3}",
+    "expectedSourceOut": "const a1 = [...]int{1, 2, 3}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "const_declaration",
     "sourceIn": "const a1 = [...]int{1, 2, 3}",
     "wrappedOffset": 0,
-    "wrappedText": "const a1 = [...] int{1, 2, 3}\n"
+    "wrappedText": "const a1 = [...]int{1, 2, 3}\n"
   },
   {
-    "expectedOutput": "a1 = [...] int{1, 2, 3}",
+    "expectedOutput": "a1 = [...]int{1, 2, 3}",
     "grammar": "go",
     "input": {
       "$type": 278,
@@ -31312,16 +32188,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(const_spec_explicit name: (identifier) values: (expression_list expression: (composite_literal type: (implicit_length_array_type element: (primitive_type)) body: (literal_value elements: (literal_value_elements item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal)))))))",
-    "expectedSourceOut": "a1 = [...] int{1, 2, 3}",
+    "expectedSourceOut": "a1 = [...]int{1, 2, 3}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "const_spec_explicit",
     "sourceIn": "a1 = [...]int{1, 2, 3}",
     "wrappedOffset": 6,
-    "wrappedText": "const a1 = [...] int{1, 2, 3}\n"
+    "wrappedText": "const a1 = [...]int{1, 2, 3}\n"
   },
   {
-    "expectedOutput": "[...] int{1, 2, 3}",
+    "expectedOutput": "[...]int{1, 2, 3}",
     "grammar": "go",
     "input": {
       "$type": 167,
@@ -31372,16 +32248,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_list expression: (composite_literal type: (implicit_length_array_type element: (primitive_type)) body: (literal_value elements: (literal_value_elements item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal))))))",
-    "expectedSourceOut": "[...] int{1, 2, 3}",
+    "expectedSourceOut": "[...]int{1, 2, 3}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "expression_list",
     "sourceIn": "[...]int{1, 2, 3}",
     "wrappedOffset": 12,
-    "wrappedText": "foo(5)\na := [...] int{1, 2, 3}\n"
+    "wrappedText": "foo(5)\na := [...]int{1, 2, 3}\n"
   },
   {
-    "expectedOutput": "[...] int{1, 2, 3}",
+    "expectedOutput": "[...]int{1, 2, 3}",
     "grammar": "go",
     "input": {
       "$type": 231,
@@ -31427,16 +32303,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(composite_literal type: (implicit_length_array_type element: (primitive_type)) body: (literal_value elements: (literal_value_elements item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal)) item: (literal_element (int_literal_decimal)))))",
-    "expectedSourceOut": "[...] int{1, 2, 3}",
+    "expectedSourceOut": "[...]int{1, 2, 3}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "composite_literal",
     "sourceIn": "[...]int{1, 2, 3}",
     "wrappedOffset": 12,
-    "wrappedText": "foo(5)\na := [...] int{1, 2, 3}\n"
+    "wrappedText": "foo(5)\na := [...]int{1, 2, 3}\n"
   },
   {
-    "expectedOutput": "[...] int",
+    "expectedOutput": "[...]int",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -31449,13 +32325,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(implicit_length_array_type element: (primitive_type))",
-    "expectedSourceOut": "[...] int",
+    "expectedSourceOut": "[...]int",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "implicit_length_array_type",
     "sourceIn": "[...]int",
     "wrappedOffset": 12,
-    "wrappedText": "foo(5)\na := [...] int{1, 2, 3}\n"
+    "wrappedText": "foo(5)\na := [...]int{1, 2, 3}\n"
   },
   {
     "expectedOutput": "{1, 2, 3}",

@@ -27,7 +27,7 @@ describe.each(engines)("one item's tagged config where a slot holds a list ($nod
 
 	it('is refused when the list does not hold its kind', () => {
 		// @ts-expect-error a return holds no statement
-		expect(() => build.returnStatement({ $type: kinds.IncStatement, expression: 'a' })).toThrow(/is not a kind id of/);
+		expect(() => build.returnStatement({ $type: kinds.IncStatement, expression: 'a' })).toThrow('ExpressionList.expressions: takes _expression, not inc_statement');
 	});
 });
 

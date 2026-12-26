@@ -12,6 +12,7 @@ import type {
 	TwoOrMoreArgs,
 	ConfigOf,
 	NonEmptyArray,
+	NumberBeside,
 	NumericConfig,
 	NumericLiteral,
 	RefuseUndeclared,
@@ -4251,8 +4252,7 @@ function buildGlobalAttribute$with(node: Held, setter: string, args: readonly un
 									optional: false,
 									make: (...items: never[]) =>
 										(buildAttributes as unknown as (...items: never[]) => never)(...placeEach(items, place62)),
-									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } },
-									forms: []
+									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } }
 								},
 								(value: Admit<NonNullable<T.GlobalAttribute.Config>['attributes']>) =>
 									buildGlobalAttribute({ ...config, attributes: value })
@@ -4352,7 +4352,6 @@ function buildAttribute$with(node: Held, setter: string, args: readonly unknown[
 							empty: () => buildAttributeArgumentList(),
 							make: (...items: never[]) =>
 								(buildAttributeArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place3)),
-							forms: [],
 							alone: [TSKindId.AttributeArgumentList]
 						},
 						(value?: Admit<T.AttributeArgumentList>) =>
@@ -4596,8 +4595,7 @@ function buildAttributeList$with(node: Held, setter: string, args: readonly unkn
 									optional: false,
 									make: (...items: never[]) =>
 										(buildAttributes as unknown as (...items: never[]) => never)(...placeEach(items, place62)),
-									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } },
-									forms: []
+									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } }
 								},
 								(value: Admit<NonNullable<T.AttributeList.Config>['attributes']>) =>
 									buildAttributeList({ ...config, attributes: value })
@@ -4759,8 +4757,7 @@ function buildNamespaceDeclaration$with(node: Held, setter: string, args: readon
 									kind: TSKindId.DeclarationList as const,
 									items: 'declarations',
 									optional: false,
-									make: buildDeclarationList,
-									forms: []
+									make: buildDeclarationList
 								},
 								(value: Admit<NonNullable<T.NamespaceDeclaration.Config>['body']>) =>
 									buildNamespaceDeclaration({ ...config, body: value }, options)
@@ -5378,8 +5375,7 @@ function buildEnumMemberDeclarationList$with(node: Held, setter: string, args: r
 									make: (...items: never[]) =>
 										(buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(
 											...placeEach(items, place63)
-										),
-									forms: []
+										)
 								},
 								(value?: Admit<NonNullable<T.EnumMemberDeclarationListElements>>) =>
 									_buildEnumMemberDeclarationList(value)
@@ -5650,8 +5646,7 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 									items: 'typeParameters',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10)),
-									forms: []
+										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10))
 								},
 								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['typeParameters']>) =>
 									buildInterfaceDeclaration({ ...config, typeParameters: value })
@@ -5692,8 +5687,7 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 									kind: TSKindId.BaseList as const,
 									items: 'types',
 									optional: true,
-									make: buildBaseList,
-									forms: []
+									make: buildBaseList
 								},
 								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['baseList']>) =>
 									buildInterfaceDeclaration({ ...config, baseList: value })
@@ -5950,8 +5944,7 @@ function buildDelegateDeclaration$with(node: Held, setter: string, args: readonl
 									items: 'typeParameters',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10)),
-									forms: []
+										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10))
 								},
 								(value?: Admit<NonNullable<T.DelegateDeclaration.Config>['typeParameters']>) =>
 									buildDelegateDeclaration({ ...config, typeParameters: value })
@@ -5993,8 +5986,7 @@ function buildDelegateDeclaration$with(node: Held, setter: string, args: readonl
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
-									forms: []
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
 								},
 								(value: Admit<NonNullable<T.DelegateDeclaration.Config>['parameters']>) =>
 									buildDelegateDeclaration({ ...config, parameters: value })
@@ -6378,8 +6370,7 @@ function buildPrimaryConstructorBaseType$with(node: Held, setter: string, args: 
 									items: 'arguments',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
-									forms: []
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19))
 								},
 								(value: Admit<NonNullable<T.PrimaryConstructorBaseType.Config>['argumentList']>) =>
 									buildPrimaryConstructorBaseType({ ...config, argumentList: value })
@@ -6892,8 +6883,7 @@ function buildOperatorDeclaration$with(node: Held, setter: string, args: readonl
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
-									forms: []
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
 								},
 								(value: Admit<NonNullable<T.OperatorDeclaration.Config>['parameters']>) =>
 									buildOperatorDeclaration({ ...config, parameters: value })
@@ -7155,8 +7145,7 @@ function buildConversionOperatorDeclaration$with(node: Held, setter: string, arg
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
-									forms: []
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
 								},
 								(value: Admit<NonNullable<T.ConversionOperatorDeclaration.Config>['parameters']>) =>
 									buildConversionOperatorDeclaration({ ...config, parameters: value })
@@ -7525,8 +7514,7 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
-									forms: []
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
 								},
 								(value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
 									buildConstructorDeclaration({ ...config, parameters: value })
@@ -7716,8 +7704,7 @@ function buildDestructorDeclaration$with(node: Held, setter: string, args: reado
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
-									forms: []
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
 								},
 								(value: Admit<NonNullable<T.DestructorDeclaration.Config>['parameters']>) =>
 									buildDestructorDeclaration({ ...config, parameters: value })
@@ -7970,8 +7957,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 									items: 'typeParameters',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10)),
-									forms: []
+										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10))
 								},
 								(value?: Admit<NonNullable<T.MethodDeclaration.Config>['typeParameters']>) =>
 									buildMethodDeclaration({ ...config, typeParameters: value })
@@ -8013,8 +7999,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
-									forms: []
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
 								},
 								(value: Admit<NonNullable<T.MethodDeclaration.Config>['parameters']>) =>
 									buildMethodDeclaration({ ...config, parameters: value })
@@ -8267,7 +8252,6 @@ function buildEventDeclaration$with(node: Held, setter: string, args: readonly u
 							optional: true,
 							empty: () => buildAccessorList(),
 							make: buildAccessorList,
-							forms: [],
 							alone: [TSKindId.AccessorList]
 						},
 						(value?: Admit<T.AccessorList>) => buildEventDeclaration({ ...config, accessors: place14(value) })
@@ -8765,8 +8749,7 @@ function buildIndexerDeclaration$with(node: Held, setter: string, args: readonly
 									make: (...items: never[]) =>
 										(buildBracketedParameterList as unknown as (...items: never[]) => never)(
 											...placeEach(items, place17)
-										),
-									forms: []
+										)
 								},
 								(value: Admit<NonNullable<T.IndexerDeclaration.Config>['parameters']>) =>
 									buildIndexerDeclaration({ ...config, parameters: value })
@@ -8798,7 +8781,6 @@ function buildIndexerDeclaration$with(node: Held, setter: string, args: readonly
 							optional: true,
 							empty: () => buildAccessorList(),
 							make: buildAccessorList,
-							forms: [],
 							alone: [TSKindId.AccessorList]
 						},
 						(value: Admit<T.AccessorList>) =>
@@ -9559,8 +9541,7 @@ function buildConstructorInitializer$with(node: Held, setter: string, args: read
 									items: 'arguments',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
-									forms: []
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19))
 								},
 								(value: Admit<NonNullable<T.ConstructorInitializer.Config>['argumentList']>) =>
 									buildConstructorInitializer({ ...config, argumentList: value })
@@ -10159,7 +10140,6 @@ function buildVariableDeclarator$with(node: Held, setter: string, args: readonly
 											...placeEach(items, place19)
 										),
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
-									forms: [],
 									inner: TSKindId.Arguments
 								},
 								(value?: Admit<NonNullable<T.VariableDeclarator.Config>['bracketedArgumentList']>) =>
@@ -10429,8 +10409,7 @@ function buildBracketedArgumentList$with(node: Held, setter: string, args: reado
 									optional: false,
 									make: (...items: never[]) =>
 										(buildArguments as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
-									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
-									forms: []
+									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
 								},
 								(value: Admit<NonNullable<T.Arguments>>) => _buildBracketedArgumentList(value)
 							)
@@ -10740,8 +10719,7 @@ function buildArrayType$with(node: Held, setter: string, args: readonly unknown[
 									kind: TSKindId.ArrayRankSpecifier as const,
 									items: 'expressions',
 									optional: false,
-									make: buildArrayRankSpecifier,
-									forms: []
+									make: buildArrayRankSpecifier
 								},
 								(value: Admit<NonNullable<T.ArrayType.Config>['rank']>) => buildArrayType({ ...config, rank: value })
 							)
@@ -11263,7 +11241,6 @@ function buildCallingConvention$with(node: Held, setter: string, args: readonly 
 							items: 'elements',
 							optional: false,
 							make: buildCallingConventionArm,
-							forms: [],
 							units: [TSKindId.ManagedKeyword],
 							alone: [TSKindId.CallingConventionArm]
 						},
@@ -11658,8 +11635,7 @@ function buildCheckedStatement$with(node: Held, setter: string, args: readonly u
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
-									forms: []
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.CheckedStatement.Config>['block']>) =>
 									buildCheckedStatement({ ...config, block: value })
@@ -12017,8 +11993,7 @@ function buildForStatement$with(node: Held, setter: string, args: readonly unkno
 									kind: TSKindId.ForStatementConditionsInitializer as const,
 									items: 'contents',
 									optional: true,
-									make: buildForStatementConditionsInitializer,
-									forms: []
+									make: buildForStatementConditionsInitializer
 								},
 								(value?: Admit<NonNullable<T.ForStatement.Config>['initializer']>) =>
 									buildForStatement({ ...config, initializer: value })
@@ -12522,8 +12497,7 @@ function buildTryStatement$with(node: Held, setter: string, args: readonly unkno
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
-									forms: []
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.TryStatement.Config>['body']>) =>
 									buildTryStatement({ ...config, body: value })
@@ -12678,8 +12652,7 @@ function buildCatchClause$with(node: Held, setter: string, args: readonly unknow
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
-									forms: []
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.CatchClause.Config>['body']>) =>
 									buildCatchClause({ ...config, body: value })
@@ -12921,8 +12894,7 @@ function buildFinallyClause$with(node: Held, setter: string, args: readonly unkn
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
-									forms: []
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.Block>>) => _buildFinallyClause(value)
 							)
@@ -13046,8 +13018,7 @@ function buildUnsafeStatement$with(node: Held, setter: string, args: readonly un
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
-									forms: []
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.Block>>) => _buildUnsafeStatement(value)
 							)
@@ -13854,8 +13825,7 @@ function buildLocalFunctionStatement$with(node: Held, setter: string, args: read
 									items: 'typeParameters',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10)),
-									forms: []
+										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10))
 								},
 								(value?: Admit<NonNullable<T.LocalFunctionStatement.Config>['typeParameters']>) =>
 									buildLocalFunctionStatement({ ...config, typeParameters: value })
@@ -13897,8 +13867,7 @@ function buildLocalFunctionStatement$with(node: Held, setter: string, args: read
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
-									forms: []
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
 								},
 								(value: Admit<NonNullable<T.LocalFunctionStatement.Config>['parameters']>) =>
 									buildLocalFunctionStatement({ ...config, parameters: value })
@@ -14383,7 +14352,6 @@ function buildListPattern$with(node: Held, setter: string, args: readonly unknow
 							optional: true,
 							make: (...items: never[]) =>
 								(buildListPatternElements as unknown as (...items: never[]) => never)(...placeEach(items, place64)),
-							forms: [],
 							alone: [TSKindId.ListPatternElements]
 						},
 						(value?: Admit<T.ListPatternElements>) => buildListPattern({ ...config, elements: place34(value) })
@@ -14548,7 +14516,6 @@ function buildRecursivePattern$with(node: Held, setter: string, args: readonly u
 							empty: () => buildPositionalPatternClause(),
 							make: (...items: never[]) =>
 								(buildPositionalPatternClause as unknown as (...items: never[]) => never)(...placeEach(items, place38)),
-							forms: [],
 							alone: [TSKindId.PositionalPatternClause]
 						},
 						(value?: Admit<T.PositionalPatternClause>) => (
@@ -14576,7 +14543,6 @@ function buildRecursivePattern$with(node: Held, setter: string, args: readonly u
 								make: buildSubpattern,
 								wrapper: { kind: TSKindId.Subpattern, content: 'pattern', place: placePattern }
 							},
-							forms: [],
 							inner: TSKindId.Subpatterns,
 							alone: [TSKindId.Subpatterns]
 						},
@@ -14827,8 +14793,7 @@ function buildPropertyPatternClause$with(node: Held, setter: string, args: reado
 									element: {
 										make: buildSubpattern,
 										wrapper: { kind: TSKindId.Subpattern, content: 'pattern', place: placePattern }
-									},
-									forms: []
+									}
 								},
 								(value?: Admit<NonNullable<T.Subpatterns>>) => _buildPropertyPatternClause(value)
 							)
@@ -17156,8 +17121,7 @@ function buildInvocationExpression$with(node: Held, setter: string, args: readon
 									items: 'arguments',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
-									forms: []
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19))
 								},
 								(value: Admit<NonNullable<T.InvocationExpression.Config>['arguments']>) =>
 									buildInvocationExpression({ ...config, arguments: value })
@@ -17279,8 +17243,7 @@ function buildSwitchExpression$with(node: Held, setter: string, args: readonly u
 									kind: TSKindId.SwitchExpressionArms as const,
 									items: 'items',
 									optional: true,
-									make: buildSwitchExpressionArms,
-									forms: []
+									make: buildSwitchExpressionArms
 								},
 								(value?: Admit<NonNullable<T.SwitchExpression.Config>['switchExpressionArms']>) =>
 									buildSwitchExpression({ ...config, switchExpressionArms: value })
@@ -17655,7 +17618,6 @@ function buildElementAccessExpression$with(node: Held, setter: string, args: rea
 											...placeEach(items, place19)
 										),
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
-									forms: [],
 									inner: TSKindId.Arguments
 								},
 								(value: Admit<NonNullable<T.ElementAccessExpression.Config>['subscript']>) =>
@@ -18493,7 +18455,6 @@ function buildObjectCreationExpression$with(node: Held, setter: string, args: re
 							empty: () => buildArgumentList(),
 							make: (...items: never[]) =>
 								(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
-							forms: [],
 							alone: [TSKindId.ArgumentList]
 						},
 						(value?: Admit<T.ArgumentList>) => buildObjectCreationExpression({ ...config, arguments: place9(value) })
@@ -18514,7 +18475,6 @@ function buildObjectCreationExpression$with(node: Held, setter: string, args: re
 							optional: true,
 							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression,
-							forms: [],
 							inner: TSKindId.Expressions,
 							alone: [TSKindId.Expressions]
 						},
@@ -18875,7 +18835,6 @@ function buildArrayCreationExpression$with(node: Held, setter: string, args: rea
 							optional: true,
 							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression,
-							forms: [],
 							inner: TSKindId.Expressions,
 							alone: [TSKindId.Expressions]
 						},
@@ -18996,7 +18955,6 @@ function buildAnonymousMethodExpression$with(node: Held, setter: string, args: r
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
 								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
-							forms: [],
 							alone: [TSKindId.ParameterList]
 						},
 						(value?: Admit<T.ParameterList>) => buildAnonymousMethodExpression({ ...config, parameters: place8(value) })
@@ -19027,8 +18985,7 @@ function buildAnonymousMethodExpression$with(node: Held, setter: string, args: r
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement)),
-									forms: []
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.AnonymousMethodExpression.Config>['block']>) =>
 									buildAnonymousMethodExpression({ ...config, block: value })
@@ -19231,8 +19188,7 @@ function buildAnonymousObjectCreationExpression$with(node: Held, setter: string,
 									items: 'items',
 									optional: true,
 									make: buildAnonymousObjectMemberDeclarators,
-									element: { keys: ['name', 'value'], make: buildAnonymousObjectMemberDeclaratorArm },
-									forms: []
+									element: { keys: ['name', 'value'], make: buildAnonymousObjectMemberDeclaratorArm }
 								},
 								(value?: Admit<NonNullable<T.AnonymousObjectMemberDeclarators>>) =>
 									_buildAnonymousObjectCreationExpression(value)
@@ -19368,7 +19324,6 @@ function buildImplicitArrayCreationExpression$with(node: Held, setter: string, a
 									nests: true,
 									optional: false,
 									make: buildInitializerExpression,
-									forms: [],
 									inner: TSKindId.Expressions
 								},
 								(value: Admit<NonNullable<T.ImplicitArrayCreationExpression.Config>['initializerExpression']>) =>
@@ -19507,8 +19462,7 @@ function buildImplicitObjectCreationExpression$with(node: Held, setter: string, 
 									items: 'arguments',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
-									forms: []
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19))
 								},
 								(value: Admit<NonNullable<T.ImplicitObjectCreationExpression.Config>['argumentList']>) =>
 									buildImplicitObjectCreationExpression({ ...config, argumentList: value })
@@ -19541,7 +19495,6 @@ function buildImplicitObjectCreationExpression$with(node: Held, setter: string, 
 							optional: true,
 							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression,
-							forms: [],
 							inner: TSKindId.Expressions,
 							alone: [TSKindId.Expressions]
 						},
@@ -19695,7 +19648,6 @@ function buildImplicitStackallocExpression$with(node: Held, setter: string, args
 									nests: true,
 									optional: false,
 									make: buildInitializerExpression,
-									forms: [],
 									inner: TSKindId.Expressions
 								},
 								(value: Admit<NonNullable<T.InitializerExpression>>) => _buildImplicitStackallocExpression(value)
@@ -20184,8 +20136,7 @@ function buildInitializerExpression$with(node: Held, setter: string, args: reado
 									kind: TSKindId.Expressions as const,
 									items: 'items',
 									optional: true,
-									make: buildExpressions,
-									forms: []
+									make: buildExpressions
 								},
 								(value?: Admit<NonNullable<T.Expressions>>) => _buildInitializerExpression(value)
 							)
@@ -20410,8 +20361,7 @@ function buildWithExpression$with(node: Held, setter: string, args: readonly unk
 									kind: TSKindId.WithInitializers as const,
 									items: 'items',
 									optional: true,
-									make: buildWithInitializers,
-									forms: []
+									make: buildWithInitializers
 								},
 								(value?: Admit<NonNullable<T.WithExpression.Config>['withInitializers']>) =>
 									buildWithExpression({ ...config, withInitializers: value })
@@ -20885,7 +20835,6 @@ function buildStackallocExpression$with(node: Held, setter: string, args: readon
 							optional: true,
 							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression,
-							forms: [],
 							inner: TSKindId.Expressions,
 							alone: [TSKindId.Expressions]
 						},
@@ -24138,11 +24087,11 @@ export function objectShebangDirective$with$content(this: WithMembers, ...args: 
 	return callSetter(this, 'content', args);
 }
 
-export function buildIntegerLiteralArm1<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntegerLiteralArm1<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntegerLiteralArm1.Bound['$type']>;
 export function buildIntegerLiteralArm1(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.IntegerLiteralArm1.Bound['$type']> {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`integer_literal_arm1: text must be a string: ${describeValue(text)}`);
@@ -24178,11 +24127,11 @@ export function objectIntegerLiteralArm1$view(literal: Held, holder: Held): T.In
 	return node as unknown as T.IntegerLiteralArm1.Bound;
 }
 
-export function buildIntegerLiteralArm2<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntegerLiteralArm2<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntegerLiteralArm2.Bound['$type']>;
 export function buildIntegerLiteralArm2(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.IntegerLiteralArm2.Bound['$type']> {
 	text = numberText(16, '0x', text);
 	if (typeof text !== 'string') throw new Error(`integer_literal_arm2: text must be a string: ${describeValue(text)}`);
@@ -24218,11 +24167,11 @@ export function objectIntegerLiteralArm2$view(literal: Held, holder: Held): T.In
 	return node as unknown as T.IntegerLiteralArm2.Bound;
 }
 
-export function buildIntegerLiteralArm3<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntegerLiteralArm3<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntegerLiteralArm3.Bound['$type']>;
 export function buildIntegerLiteralArm3(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.IntegerLiteralArm3.Bound['$type']> {
 	text = numberText(2, '0b', text);
 	if (typeof text !== 'string') throw new Error(`integer_literal_arm3: text must be a string: ${describeValue(text)}`);
@@ -24261,7 +24210,11 @@ export function objectIntegerLiteralArm3$view(literal: Held, holder: Held): T.In
 export function buildRealLiteralArm1<
 	const C extends WidenSlots<
 		T.RealLiteralArm1.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>,
 	IntegerSlot extends T.RealLiteralArm1.Config['integer'],
 	FractionSlot extends T.RealLiteralArm1.Config['fraction'],
@@ -24276,13 +24229,21 @@ export function buildRealLiteralArm1<
 			C,
 			WidenSlots<
 				T.RealLiteralArm1.Config,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
 			>
 		> &
 		RefusingConfig<
 			WidenSlots<
 				T.RealLiteralArm1.Config,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
 			>,
 			{
 				integer: IntegerSlot;
@@ -24297,7 +24258,11 @@ export function buildRealLiteralArm1<
 export function buildRealLiteralArm1(
 	config: WidenSlots<
 		T.RealLiteralArm1.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>
 ): T.RealLiteralArm1.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm1, [config]);
@@ -24388,11 +24353,11 @@ function buildRealLiteralArm1$with(node: Held, setter: string, args: readonly un
 	const config = node[INPUT] as T.RealLiteralArm1.Config;
 	switch (setter) {
 		case 'integer':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm1({ ...config, integer: value }))
 			);
 		case 'fraction':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm1({ ...config, fraction: value }))
 			);
 		case 'marker':
@@ -24408,7 +24373,7 @@ function buildRealLiteralArm1$with(node: Held, setter: string, args: readonly un
 				rebuilt(node, handle, () => buildRealLiteralArm1({ ...config, exponentSign: value }))
 			);
 		case 'exponent':
-			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () =>
 					value === undefined
 						? buildRealLiteralArm1({ ...config, marker: undefined, exponentSign: undefined, exponent: undefined })
@@ -24460,7 +24425,10 @@ export function objectRealLiteralArm1$with$content(this: WithMembers, ...args: u
 }
 
 export function buildRealLiteralArm2<
-	const C extends WidenSlots<T.RealLiteralArm2.Config, { fraction: number | bigint; exponent: number | bigint }>,
+	const C extends WidenSlots<
+		T.RealLiteralArm2.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
 	FractionSlot extends T.RealLiteralArm2.Config['fraction'],
 	MarkerSlot extends T.RealLiteralArm2.Config['marker'],
 	ExponentSignSlot extends T.RealLiteralArm2.Config['exponentSign'],
@@ -24471,10 +24439,16 @@ export function buildRealLiteralArm2<
 		NumericConfig<C, { fraction: true; exponent: true }> &
 		RefuseUndeclared<
 			C,
-			WidenSlots<T.RealLiteralArm2.Config, { fraction: number | bigint; exponent: number | bigint }>
+			WidenSlots<
+				T.RealLiteralArm2.Config,
+				{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>
 		> &
 		RefusingConfig<
-			WidenSlots<T.RealLiteralArm2.Config, { fraction: number | bigint; exponent: number | bigint }>,
+			WidenSlots<
+				T.RealLiteralArm2.Config,
+				{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>,
 			{
 				fraction: FractionSlot;
 				marker: MarkerSlot;
@@ -24485,7 +24459,10 @@ export function buildRealLiteralArm2<
 		>
 ): T.RealLiteralArm2.Bound;
 export function buildRealLiteralArm2(
-	config: WidenSlots<T.RealLiteralArm2.Config, { fraction: number | bigint; exponent: number | bigint }>
+	config: WidenSlots<
+		T.RealLiteralArm2.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
 ): T.RealLiteralArm2.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm2, [config]);
 	const _fraction = numberText(10, '', config.fraction);
@@ -24566,7 +24543,7 @@ function buildRealLiteralArm2$with(node: Held, setter: string, args: readonly un
 	const config = node[INPUT] as T.RealLiteralArm2.Config;
 	switch (setter) {
 		case 'fraction':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm2({ ...config, fraction: value }))
 			);
 		case 'marker':
@@ -24582,7 +24559,7 @@ function buildRealLiteralArm2$with(node: Held, setter: string, args: readonly un
 				rebuilt(node, handle, () => buildRealLiteralArm2({ ...config, exponentSign: value }))
 			);
 		case 'exponent':
-			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () =>
 					value === undefined
 						? buildRealLiteralArm2({ ...config, marker: undefined, exponentSign: undefined, exponent: undefined })
@@ -24628,7 +24605,10 @@ export function objectRealLiteralArm2$with$content(this: WithMembers, ...args: u
 }
 
 export function buildRealLiteralArm3<
-	const C extends WidenSlots<T.RealLiteralArm3.Config, { integer: number | bigint; exponent: number | bigint }>,
+	const C extends WidenSlots<
+		T.RealLiteralArm3.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
 	IntegerSlot extends T.RealLiteralArm3.Config['integer'],
 	MarkerSlot extends T.RealLiteralArm3.Config['marker'],
 	ExponentSignSlot extends T.RealLiteralArm3.Config['exponentSign'],
@@ -24637,9 +24617,18 @@ export function buildRealLiteralArm3<
 >(
 	config: C &
 		NumericConfig<C, { integer: true; exponent: true }> &
-		RefuseUndeclared<C, WidenSlots<T.RealLiteralArm3.Config, { integer: number | bigint; exponent: number | bigint }>> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<
+				T.RealLiteralArm3.Config,
+				{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>
+		> &
 		RefusingConfig<
-			WidenSlots<T.RealLiteralArm3.Config, { integer: number | bigint; exponent: number | bigint }>,
+			WidenSlots<
+				T.RealLiteralArm3.Config,
+				{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>,
 			{
 				integer: IntegerSlot;
 				marker: MarkerSlot;
@@ -24650,7 +24639,10 @@ export function buildRealLiteralArm3<
 		>
 ): T.RealLiteralArm3.Bound;
 export function buildRealLiteralArm3(
-	config: WidenSlots<T.RealLiteralArm3.Config, { integer: number | bigint; exponent: number | bigint }>
+	config: WidenSlots<
+		T.RealLiteralArm3.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
 ): T.RealLiteralArm3.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm3, [config]);
 	const _integer = numberText(10, '', config.integer);
@@ -24730,7 +24722,7 @@ function buildRealLiteralArm3$with(node: Held, setter: string, args: readonly un
 	const config = node[INPUT] as T.RealLiteralArm3.Config;
 	switch (setter) {
 		case 'integer':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm3({ ...config, integer: value }))
 			);
 		case 'marker':
@@ -24742,7 +24734,7 @@ function buildRealLiteralArm3$with(node: Held, setter: string, args: readonly un
 				rebuilt(node, handle, () => buildRealLiteralArm3({ ...config, exponentSign: value }))
 			);
 		case 'exponent':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm3({ ...config, exponent: value }))
 			);
 		case 'content':
@@ -24784,20 +24776,20 @@ export function objectRealLiteralArm3$with$content(this: WithMembers, ...args: u
 }
 
 export function buildRealLiteralArm4<
-	const C extends WidenSlots<T.RealLiteralArm4.Config, { integer: number | bigint }>,
+	const C extends WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>,
 	IntegerSlot extends T.RealLiteralArm4.Config['integer'],
 	ContentSlot extends T.RealLiteralArm4.Config['content']
 >(
 	config: C &
 		NumericConfig<C, { integer: true }> &
-		RefuseUndeclared<C, WidenSlots<T.RealLiteralArm4.Config, { integer: number | bigint }>> &
+		RefuseUndeclared<C, WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
-			WidenSlots<T.RealLiteralArm4.Config, { integer: number | bigint }>,
+			WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>,
 			{ integer: IntegerSlot; content: ContentSlot }
 		>
 ): T.RealLiteralArm4.Bound;
 export function buildRealLiteralArm4(
-	config: WidenSlots<T.RealLiteralArm4.Config, { integer: number | bigint }>
+	config: WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>
 ): T.RealLiteralArm4.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm4, [config]);
 	const _integer = numberText(10, '', config.integer);
@@ -24846,7 +24838,7 @@ function buildRealLiteralArm4$with(node: Held, setter: string, args: readonly un
 	const config = node[INPUT] as T.RealLiteralArm4.Config;
 	switch (setter) {
 		case 'integer':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm4({ ...config, integer: value }))
 			);
 		case 'content':
@@ -27171,8 +27163,7 @@ function buildPropertyDeclarationArm$with(node: Held, setter: string, args: read
 									kind: TSKindId.AccessorList as const,
 									items: 'accessorDeclarations',
 									optional: false,
-									make: buildAccessorList,
-									forms: []
+									make: buildAccessorList
 								},
 								(value: Admit<NonNullable<T.PropertyDeclarationArm.Config>['accessors']>) =>
 									buildPropertyDeclarationArm({ ...config, accessors: value })
@@ -27836,8 +27827,7 @@ function buildSwitchStatementParenthesized$with(node: Held, setter: string, args
 									kind: TSKindId.SwitchBody as const,
 									items: 'switchSections',
 									optional: false,
-									make: buildSwitchBody,
-									forms: []
+									make: buildSwitchBody
 								},
 								(value: Admit<NonNullable<T.SwitchStatementParenthesized.Config>['body']>) =>
 									buildSwitchStatementParenthesized({ ...config, body: value })
@@ -27956,8 +27946,7 @@ function buildSwitchStatementTuple$with(node: Held, setter: string, args: readon
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildTupleExpression as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
-									forms: []
+										(buildTupleExpression as unknown as (...items: never[]) => never)(...placeEach(items, place19))
 								},
 								(value: Admit<NonNullable<T.SwitchStatementTuple.Config>['value']>) =>
 									buildSwitchStatementTuple({ ...config, value: value })
@@ -27996,8 +27985,7 @@ function buildSwitchStatementTuple$with(node: Held, setter: string, args: readon
 									kind: TSKindId.SwitchBody as const,
 									items: 'switchSections',
 									optional: false,
-									make: buildSwitchBody,
-									forms: []
+									make: buildSwitchBody
 								},
 								(value: Admit<NonNullable<T.SwitchStatementTuple.Config>['body']>) =>
 									buildSwitchStatementTuple({ ...config, body: value })
@@ -28286,8 +28274,7 @@ function buildEnumDeclarationWithBody$with(node: Held, setter: string, args: rea
 									kind: TSKindId.BaseList as const,
 									items: 'types',
 									optional: true,
-									make: buildBaseList,
-									forms: []
+									make: buildBaseList
 								},
 								(value?: Admit<NonNullable<T.EnumDeclarationWithBody.Config>['baseList']>) =>
 									buildEnumDeclarationWithBody({ ...config, baseList: value }, options)
@@ -28330,7 +28317,6 @@ function buildEnumDeclarationWithBody$with(node: Held, setter: string, args: rea
 										(buildEnumMemberDeclarationList as unknown as (...items: never[]) => never)(
 											...placeEach(items, place63)
 										),
-									forms: [],
 									inner: TSKindId.EnumMemberDeclarationListElements
 								},
 								(value: Admit<NonNullable<T.EnumDeclarationWithBody.Config>['body']>) =>
@@ -28518,8 +28504,7 @@ function buildEnumDeclarationWithoutBody$with(node: Held, setter: string, args: 
 									kind: TSKindId.BaseList as const,
 									items: 'types',
 									optional: true,
-									make: buildBaseList,
-									forms: []
+									make: buildBaseList
 								},
 								(value?: Admit<NonNullable<T.EnumDeclarationWithoutBody.Config>['baseList']>) =>
 									buildEnumDeclarationWithoutBody({ ...config, baseList: value })
@@ -28678,8 +28663,7 @@ function buildDeclarationListBodyWithBody$with(node: Held, setter: string, args:
 									kind: TSKindId.DeclarationList as const,
 									items: 'declarations',
 									optional: false,
-									make: buildDeclarationList,
-									forms: []
+									make: buildDeclarationList
 								},
 								(value: Admit<NonNullable<T.DeclarationList>>) => _buildDeclarationListBodyWithBody(value, options)
 							)
@@ -29617,8 +29601,7 @@ function buildElementBindingExpression$with(node: Held, setter: string, args: re
 									optional: false,
 									make: (...items: never[]) =>
 										(buildArguments as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
-									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
-									forms: []
+									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
 								},
 								(value: Admit<NonNullable<T.Arguments>>) => _buildElementBindingExpression(value)
 							)

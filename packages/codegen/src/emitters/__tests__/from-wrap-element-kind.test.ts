@@ -1,7 +1,7 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
+import { looseModule, type BuilderCall } from '../../__tests__/helpers/loose-module.ts';
 import {
 	AssembledBranch,
 	AssembledList,
@@ -16,15 +16,9 @@ import {kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/he
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 
 /**
- * Mirrors rust's `_struct_pattern_elements`: a list container whose element
- * admits a configurable kind (`field_pattern`) alongside a parameterless one
- * (`remaining_field_pattern`, the bare `..`).
- *
- * A bare config object in an auto-wrapped array has to be resolved against
- * the ELEMENT kind. Resolving it against the container kind builds a second
- * container inside the first, which is what `_resolveOneBranch` did. The
- * resolution lives in the list's own coercer, which the wrap dispatcher
- * calls, so an array and a direct call share one element resolver.
+ * Mirrors rust's `_struct_pattern_elements`: a list container whose element admits a configurable kind
+ * (`field_pattern`) alongside a parameterless one (`remaining_field_pattern`, the bare `..`). A bare config among its
+ * items is a config of the element, never of the container.
  */
 const LIST_RULE: SeparatedListElementRule = {
 	type: CHOICE,
@@ -63,24 +57,16 @@ function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 	return makeNodeMapWith(nodes);
 }
 
-describe('from() auto-wrapped array elements', () => {
-	const emitted = emitFrom({ grammar: 'synth', nodeMap: withIdTables((kindEntries) => makeNodeMap(kindEntries), ID_TABLES).nodeMap, generatedIdTables: ID_TABLES });
+describe('an item of a list whose element is one configurable kind beside a fixed token', () => {
+	const { loose, kinds } = looseModule({ grammar: 'synth', nodeMap: withIdTables((kindEntries) => makeNodeMap(kindEntries), ID_TABLES).nodeMap, generatedIdTables: ID_TABLES });
+	const items = (...given: unknown[]) => (loose.coerceToStructPatternElements!(...given) as BuilderCall).args.slice(1);
 
-	it('resolves a bare element against the element kind, never the container kind', () => {
-		expect(emitted).toContain(
-			'case "_struct_pattern_elements": return (coerceToStructPatternElements as (...args: readonly unknown[]) => unknown)(...items);'
-		);
-		expect(emitted).toContain(
-			'_resolveKindEnumItems(els, [TSKindId.RemainingFieldPattern], (_v) => _resolveManyBranch<T.FieldPattern | TSKindId.RemainingFieldPattern>(_v, "field_pattern", '
-		);
-		// The container kind is what produced a container nested in itself.
-		expect(emitted).not.toContain('if (_isFromKind(kind)) return _resolveByKind(kind, e);');
+	it('is a config of the element kind, never of the list', () => {
+		expect(items({ identifier: 'a' })).toEqual([{ builder: 'buildFieldPattern', args: [{ builder: 'buildIdentifier', args: ['a'] }] }]);
+		expect(items([{ identifier: 'a' }, { identifier: 'b' }])).toHaveLength(2);
 	});
 
-	it('passes over a parameterless sibling when naming the element kind', () => {
-		// `remaining_field_pattern` is the bare `..` — it takes no config, so
-		// it can never be what a bare config object meant, and its presence
-		// must not make the element kind ambiguous.
-		expect(emitted).not.toContain('_v, "remaining_field_pattern", ');
+	it('is the fixed token given by its kind id', () => {
+		expect(items({ identifier: 'a' }, kinds.RemainingFieldPattern)[1]).toBe(kinds.RemainingFieldPattern);
 	});
 });

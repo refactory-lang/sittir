@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { interiorPattern, lexedConfig, projectInterior, spelledForm, type TokenInterior } from '../src/interior.ts';
+import { interiorPattern, projectInterior, spelledForm, type TokenInterior } from '../src/interior.ts';
 
 const CHAR: TokenInterior = {
 	regex: "^(?<b>b)?'(?<content>[^\\\\']|\\\\.)'$",
@@ -50,13 +50,6 @@ describe('projectInterior', () => {
 
 	it('throws naming the kind when the text is not the token', () => {
 		expect(() => projectInterior('12z', INTEGER, 'integer_literal')).toThrow(/'integer_literal'.*12z/);
-	});
-});
-
-describe('lexedConfig', () => {
-	it('keys by config key and drops absent slots and false flags', () => {
-		expect(lexedConfig("'a'", CHAR, 'char_literal')).toEqual({ content: 'a' });
-		expect(lexedConfig("b'a'", CHAR, 'char_literal')).toEqual({ b: true, content: 'a' });
 	});
 });
 

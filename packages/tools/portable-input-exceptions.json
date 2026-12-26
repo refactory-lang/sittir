@@ -962,11 +962,6 @@
 		},
 		"everyRead": {
 			"onlyType": {
-				"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-					"literal.character.content, literal.string.escape": [
-						"character_literal_escaped_unicode_fixed.content: text does not match pattern: b"
-					]
-				},
 				"java's lambda takes its one parameter without a list only where it is a bare name": {
 					"expression.lambda.parameters, declaration.parameter": [
 						"expression.lambda.parameters takes no declaration.parameter"
@@ -1119,7 +1114,7 @@
 						"interface Top {\n    public @interface Reserved {\n        String module();\n    }\n}"
 					],
 					"file.statements, declaration.type.interface.annotation.public": [
-						"package myVector; public @interface Reserved {\n    String module();\n}\n"
+						"package myVector;\npublic @interface Reserved {\n    String module();\n}\n"
 					],
 					"statement.block.statements, declaration.type.interface.annotation.public": [
 						"{\n    public @interface Reserved {\n        String module();\n    }\n}"

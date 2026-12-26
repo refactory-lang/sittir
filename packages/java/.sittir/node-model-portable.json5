@@ -5530,7 +5530,41 @@
           "route": "slot",
           "slot": "alternative",
           "except": [
-            "block"
+            "block",
+            "assert_statement",
+            "break_statement",
+            "continue_statement",
+            "declaration",
+            "do_statement",
+            "empty_statement",
+            "enhanced_for_statement",
+            "expression_statement",
+            "for_statement",
+            "labeled_statement",
+            "local_variable_declaration",
+            "return_statement",
+            "switch_statement",
+            "synchronized_statement",
+            "throw_statement",
+            "try_statement",
+            "try_with_resources_statement",
+            "while_statement",
+            "yield_statement"
+          ],
+          "path": [
+            {
+              "owner": "if_statement",
+              "slot": "alternative"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "slot",
+          "slot": "alternative",
+          "except": [
+            "block",
+            "if_statement"
           ],
           "path": [
             {

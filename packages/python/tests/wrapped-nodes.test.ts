@@ -56,6 +56,6 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 
 	it('leaves the texts of a slot that holds a name to that name', () => {
 		expect(build.bareTuplePattern('a').elements()).toMatchObject([{ $type: kinds.Identifier }]);
-		expect(() => build.bareTuplePattern('1')).toThrow('matches none of [identifier]');
+		expect(() => build.bareTuplePattern('1')).toThrow('BareTuplePattern.elements: takes pattern, case_pattern, spread_pattern, not "1"');
 	});
 });

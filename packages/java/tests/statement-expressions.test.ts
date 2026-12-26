@@ -52,7 +52,7 @@ describe.each(engines)('a switch that runs statements and a switch that gives a 
 		const switchLabel = build.caseLabel({ labels: 1 });
 		const sum = build.binaryExpression({ left: 'x', operator: '+', right: 1 });
 		expect(() => String(build.switchStatementRule({ switchLabel, body: sum as never }))).toThrow('binary_expression');
-		expect(() => build.switchStatementRule({ switchLabel, body: 'x' })).toThrow('matches none of [expression_statement, throw_statement, block]');
+		expect(() => build.switchStatementRule({ switchLabel, body: 'x' })).toThrow('SwitchStatementRule.body: takes expression_statement, throw_statement, block, not "x"');
 		expect(spaceless(build.switchStatementRule({ switchLabel, body: build.throwStatement(sum) }))).toBe('case1->throwx+1;');
 	});
 });

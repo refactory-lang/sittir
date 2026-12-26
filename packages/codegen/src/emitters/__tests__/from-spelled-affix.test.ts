@@ -1,9 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
-import { configFieldOr, isNodeValue, isWrapperConfig, SOURCE, spelledForm } from '@sittir/common/utils';
-import { Source } from '@sittir/common';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
+import { looseModule } from '../../__tests__/helpers/loose-module.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { computeNodeSCC } from '../../compiler/scc.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
@@ -11,6 +9,7 @@ import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/rende
 import { collectSitePreferences } from '../../compiler/model/site-preferences.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { stampStaticSpacing } from '../templates.ts';
+import type { EmitFromConfig } from '../from.ts';
 
 const upstream = {
 	extras: '/\\s/',
@@ -26,7 +25,7 @@ const config = [
 	"options: { hex: { 'radix_prefix:': preference('0x') }, long: { 'suffix:': preference('L') } }"
 ].join(', ');
 
-async function emittedFor(grammar: { extras: string; rules: string }, wired: string): Promise<string> {
+async function modelOf(grammar: { extras: string; rules: string }, wired: string): Promise<EmitFromConfig> {
 	const raw = await evaluateTempGrammar(grammar, wired);
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	nodeMap.scc = computeNodeSCC(nodeMap);
@@ -34,26 +33,27 @@ async function emittedFor(grammar: { extras: string; rules: string }, wired: str
 	const rulesConfig = { nodeMap, kindEntries, options: raw.options, whitespaceText: whitespaceTextOf(raw.renderAs, nodeMap) };
 	const renderRules = resolveRenderRules(rulesConfig, (spaced) => stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)).seamed;
 	collectSitePreferences({ nodeMap, kindEntries, renderRules, options: raw.options });
-	return emitFrom({ grammar: 'demo', nodeMap, generatedIdTables });
+	return { grammar: 'demo', nodeMap, generatedIdTables };
 }
 
-function coercerOf(emitted: string, fn: string): string {
+const flat = (text: string): string => text.replace(/\s+/g, ' ').replace(/([(<]) /g, '$1').replace(/ ([)>])/g, '$1').replaceAll('; }', ' }').replaceAll("'", '"');
+
+function signaturesOf(model: EmitFromConfig, fn: string): string {
+	const emitted = emitFrom(model);
 	const start = emitted.indexOf(`export function ${fn}`);
-	return emitted.slice(start, emitted.indexOf('\n}\n', start) + 2);
+	return flat(emitted.slice(start, emitted.indexOf('\n}\n', start)));
 }
 
 describe('a coercer whose kind spells a delimiter in its text', () => {
-	let emitted: string;
+	let model: EmitFromConfig;
 
 	beforeAll(async () => {
-		emitted = await emittedFor(upstream, config);
+		model = await modelOf(upstream, config);
 	});
 
 	it('types an opening spelling from the alternative the text starts with', () => {
-		const hex = coercerOf(emitted, 'coerceToHex');
+		const hex = signaturesOf(model, 'coerceToHex');
 		expect(hex).toContain('CoercedSpelling<I, O, "radixPrefix", "0x" | "0X", "0x">>');
-		expect(hex).toContain('spelledForm(input, ["0x", "0X"] as const, [""] as const)');
-		expect(hex).toContain('radixPrefix: options?.radixPrefix ?? _spelled.open');
 		const input = 'input: I & NumericInput<I, true, { "content": true }> & RefuseUndeclared<I, T.Hex.Loose>';
 		const spelled = 'WithSpelling<ReturnType<typeof F.buildHex>, "radixPrefix", CoercedSpelling<I, ';
 		const overloads = [
@@ -67,79 +67,69 @@ describe('a coercer whose kind spells a delimiter in its text', () => {
 	});
 
 	it('types a closing spelling from the alternative the text ends with', () => {
-		const long = coercerOf(emitted, 'coerceToLong');
+		const long = signaturesOf(model, 'coerceToLong');
 		expect(long).toContain('CoercedSpelling<I, O, "suffix", "L" | "l", "L", "close">>');
-		expect(long).toContain('spelledForm(input, [""] as const, ["L", "l"] as const)');
-		expect(long).toContain('suffix: options?.suffix ?? _spelled.close');
 	});
 });
 
-type Built = { readonly content: unknown; readonly options: unknown };
+const longOf = (content: string | undefined, options: object | undefined) => ({ builder: 'buildLong', args: [content, options] });
 
-const PASSED = { $type: 1, [SOURCE]: Source.Factory };
-const FOREIGN = { $type: 2, [SOURCE]: Source.Factory };
+describe('a loose builder that reads a spelled delimiter', () => {
+	let model: EmitFromConfig;
 
-function runLong(emitted: string, handle?: { readonly admitOwn: (kind: number, input: unknown) => void }): (input: unknown, options?: unknown) => Built | typeof PASSED {
-	const source = stripTypes(coercerOf(emitted, 'coerceToLong').replace(/^export /gm, ''));
-	const F = { buildLong: (content: unknown, options: unknown): Built => ({ content, options }) };
-	return new Function('F', 'isNodeValue', 'spelledForm', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'TSKindId', '_resolveOne', '_K0', '_isConfigBag', '_K1', '_K2', '_K3', '_K4', `${source}\nreturn coerceToLong;`)(
-		F,
-		isNodeValue,
-		spelledForm,
-		configFieldOr,
-		isWrapperConfig,
-		() => handle,
-		{ Long: 1 },
-		(value: unknown) => value,
-		0,
-		(value: unknown) => typeof value === 'object' && value !== null && !Array.isArray(value) && !isNodeValue(value),
-		['suffix'],
-		['suffix'],
-		['suffix'],
-		['suffix']
-	) as (input: unknown, options?: unknown) => Built | typeof PASSED;
-}
-
-describe('a coercer that reads a spelled closing delimiter', () => {
-	it('builds the content before the spelling, with the spelling as its option, or the bare content with none', async () => {
-		const coerce = runLong(await emittedFor(upstream, config));
-		expect(coerce('10l')).toEqual({ content: '10', options: { suffix: 'l' } });
-		expect(coerce('10L')).toEqual({ content: '10', options: { suffix: 'L' } });
-		expect(coerce('10')).toEqual({ content: '10', options: undefined });
+	beforeAll(async () => {
+		model = await modelOf(upstream, config);
 	});
 
-	it('lets a given spelling option win over the text, and an absent one keep it', async () => {
-		const coerce = runLong(await emittedFor(upstream, config));
-		expect(coerce('7L', { suffix: 'l' })).toEqual({ content: '7', options: { suffix: 'l' } });
-		expect(coerce('7l', { suffix: undefined })).toEqual({ content: '7', options: { suffix: 'l' } });
-		expect(coerce('7l', { other: 1 })).toEqual({ content: '7', options: { other: 1, suffix: 'l' } });
+	it('builds the content beside the spelling, with the spelling as its option, or the bare content with none', () => {
+		const { loose } = looseModule(model);
+		expect(loose.coerceToLong!('10l')).toEqual(longOf('10', { suffix: 'l' }));
+		expect(loose.coerceToLong!('10L')).toEqual(longOf('10', { suffix: 'L' }));
+		expect(loose.coerceToLong!('10')).toEqual(longOf('10', undefined));
+		expect(loose.coerceToHex!('0Xff')).toEqual({ builder: 'buildHex', args: ['ff', { radixPrefix: '0X' }] });
+		expect(loose.coerceToHex!('ff')).toEqual({ builder: 'buildHex', args: ['ff', undefined] });
 	});
 
-	it('returns a passed node as it is, whatever spelling the options give', async () => {
-		const coerce = runLong(await emittedFor(upstream, config));
-		expect(coerce(PASSED, { suffix: 'L' })).toBe(PASSED);
+	it('lets a given spelling option win over the text, and an absent one keep it', () => {
+		const { loose } = looseModule(model);
+		expect(loose.coerceToLong!('7L', { suffix: 'l' })).toEqual(longOf('7', { suffix: 'l' }));
+		expect(loose.coerceToLong!('7l', { suffix: undefined })).toEqual(longOf('7', { suffix: 'l' }));
+		expect(loose.coerceToLong!('7l', { other: 1 })).toEqual(longOf('7', { other: 1, suffix: 'l' }));
 	});
 
-	it('gives a node of another kind back, after an engine that checks has seen it', async () => {
-		const long = await emittedFor(upstream, config);
-		expect(runLong(long)(FOREIGN)).toBe(FOREIGN);
+	it('takes the spelling in a config beside the content, once', () => {
+		const { loose } = looseModule(model);
+		expect(loose.coerceToLong!({ content: '7', suffix: 'l' })).toEqual(longOf('7', { suffix: 'l' }));
+		expect(() => loose.coerceToLong!({ content: '7', suffix: 'l' }, { suffix: 'L' })).toThrow('long: suffix given twice, in the options and in the config');
+	});
+
+	it('returns a passed node as it is, whatever spelling the options give', () => {
+		const { loose, node } = looseModule(model);
+		const long = node('Long');
+		expect(loose.coerceToLong!(long, { suffix: 'L' })).toBe(long);
+	});
+
+	it('gives a node of another kind back, after an engine that checks has seen it', () => {
 		const seen: unknown[] = [];
-		runLong(long, { admitOwn: (kind, input) => void seen.push([kind, input]) })(FOREIGN);
-		expect(seen).toEqual([[1, FOREIGN]]);
+		const foreign = looseModule(model).node('Hex');
+		expect(looseModule(model).loose.coerceToLong!(foreign)).toBe(foreign);
+		const { loose, kinds } = looseModule(model, { handle: { admitOwn: (kind: number, input: unknown) => void seen.push([kind, input]) } });
+		loose.coerceToLong!(foreign);
+		expect(seen).toEqual([[kinds.Long, foreign]]);
 	});
 
 	it('builds absent optional content from a text that is only the spelling', async () => {
 		const optional = { extras: '/\\s/', rules: ["source: ($) => repeat($.long)", "long: () => token(seq(optional(/[0-9]+/), choice('L', 'l')))"].join(', ') };
-		const emitted = await emittedFor(optional, "edits: { long: { '0/0': field('content'), '0/1': field('suffix') } }, options: { long: { 'suffix:': preference('L') } }");
-		const long = coercerOf(emitted, 'coerceToLong');
+		const optionalModel = await modelOf(optional, "edits: { long: { '0/0': field('content'), '0/1': field('suffix') } }, options: { long: { 'suffix:': preference('L') } }");
+		const long = signaturesOf(optionalModel, 'coerceToLong');
 		const input = 'I & NumericInput<I, true, { "content": true }>';
-		expect(long).toContain(`(...input: [input?: ${input}, options?: undefined] & RefuseUndeclared<I, T.Long.Loose>): `);
-		expect(long).toContain(`(...input: [input: ${input} | undefined, options: O] & RefuseUndeclared<I, T.Long.Loose>): `);
-		expect(long).toContain(`(...input: [input?: ${input}, options?: O] & RefuseUndeclared<I, T.Long.Loose>): `);
-		const coerce = runLong(emitted);
-		expect(coerce('l')).toEqual({ content: undefined, options: { suffix: 'l' } });
-		expect(coerce('L')).toEqual({ content: undefined, options: { suffix: 'L' } });
-		expect(coerce('7L')).toEqual({ content: '7', options: { suffix: 'L' } });
+		expect(long).toContain(flat(`(...input: [input?: ${input}, options?: undefined] & RefuseUndeclared<I, T.Long.Loose>): `));
+		expect(long).toContain(flat(`(...input: [input: ${input} | undefined, options: O] & RefuseUndeclared<I, T.Long.Loose>): `));
+		expect(long).toContain(flat(`(...input: [input?: ${input}, options?: O] & RefuseUndeclared<I, T.Long.Loose>): `));
+		const { loose } = looseModule(optionalModel);
+		expect(loose.coerceToLong!('l')).toEqual(longOf(undefined, { suffix: 'l' }));
+		expect(loose.coerceToLong!('L')).toEqual(longOf(undefined, { suffix: 'L' }));
+		expect(loose.coerceToLong!('7L')).toEqual(longOf('7', { suffix: 'L' }));
 	});
 });
 
@@ -151,10 +141,10 @@ describe('a spelled delimiter its text cannot always tell', () => {
 	const spelled = (preference: string) => `edits: { long: { '0/1': field('suffix') } }, options: { long: { 'suffix:': preference('${preference}') } }`;
 
 	it('is refused when one spelling ends another', async () => {
-		await expect(emittedFor(suffixed('/[0-9]+/', ['L', 'LL']), spelled('L'))).rejects.toThrow(/spelled-affix-undecided: 'long' spells 'suffix' as "L" \| "LL"/);
+		await expect(modelOf(suffixed('/[0-9]+/', ['L', 'LL']), spelled('L')).then(emitFrom)).rejects.toThrow(/spelled-affix-undecided: 'long' spells 'suffix' as "L" \| "LL"/);
 	});
 
 	it('is refused when the content can end with a spelling', async () => {
-		await expect(emittedFor(suffixed('/[0-9a-f]+/', ['F', 'f']), spelled('F'))).rejects.toThrow(/spelled-affix-undecided: 'long'/);
+		await expect(modelOf(suffixed('/[0-9a-f]+/', ['F', 'f']), spelled('F')).then(emitFrom)).rejects.toThrow(/spelled-affix-undecided: 'long'/);
 	});
 });

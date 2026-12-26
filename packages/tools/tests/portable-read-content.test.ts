@@ -75,7 +75,7 @@ const KNOWN_DIFFERENCES: Readonly<Record<string, readonly string[]>> = {
 		'Person{ name: "Frank", Age: "5 months", } -> Person{name: "Frank", Age: "5 months"}',
 		'[]string{ "hi", "hello", } -> []string{"hi", "hello"}',
 		'a( b, c, ) -> a(b, c)',
-		'a( b, c..., ) -> a(b, c ...)',
+		'a( b, c..., ) -> a(b, c...)',
 		'i3 = 0600 -> i3 = 0o600',
 		'i4 = 0_600 -> i4 = 0o600',
 		'import ("fmt") -> import "fmt"',

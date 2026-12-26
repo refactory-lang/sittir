@@ -1319,6 +1319,7 @@ export interface RecordFacts {
 	readonly textLeavesThrough: readonly string[];
 	readonly interiorPart: string | undefined;
 	readonly factoryShape: FactoryShape | undefined;
+	readonly coercer: string | undefined;
 	readonly forwardsTo: string | undefined;
 	readonly forwardsArguments: boolean;
 	readonly factoryFields: readonly string[] | undefined;
@@ -1369,6 +1370,10 @@ export abstract class SurfacedNode {
 
 	get factoryShape(): FactoryShape | undefined {
 		return this.recorded().factoryShape;
+	}
+
+	get coercer(): string | undefined {
+		return this.recorded().coercer;
 	}
 
 	get forwardsTo(): string | undefined {

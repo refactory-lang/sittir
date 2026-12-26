@@ -60,21 +60,21 @@ describe('loose from() — kind-tagged object dispatch (T052d-ii)', () => {
 	it('a leaf tag without its text throws naming the shape', () => {
 		// @ts-expect-error an identifier tag needs text, not a value field
 		expect(() => py.build.assignment.untyped({ name: 'x', value: { $type: py.kinds.Identifier, value: 'y' } })).toThrow(
-			/the identifier tag takes its text: \{ \$type: <kind id>, text: "…" \}/
+			/^AssignmentUntyped\.value: identifier takes its text: \{ \$type: <kind id>, text: "\.\.\." \}$/
 		);
 	});
 });
 
 describe('loose from() — a supertype kind tag', () => {
-	it('is not a kind id of the candidates', () => {
+	it('is refused, naming what the slot takes', () => {
 		expect(() => py.build.expressionStatement({ $type: py.kinds.PrimaryExpression, text: '1' } as any)).toThrow(
-			/the \$type tag \d+ is not a kind id of \[.*\binteger_decimal_plain\b/
+			/^ExpressionStatement\.content: takes expression, .*\byield, not primary_expression$/
 		);
 	});
 
-	it('is not a kind id when it is a name string', () => {
+	it('is refused when it is a name string', () => {
 		expect(() => py.build.expressionStatement({ $type: 'integer_decimal', text: '1' } as any)).toThrow(
-			/the \$type tag "integer_decimal" is not a kind id of \[/
+			/^ExpressionStatement\.content: takes expression, .*\byield, not \{"\$type":"integer_decimal","text":"1"\}$/
 		);
 	});
 });
