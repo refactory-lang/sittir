@@ -175,7 +175,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly pointerTypeMutable: Builders['buildPointerTypeMutable'];
 	readonly rangeExpressionBounded: Overlay.Routes<Builders>['rangeExpressionBounded'];
 	readonly rangeExpressionLowerBounded: Builders['buildRangeExpressionLowerBounded'];
-	readonly rangeExpressionUpperBounded: Builders['buildRangeExpressionUpperBounded'];
+	readonly rangeExpressionUpperBounded: Overlay.Routes<Builders>['rangeExpressionUpperBounded'];
 	readonly rangeExpressionUnbounded: Builders['buildRangeExpressionUnbounded'];
 	readonly matchArmExpression: Overlay.Routes<Builders>['matchArmExpression'];
 	readonly matchArmBlock: Overlay.Routes<Builders>['matchArmBlock'];
@@ -627,6 +627,26 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			legacy: rangeExpressionBounded$legacy
 		} as const)
 	);
+	const rangeExpressionUpperBounded$exclusive: Overlay.Routes<Builders>['rangeExpressionUpperBounded$exclusive'] =
+		K.rangeExpressionUpperBounded$exclusive(
+			$at('buildRangeExpressionUpperBounded'),
+			TSKindId.RangeExpressionUpperBounded,
+			{ operator: TSKindId.DotDot },
+			$loose
+		);
+	const rangeExpressionUpperBounded$inclusive: Overlay.Routes<Builders>['rangeExpressionUpperBounded$inclusive'] =
+		K.rangeExpressionUpperBounded$inclusive(
+			$at('buildRangeExpressionUpperBounded'),
+			TSKindId.RangeExpressionUpperBounded,
+			{ operator: TSKindId.DotDotEq },
+			$loose
+		);
+	const rangeExpressionUpperBounded: Overlay.Routes<Builders>['rangeExpressionUpperBounded'] = Object.freeze(
+		Object.assign(delegate($at('rangeExpressionUpperBounded$seated')), {
+			exclusive: rangeExpressionUpperBounded$exclusive,
+			inclusive: rangeExpressionUpperBounded$inclusive
+		} as const)
+	);
 	const matchArmExpression: Overlay.Routes<Builders>['matchArmExpression'] = $at('matchArmExpression$seated');
 	const matchArmBlock: Overlay.Routes<Builders>['matchArmBlock'] = $at('matchArmBlock$seated');
 	const macroDefinitionParen: Overlay.Routes<Builders>['macroDefinitionParen'] = $at('macroDefinitionParen$seated');
@@ -777,7 +797,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const rangeExpression: Overlay.Routes<Builders>['rangeExpression'] = Object.freeze({
 		bounded: rangeExpressionBounded,
 		lowerBounded: $at('buildRangeExpressionLowerBounded'),
-		upperBounded: $at('buildRangeExpressionUpperBounded'),
+		upperBounded: rangeExpressionUpperBounded,
 		unbounded: $at('buildRangeExpressionUnbounded')
 	} as const);
 	const referenceExpression: Overlay.Routes<Builders>['referenceExpression'] = Object.freeze({
@@ -1189,7 +1209,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		pointerTypeMutable: $at('buildPointerTypeMutable'),
 		rangeExpressionBounded: rangeExpressionBounded,
 		rangeExpressionLowerBounded: $at('buildRangeExpressionLowerBounded'),
-		rangeExpressionUpperBounded: $at('buildRangeExpressionUpperBounded'),
+		rangeExpressionUpperBounded: rangeExpressionUpperBounded,
 		rangeExpressionUnbounded: $at('buildRangeExpressionUnbounded'),
 		matchArmExpression: matchArmExpression,
 		matchArmBlock: matchArmBlock,

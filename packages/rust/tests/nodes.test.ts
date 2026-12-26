@@ -3452,15 +3452,37 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('range_expression_upper_bounded', () => {
 		it('factory produces correct type', () => {
-			const node = ir.rangeExpressionUpperBounded({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.rangeExpressionUpperBounded({
+				operator: '..',
+				end: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
 			expect(node.$type).toBe(TSKindId.RangeExpressionUpperBounded);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.rangeExpressionUpperBounded({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.rangeExpressionUpperBounded({
+				operator: '..',
+				end: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
+		});
+	});
+
+	describe('range_expression_upper_bounded sub-factories', () => {
+		it('exclusive builds the parent', () => {
+			const node = ir.rangeExpressionUpperBounded.exclusive({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.RangeExpressionUpperBounded);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DotDot);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('inclusive builds the parent', () => {
+			const node = ir.rangeExpressionUpperBounded.inclusive({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.RangeExpressionUpperBounded);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DotDotEq);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 

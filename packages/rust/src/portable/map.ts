@@ -14693,7 +14693,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Form<'name' | 'type'>
 				| V.Form<'attributes' | 'type', 'name'>;
 			readonly $arms: {
-				readonly attributed_parameter$448: V.Form<'attributes' | 'type', 'name'>;
+				readonly attributed_parameter$449: V.Form<'attributes' | 'type', 'name'>;
 				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name'>;
 				readonly closure_parameter: V.Form<'name', 'attributes' | 'type'>;
 				readonly parameter: V.Form<
@@ -26857,7 +26857,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<never, 'end'> | V.Form<'end', 'start'>;
 		};
 		readonly 'expression.range.exclusive': {
 			readonly end:
@@ -27250,7 +27249,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'end' | 'start'>;
+			readonly $forms: V.Form<'end'>;
 		};
 		readonly 'expression.range.inclusive.legacy': {
 			readonly end:
@@ -35722,7 +35721,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.function': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter$448' | 'parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter$449' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -36533,7 +36532,7 @@ export interface RustMap extends V.GrammarMap {
 				| TSKindId.RangeExpressionLowerBounded
 				| TSKindId.RangeExpressionUnbounded
 				| TSKindId.RangeExpressionUpperBounded;
-			readonly 'expression.range.inclusive': TSKindId.RangeExpressionBounded;
+			readonly 'expression.range.inclusive': TSKindId.RangeExpressionBounded | TSKindId.RangeExpressionUpperBounded;
 			readonly 'expression.range.inclusive.legacy': TSKindId.RangeExpressionBounded;
 			readonly 'expression.reference':
 				| TSKindId.ReferenceExpressionBare

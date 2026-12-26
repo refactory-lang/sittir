@@ -2473,7 +2473,11 @@ The prefix of every rule id. The owner kind follows it, URI-encoded, up to the n
 
 ### `packages/model/src/render-body.ts::armOf`
 
-The join arm of a body node: `undefined` when neither side joins, so a node with no join carries no `join` key.
+The join arm of a body node: `undefined` when neither side joins, so a node with no join carries no `join` key. `ends` are the last characters after which the `next` side applies. An arm without them applies after every token, and an arm without `next` drops them.
+
+### `packages/model/src/render-body.ts::bothArms`
+
+Two join arms as one: the sides of both and the `ends` of both. When one of them has `next` for every token, so has the result.
 
 ### `packages/model/src/pattern-automaton.ts::lowestCode`
 

@@ -3240,9 +3240,9 @@ they read the body.
 
 What the names in a body stand for in the kind's render function: a slot's Rust field, a seam's site or edge, a kind gate's ids, and which slots are optional, hold a unit or a choice with seams of its own, or carry the inner trivia.
 
-### `packages/codegen/src/emitters/render-body.ts::joinArmMember`
+### `packages/codegen/src/emitters/render-body.ts::joinArmInput`
 
-A body's join arm as the core's member name.
+A body's join arm as the core's member name, with the `ends` it applies to.
 
 ### `packages/codegen/src/emitters/render-body.ts::RenderBodyFacts::unitSlot`
 
@@ -11123,6 +11123,10 @@ Adds join marks to the first thing a body writes: its first text or slot, or, wh
 
 A body whose slots take the join marks that the slots of the same name have in `from`, gates and repeats included. It is for a body that writes a slot once for several alternatives, each with marks of its own: Go's `var_spec` has its value alone in one alternative and after a type in another, and the one write needs the marks of both, or `var x = - -a` could lose its space. A mark too many costs nothing where the texts don't join, because the writer puts a space only between characters that do.
 
+### `packages/codegen/src/emitters/render-body.ts::sharedBody`
+
+The one body of several alternatives that write the same, or `undefined` when they don't. The join marks of their slots may differ (`withoutSlotArms`), and the body has the marks of all of them (`withSlotArms`). The arms of rust's `_let_chain` all write `left && right`. Only an expression on the right can end in `..`, which must not touch an `=` after it.
+
 ### `packages/codegen/src/emitters/render-body.ts::withoutSlotArms`
 
 A body with the join marks taken off its slots, for comparing alternatives that write the same: the marks say where a slot stands and not what it writes.
@@ -11358,7 +11362,7 @@ Renders a choice from its stamped partition. It emits every arm, restoring the c
 
 ### `packages/codegen/src/emitters/templates.ts::bodyOfPartition`
 
-The body of a partition tree. A leaf is one group of arms, whose bodies must be equal; bodies that differ are an internal error. A test becomes an `IfArm` over the present side, with the absent side as its fallback, and an absent side that is itself one `if` joins the same branches.
+The body of a partition tree. A leaf is one group of arms, which share one body (`sharedBody`); bodies that differ in more than their slots' join arms are an internal error. A test becomes an `IfArm` over the present side, with the absent side as its fallback, and an absent side that is itself one `if` joins the same branches.
 
 ### `packages/codegen/src/emitters/templates.ts::trailingGate`
 
@@ -14160,9 +14164,9 @@ items inside `records_codec!`, the word matcher, the entry points every grammar
 shares, the `grammar_nodes!` list, or a size assertion. Each trait has its own input
 shape, already resolved, so no piece is Rust text.
 
-### `packages/codegen/src/emitters/inputs/render-module.ts::JoinArmMember`
+### `packages/codegen/src/emitters/inputs/render-module.ts::JoinArmInput`
 
-A `JoinArm` of the core by its member name: which sides of a write may join the text beside them.
+A `JoinArm` of the core by its member name, `arm`: which sides of a write may join the text beside them. `ends`, when it is there, lists the last characters after which the `next` side applies (`JoinArm::ending`).
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::RenderTestInput`
 

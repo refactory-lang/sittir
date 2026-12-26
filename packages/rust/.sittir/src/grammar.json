@@ -2103,7 +2103,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_function_signature"
+          "name": "_fn_signature"
         },
         {
           "type": "FIELD",
@@ -2254,7 +2254,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_function_signature"
+          "name": "_fn_signature"
         },
         {
           "type": "STRING",
@@ -5374,8 +5374,8 @@
           }
         },
         {
-          "type": "PREC_LEFT",
-          "value": 1,
+          "type": "PREC",
+          "value": -1,
           "content": {
             "type": "SYMBOL",
             "name": "range_expression_upper_bounded",
@@ -13657,6 +13657,18 @@
             }
           },
           {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_range_before_operand"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
             "type": "FIELD",
             "name": "end",
             "content": {
@@ -13708,8 +13720,8 @@
       }
     },
     "range_expression_upper_bounded": {
-      "type": "PREC_LEFT",
-      "value": 1,
+      "type": "PREC",
+      "value": -1,
       "content": {
         "type": "SEQ",
         "members": [
@@ -13717,22 +13729,47 @@
             "type": "FIELD",
             "name": "operator",
             "content": {
-              "type": "SYMBOL",
-              "name": "_kw_operator"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": ".."
+                },
+                {
+                  "type": "STRING",
+                  "value": "..="
+                }
+              ]
             },
             "annotations": {
               "fieldSource": "override"
             }
           },
           {
-            "type": "FIELD",
-            "name": "end",
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_range_before_operand"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "PREC_LEFT",
+            "value": 1,
             "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
-            },
-            "annotations": {
-              "fieldSource": "override"
+              "type": "FIELD",
+              "name": "end",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_expression"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
             }
           }
         ],
@@ -16203,7 +16240,7 @@
         }
       ]
     },
-    "_function_signature": {
+    "_fn_signature": {
       "type": "SEQ",
       "members": [
         {
@@ -17878,6 +17915,10 @@
     {
       "type": "SYMBOL",
       "name": "_dedent"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_range_before_operand"
     }
   ],
   "inline": [

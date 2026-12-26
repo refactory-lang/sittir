@@ -412,6 +412,15 @@ export const parametersElements$seated: Seat<
 	ReturnType<typeof F.buildParametersElements>
 > = K.parametersElements$items(F.buildParametersElements, F.buildAttributedParameter);
 
+export const rangeExpressionUpperBounded$seated: Seat<
+	T.RangeExpressionUpperBounded.BuildArgs,
+	ReturnType<typeof F.buildRangeExpressionUpperBounded>
+> = K.rangeExpressionUpperBounded$$default(
+	F.buildRangeExpressionUpperBounded,
+	TSKindId.RangeExpressionUpperBounded,
+	{}
+);
+
 export const matchArmExpression$seated: Seat<
 	T.MatchArmExpression.BuildArgs,
 	ReturnType<typeof F.buildMatchArmExpression>

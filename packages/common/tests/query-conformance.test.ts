@@ -152,8 +152,9 @@ statements[1] FunctionItem fn h() { |foo| 1u8 }
   body Block { |foo| 1u8 }
     trailingExpression ClosureExpressionExpr |foo| 1u8
       parameters ClosureParameters |foo|
-        parameters[0] ClosureParameter foo
-          content Identifier foo
+        parameters ClosureParametersElements foo
+          items[0] ClosureParameter foo
+            content Identifier foo
       body IntegerLiteralDecimal 1u8
 `),
 	conditions: [
@@ -162,7 +163,7 @@ statements[1] FunctionItem fn h() { |foo| 1u8 }
 			kind: 'ClosureParameter',
 			where: (c) => c.content!.eq('foo'),
 			plan: { op: 'eq', ...slotOf('ClosureParameter', 'content'), text: 'foo' },
-			selects: ['statements[1].body.trailingExpression.parameters.parameters[0]']
+			selects: ['statements[1].body.trailingExpression.parameters.parameters.items[0]']
 		},
 		{
 			name: 'a token by a part of it that is no node',

@@ -119,7 +119,8 @@
 			"name": "content",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -303,7 +304,8 @@
 											"name": "default_value",
 											"join": {
 												"previous": false,
-												"next": true
+												"next": true,
+												"ends": "+-"
 											}
 										}
 									]
@@ -345,7 +347,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -387,7 +390,8 @@
 			"name": "index",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -505,7 +509,8 @@
 							"name": "variable_initializers",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "+-"
 							}
 						}
 					]
@@ -581,7 +586,8 @@
 			"name": "condition",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -613,7 +619,8 @@
 											"name": "message",
 											"join": {
 												"previous": false,
-												"next": true
+												"next": true,
+												"ends": "+-"
 											}
 										}
 									]
@@ -663,7 +670,8 @@
 			"name": "right",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -723,7 +731,8 @@
 			"name": "operator",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -735,7 +744,8 @@
 			"name": "right",
 			"join": {
 				"previous": true,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -881,7 +891,8 @@
 			"name": "labels",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -999,7 +1010,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -1937,7 +1949,8 @@
 			"name": "length",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -2023,7 +2036,8 @@
 							"name": "element_values",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "+-"
 							}
 						}
 					]
@@ -2069,7 +2083,8 @@
 			"name": "value",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -2087,7 +2102,8 @@
 			"name": "item",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -2141,7 +2157,8 @@
 			"name": "iterable",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -2771,7 +2788,8 @@
 							"name": "condition",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "+-"
 							}
 						}
 					]
@@ -3023,7 +3041,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -3444,7 +3463,8 @@
 			"name": "body",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -4107,7 +4127,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -4631,7 +4652,8 @@
 			"name": "value",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -4707,7 +4729,8 @@
 							"name": "expression",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "+-"
 							}
 						}
 					]
@@ -4872,7 +4895,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -5105,7 +5129,8 @@
 			"name": "body",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -5302,7 +5327,8 @@
 			"name": "consequence",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -5322,7 +5348,8 @@
 			"name": "alternative",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -5348,7 +5375,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -5660,7 +5688,8 @@
 			"name": "operator",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -5672,7 +5701,8 @@
 			"name": "argument",
 			"join": {
 				"previous": true,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -5734,7 +5764,8 @@
 			"name": "argument",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -5824,7 +5855,8 @@
 											"name": "value",
 											"join": {
 												"previous": false,
-												"next": true
+												"next": true,
+												"ends": "+-"
 											}
 										}
 									]
@@ -5851,7 +5883,8 @@
 			"name": "item",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -6009,7 +6042,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{

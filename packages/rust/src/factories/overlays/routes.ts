@@ -443,6 +443,30 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly inclusive: Overlay.Routes<Builders>['rangeExpressionBounded$inclusive'];
 		readonly legacy: Overlay.Routes<Builders>['rangeExpressionBounded$legacy'];
 	};
+	readonly rangeExpressionUpperBounded$exclusive: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangeExpressionUpperBounded']>[0], 'operator'>, 'end'>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildRangeExpressionUpperBounded']>[0], 'operator'>, 'end'>
+			>,
+		options?: OptionsArg<Builders['buildRangeExpressionUpperBounded']>
+	) => T.RangeExpressionUpperBounded.Exclusive.Bound;
+	readonly rangeExpressionUpperBounded$inclusive: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangeExpressionUpperBounded']>[0], 'operator'>, 'end'>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildRangeExpressionUpperBounded']>[0], 'operator'>, 'end'>
+			>,
+		options?: OptionsArg<Builders['buildRangeExpressionUpperBounded']>
+	) => T.RangeExpressionUpperBounded.Inclusive.Bound;
+	readonly rangeExpressionUpperBounded: Builders['rangeExpressionUpperBounded$seated'] & {
+		readonly exclusive: Overlay.Routes<Builders>['rangeExpressionUpperBounded$exclusive'];
+		readonly inclusive: Overlay.Routes<Builders>['rangeExpressionUpperBounded$inclusive'];
+	};
 	readonly matchArmExpression: Builders['matchArmExpression$seated'];
 	readonly matchArmBlock: Builders['matchArmBlock$seated'];
 	readonly macroDefinitionParen: Builders['macroDefinitionParen$seated'];
@@ -537,7 +561,7 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly rangeExpression: {
 		readonly bounded: Overlay.Routes<Builders>['rangeExpressionBounded'];
 		readonly lowerBounded: Builders['buildRangeExpressionLowerBounded'];
-		readonly upperBounded: Builders['buildRangeExpressionUpperBounded'];
+		readonly upperBounded: Overlay.Routes<Builders>['rangeExpressionUpperBounded'];
 		readonly unbounded: Builders['buildRangeExpressionUnbounded'];
 	};
 	readonly referenceExpression: {
@@ -1358,6 +1382,41 @@ export const rangeExpressionBounded$legacy =
 	) =>
 	(config: unknown, options?: OptionsArg<PF>): R =>
 		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
+export const rangeExpressionUpperBounded$$default =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(isFormConfig(value, 'end', kind, pins, ['operator']) ? value : { end: value }, options);
+
+export const rangeExpressionUpperBounded$exclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'end', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { end: value, operator: pins.operator },
+			options
+		);
+
+export const rangeExpressionUpperBounded$inclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'end', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { end: value, operator: pins.operator },
+			options
+		);
 
 export const matchArmExpression$flatten$match =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

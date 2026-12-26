@@ -5798,9 +5798,9 @@ What `deriveJoinSeams` reads, built by `joinSeamInputOf`: the built parser, the 
 
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::joinSeamInputOf`
 
-Builds a grammar's `JoinSeamInput` from its node map, evaluated rules and id tables. It throws when the id tables hold no built parser. What it collects:
+Builds a grammar's `JoinSeamInput` from its node map, evaluated grammar and id tables. It throws when the id tables hold no built parser. What it collects:
 
-- the external roles, from the nodes that declare one;
+- the external roles, those the grammar declares and those of its nodes. A `sentinel` the scanner emits without text has no node, and only its role says that it writes nothing;
 - the evaluated bodies of the parser's symbol externals;
 - the model's word matcher, whitespace and line-terminated kinds;
 - the corpus sources: none, with a warning, when the grammar has no corpus;
@@ -5816,7 +5816,7 @@ Where a seam witness came from: `built`, an instance the builder made from the g
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::JoinSeamRecord`
 
-One marked member, by its seam key. `previous` says that its first token can join the token before it into a third one. `next` says that the first token written for it can join the token after that one. The mark is on the member and not on the token, since it is the place that decides: a member is marked where a token it can start with is read in a state in which a check joined it with what follows. Rust's `&` can start both the value after `return` and the value of a `let`, but `&&` is a token only after `return`, so only that value has the mark. A rule's own first token has no place of its own to go by, since its rule can stand anywhere. It has `next` only where every state the rule is entered in needs the space, as for the minus of a unary operator before another minus, so that a node written alone keeps the space too. A mark is `proven` where a check's tight and spaced texts parsed differently, and `unproven` where no check of it could be built.
+One marked member, by its seam key. `previous` says that its first token can join the token before it into a third one. `next` says that the first token written for it can join the token after that one. The mark is on the member and not on the token, since it is the place that decides: a member is marked where a token it can start with is read in a state in which a check joined it with what follows. Rust's `&` can start both the value after `return` and the value of a `let`, but `&&` is a token only after `return`, so only that value has the mark. A rule's own first token has no place of its own to go by, since its rule can stand anywhere. It has `next` only where every state the rule is entered in needs the space, as for the minus of a unary operator before another minus, so that a node written alone keeps the space too. `ends` goes with `next`: the last characters of the tokens a check joined with what follows. A member that can hold more than one thing may end in a token no check joined, and the writer puts no space after that one. Rust's `f(..)` needs one before a `=`, while the `&` that starts `&&a` in the same place must stay beside the next. A mark is `proven` where a check's tight and spaced texts parsed differently, and `unproven` where no check of it could be built.
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::TightSeamRecord`
 
@@ -5889,6 +5889,10 @@ Whether a built instance's tight text parsed as it was built: no error, and the 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::lexStatesOf`
 
 The parse states the log shows a token lexed in: those of the events ending at `end`, narrowed to the ones that began at `offset` and to `symbol` when either is given.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::readsToken`
+
+Whether the log shows a token read that starts at or before `offset` and ends at `end`, in a state that is not the one of error recovery. A check that reached its state and finds no such token for `next`, neither spaced nor tight, is `unread`: the parser takes another token there whatever stands around it, so the two texts never meet and need no space. Rust's `..` followed by `...` is one, since the dots take whatever follows them as the range's end. Such an answer holds for the seam's other states too, when no text built for the same two tokens reads the second one.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::spaceIsPadding`
 

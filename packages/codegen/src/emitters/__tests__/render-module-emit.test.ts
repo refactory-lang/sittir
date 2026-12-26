@@ -690,12 +690,12 @@ describe('node read facts', () => {
 	});
 
 	it('gives a parameter branch its tokens and no list forwarding depth or named inner gap', () => {
-		expect(args('ParametersNode')).toBe('kind = kind::PARAMETERS, layout = [kind::LPAREN, kind::RPAREN]');
+		expect(args('ParametersNode')).toBe('kind = kind::PARAMETERS, stamp = kind::decided_kind, layout = [kind::LPAREN, kind::RPAREN]');
 	});
 
 	it('selects list reading from its item slot and preserves its separator and optional flank', () => {
 		const list = node('ParametersElementsNode') as AssembledList;
-		expect(args('ParametersElementsNode')).toBe('kind = kind::PARAMETERS_ELEMENTS, item = item, wrapped_items');
+		expect(args('ParametersElementsNode')).toBe('kind = kind::PARAMETERS_ELEMENTS, stamp = kind::decided_kind, item = item, wrapped_items');
 		expect(argumentsText(slotArgs(slot('ParametersElementsNode', 'item'), list, shape(slot('ParametersElementsNode', 'item')), ctx))).toBe('field = field::ITEM, separator = kind::COMMA');
 		expect(argumentsText(flankArgs(list)!)).toBe('trailing = 0');
 	});

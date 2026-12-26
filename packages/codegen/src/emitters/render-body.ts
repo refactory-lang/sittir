@@ -2,8 +2,8 @@ import { breakingKindsRefOfText, layoutKindsRefOfText } from '../compiler/model/
 import { isDepthText, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
 import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 import type { JoinArm, TextNode, SlotNode, SeamNode, TokenSeamNode, IfArm, IfNode, RepeatNode, BodyNode, Body } from '@sittir/model/render-body';
-import { armOf, concat, text } from '@sittir/model/render-body';
-import type { JoinArmMember, RenderStatementInput, RenderTestInput } from './inputs/render-module.ts';
+import { armOf, bothArms, concat, text } from '@sittir/model/render-body';
+import type { JoinArmInput, RenderStatementInput, RenderTestInput } from './inputs/render-module.ts';
 
 export function isWhitespaceOnly(text: string): boolean {
 	return text.trim() === '';
@@ -202,12 +202,14 @@ export function edgeChar(body: Body, side: 'starts' | 'ends'): string {
 }
 
 function sameArm(a: JoinArm | undefined, b: JoinArm | undefined): boolean {
-	return (a?.previous === true) === (b?.previous === true) && (a?.next === true) === (b?.next === true);
+	return (a?.previous === true) === (b?.previous === true) && (a?.next === true) === (b?.next === true) && a?.ends === b?.ends;
 }
 
+const armOfText = (text: string, arm: JoinArm): JoinArm | undefined => armOf(arm.previous, arm.next && (arm.ends === undefined || arm.ends.includes(text.at(-1)!)));
+
 function armed<N extends TextNode | SlotNode>(node: N, arm: JoinArm): N {
-	const join = armOf(arm.previous || node.join?.previous === true, arm.next || node.join?.next === true)!;
-	return { ...node, join };
+	const join = bothArms(node.join, node.kind === 'text' ? armOfText(node.text, arm) : arm);
+	return join === undefined ? node : { ...node, join };
 }
 
 export function withJoinArm(body: Body, arm: JoinArm): Body {
@@ -246,6 +248,11 @@ export function withoutSlotArms(body: Body): Body {
 export function withSlotArms(body: Body, from: Body): Body {
 	const held = slotNodesOf(from).filter((node) => node.join !== undefined);
 	return mapSlots(body, (node) => held.filter(({ name }) => name === node.name).reduce((own, { join }) => armed(own, join!), node));
+}
+
+export function sharedBody(bodies: readonly [Body, ...Body[]]): Body | undefined {
+	const [first, ...rest] = bodies.map(withoutSlotArms);
+	return rest.every((body) => equalBodies(first!, body)) ? withSlotArms(bodies[0], bodies.flat()) : undefined;
 }
 
 export function equalBodies(a: Body, b: Body): boolean {
@@ -717,8 +724,8 @@ export function doubledFlanks(body: Body, path = 'body', precededBySeam = false)
 	return found;
 }
 
-export function joinArmMember(arm: JoinArm): JoinArmMember {
-	return arm.previous ? (arm.next ? 'BOTH' : 'PREVIOUS') : arm.next ? 'NEXT' : 'NONE';
+export function joinArmInput(arm: JoinArm): JoinArmInput {
+	return { arm: arm.previous ? (arm.next ? 'BOTH' : 'PREVIOUS') : arm.next ? 'NEXT' : 'NONE', ...(arm.ends === undefined ? {} : { ends: arm.ends }) };
 }
 
 function splitLeadingWhitespace(text: string): { readonly run: string; readonly rest: string } {
@@ -742,7 +749,7 @@ export function renderStatements(body: Body, facts: RenderBodyFacts, seatedGaps:
 	const flush = (): void => {
 		if (literal === '') return;
 		const arm = armOf(runPrevious, runNext);
-		if (arm !== undefined) statements.push({ tag: 'joinArm', arm: joinArmMember(arm) });
+		if (arm !== undefined) statements.push({ tag: 'joinArm', ...joinArmInput(arm) });
 		statements.push({ tag: 'text', text: literal });
 		literal = '';
 		runText = false;
@@ -788,7 +795,7 @@ export function renderStatements(body: Body, facts: RenderBodyFacts, seatedGaps:
 				const unit = facts.unitSlot?.(node.name);
 				const field = facts.field(node.name);
 				const arms = facts.armSeams?.(node.name) ?? [];
-				const join: RenderStatementInput | undefined = node.join === undefined ? undefined : { tag: 'joinArm', arm: joinArmMember(node.join) };
+				const join: RenderStatementInput | undefined = node.join === undefined ? undefined : { tag: 'joinArm', ...joinArmInput(node.join) };
 				statements.push(
 					...(join === undefined ? [] : [facts.optional?.(node.name) === true ? whenPresent(field, join) : join]),
 					...armSeamStatements(field, arms, 'before'),

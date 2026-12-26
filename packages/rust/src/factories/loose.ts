@@ -457,6 +457,15 @@ export const parametersElements$seated: Seat<
 	ShadowedTextsAt<T.ParametersElements, 'items'>
 > = K.parametersElements$items(C.coerceToParametersElements, C.coerceToAttributedParameter);
 
+export const rangeExpressionUpperBounded$seated: Seat<
+	T.RangeExpressionUpperBounded.LooseArgs,
+	ReturnType<typeof C.coerceToRangeExpressionUpperBounded>
+> = K.rangeExpressionUpperBounded$$default(
+	C.coerceToRangeExpressionUpperBounded,
+	TSKindId.RangeExpressionUpperBounded,
+	{}
+);
+
 export const matchArmExpression$seated: Seat<
 	T.MatchArmExpression.LooseArgs,
 	ReturnType<typeof C.coerceToMatchArmExpression>

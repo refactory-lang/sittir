@@ -28,6 +28,7 @@ import {
 	reauthored,
 	refine,
 	reserved,
+	role,
 	replace,
 	edit,
 	copy,
@@ -346,7 +347,10 @@ const TYPE_PARAMETER_METAVARIABLE_WITNESSES = [
 const RANGE_END_MISREAD = [
 	{ text: 'fn f() { a[..*n]; }\n', form: ['*', { symbol: 'identifier' }], kind: 'unary_expression', read: 'binary_expression' },
 	{ text: 'fn f() { a[..-1]; }\n', form: ['-', { symbol: 'integer_literal' }], kind: 'unary_expression', read: 'binary_expression' },
-	{ text: 'fn f() { a[..&n]; }\n', form: ['&', { symbol: 'identifier' }], kind: 'reference_expression', read: 'binary_expression' }
+	{ text: 'fn f() { a[..&n]; }\n', form: ['&', { symbol: 'identifier' }], kind: 'reference_expression', read: 'binary_expression' },
+	{ text: 'fn f() { a[0..*n]; }\n', form: ['*', { symbol: 'identifier' }], kind: 'unary_expression', read: 'binary_expression' },
+	{ text: 'fn f() { a[0..-1]; }\n', form: ['-', { symbol: 'integer_literal' }], kind: 'unary_expression', read: 'binary_expression' },
+	{ text: 'fn f() { a[..=n]; }\n', form: ['..=', { symbol: 'identifier' }], kind: 'range_expression', read: 'assignment_expression' }
 ] as const;
 
 const FUNCTION_QUALIFIERS_PRODUCTION =
@@ -527,6 +531,7 @@ export default grammar(enrich(base), wire({
 		match_block_arms: ($) => seq(field('arms', repeat($.match_arm)), field('arms', $.last_match_arm))
 	},
 	layout: { newline: 'lists' },
+	externals: ($, previous) => previous.concat([role($._range_before_operand, 'sentinel')]),
 	options: {
 		indent: preference('    '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -657,8 +662,9 @@ export default grammar(enrich(base), wire({
 		last_match_arm: { before: preference('newline'), 'trailing_comma:': preference('blank') },
 
 		range_expression_bounded: { 'operator:/before': preference('tight'), 'operator:/after': preference('tight') },
-		range_expression_upper_bounded: { 'operator:/after': preference('tight') },
+		range_expression_upper_bounded: { '".."/before': preference('space'), '"..="/before': preference('space'), 'operator:/after': preference('tight') },
 		range_expression_lower_bounded: { 'operator:/before': preference('tight') },
+		range_pattern_upper_bounded: { '".."/before': preference('space'), '"..="/before': preference('space') },
 		unary_expression: { 'operator:/after': preference('tight') },
 		token_tree_punctuation: {
 			'"!"/before': preference('tight'),
@@ -899,11 +905,11 @@ export default grammar(enrich(base), wire({
 			{
 				'0/0': field('start'),
 				'0/1': field('operator'),
-				'0/2': field('end'),
+				'0/3': field('end'),
 				'1/0': field('start'),
 				'1/1': field('operator'),
 				'2/0': field('operator'),
-				'2/1': field('end')
+				'2/2': field('end')
 			},
 			{
 				'0': variant('bounded'),
@@ -913,6 +919,7 @@ export default grammar(enrich(base), wire({
 			}
 		],
 		range_expression_bounded: { '.': refine({ exclusive: { 'operator:': '..' }, inclusive: { 'operator:': '..=' }, legacy: { 'operator:': '...' } }, { default: 'exclusive' }) },
+		range_expression_upper_bounded: { '.': refine({ exclusive: { 'operator:': '..' }, inclusive: { 'operator:': '..=' } }, { default: 'exclusive' }) },
 
 		self_parameter: {
 			0: field('reference'),
@@ -1382,14 +1389,19 @@ export default grammar(enrich(base), wire({
 
 		break_expression: reauthored('misreads-valid-syntax', BREAK_OPERAND_MISREAD, ($) => prec.right(seq('break', optional(field('label', $.label)), optional($._expression)))),
 
-		range_expression: reauthored('misreads-valid-syntax', RANGE_END_MISREAD, ($) =>
-			choice(
-				prec.left(1, seq($._expression, choice('..', '...', '..='), $._expression)),
+		// What follows the dots is the range's end wherever it can begin an
+		// expression. The scanner says so before an operand that starts like an
+		// operator, and the arm that starts with the dots gives way before `{`,
+		// so a bare `..` stands before a block.
+		range_expression: reauthored('misreads-valid-syntax', RANGE_END_MISREAD, ($) => {
+			const beforeOperand = optional($._range_before_operand);
+			return choice(
+				prec.left(1, seq($._expression, choice('..', '...', '..='), beforeOperand, $._expression)),
 				prec.left(1, seq($._expression, '..')),
-				prec.left(1, seq('..', $._expression)),
+				prec(-1, seq(choice('..', '..='), beforeOperand, prec.left(1, $._expression))),
 				'..'
-			)
-		),
+			);
+		}),
 
 		attributed_element: vocabulary(($) => seq(repeat1($.attribute_item), field('expression', $._expression))),
 
@@ -1436,18 +1448,18 @@ export default grammar(enrich(base), wire({
 		),
 		_expression_except_range: reauthored('accepts-invalid-syntax', EXPRESSION_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
 		_path: reauthored('accepts-invalid-syntax', PATH_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
-		_function_signature: vocabulary(() =>
-			edit(copy.base('function_signature_item', { name: '_function_signature' }), { 0: blank(), 1: blank(), '-1': blank(), 'name:': narrow.except(match('metavariable')) })
+		_fn_signature: vocabulary(() =>
+			edit(copy.base('function_signature_item', { name: '_fn_signature' }), { 0: blank(), 1: blank(), '-1': blank(), 'name:': narrow.except(match('metavariable')) })
 		),
 		function_item: reauthored('accepts-invalid-syntax', [...FUNCTION_QUALIFIER_WITNESSES, ...FUNCTION_NAME_METAVARIABLE_WITNESSES], ($, original) =>
-			seq(original.members[0], ...functionQualifiers($), $._function_signature, original.members.at(-1)!)
+			seq(original.members[0], ...functionQualifiers($), $._fn_signature, original.members.at(-1)!)
 		),
 		function_signature_item: reauthored(
 			[
 				['accepts-invalid-syntax', [...FUNCTION_SIGNATURE_QUALIFIER_WITNESSES, ...SIGNATURE_NAME_METAVARIABLE_WITNESSES]],
 				['rejects-valid-syntax', SAFE_FUNCTION_WITNESSES]
 			],
-			($, original) => seq(original.members[0], ...functionQualifiers($, itemSafety()), $._function_signature, ';')
+			($, original) => seq(original.members[0], ...functionQualifiers($, itemSafety()), $._fn_signature, ';')
 		),
 		static_item: reauthored('rejects-valid-syntax', STATIC_SAFETY_WITNESSES, ($, original) => seq(original.members[0], itemSafety(), ...original.members.slice(1))),
 		struct_item: reauthored('rejects-valid-syntax', UNIT_STRUCT_WHERE_WITNESSES, ($, original) =>

@@ -16538,6 +16538,7 @@ export function wrapRangeExpressionUpperBounded(
 		...data,
 		$type: TSKindId.RangeExpressionUpperBounded as const,
 		$with: undefined as unknown as object,
+		operator: O.objectRangeExpressionUpperBounded$operator,
 		end: O.objectRangeExpressionUpperBounded$end,
 		$render: objectRender,
 		toString: handleToString,
@@ -29995,8 +29996,11 @@ function viewRangeExpressionLowerBounded(data: RecordPosition, tree: TreeHandle)
 	return node as unknown as T.RangeExpressionLowerBounded.Parsed;
 }
 
+function viewRangeExpressionUpperBounded$operator(this: RecordHandle) {
+	return childSlot(this, 2);
+}
 function viewRangeExpressionUpperBounded$end(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
+	return viewSlot<T.Expression>(this, 3);
 }
 function viewRangeExpressionUpperBounded(data: RecordPosition, tree: TreeHandle): T.RangeExpressionUpperBounded.Parsed {
 	const node = {
@@ -30006,6 +30010,7 @@ function viewRangeExpressionUpperBounded(data: RecordPosition, tree: TreeHandle)
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		operator: viewRangeExpressionUpperBounded$operator,
 		end: viewRangeExpressionUpperBounded$end,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -32814,7 +32819,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.UseAsClause]: (d, t) => wrapUseAsClause(d as unknown as T.UseAsClause, t),
 	[TSKindId.UseWildcard]: (d, t) => wrapUseWildcard(d as unknown as T.UseWildcard, t),
 	[TSKindId.Parameters]: (d, t) => wrapParameters(d as unknown as T.Parameters, t),
-	[446]: (d, t) => wrapParameters(d as unknown as T.Parameters, t),
+	[447]: (d, t) => wrapParameters(d as unknown as T.Parameters, t),
 	[TSKindId.SelfParameter]: (d, t) => wrapSelfParameter(d as unknown as T.SelfParameter, t),
 	[TSKindId.VariadicParameter]: (d, t) => wrapVariadicParameter(d as unknown as T.VariadicParameter, t),
 	[TSKindId.Parameter]: (d, t) => wrapParameter(d as unknown as T.Parameter, t),
@@ -32906,7 +32911,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeParametersElements]: (d, t) => wrapTypeParametersElements(d as unknown as T.TypeParametersElements, t),
 	[TSKindId.UseClauses]: (d, t) => wrapUseClauses(d as unknown as T.UseClauses, t),
 	[TSKindId.ParametersElements]: (d, t) => wrapParametersElements(d as unknown as T.ParametersElements, t),
-	[447]: (d, t) => wrapParametersElements(d as unknown as T.ParametersElements, t),
+	[448]: (d, t) => wrapParametersElements(d as unknown as T.ParametersElements, t),
 	[TSKindId.UseBoundsElements]: (d, t) => wrapUseBoundsElements(d as unknown as T.UseBoundsElements, t),
 	[TSKindId.TypeArgumentsElements]: (d, t) => wrapTypeArgumentsElements(d as unknown as T.TypeArgumentsElements, t),
 	[TSKindId.ArgumentsElements]: (d, t) => wrapArgumentsElements(d as unknown as T.ArgumentsElements, t),
@@ -32931,7 +32936,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TupleExpressionElements]: (d, t) =>
 		wrapTupleExpressionElements(d as unknown as T.TupleExpressionElements, t),
 	[TSKindId.AttributedParameter]: (d, t) => wrapAttributedParameter(d as unknown as T.AttributedParameter, t),
-	[448]: (d, t) => wrapAttributedParameter(d as unknown as T.AttributedParameter, t),
+	[449]: (d, t) => wrapAttributedParameter(d as unknown as T.AttributedParameter, t),
 	[TSKindId.IntegerLiteralDecimal]: (d, t) => wrapIntegerLiteralDecimal(d as unknown as T.IntegerLiteralDecimal, t),
 	[TSKindId.IntegerLiteralHex]: (d, t) => wrapIntegerLiteralHex(d as unknown as T.IntegerLiteralHex, t),
 	[TSKindId.IntegerLiteralBinary]: (d, t) => wrapIntegerLiteralBinary(d as unknown as T.IntegerLiteralBinary, t),
@@ -33115,7 +33120,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.UseAsClause]: viewUseAsClause,
 	[TSKindId.UseWildcard]: viewUseWildcard,
 	[TSKindId.Parameters]: viewParameters,
-	[446]: viewParameters,
+	[447]: viewParameters,
 	[TSKindId.SelfParameter]: viewSelfParameter,
 	[TSKindId.VariadicParameter]: viewVariadicParameter,
 	[TSKindId.Parameter]: viewParameter,
@@ -33201,7 +33206,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TypeParametersElements]: viewTypeParametersElements,
 	[TSKindId.UseClauses]: viewUseClauses,
 	[TSKindId.ParametersElements]: viewParametersElements,
-	[447]: viewParametersElements,
+	[448]: viewParametersElements,
 	[TSKindId.UseBoundsElements]: viewUseBoundsElements,
 	[TSKindId.TypeArgumentsElements]: viewTypeArgumentsElements,
 	[TSKindId.ArgumentsElements]: viewArgumentsElements,
@@ -33222,7 +33227,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ArrayExpressionListElements]: viewArrayExpressionListElements,
 	[TSKindId.TupleExpressionElements]: viewTupleExpressionElements,
 	[TSKindId.AttributedParameter]: viewAttributedParameter,
-	[448]: viewAttributedParameter,
+	[449]: viewAttributedParameter,
 	[TSKindId.IntegerLiteralDecimal]: viewIntegerLiteralDecimal,
 	[TSKindId.IntegerLiteralHex]: viewIntegerLiteralHex,
 	[TSKindId.IntegerLiteralBinary]: viewIntegerLiteralBinary,
@@ -33761,7 +33766,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapAttributedParameter$attributes$native.call(this);
 		}
 	}),
-	[448]: Object.freeze({
+	[449]: Object.freeze({
 		attributes(this: object) {
 			return isRecordPosition(this)
 				? viewAttributedParameter$attributes$native.call(this as unknown as RecordHandle)

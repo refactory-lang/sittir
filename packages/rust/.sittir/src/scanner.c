@@ -17,6 +17,13 @@
  *    integer before `.` only where a letter follows, so a method whose name
  *    starts with `_` reads as a suffix of the float `1.`. Every character that
  *    can start a name counts.
+ *
+ * 4. misreads-valid-syntax, `a[0..*n]` (a range_expression): upstream ends the
+ *    range at `..` when the next token is also an operator, so this reads as
+ *    `(0..) * n`. rustc takes what follows `..` as the end whenever it can begin
+ *    an expression, except `{` where a struct literal is not allowed. A token of
+ *    no width after the dots says that such an operand follows. `{` gets none:
+ *    the grammar's precedence decides it, by where the range stands.
  */
 #include "tree_sitter/alloc.h"
 #include "tree_sitter/parser.h"
@@ -34,7 +41,18 @@ enum TokenType {
     BLOCK_INNER_DOC_MARKER,
     BLOCK_COMMENT_CONTENT,
     LINE_DOC_CONTENT,
-    ERROR_SENTINEL
+    ERROR_SENTINEL,
+    // sittir's layout kinds, never scanned, stand between upstream's externals
+    // and the grammar's own.
+    LAYOUT_TIGHT,
+    LAYOUT_SPACE,
+    LAYOUT_TAB,
+    LAYOUT_NEWLINE,
+    LAYOUT_BLANKLINE,
+    LAYOUT_DOUBLE_BLANKLINE,
+    LAYOUT_INDENT,
+    LAYOUT_DEDENT,
+    RANGE_BEFORE_OPERAND
 };
 
 typedef struct {
@@ -352,6 +370,74 @@ static inline bool process_block_comment(TSLexer *lexer, const bool *valid_symbo
     return false;
 }
 
+// Steps over the comment at `/`; false when it is no comment, or never closes.
+static inline bool step_over_comment(TSLexer *lexer) {
+    advance(lexer);
+    if (lexer->lookahead == '/') {
+        while (lexer->lookahead != '\n' && !lexer->eof(lexer)) {
+            advance(lexer);
+        }
+        return true;
+    }
+    if (lexer->lookahead != '*') {
+        return false;
+    }
+    advance(lexer);
+    unsigned depth = 1;
+    while (depth > 0 && !lexer->eof(lexer)) {
+        int32_t current = lexer->lookahead;
+        advance(lexer);
+        if (current == '*' && lexer->lookahead == '/') {
+            advance(lexer);
+            depth--;
+        } else if (current == '/' && lexer->lookahead == '*') {
+            advance(lexer);
+            depth++;
+        }
+    }
+    return depth == 0;
+}
+
+// After a range's dots: whether what follows can both begin an expression and
+// continue one, so that it is the range's end. Only looks ahead; the token has
+// no width.
+static inline bool scan_range_before_operand(TSLexer *lexer) {
+    while (lexer->lookahead == '/') {
+        if (!step_over_comment(lexer)) {
+            return false;
+        }
+        while (iswspace(lexer->lookahead)) {
+            advance(lexer);
+        }
+    }
+    switch (lexer->lookahead) {
+        case '*':
+        case '-':
+        case '&':
+        case '|':
+        case '<':
+            advance(lexer);
+            if (lexer->lookahead == '=') {
+                return false;
+            }
+            break;
+        case '.':
+            advance(lexer);
+            if (lexer->lookahead != '.') {
+                return false;
+            }
+            break;
+        case '(':
+        case '[':
+        case '\'':
+            break;
+        default:
+            return false;
+    }
+    lexer->result_symbol = RANGE_BEFORE_OPERAND;
+    return true;
+}
+
 bool tree_sitter_rust_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
     // The documentation states that if the lexical analysis fails for some reason
     // they will mark every state as valid and pass it to the external scanner
@@ -402,8 +488,22 @@ bool tree_sitter_rust_external_scanner_scan(void *payload, TSLexer *lexer, const
         return scan_raw_string_content(scanner, lexer);
     }
 
+    if (valid_symbols[RANGE_BEFORE_OPERAND]) {
+        lexer->mark_end(lexer);
+    }
+
     while (iswspace(lexer->lookahead)) {
         skip(lexer);
+    }
+
+    if (valid_symbols[RANGE_BEFORE_OPERAND]) {
+        bool past_comment = lexer->lookahead == '/';
+        if (scan_range_before_operand(lexer)) {
+            return true;
+        }
+        if (past_comment) {
+            return false;
+        }
     }
 
     if (valid_symbols[RAW_STRING_LITERAL_START] &&

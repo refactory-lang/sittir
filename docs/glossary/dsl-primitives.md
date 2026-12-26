@@ -523,10 +523,12 @@ The options object of a refine form. `default` names the refine form the emitted
  * `externalRoles`. Link reads them from `raw.externalRoles` to drive
  * its symbol-resolution behavior.
  *
- * `sentinel` marks a zero-width external the scanner never emits: it is
- * placed in a rule so that the scanner can see, from whether the token is
- * valid, where the parser is. Link drops every reference to it and mints no
- * kind for it, so it reaches tree-sitter's grammar only.
+ * `sentinel` marks a zero-width external that stands for nothing in the
+ * tree. Either the scanner never emits it: it is placed in a rule so that the
+ * scanner can see, from whether the token is valid, where the parser is. Or
+ * the scanner emits it, always optional in its rule, to tell the parser what
+ * stands next (rust's `_range_before_operand`). Link drops every reference to
+ * it and mints no kind for it, so it reaches tree-sitter's grammar only.
  *
  * The accumulator is scoped to one layer pass via a save/restore
  * pattern (see `withRoleScope`), so nested layer passes don't leak
@@ -540,7 +542,7 @@ The options object of a refine form. `default` names the refine form the emitted
 
 ### `packages/codegen/src/dsl/primitives/role.ts::role`
 
-Declares what an external is for. A `sentinel` is a token the scanner never emits, read only for where it is valid. An arm that needs a sentinel is for the parser only: it makes the lexer take a token there and the parse fail, and the model never has it.
+Declares what an external is for. A `sentinel` is a token of no width that no node holds: one the scanner never emits, read only for where it is valid, or an optional one it emits to tell the parser what stands next. An arm that needs a sentinel is for the parser only: it makes the lexer take a token there and the parse fail, and the model never has it.
 
 #### body
 

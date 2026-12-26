@@ -338,7 +338,7 @@ export const records = {
 	PointerTypeMutableNode: { words: 3, type_: { word: 2 } },
 	RangeExpressionBoundedNode: { words: 5, start: { word: 2 }, operator: { word: 3 }, end: { word: 4 } },
 	RangeExpressionLowerBoundedNode: { words: 3, start: { word: 2 } },
-	RangeExpressionUpperBoundedNode: { words: 3, end: { word: 2 } },
+	RangeExpressionUpperBoundedNode: { words: 4, operator: { word: 2 }, end: { word: 3 } },
 	RangeExpressionUnboundedNode: { words: 2 },
 	ExpressionStatementTerminatedNode: { words: 3, expression: { word: 2 } },
 	MatchArmExpressionNode: { words: 5, attributes: { word: 2, run: true }, match_: { word: 3 }, body: { word: 4 } },

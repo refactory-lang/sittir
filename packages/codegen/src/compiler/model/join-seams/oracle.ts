@@ -111,6 +111,8 @@ export function errorNear(root: TS.Node, from: number, to: number): boolean {
 	return false;
 }
 
+const ERROR_STATE = 0;
+
 export const SEAM_SPACE = ' ';
 export const SPACE_IS_PARSE_ERROR = 'a space at the seam is a parse error';
 export const SPACE_IN_HIDDEN_TOKEN = 'the space lexes into a hidden token';
@@ -225,6 +227,10 @@ export function lexStatesOf(events: readonly LexEvent[], end: number, offset?: n
 		if (event.end === end && (offset === undefined || event.offset === offset) && (symbol === undefined || event.symbol === symbol))
 			out.add(event.state);
 	return out;
+}
+
+export function readsToken(events: readonly LexEvent[], offset: number, end: number): boolean {
+	return events.some((event) => event.state !== ERROR_STATE && event.offset <= offset && event.end === end);
 }
 
 export function spaceIsPadding(events: readonly LexEvent[], seam: number, next: TS.Node): boolean {

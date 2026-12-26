@@ -20794,8 +20794,8 @@ function _buildClosureParametersElements(
 		[
 			[
 				[
-					331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 262, 314, 315, 317, 318,
-					323, 316, 324, 325, 320, 321, 496, 499, 439, 440, 428, 429, 427
+					332, 333, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 330, 1, 263, 315, 316, 318, 319,
+					324, 317, 325, 326, 321, 322, 497, 500, 440, 441, 429, 430, 428
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -24654,18 +24654,35 @@ export function objectRangeExpressionLowerBounded$with$start(this: WithMembers, 
 	return callSetter(this, 'start', args);
 }
 
-export function buildRangeExpressionUpperBounded<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.RangeExpressionUpperBounded, 'end'>>
+export function buildRangeExpressionUpperBounded<EndSlot extends ConfigOf<T.RangeExpressionUpperBounded>['end']>(
+	config: RefusingConfig<
+		| (OmitEach<ConfigOf<T.RangeExpressionUpperBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangeExpressionUpperBounded>,
+		{ end: EndSlot },
+		T.RangeExpressionUpperBounded
+	>
 ): T.RangeExpressionUpperBounded.Bound;
-export function buildRangeExpressionUpperBounded(value: Admit<T.Expression>): T.RangeExpressionUpperBounded.Bound {
-	const _end = kindIdStorage<NonNullable<T.RangeExpressionUpperBounded['_end']>>(value);
+export function buildRangeExpressionUpperBounded(
+	config:
+		| (OmitEach<ConfigOf<T.RangeExpressionUpperBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangeExpressionUpperBounded>
+): T.RangeExpressionUpperBounded.Bound {
+	currentHandle()?.admit?.(TSKindId.RangeExpressionUpperBounded, [config]);
+	const _pinned: Partial<ConfigOf<T.RangeExpressionUpperBounded>> = config;
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangeExpressionUpperBounded['_operator']>>(_pinned.operator);
+	const _end = kindIdStorage<NonNullable<T.RangeExpressionUpperBounded['_end']>>(config.end);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'range_expression_upper_bounded', { end: _end });
+	if (handle !== undefined) admitChildren(handle, 'range_expression_upper_bounded', { operator: _operator, end: _end });
 	const node = {
 		$type: TSKindId.RangeExpressionUpperBounded as const,
+		_operator,
 		_end,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
+		operator: objectRangeExpressionUpperBounded$operator,
 		end: objectRangeExpressionUpperBounded$end,
 		$render: objectRender,
 		toString: handleToString,
@@ -24675,6 +24692,7 @@ export function buildRangeExpressionUpperBounded(value: Admit<T.Expression>): T.
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[WITH]: buildRangeExpressionUpperBounded$with,
 		[Symbol.dispose]: releaseNothing
 	};
@@ -24685,13 +24703,17 @@ export function buildRangeExpressionUpperBounded(value: Admit<T.Expression>): T.
 
 function buildRangeExpressionUpperBounded$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as ConfigOf<T.RangeExpressionUpperBounded>;
 	switch (setter) {
 		case 'end':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildRangeExpressionUpperBounded(value))
+			return applySetter(args, (value: Admit<NonNullable<ConfigOf<T.RangeExpressionUpperBounded>>['end']>) =>
+				rebuilt(node, handle, () => buildRangeExpressionUpperBounded({ ...config, end: value }))
 			);
 	}
 	throw new Error(`range_expression_upper_bounded has no $with.${setter}`);
+}
+export function objectRangeExpressionUpperBounded$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._operator;
 }
 export function objectRangeExpressionUpperBounded$end(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_end');

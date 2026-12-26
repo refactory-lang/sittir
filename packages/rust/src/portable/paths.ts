@@ -284,29 +284,29 @@ export const fixedText = (kind: number): any => {
 			return '\n\n';
 		case 175:
 			return '\n\n\n';
-		case 180:
+		case 181:
 			return ';';
-		case 243:
+		case 244:
 			return '()';
-		case 253:
+		case 254:
 			return '!';
-		case 280:
+		case 281:
 			return '()';
-		case 320:
+		case 321:
 			return '..';
-		case 337:
-			return '!';
 		case 338:
+			return '!';
+		case 339:
 			return '/';
-		case 377:
+		case 378:
 			return 'unsafe';
-		case 399:
+		case 400:
 			return '..';
-		case 439:
+		case 440:
 			return '_';
-		case 497:
+		case 498:
 			return 'crate';
-		case 502:
+		case 503:
 			return 'self';
 		default:
 			return undefined;
@@ -315,9 +315,9 @@ export const fixedText = (kind: number): any => {
 
 const kinds0 = (kind: number): any => {
 	switch (kind) {
-		case 262:
 		case 263:
 		case 264:
+		case 265:
 			return true;
 		default:
 			return false;
@@ -325,9 +325,9 @@ const kinds0 = (kind: number): any => {
 };
 const kinds1 = (kind: number): any => {
 	switch (kind) {
-		case 232:
 		case 233:
 		case 234:
+		case 235:
 			return true;
 		default:
 			return false;
@@ -337,135 +337,135 @@ const holds0 = (items: any) => items.some((item0: any) => valueText(item0, fixed
 const holds1 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '+');
 const holds2 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '?');
 const holds3 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 236) &&
+	items.some((item0: any) => valueKind(item0) === 237) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 236 ? presentItems(item.content()) : []) : []))
-		.some((item0: any) => valueKind(item0) === 390) &&
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 237 ? presentItems(item.content()) : []) : []))
+		.some((item0: any) => valueKind(item0) === 391) &&
 	items
 		.filter(isNode)
-		.flatMap((held: any) => (held.$type === 236 ? presentItems(held.content()) : []))
+		.flatMap((held: any) => (held.$type === 237 ? presentItems(held.content()) : []))
 		.flatMap((item: any) =>
 			isNode(item)
-				? item.$type === 390
+				? item.$type === 391
 					? presentItems(storedSlotRead(item, 'visibilityModifierPublicScope', '_visibility_modifier_public_scope'))
 					: []
 				: []
 		)
-		.some((item0: any) => valueKind(item0) === 389) &&
+		.some((item0: any) => valueKind(item0) === 390) &&
 	items
 		.filter(isNode)
-		.flatMap((held: any) => (held.$type === 236 ? presentItems(held.content()) : []))
+		.flatMap((held: any) => (held.$type === 237 ? presentItems(held.content()) : []))
 		.filter(isNode)
 		.flatMap((held: any) =>
-			held.$type === 390
+			held.$type === 391
 				? presentItems(storedSlotRead(held, 'visibilityModifierPublicScope', '_visibility_modifier_public_scope'))
 				: []
 		)
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 389 ? presentItems(item.content()) : []) : []))
-		.some((item0: any) => valueKind(item0) === 502);
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 390 ? presentItems(item.content()) : []) : []))
+		.some((item0: any) => valueKind(item0) === 503);
 const holds4 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 236) &&
+	items.some((item0: any) => valueKind(item0) === 237) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 236 ? presentItems(item.content()) : []) : []))
-		.some((item0: any) => valueKind(item0) === 390) &&
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 237 ? presentItems(item.content()) : []) : []))
+		.some((item0: any) => valueKind(item0) === 391) &&
 	items
 		.filter(isNode)
-		.flatMap((held: any) => (held.$type === 236 ? presentItems(held.content()) : []))
+		.flatMap((held: any) => (held.$type === 237 ? presentItems(held.content()) : []))
 		.flatMap((item: any) =>
 			isNode(item)
-				? item.$type === 390
+				? item.$type === 391
 					? presentItems(storedSlotRead(item, 'visibilityModifierPublicScope', '_visibility_modifier_public_scope'))
 					: []
 				: []
 		)
-		.some((item0: any) => valueKind(item0) === 389) &&
+		.some((item0: any) => valueKind(item0) === 390) &&
 	items
 		.filter(isNode)
-		.flatMap((held: any) => (held.$type === 236 ? presentItems(held.content()) : []))
+		.flatMap((held: any) => (held.$type === 237 ? presentItems(held.content()) : []))
 		.filter(isNode)
 		.flatMap((held: any) =>
-			held.$type === 390
+			held.$type === 391
 				? presentItems(storedSlotRead(held, 'visibilityModifierPublicScope', '_visibility_modifier_public_scope'))
 				: []
 		)
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 389 ? presentItems(item.content()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 390 ? presentItems(item.content()) : []) : []))
 		.some((item0: any) => valueKind(item0) === 130);
 const holds5 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 236) &&
+	items.some((item0: any) => valueKind(item0) === 237) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 236 ? presentItems(item.content()) : []) : []))
-		.some((item0: any) => valueKind(item0) === 390) &&
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 237 ? presentItems(item.content()) : []) : []))
+		.some((item0: any) => valueKind(item0) === 391) &&
 	items
 		.filter(isNode)
-		.flatMap((held: any) => (held.$type === 236 ? presentItems(held.content()) : []))
+		.flatMap((held: any) => (held.$type === 237 ? presentItems(held.content()) : []))
 		.flatMap((item: any) =>
 			isNode(item)
-				? item.$type === 390
+				? item.$type === 391
 					? presentItems(storedSlotRead(item, 'visibilityModifierPublicScope', '_visibility_modifier_public_scope'))
 					: []
 				: []
 		)
-		.some((item0: any) => valueKind(item0) === 389) &&
+		.some((item0: any) => valueKind(item0) === 390) &&
 	items
 		.filter(isNode)
-		.flatMap((held: any) => (held.$type === 236 ? presentItems(held.content()) : []))
+		.flatMap((held: any) => (held.$type === 237 ? presentItems(held.content()) : []))
 		.filter(isNode)
 		.flatMap((held: any) =>
-			held.$type === 390
+			held.$type === 391
 				? presentItems(storedSlotRead(held, 'visibilityModifierPublicScope', '_visibility_modifier_public_scope'))
 				: []
 		)
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 389 ? presentItems(item.content()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 390 ? presentItems(item.content()) : []) : []))
 		.some((item0: any) => valueKind(item0) === 129);
 const holds6 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 236) &&
+	items.some((item0: any) => valueKind(item0) === 237) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 236 ? presentItems(item.content()) : []) : []))
-		.some((item0: any) => valueKind(item0) === 390) &&
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 237 ? presentItems(item.content()) : []) : []))
+		.some((item0: any) => valueKind(item0) === 391) &&
 	items
 		.filter(isNode)
-		.flatMap((held: any) => (held.$type === 236 ? presentItems(held.content()) : []))
+		.flatMap((held: any) => (held.$type === 237 ? presentItems(held.content()) : []))
 		.flatMap((item: any) =>
 			isNode(item)
-				? item.$type === 390
+				? item.$type === 391
 					? presentItems(storedSlotRead(item, 'visibilityModifierPublicScope', '_visibility_modifier_public_scope'))
 					: []
 				: []
 		)
-		.some((item0: any) => valueKind(item0) === 389) &&
+		.some((item0: any) => valueKind(item0) === 390) &&
 	items
 		.filter(isNode)
-		.flatMap((held: any) => (held.$type === 236 ? presentItems(held.content()) : []))
+		.flatMap((held: any) => (held.$type === 237 ? presentItems(held.content()) : []))
 		.filter(isNode)
 		.flatMap((held: any) =>
-			held.$type === 390
+			held.$type === 391
 				? presentItems(storedSlotRead(held, 'visibilityModifierPublicScope', '_visibility_modifier_public_scope'))
 				: []
 		)
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 389 ? presentItems(item.content()) : []) : []))
-		.some((item0: any) => valueKind(item0) === 388);
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 390 ? presentItems(item.content()) : []) : []))
+		.some((item0: any) => valueKind(item0) === 389);
 const holds7 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 236) &&
+	items.some((item0: any) => valueKind(item0) === 237) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 236 ? presentItems(item.content()) : []) : []))
-		.some((item0: any) => valueKind(item0) === 390);
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 237 ? presentItems(item.content()) : []) : []))
+		.some((item0: any) => valueKind(item0) === 391);
 const holds8 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 236) &&
+	items.some((item0: any) => valueKind(item0) === 237) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 236 ? presentItems(item.content()) : []) : []))
-		.some((item0: any) => valueKind(item0) === 497);
-const holds9 = (items: any) => items.some((item0: any) => valueKind(item0) === 205);
-const holds10 = (items: any) => items.some((item0: any) => valueKind(item0) === 203);
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 237 ? presentItems(item.content()) : []) : []))
+		.some((item0: any) => valueKind(item0) === 498);
+const holds9 = (items: any) => items.some((item0: any) => valueKind(item0) === 206);
+const holds10 = (items: any) => items.some((item0: any) => valueKind(item0) === 204);
 const holds11 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '-');
-const holds12 = (items: any) => items.some((item0: any) => valueKind(item0) === 192);
+const holds12 = (items: any) => items.some((item0: any) => valueKind(item0) === 193);
 const holds13 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '..=');
 const holds14 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '...');
 const holds15 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '..');
 const holds16 = (items: any) =>
 	!items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 231 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueKind(item0) === 459);
-export const pathOf186 = (node: any): any => {
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 232 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueKind(item0) === 460);
+export const pathOf187 = (node: any): any => {
 	const node_fragment = node.fragment();
 	const node_fragment_items = presentItems(node_fragment);
 	const held0 = node_fragment_items.some((item0: any) => valueText(item0, fixedText) === 'expr');
@@ -501,7 +501,7 @@ export const pathOf186 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf187 = (node: any): any => {
+export const pathOf188 = (node: any): any => {
 	const node_kleene = node.kleene();
 	const node_kleene_items = presentItems(node_kleene);
 	const held0 = holds0(node_kleene_items);
@@ -513,7 +513,7 @@ export const pathOf187 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf190 = (node: any): any => {
+export const pathOf191 = (node: any): any => {
 	const node_kleene = node.kleene();
 	const node_kleene_items = presentItems(node_kleene);
 	const held0 = holds0(node_kleene_items);
@@ -525,7 +525,7 @@ export const pathOf190 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf199 = (node: any): any => {
+export const pathOf200 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -543,7 +543,7 @@ export const pathOf199 = (node: any): any => {
 	return 'declaration.type.union';
 };
 
-export const pathOf200 = (node: any): any => {
+export const pathOf201 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -561,7 +561,7 @@ export const pathOf200 = (node: any): any => {
 	return 'declaration.type.enum';
 };
 
-export const pathOf202 = (node: any): any => {
+export const pathOf203 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const node_body = node.body();
@@ -609,7 +609,7 @@ export const pathOf202 = (node: any): any => {
 	return 'declaration.member.enum_member';
 };
 
-export const pathOf204 = (node: any): any => {
+export const pathOf205 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held1 = holds3(node_visibilityModifier_items);
@@ -627,7 +627,7 @@ export const pathOf204 = (node: any): any => {
 	return 'declaration.member.field.public.internal';
 };
 
-export const pathOf206 = (node: any): any => {
+export const pathOf207 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -645,7 +645,7 @@ export const pathOf206 = (node: any): any => {
 	return 'declaration.import.package';
 };
 
-export const pathOf207 = (node: any): any => {
+export const pathOf208 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -663,7 +663,7 @@ export const pathOf207 = (node: any): any => {
 	return 'declaration.constant';
 };
 
-export const pathOf208 = (node: any): any => {
+export const pathOf209 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -681,7 +681,7 @@ export const pathOf208 = (node: any): any => {
 	return 'declaration.variable';
 };
 
-export const pathOf209 = (node: any): any => {
+export const pathOf210 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -699,7 +699,7 @@ export const pathOf209 = (node: any): any => {
 	return 'declaration.type.type_alias';
 };
 
-export const pathOf210 = (node: any): any => {
+export const pathOf211 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -717,7 +717,7 @@ export const pathOf210 = (node: any): any => {
 	return 'declaration.function';
 };
 
-export const pathOf211 = (node: any): any => {
+export const pathOf212 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -735,7 +735,7 @@ export const pathOf211 = (node: any): any => {
 	return 'declaration.function.signature';
 };
 
-export const pathOf215 = (node: any): any => {
+export const pathOf216 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -753,7 +753,7 @@ export const pathOf215 = (node: any): any => {
 	return 'declaration.type.interface.trait';
 };
 
-export const pathOf225 = (node: any): any => {
+export const pathOf226 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -771,7 +771,7 @@ export const pathOf225 = (node: any): any => {
 	return 'statement.import';
 };
 
-export const pathOf234 = (node: any): any => {
+export const pathOf235 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const held0 = node_name_items.some((item0: any) => valueKind(item0) === 128);
@@ -779,7 +779,7 @@ export const pathOf234 = (node: any): any => {
 	return 'declaration.parameter';
 };
 
-export const pathOf266 = (node: any): any => {
+export const pathOf267 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held1 = holds11(node_operator_items);
@@ -791,7 +791,7 @@ export const pathOf266 = (node: any): any => {
 	return 'expression.unary.deref';
 };
 
-export const pathOf269 = (node: any): any => {
+export const pathOf270 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held1 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '<<');
@@ -853,7 +853,7 @@ export const pathOf269 = (node: any): any => {
 	return 'expression.binary.logical.or';
 };
 
-export const pathOf271 = (node: any): any => {
+export const pathOf272 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '+=');
@@ -879,21 +879,21 @@ export const pathOf271 = (node: any): any => {
 	return 'expression.assignment.compound';
 };
 
-export const pathOf275 = (node: any): any => {
+export const pathOf276 = (node: any): any => {
 	const node_function = node.function();
 	const node_function_items = presentItems(node_function);
 	const held1 =
-		node_function_items.some((item0: any) => valueKind(item0) === 244) &&
+		node_function_items.some((item0: any) => valueKind(item0) === 245) &&
 		node_function_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 244 ? presentItems(item.function()) : []) : []))
-			.some((item0: any) => valueKind(item0) === 307);
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 245 ? presentItems(item.function()) : []) : []))
+			.some((item0: any) => valueKind(item0) === 308);
 	const held2 =
-		node_function_items.some((item0: any) => valueKind(item0) === 244) &&
+		node_function_items.some((item0: any) => valueKind(item0) === 245) &&
 		node_function_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 244 ? presentItems(item.function()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 245 ? presentItems(item.function()) : []) : []))
 			.some((item0: any) => kinds0(valueKind(item0)));
-	const held3 = node_function_items.some((item0: any) => valueKind(item0) === 307);
-	const held4 = node_function_items.some((item0: any) => valueKind(item0) === 262);
+	const held3 = node_function_items.some((item0: any) => valueKind(item0) === 308);
+	const held4 = node_function_items.some((item0: any) => valueKind(item0) === 263);
 	if (!held1 && !held2 && !held3 && !held4) return 'expression.call';
 	if (held1) return 'expression.call.member';
 	if (held2) return 'expression.call.qualified';
@@ -901,7 +901,7 @@ export const pathOf275 = (node: any): any => {
 	return 'expression.call.qualified';
 };
 
-export const pathOf331 = (node: any): any => {
+export const pathOf332 = (node: any): any => {
 	const node_stringOpen = node.stringOpen();
 	const node_stringOpen_items = presentItems(node_stringOpen);
 	const held0 = node_stringOpen_items.some((item0: any) => valueText(item0, fixedText) === '"');
@@ -913,7 +913,7 @@ export const pathOf331 = (node: any): any => {
 	return 'literal.string';
 };
 
-export const pathOf332 = (node: any): any => {
+export const pathOf333 = (node: any): any => {
 	const node_rawStringLiteralStart = node.rawStringLiteralStart();
 	const node_rawStringLiteralStart_items = presentItems(node_rawStringLiteralStart);
 	const held0 = node_rawStringLiteralStart_items.some((item0: any): any => {
@@ -929,27 +929,27 @@ export const pathOf332 = (node: any): any => {
 	return 'literal.string.raw';
 };
 
-export const pathOf336 = (node: any): any => {
+export const pathOf337 = (node: any): any => {
 	const node_content = node.content();
 	const node_content_items = presentItems(node_content);
-	const held1 = node_content_items.some((item0: any) => valueKind(item0) === 408);
-	const held2 = node_content_items.some((item0: any) => valueKind(item0) === 409);
+	const held1 = node_content_items.some((item0: any) => valueKind(item0) === 409);
+	const held2 = node_content_items.some((item0: any) => valueKind(item0) === 410);
 	if (!held1 && !held2) return 'comment.line';
 	if (!held2) return 'comment.line.doc';
 	return 'comment.line.doc.inner';
 };
 
-export const pathOf339 = (node: any): any => {
+export const pathOf340 = (node: any): any => {
 	const node_content = node.content();
 	const node_content_items = presentItems(node_content);
-	const held1 = node_content_items.some((item0: any) => valueKind(item0) === 410);
-	const held2 = node_content_items.some((item0: any) => valueKind(item0) === 411);
+	const held1 = node_content_items.some((item0: any) => valueKind(item0) === 411);
+	const held2 = node_content_items.some((item0: any) => valueKind(item0) === 412);
 	if (!held1 && !held2) return 'comment.block';
 	if (!held2) return 'comment.block.doc';
 	return 'comment.block.doc.inner';
 };
 
-export const pathOf376 = (node: any): any => {
+export const pathOf377 = (node: any): any => {
 	const node_attributes = storedSlotRead(node, 'attributes', '_attributes');
 	const node_attributes_items = presentItems(node_attributes);
 	const node_content = node.content();
@@ -959,7 +959,7 @@ export const pathOf376 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf390 = (node: any): any => {
+export const pathOf391 = (node: any): any => {
 	const node_visibilityModifierPublicScope = storedSlotRead(
 		node,
 		'visibilityModifierPublicScope',
@@ -967,48 +967,30 @@ export const pathOf390 = (node: any): any => {
 	);
 	const node_visibilityModifierPublicScope_items = presentItems(node_visibilityModifierPublicScope);
 	const held0 =
-		node_visibilityModifierPublicScope_items.some((item0: any) => valueKind(item0) === 389) &&
+		node_visibilityModifierPublicScope_items.some((item0: any) => valueKind(item0) === 390) &&
 		node_visibilityModifierPublicScope_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 389 ? presentItems(item.content()) : []) : []))
-			.some((item0: any) => valueKind(item0) === 502);
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 390 ? presentItems(item.content()) : []) : []))
+			.some((item0: any) => valueKind(item0) === 503);
 	if (held0) return 'modifier.visibility.private';
 	const held1 =
-		node_visibilityModifierPublicScope_items.some((item0: any) => valueKind(item0) === 389) &&
+		node_visibilityModifierPublicScope_items.some((item0: any) => valueKind(item0) === 390) &&
 		node_visibilityModifierPublicScope_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 389 ? presentItems(item.content()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 390 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKind(item0) === 130);
 	if (held1) return 'modifier.visibility.public.internal';
 	const held2 =
-		node_visibilityModifierPublicScope_items.some((item0: any) => valueKind(item0) === 389) &&
+		node_visibilityModifierPublicScope_items.some((item0: any) => valueKind(item0) === 390) &&
 		node_visibilityModifierPublicScope_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 389 ? presentItems(item.content()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 390 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKind(item0) === 129);
 	if (held2) return 'modifier.visibility.public.parent';
 	const held3 =
-		node_visibilityModifierPublicScope_items.some((item0: any) => valueKind(item0) === 389) &&
+		node_visibilityModifierPublicScope_items.some((item0: any) => valueKind(item0) === 390) &&
 		node_visibilityModifierPublicScope_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 389 ? presentItems(item.content()) : []) : []))
-			.some((item0: any) => valueKind(item0) === 388);
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 390 ? presentItems(item.content()) : []) : []))
+			.some((item0: any) => valueKind(item0) === 389);
 	if (held3) return 'modifier.visibility.public.restricted';
 	return 'modifier.visibility.public';
-};
-
-export const pathOf395 = (node: any): any => {
-	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
-	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
-	const held0 = holds3(node_visibilityModifier_items);
-	if (held0) return 'declaration.module.private';
-	const held1 = holds4(node_visibilityModifier_items);
-	if (held1) return 'declaration.module.public.internal';
-	const held2 = holds5(node_visibilityModifier_items);
-	if (held2) return 'declaration.module.public.parent';
-	const held3 = holds6(node_visibilityModifier_items);
-	if (held3) return 'declaration.module.public.restricted';
-	const held4 = holds7(node_visibilityModifier_items);
-	const held5 = holds8(node_visibilityModifier_items);
-	if (held4 && !held5) return 'declaration.module.public';
-	if (held5) return 'declaration.module.public.internal';
-	return 'declaration.module';
 };
 
 export const pathOf396 = (node: any): any => {
@@ -1029,7 +1011,25 @@ export const pathOf396 = (node: any): any => {
 	return 'declaration.module';
 };
 
-export const pathOf400 = (node: any): any => {
+export const pathOf397 = (node: any): any => {
+	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
+	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
+	const held0 = holds3(node_visibilityModifier_items);
+	if (held0) return 'declaration.module.private';
+	const held1 = holds4(node_visibilityModifier_items);
+	if (held1) return 'declaration.module.public.internal';
+	const held2 = holds5(node_visibilityModifier_items);
+	if (held2) return 'declaration.module.public.parent';
+	const held3 = holds6(node_visibilityModifier_items);
+	if (held3) return 'declaration.module.public.restricted';
+	const held4 = holds7(node_visibilityModifier_items);
+	const held5 = holds8(node_visibilityModifier_items);
+	if (held4 && !held5) return 'declaration.module.public';
+	if (held5) return 'declaration.module.public.internal';
+	return 'declaration.module';
+};
+
+export const pathOf401 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds13(node_operator_items);
@@ -1041,7 +1041,17 @@ export const pathOf400 = (node: any): any => {
 	return 'expression.range';
 };
 
-export const pathOf427 = (node: any): any => {
+export const pathOf403 = (node: any): any => {
+	const node_operator = node.operator();
+	const node_operator_items = presentItems(node_operator);
+	const held0 = holds13(node_operator_items);
+	if (held0) return 'expression.range.inclusive';
+	const held1 = holds15(node_operator_items);
+	if (held1) return 'expression.range.exclusive';
+	return 'expression.range';
+};
+
+export const pathOf428 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds13(node_operator_items);
@@ -1051,7 +1061,7 @@ export const pathOf427 = (node: any): any => {
 	return 'pattern.expression.range';
 };
 
-export const pathOf428 = (node: any): any => {
+export const pathOf429 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds13(node_operator_items);
@@ -1063,7 +1073,7 @@ export const pathOf428 = (node: any): any => {
 	return 'pattern.expression.range';
 };
 
-export const pathOf432 = (node: any): any => {
+export const pathOf433 = (node: any): any => {
 	const node_attributeItems = storedSlotRead(node, 'attributeItems', '_attribute_item');
 	const node_attributeItems_items = presentItems(node_attributeItems);
 	const held0 = holds12(node_attributeItems_items);
@@ -1071,7 +1081,7 @@ export const pathOf432 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf433 = (node: any): any => {
+export const pathOf434 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -1089,7 +1099,7 @@ export const pathOf433 = (node: any): any => {
 	return 'declaration.member.field';
 };
 
-export const pathOf448 = (node: any): any => {
+export const pathOf449 = (node: any): any => {
 	const node_attributes = storedSlotRead(node, 'attributes', '_attributes');
 	const node_attributes_items = presentItems(node_attributes);
 	const node_content = node.content();
@@ -1099,7 +1109,7 @@ export const pathOf448 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf451 = (node: any): any => {
+export const pathOf452 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -1117,7 +1127,7 @@ export const pathOf451 = (node: any): any => {
 	return 'declaration.type.struct';
 };
 
-export const pathOf452 = (node: any): any => {
+export const pathOf453 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -1135,7 +1145,7 @@ export const pathOf452 = (node: any): any => {
 	return 'declaration.type.struct.tuple';
 };
 
-export const pathOf453 = (node: any): any => {
+export const pathOf454 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -1153,7 +1163,7 @@ export const pathOf453 = (node: any): any => {
 	return 'declaration.type.struct.unit';
 };
 
-export const pathOf501 = (node: any): any => {
+export const pathOf502 = (node: any): any => {
 	const node_parameters = storedSlotRead(node, 'parameters', '_parameters');
 	const node_parameters_items = presentItems(node_parameters);
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
@@ -1174,20 +1184,20 @@ export const pathOf501 = (node: any): any => {
 	if (held6) return 'declaration.member.method.static';
 	const held7 =
 		node_parameters_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 231 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 232 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueKind(item0) === 460) &&
+		node_parameters_items
+			.filter(isNode)
+			.flatMap((held: any) => (held.$type === 232 ? presentItems(held.elements()) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 460 ? presentItems(item.receiver()) : []) : []))
 			.some((item0: any) => valueKind(item0) === 459) &&
 		node_parameters_items
 			.filter(isNode)
-			.flatMap((held: any) => (held.$type === 231 ? presentItems(held.elements()) : []))
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 459 ? presentItems(item.receiver()) : []) : []))
-			.some((item0: any) => valueKind(item0) === 458) &&
-		node_parameters_items
+			.flatMap((held: any) => (held.$type === 232 ? presentItems(held.elements()) : []))
 			.filter(isNode)
-			.flatMap((held: any) => (held.$type === 231 ? presentItems(held.elements()) : []))
-			.filter(isNode)
-			.flatMap((held: any) => (held.$type === 459 ? presentItems(held.receiver()) : []))
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 458 ? presentItems(item.content()) : []) : []))
-			.some((item0: any) => valueKind(item0) === 232);
+			.flatMap((held: any) => (held.$type === 460 ? presentItems(held.receiver()) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 459 ? presentItems(item.content()) : []) : []))
+			.some((item0: any) => valueKind(item0) === 233);
 	const held9 = holds3(node_visibilityModifier_items);
 	const held10 = holds4(node_visibilityModifier_items);
 	const held11 = holds5(node_visibilityModifier_items);
@@ -1204,7 +1214,7 @@ export const pathOf501 = (node: any): any => {
 	return 'declaration.member.method.public.internal';
 };
 
-export const pathOf503 = (node: any): any => {
+export const pathOf504 = (node: any): any => {
 	const node_parameters = storedSlotRead(node, 'parameters', '_parameters');
 	const node_parameters_items = presentItems(node_parameters);
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');

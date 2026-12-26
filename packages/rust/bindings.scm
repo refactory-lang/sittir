@@ -443,7 +443,8 @@
 (range_expression_bounded operator: "...") @expression.range.inclusive.legacy
 (range_expression_bounded operator: "..") @expression.range.exclusive
 (range_expression_lower_bounded !end) @expression.range.exclusive
-(range_expression_upper_bounded !start) @expression.range.exclusive
+(range_expression_upper_bounded operator: "..=") @expression.range.inclusive
+(range_expression_upper_bounded operator: "..") @expression.range.exclusive
 (range_expression_unbounded !start !end) @expression.range.exclusive
 (type_cast_expression) @expression.cast.conversion
 (type_cast_expression value: (_) @expression)

@@ -4907,6 +4907,24 @@ function _resolve49(v: unknown, where: string): any {
 }
 
 function _resolve50(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+			return v;
+		case 'string':
+			switch (v) {
+				case '..':
+					return TSKindId.DotDot;
+				case '..=':
+					return TSKindId.DotDotEq;
+			}
+			break;
+	}
+	return _refuse(v, where, 'one of "..", "..="');
+}
+
+function _resolve51(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4959,7 +4977,7 @@ function _resolve_block_comment_content(v: unknown, where: string): any {
 	return _refuse(v, where, '_block_comment_content');
 }
 
-function _resolve51(v: unknown, where: string): any {
+function _resolve52(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place66(v);
 	switch (typeof v) {
@@ -5110,7 +5128,7 @@ function _resolve_macro_rules(v: unknown, where: string): any {
 	return _refuse(v, where, 'macro_rules');
 }
 
-function _resolve52(v: unknown, where: string): any {
+function _resolve53(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -5162,7 +5180,7 @@ function _resolve52(v: unknown, where: string): any {
 	return _refuse(v, where, '_literal_pattern, self_module, super, crate, identifier, qualified_identifier');
 }
 
-function _resolve53(v: unknown, where: string): any {
+function _resolve54(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -5180,7 +5198,7 @@ function _resolve53(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "..=", ".."');
 }
 
-function _resolve54(v: unknown, where: string): any {
+function _resolve55(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -5200,7 +5218,7 @@ function _resolve54(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "...", "..=", ".."');
 }
 
-function _resolve55(v: unknown, where: string): any {
+function _resolve56(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -5215,7 +5233,7 @@ function _resolve55(v: unknown, where: string): any {
 	return _refuse(v, where, 'match_arm, last_match_arm');
 }
 
-function _resolve56(v: unknown, where: string): any {
+function _resolve57(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place70(v);
 	switch (typeof v) {
@@ -5233,7 +5251,7 @@ function _resolve56(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, qualified_identifier, generic_type, function_type_trait, bounded_type');
 }
 
-function _resolve57(v: unknown, where: string): any {
+function _resolve58(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place71(v);
 	switch (typeof v) {
@@ -5387,7 +5405,7 @@ function _resolve_ordered_field_declaration_list(v: unknown, where: string): any
 	return _refuse(v, where, 'ordered_field_declaration_list');
 }
 
-function _resolve58(v: unknown, where: string): any {
+function _resolve59(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -5414,7 +5432,7 @@ function _resolve58(v: unknown, where: string): any {
 	return _refuse(v, where, '_declaration_statement');
 }
 
-function _resolve59(v: unknown, where: string): any {
+function _resolve60(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -5441,7 +5459,7 @@ function _resolve59(v: unknown, where: string): any {
 	return _refuse(v, where, '_declaration_statement');
 }
 
-function _resolve60(v: unknown, where: string): any {
+function _resolve61(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -5569,7 +5587,7 @@ function _resolve_parameters_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'parameters_elements');
 }
 
-function _resolve61(v: unknown, where: string): any {
+function _resolve62(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place79(v);
 	switch (typeof v) {
@@ -5696,7 +5714,7 @@ function _resolve61(v: unknown, where: string): any {
 	);
 }
 
-function _resolve62(v: unknown, where: string): any {
+function _resolve63(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -5734,7 +5752,7 @@ function _resolve62(v: unknown, where: string): any {
 	);
 }
 
-function _resolve63(v: unknown, where: string): any {
+function _resolve64(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -8011,7 +8029,7 @@ function _tagged69(
 	switch (v.$type) {
 		case TSKindId.LetChain:
 			return coerceToLetChain(v as never);
-		case 498:
+		case 499:
 			return coerceToLetChain(v as never);
 		default:
 			return _tagged71(v, where);
@@ -14197,25 +14215,26 @@ export function coerceToRangeExpressionLowerBounded(
 }
 
 export function coerceToRangeExpressionUpperBounded<const I extends T.RangeExpressionUpperBounded.Loose>(
-	input: RefusingInput<
-		I,
-		| T.RangeExpressionUpperBounded.Loose
-		| RefusedWordsAt<T.RangeExpressionUpperBounded, 'end'>
-		| ShadowedTextsAt<T.RangeExpressionUpperBounded, 'end'>
-	>
+	input: RefusingInput<I, T.RangeExpressionUpperBounded.Loose>
 ): ReturnType<typeof F.buildRangeExpressionUpperBounded>;
 
 export function coerceToRangeExpressionUpperBounded(
 	input: T.RangeExpressionUpperBounded.Loose
 ): ReturnType<typeof F.buildRangeExpressionUpperBounded> {
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'end', TSKindId.RangeExpressionUpperBounded))
-		currentHandle()?.admit?.(TSKindId.RangeExpressionUpperBounded, [input], undefined, true);
-	return F.buildRangeExpressionUpperBounded(
-		_resolve_expression(
-			configFieldOr(input, 'end', () => input, TSKindId.RangeExpressionUpperBounded),
-			'RangeExpressionUpperBounded.end'
-		)
-	);
+	if (!_isLooseConfig<T.RangeExpressionUpperBounded.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.RangeExpressionUpperBounded, input);
+		return input as unknown as ReturnType<typeof F.buildRangeExpressionUpperBounded>;
+	}
+	currentHandle()?.admit?.(TSKindId.RangeExpressionUpperBounded, [input], undefined, true);
+	const _config = {
+		end: _resolve_expression(input.end, 'RangeExpressionUpperBounded.end')
+	};
+	return input.operator === undefined
+		? F.buildRangeExpressionUpperBounded(_config)
+		: F.buildRangeExpressionUpperBounded({
+				..._config,
+				operator: _resolve50(input.operator, 'RangeExpressionUpperBounded.operator')
+			});
 }
 
 export function coerceToRangeExpressionUnbounded<const I extends T.RangeExpressionUnbounded.Loose | undefined>(
@@ -14293,7 +14312,7 @@ export function coerceToMatchArmBlock(input: T.MatchArmBlock.Loose): ReturnType<
 	return F.buildMatchArmBlock({
 		attributes: _each(input.attributes, _resolve30, 'MatchArmBlock.attributes'),
 		match: _resolve_match_pattern(input.match, 'MatchArmBlock.match'),
-		body: _resolve50(input.body, 'MatchArmBlock.body')
+		body: _resolve51(input.body, 'MatchArmBlock.body')
 	});
 }
 
@@ -14454,7 +14473,7 @@ export function coerceToDelimTokenTreeParen(
 			coerceToDelimTokenTreeParen as (...args: readonly unknown[]) => ReturnType<typeof F.buildDelimTokenTreeParen>
 		)(...configArguments(input[0], 'tokens'));
 	const _elems = restItems(input);
-	return F.buildDelimTokenTreeParen(...listStorage<any>(_each(_elems, _resolve51, 'DelimTokenTreeParen.tokens')));
+	return F.buildDelimTokenTreeParen(...listStorage<any>(_each(_elems, _resolve52, 'DelimTokenTreeParen.tokens')));
 }
 
 export function coerceToDelimTokenTreeBracket(): T.EmptyDelimTokenTreeBracket;
@@ -14472,7 +14491,7 @@ export function coerceToDelimTokenTreeBracket(
 			coerceToDelimTokenTreeBracket as (...args: readonly unknown[]) => ReturnType<typeof F.buildDelimTokenTreeBracket>
 		)(...configArguments(input[0], 'tokens'));
 	const _elems = restItems(input);
-	return F.buildDelimTokenTreeBracket(...listStorage<any>(_each(_elems, _resolve51, 'DelimTokenTreeBracket.tokens')));
+	return F.buildDelimTokenTreeBracket(...listStorage<any>(_each(_elems, _resolve52, 'DelimTokenTreeBracket.tokens')));
 }
 
 export function coerceToDelimTokenTreeBrace(): T.EmptyDelimTokenTreeBrace;
@@ -14490,7 +14509,7 @@ export function coerceToDelimTokenTreeBrace(
 			coerceToDelimTokenTreeBrace as (...args: readonly unknown[]) => ReturnType<typeof F.buildDelimTokenTreeBrace>
 		)(...configArguments(input[0], 'tokens'));
 	const _elems = restItems(input);
-	return F.buildDelimTokenTreeBrace(...listStorage<any>(_each(_elems, _resolve51, 'DelimTokenTreeBrace.tokens')));
+	return F.buildDelimTokenTreeBrace(...listStorage<any>(_each(_elems, _resolve52, 'DelimTokenTreeBrace.tokens')));
 }
 
 export function coerceToFieldPatternShorthand<const I extends T.FieldPatternShorthand.Loose>(
@@ -14610,13 +14629,13 @@ export function coerceToRangePatternUpperBounded(
 	}
 	currentHandle()?.admit?.(TSKindId.RangePatternUpperBounded, [input], undefined, true);
 	const _config = {
-		end: _resolve52(input.end, 'RangePatternUpperBounded.end')
+		end: _resolve53(input.end, 'RangePatternUpperBounded.end')
 	};
 	return input.operator === undefined
 		? F.buildRangePatternUpperBounded(_config)
 		: F.buildRangePatternUpperBounded({
 				..._config,
-				operator: _resolve53(input.operator, 'RangePatternUpperBounded.operator')
+				operator: _resolve54(input.operator, 'RangePatternUpperBounded.operator')
 			});
 }
 
@@ -14633,12 +14652,12 @@ export function coerceToRangePatternBounded(
 	}
 	currentHandle()?.admit?.(TSKindId.RangePatternBounded, [input], undefined, true);
 	const _config = {
-		start: _resolve52(input.start, 'RangePatternBounded.start'),
-		end: _resolve52(input.end, 'RangePatternBounded.end')
+		start: _resolve53(input.start, 'RangePatternBounded.start'),
+		end: _resolve53(input.end, 'RangePatternBounded.end')
 	};
 	return input.operator === undefined
 		? F.buildRangePatternBounded(_config)
-		: F.buildRangePatternBounded({ ..._config, operator: _resolve54(input.operator, 'RangePatternBounded.operator') });
+		: F.buildRangePatternBounded({ ..._config, operator: _resolve55(input.operator, 'RangePatternBounded.operator') });
 }
 
 export function coerceToRangePatternLowerBounded<const I extends T.RangePatternLowerBounded.Loose>(
@@ -14658,7 +14677,7 @@ export function coerceToRangePatternLowerBounded(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'start', TSKindId.RangePatternLowerBounded))
 		currentHandle()?.admit?.(TSKindId.RangePatternLowerBounded, [input], undefined, true);
 	return F.buildRangePatternLowerBounded(
-		_resolve52(
+		_resolve53(
 			configFieldOr(input, 'start', () => input, TSKindId.RangePatternLowerBounded),
 			'RangePatternLowerBounded.start'
 		)
@@ -14771,7 +14790,7 @@ export function coerceToMatchBlockArms(...input: T.MatchBlockArms.LooseArgs): Re
 			...configArguments(input[0], 'arms')
 		);
 	const _elems = restItems(input);
-	return F.buildMatchBlockArms(..._each(_elems, _resolve55, 'MatchBlockArms.arms'));
+	return F.buildMatchBlockArms(..._each(_elems, _resolve56, 'MatchBlockArms.arms'));
 }
 
 export function coerceToParenthesizedTraitBound<const I extends T.ParenthesizedTraitBound.Loose>(
@@ -14786,7 +14805,7 @@ export function coerceToParenthesizedTraitBound(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.ParenthesizedTraitBound))
 		currentHandle()?.admit?.(TSKindId.ParenthesizedTraitBound, [input], undefined, true);
 	return F.buildParenthesizedTraitBound(
-		_resolve56(
+		_resolve57(
 			configFieldOr(input, 'type', () => input, TSKindId.ParenthesizedTraitBound),
 			'ParenthesizedTraitBound.type'
 		)
@@ -14812,7 +14831,7 @@ export function coerceToParenthesizedPattern(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.ParenthesizedPattern))
 		currentHandle()?.admit?.(TSKindId.ParenthesizedPattern, [input], undefined, true);
 	return F.buildParenthesizedPattern(
-		_resolve57(
+		_resolve58(
 			configFieldOr(input, 'pattern', () => input, TSKindId.ParenthesizedPattern),
 			'ParenthesizedPattern.pattern'
 		)
@@ -15225,7 +15244,7 @@ export function coerceToTraitInterfaceDeclarationBody(
 		)(...configArguments(input[0], 'declarations'));
 	const _elems = restItems(input);
 	return F.buildTraitInterfaceDeclarationBody(
-		...listStorage<any>(_each(_elems, _resolve58, 'TraitInterfaceDeclarationBody.declarations'))
+		...listStorage<any>(_each(_elems, _resolve59, 'TraitInterfaceDeclarationBody.declarations'))
 	);
 }
 
@@ -15249,7 +15268,7 @@ export function coerceToExtensionDeclarationBody(
 		)(...configArguments(input[0], 'declarations'));
 	const _elems = restItems(input);
 	return F.buildExtensionDeclarationBody(
-		...listStorage<any>(_each(_elems, _resolve59, 'ExtensionDeclarationBody.declarations'))
+		...listStorage<any>(_each(_elems, _resolve60, 'ExtensionDeclarationBody.declarations'))
 	);
 }
 
@@ -15285,7 +15304,7 @@ export function coerceToAttributedParameterReceiver(
 	currentHandle()?.admit?.(TSKindId.AttributedParameterReceiver, [input], undefined, true);
 	return F.buildAttributedParameterReceiver({
 		attributes: _each(input.attributes, _resolve_attribute_item, 'AttributedParameterReceiver.attributes'),
-		content: _resolve60(input.content, 'AttributedParameterReceiver.content')
+		content: _resolve61(input.content, 'AttributedParameterReceiver.content')
 	});
 }
 
@@ -15367,7 +15386,7 @@ export function coerceToParenTokenTreeMacro(
 			coerceToParenTokenTreeMacro as (...args: readonly unknown[]) => ReturnType<typeof F.buildParenTokenTreeMacro>
 		)(...configArguments(input[0], 'tokens'));
 	const _elems = restItems(input);
-	return F.buildParenTokenTreeMacro(..._each(_elems, _resolve61, 'ParenTokenTreeMacro.tokens'));
+	return F.buildParenTokenTreeMacro(..._each(_elems, _resolve62, 'ParenTokenTreeMacro.tokens'));
 }
 
 export function coerceToBracketTokenTreeMacro(): T.EmptyBracketTokenTreeMacro;
@@ -15385,7 +15404,7 @@ export function coerceToBracketTokenTreeMacro(
 			coerceToBracketTokenTreeMacro as (...args: readonly unknown[]) => ReturnType<typeof F.buildBracketTokenTreeMacro>
 		)(...configArguments(input[0], 'tokens'));
 	const _elems = restItems(input);
-	return F.buildBracketTokenTreeMacro(..._each(_elems, _resolve61, 'BracketTokenTreeMacro.tokens'));
+	return F.buildBracketTokenTreeMacro(..._each(_elems, _resolve62, 'BracketTokenTreeMacro.tokens'));
 }
 
 export function coerceToBraceTokenTreeMacro(): T.EmptyBraceTokenTreeMacro;
@@ -15403,7 +15422,7 @@ export function coerceToBraceTokenTreeMacro(
 			coerceToBraceTokenTreeMacro as (...args: readonly unknown[]) => ReturnType<typeof F.buildBraceTokenTreeMacro>
 		)(...configArguments(input[0], 'tokens'));
 	const _elems = restItems(input);
-	return F.buildBraceTokenTreeMacro(..._each(_elems, _resolve61, 'BraceTokenTreeMacro.tokens'));
+	return F.buildBraceTokenTreeMacro(..._each(_elems, _resolve62, 'BraceTokenTreeMacro.tokens'));
 }
 
 export function coerceToSelfModule(_input?: T.SelfModule.Loose): typeof F.buildSelfModule {
@@ -15421,8 +15440,8 @@ export function coerceToQualifiedIdentifier(input: T.QualifiedIdentifier.Loose):
 	}
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [input], undefined, true);
 	return F.buildQualifiedIdentifier({
-		qualifier: _resolve62(input.qualifier, 'QualifiedIdentifier.qualifier'),
-		name: _resolve63(input.name, 'QualifiedIdentifier.name')
+		qualifier: _resolve63(input.qualifier, 'QualifiedIdentifier.qualifier'),
+		name: _resolve64(input.name, 'QualifiedIdentifier.name')
 	});
 }
 

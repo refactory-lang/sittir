@@ -5,10 +5,10 @@
 	},
 	"inputs": "b47317b180aa58b9db42639cf363e919fb098ce353191dd2cb586b4a43858626",
 	"seams": [
-		{"seam":"interpolation:members.0","next":"proven"},
+		{"seam":"interpolation:members.0","next":"proven","ends":"{"},
 		{"seam":"interpolation:members.1","previous":"proven"},
-		{"seam":"string:members.1","next":"proven"},
-		{"seam":"string:members.1/content","next":"proven"}
+		{"seam":"string:members.1","next":"proven","ends":"{"},
+		{"seam":"string:members.1/content","next":"proven","ends":"{"}
 	],
 	"pairs": [
 		{"pair":"{{","proof":"proven"}
