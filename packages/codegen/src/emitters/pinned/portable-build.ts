@@ -1,5 +1,5 @@
 import { GENERATED_HEADER_TEXT, asciiJson } from '../../util/generated-source.ts';
-import { holeTakerOf, refusedWordsOf, writtenModifiers } from '@sittir/model/portable-table';
+import { holeTakerOf, leftOutWhenEmpty, refusedWordsOf, writtenModifiers } from '@sittir/model/portable-table';
 import type { PortableBuildArm, PortableBuildPath, PortableBuildTable, PortableContainer, PortablePickTest, PortablePreset, PortableReadTexts, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSlotText, PortableSpelledFact, PortableTemplate, PortableValueBuild } from '@sittir/model/portable-table';
 import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFlat, writeFrame, type FrameCode, type Given, type Part } from './portable-frames.ts';
 import { InternedUnions } from '../interned-unions.ts';
@@ -1499,7 +1499,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const inner = new Set(seat === undefined ? slot.seats : extending(slot.seats, seat));
 		const sole = slot.multiple ? undefined : soleItem(owner, slot, [...inner], either ? paren(ternary(isList(), given, t.array())) : itemsOf(arm, route, given), listName);
 		const { item, last: final } = seat === undefined ? { item: slotFunction(owner, arm, slot, 0), last: undefined } : listItemFunctions(owner, arm, slot, seat);
-		if (final !== undefined && (route.emptyContainer === true || taker !== undefined)) return fail(`${slot.name}, a list whose last position is its own, ${taker === undefined ? 'with an empty container' : 'opened by another slot'}`);
+		const emptied = leftOutWhenEmpty(route);
+		if (final !== undefined && ((route.emptyContainer === true && emptied === undefined) || taker !== undefined)) return fail(`${slot.name}, a list whose last position is its own, ${taker === undefined ? 'with an empty container' : 'opened by another slot'}`);
 		const listSteps = (from: readonly PortableSlotStep[]): readonly PortableSlotStep[] => [
 			...from,
 			...containerSteps((seat?.within ?? []).map((container) => (route.emptyContainer === true ? { ...container, optional: undefined } : container)), last)
@@ -1507,6 +1508,12 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const list = (from: readonly PortableSlotStep[]): Routed => {
 			const all = listSteps(from);
 			if (route.emptyContainer !== true) return { steps: all, part: listedPart(all, where, listName, either ? paren(ternary(isList(), given, t.array())) : itemsOf(arm, route, given), either ? given : itemsOf(arm, route, given), filled, item, final) };
+			if (emptied !== undefined) {
+				const [kept, left] = [all.slice(0, emptied + 1), all.slice(emptied)];
+				const { empty, items } = split(where, listName, itemsOf(arm, route, given), item, final);
+				const { optional: _optional, ...entered } = left[0]!;
+				return { steps: kept, part: { value: ternary(empty, id('undefined'), alone({ steps: [entered, ...left.slice(1)], part: { items } })), presence: { absent: unstated }, ...(leavesOut(kept) ? {} : { missing: missing() }) } };
+			}
 			return { steps: all, part: { items: [{ spread: call(dot(either ? given : itemsOf(arm, route, given), 'map'), id(item)) }], presence: { absent: unstated }, ...(leavesOut(all) ? {} : { missing: missing() }) } };
 		};
 		if (taker !== undefined) {

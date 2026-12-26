@@ -1,3 +1,4 @@
+import { leftOutWhenEmpty } from '@sittir/model/portable-table';
 import type { PortableSlotRoute } from '@sittir/model/portable-table';
 import { armReadsSlots, containerSeatsOf, directSeatsOf, onlyPathOf, pendingSeatsOf, seatKeysOf, seatReadsOf, type PendingSeat, type UnreadCase, type UnreadCheck } from '@sittir/model/portable-unread';
 import type { PortableDecimalParts, QueryPlan, QuerySubject } from '@sittir/types/query-plan';
@@ -511,7 +512,9 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				const admits = (held: Expression) => valueIn(held, reads!);
 				const filtered = reads === undefined ? id(last) : call(dot(call(value('asList'), id(last)), 'filter'), lambda(or([admits(id('at')), admits(call(seatOf(route, arm.kind), id('at')))]), 'at'));
 				const present = call(value('presentValue'), filtered);
-				return route.emptyContainer === true ? ternary(and([call(dot(id('Array'), 'isArray'), filtered), binary(dot(filtered, 'length'), '===', num(0))]), t.array(), present) : present;
+				const whole = route.emptyContainer === true ? ternary(and([call(dot(id('Array'), 'isArray'), filtered), binary(dot(filtered, 'length'), '===', num(0))]), t.array(), present) : present;
+				const inner = leftOutWhenEmpty(route);
+				return inner === undefined ? whole : ternary(and([call(value('isNode'), id(`${name}${i}_${inner - 1}`)), binary(call(value('presentValue'), id(`${name}${i}_${inner}`)), '===', id('undefined'))]), t.array(), whole);
 			};
 			const defined = (id_: string) => binary(id(id_), '!==', id('undefined'));
 			const candidates = new Map(names.map((name) => [name, owned.get(name)!.map((_, i) => (isFallback(name, i) ? undefined : candidateOf(name, i)))] as const));

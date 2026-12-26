@@ -80624,14 +80624,17 @@ const statement_if$207 = (
 						statement_if$207_statements$last(statements$last)
 					)
 		),
-		alternative: holdsNone('statement.if.alternative', alternative$last, input.alternative ?? [])
-			? undefined
-			: b.block(
-					b.statementList(
-						...alternative$before.map(statement_if$207_alternative$1),
-						statement_if$207_alternative$1$last(alternative$last)
+		alternative:
+			input.alternative === undefined
+				? undefined
+				: b.block(
+						holdsNone('statement.if.alternative', alternative$last, input.alternative ?? [])
+							? undefined
+							: b.statementList(
+									...alternative$before.map(statement_if$207_alternative$1),
+									statement_if$207_alternative$1$last(alternative$last)
+								)
 					)
-				)
 	});
 };
 const statement_import$147 = (

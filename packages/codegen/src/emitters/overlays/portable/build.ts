@@ -900,6 +900,13 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const [alone] = seatsOf(form, shown.propertyName, form.kind, shown, [], []);
 			return [...kinds].every((kind) => alone!.kinds.has(kind));
 		});
+	const emptyByItself = (path: readonly SlotStep[], guaranteed: Guaranteed | undefined): boolean => {
+		const leftOut = path.flatMap((step, i) => {
+			const slot = slotOf(step.owner, step.slot);
+			return slot === undefined || isRequired(slot) || guaranteed?.present(path.slice(0, i + 1)) !== undefined ? [] : [step.owner];
+		});
+		return leftOut.length > 1 && routes.readEntries.has(leftOut.at(-1)!);
+	};
 	const emptinessOf = (
 		path: readonly SlotStep[],
 		seats: readonly Seat[],
@@ -915,8 +922,9 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const lists = seats.filter((seat) => seat.many);
 		if (lists.length === 0) return onlyItem && filled(seats) ? { minimum: 1 } : {};
 		const neverOne = path.length > 0 && guaranteed?.many([...path.slice(0, -1), { ...path.at(-1)!, anchor: 'only' }]) === true;
-		if (lists.every((seat) => isNonEmpty(seat.slot))) return filled(lists) ? { minimum: neverOne || lists.every((seat) => slotMinimum(seat.slot) === 2 && !foldTakesOne(seat)) ? 2 : 1 } : {};
-		if (lists.some((seat) => isNonEmpty(seat.slot) || (seat.final && isRequired(seat.slot)))) return {};
+		if (lists.every((seat) => isNonEmpty(seat.slot))) return filled(lists) ? { minimum: neverOne || lists.every((seat) => slotMinimum(seat.slot) === 2 && !foldTakesOne(seat)) ? 2 : 1 } : emptyByItself(path, guaranteed) ? { emptyContainer: true } : {};
+		if (lists.some((seat) => isNonEmpty(seat.slot))) return {};
+		if (lists.some((seat) => seat.final && isRequired(seat.slot))) return emptyByItself(path, guaranteed) ? { emptyContainer: true } : {};
 		const leftOut = (seat: Seat): boolean => seat.within.slice(0, -1).some((container) => container.optional === true) || path.some((step) => slotOf(step.owner, step.slot) !== seat.slot && !required(step));
 		return otherFormHoldsNoRoute(path, same, guaranteed) || lists.every(leftOut) ? { emptyContainer: true } : {};
 	};

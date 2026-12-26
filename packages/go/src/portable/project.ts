@@ -1512,7 +1512,12 @@ const route124 = (node: any): any => {
 		: undefined;
 	const alternative0_2 = read_items(alternative0_1);
 	const alternative1_0 = node_alternative;
-	const alternative_c0 = presentValue(alternative0_2);
+	const alternative_c0 =
+		isNode(alternative0_0) && presentValue(alternative0_1) === undefined
+			? []
+			: Array.isArray(alternative0_2) && alternative0_2.length === 0
+				? []
+				: presentValue(alternative0_2);
 	const alternative_c1 = presentValue(
 		asList(alternative1_0).filter((at: any) => valueKind(at) === 207 || valueKind(seat121(at)) === 207)
 	);
@@ -1534,11 +1539,15 @@ const route124 = (node: any): any => {
 		alternative_at === 0
 			? alternative_c0 === undefined
 				? undefined
-				: slotValue(alternative_c0, seat20, true, true, true)
+				: Array.isArray(alternative_c0) && alternative_c0.length === 0
+					? alternative_c0
+					: slotValue(alternative_c0, seat20, true, true, true)
 			: alternative_at === 1
 				? alternative_c1 === undefined
 					? undefined
-					: slotValue(alternative_c1, seat121, true, true, false)
+					: Array.isArray(alternative_c1) && alternative_c1.length === 0
+						? alternative_c1
+						: slotValue(alternative_c1, seat121, true, true, false)
 				: undefined;
 	return alternative_seated;
 };
@@ -8226,7 +8235,7 @@ const statement_if$207 = (
 		$path: 'statement.if',
 		...(initializer_seated === undefined ? {} : { initializer: read(initializer_seated, carried, 1) }),
 		...(condition_seated === undefined ? {} : { condition: read(condition_seated, carried, 1) }),
-		alternative: alternative_seated === undefined ? [] : read(alternative_seated, carried, 1),
+		...(alternative_seated === undefined ? {} : { alternative: read(alternative_seated, carried, 1) }),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	return structure0;
