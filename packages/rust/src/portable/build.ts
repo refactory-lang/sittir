@@ -9348,6 +9348,7 @@ const argument$431_attributes = (value: argument$Slots['attributes']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('argument.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('argument.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -9762,6 +9763,7 @@ const attribute$192_path = (value: attribute$Slots['path']) => {
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords5, 'Attribute.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('attribute.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -10378,6 +10380,7 @@ const clause_bounds_use$246_bounds$item = (value: clause_bounds_use$246_bounds$i
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'UseBoundsElements.items'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.bounds.use.bounds', value);
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
@@ -10400,6 +10403,7 @@ const clause_case_match$292_attributes = (value: clause_case_match$401_400_292$S
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.case.match.attributes', value);
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
 			if ((value.$modifiers ?? []).includes('inner'))
@@ -11344,6 +11348,7 @@ const clause_case_match$400_attributes = (value: clause_case_match$401_400_292$S
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.case.match.attributes', value);
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
 			if ((value.$modifiers ?? []).includes('inner'))
@@ -12288,6 +12293,7 @@ const clause_case_match$401_attributes = (value: clause_case_match$401_400_292$S
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.case.match.attributes', value);
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$192(value));
 			if ((value.$modifiers ?? []).includes('inner'))
@@ -13037,6 +13043,7 @@ const clause_import_list_scoped$225_list = (value: clause_import_list_scoped$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('clause.import.list.scoped.list', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.list.scoped.list', value);
 		case 'clause.import.list':
 			return clause_import_list$226(value);
 		default:
@@ -13089,6 +13096,7 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'ScopedUseList.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.list.scoped.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -13142,6 +13150,7 @@ const clause_import_wildcard$228_path = (value: clause_import_wildcard$Slots['pa
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'UseWildcardGroup.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.wildcard.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -17030,6 +17039,7 @@ const declaration_constant_public_restricted$205_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.constant.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -18188,6 +18198,7 @@ const declaration_function$208_extern = (value: declaration_function$208_extern$
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -18550,6 +18561,7 @@ const declaration_function$208_receiver = (value: declaration_function$Slots['re
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -19929,6 +19941,7 @@ const declaration_function_private$208_extern = (value: declaration_function_pri
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.private.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -20291,6 +20304,7 @@ const declaration_function_private$208_receiver = (value: declaration_function_p
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.private.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -21677,6 +21691,7 @@ const declaration_function_public$208_extern = (value: declaration_function_publ
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -22039,6 +22054,7 @@ const declaration_function_public$208_receiver = (value: declaration_function_pu
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -23427,6 +23443,7 @@ const declaration_function_public_internal$208_extern = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.internal.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.internal.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -23807,6 +23824,7 @@ const declaration_function_public_internal$208_receiver = (
 		return unbuilt('declaration.function.public.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -25210,6 +25228,7 @@ const declaration_function_public_parent$208_extern = (value: declaration_functi
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.parent.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.parent.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -25586,6 +25605,7 @@ const declaration_function_public_parent$208_receiver = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.parent.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.parent.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -27001,6 +27021,7 @@ const declaration_function_public_restricted$208_extern = (
 		return unbuilt('declaration.function.public.restricted.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.restricted.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -27409,6 +27430,7 @@ const declaration_function_public_restricted$208_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -27438,6 +27460,7 @@ const declaration_function_public_restricted$208_receiver = (
 		return unbuilt('declaration.function.public.restricted.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.public.restricted.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -28841,6 +28864,7 @@ const declaration_function_signature$209_extern = (value: declaration_function_s
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -29203,6 +29227,7 @@ const declaration_function_signature$209_receiver = (value: declaration_function
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -29453,6 +29478,7 @@ const declaration_function_signature_private$209_extern = (
 		return unbuilt('declaration.function.signature.private.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.private.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -29835,6 +29861,7 @@ const declaration_function_signature_private$209_receiver = (
 		return unbuilt('declaration.function.signature.private.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.private.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -30091,6 +30118,7 @@ const declaration_function_signature_public$209_extern = (
 		return unbuilt('declaration.function.signature.public.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -30471,6 +30499,7 @@ const declaration_function_signature_public$209_receiver = (
 		return unbuilt('declaration.function.signature.public.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -30727,6 +30756,7 @@ const declaration_function_signature_public_internal$209_extern = (
 		return unbuilt('declaration.function.signature.public.internal.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.internal.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -31113,6 +31143,7 @@ const declaration_function_signature_public_internal$209_receiver = (
 		return unbuilt('declaration.function.signature.public.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -31369,6 +31400,7 @@ const declaration_function_signature_public_parent$209_extern = (
 		return unbuilt('declaration.function.signature.public.parent.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.parent.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -31755,6 +31787,7 @@ const declaration_function_signature_public_parent$209_receiver = (
 		return unbuilt('declaration.function.signature.public.parent.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.parent.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -32011,6 +32044,7 @@ const declaration_function_signature_public_restricted$209_extern = (
 		return unbuilt('declaration.function.signature.public.restricted.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.restricted.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -32427,6 +32461,7 @@ const declaration_function_signature_public_restricted$209_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -32456,6 +32491,7 @@ const declaration_function_signature_public_restricted$209_receiver = (
 		return unbuilt('declaration.function.signature.public.restricted.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.public.restricted.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -33073,6 +33109,7 @@ const declaration_import_package_public_restricted$204_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.package.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -33148,6 +33185,7 @@ const declaration_import_specifier$227_path = (value: declaration_import_specifi
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'UseAsClause.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.specifier.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -33192,6 +33230,7 @@ const declaration_macro$419_rules$item = (value: declaration_macro$Slots['rules'
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.rules', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.rules', value);
 		case 'macro.clause.case.match':
 			return macro_clause_case_match$181(value);
 		default:
@@ -33235,6 +33274,7 @@ const declaration_macro$420_rules$item = (value: declaration_macro$Slots['rules'
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.rules', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.rules', value);
 		case 'macro.clause.case.match':
 			return macro_clause_case_match$181(value);
 		default:
@@ -33278,6 +33318,7 @@ const declaration_macro$421_rules$item = (value: declaration_macro$Slots['rules'
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.rules', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.rules', value);
 		case 'macro.clause.case.match':
 			return macro_clause_case_match$181(value);
 		default:
@@ -33321,6 +33362,7 @@ const declaration_macro_brace$421_rules$item = (value: declaration_macro_brace$S
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.brace.rules', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.brace.rules', value);
 		case 'macro.clause.case.match':
 			return macro_clause_case_match$181(value);
 		default:
@@ -33364,6 +33406,7 @@ const declaration_macro_bracket$420_rules$item = (value: declaration_macro_brack
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.bracket.rules', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.bracket.rules', value);
 		case 'macro.clause.case.match':
 			return macro_clause_case_match$181(value);
 		default:
@@ -33407,6 +33450,7 @@ const declaration_macro_paren$419_rules$item = (value: declaration_macro_paren$S
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.paren.rules', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.macro.paren.rules', value);
 		case 'macro.clause.case.match':
 			return macro_clause_case_match$181(value);
 		default:
@@ -33428,6 +33472,7 @@ const declaration_member_enum_member$200_attributes = (value: declaration_member
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -33843,6 +33888,7 @@ const declaration_member_enum_member_private$200_attributes = (
 		return unbuilt('declaration.member.enum_member.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.private.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -34263,6 +34309,7 @@ const declaration_member_enum_member_public$200_attributes = (
 		return unbuilt('declaration.member.enum_member.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.public.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -34680,6 +34727,7 @@ const declaration_member_enum_member_public_internal$200_attributes = (
 		return unbuilt('declaration.member.enum_member.public.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.public.internal.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -35104,6 +35152,7 @@ const declaration_member_enum_member_public_parent$200_attributes = (
 		return unbuilt('declaration.member.enum_member.public.parent.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.public.parent.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -35528,6 +35577,7 @@ const declaration_member_enum_member_public_restricted$200_attributes = (
 		return unbuilt('declaration.member.enum_member.public.restricted.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.public.restricted.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -35614,6 +35664,7 @@ const declaration_member_enum_member_public_restricted$200_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -36011,6 +36062,7 @@ const declaration_member_enum_member_struct$200_attributes = (
 		return unbuilt('declaration.member.enum_member.struct.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.struct.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -36519,6 +36571,7 @@ const declaration_member_enum_member_struct_private$200_attributes = (
 		return unbuilt('declaration.member.enum_member.struct.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.struct.private.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -37034,6 +37087,7 @@ const declaration_member_enum_member_struct_public$200_attributes = (
 		return unbuilt('declaration.member.enum_member.struct.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.struct.public.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -37549,6 +37603,8 @@ const declaration_member_enum_member_struct_public_internal$200_attributes = (
 		return unbuilt('declaration.member.enum_member.struct.public.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.enum_member.struct.public.internal.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -38064,6 +38120,7 @@ const declaration_member_enum_member_struct_public_parent$200_attributes = (
 		return unbuilt('declaration.member.enum_member.struct.public.parent.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.struct.public.parent.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -38579,6 +38636,8 @@ const declaration_member_enum_member_struct_public_restricted$200_attributes = (
 		return unbuilt('declaration.member.enum_member.struct.public.restricted.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.enum_member.struct.public.restricted.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -38756,6 +38815,7 @@ const declaration_member_enum_member_struct_public_restricted$200_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.struct.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -39153,6 +39213,7 @@ const declaration_member_enum_member_tuple$200_attributes = (
 		return unbuilt('declaration.member.enum_member.tuple.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.tuple.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -39606,6 +39667,7 @@ const declaration_member_enum_member_tuple_private$200_attributes = (
 		return unbuilt('declaration.member.enum_member.tuple.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.tuple.private.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -40072,6 +40134,7 @@ const declaration_member_enum_member_tuple_public$200_attributes = (
 		return unbuilt('declaration.member.enum_member.tuple.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.tuple.public.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -40538,6 +40601,8 @@ const declaration_member_enum_member_tuple_public_internal$200_attributes = (
 		return unbuilt('declaration.member.enum_member.tuple.public.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.enum_member.tuple.public.internal.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -41004,6 +41069,7 @@ const declaration_member_enum_member_tuple_public_parent$200_attributes = (
 		return unbuilt('declaration.member.enum_member.tuple.public.parent.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.tuple.public.parent.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -41470,6 +41536,8 @@ const declaration_member_enum_member_tuple_public_restricted$200_attributes = (
 		return unbuilt('declaration.member.enum_member.tuple.public.restricted.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.enum_member.tuple.public.restricted.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -41598,6 +41666,7 @@ const declaration_member_enum_member_tuple_public_restricted$200_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.enum_member.tuple.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -41989,6 +42058,7 @@ const declaration_member_field$202_attributes = (value: declaration_member_field
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -42149,6 +42219,7 @@ const declaration_member_field$432_attributes = (value: declaration_member_field
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -42289,6 +42360,7 @@ const declaration_member_field_private$202_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.private.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -42451,6 +42523,7 @@ const declaration_member_field_private$432_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.private.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -42591,6 +42664,7 @@ const declaration_member_field_public$202_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -42753,6 +42827,7 @@ const declaration_member_field_public$432_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -42897,6 +42972,7 @@ const declaration_member_field_public_internal$202_attributes = (
 		return unbuilt('declaration.member.field.public.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.internal.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -43075,6 +43151,7 @@ const declaration_member_field_public_internal$432_attributes = (
 		return unbuilt('declaration.member.field.public.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.internal.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -43225,6 +43302,7 @@ const declaration_member_field_public_parent$202_attributes = (
 		return unbuilt('declaration.member.field.public.parent.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.parent.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -43395,6 +43473,7 @@ const declaration_member_field_public_parent$432_attributes = (
 		return unbuilt('declaration.member.field.public.parent.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.parent.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -43541,6 +43620,7 @@ const declaration_member_field_public_restricted$202_attributes = (
 		return unbuilt('declaration.member.field.public.restricted.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.restricted.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -43627,6 +43707,7 @@ const declaration_member_field_public_restricted$202_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -43778,6 +43859,7 @@ const declaration_member_field_public_restricted$432_attributes = (
 		return unbuilt('declaration.member.field.public.restricted.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.restricted.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -43836,6 +43918,7 @@ const declaration_member_field_public_restricted$432_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -44005,6 +44088,7 @@ const declaration_member_method$492_extern = (value: declaration_member_method$4
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -44208,6 +44292,7 @@ const declaration_member_method$492_receiver = (value: declaration_member_method
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -45592,6 +45677,7 @@ const declaration_member_method_private$492_extern = (value: declaration_member_
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -45966,6 +46052,7 @@ const declaration_member_method_private$492_receiver = (value: declaration_membe
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -47369,6 +47456,7 @@ const declaration_member_method_public$492_extern = (value: declaration_member_m
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -47735,6 +47823,7 @@ const declaration_member_method_public$492_receiver = (value: declaration_member
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -49145,6 +49234,7 @@ const declaration_member_method_public_internal$492_extern = (
 		return unbuilt('declaration.member.method.public.internal.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.internal.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -49531,6 +49621,7 @@ const declaration_member_method_public_internal$492_receiver = (
 		return unbuilt('declaration.member.method.public.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -50946,6 +51037,7 @@ const declaration_member_method_public_parent$492_extern = (
 		return unbuilt('declaration.member.method.public.parent.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.parent.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -51332,6 +51424,7 @@ const declaration_member_method_public_parent$492_receiver = (
 		return unbuilt('declaration.member.method.public.parent.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.parent.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -52747,6 +52840,7 @@ const declaration_member_method_public_restricted$492_extern = (
 		return unbuilt('declaration.member.method.public.restricted.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.restricted.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -53163,6 +53257,7 @@ const declaration_member_method_public_restricted$492_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -53192,6 +53287,7 @@ const declaration_member_method_public_restricted$492_receiver = (
 		return unbuilt('declaration.member.method.public.restricted.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.restricted.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -54595,6 +54691,7 @@ const declaration_member_method_signature$494_extern = (value: declaration_membe
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.signature.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -54975,6 +55072,7 @@ const declaration_member_method_signature$494_receiver = (
 		return unbuilt('declaration.member.method.signature.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -55231,6 +55329,7 @@ const declaration_member_method_signature_private$494_extern = (
 		return unbuilt('declaration.member.method.signature.private.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.private.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -55617,6 +55716,7 @@ const declaration_member_method_signature_private$494_receiver = (
 		return unbuilt('declaration.member.method.signature.private.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.private.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -55873,6 +55973,7 @@ const declaration_member_method_signature_public$494_extern = (
 		return unbuilt('declaration.member.method.signature.public.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -56259,6 +56360,7 @@ const declaration_member_method_signature_public$494_receiver = (
 		return unbuilt('declaration.member.method.signature.public.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -56515,6 +56617,7 @@ const declaration_member_method_signature_public_internal$494_extern = (
 		return unbuilt('declaration.member.method.signature.public.internal.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.internal.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -56901,6 +57004,7 @@ const declaration_member_method_signature_public_internal$494_receiver = (
 		return unbuilt('declaration.member.method.signature.public.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -57157,6 +57261,7 @@ const declaration_member_method_signature_public_parent$494_extern = (
 		return unbuilt('declaration.member.method.signature.public.parent.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.parent.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -57543,6 +57648,7 @@ const declaration_member_method_signature_public_parent$494_receiver = (
 		return unbuilt('declaration.member.method.signature.public.parent.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.parent.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -57799,6 +57905,7 @@ const declaration_member_method_signature_public_restricted$494_extern = (
 		return unbuilt('declaration.member.method.signature.public.restricted.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.restricted.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -58215,6 +58322,7 @@ const declaration_member_method_signature_public_restricted$494_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -58244,6 +58352,7 @@ const declaration_member_method_signature_public_restricted$494_receiver = (
 		return unbuilt('declaration.member.method.signature.public.restricted.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.restricted.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -58500,6 +58609,7 @@ const declaration_member_method_signature_static$494_extern = (
 		return unbuilt('declaration.member.method.signature.static.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -58886,6 +58996,7 @@ const declaration_member_method_signature_static$494_receiver = (
 		return unbuilt('declaration.member.method.signature.static.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -59142,6 +59253,7 @@ const declaration_member_method_signature_static_private$494_extern = (
 		return unbuilt('declaration.member.method.signature.static.private.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.private.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -59528,6 +59640,7 @@ const declaration_member_method_signature_static_private$494_receiver = (
 		return unbuilt('declaration.member.method.signature.static.private.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.private.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -59784,6 +59897,7 @@ const declaration_member_method_signature_static_public$494_extern = (
 		return unbuilt('declaration.member.method.signature.static.public.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.public.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -60170,6 +60284,7 @@ const declaration_member_method_signature_static_public$494_receiver = (
 		return unbuilt('declaration.member.method.signature.static.public.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.public.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -60426,6 +60541,8 @@ const declaration_member_method_signature_static_public_internal$494_extern = (
 		return unbuilt('declaration.member.method.signature.static.public.internal.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.internal.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -60812,6 +60929,8 @@ const declaration_member_method_signature_static_public_internal$494_receiver = 
 		return unbuilt('declaration.member.method.signature.static.public.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -61068,6 +61187,8 @@ const declaration_member_method_signature_static_public_parent$494_extern = (
 		return unbuilt('declaration.member.method.signature.static.public.parent.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.parent.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -61454,6 +61575,8 @@ const declaration_member_method_signature_static_public_parent$494_receiver = (
 		return unbuilt('declaration.member.method.signature.static.public.parent.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.parent.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -61710,6 +61833,8 @@ const declaration_member_method_signature_static_public_restricted$494_extern = 
 		return unbuilt('declaration.member.method.signature.static.public.restricted.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.restricted.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -62126,6 +62251,8 @@ const declaration_member_method_signature_static_public_restricted$494_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -62155,6 +62282,8 @@ const declaration_member_method_signature_static_public_restricted$494_receiver 
 		return unbuilt('declaration.member.method.signature.static.public.restricted.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.restricted.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -62399,6 +62528,7 @@ const declaration_member_method_static$492_extern = (value: declaration_member_m
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -62765,6 +62895,7 @@ const declaration_member_method_static$492_receiver = (value: declaration_member
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -64175,6 +64306,7 @@ const declaration_member_method_static_private$492_extern = (
 		return unbuilt('declaration.member.method.static.private.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -64561,6 +64693,7 @@ const declaration_member_method_static_private$492_receiver = (
 		return unbuilt('declaration.member.method.static.private.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -65976,6 +66109,7 @@ const declaration_member_method_static_public$492_extern = (
 		return unbuilt('declaration.member.method.static.public.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -66362,6 +66496,7 @@ const declaration_member_method_static_public$492_receiver = (
 		return unbuilt('declaration.member.method.static.public.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -67777,6 +67912,7 @@ const declaration_member_method_static_public_internal$492_extern = (
 		return unbuilt('declaration.member.method.static.public.internal.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.internal.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -68163,6 +68299,7 @@ const declaration_member_method_static_public_internal$492_receiver = (
 		return unbuilt('declaration.member.method.static.public.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -69578,6 +69715,7 @@ const declaration_member_method_static_public_parent$492_extern = (
 		return unbuilt('declaration.member.method.static.public.parent.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.parent.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -69964,6 +70102,7 @@ const declaration_member_method_static_public_parent$492_receiver = (
 		return unbuilt('declaration.member.method.static.public.parent.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.parent.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -71379,6 +71518,7 @@ const declaration_member_method_static_public_restricted$492_extern = (
 		return unbuilt('declaration.member.method.static.public.restricted.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.restricted.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -71795,6 +71935,7 @@ const declaration_member_method_static_public_restricted$492_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -71824,6 +71965,7 @@ const declaration_member_method_static_public_restricted$492_receiver = (
 		return unbuilt('declaration.member.method.static.public.restricted.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.restricted.receiver', value);
 		case 'declaration.parameter.receiver':
 			if (value.type !== undefined && value.lifetime === undefined)
 				return {
@@ -73600,6 +73742,7 @@ const declaration_module_foreign$194_extern = (value: declaration_module_foreign
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.foreign.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.module.foreign.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -75623,6 +75766,7 @@ const declaration_module_public_restricted$390_path = (value: declaration_module
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.module.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -75698,6 +75842,7 @@ const declaration_module_public_restricted$391_path = (value: declaration_module
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.module.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -76079,6 +76224,7 @@ const declaration_parameter$232_attributes = (value: declaration_parameter$486_2
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -76394,6 +76540,7 @@ const declaration_parameter$430_attributes = (value: declaration_parameter$486_2
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -76733,6 +76880,7 @@ const declaration_parameter_receiver$230_attributes = (value: declaration_parame
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.receiver.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -76754,6 +76902,7 @@ const declaration_parameter_receiver$230_lifetime = (value: declaration_paramete
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.lifetime', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.receiver.lifetime', value);
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
 		default:
@@ -76775,6 +76924,7 @@ const declaration_parameter_receiver$449_attributes = (value: declaration_parame
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.receiver.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -76913,6 +77063,7 @@ const declaration_parameter_variadic$231_attributes = (value: declaration_parame
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.variadic.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.variadic.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -79038,6 +79189,7 @@ const declaration_type_enum_public_restricted$198_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.enum.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -82905,6 +83057,7 @@ const declaration_type_interface_trait_public_restricted$213_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.interface.trait.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -82985,6 +83138,7 @@ const declaration_type_parameter$220_attributes = (value: declaration_type_param
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type_parameter.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -83272,6 +83426,7 @@ const declaration_type_parameter_lifetime$221_attributes = (
 		return unbuilt('declaration.type_parameter.lifetime.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type_parameter.lifetime.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -83416,6 +83571,7 @@ const declaration_type_parameter_lifetime$221_name = (value: declaration_type_pa
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.lifetime.name', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type_parameter.lifetime.name', value);
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
 		default:
@@ -83439,6 +83595,7 @@ const declaration_type_parameter_value$219_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.value.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type_parameter.value.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -85143,6 +85300,7 @@ const declaration_type_struct_public_restricted$425_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.struct.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -86112,6 +86270,7 @@ const declaration_type_struct_tuple_public_restricted$426_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.struct.tuple.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -86665,6 +86824,7 @@ const declaration_type_struct_unit_public_restricted$427_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.struct.unit.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -88433,6 +88593,7 @@ const declaration_type_type_alias_public_restricted$207_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.type_alias.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -89779,6 +89940,7 @@ const declaration_type_union_public_restricted$197_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.union.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -90367,6 +90529,7 @@ const declaration_variable$222_alternative = (value: declaration_variable$Slots[
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.alternative', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.variable.alternative', value);
 		case 'statement.block':
 			return statement_block$310(value);
 		default:
@@ -93131,6 +93294,7 @@ const declaration_variable_public_restricted$206_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.variable.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -93641,6 +93805,7 @@ const element_attributed$369_attributes = (value: element_attributed$Slots['attr
 	if (value === null || typeof value !== 'object') return unbuilt('element.attributed.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('element.attributed.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -94318,6 +94483,7 @@ const element_predicate_lifetime$388_bounded = (value: element_predicate_lifetim
 	if (value === null || typeof value !== 'object') return unbuilt('element.predicate.lifetime.bounded', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('element.predicate.lifetime.bounded', value);
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
 		default:
@@ -94826,6 +94992,7 @@ const element_struct_field$281_attributes = (value: element_struct_field$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('element.struct.field.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('element.struct.field.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -94881,6 +95048,7 @@ const element_struct_field$282_attributes = (value: element_struct_field$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('element.struct.field.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('element.struct.field.attributes', value);
 		case 'attribute':
 			return b.attributeItem(attribute$192(value));
 		default:
@@ -95770,6 +95938,7 @@ const element_type_binding$248_typeArguments$item = (value: element_type_binding
 	if (value === null || typeof value !== 'object') return unbuilt('element.type_binding.typeArguments', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('element.type_binding.typeArguments', value);
 		case 'element.type_argument':
 			return element_type_argument$433(value);
 		default:
@@ -118809,6 +118978,7 @@ const expression_call$273_typeArguments$item = (value: expression_call$Slots['ty
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.typeArguments', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.typeArguments', value);
 		case 'element.type_argument':
 			return element_type_argument$433(value);
 		default:
@@ -118863,6 +119033,7 @@ const expression_call_macro$256_callee = (value: expression_call_macro$Slots['ca
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroInvocation.callee'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.macro.callee', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -119640,6 +119811,7 @@ const expression_call_member$273_callee = (value: expression_call_member$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.callee', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.member.callee', value);
 		case 'expression.member':
 			return expression_member$305(value);
 		default:
@@ -119661,6 +119833,7 @@ const expression_call_member$273_callee$1 = (value: expression_call_member$Slots
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.callee', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.member.callee', value);
 		case 'expression.member':
 			return expression_member$305(value);
 		default:
@@ -119682,6 +119855,7 @@ const expression_call_member$273_typeArguments$item = (value: expression_call_me
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.typeArguments', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.member.typeArguments', value);
 		case 'element.type_argument':
 			return element_type_argument$433(value);
 		default:
@@ -120074,6 +120248,7 @@ const expression_call_qualified$273_callee = (value: expression_call_qualified$S
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.qualified.callee', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.qualified.callee', value);
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		default:
@@ -120097,6 +120272,7 @@ const expression_call_qualified$273_callee$1 = (value: expression_call_qualified
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.qualified.callee', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.qualified.callee', value);
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		default:
@@ -120118,6 +120294,7 @@ const expression_call_qualified$273_typeArguments$item = (value: expression_call
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.qualified.typeArguments', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.qualified.typeArguments', value);
 		case 'element.type_argument':
 			return element_type_argument$433(value);
 		default:
@@ -122177,6 +122354,7 @@ const expression_instantiation$242_typeArguments$item = (value: expression_insta
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.typeArguments', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.instantiation.typeArguments', value);
 		case 'element.type_argument':
 			return element_type_argument$433(value);
 		default:
@@ -122200,6 +122378,7 @@ const expression_lambda$375_parameters = (value: expression_lambda$Slots['parame
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'self', false))
 				throw new Error(
@@ -122231,6 +122410,7 @@ const expression_lambda$375_parameters$item = (value: expression_lambda$Slots['p
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'self', false))
 				throw new Error(
@@ -123832,6 +124012,7 @@ const expression_lambda$376_parameters = (value: expression_lambda$Slots['parame
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'self', false))
 				throw new Error(
@@ -123863,6 +124044,7 @@ const expression_lambda$376_parameters$item = (value: expression_lambda$Slots['p
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'self', false))
 				throw new Error(
@@ -143306,6 +143488,7 @@ const modifier_visibility_public_restricted$385$234_path = (
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('modifier.visibility.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -144639,6 +144822,7 @@ const pattern_expression_call_macro$490_callee = (value: pattern_expression_call
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroPattern.callee'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('pattern.expression.call.macro.callee', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -145038,6 +145222,7 @@ const pattern_expression_instantiation$312_type = (value: pattern_expression_ins
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'GenericPattern.type'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('pattern.expression.instantiation.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -145066,6 +145251,7 @@ const pattern_expression_instantiation$312_typeArguments$item = (
 		return unbuilt('pattern.expression.instantiation.typeArguments', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('pattern.expression.instantiation.typeArguments', value);
 		case 'element.type_argument':
 			return element_type_argument$433(value);
 		default:
@@ -147967,6 +148153,7 @@ const statement_block$310_label = (value: statement_block$310_label$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.label', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.block.label', value);
 		case 'identifier.label':
 			return identifier_label$300(value);
 		default:
@@ -154855,6 +155042,7 @@ const statement_break$301_label = (value: statement_break$301_label$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('statement.break.label', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.break.label', value);
 		case 'identifier.label':
 			return identifier_label$300(value);
 		default:
@@ -154876,6 +155064,7 @@ const statement_continue$302_label = (value: statement_continue$302_label$Item) 
 	if (value === null || typeof value !== 'object') return unbuilt('statement.continue.label', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.continue.label', value);
 		case 'identifier.label':
 			return identifier_label$300(value);
 		default:
@@ -156799,6 +156988,7 @@ const statement_import_public_restricted$223_path = (value: statement_import_pub
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.import.public.restricted.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -156821,6 +157011,7 @@ const statement_loop$295_label = (value: statement_loop$295_label$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.label', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.loop.label', value);
 		case 'identifier.label':
 			return identifier_label$300(value);
 		default:
@@ -158291,6 +158482,7 @@ const statement_loop_for_each$296_label = (value: statement_loop_for_each$296_la
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.label', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.loop.for_each.label', value);
 		case 'identifier.label':
 			return identifier_label$300(value);
 		default:
@@ -159950,6 +160142,7 @@ const statement_loop_while$294_label = (value: statement_loop_while$294_label$It
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.label', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.loop.while.label', value);
 		case 'identifier.label':
 			return identifier_label$300(value);
 		default:
@@ -161054,6 +161247,7 @@ const statement_match$289_arms = (value: statement_match$Slots['arms']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('statement.match.arms', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.match.arms', value);
 		case 'clause.case.match':
 			if (
 				(value.body === undefined ||
@@ -161084,6 +161278,7 @@ const statement_match$289_arms$last = (value: statement_match$Slots['arms']) => 
 	if (value === null || typeof value !== 'object') return unbuilt('statement.match.arms', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.match.arms', value);
 		case 'clause.case.match':
 			return clause_case_match$292(value);
 		default:
@@ -162010,6 +162205,7 @@ const type_expression_call_macro$491_callee = (value: type_expression_call_macro
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MacroType.callee'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.call.macro.callee', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -163040,6 +163236,7 @@ const type_expression_function$386_trait = (value: type_expression_function$Slot
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionTypeTrait.trait'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.function.trait', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -163062,6 +163259,7 @@ const type_expression_function$387_extern = (value: type_expression_function$387
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.extern', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.function.extern', value);
 		case 'modifier.extern':
 			return modifier_extern$233(value);
 		default:
@@ -163417,6 +163615,7 @@ const type_expression_instantiation$243_type = (value: type_expression_instantia
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'GenericType.type'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -163441,6 +163640,7 @@ const type_expression_instantiation$243_typeArguments$item = (
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.typeArguments', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'element.type_argument':
 			return element_type_argument$433(value);
 		default:
@@ -163474,6 +163674,7 @@ const type_expression_instantiation_turbofish$244_type = (
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'GenericTypeWithTurbofish.type'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.turbofish.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -163502,6 +163703,7 @@ const type_expression_instantiation_turbofish$244_typeArguments$item = (
 		return unbuilt('type.expression.instantiation.turbofish.typeArguments', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.turbofish.typeArguments', value);
 		case 'element.type_argument':
 			return element_type_argument$433(value);
 		default:
@@ -163676,6 +163878,7 @@ const type_expression_reference$249_lifetime = (value: type_expression_reference
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.reference.lifetime', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.reference.lifetime', value);
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
 		default:

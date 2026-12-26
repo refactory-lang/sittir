@@ -696,7 +696,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly $forms: V.Form<'type'> | V.Form<never, 'name'>;
+			readonly $forms: V.Form<never, never, {}, 'type', never, 'type'> | V.Form<never, 'name'>;
 		};
 		readonly 'clause.comprehension.for': {
 			readonly iterables:

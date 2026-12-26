@@ -777,7 +777,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<never, 'type'> | V.Form<'name'>;
+			readonly $forms: V.Form<never, 'type'> | V.Form<'name', never, {}, never, never, 'type'>;
 		};
 		readonly 'clause.export': {
 			readonly specifiers: V.Read<TypeScriptMap, 'clause.export.specifier'>;

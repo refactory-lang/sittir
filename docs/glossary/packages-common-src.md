@@ -1655,7 +1655,7 @@ Refuses a structure that states something its builder doesn't place: a slot, a m
 
 ### `packages/common/src/portable/structures.ts::refuseOtherPath`
 
-Refuses a `null` in place of the structure, and a structure given to the build function of `path` whose `$path` names another path, or the same one by its short name: a build at the root has no slot that could tell what a short name means. Leaving `$path` out is fine. A bare value in place of the structure is refused by name too: a text unless `texts` holds it (`true` where the path takes any text), and a number, a boolean or nothing always. A nested structure doesn't come here, since the slot that holds it chooses the function by its `$path`.
+Refuses a `null` in place of the structure, and a structure given to the build function of `path` whose `$path` names another path, or the same one by its short name: a build at the root has no slot that could tell what a short name means. Leaving `$path` out is fine. A bare value in place of the structure is refused by name too: a text unless `texts` holds it (`true` where the path takes any text), and a number, a boolean, a list or nothing always. A nested structure doesn't come here, since the slot that holds it chooses the function by its `$path`.
 
 ### `packages/common/src/portable/structures.ts::refuseOtherValue`
 

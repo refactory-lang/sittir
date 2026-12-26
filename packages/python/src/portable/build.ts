@@ -14232,6 +14232,7 @@ const clause_import_relative$138_module = (value: clause_import_relative$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('clause.import.relative.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.relative.module', value);
 		case 'identifier.qualified':
 			return identifier_qualified$187(value);
 		default:
@@ -19892,6 +19893,7 @@ const declaration_import_namespace$311_module = (value: declaration_import_names
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.namespace.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.namespace.module', value);
 		case 'identifier.qualified':
 			return identifier_qualified$187(value);
 		default:
@@ -19935,6 +19937,7 @@ const declaration_import_specifier$142_export = (value: declaration_import_speci
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.specifier.export', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.specifier.export', value);
 		case 'identifier.qualified':
 			return identifier_qualified$187(value);
 		default:
@@ -60815,6 +60818,7 @@ const expression_call_member$228_callee = (value: expression_call_member$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.callee', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.member.callee', value);
 		case 'expression.member':
 			return expression_member$225(value);
 		default:
@@ -64829,6 +64833,7 @@ const expression_interpolation$254_formatSpec = (value: expression_interpolation
 	if (value === null || typeof value !== 'object') return unbuilt('expression.interpolation.formatSpec', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.interpolation.formatSpec', value);
 		case 'expression.interpolation.format':
 			return expression_interpolation_format$258(value);
 		default:
@@ -65171,6 +65176,7 @@ const expression_interpolation$372_formatSpec = (value: expression_interpolation
 	if (value === null || typeof value !== 'object') return unbuilt('expression.interpolation.formatSpec', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.interpolation.formatSpec', value);
 		case 'expression.interpolation.format':
 			return expression_interpolation_format$258(value);
 		default:
@@ -65193,6 +65199,7 @@ const expression_interpolation_format$258_elements = (value: expression_interpol
 	if (value === null || typeof value !== 'object') return unbuilt('expression.interpolation.format.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.interpolation.format.elements', value);
 		case 'expression.interpolation':
 			return expression_interpolation$372(value);
 		default:
@@ -71037,6 +71044,7 @@ const literal_string_interpolated$252_elements = (value: literal_string_interpol
 	if (value === null || typeof value !== 'object') return unbuilt('literal.string.interpolated.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.interpolated.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$254(value);
@@ -71109,6 +71117,7 @@ const literal_string_interpolated_deferred$252_elements = (
 		return unbuilt('literal.string.interpolated.deferred.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.interpolated.deferred.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$254(value);
@@ -71181,6 +71190,7 @@ const literal_string_interpolated_deferred_multiline$252_elements = (
 		return unbuilt('literal.string.interpolated.deferred.multiline.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.interpolated.deferred.multiline.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$254(value);
@@ -71253,6 +71263,7 @@ const literal_string_interpolated_deferred_raw$252_elements = (
 		return unbuilt('literal.string.interpolated.deferred.raw.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.interpolated.deferred.raw.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$254(value);
@@ -71325,6 +71336,7 @@ const literal_string_interpolated_deferred_raw_multiline$252_elements = (
 		return unbuilt('literal.string.interpolated.deferred.raw.multiline.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.interpolated.deferred.raw.multiline.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$254(value);
@@ -71397,6 +71409,7 @@ const literal_string_interpolated_multiline$252_elements = (
 		return unbuilt('literal.string.interpolated.multiline.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.interpolated.multiline.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$254(value);
@@ -71463,6 +71476,7 @@ const literal_string_interpolated_raw$252_elements = (value: literal_string_inte
 	if (value === null || typeof value !== 'object') return unbuilt('literal.string.interpolated.raw.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.interpolated.raw.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$254(value);
@@ -71535,6 +71549,7 @@ const literal_string_interpolated_raw_multiline$252_elements = (
 		return unbuilt('literal.string.interpolated.raw.multiline.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.interpolated.raw.multiline.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$254(value);
@@ -73181,6 +73196,7 @@ const pattern_expression_call_construct$195_fields = (value: pattern_expression_
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.call.construct.fields', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('pattern.expression.call.construct.fields', value);
 		case 'pattern.element.struct.field':
 			return b.casePattern(pattern_element_struct_field$194(value));
 		default:
@@ -73202,6 +73218,7 @@ const pattern_expression_call_construct$195_type = (value: pattern_expression_ca
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.call.construct.type', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('pattern.expression.call.construct.type', value);
 		case 'identifier.qualified':
 			return identifier_qualified$187(value);
 		default:
@@ -82183,6 +82200,7 @@ const statement_match$159_arms$item = (value: statement_match$Slots['arms']) => 
 	if (value === null || typeof value !== 'object') return unbuilt('statement.match.arms', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.match.arms', value);
 		case 'clause.case.match':
 			return clause_case_match$161(value);
 		default:
@@ -83385,6 +83403,7 @@ const statement_resource$167_resources = (value: statement_resource$Slots['resou
 	if (value === null || typeof value !== 'object') return unbuilt('statement.resource.resources', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.resource.resources', value);
 		case 'element.resource':
 			return unbuilt('statement.resource.resources', value);
 		default:
@@ -83406,6 +83425,7 @@ const statement_resource$167_resources$item = (value: statement_resource$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('statement.resource.resources', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.resource.resources', value);
 		case 'element.resource':
 			return element_resource$169(value);
 		default:
@@ -86185,6 +86205,7 @@ const statement_try$164_handlers = (value: statement_try$Slots['handlers']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.handlers', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.try.handlers', value);
 		case 'clause.catch':
 			return clause_catch$165(value);
 		default:

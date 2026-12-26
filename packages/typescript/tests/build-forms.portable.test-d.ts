@@ -56,6 +56,11 @@ declare const parameterRead: At<'declaration.type_parameter'>;
 export const boundRead: boolean | undefined = parameterRead.bounds?.includes('A');
 // @ts-expect-error a case has one label
 export const twoLabels: Own<'clause.case.switch'> = { labels: ['a', 'b'], statements: [] };
+export const caughtOne: Own<'clause.catch'> = { name: 'e', type: ['E'], statements: [] };
+export const caughtNone: Own<'clause.catch'> = { name: 'e', type: [], statements: [] };
+export const caughtMany: Own<'clause.catch'> = { name: 'e', type: names, statements: [] };
+// @ts-expect-error a catch clause names one type
+export const caughtTwo: Own<'clause.catch'> = { name: 'e', type: ['E', 'F'], statements: [] };
 export const metaRead: At<'expression.meta'> = 'import.meta';
 export const visibilityRead: At<'modifier.visibility'> = 'private';
 // @ts-expect-error a try has one catch

@@ -2660,6 +2660,7 @@ const attribute$235_path = (value: attribute$235_path$Item) => {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MarkerAnnotation.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('attribute.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('attribute.path', value);
@@ -2934,6 +2935,7 @@ const attribute$236_path = (value: attribute$236_path$Item) => {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Annotation.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('attribute.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('attribute.path', value);
@@ -2960,6 +2962,7 @@ const clause_import_wildcard$253_path = (value: clause_import_wildcard$253_path$
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Asterisk.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.wildcard.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('clause.import.wildcard.path', value);
@@ -15508,6 +15511,7 @@ const expression_call_member$192_callee = (value: expression_call_member$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.callee', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.member.callee', value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -17041,6 +17045,7 @@ const expression_lambda$177_parameters = (value: expression_lambda$177_parameter
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value);
 		case 'receiver':
 		case 'declaration.parameter.receiver':
 			return unbuilt('expression.lambda.parameters', value);
@@ -17067,6 +17072,7 @@ const expression_lambda$177_parameters$item = (value: expression_lambda$177_para
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value);
 		case 'receiver':
 		case 'declaration.parameter.receiver':
 			return unbuilt('expression.lambda.parameters', value);
@@ -17993,6 +17999,7 @@ const literal_string$329_elements = (value: literal_string$Slots['elements']) =>
 	if (value === null || typeof value !== 'object') return unbuilt('literal.string.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$169(value);
@@ -18040,6 +18047,7 @@ const literal_string$330_elements = (value: literal_string$Slots['elements']) =>
 	if (value === null || typeof value !== 'object') return unbuilt('literal.string.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$169(value);
@@ -18087,6 +18095,7 @@ const literal_string_multiline$330_elements = (value: literal_string_multiline$S
 	if (value === null || typeof value !== 'object') return unbuilt('literal.string.multiline.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.multiline.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$169(value);
@@ -19018,6 +19027,7 @@ const type_expression_instantiation$292_type = (value: type_expression_instantia
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'GenericType.content'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.expression.instantiation.type', value);

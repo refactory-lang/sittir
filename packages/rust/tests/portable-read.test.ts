@@ -234,7 +234,7 @@ describe('the portable read', () => {
 		expect(fn.extern).toEqual({ $path: 'modifier.extern', abi: { $path: 'literal.string', elements: ['C'] } });
 		expect(roundTrip('extern "C" fn f() {}')).toBe('extern "C" fn f() {}\n');
 		expect(roundTrip('type F = extern "C" fn();')).toBe('type F = extern "C" fn();\n');
-		for (const extern of [[fn.extern, fn.extern], [fn.extern]]) expect(() => runtime.build({ ...fn, extern } as Read)).toThrow('modifier.extern has no slot 0');
+		for (const extern of [[fn.extern, fn.extern], [fn.extern]]) expect(() => runtime.build({ ...fn, extern } as Read)).toThrow('declaration.function.extern takes no list');
 		const carries: unknown[] = [];
 		runtime.read(runtime.engine.parse('extern "C" extern "C" fn f() {}'), (_, carry) => carries.push(carry));
 		expect(carries).toEqual([{ reason: 'error' }]);

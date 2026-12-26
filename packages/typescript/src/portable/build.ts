@@ -12210,6 +12210,7 @@ const attribute$283_path = (value: attribute$283_path$Item) => {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords1, 'Decorator.expression'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('attribute.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$242(value);
@@ -12240,6 +12241,7 @@ const attribute$283_path$1 = (value: attribute$283_path$1$Item) => {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords1, 'DecoratorCallExpression.function'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('attribute.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$242(value);
@@ -14905,6 +14907,7 @@ const clause_export$191_specifiers = (value: clause_export$191_specifiers$Item) 
 	if (value === null || typeof value !== 'object') return unbuilt('clause.export.specifiers', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.export.specifiers', value);
 		case 'clause.export.specifier':
 			return clause_export_specifier$192(value);
 		default:
@@ -14943,6 +14946,7 @@ const clause_export_namespace$190_name = (value: clause_export_namespace$190_nam
 			if (value.$value === 'default') return identifier$7(value);
 			return statesOnly(value, 'default') ? 7 : identifier$1(value);
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.export.namespace.name', value);
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
@@ -14984,6 +14988,7 @@ const clause_export_specifier$192_alias = (value: clause_export_specifier$192_al
 			if (value.$value === 'default') return identifier$7(value);
 			return statesOnly(value, 'default') ? 7 : identifier$1(value);
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.export.specifier.alias', value);
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
@@ -15025,6 +15030,7 @@ const clause_export_specifier$192_name = (value: clause_export_specifier$192_nam
 			if (value.$value === 'default') return identifier$7(value);
 			return statesOnly(value, 'default') ? 7 : identifier$1(value);
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.export.specifier.name', value);
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
@@ -15323,6 +15329,7 @@ const clause_import_attributes$202_elements = (value: clause_import_attributes$2
 	if (value === null || typeof value !== 'object') return unbuilt('clause.import.attributes.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.attributes.elements', value);
 		case 'element.pair':
 			return element_pair$465(value);
 		default:
@@ -15346,6 +15353,7 @@ const clause_import_attributes$388_elements = (value: clause_import_attributes$3
 	if (value === null || typeof value !== 'object') return unbuilt('clause.import.attributes.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.attributes.elements', value);
 		case 'element.pair':
 			return element_pair$465(value);
 		default:
@@ -15369,6 +15377,7 @@ const clause_import_attributes_legacy$202_elements = (value: clause_import_attri
 	if (value === null || typeof value !== 'object') return unbuilt('clause.import.attributes.legacy.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.attributes.legacy.elements', value);
 		case 'element.pair':
 			return element_pair$465(value);
 		default:
@@ -15524,6 +15533,7 @@ const declaration_function$247_receiver = (value: declaration_function$Slots['re
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -16416,6 +16426,7 @@ const declaration_function$247_typeParameters = (value: declaration_function$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -16437,6 +16448,7 @@ const declaration_function$247_typeParameters$item = (value: declaration_functio
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -16592,6 +16604,7 @@ const declaration_function$249_receiver = (value: declaration_function$Slots['re
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -17484,6 +17497,7 @@ const declaration_function$249_typeParameters = (value: declaration_function$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -17505,6 +17519,7 @@ const declaration_function$249_typeParameters$item = (value: declaration_functio
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -17660,6 +17675,7 @@ const declaration_function_signature$300_receiver = (value: declaration_function
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -17923,6 +17939,7 @@ const declaration_function_signature$300_typeParameters$item = (
 		return unbuilt('declaration.function.signature.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -17978,6 +17995,7 @@ const declaration_import_alias$475_path = (value: declaration_import_alias$475_p
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords1, 'ImportAliasEntityName.path'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.alias.path', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$468(value);
@@ -18000,6 +18018,7 @@ const declaration_import_alias$476_module = (value: declaration_import_alias$476
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.alias.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.alias.module', value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return literal_string$422(value);
@@ -18244,6 +18263,7 @@ const declaration_import_specifier$415_export = (value: declaration_import_speci
 			if (value.$value === 'default') return identifier$7(value);
 			return statesOnly(value, 'default') ? 7 : identifier$1(value);
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.specifier.export', value);
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
@@ -18300,6 +18320,7 @@ const declaration_member_accessor_getter$470_attributes = (
 		return unbuilt('declaration.member.accessor.getter.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.accessor.getter.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -19588,6 +19609,7 @@ const declaration_member_accessor_getter_private$470_attributes = (
 		return unbuilt('declaration.member.accessor.getter.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.accessor.getter.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -20882,6 +20904,7 @@ const declaration_member_accessor_getter_protected$470_attributes = (
 		return unbuilt('declaration.member.accessor.getter.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.accessor.getter.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -22176,6 +22199,7 @@ const declaration_member_accessor_getter_public$470_attributes = (
 		return unbuilt('declaration.member.accessor.getter.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.accessor.getter.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -28504,6 +28528,7 @@ const declaration_member_accessor_setter$471_attributes = (
 		return unbuilt('declaration.member.accessor.setter.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.accessor.setter.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -29608,6 +29633,7 @@ const declaration_member_accessor_setter_private$471_attributes = (
 		return unbuilt('declaration.member.accessor.setter.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.accessor.setter.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -30715,6 +30741,7 @@ const declaration_member_accessor_setter_protected$471_attributes = (
 		return unbuilt('declaration.member.accessor.setter.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.accessor.setter.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -31822,6 +31849,7 @@ const declaration_member_accessor_setter_public$471_attributes = (
 		return unbuilt('declaration.member.accessor.setter.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.accessor.setter.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -36461,6 +36489,7 @@ const declaration_member_constructor$489_attributes = (value: declaration_member
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.constructor.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -37177,6 +37206,7 @@ const declaration_member_constructor_private$489_attributes = (
 		return unbuilt('declaration.member.constructor.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -37902,6 +37932,7 @@ const declaration_member_constructor_protected$489_attributes = (
 		return unbuilt('declaration.member.constructor.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -38627,6 +38658,7 @@ const declaration_member_constructor_public$489_attributes = (
 		return unbuilt('declaration.member.constructor.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -40423,6 +40455,7 @@ const declaration_member_field$480_attributes = (value: declaration_member_field
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -41417,6 +41450,7 @@ const declaration_member_field_definite$480_attributes = (
 		return unbuilt('declaration.member.field.definite.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.definite.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -42411,6 +42445,7 @@ const declaration_member_field_definite_private$480_attributes = (
 		return unbuilt('declaration.member.field.definite.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.definite.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -43414,6 +43449,7 @@ const declaration_member_field_definite_protected$480_attributes = (
 		return unbuilt('declaration.member.field.definite.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.definite.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -44417,6 +44453,7 @@ const declaration_member_field_definite_public$480_attributes = (
 		return unbuilt('declaration.member.field.definite.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.definite.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -45420,6 +45457,7 @@ const declaration_member_field_optional$480_attributes = (
 		return unbuilt('declaration.member.field.optional.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.optional.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -46414,6 +46452,7 @@ const declaration_member_field_optional_private$480_attributes = (
 		return unbuilt('declaration.member.field.optional.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.optional.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -47417,6 +47456,7 @@ const declaration_member_field_optional_protected$480_attributes = (
 		return unbuilt('declaration.member.field.optional.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.optional.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -48420,6 +48460,7 @@ const declaration_member_field_optional_public$480_attributes = (
 		return unbuilt('declaration.member.field.optional.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.optional.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -49419,6 +49460,7 @@ const declaration_member_field_private$480_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -50413,6 +50455,7 @@ const declaration_member_field_protected$480_attributes = (
 		return unbuilt('declaration.member.field.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -51401,6 +51444,7 @@ const declaration_member_field_public$480_attributes = (value: declaration_membe
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -54871,6 +54915,7 @@ const declaration_member_method$469_attributes = (value: declaration_member_meth
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -55387,6 +55432,7 @@ const declaration_member_method$469_receiver = (value: declaration_member_method
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -56279,6 +56325,7 @@ const declaration_member_method$469_typeParameters = (value: declaration_member_
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -56302,6 +56349,7 @@ const declaration_member_method$469_typeParameters$item = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -56329,6 +56377,7 @@ const declaration_member_method_private$469_attributes = (
 		return unbuilt('declaration.member.method.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -56857,6 +56906,7 @@ const declaration_member_method_private$469_receiver = (value: declaration_membe
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -57761,6 +57811,7 @@ const declaration_member_method_private$469_typeParameters = (
 		return unbuilt('declaration.member.method.private.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -57788,6 +57839,7 @@ const declaration_member_method_private$469_typeParameters$item = (
 		return unbuilt('declaration.member.method.private.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -57815,6 +57867,7 @@ const declaration_member_method_protected$469_attributes = (
 		return unbuilt('declaration.member.method.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -58349,6 +58402,7 @@ const declaration_member_method_protected$469_receiver = (
 		return unbuilt('declaration.member.method.protected.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -59253,6 +59307,7 @@ const declaration_member_method_protected$469_typeParameters = (
 		return unbuilt('declaration.member.method.protected.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -59280,6 +59335,7 @@ const declaration_member_method_protected$469_typeParameters$item = (
 		return unbuilt('declaration.member.method.protected.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -59303,6 +59359,7 @@ const declaration_member_method_public$469_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -59823,6 +59880,7 @@ const declaration_member_method_public$469_receiver = (value: declaration_member
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -60725,6 +60783,7 @@ const declaration_member_method_public$469_typeParameters = (
 		return unbuilt('declaration.member.method.public.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -60752,6 +60811,7 @@ const declaration_member_method_public$469_typeParameters$item = (
 		return unbuilt('declaration.member.method.public.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -61286,6 +61346,7 @@ const declaration_member_method_signature$472_receiver = (
 		return unbuilt('declaration.member.method.signature.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -61552,6 +61613,7 @@ const declaration_member_method_signature$472_typeParameters$item = (
 		return unbuilt('declaration.member.method.signature.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -62089,6 +62151,7 @@ const declaration_member_method_signature_abstract$477_receiver = (
 		return unbuilt('declaration.member.method.signature.abstract.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.abstract.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -62355,6 +62418,7 @@ const declaration_member_method_signature_abstract$477_typeParameters$item = (
 		return unbuilt('declaration.member.method.signature.abstract.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.abstract.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -62892,6 +62956,7 @@ const declaration_member_method_signature_abstract_private$477_receiver = (
 		return unbuilt('declaration.member.method.signature.abstract.private.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.abstract.private.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -63158,6 +63223,8 @@ const declaration_member_method_signature_abstract_private$477_typeParameters$it
 		return unbuilt('declaration.member.method.signature.abstract.private.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.private.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -63695,6 +63762,8 @@ const declaration_member_method_signature_abstract_protected$477_receiver = (
 		return unbuilt('declaration.member.method.signature.abstract.protected.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.protected.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -63961,6 +64030,8 @@ const declaration_member_method_signature_abstract_protected$477_typeParameters$
 		return unbuilt('declaration.member.method.signature.abstract.protected.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.protected.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -64498,6 +64569,7 @@ const declaration_member_method_signature_abstract_public$477_receiver = (
 		return unbuilt('declaration.member.method.signature.abstract.public.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.abstract.public.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -64764,6 +64836,8 @@ const declaration_member_method_signature_abstract_public$477_typeParameters$ite
 		return unbuilt('declaration.member.method.signature.abstract.public.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.public.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -65301,6 +65375,7 @@ const declaration_member_method_signature_private$472_receiver = (
 		return unbuilt('declaration.member.method.signature.private.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.private.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -65567,6 +65642,7 @@ const declaration_member_method_signature_private$472_typeParameters$item = (
 		return unbuilt('declaration.member.method.signature.private.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.private.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -66104,6 +66180,7 @@ const declaration_member_method_signature_protected$472_receiver = (
 		return unbuilt('declaration.member.method.signature.protected.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.protected.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -66370,6 +66447,7 @@ const declaration_member_method_signature_protected$472_typeParameters$item = (
 		return unbuilt('declaration.member.method.signature.protected.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.protected.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -66907,6 +66985,7 @@ const declaration_member_method_signature_public$472_receiver = (
 		return unbuilt('declaration.member.method.signature.public.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -67173,6 +67252,7 @@ const declaration_member_method_signature_public$472_typeParameters$item = (
 		return unbuilt('declaration.member.method.signature.public.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -67710,6 +67790,7 @@ const declaration_member_method_signature_static$472_receiver = (
 		return unbuilt('declaration.member.method.signature.static.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -67976,6 +68057,7 @@ const declaration_member_method_signature_static$472_typeParameters$item = (
 		return unbuilt('declaration.member.method.signature.static.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -68513,6 +68595,7 @@ const declaration_member_method_signature_static_private$472_receiver = (
 		return unbuilt('declaration.member.method.signature.static.private.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.private.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -68779,6 +68862,8 @@ const declaration_member_method_signature_static_private$472_typeParameters$item
 		return unbuilt('declaration.member.method.signature.static.private.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.private.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -69316,6 +69401,7 @@ const declaration_member_method_signature_static_protected$472_receiver = (
 		return unbuilt('declaration.member.method.signature.static.protected.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.protected.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -69582,6 +69668,8 @@ const declaration_member_method_signature_static_protected$472_typeParameters$it
 		return unbuilt('declaration.member.method.signature.static.protected.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.protected.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -70119,6 +70207,7 @@ const declaration_member_method_signature_static_public$472_receiver = (
 		return unbuilt('declaration.member.method.signature.static.public.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.public.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -70385,6 +70474,8 @@ const declaration_member_method_signature_static_public$472_typeParameters$item 
 		return unbuilt('declaration.member.method.signature.static.public.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -70408,6 +70499,7 @@ const declaration_member_method_static$469_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -70928,6 +71020,7 @@ const declaration_member_method_static$469_receiver = (value: declaration_member
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -71830,6 +71923,7 @@ const declaration_member_method_static$469_typeParameters = (
 		return unbuilt('declaration.member.method.static.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -71857,6 +71951,7 @@ const declaration_member_method_static$469_typeParameters$item = (
 		return unbuilt('declaration.member.method.static.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -71884,6 +71979,7 @@ const declaration_member_method_static_private$469_attributes = (
 		return unbuilt('declaration.member.method.static.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -72421,6 +72517,7 @@ const declaration_member_method_static_private$469_receiver = (
 		return unbuilt('declaration.member.method.static.private.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -73325,6 +73422,7 @@ const declaration_member_method_static_private$469_typeParameters = (
 		return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -73352,6 +73450,7 @@ const declaration_member_method_static_private$469_typeParameters$item = (
 		return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -73379,6 +73478,7 @@ const declaration_member_method_static_protected$469_attributes = (
 		return unbuilt('declaration.member.method.static.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -73916,6 +74016,7 @@ const declaration_member_method_static_protected$469_receiver = (
 		return unbuilt('declaration.member.method.static.protected.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -74820,6 +74921,7 @@ const declaration_member_method_static_protected$469_typeParameters = (
 		return unbuilt('declaration.member.method.static.protected.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -74847,6 +74949,7 @@ const declaration_member_method_static_protected$469_typeParameters$item = (
 		return unbuilt('declaration.member.method.static.protected.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -74874,6 +74977,7 @@ const declaration_member_method_static_public$469_attributes = (
 		return unbuilt('declaration.member.method.static.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -75411,6 +75515,7 @@ const declaration_member_method_static_public$469_receiver = (
 		return unbuilt('declaration.member.method.static.public.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -76315,6 +76420,7 @@ const declaration_member_method_static_public$469_typeParameters = (
 		return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -76342,6 +76448,7 @@ const declaration_member_method_static_public$469_typeParameters$item = (
 		return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -76363,6 +76470,7 @@ const declaration_member_property$481_attributes = (value: declaration_member_pr
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.property.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.property.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -77357,6 +77465,7 @@ const declaration_member_property_definite$482_attributes = (
 		return unbuilt('declaration.member.property.definite.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.property.definite.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -78000,6 +78109,7 @@ const declaration_member_property_definite_private$482_attributes = (
 		return unbuilt('declaration.member.property.definite.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.property.definite.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -78649,6 +78759,7 @@ const declaration_member_property_definite_protected$482_attributes = (
 		return unbuilt('declaration.member.property.definite.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.property.definite.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -79298,6 +79409,7 @@ const declaration_member_property_definite_public$482_attributes = (
 		return unbuilt('declaration.member.property.definite.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.property.definite.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -79947,6 +80059,7 @@ const declaration_member_property_private$481_attributes = (
 		return unbuilt('declaration.member.property.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.property.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -80941,6 +81054,7 @@ const declaration_member_property_protected$481_attributes = (
 		return unbuilt('declaration.member.property.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.property.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -81937,6 +82051,7 @@ const declaration_member_property_public$481_attributes = (
 		return unbuilt('declaration.member.property.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.property.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -82931,6 +83046,7 @@ const declaration_member_property_signature_abstract$481_attributes = (
 		return unbuilt('declaration.member.property.signature.abstract.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.property.signature.abstract.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -84048,6 +84164,7 @@ const declaration_member_signature_call$356_receiver = (value: declaration_membe
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.signature.call.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.signature.call.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -84314,6 +84431,7 @@ const declaration_member_signature_call$356_typeParameters$item = (
 		return unbuilt('declaration.member.signature.call.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.signature.call.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -84632,6 +84750,7 @@ const declaration_member_signature_construct$362_typeParameters$item = (
 		return unbuilt('declaration.member.signature.construct.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.signature.construct.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -87744,6 +87863,7 @@ const declaration_parameter$323_attributes = (value: declaration_parameter$324_3
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -88400,6 +88520,7 @@ const declaration_parameter$324_attributes = (value: declaration_parameter$324_3
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -89061,6 +89182,7 @@ const declaration_parameter$453_attributes = (value: declaration_parameter$453$S
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -89370,6 +89492,7 @@ const declaration_parameter_private$323_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -90028,6 +90151,7 @@ const declaration_parameter_private$324_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -90689,6 +90813,7 @@ const declaration_parameter_private$453_attributes = (value: declaration_paramet
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.private.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -90998,6 +91123,7 @@ const declaration_parameter_protected$323_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -91658,6 +91784,7 @@ const declaration_parameter_protected$324_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -92323,6 +92450,7 @@ const declaration_parameter_protected$453_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.protected.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -92632,6 +92760,7 @@ const declaration_parameter_public$323_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -93290,6 +93419,7 @@ const declaration_parameter_public$324_attributes = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -93951,6 +94081,7 @@ const declaration_parameter_public$453_attributes = (value: declaration_paramete
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.public.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -94258,6 +94389,7 @@ const declaration_parameter_receiver$493_attributes = (value: declaration_parame
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.parameter.receiver.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -94859,6 +94991,7 @@ const declaration_type_class$244_attributes = (value: declaration_type_class$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.class.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -94880,6 +95013,7 @@ const declaration_type_class$244_extends = (value: declaration_type_class$244_ex
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.extends', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.class.extends', value);
 		case 'clause.extends':
 			return clause_extends$305(value);
 		default:
@@ -95676,6 +95810,7 @@ const declaration_type_class$244_typeParameters = (value: declaration_type_class
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.class.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -95697,6 +95832,7 @@ const declaration_type_class$244_typeParameters$item = (value: declaration_type_
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.class.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -95718,6 +95854,7 @@ const declaration_type_class$309_attributes = (value: declaration_type_class$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.class.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -95739,6 +95876,7 @@ const declaration_type_class$309_extends = (value: declaration_type_class$309_ex
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.extends', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.class.extends', value);
 		case 'clause.extends':
 			return clause_extends$305(value);
 		default:
@@ -96535,6 +96673,7 @@ const declaration_type_class$309_typeParameters = (value: declaration_type_class
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.class.typeParameters', value);
 		case 'declaration.type_parameter':
 			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$359(value)));
 		default:
@@ -96556,6 +96695,7 @@ const declaration_type_class$309_typeParameters$item = (value: declaration_type_
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.class.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -96577,6 +96717,7 @@ const declaration_type_enum$317_members$item = (value: declaration_type_enum$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.members', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.enum.members', value);
 		case 'declaration.member.enum_member':
 			if (value.name !== undefined && value.value === undefined) return declaration_member_enum_member$374(value);
 			return declaration_member_enum_member$319(value);
@@ -96807,6 +96948,7 @@ const declaration_type_interface$315_typeParameters$item = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.interface.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -97340,6 +97482,7 @@ const declaration_type_type_alias$320_typeParameters$item = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.type_alias.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -101323,6 +101466,7 @@ const element_tuple_member$330_name = (value: element_tuple_member$Slots['name']
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords1, 'TupleParameter.name'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('element.tuple.member.name', value);
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$289(value);
@@ -130177,6 +130321,7 @@ const expression_call_member$419_callee = (value: expression_call_member$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.callee', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.member.callee', value);
 		case 'expression.member':
 			return expression_member$257(value);
 		default:
@@ -130423,6 +130568,7 @@ const expression_call_template$420_arguments = (value: expression_call_template$
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.template.arguments', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.call.template.arguments', value);
 		case 'literal.string.interpolated':
 			return literal_string_interpolated$272(value);
 		default:
@@ -132525,6 +132671,7 @@ const expression_class$243_attributes = (value: expression_class$Slots['attribut
 	if (value === null || typeof value !== 'object') return unbuilt('expression.class.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.class.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -132546,6 +132693,7 @@ const expression_class$243_extends = (value: expression_class$243_extends$Item) 
 	if (value === null || typeof value !== 'object') return unbuilt('expression.class.extends', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.class.extends', value);
 		case 'clause.extends':
 			return clause_extends$305(value);
 		default:
@@ -133342,6 +133490,7 @@ const expression_class$243_typeParameters$item = (value: expression_class$Slots[
 	if (value === null || typeof value !== 'object') return unbuilt('expression.class.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.class.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -135017,6 +135166,7 @@ const expression_function$246_receiver = (value: expression_function$Slots['rece
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.function.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -135909,6 +136059,7 @@ const expression_function$246_typeParameters$item = (value: expression_function$
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.function.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -136064,6 +136215,7 @@ const expression_function$248_receiver = (value: expression_function$Slots['rece
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.function.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -136956,6 +137108,7 @@ const expression_function$248_typeParameters$item = (value: expression_function$
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.function.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -139303,6 +139456,7 @@ const expression_lambda$250_typeParameters$item = (value: expression_lambda$Slot
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -146001,6 +146155,7 @@ const identifier_qualified$242_qualifier = (value: identifier_qualified$242_qual
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords1, 'NestedIdentifier.qualifier'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$242(value);
@@ -146057,6 +146212,7 @@ const identifier_qualified$314_qualifier = (value: identifier_qualified$314_qual
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords1, 'NestedTypeIdentifier.qualifier'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$242(value);
@@ -146123,6 +146279,7 @@ const identifier_qualified$344_qualifier = (value: identifier_qualified$344_qual
 				? 277
 				: identifier$1(admittedStructure(value, refusedWords4, 'TypeQueryMemberExpression.object'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$344(value);
@@ -146179,6 +146336,7 @@ const identifier_qualified$467_qualifier = (value: identifier_qualified$467_qual
 		case 'identifier':
 			return identifier$1(value);
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$467(value);
@@ -146235,6 +146393,7 @@ const identifier_qualified$468_qualifier = (value: identifier_qualified$468_qual
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords1, 'NestedIdentifier.qualifier'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$468(value);
@@ -146419,6 +146578,7 @@ const literal_string_interpolated$272_elements = (value: literal_string_interpol
 	if (value === null || typeof value !== 'object') return unbuilt('literal.string.interpolated.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('literal.string.interpolated.elements', value);
 		case 'interpolation':
 		case 'expression.interpolation':
 			return expression_interpolation$273(value);
@@ -148970,6 +149130,7 @@ const statement_export$429_module = (value: statement_export$429_module$Item) =>
 	if (value === null || typeof value !== 'object') return unbuilt('statement.export.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.export.module', value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return literal_string$422(value);
@@ -148993,6 +149154,7 @@ const statement_export$429_module$1 = (value: statement_export$429_module$1$Item
 	if (value === null || typeof value !== 'object') return unbuilt('statement.export.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.export.module', value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return literal_string$422(value);
@@ -149016,6 +149178,7 @@ const statement_export$430_attributes = (value: statement_export$Slots['attribut
 	if (value === null || typeof value !== 'object') return unbuilt('statement.export.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.export.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -149172,6 +149335,7 @@ const statement_export_all$429_module = (value: statement_export_all$429_module$
 	if (value === null || typeof value !== 'object') return unbuilt('statement.export.all.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.export.all.module', value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return literal_string$422(value);
@@ -149195,6 +149359,7 @@ const statement_export_default$430_attributes = (value: statement_export_default
 	if (value === null || typeof value !== 'object') return unbuilt('statement.export.default.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.export.default.attributes', value);
 		case 'attribute':
 			return attribute$283(value);
 		default:
@@ -150258,6 +150423,7 @@ const statement_if$211_condition = (value: statement_if$Slots['condition']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.condition', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.if.condition', value);
 		case 'expression.parenthesized':
 			return expression_parenthesized$232(value);
 		default:
@@ -150938,6 +151104,7 @@ const statement_import$196_importClause = (value: statement_import$196_importCla
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.importClause', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.import.importClause', value);
 		case 'declaration.import.clause':
 			return declaration_import_clause$197(value);
 		default:
@@ -150959,6 +151126,7 @@ const statement_import$196_module = (value: statement_import$196_module$Item) =>
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.import.module', value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return literal_string$422(value);
@@ -150982,6 +151150,7 @@ const statement_import$196_module$1 = (value: statement_import$196_module$1$Item
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.import.module', value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return literal_string$422(value);
@@ -153242,6 +153411,7 @@ const statement_loop_do_while$217_condition = (value: statement_loop_do_while$Sl
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.do_while.condition', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.loop.do_while.condition', value);
 		case 'expression.parenthesized':
 			return expression_parenthesized$232(value);
 		default:
@@ -156115,6 +156285,7 @@ const statement_loop_while$216_condition = (value: statement_loop_while$Slots['c
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.condition', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.loop.while.condition', value);
 		case 'expression.parenthesized':
 			return expression_parenthesized$232(value);
 		default:
@@ -157635,6 +157806,7 @@ const statement_scope$219_object = (value: statement_scope$Slots['object']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('statement.scope.object', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.scope.object', value);
 		case 'expression.parenthesized':
 			return expression_parenthesized$232(value);
 		default:
@@ -157656,6 +157828,7 @@ const statement_switch$212_cases$item = (value: statement_switch$Slots['cases'])
 	if (value === null || typeof value !== 'object') return unbuilt('statement.switch.cases', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.switch.cases', value);
 		case 'clause.case.switch':
 			if (spelledValueIs(value.labels, 'default', true)) return clause_case_switch$229(value);
 			return clause_case_switch$228(value);
@@ -157678,6 +157851,7 @@ const statement_switch$212_value = (value: statement_switch$Slots['value']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('statement.switch.value', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.switch.value', value);
 		case 'expression.parenthesized':
 			return expression_parenthesized$232(value);
 		default:
@@ -158688,6 +158862,7 @@ const statement_try$218_handlers = (value: statement_try$Slots['handlers']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.handlers', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.try.handlers', value);
 		case 'clause.catch':
 			return clause_catch$230(value);
 		default:
@@ -160277,6 +160452,7 @@ const type_expression_call_import$391_attributes = (value: type_expression_call_
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.call.import.attributes', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.call.import.attributes', value);
 		case 'clause.import.attributes':
 			return clause_import_attributes$388(value);
 		default:
@@ -160306,6 +160482,7 @@ const type_expression_call_import$391_qualifier = (value: type_expression_call_i
 		case 'identifier':
 			return identifier$1(value);
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.call.import.qualifier', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$467(value);
@@ -160328,6 +160505,7 @@ const type_expression_call_import$391_source = (value: type_expression_call_impo
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.call.import.source', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.call.import.source', value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return literal_string$422(value);
@@ -162194,6 +162372,7 @@ const type_expression_function$369_receiver = (value: type_expression_function$S
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.function.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -162445,6 +162624,7 @@ const type_expression_function$369_typeParameters$item = (value: type_expression
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.function.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -162592,6 +162772,7 @@ const type_expression_function_constructor$335_receiver = (
 		return unbuilt('type.expression.function.constructor.receiver', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.function.constructor.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$493(value);
 		default:
@@ -162844,6 +163025,7 @@ const type_expression_function_constructor$335_typeParameters$item = (
 		return unbuilt('type.expression.function.constructor.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.function.constructor.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$359(value);
 		default:
@@ -162873,6 +163055,7 @@ const type_expression_instantiation$341_type = (value: type_expression_instantia
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords1, 'GenericType.type'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$314(value);
@@ -164691,6 +164874,7 @@ const type_mapped$396_typeParameter = (value: type_mapped$Slots['typeParameter']
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.typeParameter', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.mapped.typeParameter', value);
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$392(value);
 		default:
@@ -165162,6 +165346,7 @@ const type_mapped_mutable$396_typeParameter = (value: type_mapped_mutable$Slots[
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.mutable.typeParameter', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.mapped.mutable.typeParameter', value);
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$392(value);
 		default:
@@ -165633,6 +165818,7 @@ const type_mapped_mutable_optional$396_typeParameter = (value: type_mapped_mutab
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.mutable.optional.typeParameter', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.mapped.mutable.optional.typeParameter', value);
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$392(value);
 		default:
@@ -166104,6 +166290,7 @@ const type_mapped_mutable_required$396_typeParameter = (value: type_mapped_mutab
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.mutable.required.typeParameter', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.mapped.mutable.required.typeParameter', value);
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$392(value);
 		default:
@@ -166575,6 +166762,7 @@ const type_mapped_optional$396_typeParameter = (value: type_mapped_optional$Slot
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.optional.typeParameter', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.mapped.optional.typeParameter', value);
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$392(value);
 		default:
@@ -167046,6 +167234,7 @@ const type_mapped_readonly$396_typeParameter = (value: type_mapped_readonly$Slot
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.readonly.typeParameter', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.mapped.readonly.typeParameter', value);
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$392(value);
 		default:
@@ -167519,6 +167708,7 @@ const type_mapped_readonly_optional$396_typeParameter = (
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.readonly.optional.typeParameter', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.mapped.readonly.optional.typeParameter', value);
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$392(value);
 		default:
@@ -167992,6 +168182,7 @@ const type_mapped_readonly_required$396_typeParameter = (
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.readonly.required.typeParameter', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.mapped.readonly.required.typeParameter', value);
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$392(value);
 		default:
@@ -168463,6 +168654,7 @@ const type_mapped_required$396_typeParameter = (value: type_mapped_required$Slot
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.required.typeParameter', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.mapped.required.typeParameter', value);
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$392(value);
 		default:
@@ -169603,6 +169795,7 @@ const type_template$338_elements = (value: type_template$Slots['elements']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('type.template.elements', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.template.elements', value);
 		case 'substitution':
 		case 'element.template.substitution':
 			return element_template_substitution$337(value);
@@ -169690,7 +169883,7 @@ const clause_catch$230 = (
 	refuseUnheld('clause.catch', input, ['name', 'statements', 'type']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
-	if (!(input.type === undefined) && !(input.name !== undefined))
+	if (!(input.type === undefined || (listed(input.type) && input.type.length === 0)) && !(input.name !== undefined))
 		throw new Error('portable build: clause.catch: type builds only beside name');
 	return input.name === undefined
 		? b.catchClause({
@@ -169710,7 +169903,7 @@ const clause_catch$230 = (
 						),
 				parameter: clause_catch$230_name(input.name),
 				type:
-					input.type === undefined
+					input.type === undefined || (listed(input.type) && input.type.length === 0)
 						? undefined
 						: listed(input.type)
 							? clause_catch$230_type(onlyOf('clause.catch.type', input.type))

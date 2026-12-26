@@ -79,6 +79,8 @@ describe.each(['off', 'runtime'] as const)('a slot refuses what it does not take
 		['typescript', { $path: 'statement.import', module: 2n }, 'statement.import.module takes no bigint'],
 		['rust', { $path: 'statement.break', label: { $path: 'declaration.module', name: 'm' } }, 'statement.break.label takes no declaration.module'],
 		['go', { $path: 'clause.import.wildcard', module: true }, 'clause.import.wildcard.module takes no boolean'],
+		['typescript', { $path: 'statement.import', module: [] }, 'statement.import.module takes no list'],
+		['rust', { $path: 'declaration.function', name: 'f', parameters: [], statements: [], extern: [] }, 'declaration.function.extern takes no list'],
 		['rust', { $path: 'declaration.member.method', name: 'walk', receiver: 'a', parameters: [], statements: [] }, 'declaration.member.method.receiver has no route that seats the text "a"'],
 		['python', { $path: 'literal.string.interpolated', elements: ['a b'] }, 'literal.string.interpolated.elements has no route that seats the text "a b"']
 	])('%s: %o', async (grammar, structure, message) => {
@@ -121,7 +123,8 @@ describe("a path's own build function given a bare value", () => {
 		['rust', 'literal.boolean.true', false, 'literal.boolean.true takes no boolean'],
 		['java', 'type.primitive.boolean', 'int', 'type.primitive.boolean takes no text "int"'],
 		['go', 'literal.null', undefined, 'literal.null takes no undefined'],
-		['typescript', 'expression.meta', 'a', 'expression.meta takes no text "a"']
+		['typescript', 'expression.meta', 'a', 'expression.meta takes no text "a"'],
+		['python', 'literal.string', [], 'literal.string takes no list']
 	])("%s's %s refuses %o", async (grammar, path, bare, message) => {
 		using engine = await createEngine((await languageByName(grammar)) as Language<PortableLanguageAPI>, { api: 'portable' });
 		expect(() => functionOf(engine.build, path)(bare)).toThrow(message);

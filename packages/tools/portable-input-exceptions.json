@@ -517,6 +517,9 @@
 				]
 			},
 			"what one slot holds decides what another takes": {
+				"expression.lambda.parameters, a list of two of its value": [
+					"expression.lambda.parameters has no route that seats the text \"async\""
+				],
 				"expression.lambda.parameters, a string": [
 					"expression.lambda.parameters has no route that seats the text \"a\""
 				],

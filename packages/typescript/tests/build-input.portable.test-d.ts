@@ -58,7 +58,7 @@ declare const constantRead: V.Read<TypeScriptMap, 'declaration.variable.constant
 export const variablePath: [Extract<V.Read<TypeScriptMap, 'declaration.variable'>, { readonly $path: 'declaration.variable' }>] extends [never] ? false : true = true;
 export const caseConstant: CaseStatements = [constantRead];
 // @ts-expect-error a case clause's own statements leave out using declarations, and a lexical declaration always reads as a constant or a reassignable declaration, so no case holds a bare variable declaration
-export const caseVariable: CaseStatements = [variableRead];
+export const caseVariable: CaseStatements = [{ $path: 'declaration.variable', declarators: [{ name: 'a', value: 'b' }] }];
 export const caseReadsNoVariable: [Extract<CaseStatementRead, { readonly $path: 'declaration.variable' }>] extends [never] ? true : false = true;
 export const blockVariable: V.BuildInput<TypeScriptMap, 'statement.block'>['statements'] = [variableRead];
 // @ts-expect-error a block holds a declaration, never one of its declarators alone

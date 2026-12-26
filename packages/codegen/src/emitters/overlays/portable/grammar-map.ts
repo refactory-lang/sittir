@@ -5,7 +5,7 @@ import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSp
 import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, type PortableSlotRoute, builtModifiers, containerSetModifiers, textBuilt } from '@sittir/model/portable-table';
-import { buildsOnlyItem } from '@sittir/model/portable-seats';
+import { buildsOnlyItem, holdsList } from '@sittir/model/portable-seats';
 import type { NodeMap } from '../../../compiler/types.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
 import { isFoldedCopy, surfaceNodeOf } from '../../../compiler/model/node-map.ts';
@@ -302,6 +302,7 @@ export function mapFormsOf(
 				.some((routes) => at.every((route) => entered(route) || routes.some((other) => tellsApart(route, other))))
 		);
 	};
+	const holdsOne = (route: PortableSlotRoute): boolean => buildsOnlyItem(route) || (route.list !== true && !holdsList(route));
 	const routeFacts = (path: string, arm: FormArm, routes: readonly PortableSlotRoute[], held: ReadonlySet<string>): readonly FormFact[] => {
 		const own = byName(routes);
 		const all = new Set(arm.slots.map(({ name }) => name));
@@ -311,7 +312,7 @@ export function mapFormsOf(
 			const least = listed(path, slot) ? Math.min(...at.map((route) => route.minimum ?? 0)) : 0;
 			return [
 				...(least > 0 ? [{ fact: least === 1 ? 'nonEmpty' : 'twoOrMore', slot } as const] : !held.has(slot) && tellsForm(path, arm, slot, at, own) ? requiring([slot]) : []),
-				...(vocabulary.slots(path).get(slot)?.arity === 'list' && at.every(buildsOnlyItem) ? [{ fact: 'atMostOne', slot } as const] : [])
+				...(listed(path, slot) && at.every(holdsOne) ? [{ fact: 'atMostOne', slot } as const] : [])
 			];
 		});
 	};
@@ -321,15 +322,17 @@ export function mapFormsOf(
 		if (branch === undefined || !within(branch.keys, steps) || within(branch.needed, steps)) return requires;
 		return [...requires, ...routes.filter((route) => within(branch.needed, route.steps)).map(({ name }) => [name])];
 	};
-	const besideFacts = (path: string, arm: FormArm, routes: readonly PortableSlotRoute[], held: ReadonlySet<string>): readonly (readonly FormFact[])[] =>
-		[...byName(routes)].reduce<readonly (readonly FormFact[])[]>(
+	const besideFacts = (path: string, arm: FormArm, routes: readonly PortableSlotRoute[], held: ReadonlySet<string>): readonly (readonly FormFact[])[] => {
+		const besideOf = (name: string): readonly FormFact[] => (vocabulary.slots(path).get(name)?.arity === 'either' && routes.every((route) => route.name !== name || holdsOne(route)) ? [{ fact: 'nonEmpty', slot: name }] : requiring([name]));
+		return [...byName(routes)].reduce<readonly (readonly FormFact[])[]>(
 			(forms, [slot, at]) => {
 				const [first, ...others] = at.map((route) => needsOf(arm, routes, route));
 				const groups = first!.filter((group) => others.every((other) => other.some((names) => names.join() === group.join())) && !group.some((name) => held.has(name) || Object.hasOwn(arm.modifiers, name)));
-				return groups.reduce((stated, group) => stated.flatMap((facts) => [...(held.has(slot) && !listed(path, slot) ? [] : [[...facts, ...leftOut(path, slot)]]), ...group.map((name) => [...facts, ...requiring([name])])]), forms);
+				return groups.reduce((stated, group) => stated.flatMap((facts) => [...(held.has(slot) && !listed(path, slot) ? [] : [[...facts, ...leftOut(path, slot)]]), ...group.map((name) => [...facts, ...besideOf(name)])]), forms);
 			},
 			[[]]
 		);
+	};
 	const formOf = (facts: readonly FormFact[], held: ReadonlySet<string>): readonly FormFacts[] => {
 		const without = new Map(facts.flatMap((fact) => (fact.fact === 'absent' || fact.fact === 'empty' ? [[fact.slot, fact.fact] as const] : [])));
 		if (facts.some(({ fact, slot }) => without.get(slot) === 'absent' && (fact === 'required' || held.has(slot)))) return [];

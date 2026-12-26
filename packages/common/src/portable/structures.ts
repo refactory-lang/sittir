@@ -70,7 +70,7 @@ export const unrouted = (owner: string, slot: string): never => {
 
 export const unbuilt = (owner: string, value: { readonly $path?: string } | null | undefined): never => {
 	if (value === null) throw new Error(`${owner} takes no null. A null is a hole, which only a list that has holes takes; the null literal is { $path: 'literal.null' }`);
-	throw new Error(`${owner} takes no ${value?.$path ?? (typeof value === 'object' ? 'structure with no $path' : typeof value)}`);
+	throw new Error(`${owner} takes no ${value?.$path ?? (Array.isArray(value) ? 'list' : typeof value === 'object' ? 'structure with no $path' : typeof value)}`);
 };
 
 export const holdsNone = (owner: string, end: unknown, items: readonly unknown[]): end is undefined => {
@@ -106,7 +106,7 @@ export function refuseOtherValue(path: string, structure: string | { readonly $v
 export function refuseOtherPath(path: string, structure: unknown, texts?: true | readonly string[]): void {
 	if (typeof structure === 'object' && structure !== null) {
 		const given = structure as { readonly $path?: string };
-		if (given.$path !== undefined && given.$path !== path) unbuilt(path, given);
+		if (given.$path === undefined ? Array.isArray(structure) : given.$path !== path) unbuilt(path, given);
 	} else if (typeof structure !== 'string') unbuilt(path, structure as null | undefined);
 	else if (texts !== true && texts?.includes(structure) !== true) throw new Error(`${path} takes no text ${JSON.stringify(structure)}`);
 }

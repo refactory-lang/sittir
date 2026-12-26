@@ -74,6 +74,8 @@ describe.each(['object', 'arena'] as const)('the generated portable build of eac
 	it('fills a place that holds one value from a list of one, and refuses a list of two by name', async () => {
 		const handler = { $path: 'clause.catch', name: 'e', statements: [] };
 		expect(await rendered('typescript', { ...handler, type: ['unknown'] })).toBe('catch (e: unknown) {}');
+		expect(await rendered('typescript', { ...handler, type: [] })).toBe('catch (e) {}');
+		expect(await rendered('typescript', { $path: 'clause.catch', type: [], statements: [] })).toBe('catch {}');
 		await expect(rendered('typescript', { ...handler, type: ['unknown', 'any'] })).rejects.toThrow('clause.catch.type holds one value, not 2');
 		expect(await rendered('python', { ...handler, type: ['E'], statements: ['x'] })).toBe(await rendered('python', { ...handler, type: 'E', statements: ['x'] }));
 		expect(await rendered('typescript', { $path: 'expression.lambda', parameters: ['a'], body: 'b' })).toBe('a => b');

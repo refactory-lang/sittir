@@ -168,6 +168,7 @@ const clause_import_wildcard$136_module = (value: clause_import_wildcard$136_mod
 	if (value === null || typeof value !== 'object') return unbuilt('clause.import.wildcard.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.wildcard.module', value);
 		case 'string':
 		case 'literal.string':
 			return literal_string$228(value);
@@ -193,6 +194,7 @@ const declaration_import_namespace$136_module = (value: declaration_import_names
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.namespace.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.namespace.module', value);
 		case 'string':
 		case 'literal.string':
 			return literal_string$228(value);
@@ -1164,6 +1166,7 @@ const declaration_type_parameter$148_bounds = (value: declaration_type_parameter
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.bounds', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type_parameter.bounds', value);
 		case 'clause.bounds':
 			return unbuilt('declaration.type_parameter.bounds', value);
 		default:
@@ -1845,6 +1848,7 @@ const type_expression_instantiation$158_type = (value: type_expression_instantia
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'GenericType.type'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.expression.instantiation.type', value);

@@ -122,6 +122,8 @@ const slotChanges = (value: unknown): readonly Change[] => {
 	return [
 		...scalars,
 		['a list of its value', [value]],
+		['a list of two of its value', [value, value]],
+		['an empty list', []],
 		...(isStructure(value) ? ([[`${value.$path} without its $path`, without(value, '$path')]] as const) : []),
 		...(isStructure(value) && '$value' in value ? ([[`the bare $value of ${value.$path}`, value['$value']]] as const) : [])
 	];
