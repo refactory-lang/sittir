@@ -432,6 +432,11 @@ const FIELD_PATTERN_ATTRIBUTE_WITNESSES = [
 	{ text: 'fn f(s: S) { let S { #[a] x } = s; }\n', form: [{ symbol: '_type_identifier' }, '{', { symbol: 'attribute_item' }, { symbol: 'identifier' }, '}'], kind: 'struct_pattern' }
 ] as const;
 
+const EMPTY_TYPE_ARGUMENTS_WITNESSES = [
+	{ text: 'fn f() { g::<>(); }\n', form: ['<', '>'], kind: 'type_arguments' },
+	{ text: 'impl T<> for S<> {}\n', form: ['<', '>'], kind: 'type_arguments' }
+] as const;
+
 const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe', 'safe')));
 
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
@@ -1402,6 +1407,7 @@ export default grammar(enrich(base), wire({
 		struct_item: reauthored('rejects-valid-syntax', UNIT_STRUCT_WHERE_WITNESSES, ($, original) =>
 			edit(original, { '4/2': ($$) => seq(optional($$.where_clause), ';') }, { '4/0': variant('named'), '4/1': variant('tuple'), '4/2': variant('unit') })
 		),
+		type_arguments: reauthored('rejects-valid-syntax', EMPTY_TYPE_ARGUMENTS_WITNESSES, ($, original) => edit(original, { 1: optional(original.members[1]) })),
 		type_parameters: reauthored('accepts-invalid-syntax', TYPE_PARAMETER_METAVARIABLE_WITNESSES, ($, original) =>
 			edit(original, { 'elements:/item:': narrow.except(match('attributed_type_parameter', [match('metavariable')])) })
 		),

@@ -22777,7 +22777,7 @@ pub struct TypeArgumentsNode {
     height: u16,
     #[wire(key = "_elements")]
     #[slot(field = field::ELEMENTS, word = 2)]
-    pub elements: ::sittir_core::SlotValue<TypeArgumentsElementsNode>,
+    pub elements: Option<::sittir_core::SlotValue<TypeArgumentsElementsNode>>,
 }
 
 impl ::sittir_core::view::KindOf for TypeArgumentsNode {
@@ -48962,11 +48962,14 @@ fn render_use_bounds<N: UseBoundsFields + ?Sized>(node: &N, w: &mut dyn ::sittir
 }
 
 fn render_type_arguments<N: TypeArgumentsFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let elements = node.elements();
+    let elements = View::new(node.elements(), "{}");
     w.edge(::sittir_core::types::KindId(249), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("<")?;
     w.site_at(options::SITE_TYPE_ARGUMENTS_LT_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
+    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
+    if elements.is_present() {
+        w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_elements", ::sittir_core::types::ItemIndex(0), w, |w| elements.render(w))?;
     w.site_at(options::SITE_TYPE_ARGUMENTS_GT_BEFORE);
     w.text(">")?;

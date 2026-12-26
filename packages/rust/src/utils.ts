@@ -41,6 +41,7 @@ export const triviaFacts = Object.freeze({
 		[228, ['_use_clauses']],
 		[231, ['_elements']],
 		[248, ['_bounds']],
+		[249, ['_elements']],
 		[276, ['_elements']],
 		[282, ['_initializers']],
 		[292, ['_match_block_arms']],
@@ -2139,7 +2140,6 @@ export const structure: StructureTable = Object.freeze({
 	},
 	249: {
 		kind: 'type_arguments',
-		required: [['_elements', 'elements']],
 		single: [['_elements', 'TypeArguments.elements']],
 		nodeOnly: [['_elements', 'TypeArguments.elements', 'a built TypeArgumentsElements', [350]]],
 		hoisted: [
@@ -2171,18 +2171,6 @@ export const structure: StructureTable = Object.freeze({
 			['_associated_type', 'TypeBinding.associatedType', 'buildIdentifier(\u2026)', [1]],
 			['_type_arguments', 'TypeBinding.typeArguments', 'a built TypeArguments', [249]],
 			['_type', 'TypeBinding.type', 'a built Type', [237]]
-		],
-		hoisted: [
-			[
-				'typeArguments',
-				'TypeBinding.typeArguments',
-				'a built TypeArguments',
-				[
-					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 118, 119, 143, 144, 145, 146, 147, 148,
-					149, 150, 151, 152, 164, 237, 239, 240, 242, 243, 245, 247, 249, 250, 251, 253, 254, 255, 262, 312, 327, 331,
-					332, 350, 363, 364, 366, 389, 390, 395, 396, 433, 495
-				]
-			]
 		],
 		folds: [['_type', 'type_binding.type', 262, ['scoped_type_identifier']]],
 		config: ['associatedType', 'typeArguments', 'type']

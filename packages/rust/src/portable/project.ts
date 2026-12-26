@@ -2366,7 +2366,7 @@ const route158 = (node: any): any => {
 	return associatedType_seated;
 };
 const route159 = (node: any): any => {
-	const node_typeArguments = storedRead(node, nativeSlots[250]!.typeArguments!, 'typeArguments', '_type_arguments');
+	const node_typeArguments = node.typeArguments();
 	const typeArguments0_0 = node_typeArguments;
 	const typeArguments_value = presentValue(typeArguments0_0);
 	const typeArguments_seated =

@@ -111,7 +111,7 @@ const SLOTS: Readonly<Record<string, readonly (readonly [kind: string, slot: str
 		['TuplePattern', 'elements'],
 		['TupleStructPattern', 'arguments'],
 		['TypeArgument', 'traitBounds'],
-		['TypeBinding', 'typeArguments'],
+		['TypeArguments', 'elements'],
 		['TypeItem', 'typeParameters'],
 		['TypeParameter', 'bounds'],
 		['UnionItem', 'typeParameters'],

@@ -105,6 +105,7 @@ import {
 	place26,
 	place27,
 	place28,
+	place30,
 	placeDelimTokenTree,
 	place44,
 	place45,
@@ -9497,15 +9498,20 @@ export function buildGenericFunction<
 export function buildGenericFunction(config: T.GenericFunction.Config): T.GenericFunction.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericFunction, [config]);
 	const _function = config.function;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -9524,15 +9530,20 @@ export function buildGenericFunction(config: T.GenericFunction.Config): T.Generi
 function buildGenericFunction$patch(source: object, config: T.GenericFunction.Config): T.GenericFunction.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericFunction, [config]);
 	const _function = config.function;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -9576,15 +9587,20 @@ function buildGenericFunction$set(
 		}
 		case 'typeArguments': {
 			const config = input;
-			const _type_arguments = wrapHoisted(
-				config.typeArguments,
-				(v: readonly never[]) =>
-					buildTypeArguments(
-						isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-							? (v as never)
-							: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-				TSKindId.TypeArguments
+			const _type_arguments = orDefault(
+				wrapHoisted(
+					config.typeArguments,
+					(v: readonly never[]) =>
+						v.length === 0
+							? buildTypeArguments()
+							: buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								),
+					TSKindId.TypeArguments
+				),
+				() => buildTypeArguments()
 			);
 			return setSlot(
 				source,
@@ -9643,13 +9659,15 @@ function withGenericFunction(node: object, setter: string, args: readonly unknow
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						buildTypeArguments(
-							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-								? (v as never)
-								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-										...(placeEach(v, place56) as never[])
-									)
-						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
+						v.length === 0
+							? buildTypeArguments()
+							: buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
+												...(placeEach(v, place56) as never[])
+											)
+								))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				[TSKindId.TypeArguments],
 				[TSKindId.TypeArgumentsElements]
@@ -9667,15 +9685,20 @@ export function buildGenericType<
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
 	const _type = config.type;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeArguments: _type_arguments });
@@ -9693,15 +9716,20 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 function buildGenericType$patch(source: object, config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
 	const _type = config.type;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeArguments: _type_arguments });
@@ -9742,15 +9770,20 @@ function buildGenericType$set(
 		}
 		case 'typeArguments': {
 			const config = input;
-			const _type_arguments = wrapHoisted(
-				config.typeArguments,
-				(v: readonly never[]) =>
-					buildTypeArguments(
-						isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-							? (v as never)
-							: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-				TSKindId.TypeArguments
+			const _type_arguments = orDefault(
+				wrapHoisted(
+					config.typeArguments,
+					(v: readonly never[]) =>
+						v.length === 0
+							? buildTypeArguments()
+							: buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								),
+					TSKindId.TypeArguments
+				),
+				() => buildTypeArguments()
 			);
 			return setSlot(
 				source,
@@ -9809,13 +9842,15 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						buildTypeArguments(
-							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-								? (v as never)
-								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-										...(placeEach(v, place56) as never[])
-									)
-						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
+						v.length === 0
+							? buildTypeArguments()
+							: buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
+												...(placeEach(v, place56) as never[])
+											)
+								))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				[TSKindId.TypeArguments],
 				[TSKindId.TypeArgumentsElements]
@@ -9839,15 +9874,20 @@ export function buildGenericTypeWithTurbofish(
 ): T.GenericTypeWithTurbofish.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericTypeWithTurbofish, [config]);
 	const _type = config.type;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -9869,15 +9909,20 @@ function buildGenericTypeWithTurbofish$patch(
 ): T.GenericTypeWithTurbofish.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericTypeWithTurbofish, [config]);
 	const _type = config.type;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -9924,15 +9969,20 @@ function buildGenericTypeWithTurbofish$set(
 		}
 		case 'typeArguments': {
 			const config = input;
-			const _type_arguments = wrapHoisted(
-				config.typeArguments,
-				(v: readonly never[]) =>
-					buildTypeArguments(
-						isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-							? (v as never)
-							: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-				TSKindId.TypeArguments
+			const _type_arguments = orDefault(
+				wrapHoisted(
+					config.typeArguments,
+					(v: readonly never[]) =>
+						v.length === 0
+							? buildTypeArguments()
+							: buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								),
+					TSKindId.TypeArguments
+				),
+				() => buildTypeArguments()
 			);
 			return setSlot(
 				source,
@@ -9991,13 +10041,15 @@ function withGenericTypeWithTurbofish(node: object, setter: string, args: readon
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						buildTypeArguments(
-							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-								? (v as never)
-								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-										...(placeEach(v, place56) as never[])
-									)
-						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
+						v.length === 0
+							? buildTypeArguments()
+							: buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
+												...(placeEach(v, place56) as never[])
+											)
+								))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				[TSKindId.TypeArguments],
 				[TSKindId.TypeArgumentsElements]
@@ -10266,8 +10318,9 @@ function withUseBounds(node: object, setter: string, args: readonly unknown[]): 
 	throw new Error(`use_bounds has no $with.${setter}`);
 }
 
+export function buildTypeArguments(): T.EmptyTypeArguments;
 export function buildTypeArguments<V extends Admit<T.TypeArgumentsElements>>(
-	value: V & RefuseUndeclared<V>
+	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTypeArguments>;
 export function buildTypeArguments<
 	A extends NonEmptyArgs<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>
@@ -10315,7 +10368,7 @@ export function buildTypeArguments(...args: unknown[]) {
 				>[0]
 			);
 }
-function _buildTypeArguments(value: Admit<T.TypeArgumentsElements>): T.TypeArguments.Bound {
+function _buildTypeArguments(value?: Admit<T.TypeArgumentsElements>): T.TypeArguments.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
@@ -10331,7 +10384,7 @@ function _buildTypeArguments(value: Admit<T.TypeArgumentsElements>): T.TypeArgum
 	});
 }
 
-function _buildTypeArguments$patch(source: object, value: Admit<T.TypeArgumentsElements>): T.TypeArguments.Bound {
+function _buildTypeArguments$patch(source: object, value?: Admit<T.TypeArgumentsElements>): T.TypeArguments.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
@@ -10356,7 +10409,7 @@ function withTypeArguments(node: object, setter: string, args: readonly unknown[
 				'elements',
 				'_elements',
 				'items',
-				false,
+				true,
 				true,
 				undefined,
 				handle,
@@ -10371,7 +10424,7 @@ function withTypeArguments(node: object, setter: string, args: readonly unknown[
 									slot: 'elements',
 									kind: TSKindId.TypeArgumentsElements as const,
 									items: 'items',
-									optional: false,
+									optional: true,
 									make: (...items: never[]) =>
 										(buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
 											...placeEach(items, place56)
@@ -10382,16 +10435,18 @@ function withTypeArguments(node: object, setter: string, args: readonly unknown[
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
 									}
 								},
-								(value: Admit<NonNullable<T.TypeArgumentsElements>>) => _buildTypeArguments$patch(node, value)
+								(value?: Admit<NonNullable<T.TypeArgumentsElements>>) => _buildTypeArguments$patch(node, value)
 							)
 						)
 					),
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-							...(placeEach(v, place56) as never[])
-						))(args)
+						v.length === 0
+							? undefined
+							: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place56) as never[])
+								))(args)
 				],
 				[TSKindId.TypeArgumentsElements],
 				[TSKindId.TypeArgumentsElements]
@@ -10414,18 +10469,7 @@ export function buildTypeBinding<
 export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeBinding, [config]);
 	const _associated_type = config.associatedType;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeArguments(
-						isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-							? (v as never)
-							: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeArguments
-	);
+	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.TypeBinding['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -10449,18 +10493,7 @@ export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bo
 function buildTypeBinding$patch(source: object, config: T.TypeBinding.Config): T.TypeBinding.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeBinding, [config]);
 	const _associated_type = config.associatedType;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeArguments(
-						isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-							? (v as never)
-							: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeArguments
-	);
+	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.TypeBinding['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -10511,18 +10544,7 @@ function buildTypeBinding$set(
 		}
 		case 'typeArguments': {
 			const config = input;
-			const _type_arguments = wrapHoisted(
-				config.typeArguments,
-				(v: readonly never[]) =>
-					v.length === 0
-						? undefined
-						: buildTypeArguments(
-								isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-									? (v as never)
-									: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-							),
-				TSKindId.TypeArguments
-			);
+			const _type_arguments = config.typeArguments;
 			return setSlot(
 				source,
 				TSKindId.TypeBinding as const,
@@ -10554,56 +10576,31 @@ function withTypeBinding(node: object, setter: string, args: readonly unknown[])
 				rebuilt(node, handle, () => buildTypeBinding$set(node, 'associatedType', { associatedType: value }))
 			);
 		case 'typeArguments':
-			return hoistedWith(
-				node,
-				'typeArguments',
-				'_type_arguments',
-				'elements',
-				true,
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'typeArguments',
-									kind: TSKindId.TypeArguments as const,
-									items: 'elements',
-									optional: true,
-									make: (...items: never[]) =>
-										(buildTypeArguments as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-									element: {
-										keys: ['content', 'traitBounds'],
-										make: buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
-									},
-									inner: TSKindId.TypeArgumentsElements
-								},
-								(value?: Admit<NonNullable<T.TypeBinding.Config>['typeArguments']>) =>
-									buildTypeBinding$set(node, 'typeArguments', { typeArguments: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildTypeArguments(
-									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-										? (v as never)
-										: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place56) as never[])
-											)
-								))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
-				],
-				[TSKindId.TypeArguments],
-				[TSKindId.TypeArgumentsElements]
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'typeArguments',
+							kind: TSKindId.TypeArguments as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildTypeArguments(),
+							make: (...items: never[]) =>
+								(buildTypeArguments as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
+							element: {
+								keys: ['content', 'traitBounds'],
+								make: buildTypeArgument,
+								wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
+							},
+							inner: TSKindId.TypeArgumentsElements,
+							alone: [TSKindId.TypeArgumentsElements]
+						},
+						(value?: Admit<T.TypeArguments>) =>
+							buildTypeBinding$set(node, 'typeArguments', { typeArguments: place30(value) })
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.TypeBinding.Config>['type']>) =>
@@ -15354,15 +15351,20 @@ export function buildGenericPattern<
 export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericPattern, [config]);
 	const _type = config.type;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'generic_pattern', { type: _type, typeArguments: _type_arguments });
@@ -15380,15 +15382,20 @@ export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericP
 function buildGenericPattern$patch(source: object, config: T.GenericPattern.Config): T.GenericPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericPattern, [config]);
 	const _type = config.type;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'generic_pattern', { type: _type, typeArguments: _type_arguments });
@@ -15429,15 +15436,20 @@ function buildGenericPattern$set(
 		}
 		case 'typeArguments': {
 			const config = input;
-			const _type_arguments = wrapHoisted(
-				config.typeArguments,
-				(v: readonly never[]) =>
-					buildTypeArguments(
-						isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-							? (v as never)
-							: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-				TSKindId.TypeArguments
+			const _type_arguments = orDefault(
+				wrapHoisted(
+					config.typeArguments,
+					(v: readonly never[]) =>
+						v.length === 0
+							? buildTypeArguments()
+							: buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								),
+					TSKindId.TypeArguments
+				),
+				() => buildTypeArguments()
 			);
 			return setSlot(
 				source,
@@ -15496,13 +15508,15 @@ function withGenericPattern(node: object, setter: string, args: readonly unknown
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						buildTypeArguments(
-							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-								? (v as never)
-								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-										...(placeEach(v, place56) as never[])
-									)
-						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
+						v.length === 0
+							? buildTypeArguments()
+							: buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
+												...(placeEach(v, place56) as never[])
+											)
+								))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				[TSKindId.TypeArguments],
 				[TSKindId.TypeArgumentsElements]

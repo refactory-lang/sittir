@@ -376,10 +376,10 @@ export const typeArgumentsElements$seated: Seat<
 	ReturnType<typeof F.buildTypeArgumentsElements>
 > = K.typeArgumentsElements$items(F.buildTypeArgumentsElements, F.buildTypeArgument);
 
-export const typeArguments$seated: Seat<
-	T.TypeArguments.BuildArgs,
-	ReturnType<typeof F.buildTypeArguments>
-> = K.typeArguments$items(F.buildTypeArguments, F.buildTypeArgument);
+export const typeArguments$seated: EmptyForm<
+	T.EmptyTypeArguments,
+	Seat<T.TypeArguments.BuildArgs, ReturnType<typeof F.buildTypeArguments>>
+> = withEmptyForm(K.typeArguments$items(F.buildTypeArguments, F.buildTypeArgument));
 
 export const argumentsElements$seated: Seat<
 	T.ArgumentsElements.BuildArgs,

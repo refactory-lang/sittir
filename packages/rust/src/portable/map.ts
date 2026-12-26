@@ -26725,7 +26725,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
-			readonly $forms: V.Form<'arguments' | 'callee'>;
+			readonly $forms:
+				| V.Form<'arguments' | 'callee', never, { readonly typeArguments?: readonly [] }>
+				| V.Form<'arguments' | 'callee' | 'typeArguments'>;
 		};
 		readonly 'expression.call.macro': {
 			readonly arguments:
@@ -26851,7 +26853,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.WhileExpression.Parsed;
 			readonly callee: V.Read<RustMap, 'expression.member'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
-			readonly $forms: V.Form<'arguments' | 'callee'>;
+			readonly $forms:
+				| V.Form<'arguments' | 'callee', never, { readonly typeArguments?: readonly [] }>
+				| V.Form<'arguments' | 'callee' | 'typeArguments'>;
 		};
 		readonly 'expression.call.qualified': {
 			readonly arguments:
@@ -26965,7 +26969,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.WhileExpression.Parsed;
 			readonly callee: V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
-			readonly $forms: V.Form<'arguments' | 'callee'>;
+			readonly $forms:
+				| V.Form<'arguments' | 'callee', never, { readonly typeArguments?: readonly [] }>
+				| V.Form<'arguments' | 'callee' | 'typeArguments'>;
 		};
 		readonly 'expression.cast.conversion': {
 			readonly expression:
@@ -27587,7 +27593,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
-			readonly $forms: V.Form<'function', never, {}, 'typeArguments'>;
+			readonly $forms: V.Form<'function' | 'typeArguments'>;
 		};
 		readonly 'expression.lambda': {
 			readonly body:
@@ -33069,7 +33075,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
-			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
+			readonly $forms: V.Form<'type' | 'typeArguments'>;
 		};
 		readonly 'pattern.expression.parenthesized': {
 			readonly pattern:
@@ -38114,7 +38120,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
-			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
+			readonly $forms: V.Form<'type' | 'typeArguments'>;
 		};
 		readonly 'type.expression.instantiation.turbofish': {
 			readonly type:
@@ -38122,7 +38128,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
-			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
+			readonly $forms: V.Form<'type' | 'typeArguments'>;
 		};
 		readonly 'type.expression.parenthesized': {
 			readonly type:

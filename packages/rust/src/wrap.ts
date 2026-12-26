@@ -5909,13 +5909,15 @@ function wrapGenericFunction$with(node: Held, setter: string, args: readonly unk
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						RAW.buildTypeArguments(
-							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-								? (v as never)
-								: (RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-										...(RAW.placeEach(v, RAW.place56) as never[])
-									)
-						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
+						v.length === 0
+							? RAW.buildTypeArguments()
+							: RAW.buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
+												...(RAW.placeEach(v, RAW.place56) as never[])
+											)
+								))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				[TSKindId.TypeArguments],
 				[TSKindId.TypeArgumentsElements]
@@ -6016,13 +6018,15 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						RAW.buildTypeArguments(
-							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-								? (v as never)
-								: (RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-										...(RAW.placeEach(v, RAW.place56) as never[])
-									)
-						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
+						v.length === 0
+							? RAW.buildTypeArguments()
+							: RAW.buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
+												...(RAW.placeEach(v, RAW.place56) as never[])
+											)
+								))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				[TSKindId.TypeArguments],
 				[TSKindId.TypeArgumentsElements]
@@ -6132,13 +6136,15 @@ function wrapGenericTypeWithTurbofish$with(node: Held, setter: string, args: rea
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						RAW.buildTypeArguments(
-							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-								? (v as never)
-								: (RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-										...(RAW.placeEach(v, RAW.place56) as never[])
-									)
-						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
+						v.length === 0
+							? RAW.buildTypeArguments()
+							: RAW.buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
+												...(RAW.placeEach(v, RAW.place56) as never[])
+											)
+								))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				[TSKindId.TypeArguments],
 				[TSKindId.TypeArgumentsElements]
@@ -6428,7 +6434,7 @@ export function wrapTypeArguments(data: T.TypeArguments, tree: TreeHandle): T.Ty
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = { elements: O.objectTypeArguments$with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
 		node,
 		ownerRead(listView, (value) => hydrate(value, tree), wrapTypeArguments$wrapper, wrapTypeArguments$listRead)
@@ -6446,7 +6452,7 @@ function wrapTypeArguments$with(node: Held, setter: string, args: readonly unkno
 				'elements',
 				'_elements',
 				'items',
-				false,
+				true,
 				true,
 				undefined,
 				handle,
@@ -6461,7 +6467,7 @@ function wrapTypeArguments$with(node: Held, setter: string, args: readonly unkno
 									slot: 'elements',
 									kind: TSKindId.TypeArgumentsElements as const,
 									items: 'items',
-									optional: false,
+									optional: true,
 									make: (...items: never[]) =>
 										(RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place56)
@@ -6483,9 +6489,11 @@ function wrapTypeArguments$with(node: Held, setter: string, args: readonly unkno
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-							...(RAW.placeEach(v, RAW.place56) as never[])
-						))(args)
+						v.length === 0
+							? undefined
+							: (RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
+									...(RAW.placeEach(v, RAW.place56) as never[])
+								))(args)
 				],
 				[TSKindId.TypeArgumentsElements],
 				[TSKindId.TypeArgumentsElements]
@@ -6496,7 +6504,7 @@ function wrapTypeArguments$with(node: Held, setter: string, args: readonly unkno
 
 function wrapTypeArguments$elements$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.TypeArgumentsElements>(this, '_elements', tree);
+	return hydrateSlot<T.TypeArgumentsElements | undefined>(this, '_elements', tree);
 }
 
 export function wrapTypeBinding(data: T.TypeBinding, tree: TreeHandle): T.TypeBinding.Parsed {
@@ -6548,61 +6556,39 @@ function wrapTypeBinding$with(node: Held, setter: string, args: readonly unknown
 				)
 			);
 		case 'typeArguments':
-			return hoistedWith(
-				node,
-				'typeArguments',
-				'_type_arguments',
-				'elements',
-				true,
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'typeArguments',
+							kind: TSKindId.TypeArguments as const,
+							items: 'elements',
+							optional: true,
+							empty: () => RAW.buildTypeArguments(),
+							make: (...items: never[]) =>
+								(RAW.buildTypeArguments as unknown as (...items: never[]) => never)(
+									...RAW.placeEach(items, RAW.place56)
+								),
+							element: {
+								keys: ['content', 'traitBounds'],
+								make: RAW.buildTypeArgument,
+								wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
+							},
+							inner: TSKindId.TypeArgumentsElements,
+							alone: [TSKindId.TypeArgumentsElements]
+						},
+						(v: NonNullable<T.TypeBinding['_type_arguments']>) =>
+							wrapTypeBinding(
 								{
-									slot: 'typeArguments',
-									kind: TSKindId.TypeArguments as const,
-									items: 'elements',
-									optional: true,
-									make: (...items: never[]) =>
-										(RAW.buildTypeArguments as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place56)
-										),
-									element: {
-										keys: ['content', 'traitBounds'],
-										make: RAW.buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
-									},
-									inner: TSKindId.TypeArgumentsElements
+									...$edited(data),
+									_type_arguments: admitSlot(handle, TSKindId.TypeBinding, 'typeArguments', RAW.place30(v))
 								},
-								(v: NonNullable<T.TypeBinding['_type_arguments']>) =>
-									wrapTypeBinding(
-										{ ...$edited(data), _type_arguments: admitSlot(handle, TSKindId.TypeBinding, 'typeArguments', v) },
-										tree
-									)
+								tree
 							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: RAW.buildTypeArguments(
-									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-										? (v as never)
-										: (RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-												...(RAW.placeEach(v, RAW.place56) as never[])
-											)
-								))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
-				],
-				[TSKindId.TypeArguments],
-				[TSKindId.TypeArgumentsElements]
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (v: NonNullable<T.TypeBinding['_type']>) =>
@@ -6615,11 +6601,6 @@ function wrapTypeBinding$with(node: Held, setter: string, args: readonly unknown
 			);
 	}
 	throw new Error(`type_binding has no $with.${setter}`);
-}
-
-function wrapTypeBinding$typeArguments$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.TypeArguments | undefined>(this, '_type_arguments', tree);
 }
 
 export function wrapReferenceType(data: T.ReferenceType, tree: TreeHandle): T.ReferenceType.Parsed {
@@ -9939,13 +9920,15 @@ function wrapGenericPattern$with(node: Held, setter: string, args: readonly unkn
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						RAW.buildTypeArguments(
-							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-								? (v as never)
-								: (RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
-										...(RAW.placeEach(v, RAW.place56) as never[])
-									)
-						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
+						v.length === 0
+							? RAW.buildTypeArguments()
+							: RAW.buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (RAW.buildTypeArgumentsElements as unknown as (...items: never[]) => never)(
+												...(RAW.placeEach(v, RAW.place56) as never[])
+											)
+								))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				[TSKindId.TypeArguments],
 				[TSKindId.TypeArgumentsElements]
@@ -24522,10 +24505,10 @@ function viewUseBounds(data: RecordPosition, tree: TreeHandle): T.UseBounds.Pars
 }
 
 function viewTypeArguments$elements(this: RecordHandle) {
-	return hoistRead(viewSlot<T.TypeArgumentsElements>(this, 2), [listElementsHop(undefined, 'items')], true);
+	return hoistRead(viewSlot<T.TypeArgumentsElements | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
 function viewTypeArguments$elements$native(this: RecordHandle) {
-	return viewSlot<T.TypeArgumentsElements>(this, 2);
+	return viewSlot<T.TypeArgumentsElements | undefined>(this, 2);
 }
 const viewTypeArguments$wrapper = {
 	kind: TSKindId.TypeArgument,
@@ -24588,7 +24571,7 @@ function viewTypeArguments(data: RecordPosition, tree: TreeHandle): T.TypeArgume
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
@@ -24600,13 +24583,10 @@ function viewTypeBinding$associatedType(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
 }
 function viewTypeBinding$typeArguments(this: RecordHandle) {
-	return hoistRead(viewSlot<T.TypeArguments | undefined>(this, 3), [listElementsHop('elements', 'items')], true);
+	return viewSlot<T.TypeArguments | undefined>(this, 3);
 }
 function viewTypeBinding$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 4);
-}
-function viewTypeBinding$typeArguments$native(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3);
 }
 function viewTypeBinding(data: RecordPosition, tree: TreeHandle): T.TypeBinding.Parsed {
 	const node = {
@@ -33538,13 +33518,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewTypeArguments$elements$native.call(this as unknown as RecordHandle)
 				: wrapTypeArguments$elements$native.call(this);
-		}
-	}),
-	[TSKindId.TypeBinding]: Object.freeze({
-		typeArguments(this: object) {
-			return isRecordPosition(this)
-				? viewTypeBinding$typeArguments$native.call(this as unknown as RecordHandle)
-				: wrapTypeBinding$typeArguments$native.call(this);
 		}
 	}),
 	[TSKindId.AbstractType]: Object.freeze({

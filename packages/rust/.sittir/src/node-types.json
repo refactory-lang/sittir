@@ -7659,7 +7659,7 @@
     "fields": {
       "elements": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "type_arguments_elements",

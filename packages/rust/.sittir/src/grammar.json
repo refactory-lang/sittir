@@ -4178,18 +4178,26 @@
           }
         },
         {
-          "type": "FIELD",
-          "name": "elements",
-          "content": {
-            "type": "SYMBOL",
-            "name": "type_arguments_elements",
-            "annotations": {
-              "symbolSource": "group-lift"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "elements",
+              "content": {
+                "type": "SYMBOL",
+                "name": "type_arguments_elements",
+                "annotations": {
+                  "symbolSource": "group-lift"
+                }
+              },
+              "annotations": {
+                "fieldSource": "enriched"
+              }
+            },
+            {
+              "type": "BLANK"
             }
-          },
-          "annotations": {
-            "fieldSource": "enriched"
-          }
+          ]
         },
         {
           "type": "STRING",

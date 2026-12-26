@@ -73561,7 +73561,6 @@
 							"steps": [
 								{
 									"key": "typeArguments",
-									"stored": "_type_arguments",
 									"optional": true
 								}
 							],
@@ -73586,7 +73585,8 @@
 									"within": [
 										{
 											"builder": "typeArguments",
-											"key": "elements"
+											"key": "elements",
+											"optional": true
 										},
 										{
 											"builder": "typeArgumentsElements",
@@ -81521,7 +81521,6 @@
 								}
 							],
 							"multiple": false,
-							"minimum": 1,
 							"list": true,
 							"seats": [
 								{
@@ -81542,7 +81541,8 @@
 									"within": [
 										{
 											"builder": "typeArguments",
-											"key": "elements"
+											"key": "elements",
+											"optional": true
 										},
 										{
 											"builder": "typeArgumentsElements",
@@ -81956,7 +81956,6 @@
 								}
 							],
 							"multiple": false,
-							"minimum": 1,
 							"list": true,
 							"seats": [
 								{
@@ -81977,7 +81976,8 @@
 									"within": [
 										{
 											"builder": "typeArguments",
-											"key": "elements"
+											"key": "elements",
+											"optional": true
 										},
 										{
 											"builder": "typeArgumentsElements",
@@ -82311,7 +82311,6 @@
 								}
 							],
 							"multiple": false,
-							"minimum": 1,
 							"list": true,
 							"seats": [
 								{
@@ -82332,7 +82331,8 @@
 									"within": [
 										{
 											"builder": "typeArguments",
-											"key": "elements"
+											"key": "elements",
+											"optional": true
 										},
 										{
 											"builder": "typeArgumentsElements",
@@ -83277,7 +83277,6 @@
 								}
 							],
 							"multiple": false,
-							"minimum": 1,
 							"list": true,
 							"seats": [
 								{
@@ -83298,7 +83297,8 @@
 									"within": [
 										{
 											"builder": "typeArguments",
-											"key": "elements"
+											"key": "elements",
+											"optional": true
 										},
 										{
 											"builder": "typeArgumentsElements",
@@ -100129,7 +100129,6 @@
 								}
 							],
 							"multiple": false,
-							"minimum": 1,
 							"list": true,
 							"seats": [
 								{
@@ -100150,7 +100149,8 @@
 									"within": [
 										{
 											"builder": "typeArguments",
-											"key": "elements"
+											"key": "elements",
+											"optional": true
 										},
 										{
 											"builder": "typeArgumentsElements",
@@ -108617,7 +108617,6 @@
 								}
 							],
 							"multiple": false,
-							"minimum": 1,
 							"list": true,
 							"seats": [
 								{
@@ -108638,7 +108637,8 @@
 									"within": [
 										{
 											"builder": "typeArguments",
-											"key": "elements"
+											"key": "elements",
+											"optional": true
 										},
 										{
 											"builder": "typeArgumentsElements",
@@ -108712,7 +108712,6 @@
 								}
 							],
 							"multiple": false,
-							"minimum": 1,
 							"list": true,
 							"seats": [
 								{
@@ -108733,7 +108732,8 @@
 									"within": [
 										{
 											"builder": "typeArguments",
-											"key": "elements"
+											"key": "elements",
+											"optional": true
 										},
 										{
 											"builder": "typeArgumentsElements",

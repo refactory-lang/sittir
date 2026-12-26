@@ -8597,12 +8597,22 @@
 			"field": "lt_after"
 		},
 		{
-			"kind": "slot",
-			"name": "elements",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"kind": "if",
+			"arms": [
+				{
+					"test": "elements",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "elements",
+							"join": {
+								"previous": true,
+								"next": false
+							}
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",

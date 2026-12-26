@@ -2805,6 +2805,7 @@ function _resolve_type_arguments_elements(v: unknown, where: string): any {
 		case 'string':
 			return coerceToTypeArgumentsElements(v as never);
 		case 'object':
+			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToTypeArgumentsElements(_only(v) as never);
 			if ('$type' in v) {
 				const tagged = _tagged56(v, where);
@@ -2818,12 +2819,7 @@ function _resolve_type_arguments_elements(v: unknown, where: string): any {
 
 function _resolve_type_arguments1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) {
-		const placed = F.place30(v);
-		return placed === v && v.$type !== TSKindId.TypeArguments && !(Symbol.iterator in v)
-			? coerceToTypeArguments(v as never)
-			: placed;
-	}
+	if (isNodeValue(v)) return F.place30(v);
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -2856,7 +2852,6 @@ function _resolve_type_arguments1(v: unknown, where: string): any {
 		case 'string':
 			return coerceToTypeArguments(v as never);
 		case 'object':
-			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToTypeArguments(v as never);
 			if ('$type' in v) {
 				const tagged = _tagged52(v, where);
@@ -10948,24 +10943,29 @@ export function coerceToUseBounds(...args: unknown[]): ReturnType<typeof F.build
 	);
 }
 
+export function coerceToTypeArguments(): T.EmptyTypeArguments;
+
 export function coerceToTypeArguments<const A extends T.TypeArgumentsElements.LooseArgs>(
 	...args: RefusingInput<A, T.TypeArgumentsElements.LooseArgs | ShadowedTextsAt<T.TypeArgumentsElements, 'items'>>
 ): ReturnType<typeof F.buildTypeArguments>;
 
-export function coerceToTypeArguments<const I extends T.TypeArguments.Loose>(
+export function coerceToTypeArguments<const I extends T.TypeArguments.Loose | undefined>(
 	input: RefusingInput<
 		I,
 		T.TypeArguments.Loose | RefusedWordsAt<T.TypeArguments, 'elements'> | ShadowedTextsAt<T.TypeArguments, 'elements'>
 	>
 ): ReturnType<typeof F.buildTypeArguments>;
 
+export function coerceToTypeArguments(input?: undefined): ReturnType<typeof F.buildTypeArguments>;
+
 export function coerceToTypeArguments(...args: unknown[]): ReturnType<typeof F.buildTypeArguments> {
 	if (args.length > 1)
 		return F.buildTypeArguments(
 			coerceToTypeArgumentsElements(...(args as Parameters<typeof coerceToTypeArgumentsElements>))
 		);
-	const input = args[0] as T.TypeArguments.Loose;
-	if (isNodeOfKind(input, TSKindId.TypeArguments)) return input as unknown as ReturnType<typeof F.buildTypeArguments>;
+	const input = args[0] as T.TypeArguments.Loose | undefined;
+	if (input !== undefined && isNodeOfKind(input, TSKindId.TypeArguments))
+		return input as unknown as ReturnType<typeof F.buildTypeArguments>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.TypeArguments))
 		currentHandle()?.admit?.(TSKindId.TypeArguments, [input], undefined, true);
 	return F.buildTypeArguments(
@@ -10988,14 +10988,7 @@ export function coerceToTypeBinding(input: T.TypeBinding.Loose): ReturnType<type
 	currentHandle()?.admit?.(TSKindId.TypeBinding, [input], undefined, true);
 	return F.buildTypeBinding({
 		associatedType: _resolve_identifier(input.associatedType, 'TypeBinding.associatedType'),
-		typeArguments:
-			Array.isArray(input.typeArguments) && input.typeArguments.length > 0
-				? F.buildTypeArguments(
-						coerceToTypeArgumentsElements(
-							...(input.typeArguments as unknown as Parameters<typeof coerceToTypeArgumentsElements>)
-						)
-					)
-				: _resolve_type_arguments1(input.typeArguments, 'TypeBinding.typeArguments'),
+		typeArguments: _resolve_type_arguments1(input.typeArguments, 'TypeBinding.typeArguments'),
 		type: _resolve_type(input.type, 'TypeBinding.type')
 	});
 }

@@ -108,3 +108,18 @@ describe('the tokens of a macro', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 });
+
+describe('an empty list of type arguments', () => {
+	it.each([
+		['call', 'fn f() { g::<>(); }\n'],
+		['path', 'fn f() { let _: Vec<u8> = Vec::<>::new(); }\n'],
+		['types', 'impl T<> for S<> {}\n'],
+		['pattern and constructor', 'fn f() { let _ = Some::<>(1); }\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([['comma without an argument', 'fn f() { g::<,>(); }\n']])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

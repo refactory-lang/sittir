@@ -580,3 +580,69 @@ macro_rules! m { ($a:ident ~ $b:ident) => { stringify!(~); }; }
               (token_tree_punctuation)))
           (non_special_token
             (token_tree_punctuation)))))))
+
+================================================================================
+Empty lists of type arguments
+================================================================================
+
+fn f() { g::<>(); }
+fn f() { let _: Vec<u8> = Vec::<>::new(); }
+impl T<> for S<> {}
+fn f() { let _ = Some::<>(1); }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (expression_statement_terminated
+          (call_expression
+            (generic_function
+              (identifier)
+              (type_arguments))
+            (arguments))))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (wildcard_pattern)
+        (generic_type
+          (identifier)
+          (type_arguments
+            (type_arguments_elements
+              (type_argument
+                (primitive_type)))))
+        (call_expression
+          (qualified_identifier
+            (generic_type_with_turbofish
+              (identifier)
+              (type_arguments))
+            (identifier))
+          (arguments)))))
+  (impl_item
+    (impl_item_positive_clause
+      (generic_type
+        (identifier)
+        (type_arguments)))
+    (generic_type
+      (identifier)
+      (type_arguments))
+    (extension_declaration_body))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (wildcard_pattern)
+        (call_expression
+          (generic_function
+            (identifier)
+            (type_arguments))
+          (arguments
+            (arguments_elements
+              (argument
+                (integer_literal_decimal)))))))))

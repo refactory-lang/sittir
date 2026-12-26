@@ -174549,6 +174549,8 @@ const expression_call$275 = (
 	if (input.arguments === undefined) return missing('expression.call.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
+	const typeArguments$first = (input.typeArguments ?? [])[0];
+	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	if ((input.typeArguments ?? []).length === 0)
 		return b.callExpression({
 			function:
@@ -174567,9 +174569,7 @@ const expression_call$275 = (
 					: expression_call$275_arguments(input.arguments)
 		});
 	if (
-		(input.callee === undefined ||
-			(input.typeArguments !== undefined &&
-				!(Array.isArray(input.typeArguments) && input.typeArguments.length === 0))) &&
+		(input.callee === undefined || input.typeArguments !== undefined) &&
 		((input.typeArguments ?? []).length === 0 || input.callee !== undefined)
 	) {
 		if (input.typeArguments === undefined) return missing('expression.call.typeArguments');
@@ -174590,13 +174590,12 @@ const expression_call$275 = (
 				function:
 					input.callee === undefined ? missing('expression.call.callee') : expression_call$275_callee$1(input.callee),
 				typeArguments: b.typeArguments(
-					b.typeArgumentsElements(
-						...atLeast(
-							'expression.call.typeArguments',
-							1,
-							(input.typeArguments ?? []).map(expression_call$275_typeArguments$item)
-						)
-					)
+					holdsNone('expression.call.typeArguments', typeArguments$first, input.typeArguments ?? [])
+						? undefined
+						: b.typeArgumentsElements(
+								expression_call$275_typeArguments$item(typeArguments$first),
+								...typeArguments$rest.map(expression_call$275_typeArguments$item)
+							)
 				)
 			})
 		});
@@ -174619,6 +174618,8 @@ const expression_call_member$275 = (
 	if (input.arguments === undefined) return missing('expression.call.member.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
+	const typeArguments$first = (input.typeArguments ?? [])[0];
+	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	if ((input.typeArguments ?? []).length === 0)
 		return b.callExpression({
 			function: expression_call_member$275_callee(input.callee),
@@ -174638,9 +174639,7 @@ const expression_call_member$275 = (
 				: expression_call_member$275_arguments(input.arguments)
 		});
 	if (
-		(input.callee === undefined ||
-			(input.typeArguments !== undefined &&
-				!(Array.isArray(input.typeArguments) && input.typeArguments.length === 0))) &&
+		(input.callee === undefined || input.typeArguments !== undefined) &&
 		((input.typeArguments ?? []).length === 0 || input.callee !== undefined)
 	) {
 		if (input.typeArguments === undefined) return missing('expression.call.member.typeArguments');
@@ -174662,13 +174661,12 @@ const expression_call_member$275 = (
 			function: b.genericFunction({
 				function: expression_call_member$275_callee$1(input.callee),
 				typeArguments: b.typeArguments(
-					b.typeArgumentsElements(
-						...atLeast(
-							'expression.call.member.typeArguments',
-							1,
-							(input.typeArguments ?? []).map(expression_call_member$275_typeArguments$item)
-						)
-					)
+					holdsNone('expression.call.member.typeArguments', typeArguments$first, input.typeArguments ?? [])
+						? undefined
+						: b.typeArgumentsElements(
+								expression_call_member$275_typeArguments$item(typeArguments$first),
+								...typeArguments$rest.map(expression_call_member$275_typeArguments$item)
+							)
 				)
 			})
 		});
@@ -174685,6 +174683,8 @@ const expression_call_qualified$275 = (
 	if (input.arguments === undefined) return missing('expression.call.qualified.arguments');
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
+	const typeArguments$first = (input.typeArguments ?? [])[0];
+	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	if ((input.typeArguments ?? []).length === 0)
 		return b.callExpression({
 			function: expression_call_qualified$275_callee(input.callee),
@@ -174698,9 +174698,7 @@ const expression_call_qualified$275 = (
 			)
 		});
 	if (
-		(input.callee === undefined ||
-			(input.typeArguments !== undefined &&
-				!(Array.isArray(input.typeArguments) && input.typeArguments.length === 0))) &&
+		(input.callee === undefined || input.typeArguments !== undefined) &&
 		((input.typeArguments ?? []).length === 0 || input.callee !== undefined)
 	) {
 		if (input.typeArguments === undefined) return missing('expression.call.qualified.typeArguments');
@@ -174716,13 +174714,12 @@ const expression_call_qualified$275 = (
 			function: b.genericFunction({
 				function: expression_call_qualified$275_callee$1(input.callee),
 				typeArguments: b.typeArguments(
-					b.typeArgumentsElements(
-						...atLeast(
-							'expression.call.qualified.typeArguments',
-							1,
-							(input.typeArguments ?? []).map(expression_call_qualified$275_typeArguments$item)
-						)
-					)
+					holdsNone('expression.call.qualified.typeArguments', typeArguments$first, input.typeArguments ?? [])
+						? undefined
+						: b.typeArgumentsElements(
+								expression_call_qualified$275_typeArguments$item(typeArguments$first),
+								...typeArguments$rest.map(expression_call_qualified$275_typeArguments$item)
+							)
 				)
 			})
 		});
@@ -174810,16 +174807,17 @@ const expression_instantiation$244 = (
 ): ReturnType<typeof b.genericFunction> => {
 	refuseUnheld('expression.instantiation', input, ['function', 'typeArguments']);
 	if (input.typeArguments === undefined) return missing('expression.instantiation.typeArguments');
+	const typeArguments$first = (input.typeArguments ?? [])[0];
+	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.genericFunction({
 		function: expression_instantiation$244_function(input.function),
 		typeArguments: b.typeArguments(
-			b.typeArgumentsElements(
-				...atLeast(
-					'expression.instantiation.typeArguments',
-					1,
-					(input.typeArguments ?? []).map(expression_instantiation$244_typeArguments$item)
-				)
-			)
+			holdsNone('expression.instantiation.typeArguments', typeArguments$first, input.typeArguments ?? [])
+				? undefined
+				: b.typeArgumentsElements(
+						expression_instantiation$244_typeArguments$item(typeArguments$first),
+						...typeArguments$rest.map(expression_instantiation$244_typeArguments$item)
+					)
 		)
 	});
 };
@@ -175864,16 +175862,17 @@ const pattern_expression_instantiation$314 = (
 ): ReturnType<typeof b.genericPattern> => {
 	refuseUnheld('pattern.expression.instantiation', input, ['type', 'typeArguments']);
 	if (input.typeArguments === undefined) return missing('pattern.expression.instantiation.typeArguments');
+	const typeArguments$first = (input.typeArguments ?? [])[0];
+	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.genericPattern({
 		type: pattern_expression_instantiation$314_type(input.type),
 		typeArguments: b.typeArguments(
-			b.typeArgumentsElements(
-				...atLeast(
-					'pattern.expression.instantiation.typeArguments',
-					1,
-					(input.typeArguments ?? []).map(pattern_expression_instantiation$314_typeArguments$item)
-				)
-			)
+			holdsNone('pattern.expression.instantiation.typeArguments', typeArguments$first, input.typeArguments ?? [])
+				? undefined
+				: b.typeArgumentsElements(
+						pattern_expression_instantiation$314_typeArguments$item(typeArguments$first),
+						...typeArguments$rest.map(pattern_expression_instantiation$314_typeArguments$item)
+					)
 		)
 	});
 };
@@ -176519,19 +176518,20 @@ const type_expression_instantiation$245 = (
 ): ReturnType<typeof b.genericType> => {
 	refuseUnheld('type.expression.instantiation', input, ['type', 'typeArguments']);
 	if (input.typeArguments === undefined) return missing('type.expression.instantiation.typeArguments');
+	const typeArguments$first = (input.typeArguments ?? [])[0];
+	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.genericType({
 		type:
 			input.type === undefined
 				? missing('type.expression.instantiation.type')
 				: type_expression_instantiation$245_type(input.type),
 		typeArguments: b.typeArguments(
-			b.typeArgumentsElements(
-				...atLeast(
-					'type.expression.instantiation.typeArguments',
-					1,
-					(input.typeArguments ?? []).map(type_expression_instantiation$245_typeArguments$item)
-				)
-			)
+			holdsNone('type.expression.instantiation.typeArguments', typeArguments$first, input.typeArguments ?? [])
+				? undefined
+				: b.typeArgumentsElements(
+						type_expression_instantiation$245_typeArguments$item(typeArguments$first),
+						...typeArguments$rest.map(type_expression_instantiation$245_typeArguments$item)
+					)
 		)
 	});
 };
@@ -176543,16 +176543,17 @@ const type_expression_instantiation_turbofish$246 = (
 ): ReturnType<typeof b.genericTypeWithTurbofish> => {
 	refuseUnheld('type.expression.instantiation.turbofish', input, ['type', 'typeArguments']);
 	if (input.typeArguments === undefined) return missing('type.expression.instantiation.turbofish.typeArguments');
+	const typeArguments$first = (input.typeArguments ?? [])[0];
+	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.genericTypeWithTurbofish({
 		type: type_expression_instantiation_turbofish$246_type(input.type),
 		typeArguments: b.typeArguments(
-			b.typeArgumentsElements(
-				...atLeast(
-					'type.expression.instantiation.turbofish.typeArguments',
-					1,
-					(input.typeArguments ?? []).map(type_expression_instantiation_turbofish$246_typeArguments$item)
-				)
-			)
+			holdsNone('type.expression.instantiation.turbofish.typeArguments', typeArguments$first, input.typeArguments ?? [])
+				? undefined
+				: b.typeArgumentsElements(
+						type_expression_instantiation_turbofish$246_typeArguments$item(typeArguments$first),
+						...typeArguments$rest.map(type_expression_instantiation_turbofish$246_typeArguments$item)
+					)
 		)
 	});
 };

@@ -395,15 +395,18 @@ export const typeArgumentsElements$seated: Seat<
 	ShadowedTextsAt<T.TypeArgumentsElements, 'items'>
 > = K.typeArgumentsElements$items(C.coerceToTypeArgumentsElements, C.coerceToTypeArgument);
 
-export const typeArguments$seated: Seat<
-	T.TypeArguments.LooseArgs,
-	ReturnType<typeof C.coerceToTypeArguments>,
-	false,
-	undefined,
-	{},
-	never,
-	ShadowedTextsAt<T.TypeArguments, 'elements'>
-> = K.typeArguments$items(C.coerceToTypeArguments, C.coerceToTypeArgument);
+export const typeArguments$seated: EmptyForm<
+	T.EmptyTypeArguments,
+	Seat<
+		T.TypeArguments.LooseArgs,
+		ReturnType<typeof C.coerceToTypeArguments>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.TypeArguments, 'elements'>
+	>
+> = withEmptyForm(K.typeArguments$items(C.coerceToTypeArguments, C.coerceToTypeArgument));
 
 export const argumentsElements$seated: Seat<
 	T.ArgumentsElements.LooseArgs,
