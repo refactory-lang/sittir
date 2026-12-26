@@ -1302,6 +1302,10 @@ The `@sittir/types` vocabulary a generated types module may import, in the order
 
 The empty forms the types module declares, each with the node it is the empty form of: every one `emptyForms` gives, except those of kinds under another kind's name, whose form is the fold's. The declarations and the grammar map's `empties` both read it, so each names only a type the module declares.
 
+### `packages/codegen/src/emitters/types.ts::leftOutReads`
+
+What an empty node's accessors read, for the slots that can be left out and are no flag: undefined where the accessor's type (`readType`) has it, and an empty list otherwise. Each accessor of `Empty<TypeName>` is the kind's own and this one at once. So an empty node fits every slot that takes the kind empty, one that holds a narrowed copy of it included: rust's `parameters()` is taken by a function type, whose parameters hold no receiver. A call reads the kind's own type, because a setter fills the slot and `$with` gives `this`.
+
 ### `packages/codegen/src/emitters/types.ts::emitGrammarTypeMap`
 
 The grammar's `GrammarTypeMap`: `namespaces` is its `NamespaceMap`, `empty` pairs each kind that realizes empty (`emptyForms`) with its `Empty<TypeName>` form (`never` when none does), once per form of the node: the main interface and `.Bound` with `Empty<TypeName>`, and `.Parsed` with `Empty<TypeName>.Parsed`. `engine.isEmptyNode` looks its argument up by exact form, so the node an accessor returns narrows without the checker comparing a parsed surface to a built one; `Empty<TypeName>.Parsed` adds only the inner-trivia `$trivia` to `.Parsed`, because the built empty form extends `.Bound` and intersecting the two surfaces in full exceeds the checker's depth. and `trivia` is the union of its trivia kind types (`buildTriviaNodeType`). The three per-grammar aliases the node types use read the map's `trivia` member, so it is their one source: `NodeMethodsOf`, `TriviaSetterOf<Self>`, and `InnerTrivia<N>`.

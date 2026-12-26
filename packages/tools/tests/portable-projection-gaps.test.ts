@@ -252,7 +252,6 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	});
 
 	it.each([
-		['a receiver among parameters that take none', 'rust', 'type F = fn(self: X);\n', 'function_type_pointer', 'fn(self: X)', 'elements'],
 		['a receiver a lambda has no slot for', 'typescript', 'const f = (this: X) => 1;\n', 'arrow_function', '(this: X) => 1', 'elements']
 	] as const)('keeps a node whole that holds %s', async (_case, grammar, source, kind, text, slot) => {
 		expect((await readOf(grammar, source, kind)).carries).toEqual([{ text, carry: { reason: 'unread', slot } }]);

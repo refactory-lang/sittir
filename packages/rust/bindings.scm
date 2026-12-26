@@ -234,8 +234,6 @@
 (function_item body: (block trailing_expression: (_) @trailingExpression))
 (function_signature_item (parameters (parameters_elements . (attributed_parameter content: (self_parameter)) @receiver)))
 (function_signature_item (parameters (parameters_elements . (attributed_parameter content: (parameter name: (self))) @receiver)))
-((function_type_trait (parameters (parameters_elements . (attributed_parameter content: (self_parameter)) @dropped))) (#set! reason "a function pointer type does not declare a receiver"))
-((function_type_pointer (parameters (parameters_elements . (attributed_parameter content: (self_parameter)) @dropped))) (#set! reason "a function pointer type does not declare a receiver"))
 (extern_crate_declaration) @declaration.import.crate
 (extern_crate_declaration (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.import.crate.private
 (extern_crate_declaration (visibility_modifier (visibility_modifier_public))) @declaration.import.crate.public

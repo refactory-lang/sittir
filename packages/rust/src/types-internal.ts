@@ -4,6 +4,7 @@ import type {
 	TokenRepetitionPattern,
 	TokenRepetition,
 	NonSpecialToken,
+	Attribute,
 	HigherRankedTraitBound,
 	RemovedTraitBound,
 	ScopedUseList,
@@ -57,7 +58,9 @@ import type {
 	CapturedPattern,
 	ReferencePattern,
 	Metavariable,
+	ParametersElements,
 	LabelBlockExpression,
+	AttributedParameter,
 	FunctionTypeTrait,
 	ParenthesizedTraitBound,
 	ParenthesizedPattern,
@@ -310,6 +313,52 @@ export interface FoldFacts {
 	readonly nodes: BoundByKindId;
 	readonly scalars: LeafScalarMap;
 	readonly slots: {
+		readonly [TSKindId.Parameters]: {
+			readonly elements: {
+				readonly texts: {};
+				readonly leaf: ParametersElements;
+			};
+		};
+		readonly [TSKindId.ParametersElements]: {
+			readonly items: {
+				readonly texts: {};
+				readonly leaf: AttributedParameter;
+			};
+		};
+		readonly [TSKindId.AttributedParameter]: {
+			readonly attributes: {
+				readonly texts: {};
+				readonly leaf: Attribute;
+				readonly through: {
+					readonly [TSKindId.AttributeItem]: 'attribute';
+				};
+			};
+			readonly content: {
+				readonly texts: {
+					readonly '()': TSKindId.UnitType;
+					readonly '!': TSKindId.NeverType;
+					readonly u8: TSKindId.U8Keyword;
+					readonly i8: TSKindId.I8Keyword;
+					readonly u16: TSKindId.U16Keyword;
+					readonly i16: TSKindId.I16Keyword;
+					readonly u32: TSKindId.U32Keyword;
+					readonly i32: TSKindId.I32Keyword;
+					readonly u64: TSKindId.U64Keyword;
+					readonly i64: TSKindId.I64Keyword;
+					readonly u128: TSKindId.U128Keyword;
+					readonly i128: TSKindId.I128Keyword;
+					readonly isize: TSKindId.IsizeKeyword;
+					readonly usize: TSKindId.UsizeKeyword;
+					readonly f32: TSKindId.F32Keyword;
+					readonly f64: TSKindId.F64Keyword;
+					readonly bool: TSKindId.BoolKeyword;
+					readonly str: TSKindId.StrKeyword;
+					readonly char: TSKindId.CharKeyword;
+					readonly _: TSKindId.Underscore;
+				};
+				readonly leaf: Identifier;
+			};
+		};
 		readonly [TSKindId.ParenTokenTreeMacro]: {
 			readonly tokens: {
 				readonly texts: {};

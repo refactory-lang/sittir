@@ -175,3 +175,26 @@ describe('the attributes of a parameter', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 });
+
+describe('the parameters of a function type', () => {
+	it.each([
+		['types named Self', 'trait T { fn f(a: fn(Self)) where Self: Sized; fn g(a: fn(&Self)); }\n'],
+		['path through self', 'type F = fn(self::A);\n'],
+		['names, an underscore and a variadic end', 'type F = unsafe extern "C" fn(x: u8, _: u8, ...);\n'],
+		['attribute', 'type F = fn(#[cfg(all())] u8);\n'],
+		['trait written as a function', 'type F = Box<dyn Fn(u8, &u8) -> u8>;\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([
+		['receiver', 'type F = fn(self);\n'],
+		['borrowed receiver', 'type F = fn(&self);\n'],
+		['mutable receiver', 'type F = fn(mut self);\n'],
+		['typed receiver', 'type F = fn(self: u8);\n'],
+		['receiver before a type', 'type F = fn(&self, u8);\n'],
+		['receiver of a trait', 'type F = Box<dyn Fn(&self)>;\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

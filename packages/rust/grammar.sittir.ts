@@ -463,6 +463,16 @@ const PARAMETER_ATTRIBUTES_WITNESSES = [
 	{ text: 'impl S { fn f(#[a] #[b] &self) {} }\n', form: ['(', { symbol: 'attribute_item' }, { symbol: 'attribute_item' }, { symbol: 'self_parameter' }, ')'], kind: 'parameters' }
 ] as const;
 
+const FUNCTION_TYPE_PARAMETERS_PRODUCTION =
+	'Rust reference MaybeNamedParam: OuterAttribute* ( ( IDENTIFIER | `_` ) `:` )? Type, a parameter of a BareFunctionType, and GenericArgs: `(` TypeList? `)` ( `->` TypeNoBounds )?, the parameters of a trait written as a function. `self` is a receiver, which only an associated function takes; rustc refuses `fn(self)`, `fn(&self)` and `fn(self: X)` with "`self` parameter is only allowed in associated functions"';
+
+const FUNCTION_TYPE_RECEIVER_WITNESSES = [
+	{ text: 'type F = fn(self);\n', form: ['fn', { symbol: 'parameters' }], kind: 'function_type', production: FUNCTION_TYPE_PARAMETERS_PRODUCTION },
+	{ text: 'type F = fn(&self);\n', form: ['fn', { symbol: 'parameters' }], kind: 'function_type', production: FUNCTION_TYPE_PARAMETERS_PRODUCTION },
+	{ text: 'type F = fn(self: u8);\n', form: ['fn', { symbol: 'parameters' }], kind: 'function_type', production: FUNCTION_TYPE_PARAMETERS_PRODUCTION },
+	{ text: 'type F = Box<dyn Fn(&self)>;\n', form: [{ symbol: '_type_identifier' }, { symbol: 'parameters' }], kind: 'function_type', production: FUNCTION_TYPE_PARAMETERS_PRODUCTION }
+] as const;
+
 const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe', 'safe')));
 
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
@@ -1216,12 +1226,18 @@ export default grammar(enrich(base), wire({
 
 		function_type: reauthored(
 			[
-				['accepts-invalid-syntax', FUNCTION_TYPE_QUALIFIER_WITNESSES],
+				['accepts-invalid-syntax', [...FUNCTION_TYPE_QUALIFIER_WITNESSES, ...FUNCTION_TYPE_RECEIVER_WITNESSES]],
 				['rejects-valid-syntax', FUNCTION_TYPE_BINDER_WITNESSES],
 				['semantic-gap', FUNCTION_TYPE_BINDER_GAP]
 			],
 			($) => {
-				const signature = (head: AuthoringRule) => seq(prec(15, seq(head, field('parameters', $.parameters))), optional($._function_item_optional1));
+				const parameters = edit(copy('parameters', { name: '_function_type_parameters' }), {
+					'elements:': () =>
+						edit(copy('parameters_elements', { name: '_function_type_parameters_elements' }), {
+							'item:': () => edit(copy('attributed_parameter', { name: '_function_type_parameter' }), { 'content:': narrow.except(match('self_parameter')) })
+						})
+				});
+				const signature = (head: AuthoringRule) => seq(prec(15, seq(head, field('parameters', parameters))), optional($._function_item_optional1));
 				return choice(
 					signature(field('trait', choice($._type_identifier, $.scoped_type_identifier))),
 					seq(optional($._function_type_pointer_optional1), signature(prec(15, seq(...fnPointerQualifiers($), 'fn'))))

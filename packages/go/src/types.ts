@@ -21226,6 +21226,7 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, GoTypeMap['trivia']>;
 
 export interface EmptyImportSpecList extends ImportSpecList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly importSpecs: ImportSpecList.Bound['importSpecs'] & (() => undefined);
 }
 
 export namespace EmptyImportSpecList {
@@ -21236,6 +21237,7 @@ export namespace EmptyImportSpecList {
 
 export interface EmptyVarSpecList extends VarSpecList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly varSpecs: VarSpecList.Bound['varSpecs'] & (() => undefined);
 }
 
 export namespace EmptyVarSpecList {
@@ -21246,6 +21248,7 @@ export namespace EmptyVarSpecList {
 
 export interface EmptyParameterList extends ParameterList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: ParameterList.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyParameterList {
@@ -21256,6 +21259,7 @@ export namespace EmptyParameterList {
 
 export interface EmptyFieldDeclarationList extends FieldDeclarationList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly fieldDeclarations: FieldDeclarationList.Bound['fieldDeclarations'] & (() => undefined);
 }
 
 export namespace EmptyFieldDeclarationList {
@@ -21266,6 +21270,7 @@ export namespace EmptyFieldDeclarationList {
 
 export interface EmptyInterfaceType extends InterfaceType.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly interfaceElems: InterfaceType.Bound['interfaceElems'] & (() => undefined);
 }
 
 export namespace EmptyInterfaceType {
@@ -21276,6 +21281,7 @@ export namespace EmptyInterfaceType {
 
 export interface EmptyBlock extends Block.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly statements: Block.Bound['statements'] & (() => undefined);
 }
 
 export namespace EmptyBlock {
@@ -21286,6 +21292,9 @@ export namespace EmptyBlock {
 
 export interface EmptyForClause extends ForClause.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly initializer: ForClause.Bound['initializer'] & (() => undefined);
+	readonly condition: ForClause.Bound['condition'] & (() => undefined);
+	readonly update: ForClause.Bound['update'] & (() => undefined);
 }
 
 export namespace EmptyForClause {
@@ -21296,6 +21305,9 @@ export namespace EmptyForClause {
 
 export interface EmptyExpressionSwitchStatement extends ExpressionSwitchStatement.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly initializer: ExpressionSwitchStatement.Bound['initializer'] & (() => undefined);
+	readonly value: ExpressionSwitchStatement.Bound['value'] & (() => undefined);
+	readonly cases: ExpressionSwitchStatement.Bound['cases'] & (() => readonly []);
 }
 
 export namespace EmptyExpressionSwitchStatement {
@@ -21307,6 +21319,7 @@ export namespace EmptyExpressionSwitchStatement {
 
 export interface EmptySelectStatement extends SelectStatement.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly cases: SelectStatement.Bound['cases'] & (() => readonly []);
 }
 
 export namespace EmptySelectStatement {
@@ -21327,6 +21340,7 @@ export namespace EmptySpecialArgumentList {
 
 export interface EmptyArgumentList extends ArgumentList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: ArgumentList.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyArgumentList {
@@ -21337,6 +21351,7 @@ export namespace EmptyArgumentList {
 
 export interface EmptyLiteralValue extends LiteralValue.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: LiteralValue.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyLiteralValue {
@@ -21347,6 +21362,7 @@ export namespace EmptyLiteralValue {
 
 export interface EmptyConstSpecList extends ConstSpecList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly constSpecs: ConstSpecList.Bound['constSpecs'] & (() => undefined);
 }
 
 export namespace EmptyConstSpecList {
@@ -21357,6 +21373,7 @@ export namespace EmptyConstSpecList {
 
 export interface EmptyTypeSpecList extends TypeSpecList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly typeSpecs: TypeSpecList.Bound['typeSpecs'] & (() => undefined);
 }
 
 export namespace EmptyTypeSpecList {
@@ -21367,6 +21384,7 @@ export namespace EmptyTypeSpecList {
 
 export interface EmptyElidedLiteralValue extends ElidedLiteralValue.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: ElidedLiteralValue.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyElidedLiteralValue {

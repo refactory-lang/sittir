@@ -3066,6 +3066,7 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, ScmTypeMap['trivia']>;
 
 export interface EmptyProgram extends Program.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly definitions: Program.Bound['definitions'] & (() => readonly []);
 }
 
 export namespace EmptyProgram {
@@ -3076,6 +3077,8 @@ export namespace EmptyProgram {
 
 export interface EmptyMissingNode extends MissingNode.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly name: MissingNode.Bound['name'] & (() => undefined);
+	readonly elements: MissingNode.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyMissingNode {

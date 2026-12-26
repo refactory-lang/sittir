@@ -14693,6 +14693,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Form<'name' | 'type'>
 				| V.Form<'attributes' | 'type', 'name'>;
 			readonly $arms: {
+				readonly attributed_parameter$448: V.Form<'attributes' | 'type', 'name'>;
 				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name'>;
 				readonly closure_parameter: V.Form<'name', 'attributes' | 'type'>;
 				readonly parameter: V.Form<
@@ -35721,7 +35722,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.function': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter$448' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>

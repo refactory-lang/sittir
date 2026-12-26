@@ -24538,6 +24538,7 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, PythonTypeMap['trivia']>;
 
 export interface EmptyModule extends Module.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly statements: Module.Bound['statements'] & (() => readonly []);
 }
 
 export namespace EmptyModule {
@@ -24548,6 +24549,7 @@ export namespace EmptyModule {
 
 export interface EmptyMatchBlock extends MatchBlock.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly alternatives: MatchBlock.Bound['alternatives'] & (() => readonly []);
 }
 
 export namespace EmptyMatchBlock {
@@ -24558,6 +24560,7 @@ export namespace EmptyMatchBlock {
 
 export interface EmptyParameters extends Parameters.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: Parameters.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyParameters {
@@ -24568,6 +24571,7 @@ export namespace EmptyParameters {
 
 export interface EmptyArgumentList extends ArgumentList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly arguments: ArgumentList.Bound['arguments'] & (() => undefined);
 }
 
 export namespace EmptyArgumentList {
@@ -24578,6 +24582,7 @@ export namespace EmptyArgumentList {
 
 export interface EmptyDictPattern extends DictPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: DictPattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyDictPattern {
@@ -24588,6 +24593,7 @@ export namespace EmptyDictPattern {
 
 export interface EmptyTuplePattern extends TuplePattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: TuplePattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyTuplePattern {
@@ -24598,6 +24604,7 @@ export namespace EmptyTuplePattern {
 
 export interface EmptyListPattern extends ListPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: ListPattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyListPattern {
@@ -24608,6 +24615,7 @@ export namespace EmptyListPattern {
 
 export interface EmptyList extends List.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: List.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyList {
@@ -24618,6 +24626,7 @@ export namespace EmptyList {
 
 export interface EmptyTuple extends Tuple.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: Tuple.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyTuple {
@@ -24628,6 +24637,7 @@ export namespace EmptyTuple {
 
 export interface EmptyDictionary extends Dictionary.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: Dictionary.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyDictionary {
@@ -24638,6 +24648,7 @@ export namespace EmptyDictionary {
 
 export interface EmptyCaseListPattern extends CaseListPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: CaseListPattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyCaseListPattern {
@@ -24648,6 +24659,7 @@ export namespace EmptyCaseListPattern {
 
 export interface EmptyCaseTuplePattern extends CaseTuplePattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: CaseTuplePattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyCaseTuplePattern {

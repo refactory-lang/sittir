@@ -383,6 +383,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		return forms.filter((form) => able.includes(form) || [...namesIn(form)].some((name) => !buildable.has(name)));
 	};
 	const storageName = (kind: string): string => modelNode(model, kind)?.kind ?? kind;
+	const sourceName = (kind: string): string => nodeOf(kind)?.foldedCopyOf?.kind ?? storageName(kind);
 	const inGrammarOrder = <F extends { readonly slot: PortableSlotRoute; readonly site: { readonly path: readonly SlotStep[] } }>(fills: readonly F[]): readonly F[] => {
 		const holders = [...new Set(fills.flatMap(({ site }) => site.path.map(({ owner }) => storageName(owner))))];
 		const placeIn = (owner: string, name: string): number => {
@@ -790,7 +791,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const next = path[i + 1];
 			const mount = next === undefined ? undefined : mountAt(step.owner, step.slot, next.owner);
 			const builder = mount?.builder ?? (next === undefined ? undefined : builderOf(next.owner));
-			const stored = wrapperChainFor(nodeMap, step.owner, step.slot)?.storage.some((wrapper) => (next === undefined ? claimed(wrapper, isMultiple(slot)) : wrapper === next.owner)) === true;
+			const stored = wrapperChainFor(nodeMap, sourceName(step.owner), step.slot)?.storage.some((wrapper) => (next === undefined ? claimed(wrapper, isMultiple(slot)) : wrapper === sourceName(next.owner))) === true;
 			const kinds = next === undefined ? undefined : formKinds(slot, next.owner);
 			const empty = kinds === undefined ? undefined : emptyForm(slot, next!.owner);
 			steps.push({
@@ -1419,7 +1420,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const builder = mount?.builder ?? builderOf(kind);
 		const builds = storageName(kind);
 		const builtId = id;
-		const seated = builder === undefined && !fixedText.has(node.kind) ? node.factoryShape : undefined;
+		const seated = builder === undefined && !fixedText.has(node.kind) ? nodeOf(sourceName(node.kind))?.factoryShape : undefined;
 		const shape = spelledNumberShape(node.kind, node);
 		const combos = product(bareFormSlotsOf(kind, claimed, routed).map(({ slot, forms, bare }) => [...bare, null].map((choice) => ({ slot, forms, bare, choice }))));
 		if (combos.length > FORM_PRODUCT_LIMIT) formDiagnostics.push({ code: 'portable-form-product', path: entry.vocab, kinds: [kind], arms: combos.length });

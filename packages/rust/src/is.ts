@@ -6729,38 +6729,38 @@ export interface IsGuards {
 }
 
 const _supertype_statement_ids = new Set<number>([
-	181, 207, 258, 424, 425, 426, 180, 192, 193, 395, 396, 196, 448, 449, 450, 199, 200, 209, 210, 211, 214, 215, 216,
+	181, 207, 258, 424, 425, 426, 180, 192, 193, 395, 396, 196, 451, 452, 453, 199, 200, 209, 210, 211, 214, 215, 216,
 	224, 225, 206, 208
 ]);
 const _supertype_declarationStatement_ids = new Set<number>([
-	207, 258, 424, 425, 426, 180, 192, 193, 395, 396, 196, 448, 449, 450, 199, 200, 209, 210, 211, 214, 215, 216, 224,
+	207, 258, 424, 425, 426, 180, 192, 193, 395, 396, 196, 451, 452, 453, 199, 200, 209, 210, 211, 214, 215, 216, 224,
 	225, 206, 208
 ]);
 const _supertype_macroDefinition_ids = new Set<number>([424, 425, 426]);
 const _supertype_tokenTreePattern_ids = new Set<number>([413, 414, 415]);
 const _supertype_tokenTree_ids = new Set<number>([413, 414, 415]);
 const _supertype_modItem_ids = new Set<number>([395, 396]);
-const _supertype_structItem_ids = new Set<number>([448, 449, 450]);
+const _supertype_structItem_ids = new Set<number>([451, 452, 453]);
 const _supertype_wherePredicate_ids = new Set<number>([393, 394]);
 const _supertype_type_ids = new Set<number>([
-	262, 496, 254, 251, 397, 398, 245, 242, 243, 240, 391, 392, 1, 253, 255, 247, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
+	262, 500, 254, 251, 397, 398, 245, 242, 243, 240, 391, 392, 1, 253, 255, 247, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
 	71, 72, 73, 74, 75, 76, 77, 366, 364
 ]);
 const _supertype_functionType_ids = new Set<number>([391, 392]);
 const _supertype_pointerType_ids = new Set<number>([397, 398]);
 const _supertype_expression_ids = new Set<number>([
 	262, 266, 382, 383, 384, 385, 267, 269, 270, 271, 272, 275, 273, 274, 331, 332, 149, 150, 151, 152, 147, 148, 118,
-	119, 143, 144, 145, 146, 164, 1, 128, 244, 306, 307, 446, 447, 279, 258, 280, 303, 304, 305, 380, 381, 278, 281, 308,
+	119, 143, 144, 145, 146, 164, 1, 128, 244, 306, 307, 449, 450, 279, 258, 280, 303, 304, 305, 380, 381, 278, 281, 308,
 	309, 310, 311, 312, 286, 291, 296, 297, 298, 299, 372, 400, 401, 402, 403
 ]);
 const _supertype_delimTokenTree_ids = new Set<number>([419, 420, 421]);
 const _supertype_rangeExpression_ids = new Set<number>([400, 401, 402, 403]);
 const _supertype_referenceExpression_ids = new Set<number>([382, 383, 384, 385]);
-const _supertype_arrayExpression_ids = new Set<number>([446, 447]);
+const _supertype_arrayExpression_ids = new Set<number>([449, 450]);
 const _supertype_matchArm_ids = new Set<number>([405, 406]);
 const _supertype_closureExpression_ids = new Set<number>([380, 381]);
 const _supertype_pattern_ids = new Set<number>([
-	262, 492, 495, 331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 314, 315, 317, 318,
+	262, 496, 499, 331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 314, 315, 317, 318,
 	323, 316, 324, 325, 320, 321, 439, 440, 428, 429, 427, 443, 444
 ]);
 const _supertype_fieldPattern_ids = new Set<number>([422, 423]);
@@ -6777,20 +6777,20 @@ const _supertype_charLiteral_ids = new Set<number>([149, 150, 151, 152, 147, 148
 const _supertype_escapeSequence_ids = new Set<number>([153, 154, 155, 156]);
 const _supertype_comment_ids = new Set<number>([336, 339]);
 const _supertype_patternNoTopAlt_ids = new Set<number>([
-	262, 492, 495, 331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 314, 315, 317, 318,
+	262, 496, 499, 331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 314, 315, 317, 318,
 	323, 316, 324, 325, 320, 321, 439, 440, 428, 429, 427
 ]);
 const _supertype_charLiteralEscaped_ids = new Set<number>([149, 150, 151, 152]);
 const _supertype_437_ids = new Set<number>([
-	262, 496, 254, 251, 397, 398, 245, 242, 243, 240, 391, 1, 253, 255, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
+	262, 500, 254, 251, 397, 398, 245, 242, 243, 240, 391, 1, 253, 255, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
 	73, 74, 75, 76, 77, 366, 364
 ]);
 const _supertype_438_ids = new Set<number>([
-	262, 492, 495, 331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 314, 315, 317, 318,
+	262, 496, 499, 331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 314, 315, 317, 318,
 	323, 316, 324, 325, 320, 321, 439, 440
 ]);
 const _supertype_441_ids = new Set<number>([
-	262, 492, 495, 331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 314, 315, 317, 318,
+	262, 496, 499, 331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 314, 315, 317, 318,
 	323, 316, 324, 325, 321, 428, 429, 427, 443, 444, 439, 440
 ]);
 const _supertype_layout_ids = new Set<number>([170, 171, 172, 173, 174, 175, 176, 177]);

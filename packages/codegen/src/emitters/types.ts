@@ -324,7 +324,10 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		if (groupSeatHints(node, nodeMap, kindEntries).length > 0) {
 			lines.item({ kind: 'typeAlias', name: empty.typeName, exported: true, type: intersectionType(bound, objectType([innerTrivia(typeIdentifier(empty.typeName))])) });
 		} else {
-			lines.item({ kind: 'interface', name: empty.typeName, exported: true, extends: [bound], members: [innerTrivia(typeIdentifier('this'))] });
+			const reads = leftOutReads(node, nodeMap, kindEntries).map(
+				([accessor, read]): PropertySignature => ({ name: propertyName(accessor), readonly: true, type: intersectionType(lookupType(bound, literalType(accessor)), functionType(read)) })
+			);
+			lines.item({ kind: 'interface', name: empty.typeName, exported: true, extends: [bound], members: [innerTrivia(typeIdentifier('this')), ...reads] });
 		}
 		lines.item({
 			kind: 'namespace',
@@ -1056,6 +1059,15 @@ export function foldNarrowingsOf(nodeMap: NodeMap, kindEntries: readonly KindEnu
 
 function leftOutRead(fold: StructuralNode, slot: AssembledNonterminal, nodeMap: NodeMap): TypeExpression {
 	return isListStorage(slot, nodeMap) && wrapperChainFor(nodeMap, fold.kind, slot.name) === undefined ? readonlyType(tupleType([])) : predefinedType('undefined');
+}
+
+function leftOutReads(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly (readonly [accessor: string, read: TypeExpression])[] {
+	const storage = storageNodeOf(node);
+	if (!isSlotBearingCompound(storage)) return [];
+	const orUndefined = (read: TypeExpression): boolean => read.kind === 'unionType' && read.members.some((member) => printTypeExpression(member) === 'undefined');
+	return storage.slots
+		.filter((slot) => !isRequired(slot) && !['boolean', 'count'].includes(resolveFieldStorageInfo(slot, nodeMap).kind))
+		.map((slot) => [slot.propertyName, orUndefined(readType(storage, slot, nodeMap, kindEntries, foldNarrowingsOf(nodeMap, kindEntries))) ? predefinedType('undefined') : readonlyType(tupleType([]))]);
 }
 
 function narrowedSlotsOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix = ''): (readonly [accessor: string, read: TypeExpression])[] {

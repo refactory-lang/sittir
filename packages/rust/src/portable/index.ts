@@ -52,6 +52,7 @@ export interface PortableIds {
 		| TSKindId.LineCommentExtraSlashes
 		| TSKindId.LineCommentRegular;
 	declaration:
+		| 448
 		| TSKindId.AssociatedType
 		| TSKindId.Attribute
 		| TSKindId.AttributedOrderedField
@@ -194,6 +195,7 @@ export interface PortableIds {
 	'declaration.module.public.parent': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 	'declaration.module.public.restricted': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 	'declaration.parameter':
+		| 448
 		| TSKindId.AttributedParameter
 		| TSKindId.ClosureParameter
 		| TSKindId.Parameter
@@ -783,6 +785,7 @@ export interface PortableIds {
 	'pattern.statement.block.const': TSKindId.ConstPattern;
 	'pattern.wildcard': TSKindId.WildcardPattern;
 	statement:
+		| 448
 		| TSKindId.ArrayExpressionList
 		| TSKindId.ArrayExpressionRepeat
 		| TSKindId.AssignmentExpression
@@ -915,6 +918,7 @@ export interface PortableIds {
 	'statement.break': TSKindId.BreakExpression;
 	'statement.continue': TSKindId.ContinueExpression;
 	'statement.declaration':
+		| 448
 		| TSKindId.AssociatedType
 		| TSKindId.Attribute
 		| TSKindId.AttributedOrderedField

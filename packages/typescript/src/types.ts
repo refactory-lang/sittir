@@ -34345,6 +34345,8 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, TypescriptTypeMap['trivia']>;
 
 export interface EmptyProgram extends Program.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly shebang: Program.Bound['shebang'] & (() => undefined);
+	readonly statements: Program.Bound['statements'] & (() => readonly []);
 }
 
 export namespace EmptyProgram {
@@ -34355,6 +34357,7 @@ export namespace EmptyProgram {
 
 export interface EmptyExportClause extends ExportClause.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly exportSpecifiers: ExportClause.Bound['exportSpecifiers'] & (() => undefined);
 }
 
 export namespace EmptyExportClause {
@@ -34365,6 +34368,7 @@ export namespace EmptyExportClause {
 
 export interface EmptyNamedImports extends NamedImports.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly importSpecifiers: NamedImports.Bound['importSpecifiers'] & (() => undefined);
 }
 
 export namespace EmptyNamedImports {
@@ -34375,6 +34379,8 @@ export namespace EmptyNamedImports {
 
 export interface EmptyStatementBlock extends StatementBlock.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly statements: StatementBlock.Bound['statements'] & (() => readonly []);
+	readonly terminator: StatementBlock.Bound['terminator'] & (() => undefined);
 }
 
 export namespace EmptyStatementBlock {
@@ -34385,6 +34391,7 @@ export namespace EmptyStatementBlock {
 
 export interface EmptySwitchBody extends SwitchBody.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly cases: SwitchBody.Bound['cases'] & (() => readonly []);
 }
 
 export namespace EmptySwitchBody {
@@ -34395,6 +34402,7 @@ export namespace EmptySwitchBody {
 
 export interface EmptyObject extends Object.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly properties: Object.Bound['properties'] & (() => undefined);
 }
 
 export namespace EmptyObject {
@@ -34405,6 +34413,7 @@ export namespace EmptyObject {
 
 export interface EmptyObjectPattern extends ObjectPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly properties: ObjectPattern.Bound['properties'] & (() => undefined);
 }
 
 export namespace EmptyObjectPattern {
@@ -34415,6 +34424,7 @@ export namespace EmptyObjectPattern {
 
 export interface EmptyArray extends Array.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: Array.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyArray {
@@ -34425,6 +34435,7 @@ export namespace EmptyArray {
 
 export interface EmptyArrayPattern extends ArrayPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: ArrayPattern.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyArrayPattern {
@@ -34435,6 +34446,7 @@ export namespace EmptyArrayPattern {
 
 export interface EmptyArguments extends Arguments.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: Arguments.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyArguments {
@@ -34445,6 +34457,7 @@ export namespace EmptyArguments {
 
 export interface EmptyClassBody extends ClassBody.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly members: ClassBody.Bound['members'] & (() => readonly []);
 }
 
 export namespace EmptyClassBody {
@@ -34455,6 +34468,7 @@ export namespace EmptyClassBody {
 
 export interface EmptyFormalParameters extends FormalParameters.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: FormalParameters.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyFormalParameters {
@@ -34465,6 +34479,7 @@ export namespace EmptyFormalParameters {
 
 export interface EmptyEnumBody extends EnumBody.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: EnumBody.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyEnumBody {
@@ -34475,6 +34490,7 @@ export namespace EmptyEnumBody {
 
 export interface EmptyTupleType extends TupleType.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly tupleTypeMembers: TupleType.Bound['tupleTypeMembers'] & (() => undefined);
 }
 
 export namespace EmptyTupleType {
@@ -34485,6 +34501,8 @@ export namespace EmptyTupleType {
 
 export interface EmptyImportTypeAttributes extends ImportTypeAttributes.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: ImportTypeAttributes.Bound['elements'] & (() => undefined);
+	readonly trailingComma: ImportTypeAttributes.Bound['trailingComma'] & (() => undefined);
 }
 
 export namespace EmptyImportTypeAttributes {

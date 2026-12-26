@@ -76,7 +76,7 @@ describe('exactSetsOf', () => {
 	});
 
 	it('makes a kind raw as unread where a node its routes pass can hold what no slot takes, and leaves it out where a claim takes that node whole', () => {
-		expect(reasonsAt(exact, 'argument', 'value', 'if_expression')).toEqual(['unread']);
+		expect(reasonsAt(exact, 'argument', 'value', 'string_literal')).toEqual(['unread']);
 		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('call_expression');
 	});
 

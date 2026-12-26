@@ -626,7 +626,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[286, 'if_expression'],
 	[287, 'let_condition'],
 	[288, '_let_chain'],
-	[494, '_let_chain'],
+	[498, '_let_chain'],
 	[289, '_condition'],
 	[290, 'else_clause'],
 	[291, 'match_expression'],
@@ -780,57 +780,57 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[443, 'or_pattern_list'],
 	[444, 'or_pattern_prefix'],
 	[445, 'tuple_pattern_elements'],
-	[446, 'array_expression_repeat'],
-	[447, 'array_expression_list'],
-	[448, 'struct_item_named'],
-	[449, 'struct_item_tuple'],
-	[450, 'struct_item_unit'],
-	[451, 'attributed_type_parameter'],
-	[452, 'trait_interface_declaration_body'],
-	[453, 'extension_declaration_body'],
-	[454, 'receiver_parameter_declaration'],
-	[455, 'attributed_parameter_receiver'],
-	[456, 'parameters_elements_receiver'],
-	[457, 'parameters_elements_receiver_group'],
-	[458, 'source_file_repeat1'],
-	[459, 'token_repetition_pattern_repeat1'],
-	[460, 'token_repetition_repeat1'],
-	[461, 'declaration_list_repeat1'],
-	[462, 'trait_bounds_repeat1'],
-	[463, 'shorthand_field_initializer_repeat1'],
-	[464, 'last_match_arm_repeat1'],
-	[465, 'string_literal_repeat1'],
-	[466, 'macro_rules_repeat1'],
-	[467, 'enum_variant_list_elements_repeat1'],
-	[468, 'field_declaration_list_elements_repeat1'],
-	[469, 'ordered_field_declaration_list_elements_repeat1'],
-	[470, 'where_predicates_repeat1'],
-	[471, 'type_parameters_elements_repeat1'],
-	[472, 'use_clauses_repeat1'],
-	[473, 'parameters_elements_repeat1'],
-	[474, 'use_bounds_elements_repeat1'],
-	[475, 'type_arguments_elements_repeat1'],
-	[476, 'arguments_elements_repeat1'],
-	[477, 'field_initializer_list_elements_repeat1'],
-	[478, 'patterns_repeat1'],
-	[479, 'struct_pattern_elements_repeat1'],
-	[480, '_or_pattern_elements_repeat1'],
-	[481, '_dynamic_type_elements_repeat1'],
-	[482, '_tuple_type_elements_repeat1'],
-	[483, '_closure_parameters_elements_repeat1'],
-	[484, '_array_expression_list_elements_repeat1'],
-	[485, '_tuple_expression_elements_repeat1'],
-	[486, 'delim_token_tree_paren_repeat1'],
-	[487, '_match_block_arms_repeat1'],
-	[488, '_tuple_pattern_elements_tuple_pattern_repeat1'],
-	[491, 'closure_parameter'],
-	[492, 'const_pattern'],
-	[493, 'crate_visibility_modifier'],
-	[495, 'macro_pattern'],
-	[496, 'macro_type'],
-	[497, 'method_declaration'],
-	[498, 'self_module'],
-	[499, 'signature_method_declaration'],
+	[449, 'array_expression_repeat'],
+	[450, 'array_expression_list'],
+	[451, 'struct_item_named'],
+	[452, 'struct_item_tuple'],
+	[453, 'struct_item_unit'],
+	[454, 'attributed_type_parameter'],
+	[455, 'trait_interface_declaration_body'],
+	[456, 'extension_declaration_body'],
+	[457, 'receiver_parameter_declaration'],
+	[458, 'attributed_parameter_receiver'],
+	[459, 'parameters_elements_receiver'],
+	[460, 'parameters_elements_receiver_group'],
+	[461, 'source_file_repeat1'],
+	[462, 'token_repetition_pattern_repeat1'],
+	[463, 'token_repetition_repeat1'],
+	[464, 'declaration_list_repeat1'],
+	[465, 'trait_bounds_repeat1'],
+	[466, 'shorthand_field_initializer_repeat1'],
+	[467, 'last_match_arm_repeat1'],
+	[468, 'string_literal_repeat1'],
+	[469, 'macro_rules_repeat1'],
+	[470, 'enum_variant_list_elements_repeat1'],
+	[471, 'field_declaration_list_elements_repeat1'],
+	[472, 'ordered_field_declaration_list_elements_repeat1'],
+	[473, 'where_predicates_repeat1'],
+	[474, 'type_parameters_elements_repeat1'],
+	[475, 'use_clauses_repeat1'],
+	[476, 'parameters_elements_repeat1'],
+	[477, 'use_bounds_elements_repeat1'],
+	[478, 'type_arguments_elements_repeat1'],
+	[479, 'arguments_elements_repeat1'],
+	[480, 'field_initializer_list_elements_repeat1'],
+	[481, 'patterns_repeat1'],
+	[482, 'struct_pattern_elements_repeat1'],
+	[483, '_or_pattern_elements_repeat1'],
+	[484, '_dynamic_type_elements_repeat1'],
+	[485, '_tuple_type_elements_repeat1'],
+	[486, '_closure_parameters_elements_repeat1'],
+	[487, '_array_expression_list_elements_repeat1'],
+	[488, '_tuple_expression_elements_repeat1'],
+	[489, 'delim_token_tree_paren_repeat1'],
+	[490, '_match_block_arms_repeat1'],
+	[491, '_tuple_pattern_elements_tuple_pattern_repeat1'],
+	[495, 'closure_parameter'],
+	[496, 'const_pattern'],
+	[497, 'crate_visibility_modifier'],
+	[499, 'macro_pattern'],
+	[500, 'macro_type'],
+	[501, 'method_declaration'],
+	[502, 'self_module'],
+	[503, 'signature_method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -1126,7 +1126,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[286, 'if_expression'],
 	[287, 'let_condition'],
 	[288, '_let_chain'],
-	[494, 'let_chain'],
+	[498, 'let_chain'],
 	[289, '_condition'],
 	[290, 'else_clause'],
 	[291, 'match_expression'],
@@ -1280,57 +1280,57 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[443, 'or_pattern_list'],
 	[444, 'or_pattern_prefix'],
 	[445, 'tuple_pattern_elements'],
-	[446, 'array_expression_repeat'],
-	[447, 'array_expression_list'],
-	[448, 'struct_item_named'],
-	[449, 'struct_item_tuple'],
-	[450, 'struct_item_unit'],
-	[451, 'attributed_type_parameter'],
-	[452, 'trait_interface_declaration_body'],
-	[453, 'extension_declaration_body'],
-	[454, 'receiver_parameter_declaration'],
-	[455, 'attributed_parameter_receiver'],
-	[456, 'parameters_elements_receiver'],
-	[457, 'parameters_elements_receiver_group'],
-	[458, 'source_file_repeat1'],
-	[459, 'token_repetition_pattern_repeat1'],
-	[460, 'token_repetition_repeat1'],
-	[461, 'declaration_list_repeat1'],
-	[462, 'trait_bounds_repeat1'],
-	[463, 'shorthand_field_initializer_repeat1'],
-	[464, 'last_match_arm_repeat1'],
-	[465, 'string_literal_repeat1'],
-	[466, 'macro_rules_repeat1'],
-	[467, 'enum_variant_list_elements_repeat1'],
-	[468, 'field_declaration_list_elements_repeat1'],
-	[469, 'ordered_field_declaration_list_elements_repeat1'],
-	[470, 'where_predicates_repeat1'],
-	[471, 'type_parameters_elements_repeat1'],
-	[472, 'use_clauses_repeat1'],
-	[473, 'parameters_elements_repeat1'],
-	[474, 'use_bounds_elements_repeat1'],
-	[475, 'type_arguments_elements_repeat1'],
-	[476, 'arguments_elements_repeat1'],
-	[477, 'field_initializer_list_elements_repeat1'],
-	[478, 'patterns_repeat1'],
-	[479, 'struct_pattern_elements_repeat1'],
-	[480, '_or_pattern_elements_repeat1'],
-	[481, '_dynamic_type_elements_repeat1'],
-	[482, '_tuple_type_elements_repeat1'],
-	[483, '_closure_parameters_elements_repeat1'],
-	[484, '_array_expression_list_elements_repeat1'],
-	[485, '_tuple_expression_elements_repeat1'],
-	[486, 'delim_token_tree_paren_repeat1'],
-	[487, '_match_block_arms_repeat1'],
-	[488, '_tuple_pattern_elements_tuple_pattern_repeat1'],
-	[491, 'closure_parameter'],
-	[492, 'const_pattern'],
-	[493, 'crate_visibility_modifier'],
-	[495, 'macro_pattern'],
-	[496, 'macro_type'],
-	[497, 'method_declaration'],
-	[498, 'self_module'],
-	[499, 'signature_method_declaration'],
+	[449, 'array_expression_repeat'],
+	[450, 'array_expression_list'],
+	[451, 'struct_item_named'],
+	[452, 'struct_item_tuple'],
+	[453, 'struct_item_unit'],
+	[454, 'attributed_type_parameter'],
+	[455, 'trait_interface_declaration_body'],
+	[456, 'extension_declaration_body'],
+	[457, 'receiver_parameter_declaration'],
+	[458, 'attributed_parameter_receiver'],
+	[459, 'parameters_elements_receiver'],
+	[460, 'parameters_elements_receiver_group'],
+	[461, 'source_file_repeat1'],
+	[462, 'token_repetition_pattern_repeat1'],
+	[463, 'token_repetition_repeat1'],
+	[464, 'declaration_list_repeat1'],
+	[465, 'trait_bounds_repeat1'],
+	[466, 'shorthand_field_initializer_repeat1'],
+	[467, 'last_match_arm_repeat1'],
+	[468, 'string_literal_repeat1'],
+	[469, 'macro_rules_repeat1'],
+	[470, 'enum_variant_list_elements_repeat1'],
+	[471, 'field_declaration_list_elements_repeat1'],
+	[472, 'ordered_field_declaration_list_elements_repeat1'],
+	[473, 'where_predicates_repeat1'],
+	[474, 'type_parameters_elements_repeat1'],
+	[475, 'use_clauses_repeat1'],
+	[476, 'parameters_elements_repeat1'],
+	[477, 'use_bounds_elements_repeat1'],
+	[478, 'type_arguments_elements_repeat1'],
+	[479, 'arguments_elements_repeat1'],
+	[480, 'field_initializer_list_elements_repeat1'],
+	[481, 'patterns_repeat1'],
+	[482, 'struct_pattern_elements_repeat1'],
+	[483, '_or_pattern_elements_repeat1'],
+	[484, '_dynamic_type_elements_repeat1'],
+	[485, '_tuple_type_elements_repeat1'],
+	[486, '_closure_parameters_elements_repeat1'],
+	[487, '_array_expression_list_elements_repeat1'],
+	[488, '_tuple_expression_elements_repeat1'],
+	[489, 'delim_token_tree_paren_repeat1'],
+	[490, '_match_block_arms_repeat1'],
+	[491, '_tuple_pattern_elements_tuple_pattern_repeat1'],
+	[495, 'closure_parameter'],
+	[496, 'const_pattern'],
+	[497, 'crate_visibility_modifier'],
+	[499, 'macro_pattern'],
+	[500, 'macro_type'],
+	[501, 'method_declaration'],
+	[502, 'self_module'],
+	[503, 'signature_method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -11790,7 +11790,10 @@ export interface VisibilityModifierPublic {
 export interface FunctionTypeTrait {
 	readonly $type: TSKindId.FunctionTypeTrait;
 	readonly _trait: Identifier | ScopedTypeIdentifier;
-	readonly _parameters: Parameters;
+	readonly _parameters: {
+		readonly $type: TSKindId.Parameters;
+		readonly elements: () => ParametersElements | undefined;
+	};
 	readonly _return_type?: Type;
 	readonly __slotNames__?: {
 		readonly _trait: 'trait';
@@ -11798,7 +11801,7 @@ export interface FunctionTypeTrait {
 		readonly _return_type: 'returnType';
 	};
 	readonly __inputHints__?: {
-		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
+		readonly parameters: ParametersElements | readonly never[] | undefined;
 		readonly return_type?:
 			| KindEnum<
 					| '!'
@@ -11842,18 +11845,23 @@ export interface FunctionTypeTrait {
 			| Type;
 	};
 	readonly __wrapperHints__?: {
-		readonly parameters: Parameters;
+		readonly parameters: {
+			readonly $type: TSKindId.Parameters;
+			readonly elements: () => ParametersElements | undefined;
+		};
 	};
 	readonly __looseHints__?: {
-		readonly parameters: BareArray<ParametersElements, 'item'> | readonly [];
+		readonly parameters:
+			| readonly (T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type)[]
+			| ParametersElements;
 	};
 	readonly __bareNodes__?: {
 		readonly trait: never;
-		readonly parameters: _N19;
+		readonly parameters: _N57;
 		readonly return_type: _N17;
 	};
 	readonly __placedIds__?: {
-		readonly parameters: _N16;
+		readonly parameters: _N20;
 	};
 	readonly __refusedWords__?: {
 		readonly trait: _W4;
@@ -11868,7 +11876,7 @@ export interface FunctionTypeTrait {
 		readonly parameters: SlotHint<NonNullable<T.FunctionTypeTrait.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.FunctionTypeTrait.Config>['returnType'], true>;
 		readonly $placed: {
-			readonly parameters: PlacedHint<T.FunctionTypeTrait.LooseConfig['parameters'], _N16, _N20>;
+			readonly parameters: PlacedHint<T.FunctionTypeTrait.LooseConfig['parameters'], _N20, _N20>;
 			readonly returnType: PlacedHint<T.FunctionTypeTrait.LooseConfig['returnType'], never, never>;
 		};
 		readonly $listSlots: {
@@ -11876,7 +11884,7 @@ export interface FunctionTypeTrait {
 		};
 	};
 	readonly trait: () => Identifier | ScopedTypeIdentifier;
-	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
+	readonly parameters: () => readonly AttributedParameter[];
 	readonly returnType: () => Type | undefined;
 }
 
@@ -11885,7 +11893,10 @@ export interface FunctionTypePointer {
 	readonly _type_parameters?: TypeParameters;
 	readonly _unsafe: boolean;
 	readonly _extern?: ExternModifier;
-	readonly _parameters: Parameters;
+	readonly _parameters: {
+		readonly $type: TSKindId.Parameters;
+		readonly elements: () => ParametersElements | undefined;
+	};
 	readonly _return_type?: Type;
 	readonly __slotNames__?: {
 		readonly _type_parameters: 'typeParameters';
@@ -11897,7 +11908,7 @@ export interface FunctionTypePointer {
 	readonly __inputHints__?: {
 		readonly type_parameters?: readonly AttributedTypeParameter[] | undefined;
 		readonly unsafe?: BaseBooleanKeyword<'unsafe'>;
-		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
+		readonly parameters: ParametersElements | readonly never[] | undefined;
 		readonly return_type?:
 			| KindEnum<
 					| '!'
@@ -11942,20 +11953,25 @@ export interface FunctionTypePointer {
 	};
 	readonly __wrapperHints__?: {
 		readonly type_parameters: TypeParameters;
-		readonly parameters: Parameters;
+		readonly parameters: {
+			readonly $type: TSKindId.Parameters;
+			readonly elements: () => ParametersElements | undefined;
+		};
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly extern?: ExternModifier | 'extern';
-		readonly parameters: BareArray<ParametersElements, 'item'> | readonly [];
+		readonly parameters:
+			| readonly (T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type)[]
+			| ParametersElements;
 	};
 	readonly __bareNodes__?: {
 		readonly type_parameters: _N12;
-		readonly parameters: _N19;
+		readonly parameters: _N57;
 		readonly return_type: _N17;
 	};
 	readonly __placedIds__?: {
-		readonly parameters: _N16;
+		readonly parameters: _N20;
 	};
 	readonly __refusedWords__?: {
 		readonly returnType: _W4;
@@ -11977,7 +11993,7 @@ export interface FunctionTypePointer {
 		readonly $placed: {
 			readonly typeParameters: PlacedHint<T.FunctionTypePointer.LooseConfig['typeParameters'], never, never>;
 			readonly extern: PlacedHint<T.FunctionTypePointer.LooseConfig['extern'], never, never>;
-			readonly parameters: PlacedHint<T.FunctionTypePointer.LooseConfig['parameters'], _N16, _N20>;
+			readonly parameters: PlacedHint<T.FunctionTypePointer.LooseConfig['parameters'], _N20, _N20>;
 			readonly returnType: PlacedHint<T.FunctionTypePointer.LooseConfig['returnType'], never, never>;
 		};
 		readonly $listSlots: {
@@ -11988,7 +12004,7 @@ export interface FunctionTypePointer {
 	readonly typeParameters: () => NonEmptyArray<AttributedTypeParameter> | undefined;
 	readonly unsafe: () => boolean;
 	readonly extern: () => ExternModifier | undefined;
-	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
+	readonly parameters: () => readonly AttributedParameter[];
 	readonly returnType: () => Type | undefined;
 }
 
@@ -14423,8 +14439,8 @@ export interface ParametersElementsReceiver {
 		readonly parameters_elements_receiver_group?: NonEmptyArray<AttributedParameter>;
 	};
 	readonly __bareNodes__?: {
-		readonly receiver: _N57;
-		readonly parameters_elements_receiver_group: _N58;
+		readonly receiver: _N58;
+		readonly parameters_elements_receiver_group: _N57;
 	};
 	readonly __placedIds__?: {
 		readonly parameters_elements_receiver_group: _N20;
@@ -17053,8 +17069,7 @@ type _N55 =
 	| TSKindId.ConstPattern
 	| TSKindId.MacroPattern;
 type _N56 = TSKindId.Super | TSKindId.Crate | TSKindId.VisibilityModifierPublicScopePath | TSKindId.SelfModule;
-type _N57 = TSKindId.SelfParameter | TSKindId.ReceiverParameterDeclaration;
-type _N58 =
+type _N57 =
 	| TSKindId.Identifier
 	| TSKindId.U8Keyword
 	| TSKindId.I8Keyword
@@ -17094,6 +17109,7 @@ type _N58 =
 	| TSKindId.PointerTypeImmutable
 	| TSKindId.PointerTypeMutable
 	| TSKindId.MacroType;
+type _N58 = TSKindId.SelfParameter | TSKindId.ReceiverParameterDeclaration;
 type _N59 =
 	| TSKindId.Identifier
 	| TSKindId.U8Keyword
@@ -36356,6 +36372,8 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, RustTypeMap['trivia']>;
 
 export interface EmptySourceFile extends SourceFile.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly shebang: SourceFile.Bound['shebang'] & (() => undefined);
+	readonly statements: SourceFile.Bound['statements'] & (() => readonly []);
 }
 
 export namespace EmptySourceFile {
@@ -36366,6 +36384,7 @@ export namespace EmptySourceFile {
 
 export interface EmptyDeclarationList extends DeclarationList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly declarations: DeclarationList.Bound['declarations'] & (() => readonly []);
 }
 
 export namespace EmptyDeclarationList {
@@ -36376,6 +36395,7 @@ export namespace EmptyDeclarationList {
 
 export interface EmptyEnumVariantList extends EnumVariantList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: EnumVariantList.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyEnumVariantList {
@@ -36386,6 +36406,7 @@ export namespace EmptyEnumVariantList {
 
 export interface EmptyFieldDeclarationList extends FieldDeclarationList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: FieldDeclarationList.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyFieldDeclarationList {
@@ -36396,6 +36417,7 @@ export namespace EmptyFieldDeclarationList {
 
 export interface EmptyOrderedFieldDeclarationList extends OrderedFieldDeclarationList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: OrderedFieldDeclarationList.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyOrderedFieldDeclarationList {
@@ -36407,6 +36429,7 @@ export namespace EmptyOrderedFieldDeclarationList {
 
 export interface EmptyUseList extends UseList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly useClauses: UseList.Bound['useClauses'] & (() => undefined);
 }
 
 export namespace EmptyUseList {
@@ -36417,6 +36440,7 @@ export namespace EmptyUseList {
 
 export interface EmptyParameters extends Parameters.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: Parameters.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyParameters {
@@ -36427,6 +36451,7 @@ export namespace EmptyParameters {
 
 export interface EmptyUseBounds extends UseBounds.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly bounds: UseBounds.Bound['bounds'] & (() => undefined);
 }
 
 export namespace EmptyUseBounds {
@@ -36437,6 +36462,7 @@ export namespace EmptyUseBounds {
 
 export interface EmptyTypeArguments extends TypeArguments.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: TypeArguments.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyTypeArguments {
@@ -36447,6 +36473,7 @@ export namespace EmptyTypeArguments {
 
 export interface EmptyArguments extends Arguments.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: Arguments.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyArguments {
@@ -36457,6 +36484,7 @@ export namespace EmptyArguments {
 
 export interface EmptyFieldInitializerList extends FieldInitializerList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly initializers: FieldInitializerList.Bound['initializers'] & (() => undefined);
 }
 
 export namespace EmptyFieldInitializerList {
@@ -36467,6 +36495,7 @@ export namespace EmptyFieldInitializerList {
 
 export interface EmptyMatchBlock extends MatchBlock.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly matchBlockArms: MatchBlock.Bound['matchBlockArms'] & (() => undefined);
 }
 
 export namespace EmptyMatchBlock {
@@ -36477,6 +36506,7 @@ export namespace EmptyMatchBlock {
 
 export interface EmptyClosureParameters extends ClosureParameters.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly parameters: ClosureParameters.Bound['parameters'] & (() => undefined);
 }
 
 export namespace EmptyClosureParameters {
@@ -36487,6 +36517,8 @@ export namespace EmptyClosureParameters {
 
 export interface EmptyBlock extends Block.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly statements: Block.Bound['statements'] & (() => readonly []);
+	readonly trailingExpression: Block.Bound['trailingExpression'] & (() => undefined);
 }
 
 export namespace EmptyBlock {
@@ -36497,6 +36529,7 @@ export namespace EmptyBlock {
 
 export interface EmptyTuplePattern extends TuplePattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: TuplePattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyTuplePattern {
@@ -36507,6 +36540,7 @@ export namespace EmptyTuplePattern {
 
 export interface EmptySlicePattern extends SlicePattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: SlicePattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptySlicePattern {
@@ -36517,6 +36551,7 @@ export namespace EmptySlicePattern {
 
 export interface EmptyDelimTokenTreeParen extends DelimTokenTreeParen.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly tokens: DelimTokenTreeParen.Bound['tokens'] & (() => readonly []);
 }
 
 export namespace EmptyDelimTokenTreeParen {
@@ -36527,6 +36562,7 @@ export namespace EmptyDelimTokenTreeParen {
 
 export interface EmptyDelimTokenTreeBracket extends DelimTokenTreeBracket.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly tokens: DelimTokenTreeBracket.Bound['tokens'] & (() => readonly []);
 }
 
 export namespace EmptyDelimTokenTreeBracket {
@@ -36538,6 +36574,7 @@ export namespace EmptyDelimTokenTreeBracket {
 
 export interface EmptyDelimTokenTreeBrace extends DelimTokenTreeBrace.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly tokens: DelimTokenTreeBrace.Bound['tokens'] & (() => readonly []);
 }
 
 export namespace EmptyDelimTokenTreeBrace {
@@ -36548,6 +36585,7 @@ export namespace EmptyDelimTokenTreeBrace {
 
 export interface EmptyArrayExpressionList extends ArrayExpressionList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: ArrayExpressionList.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyArrayExpressionList {
@@ -36558,6 +36596,7 @@ export namespace EmptyArrayExpressionList {
 
 export interface EmptyTraitInterfaceDeclarationBody extends TraitInterfaceDeclarationBody.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly declarations: TraitInterfaceDeclarationBody.Bound['declarations'] & (() => readonly []);
 }
 
 export namespace EmptyTraitInterfaceDeclarationBody {
@@ -36569,6 +36608,7 @@ export namespace EmptyTraitInterfaceDeclarationBody {
 
 export interface EmptyExtensionDeclarationBody extends ExtensionDeclarationBody.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly declarations: ExtensionDeclarationBody.Bound['declarations'] & (() => readonly []);
 }
 
 export namespace EmptyExtensionDeclarationBody {
@@ -36580,6 +36620,7 @@ export namespace EmptyExtensionDeclarationBody {
 
 export interface EmptyParenTokenTreeMacro extends ParenTokenTreeMacro.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly tokens: ParenTokenTreeMacro.Bound['tokens'] & (() => readonly []);
 }
 
 export namespace EmptyParenTokenTreeMacro {
@@ -36590,6 +36631,7 @@ export namespace EmptyParenTokenTreeMacro {
 
 export interface EmptyBracketTokenTreeMacro extends BracketTokenTreeMacro.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly tokens: BracketTokenTreeMacro.Bound['tokens'] & (() => readonly []);
 }
 
 export namespace EmptyBracketTokenTreeMacro {
@@ -36601,6 +36643,7 @@ export namespace EmptyBracketTokenTreeMacro {
 
 export interface EmptyBraceTokenTreeMacro extends BraceTokenTreeMacro.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly tokens: BraceTokenTreeMacro.Bound['tokens'] & (() => readonly []);
 }
 
 export namespace EmptyBraceTokenTreeMacro {

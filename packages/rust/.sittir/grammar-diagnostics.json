@@ -509,24 +509,25 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between attributed_parameter, _wildcard_pattern on ')' resolved by AddConflict (default)",
+    "message": "conflict between _wildcard_pattern, _function_type_parameter on ')' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "attributed_parameter",
-          "_wildcard_pattern"
+          "_wildcard_pattern",
+          "_function_type_parameter"
         ]
       },
       "step": "default",
       "sourceChains": [
         [
-          "attributed_parameter"
-        ],
-        [
           "_wildcard_pattern",
           "_pattern"
+        ],
+        [
+          "_function_type_parameter",
+          "attributed_parameter"
         ]
       ],
       "conflict": {
@@ -540,8 +541,8 @@
         ],
         "lookahead": "')'",
         "interpretations": [
-          "attributed_parameter",
-          "_wildcard_pattern"
+          "_wildcard_pattern",
+          "_function_type_parameter"
         ]
       }
     }
@@ -654,7 +655,7 @@
           "'where'",
           "_function_type_pointer_optional1",
           "'fn'",
-          "parameters"
+          "_function_type_parameters"
         ],
         "lookahead": "':'",
         "interpretations": [
@@ -711,48 +712,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between parameters, tuple_struct_pattern on ')' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "parameters",
-          "tuple_struct_pattern"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "parameters"
-        ],
-        [
-          "tuple_struct_pattern"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'impl'",
-          "'safe'",
-          "'('",
-          "'('",
-          "'safe'",
-          "'('",
-          "')'"
-        ],
-        "lookahead": "')'",
-        "interpretations": [
-          "parameters",
-          "tuple_struct_pattern"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
     "message": "conflict between scoped_identifier, scoped_type_identifier on '(' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -784,6 +743,49 @@
         "interpretations": [
           "scoped_identifier",
           "scoped_type_identifier"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between tuple_struct_pattern, _function_type_parameters on ')' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "tuple_struct_pattern",
+          "_function_type_parameters"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "tuple_struct_pattern"
+        ],
+        [
+          "_function_type_parameters",
+          "parameters"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'impl'",
+          "'safe'",
+          "'('",
+          "'('",
+          "'safe'",
+          "'('",
+          "')'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "_function_type_parameters",
+          "tuple_struct_pattern"
         ]
       }
     }
