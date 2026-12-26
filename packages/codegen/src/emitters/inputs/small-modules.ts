@@ -7,6 +7,7 @@ export type IndexEmitInput = Readonly<Record<never, never>>;
 export interface PortableGuardsInput {
 	readonly surface: string;
 	readonly is: string;
+	readonly map: { readonly module: string; readonly name: string };
 }
 
 export interface DescriptorEmitInput {

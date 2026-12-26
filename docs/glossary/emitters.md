@@ -7531,7 +7531,7 @@ Nothing: every grammar writes the same `index.ts`.
 
 ### `packages/codegen/src/emitters/index-file.ts::descriptorEmitInput`
 
-What `descriptor.ts` depends on: the grammar's name, its language API type's name, the model's file types, and, for a bound grammar, the specifier of its portable surface.
+What `descriptor.ts` depends on: the grammar's name, its language API type's name, the model's file types, and, for a bound grammar, the specifiers of its portable surface and of its map, with the map's name.
 
 ### `packages/codegen/src/emitters/node-projection.ts::NodeLiteral::immediate`
 
@@ -13634,7 +13634,7 @@ The emit input of `src/descriptor.ts`. `portable` is present where the grammar h
 
 ### `packages/codegen/src/emitters/inputs/small-modules.ts::PortableGuardsInput`
 
-The modules a bound grammar's descriptor imports its portable guards and kinds from: `surface` for their types, `is` for their values.
+The modules a bound grammar's descriptor imports its portable guards and kinds from: `surface` for their types, `is` for their values. `map` is the module and the name of the grammar's map type, which the descriptor re-exports so that the package publishes it.
 
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::PortableIsEmitInput`
 
