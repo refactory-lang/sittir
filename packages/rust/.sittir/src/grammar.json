@@ -6018,7 +6018,7 @@
       ]
     },
     "assignment_expression": {
-      "type": "PREC_LEFT",
+      "type": "PREC_RIGHT",
       "value": 0,
       "content": {
         "type": "SEQ",
@@ -6047,7 +6047,7 @@
       }
     },
     "compound_assignment_expr": {
-      "type": "PREC_LEFT",
+      "type": "PREC_RIGHT",
       "value": 0,
       "content": {
         "type": "SEQ",
@@ -6156,7 +6156,7 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "PREC_LEFT",
+          "type": "PREC_RIGHT",
           "value": 0,
           "content": {
             "type": "SEQ",
@@ -6173,7 +6173,7 @@
                   "name": "_expression"
                 },
                 "annotations": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "override"
                 }
               }
             ],
@@ -6201,7 +6201,7 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "PREC_LEFT",
+          "type": "PREC_RIGHT",
           "value": 0,
           "content": {
             "type": "SEQ",
@@ -6218,7 +6218,7 @@
                   "name": "_expression"
                 },
                 "annotations": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "override"
                 }
               }
             ],

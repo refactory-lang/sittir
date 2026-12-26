@@ -95486,7 +95486,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "2 => \"two\",",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { 2 => \"two\",\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { 2 => \"two\", _ => yield, }; }"
   },
   {
     "expectedOutput": "-1 => 1,",
@@ -95522,7 +95522,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "-1 => 1,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { -1 => 1,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { -1 => 1, _ => yield, }; }"
   },
   {
     "expectedOutput": "-3.14 => 3,",
@@ -95558,7 +95558,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "-3.14 => 3,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { -3.14 => 3,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { -3.14 => 3, _ => yield, }; }"
   },
   {
     "expectedOutput": "#[attr1] 3 => \"three\",",
@@ -95611,7 +95611,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "#[attr1]\n    3 => \"three\",",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { #[attr1] 3 => \"three\",\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { #[attr1] 3 => \"three\", _ => yield, }; }"
   },
   {
     "expectedOutput": "macro!(4) => \"four\",",
@@ -95668,7 +95668,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "macro!(4) => \"four\",",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { macro!(4) => \"four\",\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { macro!(4) => \"four\", _ => yield, }; }"
   },
   {
     "expectedOutput": "0 | 1 | 10 => \"one of zero, one, or ten\",",
@@ -95727,7 +95727,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "0 | 1 | 10 => \"one of zero, one, or ten\",",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { 0 | 1 | 10 => \"one of zero, one, or ten\",\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { 0 | 1 | 10 => \"one of zero, one, or ten\", _ => yield, }; }"
   },
   {
     "expectedOutput": "y if y < 20 => \"less than 20, but not zero, one, or ten\",",
@@ -95781,7 +95781,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "y if y < 20 => \"less than 20, but not zero, one, or ten\",",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { y if y < 20 => \"less than 20, but not zero, one, or ten\",\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { y if y < 20 => \"less than 20, but not zero, one, or ten\", _ => yield, }; }"
   },
   {
     "expectedOutput": "y if let Some(z) = foo && z && let Some(w) = bar => \"very chained\",",
@@ -95880,7 +95880,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "y if let Some(z) = foo && z && let Some(w) = bar => \"very chained\",",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { y if let Some(z) = foo && z && let Some(w) = bar => \"very chained\",\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { y if let Some(z) = foo && z && let Some(w) = bar => \"very chained\", _ => yield, }; }"
   },
   {
     "expectedOutput": "-1",
@@ -127250,7 +127250,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "Some(x) => \"some\",",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { Some(x) => \"some\",\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { Some(x) => \"some\", _ => yield, }; }"
   },
   {
     "expectedOutput": "Some(x)",
@@ -128169,7 +128169,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "A(ref x) => x.0,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { A(ref x) => x.0,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { A(ref x) => x.0, _ => yield, }; }"
   },
   {
     "expectedOutput": "ref mut y => y,",
@@ -128206,7 +128206,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "ref mut y => y,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { ref mut y => y,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { ref mut y => y, _ => yield, }; }"
   },
   {
     "expectedOutput": "A(ref x)",
@@ -130143,7 +130143,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "Person{name, age} if age < 5 => (\"toddler\", name),",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { Person { name, age } if age < 5 => (\"toddler\", name),\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { Person { name, age } if age < 5 => (\"toddler\", name), _ => yield, }; }"
   },
   {
     "expectedOutput": "Person { name, age } if age < 5",
@@ -132337,7 +132337,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "(a, ..) => a,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { (a, ..) => a,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { (a, ..) => a, _ => yield, }; }"
   },
   {
     "expectedOutput": "B(..) => c,",
@@ -132380,7 +132380,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "B(..) => c,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { B(..) => c,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { B(..) => c, _ => yield, }; }"
   },
   {
     "expectedOutput": "(a, ..)",
@@ -134815,7 +134815,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "a @ A(_) | b @ B(..) => a,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { a @ A(_) | b @ B(..) => a,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { a @ A(_) | b @ B(..) => a, _ => yield, }; }"
   },
   {
     "expectedOutput": "a @ 1...5 => a,",
@@ -134863,7 +134863,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "a @ 1 ... 5 => a,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { a @ 1...5 => a,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { a @ 1...5 => a, _ => yield, }; }"
   },
   {
     "expectedOutput": "Some(1...5) => a,",
@@ -134917,7 +134917,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "Some(1 ... 5) => a,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { Some(1...5) => a,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { Some(1...5) => a, _ => yield, }; }"
   },
   {
     "expectedOutput": "a @ b...c => a,",
@@ -134965,7 +134965,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "a @ b...c => a,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { a @ b...c => a,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { a @ b...c => a, _ => yield, }; }"
   },
   {
     "expectedOutput": "a @ b..=c => a,",
@@ -135013,7 +135013,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "a @ b..=c => a,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { a @ b..=c => a,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { a @ b..=c => a, _ => yield, }; }"
   },
   {
     "expectedOutput": "d.. => a,",
@@ -135049,7 +135049,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "d.. => a,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { d.. => a,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { d.. => a, _ => yield, }; }"
   },
   {
     "expectedOutput": "..d => d,",
@@ -135086,7 +135086,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "..d => d,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { ..d => d,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { ..d => d, _ => yield, }; }"
   },
   {
     "expectedOutput": "| \"IPV6_FLOWINFO\" | \"IPV6_FLOWLABEL_MGR\" | \"IPV6_FLOWINFO_SEND\" => true,",
@@ -135160,7 +135160,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "| \"IPV6_FLOWINFO\"\n  | \"IPV6_FLOWLABEL_MGR\"\n  | \"IPV6_FLOWINFO_SEND\" => true,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { | \"IPV6_FLOWINFO\" | \"IPV6_FLOWLABEL_MGR\" | \"IPV6_FLOWINFO_SEND\" => true,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { | \"IPV6_FLOWINFO\" | \"IPV6_FLOWLABEL_MGR\" | \"IPV6_FLOWINFO_SEND\" => true, _ => yield, }; }"
   },
   {
     "expectedOutput": "a @ A(_) | b @ B(..)",
@@ -145069,7 +145069,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "CUBE => println!(\"three cubed\"),",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { CUBE => println!(\"three cubed\"),\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { CUBE => println!(\"three cubed\"), _ => yield, }; }"
   },
   {
     "expectedOutput": "const {\n    3.pow(3)\n} => println!(\"three cubed\"),",
@@ -145160,7 +145160,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "const { 3.pow(3) } => println!(\"three cubed\"),",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { const {\n    3.pow(3)\n} => println!(\"three cubed\"),\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { const {\n    3.pow(3)\n} => println!(\"three cubed\"), _ => yield, }; }"
   },
   {
     "expectedOutput": "CUBE",
@@ -146153,7 +146153,7 @@
     "pattern": "match_arm_expression",
     "sourceIn": "None::<T> => 17,",
     "wrappedOffset": 28,
-    "wrappedText": "fn _f() { let _ = match x { None::<T> => 17,\n    _ => 42, }; }"
+    "wrappedText": "fn _f() { let _ = match x { None::<T> => 17, _ => yield, }; }"
   },
   {
     "expectedOutput": "None::<T>",
@@ -189350,5 +189350,2943 @@
     "sourceIn": "raw",
     "wrappedOffset": 14,
     "wrappedText": "type _X = dyn raw;"
+  },
+  {
+    "expectedOutput": "\nfn f() {\n    a = b = c;\n    a += b = c;\n    a = b -= c;\n    a += b -= c;\n}\n\nfn f() {\n    return a = b;\n}\n\nfn g() {\n    return a += b;\n}\n\nfn f() {\n    yield a = b;\n    yield a += b;\n}\n\nfn f() {\n    return;\n}\n\nfn g() {\n    match x {\n        1 => return,\n        _ => yield,\n    }\n}\n",
+    "grammar": "rust",
+    "input": {
+      "$errors": [],
+      "$type": 179,
+      "_statements": [
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 271,
+                    "_left": {
+                      "$text": "a",
+                      "$type": 1
+                    },
+                    "_right": {
+                      "$type": 271,
+                      "_left": {
+                        "$text": "b",
+                        "$type": 1
+                      },
+                      "_right": {
+                        "$text": "c",
+                        "$type": 1
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 272,
+                    "_left": {
+                      "$text": "a",
+                      "$type": 1
+                    },
+                    "_operator": 91,
+                    "_right": {
+                      "$type": 271,
+                      "_left": {
+                        "$text": "b",
+                        "$type": 1
+                      },
+                      "_right": {
+                        "$text": "c",
+                        "$type": 1
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 271,
+                    "_left": {
+                      "$text": "a",
+                      "$type": 1
+                    },
+                    "_right": {
+                      "$type": 272,
+                      "_left": {
+                        "$text": "b",
+                        "$type": 1
+                      },
+                      "_operator": 92,
+                      "_right": {
+                        "$text": "c",
+                        "$type": 1
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 272,
+                    "_left": {
+                      "$text": "a",
+                      "$type": 1
+                    },
+                    "_operator": 91,
+                    "_right": {
+                      "$type": 272,
+                      "_left": {
+                        "$text": "b",
+                        "$type": 1
+                      },
+                      "_operator": 92,
+                      "_right": {
+                        "$text": "c",
+                        "$type": 1
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 274,
+                    "_expression": {
+                      "$type": 271,
+                      "_left": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_right": {
+                        "$text": "b",
+                        "$type": 1
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 274,
+                    "_expression": {
+                      "$type": 272,
+                      "_left": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_operator": 91,
+                      "_right": {
+                        "$text": "b",
+                        "$type": 1
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "g",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 275,
+                    "_expression": {
+                      "$type": 271,
+                      "_left": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_right": {
+                        "$text": "b",
+                        "$type": 1
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 275,
+                    "_expression": {
+                      "$type": 272,
+                      "_left": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_operator": 91,
+                      "_right": {
+                        "$text": "b",
+                        "$type": 1
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 274
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 292,
+                  "_body": {
+                    "$type": 293,
+                    "_match_block_arms": {
+                      "$type": 436,
+                      "_arms": [
+                        {
+                          "$type": 406,
+                          "_attributes": [],
+                          "_body": {
+                            "$type": 274
+                          },
+                          "_match": {
+                            "$type": 296,
+                            "_pattern": {
+                              "$type": 143,
+                              "_content": "1"
+                            }
+                          }
+                        },
+                        {
+                          "$type": 295,
+                          "_attributes": [],
+                          "_body": {
+                            "$type": 275
+                          },
+                          "_match": {
+                            "$type": 296,
+                            "_pattern": 440
+                          },
+                          "_trailing_comma": 134
+                        }
+                      ]
+                    }
+                  },
+                  "_subject": {
+                    "$text": "x",
+                    "$type": 1
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "g",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (assignment_expression left: (identifier) right: (assignment_expression left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (assignment_expression left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (assignment_expression left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (return_expression expression: (assignment_expression left: (identifier) right: (identifier))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (return_expression expression: (compound_assignment_expr left: (identifier) right: (identifier))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (yield_expression expression: (assignment_expression left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (yield_expression expression: (compound_assignment_expr left: (identifier) right: (identifier))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (return_expression))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (match_arm_expression match: (match_pattern pattern: (integer_literal_decimal)) body: (return_expression)) arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (yield_expression)))))))))",
+    "expectedSourceOut": "\nfn f() {\n    a = b = c;\n    a += b = c;\n    a = b -= c;\n    a += b -= c;\n}\n\nfn f() {\n    return a = b;\n}\n\nfn g() {\n    return a += b;\n}\n\nfn f() {\n    yield a = b;\n    yield a += b;\n}\n\nfn f() {\n    return;\n}\n\nfn g() {\n    match x {\n        1 => return,\n        _ => yield,\n    }\n}\n",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "source_file",
+    "sourceIn": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nfn f() {\n    a = b = c;\n    a += b = c;\n    a = b -= c;\n    a += b -= c;\n}\n\nfn f() {\n    return a = b;\n}\n\nfn g() {\n    return a += b;\n}\n\nfn f() {\n    yield a = b;\n    yield a += b;\n}\n\nfn f() {\n    return;\n}\n\nfn g() {\n    match x {\n        1 => return,\n        _ => yield,\n    }\n}\n"
+  },
+  {
+    "expectedOutput": "fn f() {\n    a = b = c;\n    a += b = c;\n    a = b -= c;\n    a += b -= c;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 271,
+                "_left": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_right": {
+                  "$type": 271,
+                  "_left": {
+                    "$text": "b",
+                    "$type": 1
+                  },
+                  "_right": {
+                    "$text": "c",
+                    "$type": 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 272,
+                "_left": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_operator": 91,
+                "_right": {
+                  "$type": 271,
+                  "_left": {
+                    "$text": "b",
+                    "$type": 1
+                  },
+                  "_right": {
+                    "$text": "c",
+                    "$type": 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 271,
+                "_left": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_right": {
+                  "$type": 272,
+                  "_left": {
+                    "$text": "b",
+                    "$type": 1
+                  },
+                  "_operator": 92,
+                  "_right": {
+                    "$text": "c",
+                    "$type": 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 272,
+                "_left": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_operator": 91,
+                "_right": {
+                  "$type": 272,
+                  "_left": {
+                    "$text": "b",
+                    "$type": 1
+                  },
+                  "_operator": 92,
+                  "_right": {
+                    "$text": "c",
+                    "$type": 1
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (assignment_expression left: (identifier) right: (assignment_expression left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (assignment_expression left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (assignment_expression left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier)))))))",
+    "expectedSourceOut": "fn f() {\n    a = b = c;\n    a += b = c;\n    a = b -= c;\n    a += b -= c;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "function_item",
+    "sourceIn": "fn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }",
+    "wrappedOffset": 0,
+    "wrappedText": "fn f() {\n    a = b = c;\n    a += b = c;\n    a = b -= c;\n    a += b -= c;\n}"
+  },
+  {
+    "expectedOutput": "fn f() {\n    return a = b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 274,
+                "_expression": {
+                  "$type": 271,
+                  "_left": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_right": {
+                    "$text": "b",
+                    "$type": 1
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (return_expression expression: (assignment_expression left: (identifier) right: (identifier)))))))",
+    "expectedSourceOut": "fn f() {\n    return a = b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "function_item",
+    "sourceIn": "fn f() { return a = b; }",
+    "wrappedOffset": 0,
+    "wrappedText": "fn f() {\n    return a = b;\n}"
+  },
+  {
+    "expectedOutput": "fn g() {\n    return a += b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 274,
+                "_expression": {
+                  "$type": 272,
+                  "_left": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_operator": 91,
+                  "_right": {
+                    "$text": "b",
+                    "$type": 1
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "g",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (return_expression expression: (compound_assignment_expr left: (identifier) right: (identifier)))))))",
+    "expectedSourceOut": "fn g() {\n    return a += b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "function_item",
+    "sourceIn": "fn g() { return a += b; }",
+    "wrappedOffset": 0,
+    "wrappedText": "fn g() {\n    return a += b;\n}"
+  },
+  {
+    "expectedOutput": "fn f() {\n    yield a = b;\n    yield a += b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 275,
+                "_expression": {
+                  "$type": 271,
+                  "_left": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_right": {
+                    "$text": "b",
+                    "$type": 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 275,
+                "_expression": {
+                  "$type": 272,
+                  "_left": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_operator": 91,
+                  "_right": {
+                    "$text": "b",
+                    "$type": 1
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (yield_expression expression: (assignment_expression left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (yield_expression expression: (compound_assignment_expr left: (identifier) right: (identifier)))))))",
+    "expectedSourceOut": "fn f() {\n    yield a = b;\n    yield a += b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "function_item",
+    "sourceIn": "fn f() { yield a = b; yield a += b; }",
+    "wrappedOffset": 0,
+    "wrappedText": "fn f() {\n    yield a = b;\n    yield a += b;\n}"
+  },
+  {
+    "expectedOutput": "fn f() {\n    return;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 274
+              }
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (return_expression)))))",
+    "expectedSourceOut": "fn f() {\n    return;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "function_item",
+    "sourceIn": "fn f() { return; }",
+    "wrappedOffset": 0,
+    "wrappedText": "fn f() {\n    return;\n}"
+  },
+  {
+    "expectedOutput": "fn g() {\n    match x {\n        1 => return,\n        _ => yield,\n    }\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 292,
+              "_body": {
+                "$type": 293,
+                "_match_block_arms": {
+                  "$type": 436,
+                  "_arms": [
+                    {
+                      "$type": 406,
+                      "_attributes": [],
+                      "_body": {
+                        "$type": 274
+                      },
+                      "_match": {
+                        "$type": 296,
+                        "_pattern": {
+                          "$type": 143,
+                          "_content": "1"
+                        }
+                      }
+                    },
+                    {
+                      "$type": 295,
+                      "_attributes": [],
+                      "_body": {
+                        "$type": 275
+                      },
+                      "_match": {
+                        "$type": 296,
+                        "_pattern": 440
+                      },
+                      "_trailing_comma": 134
+                    }
+                  ]
+                }
+              },
+              "_subject": {
+                "$text": "x",
+                "$type": 1
+              }
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "g",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (match_arm_expression match: (match_pattern pattern: (integer_literal_decimal)) body: (return_expression)) arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (yield_expression))))))))",
+    "expectedSourceOut": "fn g() {\n    match x {\n        1 => return,\n        _ => yield,\n    }\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "function_item",
+    "sourceIn": "fn g() { match x { 1 => return, _ => yield, } }",
+    "wrappedOffset": 0,
+    "wrappedText": "fn g() {\n    match x {\n        1 => return,\n        _ => yield,\n    }\n}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "rust",
+    "input": {
+      "$type": 232
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f() {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "rust",
+    "input": {
+      "$type": 232
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f() {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "rust",
+    "input": {
+      "$type": 232
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f() {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "rust",
+    "input": {
+      "$type": 232
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f() {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "rust",
+    "input": {
+      "$type": 232
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f() {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "rust",
+    "input": {
+      "$type": 232
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f() {}"
+  },
+  {
+    "expectedOutput": "{\n    a = b = c;\n    a += b = c;\n    a = b -= c;\n    a += b -= c;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 271,
+              "_left": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_right": {
+                "$type": 271,
+                "_left": {
+                  "$text": "b",
+                  "$type": 1
+                },
+                "_right": {
+                  "$text": "c",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 272,
+              "_left": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_operator": 91,
+              "_right": {
+                "$type": 271,
+                "_left": {
+                  "$text": "b",
+                  "$type": 1
+                },
+                "_right": {
+                  "$text": "c",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 271,
+              "_left": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_right": {
+                "$type": 272,
+                "_left": {
+                  "$text": "b",
+                  "$type": 1
+                },
+                "_operator": 92,
+                "_right": {
+                  "$text": "c",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 272,
+              "_left": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_operator": 91,
+              "_right": {
+                "$type": 272,
+                "_left": {
+                  "$text": "b",
+                  "$type": 1
+                },
+                "_operator": 92,
+                "_right": {
+                  "$text": "c",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (expression_statement (expression_statement_terminated expression: (assignment_expression left: (identifier) right: (assignment_expression left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (assignment_expression left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (assignment_expression left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier))))))",
+    "expectedSourceOut": "{\n    a = b = c;\n    a += b = c;\n    a = b -= c;\n    a += b -= c;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ a = b = c; a += b = c; a = b -= c; a += b -= c; }",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = {\n    a = b = c;\n    a += b = c;\n    a = b -= c;\n    a += b -= c;\n}; }"
+  },
+  {
+    "expectedOutput": "{\n    return a = b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 274,
+              "_expression": {
+                "$type": 271,
+                "_left": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (expression_statement (expression_statement_terminated expression: (return_expression expression: (assignment_expression left: (identifier) right: (identifier))))))",
+    "expectedSourceOut": "{\n    return a = b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ return a = b; }",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = {\n    return a = b;\n}; }"
+  },
+  {
+    "expectedOutput": "{\n    return a += b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 274,
+              "_expression": {
+                "$type": 272,
+                "_left": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_operator": 91,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (expression_statement (expression_statement_terminated expression: (return_expression expression: (compound_assignment_expr left: (identifier) right: (identifier))))))",
+    "expectedSourceOut": "{\n    return a += b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ return a += b; }",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = {\n    return a += b;\n}; }"
+  },
+  {
+    "expectedOutput": "{\n    yield a = b;\n    yield a += b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 275,
+              "_expression": {
+                "$type": 271,
+                "_left": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 275,
+              "_expression": {
+                "$type": 272,
+                "_left": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_operator": 91,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (expression_statement (expression_statement_terminated expression: (yield_expression expression: (assignment_expression left: (identifier) right: (identifier))))) statements: (expression_statement (expression_statement_terminated expression: (yield_expression expression: (compound_assignment_expr left: (identifier) right: (identifier))))))",
+    "expectedSourceOut": "{\n    yield a = b;\n    yield a += b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ yield a = b; yield a += b; }",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = {\n    yield a = b;\n    yield a += b;\n}; }"
+  },
+  {
+    "expectedOutput": "{\n    return;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 274
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (expression_statement (expression_statement_terminated expression: (return_expression))))",
+    "expectedSourceOut": "{\n    return;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ return; }",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = {\n    return;\n}; }"
+  },
+  {
+    "expectedOutput": "{\n    match x {\n        1 => return,\n        _ => yield,\n    }\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 292,
+            "_body": {
+              "$type": 293,
+              "_match_block_arms": {
+                "$type": 436,
+                "_arms": [
+                  {
+                    "$type": 406,
+                    "_attributes": [],
+                    "_body": {
+                      "$type": 274
+                    },
+                    "_match": {
+                      "$type": 296,
+                      "_pattern": {
+                        "$type": 143,
+                        "_content": "1"
+                      }
+                    }
+                  },
+                  {
+                    "$type": 295,
+                    "_attributes": [],
+                    "_body": {
+                      "$type": 275
+                    },
+                    "_match": {
+                      "$type": 296,
+                      "_pattern": 440
+                    },
+                    "_trailing_comma": 134
+                  }
+                ]
+              }
+            },
+            "_subject": {
+              "$text": "x",
+              "$type": 1
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (match_arm_expression match: (match_pattern pattern: (integer_literal_decimal)) body: (return_expression)) arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (yield_expression)))))))",
+    "expectedSourceOut": "{\n    match x {\n        1 => return,\n        _ => yield,\n    }\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ match x { 1 => return, _ => yield, } }",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = {\n    match x {\n        1 => return,\n        _ => yield,\n    }\n}; }"
+  },
+  {
+    "expectedOutput": "a = b = c;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 271,
+          "_left": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_right": {
+            "$type": 271,
+            "_left": {
+              "$text": "b",
+              "$type": 1
+            },
+            "_right": {
+              "$text": "c",
+              "$type": 1
+            }
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (assignment_expression left: (identifier) right: (assignment_expression left: (identifier) right: (identifier)))))",
+    "expectedSourceOut": "a = b = c;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a = b = c;",
+    "wrappedOffset": 0,
+    "wrappedText": "a = b = c;\n"
+  },
+  {
+    "expectedOutput": "a += b = c;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 272,
+          "_left": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_operator": 91,
+          "_right": {
+            "$type": 271,
+            "_left": {
+              "$text": "b",
+              "$type": 1
+            },
+            "_right": {
+              "$text": "c",
+              "$type": 1
+            }
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (assignment_expression left: (identifier) right: (identifier)))))",
+    "expectedSourceOut": "a += b = c;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a += b = c;",
+    "wrappedOffset": 0,
+    "wrappedText": "a += b = c;\n"
+  },
+  {
+    "expectedOutput": "a = b -= c;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 271,
+          "_left": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_right": {
+            "$type": 272,
+            "_left": {
+              "$text": "b",
+              "$type": 1
+            },
+            "_operator": 92,
+            "_right": {
+              "$text": "c",
+              "$type": 1
+            }
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (assignment_expression left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier)))))",
+    "expectedSourceOut": "a = b -= c;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a = b -= c;",
+    "wrappedOffset": 0,
+    "wrappedText": "a = b -= c;\n"
+  },
+  {
+    "expectedOutput": "a += b -= c;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 272,
+          "_left": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_operator": 91,
+          "_right": {
+            "$type": 272,
+            "_left": {
+              "$text": "b",
+              "$type": 1
+            },
+            "_operator": 92,
+            "_right": {
+              "$text": "c",
+              "$type": 1
+            }
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier)))))",
+    "expectedSourceOut": "a += b -= c;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a += b -= c;",
+    "wrappedOffset": 0,
+    "wrappedText": "a += b -= c;\n"
+  },
+  {
+    "expectedOutput": "return a = b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 274,
+          "_expression": {
+            "$type": 271,
+            "_left": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_right": {
+              "$text": "b",
+              "$type": 1
+            }
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (return_expression expression: (assignment_expression left: (identifier) right: (identifier)))))",
+    "expectedSourceOut": "return a = b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "return a = b;",
+    "wrappedOffset": 0,
+    "wrappedText": "return a = b;\n"
+  },
+  {
+    "expectedOutput": "return a += b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 274,
+          "_expression": {
+            "$type": 272,
+            "_left": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_operator": 91,
+            "_right": {
+              "$text": "b",
+              "$type": 1
+            }
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (return_expression expression: (compound_assignment_expr left: (identifier) right: (identifier)))))",
+    "expectedSourceOut": "return a += b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "return a += b;",
+    "wrappedOffset": 0,
+    "wrappedText": "return a += b;\n"
+  },
+  {
+    "expectedOutput": "yield a = b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 275,
+          "_expression": {
+            "$type": 271,
+            "_left": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_right": {
+              "$text": "b",
+              "$type": 1
+            }
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (yield_expression expression: (assignment_expression left: (identifier) right: (identifier)))))",
+    "expectedSourceOut": "yield a = b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "yield a = b;",
+    "wrappedOffset": 0,
+    "wrappedText": "yield a = b;\n"
+  },
+  {
+    "expectedOutput": "yield a += b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 275,
+          "_expression": {
+            "$type": 272,
+            "_left": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_operator": 91,
+            "_right": {
+              "$text": "b",
+              "$type": 1
+            }
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (yield_expression expression: (compound_assignment_expr left: (identifier) right: (identifier)))))",
+    "expectedSourceOut": "yield a += b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "yield a += b;",
+    "wrappedOffset": 0,
+    "wrappedText": "yield a += b;\n"
+  },
+  {
+    "expectedOutput": "return;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 274
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (return_expression)))",
+    "expectedSourceOut": "return;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "return;",
+    "wrappedOffset": 0,
+    "wrappedText": "return;\n"
+  },
+  {
+    "expectedOutput": "match x {\n    1 => return,\n    _ => yield,\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 292,
+        "_body": {
+          "$type": 293,
+          "_match_block_arms": {
+            "$type": 436,
+            "_arms": [
+              {
+                "$type": 406,
+                "_attributes": [],
+                "_body": {
+                  "$type": 274
+                },
+                "_match": {
+                  "$type": 296,
+                  "_pattern": {
+                    "$type": 143,
+                    "_content": "1"
+                  }
+                }
+              },
+              {
+                "$type": 295,
+                "_attributes": [],
+                "_body": {
+                  "$type": 275
+                },
+                "_match": {
+                  "$type": 296,
+                  "_pattern": 440
+                },
+                "_trailing_comma": 134
+              }
+            ]
+          }
+        },
+        "_subject": {
+          "$text": "x",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (match_arm_expression match: (match_pattern pattern: (integer_literal_decimal)) body: (return_expression)) arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (yield_expression))))))",
+    "expectedSourceOut": "match x {\n    1 => return,\n    _ => yield,\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "match x { 1 => return, _ => yield, }",
+    "wrappedOffset": 0,
+    "wrappedText": "match x {\n    1 => return,\n    _ => yield,\n}\n"
+  },
+  {
+    "expectedOutput": "a = b = c;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 271,
+        "_left": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_right": {
+          "$type": 271,
+          "_left": {
+            "$text": "b",
+            "$type": 1
+          },
+          "_right": {
+            "$text": "c",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (assignment_expression left: (identifier) right: (assignment_expression left: (identifier) right: (identifier))))",
+    "expectedSourceOut": "a = b = c;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a = b = c;",
+    "wrappedOffset": 0,
+    "wrappedText": "a = b = c;\n"
+  },
+  {
+    "expectedOutput": "a += b = c;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 272,
+        "_left": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_operator": 91,
+        "_right": {
+          "$type": 271,
+          "_left": {
+            "$text": "b",
+            "$type": 1
+          },
+          "_right": {
+            "$text": "c",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (assignment_expression left: (identifier) right: (identifier))))",
+    "expectedSourceOut": "a += b = c;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a += b = c;",
+    "wrappedOffset": 0,
+    "wrappedText": "a += b = c;\n"
+  },
+  {
+    "expectedOutput": "a = b -= c;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 271,
+        "_left": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_right": {
+          "$type": 272,
+          "_left": {
+            "$text": "b",
+            "$type": 1
+          },
+          "_operator": 92,
+          "_right": {
+            "$text": "c",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (assignment_expression left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier))))",
+    "expectedSourceOut": "a = b -= c;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a = b -= c;",
+    "wrappedOffset": 0,
+    "wrappedText": "a = b -= c;\n"
+  },
+  {
+    "expectedOutput": "a += b -= c;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 272,
+        "_left": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_operator": 91,
+        "_right": {
+          "$type": 272,
+          "_left": {
+            "$text": "b",
+            "$type": 1
+          },
+          "_operator": 92,
+          "_right": {
+            "$text": "c",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier))))",
+    "expectedSourceOut": "a += b -= c;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a += b -= c;",
+    "wrappedOffset": 0,
+    "wrappedText": "a += b -= c;\n"
+  },
+  {
+    "expectedOutput": "return a = b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 274,
+        "_expression": {
+          "$type": 271,
+          "_left": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (return_expression expression: (assignment_expression left: (identifier) right: (identifier))))",
+    "expectedSourceOut": "return a = b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "return a = b;",
+    "wrappedOffset": 0,
+    "wrappedText": "return a = b;\n"
+  },
+  {
+    "expectedOutput": "return a += b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 274,
+        "_expression": {
+          "$type": 272,
+          "_left": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_operator": 91,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (return_expression expression: (compound_assignment_expr left: (identifier) right: (identifier))))",
+    "expectedSourceOut": "return a += b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "return a += b;",
+    "wrappedOffset": 0,
+    "wrappedText": "return a += b;\n"
+  },
+  {
+    "expectedOutput": "yield a = b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 275,
+        "_expression": {
+          "$type": 271,
+          "_left": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (yield_expression expression: (assignment_expression left: (identifier) right: (identifier))))",
+    "expectedSourceOut": "yield a = b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "yield a = b;",
+    "wrappedOffset": 0,
+    "wrappedText": "yield a = b;\n"
+  },
+  {
+    "expectedOutput": "yield a += b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 275,
+        "_expression": {
+          "$type": 272,
+          "_left": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_operator": 91,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (yield_expression expression: (compound_assignment_expr left: (identifier) right: (identifier))))",
+    "expectedSourceOut": "yield a += b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "yield a += b;",
+    "wrappedOffset": 0,
+    "wrappedText": "yield a += b;\n"
+  },
+  {
+    "expectedOutput": "return;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 274
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (return_expression))",
+    "expectedSourceOut": "return;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "return;",
+    "wrappedOffset": 0,
+    "wrappedText": "return;\n"
+  },
+  {
+    "expectedOutput": "a = b = c",
+    "grammar": "rust",
+    "input": {
+      "$type": 271,
+      "_left": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_right": {
+        "$type": 271,
+        "_left": {
+          "$text": "b",
+          "$type": 1
+        },
+        "_right": {
+          "$text": "c",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_expression left: (identifier) right: (assignment_expression left: (identifier) right: (identifier)))",
+    "expectedSourceOut": "a = b = c",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "assignment_expression",
+    "sourceIn": "a = b = c",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a = b = c; }"
+  },
+  {
+    "expectedOutput": "b = c",
+    "grammar": "rust",
+    "input": {
+      "$type": 271,
+      "_left": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_right": {
+        "$text": "c",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_expression left: (identifier) right: (identifier))",
+    "expectedSourceOut": "b = c",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "assignment_expression",
+    "sourceIn": "b = c",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = b = c; }"
+  },
+  {
+    "expectedOutput": "b = c",
+    "grammar": "rust",
+    "input": {
+      "$type": 271,
+      "_left": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_right": {
+        "$text": "c",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_expression left: (identifier) right: (identifier))",
+    "expectedSourceOut": "b = c",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "assignment_expression",
+    "sourceIn": "b = c",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = b = c; }"
+  },
+  {
+    "expectedOutput": "a = b -= c",
+    "grammar": "rust",
+    "input": {
+      "$type": 271,
+      "_left": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_right": {
+        "$type": 272,
+        "_left": {
+          "$text": "b",
+          "$type": 1
+        },
+        "_operator": 92,
+        "_right": {
+          "$text": "c",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_expression left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier)))",
+    "expectedSourceOut": "a = b -= c",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "assignment_expression",
+    "sourceIn": "a = b -= c",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a = b -= c; }"
+  },
+  {
+    "expectedOutput": "a = b",
+    "grammar": "rust",
+    "input": {
+      "$type": 271,
+      "_left": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_expression left: (identifier) right: (identifier))",
+    "expectedSourceOut": "a = b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "assignment_expression",
+    "sourceIn": "a = b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a = b; }"
+  },
+  {
+    "expectedOutput": "a = b",
+    "grammar": "rust",
+    "input": {
+      "$type": 271,
+      "_left": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_expression left: (identifier) right: (identifier))",
+    "expectedSourceOut": "a = b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "assignment_expression",
+    "sourceIn": "a = b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a = b; }"
+  },
+  {
+    "expectedOutput": "a += b = c",
+    "grammar": "rust",
+    "input": {
+      "$type": 272,
+      "_left": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_operator": 91,
+      "_right": {
+        "$type": 271,
+        "_left": {
+          "$text": "b",
+          "$type": 1
+        },
+        "_right": {
+          "$text": "c",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "compound_assignment_expr",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(compound_assignment_expr left: (identifier) right: (assignment_expression left: (identifier) right: (identifier)))",
+    "expectedSourceOut": "a += b = c",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "compound_assignment_expr",
+    "sourceIn": "a += b = c",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a += b = c; }"
+  },
+  {
+    "expectedOutput": "b -= c",
+    "grammar": "rust",
+    "input": {
+      "$type": 272,
+      "_left": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_operator": 92,
+      "_right": {
+        "$text": "c",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "compound_assignment_expr",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(compound_assignment_expr left: (identifier) right: (identifier))",
+    "expectedSourceOut": "b -= c",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "compound_assignment_expr",
+    "sourceIn": "b -= c",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = b -= c; }"
+  },
+  {
+    "expectedOutput": "a += b -= c",
+    "grammar": "rust",
+    "input": {
+      "$type": 272,
+      "_left": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_operator": 91,
+      "_right": {
+        "$type": 272,
+        "_left": {
+          "$text": "b",
+          "$type": 1
+        },
+        "_operator": 92,
+        "_right": {
+          "$text": "c",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "compound_assignment_expr",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(compound_assignment_expr left: (identifier) right: (compound_assignment_expr left: (identifier) right: (identifier)))",
+    "expectedSourceOut": "a += b -= c",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "compound_assignment_expr",
+    "sourceIn": "a += b -= c",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a += b -= c; }"
+  },
+  {
+    "expectedOutput": "b -= c",
+    "grammar": "rust",
+    "input": {
+      "$type": 272,
+      "_left": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_operator": 92,
+      "_right": {
+        "$text": "c",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "compound_assignment_expr",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(compound_assignment_expr left: (identifier) right: (identifier))",
+    "expectedSourceOut": "b -= c",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "compound_assignment_expr",
+    "sourceIn": "b -= c",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = b -= c; }"
+  },
+  {
+    "expectedOutput": "a += b",
+    "grammar": "rust",
+    "input": {
+      "$type": 272,
+      "_left": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_operator": 91,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "compound_assignment_expr",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(compound_assignment_expr left: (identifier) right: (identifier))",
+    "expectedSourceOut": "a += b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "compound_assignment_expr",
+    "sourceIn": "a += b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a += b; }"
+  },
+  {
+    "expectedOutput": "a += b",
+    "grammar": "rust",
+    "input": {
+      "$type": 272,
+      "_left": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_operator": 91,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "compound_assignment_expr",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(compound_assignment_expr left: (identifier) right: (identifier))",
+    "expectedSourceOut": "a += b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "compound_assignment_expr",
+    "sourceIn": "a += b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a += b; }"
+  },
+  {
+    "expectedOutput": "return a = b",
+    "grammar": "rust",
+    "input": {
+      "$type": 274,
+      "_expression": {
+        "$type": 271,
+        "_left": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "return_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(return_expression expression: (assignment_expression left: (identifier) right: (identifier)))",
+    "expectedSourceOut": "return a = b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "return_expression",
+    "sourceIn": "return a = b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = return a = b; }"
+  },
+  {
+    "expectedOutput": "return a += b",
+    "grammar": "rust",
+    "input": {
+      "$type": 274,
+      "_expression": {
+        "$type": 272,
+        "_left": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_operator": 91,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "return_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(return_expression expression: (compound_assignment_expr left: (identifier) right: (identifier)))",
+    "expectedSourceOut": "return a += b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "return_expression",
+    "sourceIn": "return a += b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = return a += b; }"
+  },
+  {
+    "expectedOutput": "return",
+    "grammar": "rust",
+    "input": {
+      "$type": 274
+    },
+    "kind": "render",
+    "pattern": "return_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(return_expression)",
+    "expectedSourceOut": "return",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "return_expression",
+    "sourceIn": "return",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = return; }"
+  },
+  {
+    "expectedOutput": "return",
+    "grammar": "rust",
+    "input": {
+      "$type": 274
+    },
+    "kind": "render",
+    "pattern": "return_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(return_expression)",
+    "expectedSourceOut": "return",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "return_expression",
+    "sourceIn": "return",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = return; }"
+  },
+  {
+    "expectedOutput": "yield a = b",
+    "grammar": "rust",
+    "input": {
+      "$type": 275,
+      "_expression": {
+        "$type": 271,
+        "_left": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "yield_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(yield_expression expression: (assignment_expression left: (identifier) right: (identifier)))",
+    "expectedSourceOut": "yield a = b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "yield_expression",
+    "sourceIn": "yield a = b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = yield a = b; }"
+  },
+  {
+    "expectedOutput": "yield a += b",
+    "grammar": "rust",
+    "input": {
+      "$type": 275,
+      "_expression": {
+        "$type": 272,
+        "_left": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_operator": 91,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "yield_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(yield_expression expression: (compound_assignment_expr left: (identifier) right: (identifier)))",
+    "expectedSourceOut": "yield a += b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "yield_expression",
+    "sourceIn": "yield a += b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = yield a += b; }"
+  },
+  {
+    "expectedOutput": "yield",
+    "grammar": "rust",
+    "input": {
+      "$type": 275
+    },
+    "kind": "render",
+    "pattern": "yield_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(yield_expression)",
+    "expectedSourceOut": "yield",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "yield_expression",
+    "sourceIn": "yield",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = yield; }"
+  },
+  {
+    "expectedOutput": "match x {\n    1 => return,\n    _ => yield,\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 292,
+      "_body": {
+        "$type": 293,
+        "_match_block_arms": {
+          "$type": 436,
+          "_arms": [
+            {
+              "$type": 406,
+              "_attributes": [],
+              "_body": {
+                "$type": 274
+              },
+              "_match": {
+                "$type": 296,
+                "_pattern": {
+                  "$type": 143,
+                  "_content": "1"
+                }
+              }
+            },
+            {
+              "$type": 295,
+              "_attributes": [],
+              "_body": {
+                "$type": 275
+              },
+              "_match": {
+                "$type": 296,
+                "_pattern": 440
+              },
+              "_trailing_comma": 134
+            }
+          ]
+        }
+      },
+      "_subject": {
+        "$text": "x",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "match_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(match_expression subject: (identifier) body: (match_block (match_block_arms arms: (match_arm_expression match: (match_pattern pattern: (integer_literal_decimal)) body: (return_expression)) arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (yield_expression)))))",
+    "expectedSourceOut": "match x {\n    1 => return,\n    _ => yield,\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "match_expression",
+    "sourceIn": "match x { 1 => return, _ => yield, }",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = match x {\n    1 => return,\n    _ => yield,\n}; }"
+  },
+  {
+    "expectedOutput": "{\n    1 => return,\n    _ => yield,\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 293,
+      "_match_block_arms": {
+        "$type": 436,
+        "_arms": [
+          {
+            "$type": 406,
+            "_attributes": [],
+            "_body": {
+              "$type": 274
+            },
+            "_match": {
+              "$type": 296,
+              "_pattern": {
+                "$type": 143,
+                "_content": "1"
+              }
+            }
+          },
+          {
+            "$type": 295,
+            "_attributes": [],
+            "_body": {
+              "$type": 275
+            },
+            "_match": {
+              "$type": 296,
+              "_pattern": 440
+            },
+            "_trailing_comma": 134
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "match_block",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(match_block (match_block_arms arms: (match_arm_expression match: (match_pattern pattern: (integer_literal_decimal)) body: (return_expression)) arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (yield_expression))))",
+    "expectedSourceOut": "{\n    1 => return,\n    _ => yield,\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "match_block",
+    "sourceIn": "{ 1 => return, _ => yield, }",
+    "wrappedOffset": 26,
+    "wrappedText": "fn _f() { let _ = match x {\n    1 => return,\n    _ => yield,\n}; }"
+  },
+  {
+    "expectedOutput": "1 => return,\n_ => yield,",
+    "grammar": "rust",
+    "input": {
+      "$type": 436,
+      "_arms": [
+        {
+          "$type": 406,
+          "_attributes": [],
+          "_body": {
+            "$type": 274
+          },
+          "_match": {
+            "$type": 296,
+            "_pattern": {
+              "$type": 143,
+              "_content": "1"
+            }
+          }
+        },
+        {
+          "$type": 295,
+          "_attributes": [],
+          "_body": {
+            "$type": 275
+          },
+          "_match": {
+            "$type": 296,
+            "_pattern": 440
+          },
+          "_trailing_comma": 134
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "match_block_arms",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(match_block_arms arms: (match_arm_expression match: (match_pattern pattern: (integer_literal_decimal)) body: (return_expression)) arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (yield_expression)))",
+    "expectedSourceOut": "1 => return,\n_ => yield,",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "match_block_arms",
+    "sourceIn": "1 => return, _ => yield,",
+    "wrappedOffset": 28,
+    "wrappedText": "fn _f() { let _ = match x { 1 => return,\n_ => yield, }; }"
+  },
+  {
+    "expectedOutput": "1 => return,",
+    "grammar": "rust",
+    "input": {
+      "$type": 406,
+      "_attributes": [],
+      "_body": {
+        "$type": 274
+      },
+      "_match": {
+        "$type": 296,
+        "_pattern": {
+          "$type": 143,
+          "_content": "1"
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "match_arm_expression",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(match_arm_expression match: (match_pattern pattern: (integer_literal_decimal)) body: (return_expression))",
+    "expectedSourceOut": "1 => return,",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "match_arm_expression",
+    "sourceIn": "1 => return,",
+    "wrappedOffset": 28,
+    "wrappedText": "fn _f() { let _ = match x { 1 => return, _ => yield, }; }"
+  },
+  {
+    "expectedOutput": "1",
+    "grammar": "rust",
+    "input": {
+      "$type": 296,
+      "_pattern": {
+        "$type": 143,
+        "_content": "1"
+      }
+    },
+    "kind": "render",
+    "pattern": "match_pattern",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(match_pattern pattern: (integer_literal_decimal))",
+    "expectedSourceOut": "1",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "match_pattern",
+    "sourceIn": "1",
+    "wrappedOffset": 28,
+    "wrappedText": "fn _f() { let _ = match x { 1 => g }; }"
+  },
+  {
+    "expectedOutput": "_",
+    "grammar": "rust",
+    "input": {
+      "$type": 296,
+      "_pattern": 440
+    },
+    "kind": "render",
+    "pattern": "match_pattern",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(match_pattern pattern: (wildcard_pattern))",
+    "expectedSourceOut": "_",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "match_pattern",
+    "sourceIn": "_",
+    "wrappedOffset": 28,
+    "wrappedText": "fn _f() { let _ = match x { _ => g }; }"
+  },
+  {
+    "expectedOutput": "1",
+    "grammar": "rust",
+    "input": {
+      "$type": 143,
+      "_content": "1"
+    },
+    "kind": "render",
+    "pattern": "integer_literal_decimal",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(integer_literal_decimal)",
+    "expectedSourceOut": "1",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "integer_literal_decimal",
+    "sourceIn": "1",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 1; }"
+  },
+  {
+    "expectedOutput": "_ => yield,",
+    "grammar": "rust",
+    "input": {
+      "$type": 295,
+      "_attributes": [],
+      "_body": {
+        "$type": 275
+      },
+      "_match": {
+        "$type": 296,
+        "_pattern": 440
+      },
+      "_trailing_comma": 134
+    },
+    "kind": "render",
+    "pattern": "last_match_arm",
+    "source": "\nfn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\nfn f() { return a = b; }\nfn g() { return a += b; }\nfn f() { yield a = b; yield a += b; }\nfn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (yield_expression))",
+    "expectedSourceOut": "_ => yield,",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "last_match_arm",
+    "sourceIn": "_ => yield,",
+    "wrappedOffset": 28,
+    "wrappedText": "fn _f() { let _ = match x { _ => yield, }; }"
   }
 ]

@@ -1146,3 +1146,110 @@ impl raw for union {} impl<T> default<T> for raw<T> {} type A = Box<dyn raw>; ty
     (qualified_identifier
       (identifier)
       (identifier))))
+
+================================================================================
+Assignments group to the right
+================================================================================
+
+fn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }
+fn f() { return a = b; }
+fn g() { return a += b; }
+fn f() { yield a = b; yield a += b; }
+fn f() { return; }
+fn g() { match x { 1 => return, _ => yield, } }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (expression_statement_terminated
+          (assignment_expression
+            (identifier)
+            (assignment_expression
+              (identifier)
+              (identifier)))))
+      (expression_statement
+        (expression_statement_terminated
+          (compound_assignment_expr
+            (identifier)
+            (assignment_expression
+              (identifier)
+              (identifier)))))
+      (expression_statement
+        (expression_statement_terminated
+          (assignment_expression
+            (identifier)
+            (compound_assignment_expr
+              (identifier)
+              (identifier)))))
+      (expression_statement
+        (expression_statement_terminated
+          (compound_assignment_expr
+            (identifier)
+            (compound_assignment_expr
+              (identifier)
+              (identifier)))))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (expression_statement_terminated
+          (return_expression
+            (assignment_expression
+              (identifier)
+              (identifier)))))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (expression_statement_terminated
+          (return_expression
+            (compound_assignment_expr
+              (identifier)
+              (identifier)))))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (expression_statement_terminated
+          (yield_expression
+            (assignment_expression
+              (identifier)
+              (identifier)))))
+      (expression_statement
+        (expression_statement_terminated
+          (yield_expression
+            (compound_assignment_expr
+              (identifier)
+              (identifier)))))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (expression_statement_terminated
+          (return_expression)))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (match_expression
+          (identifier)
+          (match_block
+            (match_block_arms
+              (match_arm_expression
+                (match_pattern
+                  (integer_literal_decimal))
+                (return_expression))
+              (last_match_arm
+                (match_pattern
+                  (wildcard_pattern))
+                (yield_expression)))))))))

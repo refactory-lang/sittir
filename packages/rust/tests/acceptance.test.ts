@@ -230,3 +230,21 @@ describe('weak keywords as names', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 });
+
+describe('assignments', () => {
+	it.each([
+		['one in another', 'fn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }\n'],
+		['one given back', 'fn f() { return a = b; }\nfn g() { return a += b; }\n'],
+		['one yielded', 'fn f() { yield a = b; yield a += b; }\n'],
+		['nothing given back', 'fn f() { return; }\nfn g() { match x { 1 => return, _ => yield, } }\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([
+		['without a value', 'fn f() { a = ; }\n'],
+		['given back without a value', 'fn f() { return a = ; }\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

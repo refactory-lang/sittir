@@ -54,13 +54,13 @@ const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
 		['a as T < b', 'type_cast_expression · binary_expression', 3, TYPE],
 		['a as T <<= b', 'type_cast_expression · compound_assignment_expr', 1, TYPE],
 		['a as T ( )', 'type_cast_expression · call_expression', 1, TYPE],
-		['a as T :: T', 'type_cast_expression · scoped_identifier', 2, TYPE],
+		['a as T :: T', 'type_cast_expression · scoped_identifier', 6, TYPE],
 		['a as T ! ( )', 'type_cast_expression · macro_invocation', 1, TYPE],
-		['a :: < > :: T', 'generic_function · scoped_identifier', 3, 'the type arguments belong to the path that goes on'],
+		['a :: < > :: T', 'generic_function · scoped_identifier', 7, 'the type arguments belong to the path that goes on'],
 		['a .. && b', 'range_expression_lower_bounded · binary_expression', 5, RANGE_END],
 		['a .. <<= b', 'range_expression_lower_bounded · compound_assignment_expr', 1, 'no program can assign to a range, and rustc refuses the text too'],
 		['a .. ( )', 'range_expression_lower_bounded · call_expression', 1, RANGE_END],
-		['a .. :: T', 'range_expression_lower_bounded · scoped_identifier', 3, RANGE_END],
+		['a .. :: T', 'range_expression_lower_bounded · scoped_identifier', 7, RANGE_END],
 		['a .. ! ( )', 'range_expression_lower_bounded · macro_invocation', 1, RANGE_END],
 		['a .. [ T ]', 'range_expression_lower_bounded · index_expression', 1, RANGE_END],
 		['a .. ... b', 'range_expression_lower_bounded · range_expression_bounded', 1, RANGE_END],
@@ -123,19 +123,14 @@ const RUNS: Readonly<Record<string, readonly Listed[]>> = {
 };
 
 const TAKES_ALL = 'its operand takes everything after it, which is what associating to the right gives an unordered pair';
-const RUSTC_TO_THE_RIGHT = 'rustc groups it to the right; upstream orders none of these and associates them to the left';
 
 const UNORDERED: Readonly<Record<string, readonly (readonly [operators: string, reason: string])[]>> = {
 	rust: [
 		['break_expression', TAKES_ALL],
-		['assignment_expression · assignment_expression', RUSTC_TO_THE_RIGHT],
-		['assignment_expression · compound_assignment_expr', RUSTC_TO_THE_RIGHT],
-		['compound_assignment_expr · assignment_expression', RUSTC_TO_THE_RIGHT],
-		['compound_assignment_expr · compound_assignment_expr', RUSTC_TO_THE_RIGHT],
-		['return_expression · assignment_expression', RUSTC_TO_THE_RIGHT],
-		['return_expression · compound_assignment_expr', RUSTC_TO_THE_RIGHT],
-		['yield_expression · assignment_expression', RUSTC_TO_THE_RIGHT],
-		['yield_expression · compound_assignment_expr', RUSTC_TO_THE_RIGHT]
+		['assignment_expression', TAKES_ALL],
+		['compound_assignment_expr', TAKES_ALL],
+		['return_expression', TAKES_ALL],
+		['yield_expression', TAKES_ALL]
 	],
 	typescript: [
 		['assignment_expression', TAKES_ALL],
@@ -150,7 +145,6 @@ type Node = readonly [kind: string, text: string];
 
 const CHAIN = 'upstream ends the conditional access after the first member. The meaning is the same, and `(a?.b).c` has its own parentheses node, so the tree still tells the two apart';
 const NEVER_VALID = "no valid program has it with the compiler's grouping";
-const RUST_PATCH = "a misread that stays until the grammar patches rust's assignments";
 
 const READ_APART: Readonly<Record<string, readonly (readonly [text: string, ours: Node, compiler: string, reason: string])[]>> = {
 	csharp: [
@@ -166,10 +160,6 @@ const READ_APART: Readonly<Record<string, readonly (readonly [text: string, ours
 		['a is b..c', ['range_expression', 'b..c'], '(a is b.)(.c)', NEVER_VALID]
 	],
 	java: [['a > b = c', ['assignment_expression', 'b = c'], '(a > b) = c', NEVER_VALID]],
-	rust: [
-		['a = b = c', ['assignment_expression', 'a = b'], 'a = (b = c)', RUST_PATCH],
-		['return a = b', ['return_expression', 'return a'], 'return (a = b)', RUST_PATCH]
-	],
 	typescript: [
 		['a ?? b || c', ['binary_expression_default', 'b || c'], '(a ?? b) || c', NEVER_VALID],
 		['a<b>\nc', ['binary_expression_default', 'a<b'], 'a<b>; c', 'TypeScript ends the statement at the line break']

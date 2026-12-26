@@ -477,6 +477,26 @@ const FUNCTION_TYPE_RECEIVER_WITNESSES = [
 	{ text: 'type F = Box<dyn Fn(&self)>;\n', form: [{ symbol: '_type_identifier' }, { symbol: 'parameters' }], kind: 'function_type', production: FUNCTION_TYPE_PARAMETERS_PRODUCTION }
 ] as const;
 
+const ASSIGNMENT_MISREAD = [
+	{ text: 'fn f() { a = b = c; }\n', form: [{ symbol: 'identifier' }, '=', { symbol: 'identifier' }], kind: 'assignment_expression', nodeText: 'b = c' },
+	{ text: 'fn f() { a += b = c; }\n', form: [{ symbol: 'identifier' }, '=', { symbol: 'identifier' }], kind: 'assignment_expression', nodeText: 'b = c' }
+] as const;
+
+const COMPOUND_ASSIGNMENT_MISREAD = [
+	{ text: 'fn f() { a += b -= c; }\n', form: [{ symbol: 'identifier' }, '-=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'b -= c' },
+	{ text: 'fn f() { a = b -= c; }\n', form: [{ symbol: 'identifier' }, '-=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'b -= c' }
+] as const;
+
+const RETURN_OPERAND_MISREAD = [
+	{ text: 'fn f() { return a = b; }\n', form: [{ symbol: 'identifier' }, '=', { symbol: 'identifier' }], kind: 'assignment_expression', nodeText: 'a = b' },
+	{ text: 'fn f() { return a += b; }\n', form: [{ symbol: 'identifier' }, '+=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'a += b' }
+] as const;
+
+const YIELD_OPERAND_MISREAD = [
+	{ text: 'fn f() { yield a = b; }\n', form: [{ symbol: 'identifier' }, '=', { symbol: 'identifier' }], kind: 'assignment_expression', nodeText: 'a = b' },
+	{ text: 'fn f() { yield a += b; }\n', form: [{ symbol: 'identifier' }, '+=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'a += b' }
+] as const;
+
 const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe', 'safe')));
 
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
@@ -1391,6 +1411,12 @@ export default grammar(enrich(base), wire({
 		),
 		label_block_expression: vocabulary({ serves: 'block' }, ($) => seq($._while_expression_optional1, field('body', $.block))),
 
+		// An assignment groups to the right, and what `return` and `yield` give
+		// back takes one whole.
+		assignment_expression: reauthored('misreads-valid-syntax', ASSIGNMENT_MISREAD, ($, original) => prec.right(original.content)),
+		compound_assignment_expr: reauthored('misreads-valid-syntax', COMPOUND_ASSIGNMENT_MISREAD, ($, original) => prec.right(original.content)),
+		return_expression: reauthored('misreads-valid-syntax', RETURN_OPERAND_MISREAD, ($) => choice(prec.right(seq('return', field('expression', $._expression))), prec(-1, 'return'))),
+		yield_expression: reauthored('misreads-valid-syntax', YIELD_OPERAND_MISREAD, ($) => choice(prec.right(seq('yield', field('expression', $._expression))), prec(-1, 'yield'))),
 		break_expression: reauthored('misreads-valid-syntax', BREAK_OPERAND_MISREAD, ($) => prec.right(seq('break', optional(field('label', $.label)), optional($._expression)))),
 
 		// What follows the dots is the range's end wherever it can begin an

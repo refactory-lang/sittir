@@ -442,7 +442,6 @@
 			"expression.assignment.compound.multiply",
 			"expression.assignment.compound.shift_left",
 			"expression.assignment.compound.shift_right",
-			"expression.assignment.compound.subtract",
 			"expression.binary.bitwise.and",
 			"expression.binary.bitwise.or",
 			"expression.binary.bitwise.xor",
