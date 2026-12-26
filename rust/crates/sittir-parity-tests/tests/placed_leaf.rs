@@ -4,12 +4,12 @@
 //! after the placement stays the read's.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::{header_of, text_span, write_record, write_slot, Address, ArenaChunks, ArenaError, ArenaRead, Cell, HydrateNode, RecordCells, RecordGrammar, RecordSink, WriteCell};
+use sittir_core::arena::{header_of, write_record, write_slot, Address, ArenaChunks, ArenaError, ArenaRead, Cell, HydrateNode, RecordCells, RecordGrammar, RecordSink, WriteCell};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::options::ResolvedOptions;
 use sittir_core::slot::{NodeCoordinate, SlotValue};
 use sittir_core::trivia_store::{Place, Site};
-use sittir_core::types::{ItemIndex, KindId, NodeId, NodeIndex, Span, TreeId};
+use sittir_core::types::{ItemIndex, KindId, NodeId, NodeIndex, TreeId};
 use sittir_parity_tests::read_fixtures;
 
 /// Each cell of the record at `holder`, by word and item.
@@ -24,11 +24,6 @@ fn cells_of<N: RecordCells>(arena: &dyn ArenaRead, holder: Address) -> Vec<(u32,
         }
     }
     cells
-}
-
-/// The byte span a read's leaf's `TextRef` at `text` names in its source.
-fn leaf_span(arena: &dyn ArenaRead, text: Address) -> Span {
-    text_span(arena.text_ref_at(text).expect("a TextRef")).expect("a read's slice")
 }
 
 /// Every parsed leaf of `name`'s fixtures placed at word 2 of a built
@@ -49,7 +44,7 @@ fn placed_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
                 .flat_map(|holder| cells_of::<N>(&*built, holder).into_iter().map(move |(word, item, cell)| (holder, word, item, cell)))
                 .filter_map(|(holder, word, item, cell)| match cell {
                     Cell::Leaf { kind, text, .. } => {
-                        let span = leaf_span(&*built, text);
+                        let span = sittir_core::arena::leaf_span(&*built, holder, text).expect("a read's leaf");
                         let name = NodeId::leaf(holder.0, word, item);
                         Some((NodeCoordinate { kind: Some(kind), ..NodeCoordinate::new(TreeId(0), NodeIndex(0), NodeIndex(0), span) }.named(Some(name)), text, kind))
                     }

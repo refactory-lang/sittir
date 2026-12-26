@@ -1,6 +1,6 @@
 {
 	"constants": {
-		"RECORD_CODEC_VERSION": 3,
+		"RECORD_CODEC_VERSION": 4,
 		"ARENA_CHUNK_SHIFT": 14,
 		"TEXT_REF_LENGTH_BITS": 16,
 		"TEXT_REF_WHOLE": 65535,
@@ -132,9 +132,9 @@
 		{ "name": "the edges its holder changed", "changed": { "leading": true, "trailing": true }, "words": [48] },
 		{ "name": "a subtree that closes more levels than it opens", "depth": -2, "words": [8192, 4294967294] },
 		{ "name": "the last site a node is named by", "atSite": { "word": 31, "item": 262143 }, "words": [268435456, 8388607] },
-		{ "name": "a read's own side record before the read's end", "source": 32780, "spansAndStarts": 0, "words": [33558528, 32780, 0] },
-		{ "name": "a read's own side record after the read's end", "source": 32780, "spansAndStarts": 81920, "words": [33558528, 32780, 81920] },
-		{ "name": "a read's spans and starts", "spans": [[16384, 16500], [81920, 98304]], "starts": [0, 4, 11], "words": [98304, 2, 2147500032, 2147500148, 2147565568, 2147581952, 3, 0, 4, 11] },
+		{ "name": "a read's own side record before the read's end", "source": 32780, "spansAndPositions": 0, "words": [33558528, 32780, 0] },
+		{ "name": "a read's own side record after the read's end", "source": 32780, "spansAndPositions": 81920, "words": [33558528, 32780, 81920] },
+		{ "name": "a read's spans and positions", "spans": [[16384, 16500], [81920, 98304]], "positions": [[16390, 0, 4], [49152, 1, 4]], "words": [98304, 2, 16390, 0, 4, 49152, 1, 4, 2, 2147500032, 2147500148, 2147565568, 2147581952] },
 		{
 			"name": "every field of a record with its rows, beside those of a read's own side records",
 			"leading": 196612,
@@ -155,9 +155,9 @@
 			"depth": -2,
 			"atSite": { "word": 4, "item": 0 },
 			"spans": [[16384, 16500], [81920, 98304]],
-			"starts": [0, 4, 11],
-			"spansAndStarts": 81920,
-			"words": [913945583, 196612, 0, 196628, 2, 1048576, 196644, 1048583, 196660, 5, 32780, 3, 0, 2147483679, 1, 2, 3, 0, 65536, 32820, 2, 12, 8, 1, 2, 1, 0, 9, 0, 4, 4294967294, 4, 2, 2147500032, 2147500148, 2147565568, 2147581952, 3, 0, 4, 11, 81920]
+			"positions": [[16390, 0, 4], [49152, 1, 4]],
+			"spansAndPositions": 81920,
+			"words": [913945583, 196612, 0, 196628, 2, 1048576, 196644, 1048583, 196660, 5, 32780, 3, 0, 2147483679, 1, 2, 3, 0, 65536, 32820, 2, 12, 8, 1, 2, 1, 0, 9, 0, 4, 4294967294, 4, 2, 16390, 0, 4, 49152, 1, 4, 2, 2147500032, 2147500148, 2147565568, 2147581952, 81920]
 		}
 	],
 	"refused": [

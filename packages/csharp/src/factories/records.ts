@@ -5579,11 +5579,12 @@ function leafStringLiteralContent(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
+	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -5616,11 +5617,12 @@ function leafStringLiteralEncoding(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
+	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
 

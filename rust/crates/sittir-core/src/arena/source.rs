@@ -57,7 +57,7 @@ impl ArenaChunks {
     /// `ArenaError::Full` for a text past what a chunk holds, and what the
     /// arena refuses a new chunk for.
     pub fn intern(&mut self, text: &str) -> Result<Address, ArenaError> {
-        let at = self.pool_entry(text)?;
+        let at = self.pool_entry(text.as_bytes())?;
         self.hold_text(at)?;
         Ok(at)
     }
@@ -69,15 +69,15 @@ impl ArenaChunks {
     ///
     /// What `intern` refuses, and what writing the `TextRef` refuses.
     pub fn built_text_ref(&mut self, kind: KindId, text: &str) -> Result<Address, ArenaError> {
-        let entry = self.pool_entry(text)?;
+        let entry = self.pool_entry(text.as_bytes())?;
         self.write_text_ref(&TextRef::Whole { kind, entry })
     }
 
     /// The live pool entry of `text`, written and placed when the pool holds
     /// none, with no hold taken.
-    fn pool_entry(&mut self, text: &str) -> Result<Address, ArenaError> {
-        let hash = self.pool_hasher.hash_one(text.as_bytes());
-        if let Some(&at) = self.pool.find(hash, |&at| self.entry_text(at).is_ok_and(|entry| entry == text.as_bytes())) {
+    pub(super) fn pool_entry(&mut self, text: &[u8]) -> Result<Address, ArenaError> {
+        let hash = self.pool_hasher.hash_one(text);
+        if let Some(&at) = self.pool.find(hash, |&at| self.entry_text(at).is_ok_and(|entry| entry == text)) {
             return Ok(at);
         }
         let len = u32::try_from(text.len()).map_err(|_| ArenaError::Full)?;
@@ -100,7 +100,7 @@ impl ArenaChunks {
         // the chunk is live, and a native call runs no JavaScript.
         let out = unsafe { &mut mem.slice_mut()[byte as usize..(byte + size) as usize] };
         *out.first_chunk_mut().ok_or(ArenaError::Full)? = len.to_le_bytes();
-        out[HEAD_BYTES as usize..(HEAD_BYTES + len) as usize].copy_from_slice(text.as_bytes());
+        out[HEAD_BYTES as usize..(HEAD_BYTES + len) as usize].copy_from_slice(text);
         self.place_entry(at)?;
         let mut pool = std::mem::take(&mut self.pool);
         pool.insert_unique(hash, at, |&at| self.pool_hash(at));

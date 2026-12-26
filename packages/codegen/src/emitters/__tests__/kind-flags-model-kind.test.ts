@@ -31,14 +31,14 @@ describe('a kind entry named apart from its model kind takes its model kind’s 
 	);
 });
 
-describe('the line breaks that end a text are layout for a layout trivia kind, a token that is line breaks or holds none, one that ends in its line’s break and a kind whose text ends only at one; a carriage return that ends a text belongs to the break after it where the pattern stops at the line feed alone', () => {
+describe('the line breaks that end a text are layout for a layout trivia kind, a token that is line breaks or holds none, one that ends in its line’s break, a kind whose text ends only at one and a part of a directive whose text takes in the first half of one; a carriage return that ends a text belongs to the break after it where the pattern stops at the line feed alone', () => {
 	const RUST_COMMENTS = ['line_comment', 'line_comment_regular', 'line_comment_extra_slashes', 'line_comment_doc_outer', 'line_comment_doc_inner', '_line_doc_content'];
 	const AUTOMATIC_SEMICOLONS = ['_automatic_semicolon', '_function_signature_automatic_semicolon', '_type_member_automatic_semicolon'];
 
 	it.each([
 		['python', '    ', ['line_continuation_newline', 'line_continuation_nul', 'comment', ...LAYOUT_MEMBERS], ['comment']],
 		['go', '\t', ['source_file_text', 'import_spec_list_arm', 'comment_arm1', ...LAYOUT_MEMBERS], ['comment_arm1', '_interpreted_string_literal_content']],
-		['csharp', '    ', ['preproc_if_text2', 'shebang_directive', 'comment_arm1', ...LAYOUT_MEMBERS], ['shebang_directive', 'comment_arm1', 'preproc_arg', 'string_literal_content']],
+		['csharp', '    ', ['preproc_if_text2', 'shebang_directive', 'comment_arm1', 'preproc_arg', ...LAYOUT_MEMBERS], ['shebang_directive', 'comment_arm1', 'preproc_arg', 'string_literal_content']],
 		['java', '    ', ['_line_terminator', 'line_comment', ...LAYOUT_MEMBERS], ['line_comment']],
 		['rust', '    ', ['shebang', ...RUST_COMMENTS, ...LAYOUT_MEMBERS], RUST_COMMENTS],
 		['scm', '  ', ['comment', ...LAYOUT_MEMBERS], ['comment', 'string_content_text']],

@@ -707,6 +707,8 @@ export declare const SIDE_FIELD_NODE: number
 
 export declare const SIDE_FIELD_PARENT: number
 
+export declare const SIDE_FIELD_POSITIONS: number
+
 export declare const SIDE_FIELD_READ: number
 
 /**
@@ -727,6 +729,15 @@ export declare const SIDE_FIELD_SLOTS: number
 export declare const SIDE_FIELD_SOURCE: number
 
 export declare const SIDE_FIELD_SPAN: number
+
+/**
+ * r" The field of a read's own side record that names the side
+ * r" record of its spans and positions, that one's positions, its
+ * r" first field, and the words of a position: the address of a
+ * r" value with a text of its own and its bytes in the source
+ * r" (`arena::SideRecord::positions`).
+ */
+export declare const SIDE_FIELD_SPANS_AND_POSITIONS: number
 
 export declare const SIDE_FIELD_TRAILING: number
 
@@ -762,6 +773,8 @@ export declare const SIDE_TRAILING: number
 export declare const SIDE_WORDS_AT_SITE: number
 
 export declare const SIDE_WORDS_EDGES: number
+
+export declare const SIDE_WORDS_POSITION: number
 
 export declare const SIDE_WORDS_READ: number
 

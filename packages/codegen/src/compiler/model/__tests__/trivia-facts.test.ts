@@ -101,6 +101,12 @@ describe('trivia model facts', () => {
 		expect(await Promise.all(['rust', 'python', 'typescript', 'scm'].map(named))).toEqual([[], [], [], []]);
 	});
 
+	it('counts a kind as part of a comment only where nothing else refers to it, a supertype included: not the string literal a C# directive shares with every expression', async () => {
+		const { nodes } = await nodeMapOf('csharp');
+		const kinds = ['preproc_arg', 'preproc_line_arm1', 'string_literal', 'string_literal_content'];
+		expect(kinds.map((kind) => nodes.get(kind)?.triviaInterior)).toEqual([true, true, false, false]);
+	});
+
 	it('keeps the extras as the rule list the grammar declares', async () => {
 		expect((await nodeMapOf('rust')).extras).toEqual([
 			{ type: 'PATTERN', value: '\\s' },

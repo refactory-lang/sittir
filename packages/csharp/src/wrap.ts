@@ -8197,6 +8197,7 @@ function viewStringLiteral(data: RecordPosition, tree: TreeHandle): T.StringLite
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
@@ -8205,7 +8206,7 @@ function viewStringLiteral(data: RecordPosition, tree: TreeHandle): T.StringLite
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { elements: O.$with$elements, stringLiteralEncoding: O.$with$stringLiteralEncoding, [RECEIVER]: node };
-	(node as { [SELF]?: object })[SELF] = node;
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.StringLiteral.Parsed;
 }
 

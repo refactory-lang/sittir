@@ -539,7 +539,7 @@ function recordEntries({ items, prefixes, routes }: DescendantBatch, { arena, li
 		const route = routes[index]!;
 		const named = item as Parameters<Arena['named']>[0];
 		const address = { $node: named.$node, $site: named.$site };
-		const kind = '$textRef' in named ? arena.textRefSlice(named.$textRef).kind : named.$type;
+		const kind = '$textRef' in named ? arena.textRefFields(named.$textRef).kind : named.$type;
 		if (named.$site !== undefined) {
 			const link = linkOf(route);
 			return { kind, address, node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(named, link), tree, hooks.wrap)) };

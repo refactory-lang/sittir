@@ -358,7 +358,7 @@ describe('record construction', () => {
 		const own = arena.leafTextRef(record, 2, 0, holder, site, name.$type);
 		const other = arena.leafTextRef(record, 2, 1, holder, site, TSKindId.Metavariable);
 		expect(other).not.toBe(own);
-		expect(arena.textRefSlice(other)).toEqual({ ...arena.textRefSlice(own), kind: TSKindId.Metavariable });
+		expect(arena.textRefFields(other)).toEqual({ ...arena.textRefFields(own), kind: TSKindId.Metavariable });
 		expect(arena.textOf(other)).toBe('f');
 	});
 

@@ -151,12 +151,12 @@ fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn A
                     Some(row) => Some(runs.row_index(at, row.0)?),
                     None => runs.index_at(super::NodeSite::Leaf(crate::trivia_store::Site { holder: at, word: shape.word, item: crate::types::ItemIndex(item) })),
                 };
-                match (index, super::text_span(arena.text_ref_at(text)?)) {
-                    (Some(index), Some(span)) => {
+                match index {
+                    Some(index) => {
                         let kid = runs.kid(index);
-                        kid.span() == span && kid.display == kind && (index == own || runs.parent(index).is_some())
+                        kid.span() == super::side::leaf_span(arena, at, text)? && kid.display == kind && (index == own || runs.parent(index).is_some())
                     }
-                    _ => false,
+                    None => false,
                 }
             }
             Cell::Unit { kind } if kind != KindId::BLANK => match rows.site_index(site)? {

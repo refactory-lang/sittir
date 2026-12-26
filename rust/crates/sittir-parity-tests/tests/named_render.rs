@@ -4,8 +4,7 @@
 //! in the facet the holder it has no site in chose for it.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::side::SideRecord;
-use sittir_core::arena::{text_span, Address, ArenaChunks, ArenaRead, Cell, CellWord, RecordCells, RecordShape};
+use sittir_core::arena::{Address, ArenaChunks, ArenaRead, Cell, CellWord, RecordCells, RecordShape};
 use sittir_core::engine::{Engine, EngineGrammar, ReadSources, SourceRecords};
 use sittir_core::prepare::RenderContext;
 use sittir_core::slot::{ChangedEdges, NodeCoordinate};
@@ -45,7 +44,7 @@ fn named(kind: KindId, span: Span, name: NodeId) -> NodeCoordinate {
 }
 
 fn record_span(built: &ArenaChunks, at: Address) -> Span {
-    SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record").at.and_then(text_span).expect("a parsed record's span")
+    sittir_core::arena::record_span(built, at).expect("a parsed record's span")
 }
 
 /// The first parsed leaf of `kind` a record under the record at `root`

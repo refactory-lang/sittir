@@ -5198,7 +5198,6 @@ export function leafText(kind: number, text: string): string | undefined {
 
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
-		case 482 /* StringLiteral */:
 		case 505 /* PreprocRegion */:
 		case 506 /* PreprocEndregion */:
 		case 507 /* PreprocLine */:
@@ -5214,8 +5213,6 @@ export function triviaInterior(kind: number): boolean {
 		case 527 /* PreprocLineArm2 */:
 		case 528 /* PreprocPragmaArm1 */:
 		case 529 /* PreprocPragmaArm2 */:
-		case 168 /* StringLiteralContent */:
-		case 169 /* StringLiteralEncoding */:
 		case 179 /* PreprocArg */:
 			return true;
 	}

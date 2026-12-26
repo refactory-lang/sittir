@@ -10,7 +10,7 @@
 use std::collections::HashMap;
 
 use super::site::CellSite;
-use super::side::{NodeFacts, RunEntries, RunEntry, SideFacts};
+use super::side::{leaf_span, record_span, NodeFacts, RunEntries, RunEntry, SideFacts};
 use super::{Address, ArenaError, ArenaRead, BodySlot, Cell, CellShape, CellWord, EdgePart, ListCell, RecordShape, RowFields, SideRecord};
 use crate::nodes::{Kid, Kids, Nodes};
 use crate::options::Side;
@@ -361,7 +361,7 @@ impl<'a> Held<'a> {
     fn listed(self, arena: &dyn ArenaRead) -> Result<Option<Listed>, ArenaError> {
         Ok(Some(match self {
             Held::Cell { node: SlotNode { site: NodeSite::Record(at), .. }, cell, item, .. } => Listed::Record { at, cell: Some((cell, item)) },
-            Held::Cell { node: SlotNode { site: NodeSite::Leaf(site), kind, field, .. }, text: Some(text), .. } => Listed::Leaf { site, kind, span: Walk::leaf_span(arena, text)?, field },
+            Held::Cell { node: SlotNode { site: NodeSite::Leaf(site), kind, field, .. }, text: Some(text), .. } => Listed::Leaf { site, kind, span: leaf_span(arena, site.holder, text)?, field },
             Held::Cell { node: SlotNode { site, kind, field, named }, .. } => Listed::Unit { site, kind, alias: None, field, listed: named },
             Held::Keyword { node: SlotNode { site, kind, field, .. }, token } => Listed::Unit { site, kind: token, alias: (token != kind).then_some(kind), field, listed: false },
             Held::Text(_) => return Ok(None),
@@ -601,14 +601,13 @@ impl<'t> RunNodes<'t> {
     }
 
     /// The entry of the source the record at `at` was read from: the one
-    /// its span names.
+    /// its read names (`read_of`).
     ///
     /// # Errors
     ///
-    /// What reading the record refuses, and `ArenaError::Malformed` for a
-    /// record that holds no span.
+    /// What reading the record and the read's own side record refuses.
     pub fn source_of(arena: &dyn ArenaRead, at: Address) -> Result<Address, ArenaError> {
-        Ok(SideFacts::span_at(arena, super::side_of(arena, at)?)?.ok_or(malformed("parsed record span", at))?.entry())
+        super::read_source(arena, Self::read_of(arena, at)?)
     }
 
     /// The read's own side record the parsed record at `at` names: the
@@ -803,13 +802,8 @@ impl<'a> Walk<'a> {
         let Some(Cell::Leaf { kind, text, .. }) = super::site::cell_at(self.arena, holder, shape_of, CellSite { word: site.word, item: site.item.0 })? else {
             return Err(malformed("a leaf's site", holder));
         };
-        let span = Self::leaf_span(self.arena, text)?;
+        let span = leaf_span(self.arena, holder, text)?;
         Ok(self.meet(NodeSite::Leaf(site), Self::leaf_facts(kind, cell.field), span, CHILDLESS, Parent::Unknown))
-    }
-
-    /// The byte span the leaf `TextRef` at `text` names.
-    fn leaf_span(arena: &dyn ArenaRead, text: Address) -> Result<Span, ArenaError> {
-        super::text_span(arena.text_ref_at(text)?).ok_or(malformed("a leaf's span", text))
     }
 
     /// The facts of a leaf a cell names that no row describes: its
@@ -953,7 +947,8 @@ impl<'a> Walk<'a> {
     /// from its holder (`Met::step`).
     fn record(&mut self, at: Address, parent: Parent, mut cell: Option<(CellShape, u32)>) -> Result<NodeIndex, ArenaError> {
         let side = self.side(at)?;
-        let (stored, span) = (side.node, side.at.and_then(super::text_span).ok_or(malformed("parsed record span", at))?);
+        let (stored, held) = (side.node, side.at.and_then(super::text_span));
+        let span = held.map_or_else(|| record_span(self.arena, at), Ok)?;
         let (facts, listed) = if let Some(facts) = stored {
             (facts, false)
         } else {
@@ -985,16 +980,10 @@ impl<'a> Walk<'a> {
         cell_naming(self.arena, self.shape, holder_of(site), at)
     }
 
-    /// The span of the record at `at`, read from its side record alone: the
-    /// table keeps no facts of it.
-    fn record_span(arena: &dyn ArenaRead, at: Address) -> Result<Span, ArenaError> {
-        SideFacts::span_at(arena, super::side_of(arena, at)?)?.and_then(super::text_span).ok_or(malformed("parsed record span", at))
-    }
-
     /// Where the run entry `entry` ends: a row's span's end, a record's.
     fn entry_end(arena: &dyn ArenaRead, entry: RunEntry) -> Result<u32, ArenaError> {
         match entry {
-            RunEntry::Record { at } => Ok(Self::record_span(arena, at)?.end),
+            RunEntry::Record { at } => Ok(record_span(arena, at)?.end),
             RunEntry::Row { span, .. } => Ok(span.end),
         }
     }
@@ -1065,10 +1054,10 @@ impl<'a> Walk<'a> {
         from_edge(arena, at, shape, side, |site, held| {
             let (listed, span) = match held {
                 Some((cell, Cell::Leaf { kind, text, .. })) if own != Some(site) => {
-                    let span = Self::leaf_span(arena, text)?;
+                    let span = leaf_span(arena, at, text)?;
                     (Listed::leaf(at, cell, site.item, kind, span), span)
                 }
-                Some((cell, Cell::Child { at: child, .. })) => (Listed::Record { at: child, cell: Some((cell, site.item)) }, Self::record_span(arena, child)?),
+                Some((cell, Cell::Child { at: child, .. })) => (Listed::Record { at: child, cell: Some((cell, site.item)) }, record_span(arena, child)?),
                 _ => return Ok(None),
             };
             Ok((!spelled || span.start < span.end).then_some((site, listed, span)))
@@ -1162,12 +1151,12 @@ impl<'a> Walk<'a> {
             if let Some(row) = rows.side_row(far).filter(|row| row.0 != 0) {
                 return Self::entry_of_row(arena, Some(row), holder, side);
             }
-            let own = Self::record_span(arena, at)?;
+            let own = record_span(arena, at)?;
             let Some(shape) = shape_of(arena.header_kind(at)?) else { return Ok(None) };
             let passed = from_edge(arena, at, shape, side, |site, held| {
                 Ok(match held {
                     Some((_, Cell::Child { at: child, .. })) => {
-                        let span = Self::record_span(arena, child)?;
+                        let span = record_span(arena, child)?;
                         (span.start < span.end).then_some((site, span.at_edge(own, side).then_some(child)))
                     }
                     Some((_, Cell::Leaf { .. } | Cell::Unit { .. })) | None => Some((site, None)),
@@ -1189,7 +1178,7 @@ impl<'a> Walk<'a> {
         let mut entries = ListCell::of_word(row, arena)?.cells(arena)?;
         while let Some(entry) = next_from(side, &mut entries) {
             if let Cell::Child { at, .. } = Cell::decode(entry, arena)? {
-                return Ok(Self::record_span(arena, at)?.at_edge(holder, side).then_some(Listed::Record { at, cell: None }));
+                return Ok(record_span(arena, at)?.at_edge(holder, side).then_some(Listed::Record { at, cell: None }));
             }
         }
         Ok(None)
@@ -1222,7 +1211,7 @@ impl<'a> Walk<'a> {
                 if seen.sites.contains(&site) || self.side(at)?.at_site == Some(site) {
                     return Ok(true);
                 }
-                let span = Self::leaf_span(self.arena, text)?;
+                let span = leaf_span(self.arena, at, text)?;
                 if !Self::list_ending_by(self.arena, at, span.start, rest, seen, visit)? {
                     return Ok(false);
                 }
@@ -1240,7 +1229,7 @@ impl<'a> Walk<'a> {
                     }
                     let span = match span {
                         Some(span) => span,
-                        None => *span.insert(Self::record_span(arena, child)?),
+                        None => *span.insert(record_span(arena, child)?),
                     };
                     match entry {
                         RunEntry::Row { span: row, inner, .. } if inner > 0 && row.start <= span.start && span.end <= row.end && row.end > span.start => return Self::list_through(at, word, rest, seen, visit),
@@ -1380,7 +1369,7 @@ impl<'a> Walk<'a> {
     /// Where the child `one` ends, `at` being the end of the child before it.
     fn listed_end(arena: &dyn ArenaRead, one: Listed, at: u32) -> Result<u32, ArenaError> {
         match one {
-            Listed::Record { at: record, .. } => Ok(Self::record_span(arena, record)?.end),
+            Listed::Record { at: record, .. } => Ok(record_span(arena, record)?.end),
             Listed::Row { span, .. } | Listed::Leaf { span, .. } => Ok(span.end),
             Listed::Unit { .. } => Ok(at),
         }

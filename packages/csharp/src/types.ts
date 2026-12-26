@@ -20907,6 +20907,7 @@ export interface OptionsHintMap {
 	rangeExpression: RangeExpression.Hints;
 	tupleExpression: TupleExpression.Hints;
 	characterLiteral: CharacterLiteral.Hints;
+	stringLiteral: StringLiteral.Hints;
 	rawStringLiteral: RawStringLiteral.Hints;
 	preprocIf: PreprocIf.Hints;
 	preprocElse: PreprocElse.Hints;
@@ -22695,6 +22696,9 @@ export namespace ArrayRankSpecifier {
 					readonly after?: LayoutKindId;
 				};
 				readonly start?: LayoutKindId;
+				readonly stringLiteral?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly switchExpression?: {
 					readonly after?: LayoutKindId;
 				};
@@ -23095,6 +23099,9 @@ export namespace ForStatement {
 					readonly after?: LayoutKindId;
 				};
 				readonly start?: LayoutKindId;
+				readonly stringLiteral?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly switchExpression?: {
 					readonly after?: LayoutKindId;
 				};
@@ -24813,6 +24820,15 @@ export namespace CharacterLiteral {
 	}
 }
 
+export namespace StringLiteral {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
+	}
+}
+
 export namespace RawStringLiteral {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -25900,6 +25916,9 @@ export namespace ForStatementConditionsInitializer {
 					readonly after?: LayoutKindId;
 				};
 				readonly start?: LayoutKindId;
+				readonly stringLiteral?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly switchExpression?: {
 					readonly after?: LayoutKindId;
 				};
@@ -26166,6 +26185,9 @@ export namespace AnonymousObjectMemberDeclarators {
 					readonly after?: LayoutKindId;
 				};
 				readonly start?: LayoutKindId;
+				readonly stringLiteral?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly switchExpression?: {
 					readonly after?: LayoutKindId;
 				};
@@ -26350,6 +26372,9 @@ export namespace Expressions {
 					readonly after?: LayoutKindId;
 				};
 				readonly start?: LayoutKindId;
+				readonly stringLiteral?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly switchExpression?: {
 					readonly after?: LayoutKindId;
 				};
@@ -36385,22 +36410,11 @@ export namespace CharacterLiteral {
 
 export namespace StringLiteral {
 	export type Config = ConfigFor<TSKindId.StringLiteral>;
-	export interface Bound
-		extends
-			BoundOf<T.StringLiteral, BoundByKindId>,
-			NodeMethods<typeof ir>,
-			WithEdits<typeof ir, BoundByKindId>,
-			NodeMarker {
+	export interface Bound extends BoundOf<T.StringLiteral, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.StringLiteral['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends
-			ParsedOf<T.StringLiteral, ParsedByKindId>,
-			NodeMethods<typeof ir>,
-			WithEdits<typeof ir, BoundByKindId>,
-			NodeMarker,
-			HoldsTree {
+	export interface Parsed extends ParsedOf<T.StringLiteral, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.StringLiteral['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -39403,11 +39417,12 @@ export namespace CharacterLiteralContent {
 
 export namespace StringLiteralContent {
 	export type Config = StringLiteralContentNs['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, NodeMarker {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.StringLiteralContent;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethods<typeof ir>, NodeMarker, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.StringLiteralContent;
 		$text(): string;
 	}
@@ -39420,11 +39435,12 @@ export namespace StringLiteralContent {
 
 export namespace StringLiteralEncoding {
 	export type Config = StringLiteralEncodingNs['Config'];
-	export interface Bound extends NodeMethods<typeof ir>, NodeMarker {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.StringLiteralEncoding;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethods<typeof ir>, NodeMarker, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.StringLiteralEncoding;
 		$text(): string;
 	}

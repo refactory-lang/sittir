@@ -3,6 +3,7 @@ import { type ChunkWords, type ReadIdentity, type RecordWords, type TreeHandle }
 import { blankArmStored } from './blank-arm.ts';
 import { spelledMember } from './spelled.ts';
 import { arenaRefOf } from './built-ref.ts';
+import type { TextRefFields } from './text-ref.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { treeOf } from './tree-token.ts';
 import { treeNativeSlots, treeSlotTable, type TreeEngineHandle } from './engine-scope.ts';
@@ -12,9 +13,7 @@ import {
 	decodeCell,
 	decodeListCell,
 	decodeSideDelimiter,
-	decodeSideSpan,
 	decodeSideSeparatorKind,
-	headerKind,
 	sideListSettingOffset,
 	sideUnderRows,
 	wordOf,
@@ -88,23 +87,11 @@ function sideWordsAt(records: RecordWords, side: number): { readonly words: Chun
 	return wordsAt(records, side, length);
 }
 
-/** The header kind of the record a read left at `at` of the built arena `tree`, with the span its side record holds. */
-function parsedSpan(tree: TreeHandle, at: number): { readonly kind: number; readonly span: ByteSpan } {
-	const records = recordsOf(tree);
-	const { words, start } = wordsAt(records, at, 2);
-	const kind = headerKind(words[start]!, records.format);
-	const side = sideUnderRows(records, words[start + 1]!);
-	if (side === 0) throw new Error(`a read's record of kind ${kind} names no side record, so no span`);
-	const sides = sideWordsAt(records, side);
-	const span = decodeSideSpan(sides.words, sides.start, records.format);
-	if (span === undefined) throw new Error(`the side record of a read's record of kind ${kind} holds no span`);
-	return { kind, span: span.span };
-}
-
 /** The record a read left at `at` of the built arena `tree` is, as a position: its kind, and its coordinate, which names it by its address. */
 export function parsedPosition(tree: TreeHandle, at: number, link: Link | null = null, word = -1, item = -1): RecordPosition {
-	const { kind, span } = parsedSpan(tree, at);
-	return positionAt(tree, at, kind, { $node: at, $span: span, $type: kind } as unknown as NodeCoordinate, link, word, item);
+	const records = recordsOf(tree);
+	const kind = records.kindAt(at);
+	return positionAt(tree, at, kind, { $node: at, $span: records.recordSpan(at), $type: kind } as unknown as NodeCoordinate, link, word, item);
 }
 
 function positionAt(tree: TreeHandle, at: number, kind: number, coordinate: NodeCoordinate, link: Link | null, word: number, item: number): RecordPosition {
@@ -153,20 +140,20 @@ export function rowTrivia(node: RecordPosition, wrap: (data: object, tree: TreeH
 	return (rowOf(node, wrap).$trivia as Members)[side]!(...items);
 }
 
-/** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which it takes from the arena when asked, from `source` when its caller read the entry from its TextRef, and its coordinate, which names it by its holder and site. */
-export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, words: ChunkWords, checked: number | undefined, source: number | undefined, link: Link | null): ReadOutput {
-	const at = site === undefined ? { $node: holder, $span: span, $type: parsedSpan(arena.tree, holder).kind, [RELEASE_COUNT]: checked ?? -1, [LINK]: link } : { $node: holder, $site: site, $span: span, $type: kind, [RELEASE_COUNT]: checked ?? -1, [LINK]: link };
+/** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which it takes from the arena when asked, by `text` when its caller read its TextRef, else by `span` from the source, and its coordinate, which names it by its holder and site. */
+export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, words: ChunkWords, checked: number | undefined, text: TextRefFields | undefined, link: Link | null): ReadOutput {
+	const at = site === undefined ? { $node: holder, $span: span, $type: arena.kindAt(holder), [RELEASE_COUNT]: checked ?? -1, [LINK]: link } : { $node: holder, $site: site, $span: span, $type: kind, [RELEASE_COUNT]: checked ?? -1, [LINK]: link };
 	let kept: string | undefined;
-	const text = (): string => {
+	const read = (): string => {
 		const count = arena.releaseCount;
 		if (at[RELEASE_COUNT] !== count) {
 			refuseExpiredLink(link);
 			arena.refuseReleasedRead(holder, words);
 			at[RELEASE_COUNT] = count;
 		}
-		return (kept ??= arena.spanText(arena.sourceText(source ?? arena.sourceOf(holder, words), holder), holder, span));
+		return (kept ??= text === undefined ? arena.readText(holder, span) : arena.textOfFields(text, holder));
 	};
-	const leaf = asReadOutput({ $type: kind, $text: text, $_layout: { at: at as unknown as NodeCoordinate }, $words: words });
+	const leaf = asReadOutput({ $type: kind, $text: read, $_layout: { at: at as unknown as NodeCoordinate }, $words: words });
 	holdParsedTree(leaf, arena.token);
 	return leaf;
 }
@@ -200,8 +187,8 @@ function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 		case 'leaf': {
 			const link = route === undefined ? holderLink(holder, arena) : route;
 			if (!arena.parsed(holder.$at)) return arena.leafAt(cell.kind, cell.text, holder.$at, word, item, positionWords(holder), link);
-			const { entry, span } = arena.textRefSlice(cell.text);
-			return parsedLeaf(arena, holder.$at, cell.kind, span, arena.namesOwnNode(holder.$at, word, item) ? undefined : [word, item], positionWords(holder), arena.releaseCount, entry, link);
+			const text = arena.textRefFields(cell.text);
+			return parsedLeaf(arena, holder.$at, cell.kind, arena.leafSpan(holder.$at, cell.text, text), arena.namesOwnNode(holder.$at, word, item) ? undefined : [word, item], positionWords(holder), arena.releaseCount, text, link);
 		}
 		case 'text':
 			return arena.textOf(cell.text);

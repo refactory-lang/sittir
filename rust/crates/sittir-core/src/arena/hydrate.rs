@@ -76,11 +76,13 @@ impl Hydrated {
 }
 
 /// A record its walk writes in place: where its words are, reserved when
-/// the walk started, and how many.
+/// the walk started, and how many; and whether it is a comment's record or
+/// lies in one, so that its texts are its own and no slices of the source.
 #[derive(Debug, Clone, Copy)]
 pub struct Draft {
     at: Address,
     words: u32,
+    in_comment: bool,
 }
 
 impl Draft {
@@ -147,9 +149,9 @@ pub struct Hydration<'a> {
     /// whitespace (`SurfaceKinds::named_extras`) or the tree holds an
     /// `ERROR`.
     places: bool,
-    /// Where the walk keeps the read's root's starts (`SideRecord::starts`),
-    /// in the order it placed each side and set each item apart.
-    starts: Option<Vec<u32>>,
+    /// Where each value with a text of its own stood in the source
+    /// (`SideRecord::positions`), in the order the walk wrote them.
+    positions: Vec<(Address, Span)>,
     /// The source's tokens as the walk meets them, which its end reads the
     /// facts of the source's bytes from.
     tokens: Option<crate::byte_facts::Tokens<'a>>,
@@ -163,13 +165,11 @@ pub struct Hydration<'a> {
 /// An extra or an `ERROR` placed on a side of a node: where the node is
 /// kept, the side, the entry's record, the record's kind and bytes, where
 /// the bytes start against the token before them, and the gap between them
-/// and the token after them (`trivia_table::line_breaks_beside`), and a
-/// byte offset within the node.
+/// and the token after them (`trivia_table::line_breaks_beside`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Placed {
     pub site: super::NodeSite,
     pub side: crate::trivia_table::TriviaSide,
-    pub within: u32,
     pub extra: Address,
     pub kind: KindId,
     pub span: Span,
@@ -227,8 +227,9 @@ pub trait HydrateInto: RecordSpace {
     /// holds a count of it.
     fn names_read(&mut self);
 
-    /// The read's entry starts, which its end writes beside its spans.
-    fn keep_starts(&mut self, starts: Option<Vec<u32>>);
+    /// The read's positions (`SideRecord::positions`), which its end writes
+    /// beside its spans.
+    fn keep_positions(&mut self, positions: Vec<(Address, Span)>);
 
     /// The facts of the source's bytes, which its end keeps with the
     /// source's entry.
@@ -243,6 +244,14 @@ pub trait HydrateInto: RecordSpace {
     ///
     /// What writing the `TextRef` refuses.
     fn text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError>;
+
+    /// The read's `TextRef` of `kind` naming the pool entry of `text`: a
+    /// text of a comment's own, which holds nothing of the source.
+    ///
+    /// # Errors
+    ///
+    /// What interning the text and writing the `TextRef` refuse.
+    fn own_text_ref(&mut self, kind: KindId, text: &[u8]) -> Result<Address, ArenaError>;
 
     /// The layout of a record of `kind`, none for a kind with no record
     /// shape.
@@ -267,8 +276,8 @@ impl HydrateInto for super::ParsedWriter<'_> {
         super::ParsedWriter::names_read(self);
     }
 
-    fn keep_starts(&mut self, starts: Option<Vec<u32>>) {
-        super::ParsedWriter::keep_starts(self, starts);
+    fn keep_positions(&mut self, positions: Vec<(Address, Span)>) {
+        super::ParsedWriter::keep_positions(self, positions);
     }
 
     fn keep_facts(&mut self, facts: crate::byte_facts::ByteFacts) {
@@ -281,6 +290,10 @@ impl HydrateInto for super::ParsedWriter<'_> {
 
     fn text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError> {
         super::ParsedWriter::read_text_ref(self, kind, span)
+    }
+
+    fn own_text_ref(&mut self, kind: KindId, text: &[u8]) -> Result<Address, ArenaError> {
+        super::ParsedWriter::own_text_ref(self, kind, text)
     }
 
     fn shape(&self, kind: KindId) -> Option<super::RecordShape> {
@@ -344,7 +357,7 @@ struct OpenRun {
     /// after it (`Hydration::set_apart`), as this run names it, with the
     /// blank line's kind and where the item ends: the record's end names it
     /// as the written run does (`Hydration::end_apart`).
-    apart: Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds, u32)>,
+    apart: Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>,
     /// The entries at the top of the run, in run order: each one met with no
     /// row open (`OpenRun::meet`), with the site of the cell naming it where
     /// it is a child record a cell names, once `leave_named_out` finds it.
@@ -884,9 +897,9 @@ impl OpenRun {
             for (position, &child) in children.iter().enumerate() {
                 let (Some(kind), RunEntry::Record { at: extra, .. }) = (self.beside[child].extra, self.entries[child]) else { continue };
                 let span = self.beside[child].span;
-                let (site, side, within) = match owner(&siblings[..position], span, kind, &siblings[position + 1..], text, inner) {
-                    Owner::Trailing { at } => (self.target(children[at], false, kinds), TriviaSide::Trailing, siblings[at].span.end),
-                    Owner::Leading { at } => (self.target(children[position + 1 + at], true, kinds), TriviaSide::Leading, siblings[position + 1 + at].span.start),
+                let (site, side) = match owner(&siblings[..position], span, kind, &siblings[position + 1..], text, inner) {
+                    Owner::Trailing { at } => (self.target(children[at], false, kinds), TriviaSide::Trailing),
+                    Owner::Leading { at } => (self.target(children[position + 1 + at], true, kinds), TriviaSide::Leading),
                     Owner::Inner
                         if holder.is_some()
                             || kinds.zip(self.facts).is_some_and(|(kinds, facts)| {
@@ -899,14 +912,14 @@ impl OpenRun {
                     {
                         continue
                     }
-                    Owner::Inner => (super::NodeSite::Record(self.at), TriviaSide::Inner, span.start),
+                    Owner::Inner => (super::NodeSite::Record(self.at), TriviaSide::Inner),
                 };
                 if self.keeps_as_fixed_token_or_presence(site) {
                     continue;
                 }
                 if let Some(site) = self.written_site(site) {
                     let (before, after) = crate::trivia_table::line_breaks_beside(text, span, kind);
-                    out.push(Placed { site, side, within, extra, kind, span, before, after });
+                    out.push(Placed { site, side, extra, kind, span, before, after });
                 }
             }
         };
@@ -955,7 +968,7 @@ impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
     pub(crate) fn new(tree: &'a mut dyn HydrateInto) -> Self {
-        Self { tree, extras: None, runs: Vec::new(), open: 0, opened: 0, met: None, entering: None, met_at: None, read: None, kinds: None, stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, starts: None, tokens: None, slot: None }
+        Self { tree, extras: None, runs: Vec::new(), open: 0, opened: 0, met: None, entering: None, met_at: None, read: None, kinds: None, stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, positions: Vec::new(), tokens: None, slot: None }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
@@ -1047,7 +1060,7 @@ impl<'a> Hydration<'a> {
         }
         self.open += 1;
         self.opened = self.opened.max(self.open);
-        Ok(Draft { at, words })
+        Ok(Draft { at, words, in_comment: within && kind != KindId::ERROR })
     }
 
     /// The cell of `value`, held at `site` of `draft` in a slot of shape
@@ -1071,10 +1084,14 @@ impl<'a> Hydration<'a> {
                 }
                 CellWord::of(at, none)
             }
-            Hydrated::Text { span } => CellWord::of(self.tree.text_ref(KindId::BLANK, span)?, none),
+            Hydrated::Text { span } => CellWord::of(self.text_ref(draft, KindId::BLANK, span)?, none),
             Hydrated::Leaf { kind, row, span } => {
                 self.describe(draft, row, site, Some((kind, shape)))?;
-                CellWord::of(self.tree.text_ref(kind, span)?, none)
+                let text = self.text_ref(draft, kind, span)?;
+                if draft.in_comment {
+                    self.positions.push((text, span));
+                }
+                CellWord::of(text, none)
             }
             Hydrated::Unit { kind, row } => {
                 if let Some(row) = row.filter(|&row| self.runs[..self.open].iter().rfind(|open| open.at == draft.at).is_none_or(|open| open.index != Some(row))) {
@@ -1083,6 +1100,17 @@ impl<'a> Hydration<'a> {
                 CellWord::unit(kind)
             }
         }
+    }
+
+    /// The `TextRef` of `kind` for the bytes `span` of the source, which a
+    /// cell of `draft` is to name: a slice of the source, or, for a comment's
+    /// record and those inside it, a text of its own.
+    fn text_ref(&mut self, draft: Draft, kind: KindId, span: Span) -> Result<Address, ArenaError> {
+        if !draft.in_comment {
+            return self.tree.text_ref(kind, span);
+        }
+        let text = self.text.get(span.range()).ok_or(ArenaError::Malformed { what: "a comment's text", word: span.start })?;
+        self.tree.own_text_ref(kind, text)
     }
 
     /// Records that the cell at `site` of `draft` describes the node met at
@@ -1211,8 +1239,7 @@ impl<'a> Hydration<'a> {
             let between = open.beside[last + 1..entry].iter().map(|child| (child.span, child.aside));
             if let Some(kind) = crate::list_slots::sets_apart(self.text, open.beside[last].span.end, open.beside[entry].span.start, between) {
                 let site = open.target(last, false, self.kinds);
-                let end = open.beside[last].span.end;
-                open.apart.push((site, kind, end));
+                open.apart.push((site, kind));
             }
         }
     }
@@ -1225,13 +1252,10 @@ impl<'a> Hydration<'a> {
     /// # Errors
     ///
     /// What reading or writing an item record's header refuses.
-    fn end_apart(run: &mut OpenRun, starts: &mut Option<Vec<u32>>, kept: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>, tree: &mut dyn HydrateInto) -> Result<(), ArenaError> {
+    fn end_apart(run: &mut OpenRun, kept: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>, tree: &mut dyn HydrateInto) -> Result<(), ArenaError> {
         let apart = std::mem::take(&mut run.apart);
-        for &(site, kind, start) in &apart {
+        for &(site, kind) in &apart {
             let Some(site) = run.written_site(site) else { continue };
-            if let Some(starts) = starts {
-                starts.push(start);
-            }
             let super::NodeSite::Record(at) = site else {
                 kept.push((site, kind));
                 continue;
@@ -1377,7 +1401,12 @@ impl<'a> Hydration<'a> {
         if shape.is_none() && kind != KindId::ERROR {
             return Err(ArenaError::Malformed { what: "a parsed record of a kind with no shape", word: u32::from(kind.0) }.into());
         }
-        let at = Some(self.tree.span(span)?);
+        let at = if draft.in_comment && shape.is_some_and(|shape| !shape.cells.is_empty()) {
+            self.positions.push((draft.at, span));
+            None
+        } else {
+            Some(self.tree.span(span)?)
+        };
         let found = opened(&self.runs[..self.open], draft.at);
         let names_read = if found.is_some() { self.read.is_some() } else { side.read.is_some() };
         let side = match found {
@@ -1388,13 +1417,9 @@ impl<'a> Hydration<'a> {
                 run.close_to(u32::MAX);
                 run.leave_named_out(shape);
                 run.number();
-                Self::end_apart(run, &mut self.starts, &mut self.apart, &mut *self.tree)?;
-                let from = self.placed.len();
+                Self::end_apart(run, &mut self.apart, &mut *self.tree)?;
                 let edges = if self.places {
                     run.placed(self.kinds, self.text, &mut self.placed);
-                    if let Some(starts) = &mut self.starts {
-                        starts.extend(self.placed[from..].iter().map(|placed| placed.within));
-                    }
                     run.edges(Some(span), self.kinds)
                 } else {
                     None
@@ -1405,7 +1430,7 @@ impl<'a> Hydration<'a> {
                     holder.name(run.index, draft.at, run.depth, run.own, edges);
                 }
                 let flanks = if parent.is_none() && self.read.is_some() {
-                    self.tree.keep_starts(self.starts.take().map(sorted));
+                    self.tree.keep_positions(std::mem::take(&mut self.positions));
                     run.flanks(self.text)
                 } else {
                     crate::layout_kinds::Flanks::default()
@@ -1434,13 +1459,6 @@ impl<'a> Hydration<'a> {
         }
         Ok(Hydrated::Record { kind, at: draft.at })
     }
-}
-
-/// `starts` in order, each once.
-fn sorted(mut starts: Vec<u32>) -> Vec<u32> {
-    starts.sort_unstable();
-    starts.dedup();
-    starts
 }
 
 /// The list settings of a parsed record's side record: a list's
@@ -1675,7 +1693,7 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, whitespace: &'static crate::render::WhitespaceTable, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>, room: &mut HydrationRoom) -> Result<Option<Address>, HydrateError> {
     crate::read::goto(cursor, NodeIndex::ROOT);
     let places = kinds.named_extras || cursor.node().has_error();
-    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, starts: Some(Vec::new()), tokens: Some(crate::byte_facts::Tokens::new(ctx.source.as_bytes(), whitespace, ctx.read_options)), runs: std::mem::take(&mut room.runs), ..Hydration::new(into) };
+    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, tokens: Some(crate::byte_facts::Tokens::new(ctx.source.as_bytes(), whitespace, ctx.read_options)), runs: std::mem::take(&mut room.runs), ..Hydration::new(into) };
     records.meet(cursor)?;
     ctx.begin_read();
     ctx.at = None;

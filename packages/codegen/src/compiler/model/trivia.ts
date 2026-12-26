@@ -17,7 +17,7 @@ import {
 import { breaksStandAlone, carriageReturnsOf, edgeChars, endsWithLineBreak, opensLineEnd, patternDfa, requiresNonSpace } from './pattern-automaton.ts';
 import { lineEndingsOf } from './line-endings.ts';
 import { declaresWhitespace, depthMembersOf, layoutSymbolsOf } from './layout-kinds.ts';
-import { SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { extrasClosure } from '../../dsl/extras.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
 import { DEDENT_TEXT } from '@sittir/model/spacing';
@@ -96,7 +96,7 @@ export function layoutBreakKinds(nodeMap: NodeMap): ReadonlySet<string> {
 	const kinds = new Set(layoutTriviaKinds(nodeMap));
 	for (const [kind, node] of nodeMap.nodes) {
 		const nodeStorage = storageNodeOf(node);
-		if (lineTerminated(nodeMap, kind) === true || (isLexicalToken(nodeStorage) && ((!nodeStorage.immediate && endsInItsBreak(nodeStorage)) || isBreaksOrHoldsNone(nodeMap, nodeStorage)))) kinds.add(kind);
+		if (lineTerminated(nodeMap, kind) === true || (node.triviaInterior && carriageReturnKinds(nodeMap).has(kind)) || (isLexicalToken(nodeStorage) && ((!nodeStorage.immediate && endsInItsBreak(nodeStorage)) || isBreaksOrHoldsNone(nodeMap, nodeStorage)))) kinds.add(kind);
 	}
 	layoutBreakKindsByNodeMap.set(nodeMap, kinds);
 	return kinds;
@@ -224,7 +224,8 @@ export function stampTriviaInterior(nodeMap: NodeMap): void {
 	const referencers = new Map<string, Set<string>>();
 	for (const [kind, rule] of Object.entries(nodeMap.normalizedRules)) {
 		referenceWalker.fold(rule, undefined, (_, r) => {
-			if (r.type === SYMBOL && r.name !== kind) referencers.set(r.name, (referencers.get(r.name) ?? new Set()).add(kind));
+			for (const { name } of r.type === SUPERTYPE ? r.subtypes : r.type === SYMBOL ? [r] : [])
+				if (name !== kind) referencers.set(name, (referencers.get(name) ?? new Set()).add(kind));
 			return undefined;
 		});
 	}

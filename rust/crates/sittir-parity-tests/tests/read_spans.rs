@@ -8,7 +8,7 @@
 use sittir_core::engine::Backing as _;
 use std::ops::Range;
 
-use sittir_core::arena::{read_entry_starts, read_spans, Address, ArenaRead as _, RunNodes, MAX_CHUNKS};
+use sittir_core::arena::{read_positions, read_spans, Address, ArenaRead as _, RunNodes, MAX_CHUNKS};
 use sittir_core::engine::Engine;
 use sittir_core::nodes::Nodes;
 use sittir_core::trivia_store::Place;
@@ -136,13 +136,14 @@ fn a_source_entry_is_its_length_and_its_bytes_and_names_no_read() {
 }
 
 #[test]
-fn a_read_side_record_lies_in_its_reads_first_span_and_names_its_spans_and_starts() {
+fn a_read_side_record_lies_in_its_reads_first_span_and_names_its_spans_and_positions() {
     let mut engine = engine();
     let parse = engine.parse_records::<AnyNode>("fn f() {\n    // c\n    g(1);\n}\n").expect("a parse");
     let built = engine.written().built();
     let spans = read_spans(&*built, parse.read).expect("the read's spans");
     assert!(spans.first().is_some_and(|span| span.contains(&parse.read)), "{spans:?} {:?}", parse.read);
-    assert!(read_entry_starts(&*built, parse.read).expect("the read's starts").is_some_and(|starts| !starts.is_empty()), "the read keeps its comment's start");
+    let positions = read_positions(&*built, parse.read).expect("the read's positions");
+    assert!(positions.iter().any(|(_, span)| (span.start, span.end) == (13, 17)), "the read keeps its comment's position: {positions:?}");
 }
 
 #[test]
@@ -153,15 +154,15 @@ fn two_reads_of_one_text_are_two_reads_and_one_outlives_the_others_release() {
     let (one, two) = (engine.parse_records::<AnyNode>(source).expect("a parse"), engine.parse_records::<AnyNode>(source).expect("a parse"));
     assert_ne!(one.read, two.read);
     let (first, second) = (one.root.expect("a root"), two.root.expect("a root"));
-    let (kept, starts) = {
+    let (kept, positions) = {
         let built = engine.written().built();
-        (read_spans(&*built, two.read).expect("its spans"), read_entry_starts(&*built, two.read).expect("its starts").map(<[u32]>::to_vec))
+        (read_spans(&*built, two.read).expect("its spans"), read_positions(&*built, two.read).expect("its positions"))
     };
     engine.written().release(Held::Record(first), true).expect("the first root's release");
     let built = engine.written().built();
     assert!(records(&engine, second).iter().all(|&at| RunNodes::read_of(&*built, at) == Ok(two.read)), "the second read's records name the second read");
     assert_eq!(read_spans(&*built, two.read), Ok(kept));
-    assert_eq!(read_entry_starts(&*built, two.read).expect("its starts").map(<[u32]>::to_vec), starts);
+    assert_eq!(read_positions(&*built, two.read), Ok(positions));
 }
 
 #[test]

@@ -33628,6 +33628,7 @@ impl ::sittir_core::prepare::Prepare for StringLiteralNode {
 fn prepare_string_literal<N: StringLiteralPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
+    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(482), (None, None), ctx);
     {
         let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements");
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref());
@@ -49875,6 +49876,15 @@ impl ::sittir_core::prepare::SeatTarget for CharacterLiteralNode {
     }
 }
 
+impl ::sittir_core::prepare::SeatTarget for StringLiteralNode {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(482)) {
+            return Some((self.layout.edges_mut(), site));
+        }
+        None
+    }
+}
+
 impl ::sittir_core::prepare::SeatTarget for RawStringLiteralNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(484)) {
@@ -50221,6 +50231,7 @@ impl ::sittir_core::prepare::SeatTarget for NonLvalueExpressionNode {
             Self::ConditionalAccessExpression(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::AssignmentExpression(t) => t.seat_target(table, ctx),
             Self::InvocationExpression(t) => t.seat_target(table, ctx),
@@ -50262,7 +50273,6 @@ impl ::sittir_core::prepare::SeatTarget for NonLvalueExpressionNode {
                 Self::IntegerLiteral { .. } |
                 Self::RealLiteral { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::Verbatim { .. }
             => None,
@@ -50435,6 +50445,7 @@ impl ::sittir_core::prepare::SeatTarget for ArgumentContentNodeSlot {
             Self::ConditionalAccessExpression(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::AssignmentExpression(t) => t.seat_target(table, ctx),
             Self::InvocationExpression(t) => t.seat_target(table, ctx),
@@ -50486,7 +50497,6 @@ impl ::sittir_core::prepare::SeatTarget for ArgumentContentNodeSlot {
                 Self::RealLiteralArm3 { .. } |
                 Self::RealLiteralArm4 { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::Identifier { .. } |
                 Self::DeclarationExpression { .. } |
@@ -50638,6 +50648,7 @@ impl ::sittir_core::prepare::SeatTarget for UsingStatementContentNodeSlot {
             Self::ConditionalAccessExpression(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::AssignmentExpression(t) => t.seat_target(table, ctx),
             Self::InvocationExpression(t) => t.seat_target(table, ctx),
@@ -50690,7 +50701,6 @@ impl ::sittir_core::prepare::SeatTarget for UsingStatementContentNodeSlot {
                 Self::RealLiteralArm3 { .. } |
                 Self::RealLiteralArm4 { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::Identifier { .. } |
                 Self::BaseKeyword { .. } |
@@ -50709,6 +50719,7 @@ impl ::sittir_core::prepare::SeatTarget for ForeachStatementContentNodeSlot {
             Self::ConditionalAccessExpression(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::AssignmentExpression(t) => t.seat_target(table, ctx),
             Self::InvocationExpression(t) => t.seat_target(table, ctx),
@@ -50761,7 +50772,6 @@ impl ::sittir_core::prepare::SeatTarget for ForeachStatementContentNodeSlot {
                 Self::RealLiteralArm3 { .. } |
                 Self::RealLiteralArm4 { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::Identifier { .. } |
                 Self::BaseKeyword { .. } |
@@ -50828,6 +50838,7 @@ impl ::sittir_core::prepare::SeatTarget for AssignmentExpressionLeftNodeSlot {
             Self::ConditionalAccessExpression(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::AssignmentExpression(t) => t.seat_target(table, ctx),
             Self::InvocationExpression(t) => t.seat_target(table, ctx),
@@ -50879,7 +50890,6 @@ impl ::sittir_core::prepare::SeatTarget for AssignmentExpressionLeftNodeSlot {
                 Self::RealLiteralArm3 { .. } |
                 Self::RealLiteralArm4 { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::Identifier { .. } |
                 Self::ElementBindingExpression { .. } |
@@ -50897,6 +50907,7 @@ impl ::sittir_core::prepare::SeatTarget for PostfixUnaryExpressionExpressionNode
             Self::GenericName(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
             Self::ParenthesizedLvalueExpression(t) => t.seat_target(table, ctx),
@@ -50931,7 +50942,6 @@ impl ::sittir_core::prepare::SeatTarget for PostfixUnaryExpressionExpressionNode
                 Self::RealLiteralArm3 { .. } |
                 Self::RealLiteralArm4 { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::InterpolatedStringExpression { .. } |
                 Self::BaseKeyword { .. } |
@@ -50948,6 +50958,7 @@ impl ::sittir_core::prepare::SeatTarget for PointerIndirectionExpressionExpressi
             Self::GenericName(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
             Self::ParenthesizedLvalueExpression(t) => t.seat_target(table, ctx),
@@ -50986,7 +50997,6 @@ impl ::sittir_core::prepare::SeatTarget for PointerIndirectionExpressionExpressi
                 Self::RealLiteralArm3 { .. } |
                 Self::RealLiteralArm4 { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::InterpolatedStringExpression { .. } |
                 Self::BaseKeyword { .. } |
@@ -51017,6 +51027,7 @@ impl ::sittir_core::prepare::SeatTarget for CastExpressionValueNodeSlot {
             Self::ConditionalAccessExpression(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::AssignmentExpression(t) => t.seat_target(table, ctx),
             Self::InvocationExpression(t) => t.seat_target(table, ctx),
@@ -51068,7 +51079,6 @@ impl ::sittir_core::prepare::SeatTarget for CastExpressionValueNodeSlot {
                 Self::RealLiteralArm3 { .. } |
                 Self::RealLiteralArm4 { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::Identifier { .. } |
                 Self::BaseKeyword { .. } |
@@ -51085,6 +51095,7 @@ impl ::sittir_core::prepare::SeatTarget for MemberAccessExpressionExpressionNode
             Self::GenericName(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
             Self::ParenthesizedLvalueExpression(t) => t.seat_target(table, ctx),
@@ -51120,7 +51131,6 @@ impl ::sittir_core::prepare::SeatTarget for MemberAccessExpressionExpressionNode
                 Self::RealLiteralArm3 { .. } |
                 Self::RealLiteralArm4 { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::InterpolatedStringExpression { .. } |
                 Self::PredefinedType { .. } |
@@ -51152,6 +51162,7 @@ impl ::sittir_core::prepare::SeatTarget for LambdaExpressionBodyNodeSlot {
             Self::ConditionalAccessExpression(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::AssignmentExpression(t) => t.seat_target(table, ctx),
             Self::InvocationExpression(t) => t.seat_target(table, ctx),
@@ -51203,7 +51214,6 @@ impl ::sittir_core::prepare::SeatTarget for LambdaExpressionBodyNodeSlot {
                 Self::RealLiteralArm3 { .. } |
                 Self::RealLiteralArm4 { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::Identifier { .. } |
                 Self::BaseKeyword { .. } |
@@ -51304,6 +51314,7 @@ impl ::sittir_core::prepare::SeatTarget for ForStatementConditionsInitializerCon
             Self::ConditionalAccessExpression(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::AssignmentExpression(t) => t.seat_target(table, ctx),
             Self::InvocationExpression(t) => t.seat_target(table, ctx),
@@ -51355,7 +51366,6 @@ impl ::sittir_core::prepare::SeatTarget for ForStatementConditionsInitializerCon
                 Self::RealLiteralArm3 { .. } |
                 Self::RealLiteralArm4 { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::Identifier { .. } |
                 Self::BaseKeyword { .. } |
@@ -51398,6 +51408,7 @@ impl ::sittir_core::prepare::SeatTarget for AnonymousObjectMemberDeclaratorsItem
             Self::ConditionalAccessExpression(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::AssignmentExpression(t) => t.seat_target(table, ctx),
             Self::InvocationExpression(t) => t.seat_target(table, ctx),
@@ -51449,7 +51460,6 @@ impl ::sittir_core::prepare::SeatTarget for AnonymousObjectMemberDeclaratorsItem
                 Self::RealLiteralArm3 { .. } |
                 Self::RealLiteralArm4 { .. } |
                 Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
                 Self::VerbatimStringLiteral { .. } |
                 Self::Identifier { .. } |
                 Self::BaseKeyword { .. } |
@@ -51641,6 +51651,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::TupleExpression(t) => t.seat_target(table, ctx),
             Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(163)).map(|site| (edges, site)),
             Self::CharacterLiteral(t) => t.seat_target(table, ctx),
+            Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::PreprocIf(t) => t.seat_target(table, ctx),
             Self::PreprocIfInTopLevel(t) => t.seat_target(table, ctx),
@@ -51698,7 +51709,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
                 Self::ExpressionElement { .. } |
                 Self::DeclarationExpression { .. } |
                 Self::CharacterLiteralContent { .. } |
-                Self::StringLiteral { .. } |
                 Self::StringLiteralContent { .. } |
                 Self::StringLiteralEncoding { .. } |
                 Self::VerbatimStringLiteral { .. } |
@@ -56067,10 +56077,13 @@ fn render_string_literal<N: StringLiteralFields + ?Sized>(node: &N, w: &mut dyn 
         join: ::sittir_core::render::JoinArm::NONE,
     };
     let string_literal_encoding = View::new(node.string_literal_encoding(), "{}");
+    w.edge(::sittir_core::types::KindId(482), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("\"")?;
+    w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     elements.render(w)?;
     w.text("\"")?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_string_literal_encoding", ::sittir_core::types::ItemIndex(0), w, |w| string_literal_encoding.render(w))?;
+    w.edge(::sittir_core::types::KindId(482), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 

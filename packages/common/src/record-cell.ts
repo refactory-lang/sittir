@@ -78,6 +78,9 @@ export interface RecordCodecConstants {
 	readonly SIDE_FIELD_RUN: number;
 	readonly SIDE_FIELD_AT_SITE: number;
 	readonly SIDE_WORDS_AT_SITE: number;
+	readonly SIDE_FIELD_SPANS_AND_POSITIONS: number;
+	readonly SIDE_FIELD_POSITIONS: number;
+	readonly SIDE_WORDS_POSITION: number;
 	readonly NODE_KIND_MASK: number;
 	readonly NODE_ALIASED: number;
 	readonly NODE_RECORD: number;
@@ -188,6 +191,8 @@ export interface CellFormat {
 	readonly sideRows: SideRowFields;
 	readonly sideCodes: SideCodes;
 	readonly sideRun: SideRunFormat;
+	/** A read's positions: the field of its own side record that names the side record holding them, their mask bit there, and the words of one, an address and the bytes it starts and ends at. */
+	readonly sidePositions: { readonly heldIn: SideField; readonly bit: number; readonly words: number };
 	readonly nodeId: NodeIdFormat;
 }
 
@@ -221,7 +226,7 @@ export interface RecordListCell {
 	readonly len: number;
 }
 
-const RECORD_CODEC_VERSION = 6;
+const RECORD_CODEC_VERSION = 7;
 
 const CODEC_KEYS = [
 	'RECORD_CODEC_VERSION',
@@ -294,6 +299,9 @@ const CODEC_KEYS = [
 	'SIDE_FIELD_RUN',
 	'SIDE_FIELD_AT_SITE',
 	'SIDE_WORDS_AT_SITE',
+	'SIDE_FIELD_SPANS_AND_POSITIONS',
+	'SIDE_FIELD_POSITIONS',
+	'SIDE_WORDS_POSITION',
 	'NODE_ALIASED',
 	'NODE_RECORD',
 	'SOURCE_HEAD_BYTES',
@@ -375,6 +383,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 			aliased: codec.NODE_ALIASED,
 			record: codec.NODE_RECORD
 		},
+		sidePositions: { heldIn: { bit: codec.SIDE_FIELD_SPANS_AND_POSITIONS, words: 1 }, bit: codec.SIDE_FIELD_POSITIONS, words: codec.SIDE_WORDS_POSITION },
 		nodeId: { holderBits: codec.NODE_ID_HOLDER_BITS, itemBits: codec.NODE_ID_ITEM_BITS, wordBits: codec.NODE_ID_WORD_BITS }
 	};
 }
@@ -740,6 +749,28 @@ export function decodeSideSource(words: ArrayLike<number>, at: number, format: C
 
 export function decodeSideRead(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
 	return sideAddress(words, at, format, format.sideRead, 'read');
+}
+
+export function decodePosition(records: RecordWords, read: number, at: number): ByteSpan | undefined {
+	const { format } = records;
+	const { heldIn, bit, words } = format.sidePositions;
+	const holder = sideAddress(records.words(read, 1), wordOf(read, format), format, heldIn, 'positions');
+	if (!holder) return undefined;
+	const head = wordOf(holder, format);
+	const held = records.words(holder, 2);
+	if ((held[head]! & bit) === 0) return undefined;
+	const count = held[head + 1]!;
+	const table = records.words(holder + 2, count * words);
+	const first = head + 2;
+	let low = 0;
+	let high = count;
+	while (low < high) {
+		const middle = (low + high) >>> 1;
+		if (table[first + middle * words]! < at) low = middle + 1;
+		else high = middle;
+	}
+	const row = first + low * words;
+	return low < count && table[row] === at ? { start: table[row + 1]!, end: table[row + 2]! } : undefined;
 }
 
 function sideAddress(words: ArrayLike<number>, at: number, format: CellFormat, field: SideField, what: string): number | undefined {

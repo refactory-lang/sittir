@@ -1091,7 +1091,7 @@ impl ArenaChunks {
                     if let Some(source) = side.source {
                         self.drop_cell(Address(source), walk)?;
                     }
-                    if let Some(written) = side.spans_and_starts.filter(|&at| at != Address::NONE) {
+                    if let Some(written) = side.spans_and_positions.filter(|&at| at != Address::NONE) {
                         self.drop_count(Held::Side(written), walk)?;
                     }
                     if let Some(span) = side.at {

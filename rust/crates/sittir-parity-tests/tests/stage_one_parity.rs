@@ -439,7 +439,7 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
         NodeSite::Record(at) => {
             let side = side_of(arena, at);
             let kind = side.node.map_or_else(|| header_of(arena.words(at, 1).expect("a header")[0]).0, |facts| facts.kind);
-            (kind, side.at.and_then(text_span))
+            (kind, sittir_core::arena::record_span(arena, at).ok())
         }
         NodeSite::Row { holder, word } => {
             let mut at = 0;

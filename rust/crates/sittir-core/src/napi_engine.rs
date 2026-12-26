@@ -1009,6 +1009,17 @@ macro_rules! napi_engine {
             pub const SIDE_FIELD_AT_SITE: u32 = $crate::arena::side::field::AT_SITE;
             #[::napi_derive::napi]
             pub const SIDE_WORDS_AT_SITE: u32 = $crate::arena::side::field::AT_SITE_WORDS;
+            /// The field of a read's own side record that names the side
+            /// record of its spans and positions, that one's positions, its
+            /// first field, and the words of a position: the address of a
+            /// value with a text of its own and its bytes in the source
+            /// (`arena::SideRecord::positions`).
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_SPANS_AND_POSITIONS: u32 = $crate::arena::side::field::SPANS_AND_POSITIONS;
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_POSITIONS: u32 = $crate::arena::side::field::POSITIONS;
+            #[::napi_derive::napi]
+            pub const SIDE_WORDS_POSITION: u32 = $crate::arena::side::field::POSITION_WORDS;
             /// A source entry's head bytes (`arena::source`).
             #[::napi_derive::napi]
             pub const SOURCE_HEAD_BYTES: u32 = $crate::arena::source::HEAD_BYTES;

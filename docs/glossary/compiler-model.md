@@ -4441,8 +4441,10 @@ is lexically one unit: a comment body or a line continuation has no seam a
 space could go in without changing what it reads as (`/*!*/` spaced reads as a
 doc comment with a space of content; `\ ` before a newline is not a
 continuation). The token interior of a trivia kind covers the kinds reachable
-only through it, found as a fixpoint over the grammar's normalized rules' references (the
-doc-comment variants and their markers). Those own no seams; the trivia kind's
+only through it, found as a fixpoint over the grammar's normalized rules' references, a
+supertype's to its subtypes among them (the doc-comment variants and their markers, and a
+C# directive's argument, but not a string literal, which stands in a directive and as an
+expression). Those own no seams; the trivia kind's
 own edges stay, since it still sits among its neighbours. Stamped once at the end of assemble as `AssembledNodeBase.triviaInterior`; render-rules and `innerGaps` read the stamp.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::grammarRoot`
@@ -4890,7 +4892,8 @@ The kinds whose text ends in layout: the run of line breaks that ends it takes t
 - the layout trivia kinds (`layoutTriviaKinds`), python's `newline` token among them;
 - a token each of whose texts is line breaks or holds none, read off its pattern's automaton (`breaksStandAlone`) or an enum's values: go's statement terminator `source_file_text` and its `import_spec_list_arm` (`\n+`, `;` or the end of the file), C#'s `preproc_if_text2`. A character class that holds line breaks among other characters is content, so regex's `class_character` is none;
 - a token whose own last piece is a literal line break (`endTerminals`), which its render body writes as a seam: rust's `shebang`. An immediate token continues the token before it, so its break is content: python's `escape_sequence_line_break` stands inside a string;
-- a kind whose text ends only at a line break (`lineTerminated`), at any level: a line comment and each part of it that runs to the end of the line. The break that ends such a text is its line's, whether it is the `\r` the text swallows of the `\r\n` after it or the break rust's doc comment content ends with. A lone `\r` further inside is a byte of the comment.
+- a kind whose text ends only at a line break (`lineTerminated`), at any level: a line comment and each part of it that runs to the end of the line. The break that ends such a text is its line's, whether it is the `\r` the text swallows of the `\r\n` after it or the break rust's doc comment content ends with. A lone `\r` further inside is a byte of the comment;
+- a part of a comment or directive (`triviaInterior`) whose text swallows the `\r` of its line's break (`carriageReturnKinds`), though it may also stop earlier: C#'s `preproc_arg`, which ends at the line break or before a `/*`. A text of its own has no `\n` after it to tell that its last `\r` is half of a break, so its kind says it.
 
 An entry of a side ends in layout whatever its kind, which the engine knows from its place (`Kid::ends_in_layout`, `TriviaText::write`): C#'s directives are extras of several tokens, the last one their line's break. The fact is stamped once, as `KindFlags::LAYOUT_BREAKS` (`kindFlagsOf`). The writer never reads it from a text. Cached per node map.
 

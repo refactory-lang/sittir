@@ -2,7 +2,7 @@
 //! source side record of its own over the same source.
 //!
 //! What the nodes of a parsed tree have in common hangs off its source side
-//! record: the source's entry, the entry starts, the addresses its records
+//! record: the source's entry, the positions, the addresses its records
 //! lie in, the `TextRef` chunks it counts, and the ranges of the source that
 //! writes replaced. The copies' source side record has all that, cut to what
 //! is copied. A write to an original and one to its copy then never meet,
@@ -19,7 +19,7 @@ use std::ops::Range;
 
 use super::borrowed::{set_side_of, side_in};
 use super::cell::{header_of, CellWord, ListCell, RELEASED};
-use super::side::{copied_fields, fill_replaced, read_entry_starts, read_source, read_spans, replaced_list_of_read, Replaced, RowFields, SideFacts};
+use super::side::{copied_fields, fill_replaced, positions_of, read_source, read_spans, replaced_list_of_read, PositionsAt, Replaced, RowFields};
 use super::{text_span, Address, ArenaChunks, ArenaError, ArenaRead, ChunkKind, ParsedWriter, RecordSpace, RunNodes};
 use crate::record::HEADER_WORDS;
 use crate::slot::ChangedEdges;
@@ -71,8 +71,11 @@ struct ParsedCopier<'a> {
     /// whose originals a replaced range names, each after its original.
     rows: Vec<(Address, RowFields)>,
     written: Vec<(Address, Address)>,
-    /// The bytes of each node copied, of which the entry starts are kept.
-    bytes: Vec<Span>,
+    /// The positions of the source copied from, when it has any, and the
+    /// copies' own: that of the original for each copy of a value with a text
+    /// of its own.
+    known: Option<PositionsAt>,
+    positions: Vec<(Address, Span)>,
     /// The copies of records a second row names, each held once more when
     /// the copy is whole.
     held: Vec<Address>,
@@ -105,6 +108,7 @@ impl ArenaChunks {
     pub(super) fn copy_parsed(&mut self, from: Address, asked: &[Address]) -> Result<ParsedCopies, ArenaError> {
         let source = read_source(self, from)?;
         let spans = read_spans(self, from)?;
+        let known = positions_of(self, from)?;
         let mut replaced = replaced_list_of_read(self, from)?.map_or(Ok(Vec::new()), |(_, list)| Replaced::read(self, list))?;
         replaced.sort_by_key(|range| range.node.address());
         self.hold_text(source)?;
@@ -126,7 +130,8 @@ impl ArenaChunks {
             extras: HashMap::default(),
             rows: Vec::new(),
             written: Vec::new(),
-            bytes: Vec::new(),
+            known,
+            positions: Vec::new(),
             held: Vec::new(),
             owed: Vec::new(),
             words: Vec::new(),
@@ -153,8 +158,7 @@ impl ParsedCopier<'_> {
             copies.push(self.copy_under(record)?);
             self.copy_sides()?;
         }
-        let starts = read_entry_starts(&self.writer, self.from)?.map(|starts| starts_in(starts, &mut self.bytes));
-        self.writer.keep_starts(starts);
+        self.writer.keep_positions(std::mem::take(&mut self.positions));
         if !self.ranges.is_empty() {
             self.ranges.sort_unstable_by_key(|range| (range.offset, range.node, range.side.code()));
             let words: Vec<u32> = std::iter::once(narrow(self.ranges.len())).chain(self.ranges.iter().flat_map(|range| range.words())).collect();
@@ -169,8 +173,6 @@ impl ParsedCopier<'_> {
     /// left to `copy_sides`.
     fn copy_under(&mut self, record: Address) -> Result<Address, ArenaError> {
         let top = self.copy_record(record)?;
-        let span = SideFacts::span_at(&self.writer, super::side_of(&self.writer, record)?)?.and_then(text_span);
-        self.bytes.push(span.ok_or(malformed("copied record's span", record))?);
         self.owe_under();
         while let Some(first) = self.naming.pop() {
             let copy = self.copy_record(first.record)?;
@@ -291,8 +293,9 @@ impl ParsedCopier<'_> {
             Some(rows) => rows.next.ok_or(malformed("copied rows over no side record", side))?,
         };
         let (mut words, mut entries) = (std::mem::take(&mut self.fields), std::mem::take(&mut self.entries));
-        if let Some(span) = copied_fields(&self.writer, under, self.from, self.to, &mut words, &mut entries)? {
-            self.writer.holds_text(span.entry())?;
+        match copied_fields(&self.writer, under, self.from, self.to, &mut words, &mut entries)? {
+            Some(span) => self.writer.holds_text(span.entry())?,
+            None => self.keep_position(record, copy)?,
         }
         let len = narrow(words.len());
         let fields = self.writer.alloc(len)?;
@@ -378,27 +381,25 @@ impl ParsedCopier<'_> {
         Ok(CellWord::of(copy, ChangedEdges::default())?.0 | cell.edges())
     }
 
+    /// Gives the copy at `copy` the position of its original at `original`,
+    /// a value with a text of its own, where the source copied from keeps one.
+    fn keep_position(&mut self, original: Address, copy: Address) -> Result<(), ArenaError> {
+        if let Some(span) = self.known.map(|known| known.of(&self.writer, original)).transpose()?.flatten() {
+            self.positions.push((copy, span));
+        }
+        Ok(())
+    }
+
     /// The cell of a copy of the `TextRef` the cell `cell` names, with its
-    /// edges, written for the copied tree (`ParsedWriter::copy_text_ref`).
+    /// edges, written for the copied tree (`ParsedWriter::text_ref`).
     fn copy_text(&mut self, cell: CellWord) -> Result<u32, ArenaError> {
-        let copy = self.writer.copy_text_ref(cell.address())?;
+        let text = self.writer.live_text_ref(cell.address())?;
+        let copy = self.writer.text_ref(&text)?;
+        if text_span(text).is_none() {
+            self.keep_position(cell.address(), copy)?;
+        }
         Ok(CellWord::of(copy, ChangedEdges::default())?.0 | cell.edges())
     }
-}
-
-/// Those of `starts`, a source's entry starts, that lie in one of `spans`,
-/// either end of a span included: what a render of the nodes there asks for.
-fn starts_in(starts: &[u32], spans: &mut [Span]) -> Vec<u32> {
-    spans.sort_unstable_by_key(|span| span.start);
-    let mut kept = Vec::new();
-    let mut from = 0;
-    for span in spans {
-        let first = starts.partition_point(|&start| start < span.start).max(from);
-        let last = starts.partition_point(|&start| start <= span.end).max(first);
-        kept.extend_from_slice(&starts[first..last]);
-        from = last;
-    }
-    kept
 }
 
 #[cfg(test)]
@@ -408,7 +409,7 @@ pub(super) mod tests {
     use crate::arena::copy::Tail;
     use crate::arena::count::tests::{Builder, LEAF, PAIR};
     use crate::arena::count::{held, Held, OWNED, SATURATED};
-    use crate::arena::side::{RunEntry, SideRecord};
+    use crate::arena::side::{read_positions, record_span, RunEntry, SideRecord};
     use crate::arena::{ArenaChunk, BuiltWriter, NodeSite, RunTable, CHUNK_WORDS, MAX_BUILT_CHUNKS};
     use crate::trivia_table::TriviaSide;
     use crate::types::{KindId, NodeIndex};
@@ -461,27 +462,54 @@ pub(super) mod tests {
         CellWord::of(at, ChangedEdges::default()).expect("a cell")
     }
 
-    fn write_node(writer: &mut ParsedWriter<'_>, node: &Node, read: Address, parent: Option<Address>, records: &mut Vec<Address>) -> Address {
+    /// What `write_node` wrote: each record, and the position of each value
+    /// with a text of its own.
+    #[derive(Default)]
+    struct Written {
+        records: Vec<Address>,
+        positions: Vec<(Address, Span)>,
+    }
+
+    /// Whether `node` is an error, whose text is a slice of the source.
+    fn holds_error(node: &Node) -> bool {
+        node.under.iter().any(|under| matches!(under, Child(node) if node.in_error))
+    }
+
+    /// Writes `node` of the source `text`, one inside a comment when `own`,
+    /// whose texts are its own.
+    fn write_node(writer: &mut ParsedWriter<'_>, text: &str, node: &Node, own: bool, read: Address, parent: Option<Address>, written: &mut Written) -> Address {
         let at = writer.alloc(4).expect("a record");
-        records.push(at);
+        written.records.push(at);
+        let bytes = |bytes: &Range<u32>| Span { start: bytes.start, end: bytes.end };
         let (mut child, mut list, mut run) = (0, vec![0], Vec::new());
         for under in &node.under {
             match under {
                 Child(node) => {
-                    let named = write_node(writer, node, read, Some(at), records);
+                    let named = write_node(writer, text, node, own, read, Some(at), written);
                     child = cell(named).0;
                     run.push(RunEntry::Record { at: named });
                 }
-                Item(node) => list.push(cell(write_node(writer, node, read, Some(at), records)).0),
-                Leaf(bytes) => list.push(cell(writer.read_text_ref(LEAF, Span { start: bytes.start, end: bytes.end }).expect("a TextRef")).0),
-                Extra(node) => run.push(RunEntry::Record { at: write_node(writer, node, read, Some(at), records) }),
+                Item(node) => list.push(cell(write_node(writer, text, node, own, read, Some(at), written)).0),
+                Leaf(held) if own => {
+                    let leaf = writer.own_text_ref(LEAF, &text.as_bytes()[bytes(held).range()]).expect("a TextRef");
+                    written.positions.push((leaf, bytes(held)));
+                    list.push(cell(leaf).0);
+                }
+                Leaf(held) => list.push(cell(writer.read_text_ref(LEAF, bytes(held)).expect("a TextRef")).0),
+                Extra(node) => run.push(RunEntry::Record { at: write_node(writer, text, node, !holds_error(node), read, Some(at), written) }),
             }
         }
         list[0] = narrow(list.len() - 1);
         let list = if list[0] == 0 { CellWord(0) } else { ListCell::word(writer.push(&list).expect("a run")).expect("a list cell") };
-        let bytes = writer.slice(KindId::BLANK, Span { start: node.bytes.start, end: node.bytes.end }).expect("a span");
-        writer.holds_text(bytes.entry()).expect("held by the side record's span");
-        let side = SideRecord { at: Some(bytes), parent, read: Some(read), run, held_by_error: node.in_error, ..SideRecord::default() };
+        let span = if own {
+            written.positions.push((at, bytes(&node.bytes)));
+            None
+        } else {
+            let span = writer.slice(KindId::BLANK, bytes(&node.bytes)).expect("a span");
+            writer.holds_text(span.entry()).expect("held by the side record's span");
+            Some(span)
+        };
+        let side = SideRecord { at: span, parent, read: Some(read), run, held_by_error: node.in_error, ..SideRecord::default() };
         let side = side.write_in(writer).expect("its side record");
         writer.names_read();
         writer.words_mut(at, 4).expect("its words").copy_from_slice(&[header(PAIR, 0), side.0, child, list.0]);
@@ -489,13 +517,14 @@ pub(super) mod tests {
     }
 
     /// `text` parsed as `root`, each of `sides` placed on a record by its
-    /// number, with the entry starts `starts`.
-    fn parse_with(arena: &mut ArenaChunks, text: &str, root: &Node, sides: &[(usize, TriviaSide, &[Entry])], starts: Option<&[u32]>) -> Parsed {
+    /// number.
+    fn parse_with(arena: &mut ArenaChunks, text: &str, root: &Node, sides: &[(usize, TriviaSide, &[Entry])]) -> Parsed {
         let source = arena.intern(text).expect("a source");
         let mut writer = ParsedWriter::new(arena);
         let read = writer.open_read(source).expect("its side record");
-        let mut records = Vec::new();
-        let at = write_node(&mut writer, root, read, None, &mut records);
+        let mut written = Written::default();
+        let at = write_node(&mut writer, text, root, false, read, None, &mut written);
+        let Written { records, positions } = written;
         for &(holder, side, entries) in sides {
             let mut cells = Vec::new();
             for entry in entries {
@@ -512,13 +541,13 @@ pub(super) mod tests {
             *rows.side_row_mut(side) = Some(RowFields::place_row(&mut writer, &cells).expect("a row"));
             RowFields::write_over(&mut writer, records[holder], held, old.as_ref(), rows).expect("placed");
         }
-        writer.keep_starts(starts.map(<[u32]>::to_vec));
+        writer.keep_positions(positions);
         writer.finish(source, Some(at)).expect("the tree's end");
         Parsed { side: read, records }
     }
 
     pub(in crate::arena) fn parse(arena: &mut ArenaChunks, text: &str, root: &Node) -> Parsed {
-        parse_with(arena, text, root, &[], None)
+        parse_with(arena, text, root, &[])
     }
 
     /// What an entry and all it holds spell, whatever their addresses: a
@@ -595,7 +624,7 @@ pub(super) mod tests {
                     format!("{}{:?}@{}{row}", range.node.packed_site(), range.side, range.offset)
                 })
                 .collect();
-            let bytes = fields.at.take().map(|at| (at.entry(), text_span(at)));
+            let bytes = fields.at.take().map(|at| (at.entry(), text_span(at))).or_else(|| fields.read.and_then(|read| Some((read_source(self.arena, read).ok()?, record_span(self.arena, of).ok()))));
             let placed = (fields.parent.take().is_some(), fields.read.take().is_some(), std::mem::take(&mut fields.held_by_error));
             fields.rows = RowFields::default();
             let rest = if fields.is_empty() { String::new() } else { format!("{fields:?}") };
@@ -629,7 +658,7 @@ pub(super) mod tests {
     fn tree() -> Node {
         let first = node(10..14, vec![Leaf(10..12)]);
         let second = node(15..20, vec![Child(node(16..19, vec![]))]);
-        let held = node(0..30, vec![Extra(node(5..9, vec![])), Item(first), Item(second), Extra(node(22..26, vec![])), Leaf(27..30)]);
+        let held = node(0..30, vec![Extra(node(5..9, vec![Leaf(7..9)])), Item(first), Item(second), Extra(node(22..26, vec![])), Leaf(27..30)]);
         let error = node(38..42, vec![Child(Node { bytes: 39..41, under: vec![], in_error: true })]);
         node(0..44, vec![Child(held), Extra(node(31..35, vec![])), Item(node(36..44, vec![Extra(error)]))])
     }
@@ -642,7 +671,7 @@ pub(super) mod tests {
     ];
 
     fn parsed(arena: &mut ArenaChunks) -> Parsed {
-        parse_with(arena, TEXT, &tree(), SIDES, Some(&[0, 5, 9, 22, 31, 38]))
+        parse_with(arena, TEXT, &tree(), SIDES)
     }
 
     /// Whether the record at `at` lies under the node of the record at `top`.
@@ -672,7 +701,7 @@ pub(super) mod tests {
         met.sort_unstable();
         met.dedup();
         let made = RunNodes::read_of(&arena, copies.records[0]).expect("a source side record");
-        let ends = SideRecord::read(&arena, made).expect("its side record").spans_and_starts.expect("its ends");
+        let ends = SideRecord::read(&arena, made).expect("its side record").spans_and_positions.expect("its ends");
         assert_ne!(made, side);
         assert_eq!(parsed_live(&arena) - before, narrow(met.len()) + 2, "each entry met, the source side record and its ends': {ends:?}");
         assert_eq!(read_source(&arena, made), read_source(&arena, side));
@@ -796,15 +825,17 @@ pub(super) mod tests {
     }
 
     #[test]
-    fn a_copy_keeps_the_entry_starts_within_its_nodes() {
-        assert_eq!(starts_in(&[0, 5, 9, 22, 31, 38], &mut [Span { start: 31, end: 35 }, Span { start: 5, end: 22 }, Span { start: 9, end: 12 }]), [5, 9, 22, 31]);
-        let other = "a\rbcdefg 123456789 123456789\n123456789 1234";
-        for (text, starts, kept) in [(TEXT, Some(&[0, 5, 9, 22, 31, 38][..]), Some(&[0, 5, 9, 22, 31][..])), (TEXT, None, None), ("a\r\nbcdefg 123456789 123456789 123456789 1234", Some(&[38][..]), Some(&[][..])), (other, Some(&[38][..]), Some(&[][..]))] {
-            let mut arena = Builder::new().arena;
-            let Parsed { side, records } = parse_with(&mut arena, text, &tree(), SIDES, starts);
-            let copy = arena.copy_parsed(side, &[records[NODE]]).expect("copied").records[0];
+    fn a_copy_keeps_the_positions_of_the_values_with_a_text_of_their_own() {
+        let mut arena = Builder::new().arena;
+        let Parsed { side, records } = parsed(&mut arena);
+        let known = read_positions(&arena, side).expect("its positions");
+        assert!(known.is_sorted_by_key(|&(at, _)| at));
+        for (n, spans) in [(NODE, vec![(5, 9), (7, 9), (22, 26), (31, 35)]), (LAST, vec![]), (0, vec![(5, 9), (7, 9), (22, 26), (31, 35)])] {
+            let copy = arena.copy_parsed(side, &[records[n]]).expect("copied").records[0];
             let made = RunNodes::read_of(&arena, copy).expect("a source side record");
-            assert_eq!(read_entry_starts(&arena, made).expect("its starts"), kept);
+            let mut kept = read_positions(&arena, made).expect("its positions");
+            kept.sort_unstable_by_key(|&(_, span)| (span.start, span.end));
+            assert_eq!(kept.iter().map(|&(_, span)| (span.start, span.end)).collect::<Vec<_>>(), spans, "record {n}: {known:?}");
         }
     }
 

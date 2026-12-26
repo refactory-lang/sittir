@@ -588,7 +588,7 @@ fn a_site_s_word_names_any_cell_of_every_record() {
 }
 
 #[test]
-fn a_record_kept_past_its_root_s_release_keeps_its_read_s_entry_starts_until_its_own_release() {
+fn a_record_kept_past_its_root_s_release_keeps_its_read_s_positions_until_its_own_release() {
     use sittir_core::arena::count::Held;
     use sittir_core::engine::Backing;
     let source = "fn f() {\n    // c\n    g(1);\n}\n";
@@ -598,8 +598,8 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_entry_starts_until_its
     let before = engine.written().built().allocated_bytes();
     let parse = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
     let root = parse.root.expect("a root");
-    let starts_of = |built: &dyn sittir_core::arena::ArenaRead| sittir_core::arena::read_entry_starts(built, parse.read).expect("the read's starts").map(<[u32]>::to_vec);
-    let (deepest, starts) = {
+    let positions_of = |built: &dyn sittir_core::arena::ArenaRead| sittir_core::arena::read_positions(built, parse.read).expect("the read's positions");
+    let (deepest, positions) = {
         let built = engine.written().built();
         let whole = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree from the root's record");
         let mut records = Vec::new();
@@ -609,18 +609,44 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_entry_starts_until_its
             }
             Visit::Enter
         });
-        (*records.last().expect("a record below the root"), starts_of(&*built))
+        (*records.last().expect("a record below the root"), positions_of(&*built))
     };
-    assert!(starts.as_ref().is_some_and(|starts| !starts.is_empty()), "the read keeps the start of its comment's node");
+    assert!(positions.iter().any(|(_, span)| &source[span.range()] == "// c"), "the read keeps the position of its comment");
     engine.written().built_mut().hold(deepest).expect("a count of the record below the root");
     engine.written().release(Held::Record(root), true).expect("the root's release");
     {
         let built = engine.written().built();
         sittir_core::engine::Records::over(&engine, &built, deepest).expect("a tree from the kept record");
-        assert_eq!(starts_of(&*built), starts, "the kept record keeps its read's starts");
+        assert_eq!(positions_of(&*built), positions, "the kept record keeps its read's positions");
     }
     engine.written().release(Held::Record(deepest), false).expect("the kept record's release");
-    assert_eq!(engine.written().built().allocated_bytes(), before, "the starts go with the last record of the read");
+    assert_eq!(engine.written().built().allocated_bytes(), before, "the positions go with the last record of the read");
+}
+
+/// A comment has texts of its own from its read on, in every leaf below it
+/// too, so one kept past the rest of its tree holds nothing of the input:
+/// the one hold left of that is its read's own side record's.
+#[test]
+fn a_comment_kept_past_its_tree_holds_nothing_of_its_input() {
+    use sittir_core::arena::count::Held;
+    use sittir_core::arena::{read_positions, record_span, ArenaRead, ChunkKind};
+    let source = format!("fn f() {{\n    /// docs\n    g(1);\n}}\nconst A: &str = \"{}\";\n", "x".repeat(4 << 20));
+    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+    let parse = engine.parse_records::<sittir_rust::render::AnyNode>(&source).expect("a parse");
+    let (comment, texts) = {
+        let built = engine.written().built();
+        let at = read_positions(&*built, parse.read).expect("the read's positions").into_iter().map(|(at, _)| at);
+        let (texts, records): (Vec<_>, Vec<_>) = at.partition(|at| built.chunk_kind(at.chunk()) == Some(ChunkKind::TextRefs));
+        let comment = records.into_iter().find(|&at| &source[record_span(&*built, at).expect("its bytes").range()] == "/// docs\n");
+        (comment.expect("the comment's record"), texts)
+    };
+    engine.written().built_mut().hold(comment).expect("a count of the comment's record");
+    engine.written().release(Held::Record(parse.root.expect("a root")), true).expect("the root's release");
+    engine.written().release(Held::Text(parse.source), false).expect("the side record's hold of the input");
+    let built = engine.written().built();
+    assert!(source::text(&*built, parse.source).is_err(), "no other hold of the input is left");
+    let kept: Vec<_> = texts.iter().map(|&at| std::str::from_utf8(built.resolve_text(at).expect("a text")).expect("UTF-8")).collect();
+    assert_eq!(kept, [" docs\n"]);
 }
 
 /// A plan call reads the nodes of one read: a name of another read is

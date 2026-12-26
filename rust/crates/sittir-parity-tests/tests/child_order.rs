@@ -17,7 +17,7 @@
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
 use sittir_core::arena::site::CellSite;
-use sittir_core::arena::{header_of, slot_into, slots_into, text_span, Address, ArenaError, ArenaRead, BodySlot, Cell, HydrateNode, NodeSite, ReadShape, RecordCells, RecordGrammar, RecordSink, SlotNode, WriteCell};
+use sittir_core::arena::{header_of, slot_into, slots_into, Address, ArenaError, ArenaRead, BodySlot, Cell, HydrateNode, NodeSite, ReadShape, RecordCells, RecordGrammar, RecordSink, SlotNode, WriteCell};
 use sittir_core::engine::{Backing as _, Descendant, Engine, EngineGrammar as _, Records};
 use sittir_core::query::Plan;
 use sittir_core::nodes::{Kid, Nodes as _};
@@ -95,8 +95,7 @@ fn tokens(text: &str) -> Vec<&str> {
 
 /// Where the parsed record at `at` starts in its source.
 fn start_of(arena: &dyn ArenaRead, at: Address) -> u32 {
-    let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
-    side.at.and_then(text_span).expect("a parsed record's span").start
+    sittir_core::arena::record_span(arena, at).expect("a parsed record's span").start
 }
 
 /// A Java creation's cells name its children in the order the source writes

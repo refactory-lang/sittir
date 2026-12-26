@@ -12768,6 +12768,7 @@ function objectStringLiteral$view(data: NodeData, handle: EngineHandle | undefin
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
@@ -12776,7 +12777,7 @@ function objectStringLiteral$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { elements: $with$elements, stringLiteralEncoding: $with$stringLiteralEncoding, [RECEIVER]: node };
-	(node as { [SELF]?: object })[SELF] = node;
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -20546,6 +20547,8 @@ export function viewNode(
 		case 264 /* AttributeTargetSpecifier */:
 		case 443 /* InterpolationFormatClause */:
 		case 166 /* CharacterLiteralContent */:
+		case 168 /* StringLiteralContent */:
+		case 169 /* StringLiteralEncoding */:
 		case 171 /* RawStringLiteralText */:
 		case 1 /* Identifier */:
 		case 175 /* PreprocIfText2 */:
@@ -20569,8 +20572,6 @@ export function viewNode(
 		case 243 /* RawStringEnd */:
 		case 244 /* RawStringContent */:
 			return leafView(data, handle, route);
-		case 168 /* StringLiteralContent */:
-		case 169 /* StringLiteralEncoding */:
 		case 179 /* PreprocArg */:
 			return interiorLeafView(data, handle, route);
 	}

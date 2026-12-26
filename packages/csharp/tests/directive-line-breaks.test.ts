@@ -52,7 +52,7 @@ describe.each(['object', 'arena'] as const)('a directive beside a member, in %s 
 		expect([foo, baz, foo.$with.content(baz.content())].map((region) => print(region.content()))).toEqual(['Foo bar', 'Baz', 'Baz']);
 		expect(print(foo.$with.content(foo.content()))).toBe(lines(newline, '#region Foo bar', ''));
 		expect(print(foo.$with.content(baz.content()))).toBe(lines(newline, '#region Baz', ''));
-		expect(print(foo.$with.content(engine.build.preprocArg('Other')))).toBe(lines(newline, '#region Other', ''));
+		for (const other of ['Other', 'Other\r']) expect(print(foo.$with.content(engine.build.preprocArg(other)))).toBe(lines(newline, '#region Other', ''));
 	});
 
 	it.each(SPELLINGS)('keeps a line continuation in its argument, read with %j and written with %j', async (own, newline) => {

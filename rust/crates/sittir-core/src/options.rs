@@ -160,10 +160,11 @@ impl KindFlags {
     /// depth member, a line continuation), a token that is either line breaks
     /// or holds none (go's statement terminator, java's line terminator after
     /// a text block's opening delimiter), a token whose own last piece is its
-    /// line's break (rust's shebang), and a kind whose text ends only at a
-    /// line break, a line comment and each part of it that runs to the end of
-    /// the line. The text of any entry of a side ends so, whatever its kind
-    /// (`TriviaText::write`).
+    /// line's break (rust's shebang), a kind whose text ends only at a line
+    /// break, a line comment and each part of it that runs to the end of the
+    /// line, and a part of a directive whose text takes the `\r` of its
+    /// line's break (`SWALLOWS_CR`), C#'s directive argument. The text of any
+    /// entry of a side ends so, whatever its kind (`TriviaText::write`).
     pub const LAYOUT_BREAKS: Self = Self(1 << 6);
     /// A kind whose text can stop between the two bytes of a `\r\n` that is
     /// its line's: its pattern takes a `\r` where it takes no `\n`. A `\r`

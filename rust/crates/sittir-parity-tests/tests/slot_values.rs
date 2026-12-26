@@ -9,8 +9,7 @@
 //! count's kind is its token's, as a query and an accessor's word read it.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::side::SideRecord;
-use sittir_core::arena::{slot_values_into, text_span, Address, ArenaRead, BodySlot, Cell, CellWord, HydrateNode, NodeSite, RecordCells, RecordGrammar, RecordShape, SlotHit};
+use sittir_core::arena::{slot_values_into, Address, ArenaRead, BodySlot, Cell, CellWord, HydrateNode, NodeSite, RecordCells, RecordGrammar, RecordShape, SlotHit};
 use sittir_core::engine::{Backing, Engine, EngineGrammar, Records};
 use sittir_core::nodes::{Kid, Nodes};
 use sittir_core::options::ResolvedOptions;
@@ -32,10 +31,6 @@ fn with_query<G: EngineGrammar, B: Backing<G>, R>(backing: &B, answer: impl FnOn
     let delimiter = |nodes: &mut dyn Nodes<'_>, at: &Kid| backing.grammar().delimiter(nodes, at);
     let unit_text = |kind: KindId| backing.unit_text(kind);
     answer(&QueryCtx { source: backing.source().as_bytes(), stamp: &stamp, router: &router, delimiter: &delimiter, unit_text: &unit_text })
-}
-
-fn side_of(arena: &dyn ArenaRead, at: Address) -> SideRecord {
-    SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record")
 }
 
 /// Whether the record at `at`, of shape `shape`, is a token its spelling
@@ -67,7 +62,7 @@ fn decoded<G: RecordGrammar, N: RecordCells, B: Backing<G>>(arena: &dyn ArenaRea
                 SlotHit::Text(text) => (None, Some(text.to_vec())),
                 SlotHit::Node(node) => {
                     let bytes = match node.site {
-                        NodeSite::Record(record) => side_of(arena, record).at.and_then(text_span).map(|span| source[span.range()].to_vec()),
+                        NodeSite::Record(record) => sittir_core::arena::record_span(arena, record).ok().map(|span| source[span.range()].to_vec()),
                         NodeSite::Leaf(site) => {
                             let shape = N::shape(arena.header_kind(site.holder).expect("a header")).expect("a holder's shape");
                             let cell = *shape.cells.iter().find(|cell| cell.word == site.word).expect("the leaf's cell");

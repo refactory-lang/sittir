@@ -18,7 +18,7 @@ import type { ChunkWords, ReadIdentity, TreeHandle, TriviaSideName } from './rea
 import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapCodes, headerGapKinds, headerKind, headerSideBits, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, storedSeparatorIn, siteIndexIn, siteKey, type BuiltSide, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type SideSpan, type RecordCell } from './record-cell.ts';
+import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodePosition, decodeSideRead, decodeSideRows, decodeSideSource, decodeSideSpan, headerGapCodes, headerGapKinds, headerKind, headerSideBits, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, storedSeparatorIn, siteIndexIn, siteKey, type BuiltSide, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { isKeptRun, ListChange, type KeptRun } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
@@ -1719,7 +1719,7 @@ export class Arena {
 	/** `use`'s answer, given a TextRef of `kind` over the built leaf text `text` for the length of the call: the one its holder names while that one is live and of `kind`, else a new one, freed once `use` returns. */
 	withLeafTextRef<T>(kind: number, text: BuiltText, use: (textRef: number) => T): T {
 		this.#crossReleases();
-		if (this.#live(text) && this.#textRefFields(text.at).kind === kind) return use(text.at);
+		if (this.#live(text) && this.textRefFields(text.at).kind === kind) return use(text.at);
 		const own = this.placeTextRef(kind, text);
 		try {
 			return use(own);
@@ -1743,7 +1743,7 @@ export class Arena {
 		if (refs === undefined) throw new Error(`a built cell names no TextRef at ${at}`);
 		const word = wordOf(at, this.format);
 		if (!hasBit(this.#cells[chunk]!, TEXT_REF_BITS_WORD, word)) throw new Error(`no live TextRef starts at ${at}`);
-		const built: BuiltText = { at, text: this.#textOfFields(decodeTextRef(refs, word, this.format), at), data: refs };
+		const built: BuiltText = { at, text: this.textOfFields(decodeTextRef(refs, word, this.format), at), data: refs };
 		(this.#textRefAt[chunk] ??= new Map()).set(at, built);
 		return built;
 	}
@@ -1766,12 +1766,14 @@ export class Arena {
 		return this.#textRefChunks[chunk]?.refs;
 	}
 
-	/** The kind, the source entry and the byte span of it that the TextRef at `textRef`, a read's slice, names. */
-	textRefSlice(textRef: number): { readonly kind: number; readonly entry: number; readonly span: ByteSpan } {
-		const { refs } = this.#textRefChunk(chunkOf(textRef, this.format), textRef);
-		const { kind, entry, offset, length } = decodeTextRef(refs, wordOf(textRef, this.format), this.format);
-		if (length === undefined) throw new Error(`the TextRef at ${textRef} names a whole entry, which is no span of a read's source`);
-		return { kind, entry, span: { start: offset, end: offset + length } };
+	/** What the TextRef at `textRef` holds: its kind, its pool entry, and the slice of it that it names, if any. */
+	textRefFields(textRef: number): TextRefFields {
+		return decodeTextRef(this.#textRefChunk(chunkOf(textRef, this.format), textRef).refs, wordOf(textRef, this.format), this.format);
+	}
+
+	/** The bytes the leaf whose TextRef at `textRef`, named by a cell of the read's record at `holder`, holds `fields` took in its source: its slice of the source, or, inside a comment, its position. */
+	leafSpan(holder: number, textRef: number, { offset, length }: TextRefFields = this.textRefFields(textRef)): ByteSpan {
+		return length === undefined ? this.#positionOf(this.readOf(holder), textRef) : { start: offset, end: offset + length };
 	}
 
 	/** Whether the cell at `word` and `item` of the read's record at `holder` names the record's own node, as its side record says. */
@@ -1782,7 +1784,7 @@ export class Arena {
 
 	/** The site of the cell that names the read's record at `holder`'s own node, as its side record says; `undefined` when no cell names it. */
 	#ownSite(holder: number): CellSite | undefined {
-		return this.#ownSiteUnder(sideUnderRows(this, this.#sideWordOf(holder)));
+		return this.#ownSiteUnder(this.#sideUnder(holder));
 	}
 
 	#ownSiteUnder(side: number): CellSite | undefined {
@@ -1949,15 +1951,11 @@ export class Arena {
 
 	/** Where `side` of the node a parse left that `key` names starts in its source: a trailing side where the node ends; a leading or inner side where the first record its parse placed there starts, else where the node starts. */
 	#sideOffset(key: number, node: number, site: number, side: TriviaSideName, read: ReadIdentity | undefined): number {
-		const span = site === 0 ? this.#parsedSpan(node) : this.#siteSpan(key, node, site, read);
+		const span = site === 0 ? this.recordSpan(node) : this.#siteSpan(key, node, site, read);
 		if (side === 'trailing') return span.end;
 		const placed = this.#placedRow(this.#sideWordOf(node), site, side);
 		const first = placed === undefined || placed === 0 ? undefined : this.#rowEntries(placed).find((entry) => (entry as { readonly $record?: number }).$record !== undefined);
-		return first === undefined ? span.start : this.#parsedSpan((first as { readonly $record: number }).$record).start;
-	}
-
-	#parsedSpan(at: number): ByteSpan {
-		return (coordinateOf(parsedPosition(this.tree, at)) as unknown as { readonly $span: ByteSpan }).$span;
+		return first === undefined ? span.start : this.recordSpan((first as { readonly $record: number }).$record).start;
 	}
 
 	/** The bytes of the node at the packed `site` of the record a parse left at `node`: a leaf's from its cell, a unit's, which its cell keeps no span of, from the source (`unitSpan`). */
@@ -1965,7 +1963,7 @@ export class Arena {
 		const [word, item] = unpackedSite(site, this.format.nodeId);
 		const cell = this.#cellAt(node, this.#cellPlace(this.kindAt(node), word), item);
 		if (cell?.form === 'unit') return this.#unitSpan(key, read);
-		if (cell?.form === 'leaf') return this.textRefSlice(cell.text).span;
+		if (cell?.form === 'leaf') return this.leafSpan(node, cell.text);
 		throw new Error(`the site at word ${word}, item ${item} of the record at ${node} names no leaf or unit`);
 	}
 
@@ -2105,7 +2103,7 @@ export class Arena {
 		const edges = cell & 3;
 		if (held.form === 'child') {
 			const { kind, at } = held;
-			if (kind === ERROR_KIND_ID || this.writtenPlaces(kind) === undefined) return this.#textCell(kind, this.#sourceTextOf(at)) + edges;
+			if (kind === ERROR_KIND_ID || this.writtenPlaces(kind) === undefined) return this.#textCell(kind, this.readText(at, this.recordSpan(at))) + edges;
 			const read = this.parsed(at);
 			if (!read || keepsSource(this.engine().trivia, kind)) {
 				if (keeps) {
@@ -2119,8 +2117,8 @@ export class Arena {
 			copies.push({ record, from: at, kind });
 			return builtCell(record.at, edges);
 		}
-		const { kind, length } = this.#textRefFields(held.text);
-		if (length !== undefined) return this.#textCell(kind, this.textOf(held.text)) + edges;
+		const fields = this.textRefFields(held.text);
+		if (fields.length !== undefined) return this.#textCell(fields.kind, this.textOfFields(fields, held.text)) + edges;
 		return builtCell(this.#copyTextRef(held.text), edges);
 	}
 
@@ -2457,9 +2455,10 @@ export class Arena {
 		const at = typeof entry === 'object' && entry !== null ? (entry as { readonly $record?: number }).$record : undefined;
 		if (at === undefined || !this.parsed(at) || this.readOf(at) !== read) return entry;
 		if (replaced.some((range) => range.node === at && range.site === 0 && range.side === this.format.sideCodes.inner)) return entry;
-		const coordinate = coordinateOf(parsedPosition(this.tree, at)) as unknown as { readonly $span: ByteSpan; readonly $type: number };
-		if (coordinate.$type === ERROR_KIND_ID) return { $type: ERROR_KIND_ID, $text: this.readText(at, coordinate.$span) } as WireNode;
-		return { $node: at, $span: coordinate.$span, $type: coordinate.$type } as WireNode;
+		const kind = this.kindAt(at);
+		const span = this.recordSpan(at);
+		if (kind === ERROR_KIND_ID) return { $type: ERROR_KIND_ID, $text: this.readText(at, span) } as WireNode;
+		return { $node: at, $span: span, $type: kind } as WireNode;
 	}
 
 	/** The cell `place` names in the record at `at`, at `item` of a list; none past the list's items. */
@@ -2730,10 +2729,6 @@ export class Arena {
 		});
 	}
 
-	#textRefFields(textRef: number): TextRefFields {
-		return decodeTextRef(this.textRefs(textRef)!, wordOf(textRef, this.format), this.format);
-	}
-
 	#mintedHere(at: number): boolean {
 		for (let n = this.#scopeStart; n < this.#mintedCount; n++) {
 			const first = this.#minted[n]!;
@@ -2866,7 +2861,7 @@ export class Arena {
 		if (site === undefined) this.#refuseOtherKind(link.at, kind);
 		else {
 			const cell = this.#cellAt(link.at, this.#cellPlace(this.kindAt(link.at), site[0]!), site[1]!);
-			const holds = cell?.form === 'leaf' && cell.kind === kind && (built === undefined ? isSameSpan(this.textRefSlice(cell.text).span, named!.$span) : cell.text === built.$textRef.at);
+			const holds = cell?.form === 'leaf' && cell.kind === kind && (built === undefined ? isSameSpan(this.leafSpan(link.at, cell.text), named!.$span) : cell.text === built.$textRef.at);
 			if (!holds) throw new Error(noLongerHolds(link.at, `the leaf of kind ${kind}`));
 		}
 		return this.#routeUp(link, site === undefined ? [] : [this.#stepsAt(link.at, site[0]!, site[1]!)]);
@@ -3231,10 +3226,10 @@ export class Arena {
 		return { link, word, item, at, allocation, read: OTHER_READ, root };
 	}
 
-	/** The text `span` covers in the source the read's record at `node` was read from, `known` that source's entry when its caller already has it. */
-	readText(node: number, span: { readonly start: number; readonly end: number }, known?: number): string {
+	/** The text `span` covers in the source the read's record at `node` was read from. */
+	readText(node: number, span: ByteSpan): string {
 		this.liveWords(node);
-		return this.spanText(this.sourceText(known ?? this.sourceOf(node), node), node, span);
+		return this.spanText(this.sourceText(this.sourceOf(node), node), node, span);
 	}
 
 	liveWords(node: number): ChunkWords {
@@ -3303,14 +3298,14 @@ export class Arena {
 
 	/** The text the TextRef at `textRef` names: its pool entry's whole text, or its slice of it, through the entry's `SourceText`. */
 	textOf(textRef: number): string {
-		const { refs } = this.#textRefChunk(chunkOf(textRef, this.format), textRef);
-		return this.#textOfFields(decodeTextRef(refs, wordOf(textRef, this.format), this.format), textRef);
+		return this.textOfFields(this.textRefFields(textRef), textRef);
 	}
 
-	#textOfFields({ entry, offset, length }: TextRefFields, textRef: number): string {
-		const source = this.sourceText(entry, textRef);
-		if (length !== undefined) return this.spanText(source, textRef, { start: offset, end: offset + length });
-		return source.text ?? this.#wholeText(source, textRef);
+	/** The text the TextRef holding `fields` names (`textOf`), `node` the address of what is asked for, which a refusal names. */
+	textOfFields({ entry, offset, length }: TextRefFields, node: number): string {
+		const source = this.sourceText(entry, node);
+		if (length !== undefined) return this.spanText(source, node, { start: offset, end: offset + length });
+		return source.text ?? this.#wholeText(source, node);
 	}
 
 	#textRefChunk(chunk: number, textRef: number): TextRefChunk {
@@ -3331,26 +3326,34 @@ export class Arena {
 		return built;
 	}
 
-	/** The address of the source entry the read's record at `at` was read from, the one its span names, `words` the chunk that holds the record when its caller already has it. */
-	sourceOf(at: number, words: ArrayLike<number> = this.words(at, 2)): number {
-		return this.#sourceSpan(at, words).entry;
+	/** The address of the source entry the read's record at `at` was read from, which its read's own side record names. */
+	sourceOf(at: number): number {
+		const read = this.readOf(at);
+		const source = decodeSideSource(this.words(read, 1), wordOf(read, this.format), this.format);
+		if (source === undefined) throw new Error(`the read at ${read} names no source`);
+		return source;
 	}
 
-	#sourceSpan(at: number, words: ArrayLike<number> = this.words(at, 2)): SideSpan {
-		const side = sideUnderRows(this, words[wordOf(at, this.format) + 1]!);
-		const span = side === 0 ? undefined : decodeSideSpan(this.words(side, 1), wordOf(side, this.format), this.format);
-		if (span === undefined) throw new Error(`the record at ${at} holds no span, so no read wrote it`);
+	/** The bytes the read's record at `at` took in its source: its side record's span, or, for a comment's and one inside a comment, whose cells hold texts of their own, its position. */
+	recordSpan(at: number): ByteSpan {
+		const side = this.#sideUnder(at);
+		const held = side === 0 ? undefined : decodeSideSpan(this.words(side, 1), wordOf(side, this.format), this.format);
+		return held?.span ?? this.#positionOf(this.#readUnder(at, side), at);
+	}
+
+	#positionOf(read: number, at: number): ByteSpan {
+		const span = decodePosition(this, read, at);
+		if (span === undefined) throw new Error(`the read at ${read} keeps no position of the value at ${at}`);
 		return span;
 	}
 
-	#sourceTextOf(at: number): string {
-		const { entry, span } = this.#sourceSpan(at);
-		return this.spanText(this.sourceText(entry, at), at, span);
+	#sideUnder(at: number): number {
+		return sideUnderRows(this, this.#sideWordOf(at));
 	}
 
-	/** The address of the own side record of the read that left the record at `at`, which every record that read left names, `words` the chunk that holds the record when its caller already has it. */
-	readOf(at: number, words: ArrayLike<number> = this.words(at, 2)): number {
-		return this.#readUnder(at, sideUnderRows(this, words[wordOf(at, this.format) + 1]!));
+	/** The address of the own side record of the read that left the record at `at`, which every record that read left names. */
+	readOf(at: number): number {
+		return this.#readUnder(at, this.#sideUnder(at));
 	}
 
 	#readUnder(at: number, side: number): number {
@@ -3359,11 +3362,11 @@ export class Arena {
 		return read;
 	}
 
-	/** The node a read left that `name` names past a call: the handle of its record, or, for a node a cell of the record names, its read data, its kind, span and source taken from its TextRef when `name` carries one. */
+	/** The node a read left that `name` names past a call: the handle of its record, or, for a node a cell of the record names, its read data, its kind, span and text taken by its TextRef when `name` carries one. */
 	named(name: { readonly $node: number; readonly $site?: CellSite; readonly $span: { readonly start: number; readonly end: number }; readonly $type: number } | NamedLeaf, link: Link | null = null, word = NO_STEP, item = -1): unknown {
 		if ('$textRef' in name) {
-			const { kind, entry, span } = this.textRefSlice(name.$textRef);
-			return parsedLeaf(this, name.$node, kind, span, name.$site, this.liveWords(name.$node), undefined, entry, link);
+			const text = this.textRefFields(name.$textRef);
+			return parsedLeaf(this, name.$node, text.kind, this.leafSpan(name.$node, name.$textRef, text), name.$site, this.liveWords(name.$node), undefined, text, link);
 		}
 		return name.$site === undefined ? this.node(name.$node, link, word, item) : parsedLeaf(this, name.$node, name.$type, name.$span, name.$site, this.liveWords(name.$node), undefined, undefined, link);
 	}
