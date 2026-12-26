@@ -4,10 +4,12 @@ import type {
 	ArmInput,
 	BuildInput,
 	PathInput,
+	StatedInput,
 	StructureInput,
 	TailInput,
 	Text,
-	Unmapped
+	Unmapped,
+	WrappedBuild
 } from '@sittir/types/vocabulary';
 import type { TypeScriptMap, Pair$465 } from './map.js';
 import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
@@ -178801,9 +178803,26 @@ const comment_line = (input: PathInput<TypeScriptMap, 'comment.line'>): ReturnTy
 	refuseOtherPath('comment.line', input);
 	return comment_line$129(input);
 };
-const declaration_function = (
+function declaration_function<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>>
+):
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.generatorFunctionDeclaration>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.functionDeclaration>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >;
+function declaration_function(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.function', input);
 	if ((input.$modifiers ?? []).includes('generator') && input.name !== undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_function$249(input);
@@ -178815,17 +178834,42 @@ const declaration_function = (
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_function$247(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.function: no seat of the root sets the modifiers it states');
-};
-const declaration_function_signature = (
+}
+
+function declaration_function_signature<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.functionSignature>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_function_signature(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.function.signature', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_function_signature$300(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_function_signature$300(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.function.signature: no seat of the root sets the modifiers it states');
-};
-const declaration_import_alias = (input: PathInput<TypeScriptMap, 'declaration.import.alias'>) => {
+}
+
+function declaration_import_alias<const I>(
+	input: StatedInput<I, PathInput<TypeScriptMap, 'declaration.import.alias'>>
+):
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.importAliasEntityName>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.importAliasExternalModuleReference>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >;
+function declaration_import_alias(input: PathInput<TypeScriptMap, 'declaration.import.alias'>) {
 	refuseOtherPath('declaration.import.alias', input);
 	if (input.name !== undefined && input.path !== undefined && input.module === undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(input);
@@ -178837,7 +178881,8 @@ const declaration_import_alias = (input: PathInput<TypeScriptMap, 'declaration.i
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_import_clause = (
 	input: PathInput<TypeScriptMap, 'declaration.import.clause'>
 ): ReturnType<typeof b.importClause> => {
@@ -178857,58 +178902,119 @@ const declaration_import_specifier = (
 	if (input.name !== undefined && input.export === undefined) return declaration_import_specifier$414(input);
 	return declaration_import_specifier$415(input);
 };
-const declaration_member_accessor_getter = (
+function declaration_member_accessor_getter<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter'>,
 		declaration_member_accessor_getter$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter$470(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_accessor_getter$470(input),
 		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter$470_attributes)
 	});
-};
-const declaration_member_accessor_getter_private = (
+}
+
+function declaration_member_accessor_getter_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>,
+			declaration_member_accessor_getter_private$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>,
 		declaration_member_accessor_getter_private$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter.private', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter_private$470(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_accessor_getter_private$470(input),
 		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter_private$470_attributes)
 	});
-};
-const declaration_member_accessor_getter_protected = (
+}
+
+function declaration_member_accessor_getter_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>,
+			declaration_member_accessor_getter_protected$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>,
 		declaration_member_accessor_getter_protected$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter.protected', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter_protected$470(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_accessor_getter_protected$470(input),
 		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter_protected$470_attributes)
 	});
-};
-const declaration_member_accessor_getter_public = (
+}
+
+function declaration_member_accessor_getter_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>,
+			declaration_member_accessor_getter_public$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter_public(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>,
 		declaration_member_accessor_getter_public$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter.public', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter_public$470(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_accessor_getter_public$470(input),
 		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter_public$470_attributes)
 	});
-};
+}
+
 const declaration_member_accessor_getter_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>,
@@ -178981,58 +179087,119 @@ const declaration_member_accessor_getter_signature_public = (
 	refuseOtherPath('declaration.member.accessor.getter.signature.public', input);
 	return declaration_member_accessor_getter_signature_public$473(input);
 };
-const declaration_member_accessor_setter = (
+function declaration_member_accessor_setter<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter'>,
 		declaration_member_accessor_setter$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter$471(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_accessor_setter$471(input),
 		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter$471_attributes)
 	});
-};
-const declaration_member_accessor_setter_private = (
+}
+
+function declaration_member_accessor_setter_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>,
+			declaration_member_accessor_setter_private$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>,
 		declaration_member_accessor_setter_private$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter.private', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter_private$471(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_accessor_setter_private$471(input),
 		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter_private$471_attributes)
 	});
-};
-const declaration_member_accessor_setter_protected = (
+}
+
+function declaration_member_accessor_setter_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>,
+			declaration_member_accessor_setter_protected$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>,
 		declaration_member_accessor_setter_protected$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter.protected', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter_protected$471(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_accessor_setter_protected$471(input),
 		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter_protected$471_attributes)
 	});
-};
-const declaration_member_accessor_setter_public = (
+}
+
+function declaration_member_accessor_setter_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>,
+			declaration_member_accessor_setter_public$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter_public(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>,
 		declaration_member_accessor_setter_public$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter.public', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter_public$471(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_accessor_setter_public$471(input),
 		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter_public$471_attributes)
 	});
-};
+}
+
 const declaration_member_accessor_setter_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature'>,
@@ -179105,55 +179272,116 @@ const declaration_member_accessor_setter_signature_public = (
 	refuseOtherPath('declaration.member.accessor.setter.signature.public', input);
 	return declaration_member_accessor_setter_signature_public$474(input);
 };
-const declaration_member_constructor = (
+function declaration_member_constructor<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.constructorDeclaration>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_constructor(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.member.constructor', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_constructor$489(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_constructor$489(input),
 		decorators: (input.attributes ?? []).map(declaration_member_constructor$489_attributes)
 	});
-};
-const declaration_member_constructor_private = (
+}
+
+function declaration_member_constructor_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.constructor.private'>,
+			declaration_member_constructor_private$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.constructorDeclaration>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_constructor_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.private'>,
 		declaration_member_constructor_private$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.constructor.private', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_constructor_private$489(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_constructor_private$489(input),
 		decorators: (input.attributes ?? []).map(declaration_member_constructor_private$489_attributes)
 	});
-};
-const declaration_member_constructor_protected = (
+}
+
+function declaration_member_constructor_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.constructor.protected'>,
+			declaration_member_constructor_protected$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.constructorDeclaration>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_constructor_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.protected'>,
 		declaration_member_constructor_protected$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.constructor.protected', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_constructor_protected$489(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_constructor_protected$489(input),
 		decorators: (input.attributes ?? []).map(declaration_member_constructor_protected$489_attributes)
 	});
-};
-const declaration_member_constructor_public = (
+}
+
+function declaration_member_constructor_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.constructor.public'>,
+			declaration_member_constructor_public$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.constructorDeclaration>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_constructor_public(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.public'>,
 		declaration_member_constructor_public$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.constructor.public', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_constructor_public$489(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_constructor_public$489(input),
 		decorators: (input.attributes ?? []).map(declaration_member_constructor_public$489_attributes)
 	});
-};
+}
+
 const declaration_member_enum_member = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 ): ReturnType<typeof b.enumBodyElementName> | ReturnType<typeof b.enumAssignment> => {
@@ -179296,52 +179524,104 @@ const declaration_member_field_signature_public = (
 	refuseOtherPath('declaration.member.field.signature.public', input);
 	return declaration_member_field_signature_public$357(input);
 };
-const declaration_member_method = (
+function declaration_member_method<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.member.method', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_method$469(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_method$469(input),
 		decorators: (input.attributes ?? []).map(declaration_member_method$469_attributes)
 	});
-};
-const declaration_member_method_private = (
+}
+
+function declaration_member_method_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.private'>,
 		declaration_member_method_private$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.method.private', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_method_private$469(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_method_private$469(input),
 		decorators: (input.attributes ?? []).map(declaration_member_method_private$469_attributes)
 	});
-};
-const declaration_member_method_protected = (
+}
+
+function declaration_member_method_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.protected'>, declaration_member_method_protected$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.protected'>,
 		declaration_member_method_protected$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.method.protected', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_method_protected$469(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_method_protected$469(input),
 		decorators: (input.attributes ?? []).map(declaration_member_method_protected$469_attributes)
 	});
-};
-const declaration_member_method_public = (
+}
+
+function declaration_member_method_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_public(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.member.method.public', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_method_public$469(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_method_public$469(input),
 		decorators: (input.attributes ?? []).map(declaration_member_method_public$469_attributes)
 	});
-};
+}
+
 const declaration_member_method_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature'>,
@@ -179450,55 +179730,116 @@ const declaration_member_method_signature_static_public = (
 	refuseOtherPath('declaration.member.method.signature.static.public', input);
 	return declaration_member_method_signature_static_public$472(input);
 };
-const declaration_member_method_static = (
+function declaration_member_method_static<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.member.method.static', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_method_static$469(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_method_static$469(input),
 		decorators: (input.attributes ?? []).map(declaration_member_method_static$469_attributes)
 	});
-};
-const declaration_member_method_static_private = (
+}
+
+function declaration_member_method_static_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.method.static.private'>,
+			declaration_member_method_static_private$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.static.private'>,
 		declaration_member_method_static_private$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.method.static.private', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_method_static_private$469(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_method_static_private$469(input),
 		decorators: (input.attributes ?? []).map(declaration_member_method_static_private$469_attributes)
 	});
-};
-const declaration_member_method_static_protected = (
+}
+
+function declaration_member_method_static_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.method.static.protected'>,
+			declaration_member_method_static_protected$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.static.protected'>,
 		declaration_member_method_static_protected$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.method.static.protected', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_method_static_protected$469(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_method_static_protected$469(input),
 		decorators: (input.attributes ?? []).map(declaration_member_method_static_protected$469_attributes)
 	});
-};
-const declaration_member_method_static_public = (
+}
+
+function declaration_member_method_static_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.method.static.public'>,
+			declaration_member_method_static_public$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static_public(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.static.public'>,
 		declaration_member_method_static_public$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.member.method.static.public', input);
 	if ((input.attributes ?? []).length === 0) return declaration_member_method_static_public$469(input);
 	return b.classBodyMemberMethod({
 		methodDefinition: declaration_member_method_static_public$469(input),
 		decorators: (input.attributes ?? []).map(declaration_member_method_static_public$469_attributes)
 	});
-};
+}
+
 const declaration_member_property = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.property'>, declaration_member_property$Slots>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
@@ -179610,24 +179951,33 @@ const declaration_member_static_block = (
 	refuseOtherPath('declaration.member.static_block', input);
 	return declaration_member_static_block$287(input);
 };
-const declaration_module = (
-	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
-) => {
+function declaration_module<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.internalModule>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_module(input: ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>) {
 	refuseOtherPath('declaration.module', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module$311(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module$311(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.module: no seat of the root sets the modifiers it states');
-};
-const declaration_module_external = (
+}
+
+function declaration_module_external<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.module>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_module_external(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.module.external', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module_external$310(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module_external$310(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.module.external: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_module_global = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
 ): ReturnType<typeof b.ambientDeclaration.global> => {
@@ -179642,9 +179992,20 @@ const declaration_parameter_receiver = (
 	refuseOtherPath('declaration.parameter.receiver', input);
 	return declaration_parameter_receiver$493(input);
 };
-const declaration_type_class = (
+function declaration_type_class<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>>
+):
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.abstractClassDeclaration>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >
+	| WrappedBuild<I, never, 'ambient', ReturnType<typeof b.classDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_type_class(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.class', input);
 	if ((input.$modifiers ?? []).includes('abstract') && input.name !== undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_class$309(input);
@@ -179656,73 +180017,127 @@ const declaration_type_class = (
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_class$244(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.class: no seat of the root sets the modifiers it states');
-};
-const declaration_type_enum = (
+}
+
+function declaration_type_enum<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.enumDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_type_enum(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.enum', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_enum$317(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_enum$317(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.enum: no seat of the root sets the modifiers it states');
-};
-const declaration_type_interface = (
+}
+
+function declaration_type_interface<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	>
+): WrappedBuild<
+	I,
+	never,
+	'ambient',
+	ReturnType<typeof b.interfaceDeclaration>,
+	ReturnType<typeof b.ambientDeclaration>
+>;
+function declaration_type_interface(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.interface', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_interface$315(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_interface$315(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.interface: no seat of the root sets the modifiers it states');
-};
-const declaration_type_type_alias = (
+}
+
+function declaration_type_type_alias<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
+	>
+): WrappedBuild<
+	I,
+	never,
+	'ambient',
+	ReturnType<typeof b.typeAliasDeclaration>,
+	ReturnType<typeof b.ambientDeclaration>
+>;
+function declaration_type_type_alias(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.type_alias', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$320(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_type_alias$320(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.type_alias: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_type_parameter = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
 	refuseOtherPath('declaration.type_parameter', input);
 	return declaration_type_parameter$359(input);
 };
-const declaration_variable_constant = (
+function declaration_variable_constant<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.lexicalDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_variable_constant(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.variable.constant', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.variable.constant: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_variable_pattern = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable.pattern'>, declaration_variable_pattern$Slots>
 ): ReturnType<typeof b.variableDeclaratorPlain> => {
 	refuseOtherPath('declaration.variable.pattern', input);
 	return declaration_variable_pattern$436(input);
 };
-const declaration_variable_reassignable = (
+function declaration_variable_reassignable<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.reassignable'>, declaration_variable_reassignable$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.lexicalDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_variable_reassignable(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.variable.reassignable'>,
 		declaration_variable_reassignable$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.variable.reassignable', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.variable.reassignable: no seat of the root sets the modifiers it states');
-};
-const declaration_variable_reassignable_function_scoped = (
+}
+
+function declaration_variable_reassignable_function_scoped<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>,
+			declaration_variable_reassignable_function_scoped$Slots
+		>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.variableDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_variable_reassignable_function_scoped(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>,
 		declaration_variable_reassignable_function_scoped$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.variable.reassignable.function_scoped', input);
 	if (!(input.$modifiers ?? []).includes('ambient'))
 		return declaration_variable_reassignable_function_scoped$205(input);
@@ -179733,7 +180148,8 @@ const declaration_variable_reassignable_function_scoped = (
 	throw new Error(
 		'declaration.variable.reassignable.function_scoped: no seat of the root sets the modifiers it states'
 	);
-};
+}
+
 const element_pair = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.pair'>, element_pair$Slots>
 ): Built$Pair.Bound => {
@@ -180552,14 +180968,18 @@ const pattern_expression_collection_object = (
 	refuseOtherPath('pattern.expression.collection.object', input);
 	return pattern_expression_collection_object$237(input);
 };
-const statement_block = (input: ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>) => {
+function statement_block<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.statementBlock>, ReturnType<typeof b.labeledStatement>>;
+function statement_block(input: ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>) {
 	refuseOtherPath('statement.block', input);
 	if (input.label === undefined) return statement_block$209(input);
 	return b.labeledStatement({
 		body: statement_block$209(input),
 		label: input.label === undefined ? missing('statement.block.label') : statement_block$209_label(input.label)
 	});
-};
+}
+
 const statement_break = (input: PathInput<TypeScriptMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
 	refuseOtherPath('statement.break', input);
 	return statement_break$220(input);
@@ -180646,9 +181066,12 @@ const statement_labeled = (
 	refuseOtherPath('statement.labeled', input);
 	return statement_labeled$226(input);
 };
-const statement_loop_counted = (
+function statement_loop_counted<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.forStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_counted(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
-) => {
+) {
 	refuseOtherPath('statement.loop.counted', input);
 	if (input.label === undefined) return statement_loop_counted$213(input);
 	return b.labeledStatement({
@@ -180658,10 +181081,14 @@ const statement_loop_counted = (
 				? missing('statement.loop.counted.label')
 				: statement_loop_counted$213_label(input.label)
 	});
-};
-const statement_loop_do_while = (
+}
+
+function statement_loop_do_while<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.doStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_do_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
-) => {
+) {
 	refuseOtherPath('statement.loop.do_while', input);
 	if (input.label === undefined) return statement_loop_do_while$217(input);
 	return b.labeledStatement({
@@ -180671,10 +181098,14 @@ const statement_loop_do_while = (
 				? missing('statement.loop.do_while.label')
 				: statement_loop_do_while$217_label(input.label)
 	});
-};
-const statement_loop_for_each = (
+}
+
+function statement_loop_for_each<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.forInStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_for_each(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
-) => {
+) {
 	refuseOtherPath('statement.loop.for_each', input);
 	if (input.label === undefined) return statement_loop_for_each$214(input);
 	return b.labeledStatement({
@@ -180684,13 +181115,20 @@ const statement_loop_for_each = (
 				? missing('statement.loop.for_each.label')
 				: statement_loop_for_each$214_label(input.label)
 	});
-};
-const statement_loop_for_each_enumerate = (
+}
+
+function statement_loop_for_each_enumerate<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
+	>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.forInStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_for_each_enumerate(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>,
 		statement_loop_for_each_enumerate$Slots
 	>
-) => {
+) {
 	refuseOtherPath('statement.loop.for_each.enumerate', input);
 	if (input.label === undefined) return statement_loop_for_each_enumerate$214(input);
 	return b.labeledStatement({
@@ -180700,10 +181138,14 @@ const statement_loop_for_each_enumerate = (
 				? missing('statement.loop.for_each.enumerate.label')
 				: statement_loop_for_each_enumerate$214_label(input.label)
 	});
-};
-const statement_loop_while = (
+}
+
+function statement_loop_while<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.whileStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
-) => {
+) {
 	refuseOtherPath('statement.loop.while', input);
 	if (input.label === undefined) return statement_loop_while$216(input);
 	return b.labeledStatement({
@@ -180711,7 +181153,8 @@ const statement_loop_while = (
 		label:
 			input.label === undefined ? missing('statement.loop.while.label') : statement_loop_while$216_label(input.label)
 	});
-};
+}
+
 const statement_return = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {

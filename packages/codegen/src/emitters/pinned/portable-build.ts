@@ -26,6 +26,11 @@ interface Placing {
 	readonly sets: readonly string[];
 }
 
+interface RootReturn {
+	readonly type: TypeNode;
+	readonly input?: TypeNode;
+}
+
 interface Held {
 	readonly owner: string;
 	readonly arm: PortableBuildArm;
@@ -2190,7 +2195,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		}
 	};
 
-	let pathFunctions: Statement[];
+	let pathFunctions: (Statement | Built<B['functionSignature']> | Built<B['functionDeclaration']>)[];
 	let roots: string[];
 	let root: Trie;
 	const narrowedSlots = (): NarrowedSlots => {
@@ -2213,8 +2218,42 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		for (let next = narrowedSlots(); !sameSlots(next, settled); next = narrowedSlots()) settled = next;
 		return !sameSlots(settled, written);
 	};
-	const rooted = (path: string, type: TypeNode, statements: readonly Statement[], returns?: TypeNode): void => {
-		pathFunctions.push(constant(identifierOf(path), arrow('input', type, block(...statements), returns)));
+	const slotsWithin = ({ within }: Placing): ReadonlySet<string> => new Set(within.flatMap((container) => (container.slots ?? []).map((route) => route.name)));
+	const rootReturnType = (path: string, arm: PortableBuildArm): { readonly type: TypeNode; readonly stated: boolean } | undefined => {
+		const names = ownedNames(path, arm);
+		const always = names.filter((name) => factsIn(arm, name).some((fact) => fact.modifier === undefined));
+		const every = rootPlacingsOf(path, arm);
+		const placings = every.filter((placing) => always.every((name) => slotsWithin(placing).has(name) || !every.some((other) => slotsWithin(other).has(name))));
+		const bare = armReturnType(arm);
+		if (bare === undefined || placings.some(({ within }) => within.length > 0 && (within[0]!.builder === undefined || within[0]!.flatten === true))) return undefined;
+		const typeOf = ({ within }: Placing): TypeNode => (within.length === 0 ? bare : builtType(within[0]!.builder!));
+		const owned = placings.map(slotsWithin);
+		const literals = (names: readonly string[]): TypeNode => (names.length === 0 ? neverType : union([...new Set(names)].sort().map((name) => t.literalType(str(name)))));
+		const last = Math.max(placings.findIndex(({ within }) => within.length === 0), 0);
+		const type = placings.reduce<TypeNode>((inner, placing, i) => {
+			if (i === last) return inner;
+			const own = names.filter((name) => owned[i]!.has(name) && !owned[last]!.has(name));
+			const slots = own.filter((name) => input.slots[path]?.[name] !== undefined);
+			const flags = [...placing.sets.filter((flag) => !placings[last]!.sets.includes(flag)), ...own.flatMap((name) => flagsOf(factsIn(arm, name)))];
+			return typeRef(uses('WrappedBuild'), 'I', literals(slots), literals(flags), inner, typeOf(placing));
+		}, typeOf(placings[last]!));
+		return { type, stated: placings.length > 1 };
+	};
+	const rooted = (path: string, type: TypeNode, statements: readonly Statement[], returns?: RootReturn): void => {
+		if (returns?.input === undefined) pathFunctions.push(constant(identifierOf(path), arrow('input', type, block(...statements), returns?.type)));
+		else {
+			const taking = (given: TypeNode) => t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'input', type: t.typeAnnotation(given) })));
+			pathFunctions.push(
+				t.functionSignature({
+					name: identifierOf(path),
+					typeParameters: t.typeParameters(t.typeParametersElements(t.typeParameter({ const: true, name: 'I' }))),
+					parameters: taking(returns.input),
+					returnType: t.typeAnnotation(returns.type),
+					terminator: ';'
+				}),
+				t.functionDeclaration({ name: identifierOf(path), parameters: taking(type), body: block(...statements) })
+			);
+		}
 		roots.push(identifierOf(path));
 		let node = root;
 		for (const segment of path.split('.')) {
@@ -2261,14 +2300,18 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const value = id('input');
 			let generated = arms.length > 0;
 			let type: TypeNode = neverType;
-			let returns: TypeNode | undefined;
+			let returns: RootReturn | undefined;
 			try {
 				if (held.length > 0) fail(`arm ${held[0]!.kind} builds only in its holder`);
 				withNamesWritten(() => tracked(identifierOf(path), () => {
 					statements.splice(0, statements.length, otherPathGuard(path, value));
 					type = narrowedInput(pathInputType(path), [identifierOf(path)]);
-					const results = arms.map((arm) => (rootPlacingsOf(path, arm).every(({ within }) => within.length === 0) ? armReturnType(arm) : undefined));
-					if (results.every((result) => result !== undefined)) returns = union(results as TypeNode[]);
+					const results = arms.map((arm) => rootReturnType(path, arm));
+					returns = undefined;
+					if (results.every((result) => result !== undefined)) {
+						const stated = results.some((result) => result.stated);
+						returns = { type: union(results.map((result) => result.type)), ...(stated ? { input: typeRef(uses('StatedInput'), 'I', type) } : {}) };
+					}
 					statements.push(...claimGuards(path, arms, value, false));
 					if (row.builds !== undefined) {
 						const built = (arm: PortableBuildArm): Consequence => {
@@ -2374,7 +2417,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				? [exported.$trivia.leading(header)]
 				: [
 						t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ export: 'ir', name: 'b' }))), source: str(input.imports.builders) }).$trivia.leading(header),
-						typeImport(['ArmInput', 'BuildInput', 'PathInput', 'StructureInput', 'TailInput', 'Text', 'Unmapped'].filter((name) => live.has(name)), input.imports.vocabulary),
+						typeImport(['ArmInput', 'BuildInput', 'PathInput', 'StatedInput', 'StructureInput', 'TailInput', 'Text', 'Unmapped', 'WrappedBuild'].filter((name) => live.has(name)), input.imports.vocabulary),
 						typeImport([input.map, ...copyNames], input.imports.map),
 						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
 						...(live.has('SupertypeSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),

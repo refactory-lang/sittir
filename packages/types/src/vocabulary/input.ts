@@ -77,3 +77,37 @@ export type PathInput<G extends GrammarMap, P extends keyof Paths<G>, S = never,
 type TextReads<G extends GrammarMap> = { readonly [P in keyof G['overrides']]: TextRead<G, P> }[keyof G['overrides']];
 
 export type ReadOf<G extends GrammarMap> = Exclude<{ readonly [P in keyof Paths<G>]: Read<G, P> }[keyof Paths<G>], Missing<unknown>> | TextReads<G>;
+
+export type StatedInput<I, T> = [I] extends [never] ? I : T;
+
+type FillsSlot<V> = 0 extends 1 & V
+	? boolean
+	: V extends undefined | readonly []
+		? false
+		: V extends readonly [unknown, ...unknown[]] | readonly [...unknown[], unknown]
+			? true
+			: V extends readonly unknown[]
+				? boolean
+				: true;
+
+type NamesFlag<V, F> = V extends readonly [infer First, ...infer Rest] ? ([First] extends [F] ? true : NamesFlag<Rest, F>) : boolean;
+
+type SetsFlag<V, F> = 0 extends 1 & V ? boolean : V extends readonly unknown[] ? ([Extract<F, V[number]>] extends [never] ? (string extends V[number] ? boolean : false) : NamesFlag<V, F>) : false;
+
+type Sure<B> = [B] extends [true] ? 'yes' : true extends B ? 'maybe' : 'no';
+
+type StatesOne<I, S extends string, F extends string> =
+	| { readonly [K in S]: K extends keyof I ? Sure<FillsSlot<I[K]>> : 'no' }[S]
+	| ([F] extends [never] ? 'no' : '$modifiers' extends keyof I ? { readonly [K in F]: Sure<SetsFlag<I['$modifiers'], K>> }[F] : 'no');
+
+type IsOpen<I> = [I] extends [never] ? true : 0 extends 1 & I ? true : false;
+
+export type WrappedBuild<I, S extends string, F extends string, Inner, Wrapper> = IsOpen<I> extends true
+	? Inner | Wrapper
+	: I extends unknown
+		? 'yes' extends StatesOne<I, S, F>
+			? Wrapper
+			: 'maybe' extends StatesOne<I, S, F>
+				? Inner | Wrapper
+				: Inner
+		: never;

@@ -22,3 +22,48 @@ export const decoratedAsExpression: Expression = decorated;
 type Read = NonNullable<V.Read<PythonMap, 'file'>['statements']>[number];
 // @ts-expect-error a read gives the function with its decorators, never the definition around it
 export const decoratedRead: Read = decorated;
+
+type Expect<X extends true> = X;
+type Equal<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
+
+declare const build: (typeof import('../src/portable/build.ts'))['portableBuild'];
+declare const listed: readonly 'd'[];
+declare const decorating: boolean;
+declare const whole: V.PathInput<PythonMap, 'declaration.function'>;
+declare const untyped: any;
+
+const bare = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'] });
+const none = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], decorators: [] });
+const one = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], decorators: ['d'] });
+const some = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], decorators: listed });
+const either = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], decorators: decorating ? ['d'] : undefined });
+const open = build.declaration.function(whole as Extract<typeof whole, { readonly $path: 'declaration.function' }>);
+const anything = build.declaration.function(untyped);
+const nothing = build.declaration.function(untyped as never);
+type Function = T.FunctionDefinition.Bound;
+type Decorated = T.DecoratedDefinition.Bound;
+export type ReturnedFunctions = [
+	Expect<Equal<typeof bare, Function>>,
+	Expect<Equal<typeof none, Function>>,
+	Expect<Equal<typeof one, Decorated>>,
+	Expect<Equal<typeof some, Function | Decorated>>,
+	Expect<Equal<typeof either, Function | Decorated>>,
+	Expect<Equal<typeof open, Function | Decorated>>,
+	Expect<Equal<typeof anything, Function | Decorated>>,
+	Expect<Equal<typeof nothing, Function | Decorated>>
+];
+export const reachesTheName = bare.name();
+
+const method = build.declaration.member.method({ name: 'm', parameters: ['self'], statements: ['pass'] });
+const overriding = build.declaration.member.method({ name: 'm', parameters: ['self'], statements: ['pass'], $modifiers: ['override'] });
+const getter = build.declaration.member.accessor.getter({ name: 'm', statements: ['pass'] });
+export type ReturnedMethods = [
+	Expect<Equal<typeof method, T.MethodDeclaration.Bound>>,
+	Expect<Equal<typeof overriding, T.DecoratedDefinitionClassDeclaration.Bound>>,
+	Expect<Equal<typeof getter, T.DecoratedDefinitionClassDeclaration.Bound>>
+];
+
+// @ts-expect-error an unknown member is refused, as on every other builder
+build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], decorator: ['d'] });
+// @ts-expect-error a slot refuses what it does not hold, beside a decorator too
+build.declaration.function({ name: 'f', parameters: [], statements: [{ $path: 'clause.catch' }], decorators: ['d'] });
