@@ -5735,11 +5735,11 @@ The `slot-choice-text-lost` failure of a choice one slot claims, or `undefined` 
 
 ### `packages/codegen/src/compiler/model/choice-partition.ts::fixedTextsOf`
 
-The fixed text a rule writes, in order, through seqs and choices. A string that is slot content (`nonterminal`) and a seam choice write none.
+The text of the fixed tokens a rule writes (`isFixedToken`), in order, through seqs and choices. A fielded token is one of them: link makes it a reference to the token's kind, and its text is the one that kind writes. A token that is slot content and a seam choice write none.
 
 ### `packages/codegen/src/compiler/model/choice-partition.ts::symbolNamesOf`
 
-The names of the symbols a rule references through seqs and choices, skipping seam choices. Names may repeat.
+The names of the symbols a rule references through seqs and choices, skipping seam choices. Names may repeat. A fixed token beside other members of a seq is text and not a kind the slot holds, so it is skipped; an arm that is one such token is named by it.
 
 ### `packages/codegen/src/compiler/model/choice-partition.ts::slotChoiceTextFailuresOf`
 
@@ -8075,6 +8075,10 @@ The only kind a slot holds, as the forms of it the slot takes, or the kind itsel
 ### `packages/codegen/src/compiler/model/from.ts::NodePlacement`
 
 One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `takerWithLeading` is the list the node goes into instead when it has leading trivia: it is set where the list opens on a new line and its items take the node, while `taker` keeps the node on the line it opens on. Python's `while a: foo` is such a slot: a comment before `foo` ends that line, so `foo` would stand outside the loop. `nodePlacementsAt` lists the placements.
+
+### `packages/codegen/src/compiler/model/from.ts::opensAndCloses`
+
+Whether the kind's rule starts and ends with fixed text, as a string between its quotes. Such a kind has a place inside it even with nothing there, also where no comment can stand in it.
 
 ### `packages/codegen/src/compiler/model/from.ts::placedSlotOf`
 

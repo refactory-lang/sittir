@@ -4512,6 +4512,7 @@ function buildExportSpecifier$with(node: Held, setter: string, args: readonly un
 							kind: TSKindId.StringDouble as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildStringDouble(),
 							make: buildStringDouble,
 							arrays: true,
 							alone: [TSKindId.StringDouble]
@@ -24869,6 +24870,7 @@ function buildExportStatementDefaultFromNamed$with(node: Held, setter: string, a
 							kind: TSKindId.StringDouble as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildStringDouble(),
 							make: buildStringDouble,
 							arrays: true,
 							alone: [TSKindId.StringDouble]

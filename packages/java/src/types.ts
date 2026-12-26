@@ -4349,7 +4349,7 @@ export interface TryWithResourcesStatement {
 			readonly finallyClause: ListSlotHint<ArrayArgs<T.FinallyClause.BuildArgs> | [readonly []]>;
 		};
 	};
-	readonly resources: () => readonly (ResourceArm | Identifier | FieldAccess)[];
+	readonly resources: () => NonEmptyArray<ResourceArm | Identifier | FieldAccess>;
 	readonly body: () => readonly Statement[];
 	readonly catchClauses: () => readonly CatchClause[];
 	readonly finallyClause: () => FinallyClause | undefined;
@@ -4388,7 +4388,7 @@ export interface ResourceSpecification {
 			readonly resources: ListSlotHint<ArrayArgs<T.Resources.BuildArgs>>;
 		};
 	};
-	readonly resources: () => readonly (ResourceArm | Identifier | FieldAccess)[];
+	readonly resources: () => NonEmptyArray<ResourceArm | Identifier | FieldAccess>;
 }
 
 export interface Resource {

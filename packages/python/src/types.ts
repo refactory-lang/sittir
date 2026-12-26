@@ -3523,7 +3523,7 @@ export interface TypeParameter {
 			readonly types: ListSlotHint<ArrayArgs<T.Types.BuildArgs>>;
 		};
 	};
-	readonly types: () => readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
+	readonly types: () => NonEmptyArray<Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType>;
 }
 
 export interface ParenthesizedListSplat {
@@ -5092,14 +5092,9 @@ export interface GenericType {
 		};
 	};
 	readonly type: () => Identifier;
-	readonly typeParameter: () => readonly (
-		| Expression
-		| SplatType
-		| GenericType
-		| UnionType
-		| ConstrainedType
-		| MemberType
-	)[];
+	readonly typeParameter: () => NonEmptyArray<
+		Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType
+	>;
 }
 
 export interface UnionType {
@@ -7319,7 +7314,7 @@ export interface WithClauseParenthesized {
 			readonly withItems: ListSlotHint<ArrayArgs<T.WithClauseWithItems.BuildArgs>>;
 		};
 	};
-	readonly withItems: () => readonly (Exclude<Expression, NamedExpression> | AsPattern)[];
+	readonly withItems: () => NonEmptyArray<Exclude<Expression, NamedExpression> | AsPattern>;
 }
 
 export interface SuiteInline {

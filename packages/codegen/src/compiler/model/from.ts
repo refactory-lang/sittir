@@ -196,6 +196,11 @@ function placedInside(kind: string, nodeMap: NodeMap, entered: ReadonlySet<strin
 	return content === undefined ? [] : nodePlacementsAt(content, nodeMap, new Set([...entered, kind])).map((placed) => placed.kind);
 }
 
+export function opensAndCloses(kind: string, nodeMap: NodeMap): boolean {
+	const rule = nodeMap.normalizedRules[storageNodeOf(nodeMap.nodes.get(kind)!).kind];
+	return rule?.type === SEQ && rule.members.length > 1 && [rule.members[0], rule.members.at(-1)].every((end) => end?.type === STRING);
+}
+
 function opensOnNewLine(kind: string, nodeMap: NodeMap): boolean {
 	const rule = nodeMap.normalizedRules[storageNodeOf(nodeMap.nodes.get(kind)!).kind];
 	const first = rule?.type === SEQ ? rule.members[0] : rule;

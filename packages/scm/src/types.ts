@@ -706,7 +706,7 @@ export interface MissingNode {
 			readonly elements: PlacedHint<T.MissingNode.LooseConfig['elements'], _N4, _N4>;
 		};
 		readonly $listSlots: {
-			readonly name: ListSlotHint<ArrayArgs<T.String.BuildArgs>, true>;
+			readonly name: ListSlotHint<ArrayArgs<T.String.BuildArgs> | [readonly []]>;
 		};
 	};
 	readonly name: () => Identifier | String | undefined;

@@ -162,6 +162,37 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions over a slot
 	});
 });
 
+describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions over a slot that must hold at least none', () => {
+	const [HOLDER, LISTED, PLAIN, BARE] = [30, 31, 32, 33];
+	const SLOTS: QuerySlots = {
+		[HOLDER]: [['items', 0, undefined, '_items']],
+		[LISTED]: [['values', 0, undefined, '_values']],
+		[PLAIN]: [['name', 0, undefined, '_name']]
+	};
+	const none = { op: 'count', min: 0, slots: { [LISTED]: 0 } } as const;
+	const ITEMS = { slots: { [HOLDER]: 0 } };
+	const entry = (path: string, via: readonly (typeof ITEMS)[], plan: PortableCondition['plan']) => ({ path, within: [], test: [{ up: 0, via, plan }] });
+	const entries = {
+		[LISTED]: [entry('expression.counted', [], none)],
+		[PLAIN]: [entry('expression.counted', [], none), entry('expression.other', [], { op: 'not', of: none })],
+		[HOLDER]: [entry('expression.child', [], { op: 'child', ...ITEMS, anchor: 'first', of: none }), entry('expression.reached', [ITEMS], none)]
+	};
+	const listed = (...values: readonly unknown[]) => holding(LISTED, { values });
+	const plain = holding(PLAIN, { name: leaf(IDENTIFIER, 'x') });
+	let read: PathReader;
+	beforeAll(async () => void (read = await pathReader({ entries, fixedText: {} }, SLOTS)));
+
+	it('holds on a node that has the slot, whatever it holds, and not on one of another kind, where its negation holds', () => {
+		expect([read(listed()), read(listed(leaf(IDENTIFIER, 'a'))), read(plain)]).toEqual(['expression.counted', 'expression.counted', 'expression.other']);
+	});
+
+	it('holds through a step on a node of the kind that has the slot alone, and on no bare kind id', () => {
+		const items = (...held: readonly unknown[]) => read(holding(HOLDER, { items: held }));
+		expect([items(listed()), items(plain), items(BARE), items()]).toEqual(['expression.child', undefined, undefined, undefined]);
+		expect([items(plain, listed()), items(BARE, plain)]).toEqual(['expression.reached', undefined]);
+	});
+});
+
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions through a list', () => {
 	const METHOD = 20;
 	const PARAMS = 21;

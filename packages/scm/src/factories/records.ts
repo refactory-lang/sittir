@@ -980,6 +980,7 @@ function withMissingNode(node: object, setter: string, args: readonly unknown[])
 							kind: TSKindId.String as const,
 							items: 'stringContent',
 							optional: true,
+							empty: () => buildString(),
 							make: buildString,
 							arrays: true,
 							inner: TSKindId.StringContent,

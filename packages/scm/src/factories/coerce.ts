@@ -202,7 +202,6 @@ function _resolve3(v: unknown, where: string): any {
 			if (F._leafRe_buildStringContentText.test(v)) return coerceToString(v as never);
 			break;
 		case 'object':
-			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToString(v as never);
 			if ('$type' in v) {
 				const tagged = _tagged7(v, where);
