@@ -6231,16 +6231,7 @@ const unread30 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread32 = (item: any) => (item.$type === 347 && lostIn(item, false) ? 'elements' : undefined);
 const unread31 = (item: any): any => {
-	switch (item.$type) {
-		case 290:
-			return unreadIn(item.elements(), unread32);
-		default:
-			return undefined;
-	}
-};
-const unread33 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds40(kind)) ? 'elements' : undefined;
@@ -6248,7 +6239,7 @@ const unread33 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread34 = (item: any): any => {
+const unread32 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds41(kind)) ? 'elements' : undefined;
@@ -6256,7 +6247,7 @@ const unread34 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread35 = (item: any): any => {
+const unread33 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds42(kind)) ? 'elements' : undefined;
@@ -6264,7 +6255,7 @@ const unread35 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread36 = (item: any): any => {
+const unread34 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds43(kind)) ? 'elements' : undefined;
@@ -6272,7 +6263,7 @@ const unread36 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread37 = (item: any): any => {
+const unread35 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds44(kind)) ? 'elements' : undefined;
@@ -6280,7 +6271,7 @@ const unread37 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread38 = (item: any): any => {
+const unread36 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds45(kind)) ? 'elements' : undefined;
@@ -6288,7 +6279,7 @@ const unread38 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread39 = (item: any): any => {
+const unread37 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds46(kind)) ? 'elements' : undefined;
@@ -6296,7 +6287,7 @@ const unread39 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread40 = (item: any): any => {
+const unread38 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds47(kind)) ? 'elements' : undefined;
@@ -6304,7 +6295,7 @@ const unread40 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread41 = (item: any): any => {
+const unread39 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds48(kind)) ? 'elements' : undefined;
@@ -6312,7 +6303,7 @@ const unread41 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread42 = (item: any): any => {
+const unread40 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds49(kind)) ? 'elements' : undefined;
@@ -6320,7 +6311,7 @@ const unread42 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread43 = (item: any): any => {
+const unread41 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds50(kind)) ? 'elements' : undefined;
@@ -6328,7 +6319,7 @@ const unread43 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread44 = (item: any): any => {
+const unread42 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds51(kind)) ? 'elements' : undefined;
@@ -6336,7 +6327,7 @@ const unread44 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread45 = (item: any): any => {
+const unread43 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds52(kind)) ? 'elements' : undefined;
@@ -6344,7 +6335,7 @@ const unread45 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread46 = (item: any): any => {
+const unread44 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds53(kind)) ? 'elements' : undefined;
@@ -6352,7 +6343,7 @@ const unread46 = (item: any): any => {
 			return undefined;
 	}
 };
-const unread47 = (item: any): any => {
+const unread45 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
 			return tokenIn(item.elements(), (kind: number) => kinds54(kind)) ? 'elements' : undefined;
@@ -12653,8 +12644,7 @@ const declaration_type_class_record$267 = (
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const node_parameters = storedRead(node, nativeSlots[267]!.parameters!, 'parameters', '_parameters');
-	const unread = unreadIn(node_parameters, unread31) ?? unreadIn(node_modifiers, unread30);
+	const unread = unreadIn(node_modifiers, unread30);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -12700,8 +12690,7 @@ const declaration_type_class_record_private$267 = (
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const node_parameters = storedRead(node, nativeSlots[267]!.parameters!, 'parameters', '_parameters');
-	const unread = unreadIn(node_parameters, unread31) ?? unreadIn(node_modifiers, unread33);
+	const unread = unreadIn(node_modifiers, unread31);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -12747,8 +12736,7 @@ const declaration_type_class_record_protected$267 = (
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const node_parameters = storedRead(node, nativeSlots[267]!.parameters!, 'parameters', '_parameters');
-	const unread = unreadIn(node_parameters, unread31) ?? unreadIn(node_modifiers, unread34);
+	const unread = unreadIn(node_modifiers, unread32);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -12794,8 +12782,7 @@ const declaration_type_class_record_public$267 = (
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const node_parameters = storedRead(node, nativeSlots[267]!.parameters!, 'parameters', '_parameters');
-	const unread = unreadIn(node_parameters, unread31) ?? unreadIn(node_modifiers, unread35);
+	const unread = unreadIn(node_modifiers, unread33);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -12912,7 +12899,7 @@ const declaration_type_enum$246 = (
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread36);
+	const unread = unreadIn(node_modifiers, unread34);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13033,7 +13020,7 @@ const declaration_type_enum_private$246 = (
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread37);
+	const unread = unreadIn(node_modifiers, unread35);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13154,7 +13141,7 @@ const declaration_type_enum_protected$246 = (
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread38);
+	const unread = unreadIn(node_modifiers, unread36);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13275,7 +13262,7 @@ const declaration_type_enum_public$246 = (
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread39);
+	const unread = unreadIn(node_modifiers, unread37);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13337,7 +13324,7 @@ const declaration_type_interface$272 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread40);
+	const unread = unreadIn(node_modifiers, unread38);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13373,7 +13360,7 @@ const declaration_type_interface_annotation$268 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread41);
+	const unread = unreadIn(node_modifiers, unread39);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13414,7 +13401,7 @@ const declaration_type_interface_annotation_private$268 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread42);
+	const unread = unreadIn(node_modifiers, unread40);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13455,7 +13442,7 @@ const declaration_type_interface_annotation_protected$268 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread43);
+	const unread = unreadIn(node_modifiers, unread41);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13496,7 +13483,7 @@ const declaration_type_interface_annotation_public$268 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread44);
+	const unread = unreadIn(node_modifiers, unread42);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13562,7 +13549,7 @@ const declaration_type_interface_private$272 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread45);
+	const unread = unreadIn(node_modifiers, unread43);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13628,7 +13615,7 @@ const declaration_type_interface_protected$272 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread46);
+	const unread = unreadIn(node_modifiers, unread44);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13694,7 +13681,7 @@ const declaration_type_interface_public$272 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
-	const unread = unreadIn(node_modifiers, unread47);
+	const unread = unreadIn(node_modifiers, unread45);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -14956,9 +14943,6 @@ const expression_lambda$172 = (
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) }),
 		...(statements_seated === undefined ? {} : { statements: read(statements_seated, carried, 1) })
 	};
-	const node_parameters = node.parameters();
-	const unread = unreadIn(node_parameters, unread31);
-	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const expression_member$313 = (

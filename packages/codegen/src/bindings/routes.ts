@@ -1204,8 +1204,12 @@ function slotsOf(
 	const deep = shaping.filter((m) => attaches(m, inherited));
 	const paths = new Map(shaping.flatMap((m) => (isDeep(m) ? [[m, deepRoutes(m)] as const] : [])));
 	const counted = new Set([...paths.values()].flat().flatMap((route) => route.path?.filter((step) => step.owner === holder && step.anchor === 'only').map((step) => step.slot) ?? []));
+	const modelled = (at: string | null): boolean => at === null || at === WILDCARD || modelNode(input.model, at) !== undefined;
+	const unplaced = (route: SlotRoute): boolean => route.route === 'nested' && route.path === undefined && modelled(route.parent) && route.via.every((step) => modelled(step.kind));
+	const leftOutOfCopy = (m: DeepSlot, route: SlotRoute): boolean =>
+		node.splitFrom !== null && unplaced(route) && formsOf(input.model, m.owner).some((form) => form !== kind && deepRoutesOf(input.model, form, m).some((source) => source.path !== undefined));
 	const reached = new Map([...paths].flatMap(([m, routes]) => {
-		const held = routes.filter((route) => guaranteed.holds(route.path));
+		const held = routes.filter((route) => guaranteed.holds(route.path) && !leftOutOfCopy(m, route));
 		return held.length === 0 ? [] : [[m, held] as const];
 	}));
 	const via = new Set(
@@ -1383,8 +1387,7 @@ function slotsOf(
 		const known = new Set(routes.map((route) => JSON.stringify(route)));
 		const own = slot.claims?.includes(entry.index) === true;
 		const held = reached.get(slot) ?? [];
-		const modelled = (at: string | null): boolean => at === null || at === WILDCARD || modelNode(input.model, at) !== undefined;
-		if (held.some((route) => route.route === 'nested' && route.path === undefined && modelled(route.parent) && route.via.every((step) => modelled(step.kind))))
+		if (held.some(unplaced))
 			throw reachesNoSlot(
 				kind,
 				slot.name,

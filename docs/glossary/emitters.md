@@ -12197,7 +12197,15 @@ Writes `FoldFacts` in the grammar's internal types module when the grammar has f
 
 ### `packages/codegen/src/emitters/types.ts::foldSlotType`
 
-What text builds at one slot of a fold, as the generated resolver decides it (`compiler/model/bare-text.ts::slotTextKinds`). `texts` maps each keyword or enum member's text to its kind id, and a text a keyword branch claims to that branch's kind. `leaf` is the union of the leaves other text builds and the kinds it goes into as a leaf (`leafArms`), or `never` where other text goes to a compound kind's coercer. A slot that reads through its wrapper is described by the last slot of the chain, the one its accessor returns, and `through` names the accessor of the wrapper by the wrapper's kind id, for a wrapper passed whole (`FoldThrough`).
+What text builds at one slot of a fold, as the generated resolver decides it (`compiler/model/bare-text.ts::slotTextKinds`). `texts` maps each keyword or enum member's text to its kind id, and a text a keyword branch claims to that branch's kind. `leaf` is the union of the leaves other text builds and the kinds it goes into as a leaf (`leafArms`), or `never` where other text goes to a compound kind's coercer. A slot that reads through its wrapper is described by the last slot of the chain, the one its accessor returns, and `through` names the accessor of the wrapper by the wrapper's kind id, for a wrapper passed whole (`FoldThrough`). `list` is the kind id of the list an array builds there (`bareArrayKindOf`), stated where the slot reads that list as a node, since only then can the type of an array not say which node was built.
+
+### `packages/codegen/src/emitters/types.ts::readType`
+
+What a slot's accessor returns. A slot read through its wrapper reads as deep as the kind's own chain goes: a folded copy that holds only the list, where the kind may hold another node beside it, still reads the list node and not its items, since one accessor serves both.
+
+### `packages/codegen/src/emitters/types.ts::narrowedWrapperTypes`
+
+The wrapper nodes a loose slot takes bare for a kind it holds only as a narrower copy: typescript's arrow function takes a `formal_parameters` without a receiver where it holds a call signature. The widening reads a whole kind's wrapper off that kind's own hints (`WrapperHintsOf`); a narrowing states only what its accessors read, so the slot's loose hint names the wrapper, in the form the copy holds it.
 
 ### `packages/codegen/src/emitters/types.ts::leftOutRead`
 

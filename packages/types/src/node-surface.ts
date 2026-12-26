@@ -262,25 +262,37 @@ type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
  * A node of a kind the slot holds reads as itself, a config as the node it builds, with the slots of a fold read the same
  * way, and text and scalars as the kinds they build. A list item that may be `undefined` reads as `undefined` too, which
  * no list of nodes takes. A wrapper the slot reads through reads as what its own accessor gives. What the types can't tell
- * reads as the slot does, `Read`: a config of such a wrapper, or a config with no kind. A fold's config more than four configs down reads as the slot's node of
+ * reads as the slot does, `Read`: a config of such a wrapper, a config with no kind, or an array where the slot names no list for one. A fold's config more than four configs down reads as the slot's node of
  * that fold; the builder's parameter has already refused one the slot doesn't hold. A value typed `any` reads as `any`,
  * which passes everywhere. An array of unknown length may be empty: where the slot may be absent it reads as absent or as
  * the slot's list, and elsewhere as an array of any length, which a slot that needs an item doesn't take. Text known only
  * at run time reads as the leaf text builds, though it may spell a keyword.
  *
  * @typeParam V - the value given.
- * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds. `through` names, by kind id, the accessor of a wrapper the slot reads through.
+ * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds. `through` names, by kind id, the accessor of a wrapper the slot reads through. `list` is the kind id of the list an array builds there.
  * @typeParam Read - what the slot reads: on any node of the fold, or on the node a config was given for where a config is nested.
  * @typeParam Facts - the grammar's nodes by kind id, its leaves' scalars, and its folds' slots.
  * @typeParam Depth - the configs of folds already opened on the way to this value.
  */
 export type FoldRead<V, Slot, Read, Facts extends FoldFacts, Depth extends FoldDepth = []> = 0 extends 1 & V
 	? V
-	: [ListIn<Read>] extends [never]
+	: Slot extends { readonly list: infer Id }
 		? V extends unknown
-			? FoldThrough<V, Slot, FoldValue<V, Slot, Read, Facts, Read, Depth>>
+			? V extends { readonly $type: unknown }
+				? FoldThrough<V, Slot, FoldValue<V, Slot, Read, Facts, Read, Depth>>
+				: V extends readonly unknown[]
+					? FoldListed<V, Id, Slot, Read, Facts, Depth>
+					: FoldValue<V, Slot, Read, Facts, Read, Depth>
 			: never
-		: FoldList<V, Slot, Read, ListIn<Read>, Facts, Depth>;
+		: [ListIn<Read>] extends [never]
+			? V extends unknown
+				? FoldThrough<V, Slot, FoldValue<V, Slot, Read, Facts, Read, Depth>>
+				: never
+			: FoldList<V, Slot, Read, ListIn<Read>, Facts, Depth>;
+type FoldListed<V extends readonly unknown[], Id, Slot, Read, Facts extends FoldFacts, Depth extends FoldDepth> = V extends readonly never[]
+	? OrElse<EmptyIn<Read>, Read>
+	: FoldValue<{ readonly $type: Id } & { readonly [P in keyof FoldMember<Facts['slots'], Id>]: V }, Slot, Read, Facts, Read, Depth> | ([] extends V ? EmptyIn<Read> : never);
+type EmptyIn<Read> = Extract<Read, undefined | readonly never[]>;
 type FoldThrough<V, Slot, Otherwise> = Slot extends { readonly through: infer Through }
 	? V extends NodeMarker & { readonly $type: infer Id extends keyof Through }
 		? ReadAt<V, Through[Id] & PropertyKey>

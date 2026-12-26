@@ -6,6 +6,7 @@ import type {
 	ArrayPattern,
 	MemberExpression,
 	SubscriptExpression,
+	LhsExpression,
 	PrivatePropertyIdentifier,
 	ComputedPropertyName,
 	NonNullExpression,
@@ -17,7 +18,9 @@ import type {
 	OptionalType,
 	RestType,
 	InferType,
+	TypeParameter,
 	ReadonlyType,
+	FormalParametersElements,
 	NumberHex,
 	NumberFloatPoint,
 	NumberFloatLeadingPoint,
@@ -58,6 +61,8 @@ export type UnionTypeMember = IntersectionType | PrimaryType | ReadonlyType | In
 
 export type IntersectionTypeMember = PrimaryType | ReadonlyType | InferType;
 
+export type FormalParameterWithoutReceiver = RequiredParameter | OptionalParameter;
+
 export type MemberTypeAnnotation = TypeAnnotation;
 
 export type ForBindingName = Identifier | ObjectPattern | ArrayPattern;
@@ -94,6 +99,10 @@ export namespace IntersectionTypeMember {
 	export type Kind = '_intersection_type_member';
 }
 
+export namespace FormalParameterWithoutReceiver {
+	export type Kind = '_formal_parameter_without_receiver';
+}
+
 export namespace MemberTypeAnnotation {
 	export type Kind = '_member_type_annotation';
 }
@@ -106,6 +115,13 @@ export interface FoldFacts {
 	readonly nodes: BoundByKindId;
 	readonly scalars: LeafScalarMap;
 	readonly slots: {
+		readonly [TSKindId.FormalParameters]: {
+			readonly elements: {
+				readonly texts: {};
+				readonly leaf: FormalParametersElements;
+				readonly list: TSKindId.FormalParametersElements;
+			};
+		};
 		readonly [TSKindId.Pair]: {
 			readonly key: {
 				readonly texts: {};
@@ -118,6 +134,7 @@ export interface FoldFacts {
 					| NumberFloatScientific
 					| NumberBinary
 					| NumberOctal;
+				readonly list: TSKindId.StringDouble;
 			};
 			readonly value: {
 				readonly texts: {
@@ -140,6 +157,88 @@ export interface FoldFacts {
 					| NumberFloatScientific
 					| NumberBinary
 					| NumberOctal;
+			};
+		};
+		readonly [TSKindId.RequiredParameter]: {
+			readonly attributes: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+				readonly through: {
+					readonly [TSKindId.Decorator]: 'expression';
+				};
+			};
+			readonly name: {
+				readonly texts: {};
+				readonly leaf: LhsExpression;
+			};
+			readonly type: {
+				readonly texts: {
+					readonly any: TSKindId.AnyKeyword;
+					readonly number: TSKindId.NumberKeyword;
+					readonly boolean: TSKindId.BooleanKeyword;
+					readonly string: TSKindId.StringKeyword;
+					readonly symbol: TSKindId.SymbolKeyword;
+					readonly 'unique symbol': TSKindId.Unique;
+					readonly void: TSKindId.VoidKeyword;
+					readonly unknown: TSKindId.UnknownKeyword;
+					readonly never: TSKindId.NeverKeyword;
+					readonly object: TSKindId.ObjectKeyword;
+					readonly bigint: TSKindId.BigintKeyword;
+					readonly this: TSKindId.ThisType;
+				};
+				readonly leaf: Identifier;
+				readonly through: {
+					readonly [TSKindId.TypeAnnotation]: 'type';
+				};
+			};
+			readonly value: {
+				readonly texts: {
+					readonly yield: YieldExpression;
+					readonly undefined: TSKindId.Undefined;
+					readonly this: TSKindId.This;
+					readonly super: TSKindId.Super;
+					readonly true: TSKindId.True;
+					readonly false: TSKindId.False;
+					readonly null: TSKindId.Null;
+					readonly 'new.target': TSKindId.MetaPropertyNewTarget;
+					readonly 'import.meta': TSKindId.MetaPropertyImportMeta;
+				};
+				readonly leaf:
+					| Identifier
+					| NumberDecimal
+					| NumberHex
+					| NumberFloatPoint
+					| NumberFloatLeadingPoint
+					| NumberFloatScientific
+					| NumberBinary
+					| NumberOctal;
+			};
+		};
+		readonly [TSKindId.CallSignature]: {
+			readonly typeParameters: {
+				readonly texts: {};
+				readonly leaf: TypeParameter;
+				readonly through: {
+					readonly [TSKindId.TypeParameters]: 'elements';
+				};
+			};
+			readonly parameters: {
+				readonly texts: {};
+				readonly leaf: FormalParametersElements;
+				readonly through: {
+					readonly [TSKindId.FormalParameters]: 'elements';
+				};
+				readonly list: TSKindId.FormalParametersElements;
+			};
+			readonly returnType: {
+				readonly texts: {};
+				readonly leaf: never;
+			};
+		};
+		readonly [TSKindId.FormalParametersElements]: {
+			readonly items: {
+				readonly texts: {};
+				readonly leaf: RequiredParameter;
 			};
 		};
 		readonly [TSKindId.QualifiedIdentifier]: {

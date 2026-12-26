@@ -207,9 +207,7 @@
 (method_signature_setter (setter_parameters parameter: (_) @parameter))
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 (call_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
-((construct_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @dropped))) (#set! reason "a construct signature does not declare a receiver"))
 ((constructor_declaration (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @dropped))) (#set! reason "a constructor does not declare a receiver"))
-(constructor_type (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 (function_declaration (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 (function_expression (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 (function_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
@@ -429,7 +427,7 @@
 (subscript_expression (optional_chain) @optionalChain)
 (subscript_expression) @expression.subscript
 (arrow_function) @expression.arrow
-(arrow_function (arrow_function_parameter parameter: (_) @parameters))
+(arrow_function (arrow_function_parameter parameter: (identifier) @parameters))
 (arrow_function (call_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?)))
 (arrow_function (call_signature type_parameters: (_) @typeParameters))
 (arrow_function (call_signature return_type: (_) @returnType))

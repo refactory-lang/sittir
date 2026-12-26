@@ -19,47 +19,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between _call_signature, function_type on '=>' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_call_signature",
-          "function_type"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "_call_signature"
-        ],
-        [
-          "function_type"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'<'",
-          "'('",
-          "'('",
-          "formal_parameters"
-        ],
-        "lookahead": "'=>'",
-        "interpretations": [
-          "_call_signature",
-          "function_type",
-          "function_type",
-          "function_type"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between _for_header, primary_expression on 'in' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -89,6 +48,46 @@
         "interpretations": [
           "primary_expression",
           "_for_header"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between _formal_parameter, _formal_parameter_without_receiver on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_formal_parameter",
+          "_formal_parameter_without_receiver"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_formal_parameter"
+        ],
+        [
+          "_formal_parameter_without_receiver"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'<'",
+          "'('",
+          "'('",
+          "'('",
+          "optional_parameter"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "_formal_parameter",
+          "_formal_parameter_without_receiver"
         ]
       }
     }
@@ -363,6 +362,47 @@
           "_module_export_name",
           "import_specifier_name",
           "import_specifier_renamed"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between _parameter_name, _parameter_name_without_receiver on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_parameter_name",
+          "_parameter_name_without_receiver"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_parameter_name"
+        ],
+        [
+          "_parameter_name_without_receiver",
+          "_parameter_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'<'",
+          "'('",
+          "'('",
+          "'('",
+          "pattern"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "_parameter_name",
+          "_parameter_name_without_receiver"
         ]
       }
     }
@@ -926,6 +966,47 @@
           "instantiation_expression",
           "instantiation_expression",
           "call_expression_call"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between formal_parameters, _formal_parameters_without_receiver on '=>' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "formal_parameters",
+          "_formal_parameters_without_receiver"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "formal_parameters"
+        ],
+        [
+          "_formal_parameters_without_receiver",
+          "formal_parameters"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'<'",
+          "'('",
+          "'('",
+          "'('",
+          "')'"
+        ],
+        "lookahead": "'=>'",
+        "interpretations": [
+          "formal_parameters",
+          "_formal_parameters_without_receiver"
         ]
       }
     }
@@ -1690,6 +1771,50 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between primary_expression, _parameter_name, _parameter_name_without_receiver on '(' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "_parameter_name",
+          "_parameter_name_without_receiver"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "_parameter_name"
+        ],
+        [
+          "_parameter_name_without_receiver",
+          "_parameter_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'function'",
+          "'('",
+          "'readonly'"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "primary_expression",
+          "_parameter_name",
+          "_parameter_name_without_receiver"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between primary_expression, _parameter_name, primary_type on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -1734,7 +1859,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between primary_expression, _parameter_name on '(' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between primary_expression, _parameter_name on ',' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -1755,10 +1880,12 @@
       ],
       "conflict": {
         "symbolSequence": [
+          "'<'",
           "'('",
-          "'readonly'"
+          "'('",
+          "this"
         ],
-        "lookahead": "'('",
+        "lookahead": "','",
         "interpretations": [
           "primary_expression",
           "_parameter_name"
@@ -1803,6 +1930,44 @@
         "interpretations": [
           "primary_expression",
           "_parameter_name_set_accessor_signature"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between primary_expression, _parameter_name_without_receiver on '(' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "_parameter_name_without_receiver"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "_parameter_name_without_receiver",
+          "_parameter_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'('",
+          "'readonly'"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "primary_expression",
+          "_parameter_name_without_receiver"
         ]
       }
     }
@@ -2861,48 +3026,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between primary_expression, _parameter_name, _parameter_name_formal_parameter on '(' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "primary_expression",
-          "_parameter_name",
-          "_parameter_name_formal_parameter"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "primary_expression"
-        ],
-        [
-          "_parameter_name"
-        ],
-        [
-          "_parameter_name_formal_parameter"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'('",
-          "'readonly'"
-        ],
-        "lookahead": "'('",
-        "interpretations": [
-          "primary_expression",
-          "_parameter_name",
-          "_parameter_name_formal_parameter"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between primary_expression, _parameter_name_receiver on ',' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -2924,6 +3047,8 @@
       ],
       "conflict": {
         "symbolSequence": [
+          "'<'",
+          "'('",
           "'('",
           "this"
         ],
@@ -3161,6 +3286,20 @@
       "symbols": [
         "nested_identifier",
         "nested_type_identifier"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "upstream declares the conflict _call_signature, function_type, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_call_signature",
+        "function_type"
       ]
     }
   },

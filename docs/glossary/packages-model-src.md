@@ -664,7 +664,7 @@ What the analysis of unread content asks of a grammar: its folds, its build arms
 
 ### `packages/model/src/portable-unread.ts::slotFactsOf`
 
-The slot questions of `SeatFacts`, answered from the build table's `slots`.
+The slot questions of `SeatFacts`, answered from the build table's `slots`. `shownIn` gives the copy a public kind stands for in a slot (`PortableHeldSlot.shows`), or the kind itself: what a node there can hold beside what a route reads is what that copy can hold.
 
 ### `packages/model/src/portable-unread.ts::PendingSeat`
 
@@ -3129,7 +3129,7 @@ The optional branch of each builder whose config holds one (`PortableBranch`), b
 
 ### `packages/model/src/portable-table.ts::PortableHeldSlot`
 
-What one slot of a kind can hold: its number among the kind's slots (`SlotSubject`), the kinds of its values as they are stored, and `many` where it can hold more than one.
+What one slot of a kind can hold: its number among the kind's slots (`SlotSubject`), the kinds of its values as they are stored, and `many` where it can hold more than one. `shows` maps a public kind that stands in `kinds` only as the name of one folded copy to that copy: typescript's constructor type holds `formal_parameters` there, but only the copy without a receiver. A kind the slot holds itself, or that names two of its copies, is not in it.
 
 ### `packages/model/src/portable-table.ts::PortableBuildTable::slots`
 

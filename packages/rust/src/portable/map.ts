@@ -238,8 +238,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.expression.function', 'function_type_trait'>
-				| V.Read<RustMap, 'type.expression.instantiation'>
-				| T.FunctionTypeTrait.Parsed;
+				| V.Read<RustMap, 'type.expression.instantiation'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -293,8 +292,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'clause.bounds.use': {
@@ -1115,9 +1113,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -1266,9 +1262,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -1417,9 +1411,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -1568,9 +1560,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -1719,9 +1709,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -1877,9 +1865,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -2134,9 +2120,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -2197,9 +2181,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -2248,9 +2230,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -2598,9 +2578,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -2649,9 +2627,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -2999,9 +2975,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -3050,9 +3024,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -3400,9 +3372,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -3451,9 +3421,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -3801,9 +3769,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -3852,9 +3818,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -4202,9 +4166,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -4260,9 +4222,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -4610,9 +4570,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -4661,9 +4619,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -4726,9 +4682,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -4777,9 +4731,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -4842,9 +4794,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -4893,9 +4843,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -4958,9 +4906,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -5009,9 +4955,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -5074,9 +5018,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -5125,9 +5067,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -5190,9 +5130,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -5248,9 +5186,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -7348,9 +7284,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
@@ -7407,9 +7341,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
@@ -7466,9 +7398,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
@@ -7525,9 +7455,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
@@ -7584,9 +7512,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
@@ -7650,9 +7576,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'path' | 'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'path' | 'type', 'name'>;
@@ -7713,9 +7637,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -7764,9 +7686,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -8114,9 +8034,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -8165,9 +8083,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -8515,9 +8431,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -8566,9 +8480,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -8916,9 +8828,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -8967,9 +8877,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -9317,9 +9225,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -9368,9 +9274,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -9718,9 +9622,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -9776,9 +9678,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -10126,9 +10026,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -10177,9 +10075,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -10242,9 +10138,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -10293,9 +10187,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -10358,9 +10250,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -10409,9 +10299,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -10474,9 +10362,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -10525,9 +10411,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -10590,9 +10474,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -10641,9 +10523,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -10706,9 +10586,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -10764,9 +10642,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -10829,9 +10705,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -10880,9 +10754,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -10945,9 +10817,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -10996,9 +10866,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -11061,9 +10929,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -11112,9 +10978,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -11177,9 +11041,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -11228,9 +11090,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -11293,9 +11153,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -11344,9 +11202,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -11409,9 +11265,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -11467,9 +11321,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -11532,9 +11384,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -11583,9 +11433,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -11933,9 +11781,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -11984,9 +11830,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -12334,9 +12178,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -12385,9 +12227,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -12735,9 +12575,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -12786,9 +12624,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -13136,9 +12972,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
@@ -13187,9 +13021,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -13537,9 +13369,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -13595,9 +13425,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -14685,9 +14513,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms:
 				| V.Form<'name', 'attributes' | 'type'>
 				| V.Form<'name' | 'type'>
@@ -14747,9 +14573,7 @@ export interface RustMap extends V.GrammarMap {
 							| 'u32'
 							| 'u64'
 							| 'u8'
-							| 'usize'
-							| T.FunctionTypePointer.Parsed
-							| T.FunctionTypeTrait.Parsed;
+							| 'usize';
 					}
 				>;
 			};
@@ -14804,9 +14628,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'type', 'lifetime'> | V.Form<never, 'type'>;
 		};
 		readonly 'declaration.parameter.variadic': {
@@ -15083,8 +14905,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -15250,8 +15071,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -15417,8 +15237,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -15584,8 +15403,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -15751,8 +15569,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -15918,8 +15735,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -16384,9 +16200,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type.type_alias.associated': {
@@ -16441,8 +16255,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16505,9 +16318,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type.type_alias.public': {
@@ -16564,9 +16375,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type.type_alias.public.internal': {
@@ -16623,9 +16432,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type.type_alias.public.parent': {
@@ -16682,9 +16489,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type.type_alias.public.restricted': {
@@ -16748,9 +16553,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'name' | 'path' | 'value'>;
 		};
 		readonly 'declaration.type.union': {
@@ -16907,8 +16710,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly default:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -16956,9 +16758,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -17013,8 +16813,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly name: V.Read<RustMap, 'identifier.lifetime'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -17095,9 +16894,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.variable': {
@@ -17193,9 +16990,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -17345,9 +17140,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -17497,9 +17290,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -17649,9 +17440,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -17801,9 +17590,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -17960,9 +17747,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -18211,9 +17996,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly bounds:
 				| V.Read<RustMap, 'clause.bounds.higher_ranked'>
 				| V.Read<RustMap, 'clause.bounds.removed'>
@@ -18263,8 +18046,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -18322,8 +18104,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly typeParameters: never;
 			readonly $forms: V.Form<'bounded', never, {}, 'bounds'>;
 		};
@@ -18607,8 +18388,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize'
 				| T.FloatLiteral.Parsed
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
@@ -18663,8 +18442,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'element.type_binding': {
@@ -18716,9 +18494,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
 			readonly $forms: V.Form<'associatedType' | 'type'>;
 		};
@@ -25489,9 +25265,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'expression' | 'type'>;
 		};
 		readonly 'expression.collection.list': {
@@ -26058,9 +25832,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -35417,8 +35189,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.expression.function', 'function_type_trait'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>
-				| T.FunctionTypeTrait.Parsed;
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>;
 			readonly $forms: V.Form<never, never, {}, 'bounds'>;
 		};
 		readonly 'type.dynamic': {
@@ -35432,8 +35203,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.expression.function', 'function_type_trait'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>
-				| T.FunctionTypeTrait.Parsed;
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>;
 			readonly $forms: V.Form<never, never, {}, 'bounds'>;
 		};
 		readonly 'type.dynamic.bare': {
@@ -35447,8 +35217,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.expression.function', 'function_type_trait'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>
-				| T.FunctionTypeTrait.Parsed;
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>;
 			readonly $forms: V.Form<never, never, {}, 'bounds'>;
 		};
 		readonly 'type.expression.call.macro': {
@@ -35510,9 +35279,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'element'>;
 		};
 		readonly 'type.expression.collection.list.sized': {
@@ -35563,9 +35330,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly length:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -35713,9 +35478,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<never, never, {}, 'elements'>;
 		};
 		readonly 'type.expression.function': {
@@ -35770,9 +35533,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -35820,9 +35581,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly trait:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -35898,9 +35657,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms:
 				| V.Form<
 						never,
@@ -35912,8 +35669,7 @@ export interface RustMap extends V.GrammarMap {
 								| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 								| V.Read<RustMap, 'type.dynamic.bare'>
 								| V.Read<RustMap, 'type.expression.function', 'function_type_trait'>
-								| V.Read<RustMap, 'type.expression.instantiation'>
-								| T.FunctionTypeTrait.Parsed;
+								| V.Read<RustMap, 'type.expression.instantiation'>;
 						}
 				  >
 				| V.Form<
@@ -35967,9 +35723,7 @@ export interface RustMap extends V.GrammarMap {
 								| 'u32'
 								| 'u64'
 								| 'u8'
-								| 'usize'
-								| T.FunctionTypePointer.Parsed
-								| T.FunctionTypeTrait.Parsed;
+								| 'usize';
 						}
 				  >;
 			readonly $arms: {
@@ -35983,8 +35737,7 @@ export interface RustMap extends V.GrammarMap {
 							| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 							| V.Read<RustMap, 'type.dynamic.bare'>
 							| V.Read<RustMap, 'type.expression.function', 'function_type_trait'>
-							| V.Read<RustMap, 'type.expression.instantiation'>
-							| T.FunctionTypeTrait.Parsed;
+							| V.Read<RustMap, 'type.expression.instantiation'>;
 					}
 				>;
 				readonly parenthesized_type: V.Form<
@@ -36038,9 +35791,7 @@ export interface RustMap extends V.GrammarMap {
 							| 'u32'
 							| 'u64'
 							| 'u8'
-							| 'usize'
-							| T.FunctionTypePointer.Parsed
-							| T.FunctionTypeTrait.Parsed;
+							| 'usize';
 					}
 				>;
 			};
@@ -36094,9 +35845,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.expression.reference.raw': {
@@ -36147,9 +35896,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.expression.unit': {
@@ -36241,8 +35988,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -36290,9 +36036,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u32'
 				| 'u64'
 				| 'u8'
-				| 'usize'
-				| T.FunctionTypePointer.Parsed
-				| T.FunctionTypeTrait.Parsed;
+				| 'usize';
 			readonly $forms: V.Form<'type'>;
 		};
 	};

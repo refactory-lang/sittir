@@ -94,7 +94,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'parameter' | 'value'>;
 		};
@@ -181,7 +180,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly path: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly $forms: V.Form<'path'>;
@@ -268,7 +266,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly labels:
 				| V.Text<JavaMap, 'clause.case.label.default'>
@@ -353,7 +350,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly statements:
 				| V.Read<JavaMap, 'declaration.module'>
@@ -504,7 +500,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly guard:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -584,7 +579,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly labels:
 				| V.Text<JavaMap, 'clause.case.label.default'>
@@ -669,7 +663,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly statements:
 				| V.Read<JavaMap, 'declaration.module'>
@@ -1758,7 +1751,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly members:
@@ -2532,7 +2524,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
 			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
@@ -2772,7 +2763,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
 			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
@@ -3142,7 +3132,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
 			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
@@ -3642,7 +3631,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
 			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
@@ -7082,7 +7070,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms:
 				| V.Form<'type', 'dimensions' | 'name' | 'value', {}, 'declarators'>
@@ -7173,7 +7160,6 @@ export interface JavaMap extends V.GrammarMap {
 							| T.DecimalFloatingPointLiteralPoint.Parsed
 							| T.DecimalFloatingPointLiteralScientific.Parsed
 							| T.HexFloatingPointLiteral.Parsed
-							| T.LambdaExpression.Parsed
 							| T.StringLiteralTextBlock.Parsed;
 					}
 				>;
@@ -7284,7 +7270,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms:
 				| V.Form<'attributes' | 'type', 'dimensions' | 'name' | 'value', {}, 'declarators'>
@@ -7384,7 +7369,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -7472,7 +7456,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -7560,7 +7543,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -7648,7 +7630,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -7736,7 +7717,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -7824,7 +7804,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -7912,7 +7891,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -8000,7 +7978,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -8088,7 +8065,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -8176,7 +8152,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -8264,7 +8239,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -8352,7 +8326,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -8435,7 +8408,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -8515,7 +8487,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 		};
 		readonly 'expression.binary.arithmetic.add': {
@@ -8597,7 +8568,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -8677,7 +8647,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -8760,7 +8729,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -8840,7 +8808,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -8923,7 +8890,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -9003,7 +8969,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -9086,7 +9051,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -9166,7 +9130,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -9249,7 +9212,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -9329,7 +9291,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -9412,7 +9373,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -9492,7 +9452,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -9575,7 +9534,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -9655,7 +9613,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -9738,7 +9695,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -9818,7 +9774,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -9901,7 +9856,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -9981,7 +9935,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -10064,7 +10017,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -10144,7 +10096,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -10227,7 +10178,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -10307,7 +10257,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -10390,7 +10339,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -10470,7 +10418,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -10553,7 +10500,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -10633,7 +10579,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -10716,7 +10661,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -10796,7 +10740,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -10879,7 +10822,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -10959,7 +10901,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -11042,7 +10983,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -11122,7 +11062,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -11205,7 +11144,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'identifier'>
@@ -11313,7 +11251,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly operand:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -11393,7 +11330,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'count' | 'operand'>;
 		};
@@ -11476,7 +11412,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly operand:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -11556,7 +11491,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'count' | 'operand'>;
 		};
@@ -11639,7 +11573,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly operand:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -11719,7 +11652,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'count' | 'operand'>;
 		};
@@ -11802,7 +11734,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly callee:
 				| V.Read<JavaMap, 'identifier'>
@@ -11921,7 +11852,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly callee:
@@ -12150,7 +12080,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly callee:
 				| V.Read<JavaMap, 'expression.member', 'method_invocation_member' | 'qualified_super_constructor'>
@@ -12301,7 +12230,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
@@ -12406,7 +12334,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly lengths:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -12487,7 +12414,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
@@ -12596,7 +12522,6 @@ export interface JavaMap extends V.GrammarMap {
 							| T.DecimalFloatingPointLiteralPoint.Parsed
 							| T.DecimalFloatingPointLiteralScientific.Parsed
 							| T.HexFloatingPointLiteral.Parsed
-							| T.LambdaExpression.Parsed
 							| T.StringLiteralTextBlock.Parsed
 						)[];
 					},
@@ -12685,7 +12610,6 @@ export interface JavaMap extends V.GrammarMap {
 							| T.DecimalFloatingPointLiteralPoint.Parsed
 							| T.DecimalFloatingPointLiteralScientific.Parsed
 							| T.HexFloatingPointLiteral.Parsed
-							| T.LambdaExpression.Parsed
 							| T.StringLiteralTextBlock.Parsed
 						)[];
 					}
@@ -12775,7 +12699,6 @@ export interface JavaMap extends V.GrammarMap {
 							| T.DecimalFloatingPointLiteralPoint.Parsed
 							| T.DecimalFloatingPointLiteralScientific.Parsed
 							| T.HexFloatingPointLiteral.Parsed
-							| T.LambdaExpression.Parsed
 							| T.StringLiteralTextBlock.Parsed
 						)[];
 					}
@@ -12861,7 +12784,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly condition:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -12941,7 +12863,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly consequence:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -13021,7 +12942,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'alternative' | 'condition' | 'consequence'>;
 		};
@@ -13104,7 +13024,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
@@ -13187,7 +13106,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -13643,7 +13561,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
@@ -13726,7 +13643,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly object:
 				| V.Read<JavaMap, 'expression.call', 'method_invocation'>
@@ -13847,7 +13763,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'cases' | 'value'>;
 		};
@@ -13930,7 +13845,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 		};
 		readonly 'expression.unary.bitwise_not': {
@@ -14012,7 +13926,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
@@ -14095,7 +14008,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
@@ -14178,7 +14090,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
@@ -14261,7 +14172,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
@@ -14344,7 +14254,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 		};
 		readonly 'expression.update.decrement': {
@@ -14426,7 +14335,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
@@ -14509,7 +14417,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
@@ -14877,7 +14784,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly message:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -14957,7 +14863,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'condition'>;
 		};
@@ -15110,7 +15015,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly label: V.Read<JavaMap, 'identifier'>;
 			readonly $forms: V.Form<never, 'expression'> | V.Form<'expression', 'label'>;
@@ -15491,7 +15395,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'value'>;
 		};
@@ -15574,7 +15477,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly increments:
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -15875,7 +15777,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly statements:
 				| V.Read<JavaMap, 'declaration.module'>
@@ -16248,7 +16149,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 		};
 		readonly 'statement.switch': {
@@ -16333,7 +16233,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'cases' | 'value'>;
 		};
@@ -16416,7 +16315,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
@@ -16673,7 +16571,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralPoint.Parsed
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
-				| T.LambdaExpression.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<never, 'length'> | V.Form<'attributes' | 'length'>;
 			readonly $arms: {

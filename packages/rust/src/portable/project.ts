@@ -31,7 +31,6 @@ import {
 	storedRead,
 	unclaimed,
 	unfit,
-	unreadIn,
 	valueKind,
 	valueText,
 	withHeld,
@@ -12685,15 +12684,6 @@ const seat311 = (item: any) => openedOr(item, open1);
 const seat312 = (item: any) => openedOr(item, open1);
 const seat313 = (item: any) => openedOr(item, open1);
 const seat314 = (item: any) => openedOr(item, open1);
-const unread1 = (item: any) => (item.$type === 460 && lostIn(item, false, meaning0) ? 'elements' : undefined);
-const unread0 = (item: any): any => {
-	switch (item.$type) {
-		case 232:
-			return unreadIn(item.elements(), unread1);
-		default:
-			return undefined;
-	}
-};
 const argument$433 = (
 	node: any,
 	_held: any,
@@ -24889,9 +24879,6 @@ const type_expression_function$392 = (
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1, fold3)
 	};
-	const node_parameters = storedRead(node, nativeSlots[392]!.parameters!, 'parameters', '_parameters');
-	const unread = unreadIn(node_parameters, unread0);
-	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const type_expression_function$393 = (
@@ -24920,9 +24907,7 @@ const type_expression_function$393 = (
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1, fold3)
 	};
-	const node_parameters = storedRead(node, nativeSlots[393]!.parameters!, 'parameters', '_parameters');
-	const unread =
-		lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe') ? 'unsafe' : unreadIn(node_parameters, unread0);
+	const unread = lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe') ? 'unsafe' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };

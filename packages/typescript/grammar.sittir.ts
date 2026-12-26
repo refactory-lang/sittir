@@ -243,6 +243,21 @@ const GLOBAL_AUGMENTATION_WITNESSES = [
 	{ text: 'declare module "m" { global { let x: number; } }\n', form: ['module', { symbol: 'string' }, { symbol: 'module_block' }], kind: 'module' },
 	{ text: 'declare module "m" {\n  import a from "b";\n  global {\n    interface A {}\n  }\n  export { a };\n}\n', form: ['module', { symbol: 'string' }, { symbol: 'module_block' }], kind: 'module' }
 ] as const;
+const ARROW_RECEIVER = "TypeScript checkParameter: an arrow function takes no `this` parameter, since its `this` is the enclosing function's (tsc TS2730)";
+const CONSTRUCTOR_RECEIVER = 'TypeScript checkParameter: a constructor, a construct signature and a constructor type take no `this` parameter (tsc TS2681)';
+const OPTIONAL_RECEIVER_WITNESSES = [
+	{ text: 'function f(this?: A) {}\n', form: [{ symbol: '_parameter_name' }, '?', { symbol: 'type_annotation' }], kind: 'optional_parameter', production: 'TypeScript parseParameterWorker: a `this` parameter is `this` with an optional type, and no `?` follows it (tsc TS1005)' }
+] as const;
+const ARROW_RECEIVER_WITNESSES = [
+	{ text: 'x = (this: A) => 1;\n', form: [{ symbol: 'formal_parameters' }, '=>', { symbol: 'expression' }], kind: 'arrow_function', production: ARROW_RECEIVER },
+	{ text: 'x = async (this: A, b) => 1;\n', form: ['async', { symbol: 'formal_parameters' }, '=>', { symbol: 'expression' }], kind: 'arrow_function', production: ARROW_RECEIVER }
+] as const;
+const CONSTRUCT_RECEIVER_WITNESSES = [
+	{ text: 'type T = { new (this: A): B };\n', form: ['new', { symbol: 'formal_parameters' }, { symbol: 'type_annotation' }], kind: 'construct_signature', production: CONSTRUCTOR_RECEIVER }
+] as const;
+const CONSTRUCTOR_TYPE_RECEIVER_WITNESSES = [
+	{ text: 'type T = new (this: A) => B;\n', form: ['new', { symbol: 'formal_parameters' }, '=>', { symbol: 'type' }], kind: 'constructor_type', production: CONSTRUCTOR_RECEIVER }
+] as const;
 const DECLARE_USING = "TypeScript modifiers: a using declaration takes no `declare` (tsc TS1491)";
 const DECLARE_USING_WITNESSES = [{ text: 'declare using y = f();\n', form: ['declare', { symbol: 'using_declaration' }], kind: 'ambient_declaration', production: DECLARE_USING }] as const;
 const FLOW_MODULE_EXPORTS = "Flow's `declare module.exports: T`, a form TypeScript's grammar doesn't have (tsc TS1005)";
@@ -1397,21 +1412,41 @@ export default grammar(enrich(base), wire({
 					)
 				)
 		),
+		_formal_parameters_without_receiver: vocabulary(($) =>
+			edit(copy('formal_parameters', { name: '_formal_parameters_without_receiver' }), { '1/elements:': alias($._formal_parameters_elements_without_receiver, $.formal_parameters_elements) })
+		),
+		_formal_parameters_elements_without_receiver: vocabulary(($) =>
+			edit(copy('formal_parameters_elements', { name: '_formal_parameters_elements_without_receiver' }), { 'item:': $._formal_parameter_without_receiver })
+		),
+		_formal_parameter_without_receiver: vocabulary(($) =>
+			choice(alias($._required_parameter_without_receiver, $.required_parameter), $.optional_parameter)
+		),
+		_required_parameter_without_receiver: vocabulary(($) => edit(copy('required_parameter', { name: '_required_parameter_without_receiver' }), { 0: $._parameter_name_without_receiver })),
+		optional_parameter: reauthored('accepts-invalid-syntax', OPTIONAL_RECEIVER_WITNESSES, ($, original) => edit(original, { 0: $._parameter_name_without_receiver })),
+		_parameter_name_without_receiver: vocabulary(() => edit(copy('_parameter_name', { name: '_parameter_name_without_receiver' }), { 'pattern:': narrow.except(match('this')) })),
+		_call_signature_without_receiver: vocabulary(($) =>
+			edit(copy('call_signature', { name: '_call_signature_without_receiver' }), { '.': edit(copy('_call_signature'), { 'parameters:': alias($._formal_parameters_without_receiver, $.formal_parameters) }) })
+		),
+		construct_signature: reauthored('accepts-invalid-syntax', CONSTRUCT_RECEIVER_WITNESSES, ($, original) =>
+			edit(original, { 'parameters:': alias($._formal_parameters_without_receiver, $.formal_parameters) })
+		),
+		constructor_type: reauthored('accepts-invalid-syntax', CONSTRUCTOR_TYPE_RECEIVER_WITNESSES, ($, original) =>
+			edit(original, { 'parameters:': alias($._formal_parameters_without_receiver, $.formal_parameters) })
+		),
 		// The signature arm of an arrow function is upstream's hidden
 		// `_call_signature`, whose fields inline into the parent. Upstream
 		// typescript already declares that body as the visible kind
-		// `call_signature`, so the arm references that kind directly:
-		// storage and parse are one symbol, the arm seats through the
-		// existing factory, and no per-parent form kind is minted for a
+		// `call_signature`, so the arm is shown as that kind: it seats through
+		// the existing factory, and no per-parent form kind is minted for a
 		// body that has a name of its own. Positions are unchanged, so the
 		// `parameter` polymorph path above stays valid.
-		arrow_function: reauthored('alias-shape', ($, original) => ({
+		arrow_function: reauthored('accepts-invalid-syntax', ARROW_RECEIVER_WITNESSES, ($, original) => ({
 			...original,
 			members: original.members.map((m: object, i: number) =>
 				i === 1
 					? {
 							...m,
-							members: (m as { members: unknown[] }).members.map((arm, j) => (j === 1 ? $.call_signature : arm))
+							members: (m as { members: unknown[] }).members.map((arm, j) => (j === 1 ? alias($._call_signature_without_receiver, $.call_signature) : arm))
 						}
 					: m
 			)

@@ -7147,10 +7147,6 @@
           {
             "type": "pattern",
             "named": true
-          },
-          {
-            "type": "this",
-            "named": true
           }
         ]
       },

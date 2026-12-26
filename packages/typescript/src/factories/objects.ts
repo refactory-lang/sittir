@@ -1224,7 +1224,7 @@ export function place16<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildObjectProperties: typeof buildObjectProperties }>()?.buildObjectProperties ??
 				buildObjectProperties
-			)(place84(value) as never) as T;
+			)(place85(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1247,7 +1247,7 @@ export function place17<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildObjectPatternProperties: typeof buildObjectPatternProperties }>()
 					?.buildObjectPatternProperties ?? buildObjectPatternProperties
-			)(place85(value) as never) as T;
+			)(place86(value) as never) as T;
 		default:
 			return value;
 	}
@@ -2529,28 +2529,6 @@ export function place44<T>(value: T): T {
 
 export function place45<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.LhsExpression:
-		case TSKindId.This:
-		case TSKindId.RestPattern:
-			return value;
-		case TSKindId.Identifier:
-		case TSKindId.Undefined:
-		case TSKindId.ObjectPattern:
-		case TSKindId.ArrayPattern:
-		case TSKindId.MemberExpression:
-		case TSKindId.SubscriptExpression:
-		case TSKindId.NonNullExpression:
-			return (
-				recordBuilders<{ readonly buildLhsExpression: typeof buildLhsExpression }>()?.buildLhsExpression ??
-				buildLhsExpression
-			)(value as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function place46<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Asserts:
 			return value;
 		case TSKindId.Identifier:
@@ -2564,7 +2542,7 @@ export function place46<T>(value: T): T {
 	}
 }
 
-export function place47<T>(value: T): T {
+export function place46<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Identifier:
 		case TSKindId.RestPattern:
@@ -2581,6 +2559,31 @@ export function place47<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildRestPattern: typeof buildRestPattern }>()?.buildRestPattern ?? buildRestPattern
 			)(place30(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place47<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.FormalParameters:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.LhsExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.RequiredParameter:
+		case TSKindId.OptionalParameter:
+		case TSKindId.FormalParametersElements:
+			return (
+				recordBuilders<{ readonly buildFormalParameters: typeof buildFormalParameters }>()?.buildFormalParameters ??
+				buildFormalParameters
+			)(place83(value) as never) as T;
 		default:
 			return value;
 	}
@@ -4071,6 +4074,30 @@ export function place82<T>(value: T): T {
 
 export function place83<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.FormalParametersElements:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.LhsExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.RequiredParameter:
+		case TSKindId.OptionalParameter:
+			return (
+				recordBuilders<{ readonly buildFormalParametersElements: typeof buildFormalParametersElements }>()
+					?.buildFormalParametersElements ?? buildFormalParametersElements
+			)(place60(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place84<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.SetterParameters:
 			return value;
 		case TSKindId.Identifier:
@@ -4096,7 +4123,7 @@ export function place83<T>(value: T): T {
 	}
 }
 
-export function place84<T>(value: T): T {
+export function place85<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Identifier:
 		case TSKindId.SpreadElement:
@@ -4166,7 +4193,7 @@ export function place84<T>(value: T): T {
 	}
 }
 
-export function place85<T>(value: T): T {
+export function place86<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Identifier:
 		case TSKindId.ObjectAssignmentPattern:
@@ -4188,7 +4215,7 @@ export function place85<T>(value: T): T {
 	}
 }
 
-export function place86<T>(value: T): T {
+export function place87<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FormalParametersElementsReceiverGroup:
 			return value;
@@ -4208,31 +4235,7 @@ export function place86<T>(value: T): T {
 				recordBuilders<{
 					readonly buildFormalParametersElementsReceiverGroup: typeof buildFormalParametersElementsReceiverGroup;
 				}>()?.buildFormalParametersElementsReceiverGroup ?? buildFormalParametersElementsReceiverGroup
-			)(place87(value) as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function place87<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.FormalParametersElements:
-			return value;
-		case TSKindId.Identifier:
-		case TSKindId.Undefined:
-		case TSKindId.ObjectPattern:
-		case TSKindId.ArrayPattern:
-		case TSKindId.MemberExpression:
-		case TSKindId.SubscriptExpression:
-		case TSKindId.LhsExpression:
-		case TSKindId.RestPattern:
-		case TSKindId.NonNullExpression:
-		case TSKindId.RequiredParameter:
-		case TSKindId.OptionalParameter:
-			return (
-				recordBuilders<{ readonly buildFormalParametersElements: typeof buildFormalParametersElements }>()
-					?.buildFormalParametersElements ?? buildFormalParametersElements
-			)(place60(value) as never) as T;
+			)(place83(value) as never) as T;
 		default:
 			return value;
 	}
@@ -7879,7 +7882,7 @@ function buildObject$with(node: Held, setter: string, args: readonly unknown[]):
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildObjectProperties as unknown as (...items: never[]) => never)(...placeEach(items, place84))
+										(buildObjectProperties as unknown as (...items: never[]) => never)(...placeEach(items, place85))
 								},
 								(value?: Admit<NonNullable<T.ObjectProperties>>) => _buildObject(value)
 							)
@@ -7891,7 +7894,7 @@ function buildObject$with(node: Held, setter: string, args: readonly unknown[]):
 						v.length === 0
 							? undefined
 							: (buildObjectProperties as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place84) as never[])
+									...(placeEach(v, place85) as never[])
 								))(args)
 				],
 				[TSKindId.ObjectProperties],
@@ -8050,7 +8053,7 @@ function buildObjectPattern$with(node: Held, setter: string, args: readonly unkn
 									optional: true,
 									make: (...items: never[]) =>
 										(buildObjectPatternProperties as unknown as (...items: never[]) => never)(
-											...placeEach(items, place85)
+											...placeEach(items, place86)
 										)
 								},
 								(value?: Admit<NonNullable<T.ObjectPatternProperties>>) => _buildObjectPattern(value)
@@ -8063,7 +8066,7 @@ function buildObjectPattern$with(node: Held, setter: string, args: readonly unkn
 						v.length === 0
 							? undefined
 							: (buildObjectPatternProperties as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place85) as never[])
+									...(placeEach(v, place86) as never[])
 								))(args)
 				],
 				[TSKindId.ObjectPatternProperties],
@@ -9003,7 +9006,7 @@ export function buildFunctionExpression(config: Partial<T.FunctionExpression.Con
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -9265,7 +9268,7 @@ export function buildFunctionDeclaration(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -9543,7 +9546,7 @@ export function buildGeneratorFunction(config: Partial<T.GeneratorFunction.Confi
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -9805,7 +9808,7 @@ export function buildGeneratorFunctionDeclaration(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -10113,8 +10116,17 @@ function buildArrowFunction$with(node: Held, setter: string, args: readonly unkn
 				rebuilt(node, handle, () => buildArrowFunction({ ...config, async: value }))
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<T.ArrowFunctionParameter | T.CallSignature>) =>
-				rebuilt(node, handle, () => buildArrowFunction({ ...config, content: place27(value) }))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						| T.ArrowFunctionParameter
+						| {
+								readonly $type: TSKindId.CallSignature;
+								readonly parameters: () => T.FormalParametersElements | readonly never[] | undefined;
+						  }
+					>
+				) => rebuilt(node, handle, () => buildArrowFunction({ ...config, content: place27(value) }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.ArrowFunction.Config>['body']>) =>
@@ -11839,7 +11851,7 @@ export function objectClassBody$with$members(this: WithMembers, ...args: unknown
 export function buildFormalParameters(): T.EmptyFormalParameters;
 export function buildFormalParameters<V extends Admit<T.FormalParametersElements | T.FormalParametersElementsReceiver>>(
 	...value: [value?: V] & RefuseUndeclared<V>
-): T.FormalParameters.Bound;
+): FoldBuilt<{ readonly elements: V }, TSKindId.FormalParameters, T.FoldFacts>;
 export function buildFormalParameters(
 	value?: Admit<T.FormalParametersElements | T.FormalParametersElementsReceiver>
 ): T.FormalParameters.Bound {
@@ -12399,7 +12411,7 @@ export function buildFunctionSignature(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -14583,17 +14595,21 @@ export function objectTypeAliasDeclaration$with$terminator(this: WithMembers, ..
 export const buildOverrideModifier: TSKindId.OverrideModifier = TSKindId.OverrideModifier;
 
 export function buildRequiredParameter<
-	AttributesSlot extends T.RequiredParameter.Config['attributes'],
-	NameSlot extends T.RequiredParameter.Config['name'],
-	TypeSlot extends T.RequiredParameter.Config['type'],
-	ValueSlot extends T.RequiredParameter.Config['value']
+	AttributesSlot extends T.RequiredParameter.Config['attributes'] = undefined,
+	NameSlot extends T.RequiredParameter.Config['name'] = T.RequiredParameter.Config['name'],
+	TypeSlot extends T.RequiredParameter.Config['type'] = undefined,
+	ValueSlot extends T.RequiredParameter.Config['value'] = undefined
 >(
 	config: RefusingConfig<
 		T.RequiredParameter.Config,
 		{ attributes: AttributesSlot; name: NameSlot; type: TypeSlot; value: ValueSlot },
 		T.RequiredParameter
 	>
-): T.RequiredParameter.Bound;
+): FoldBuilt<
+	{ readonly attributes: AttributesSlot; readonly name: NameSlot; readonly type: TypeSlot; readonly value: ValueSlot },
+	TSKindId.RequiredParameter,
+	T.FoldFacts
+>;
 export function buildRequiredParameter(config: T.RequiredParameter.Config): T.RequiredParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.RequiredParameter, [config]);
 	const _attributes = listStorage<NonNullable<T.RequiredParameter['_attributes']>>(
@@ -14806,7 +14822,7 @@ export function buildOptionalParameter(config: T.OptionalParameter.Config): T.Op
 	);
 	const _override = strictBooleanStorage(config.override);
 	const _readonly = strictBooleanStorage(config.readonly);
-	const _name = kindIdStorage<NonNullable<T.OptionalParameter['_name']>>(config.name);
+	const _name = config.name;
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const _value = kindIdStorage<NonNullable<T.OptionalParameter['_value']>>(config.value);
 	const handle = currentHandle();
@@ -14910,8 +14926,8 @@ function buildOptionalParameter$with(node: Held, setter: string, args: readonly 
 				rebuilt(node, handle, () => buildOptionalParameter({ ...config, readonly: value }))
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.OptionalParameter.Config>['name']>) =>
-				rebuilt(node, handle, () => buildOptionalParameter({ ...config, name: place45(value) }))
+			return applySetter(args, (value: Admit<T.Pattern>) =>
+				rebuilt(node, handle, () => buildOptionalParameter({ ...config, name: placePattern(value) }))
 			);
 		case 'type':
 			return hoistedWith(
@@ -15141,7 +15157,7 @@ function buildAssertsAnnotation$with(node: Held, setter: string, args: readonly 
 	switch (setter) {
 		case 'asserts':
 			return applySetter(args, (value: Admit<T.Asserts>) =>
-				rebuilt(node, handle, () => _buildAssertsAnnotation(place46(value)))
+				rebuilt(node, handle, () => _buildAssertsAnnotation(place45(value)))
 			);
 	}
 	throw new Error(`asserts_annotation has no $with.${setter}`);
@@ -15196,7 +15212,7 @@ function buildTupleParameter$with(node: Held, setter: string, args: readonly unk
 	switch (setter) {
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.RestPattern>) =>
-				rebuilt(node, handle, () => buildTupleParameter({ ...config, name: place47(value) }))
+				rebuilt(node, handle, () => buildTupleParameter({ ...config, name: place46(value) }))
 			);
 		case 'type':
 			return hoistedWith(
@@ -15441,7 +15457,7 @@ export function buildConstructorType(config: T.ConstructorType.Config): T.Constr
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -15560,8 +15576,7 @@ function buildConstructorType$with(node: Held, setter: string, args: readonly un
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place60)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
-					place: place34
+					forms: []
 				},
 				handle,
 				args,
@@ -15574,7 +15589,7 @@ function buildConstructorType$with(node: Held, setter: string, args: readonly un
 								rebuilt(node, handle, () =>
 									((value: Admit<NonNullable<T.ConstructorType.Config>['parameters']>) =>
 										buildConstructorType({ ...config, parameters: value }))(
-										(list === undefined ? undefined : buildFormalParameters(place34(list))) as never
+										(list === undefined ? undefined : buildFormalParameters(place83(list))) as never
 									)
 								)
 							),
@@ -17180,15 +17195,23 @@ export function objectObjectType$with$members(this: WithMembers, ...args: unknow
 }
 
 export function buildCallSignature<
-	TypeParametersSlot extends T.CallSignature.Config['typeParameters'],
-	ParametersSlot extends T.CallSignature.Config['parameters'],
-	ReturnTypeSlot extends T.CallSignature.Config['returnType']
+	TypeParametersSlot extends T.CallSignature.Config['typeParameters'] = undefined,
+	ParametersSlot extends T.CallSignature.Config['parameters'] = T.CallSignature.Config['parameters'],
+	ReturnTypeSlot extends T.CallSignature.Config['returnType'] = undefined
 >(
 	config?: RefusingConfig<
 		Partial<T.CallSignature.Config>,
 		{ typeParameters: TypeParametersSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot }
 	>
-): T.CallSignature.Bound;
+): FoldBuilt<
+	{
+		readonly typeParameters: TypeParametersSlot;
+		readonly parameters: ParametersSlot;
+		readonly returnType: ReturnTypeSlot;
+	},
+	TSKindId.CallSignature,
+	T.FoldFacts
+>;
 export function buildCallSignature(config: Partial<T.CallSignature.Config> = {}): T.CallSignature.Bound {
 	currentHandle()?.admit?.(TSKindId.CallSignature, [config]);
 	const _type_parameters = wrapHoisted(
@@ -17203,7 +17226,7 @@ export function buildCallSignature(config: Partial<T.CallSignature.Config> = {})
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -18006,7 +18029,7 @@ export function buildConstructSignature(config: Partial<T.ConstructSignature.Con
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -18125,8 +18148,7 @@ function buildConstructSignature$with(node: Held, setter: string, args: readonly
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place60)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
-					place: place34
+					forms: []
 				},
 				handle,
 				args,
@@ -18139,7 +18161,7 @@ function buildConstructSignature$with(node: Held, setter: string, args: readonly
 								rebuilt(node, handle, () =>
 									((value: Admit<NonNullable<T.ConstructSignature.Config>['parameters']>) =>
 										buildConstructSignature({ ...config, parameters: value }))(
-										(list === undefined ? undefined : buildFormalParameters(place34(list))) as never
+										(list === undefined ? undefined : buildFormalParameters(place83(list))) as never
 									)
 								)
 							),
@@ -18611,7 +18633,7 @@ export function buildFunctionType(config: T.FunctionType.Config): T.FunctionType
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -19091,20 +19113,20 @@ export function objectImportSpecifiers$with$delimiter(this: WithMembers, ...args
 
 export function buildFormalParametersElements<A extends NonEmptyArgs<Admit<T.RequiredParameter | T.OptionalParameter>>>(
 	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildFormalParametersElements>;
+): FoldBuilt<{ readonly items: A }, TSKindId.FormalParametersElements, T.FoldFacts>;
 export function buildFormalParametersElements<
 	V extends ListItems<NonEmptyArgs<Admit<T.RequiredParameter | T.OptionalParameter>>>
->(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildFormalParametersElements>;
+>(elements: V & RefuseUndeclared<V>): FoldBuilt<{ readonly items: V }, TSKindId.FormalParametersElements, T.FoldFacts>;
 export function buildFormalParametersElements<A extends NonEmptyArgs<Admit<T.RequiredParameter | T.OptionalParameter>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildFormalParametersElements>;
+): FoldBuilt<{ readonly items: A }, TSKindId.FormalParametersElements, T.FoldFacts>;
 export function buildFormalParametersElements<
 	V extends ListItems<NonEmptyArgs<Admit<T.RequiredParameter | T.OptionalParameter>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildFormalParametersElements>;
+): FoldBuilt<{ readonly items: V }, TSKindId.FormalParametersElements, T.FoldFacts>;
 export function buildFormalParametersElements(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -26593,7 +26615,7 @@ export function buildMethodDefinitionPlain(config: T.MethodDefinitionPlain.Confi
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -27315,7 +27337,7 @@ export function buildMethodSignaturePlain(config: T.MethodSignaturePlain.Config)
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -28174,7 +28196,7 @@ export function buildAbstractMethodSignaturePlain(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -29605,10 +29627,10 @@ function buildObjectProperties$with(node: Held, setter: string, args: readonly u
 						!('$type' in (vs[0] as object)) &&
 						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 							? withOptions(
-									buildObjectProperties(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place84)),
+									buildObjectProperties(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place85)),
 									vs[0] as object
 								)
-							: buildObjectProperties(options, ...placeEach(restItems(vs), place84))
+							: buildObjectProperties(options, ...placeEach(restItems(vs), place85))
 					)
 			);
 		case 'delimiter':
@@ -29758,11 +29780,11 @@ function buildObjectPatternProperties$with(node: Held, setter: string, args: rea
 							? withOptions(
 									buildObjectPatternProperties(
 										options,
-										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place85)
+										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place86)
 									),
 									vs[0] as object
 								)
-							: buildObjectPatternProperties(options, ...placeEach(restItems(vs), place85))
+							: buildObjectPatternProperties(options, ...placeEach(restItems(vs), place86))
 					)
 			);
 		case 'delimiter':
@@ -29912,7 +29934,7 @@ export function buildConstructorDeclaration(
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>>(
 		config.accessibilityModifier
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -30333,7 +30355,7 @@ function buildFormalParametersElementsReceiver$with(node: Held, setter: string, 
 						(value?: Admit<T.FormalParametersElementsReceiverGroup>) =>
 							buildFormalParametersElementsReceiver({
 								...config,
-								formalParametersElementsReceiverGroup: place86(value)
+								formalParametersElementsReceiverGroup: place87(value)
 							})
 					)
 				)

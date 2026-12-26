@@ -2166,15 +2166,28 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		})
 		.sort(([a], [b]) => a - b);
 	const slots: Record<number, Record<string, PortableHeldSlot>> = {};
+	const storedIn = new Map<string, Set<number>>();
+	const shownIn = (stored: ReadonlySet<number>, kinds: readonly number[]): PortableHeldSlot['shows'] => {
+		const shows = folds.flatMap(([display, members]) => {
+			const copies = stored.has(display) || !kinds.includes(display) ? [] : members.filter((member) => stored.has(member));
+			return copies.length === 1 ? [[display, copies[0]!] as const] : [];
+		});
+		return shows.length === 0 ? undefined : Object.fromEntries(shows);
+	};
 	for (const node of nodeMap.nodes.values()) {
 		if (node.kindId === undefined) continue;
 		const at = (slots[node.kindId] ??= {});
 		const numbers = nodeSlotNumbers(node, nodeMap);
+		const modelled = modelNode(model, node.kind)?.slots ?? [];
 		for (const slot of storageNodeOf(node).slots) {
 			const named = [...valueParseKindsOf(slot), ...slot.values.flatMap((ref) => (isNodeRef(ref) ? (storageKindOfValue(ref) ?? []) : []))];
 			const known = at[slot.propertyName];
 			const kinds = sortedIds([...(known?.kinds ?? []), ...membershipKindsOf(named, nodeMap).flatMap((kind) => typeOf(kind) ?? [])]);
-			at[slot.propertyName] = { number: numbers.get(slot.storageName)!, kinds, ...(known?.many === true || isMultiple(slot) ? { many: true as const } : {}) };
+			const key = `${node.kindId} ${slot.propertyName}`;
+			const stored = storedIn.get(key) ?? storedIn.set(key, new Set()).get(key)!;
+			for (const kind of concreteKinds(model, modelled.find((other) => other.name === slot.name)?.kinds ?? named).flatMap((held) => typeOf(held) ?? [])) stored.add(kind);
+			const shows = shownIn(stored, kinds);
+			at[slot.propertyName] = { number: numbers.get(slot.storageName)!, kinds, ...(known?.many === true || isMultiple(slot) ? { many: true as const } : {}), ...(shows === undefined ? {} : { shows }) };
 		}
 	}
 	const unstamped: PortableBuildTable = {

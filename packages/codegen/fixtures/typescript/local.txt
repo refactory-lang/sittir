@@ -1708,3 +1708,128 @@ x as B<T> > c;
             (types
               (identifier)))))
       (identifier))))
+
+================================================================================
+Receivers of functions
+================================================================================
+
+function f(this: string) {}
+let g = function (this: string) {};
+class C { m(this: C) {} }
+let o = { m(this: string) {}, constructor(this: string) {} };
+type F = (this: string) => void;
+interface I { (this: string): void; m(this: string): void }
+let f = (a: number) => this;
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (formal_parameters
+      (formal_parameters_elements_receiver
+        (receiver_parameter_declaration
+          (this)
+          (type_annotation
+            (predefined_type)))))
+    (statement_block
+      (automatic_semicolon))
+    (automatic_semicolon))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (function_expression
+        (formal_parameters
+          (formal_parameters_elements_receiver
+            (receiver_parameter_declaration
+              (this)
+              (type_annotation
+                (predefined_type)))))
+        (statement_block))))
+  (class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_method
+        (method_definition_plain
+          (identifier)
+          (formal_parameters
+            (formal_parameters_elements_receiver
+              (receiver_parameter_declaration
+                (this)
+                (type_annotation
+                  (identifier)))))
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon)))
+    (automatic_semicolon))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (object
+        (object_properties
+          (method_definition_plain
+            (identifier)
+            (formal_parameters
+              (formal_parameters_elements_receiver
+                (receiver_parameter_declaration
+                  (this)
+                  (type_annotation
+                    (predefined_type)))))
+            (statement_block))
+          (method_definition_plain
+            (identifier)
+            (formal_parameters
+              (formal_parameters_elements_receiver
+                (receiver_parameter_declaration
+                  (this)
+                  (type_annotation
+                    (predefined_type)))))
+            (statement_block
+              (automatic_semicolon)))))))
+  (type_alias_declaration
+    (identifier)
+    (function_type
+      (formal_parameters
+        (formal_parameters_elements_receiver
+          (receiver_parameter_declaration
+            (this)
+            (type_annotation
+              (predefined_type)))))
+      (predefined_type)))
+  (interface_declaration
+    (identifier)
+    (interface_body
+      (object_type_content
+        (call_signature
+          (formal_parameters
+            (formal_parameters_elements_receiver
+              (receiver_parameter_declaration
+                (this)
+                (type_annotation
+                  (predefined_type)))))
+          (type_annotation
+            (predefined_type)))
+        (method_signature_plain
+          (identifier)
+          (formal_parameters
+            (formal_parameters_elements_receiver
+              (receiver_parameter_declaration
+                (this)
+                (type_annotation
+                  (predefined_type)))))
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon))))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (arrow_function
+        (call_signature
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (predefined_type))))))
+        (this)))))

@@ -251,12 +251,6 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 		expect((await readsOf('rust', await project(), `${source}\n`)).carries).toEqual([{ text, carry }]);
 	});
 
-	it.each([
-		['a receiver a lambda has no slot for', 'typescript', 'const f = (this: X) => 1;\n', 'arrow_function', '(this: X) => 1', 'elements']
-	] as const)('keeps a node whole that holds %s', async (_case, grammar, source, kind, text, slot) => {
-		expect((await readOf(grammar, source, kind)).carries).toEqual([{ text, carry: { reason: 'unread', slot } }]);
-	});
-
 	it('reads the same kinds where the slots take all they hold', async () => {
 		const clean = async (grammar: Grammar, source: string, kind: string) => {
 			const { read, carries } = await readOf(grammar, source, kind);

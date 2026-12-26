@@ -194,8 +194,9 @@ describe('exactSetsOf, typescript', () => {
 		expect(kinds).not.toContain('export_statement_default_declaration');
 	});
 
-	it('makes an arrow function raw as unread, since its parameters can hold a receiver the lambda has no slot for', () => {
-		expect(reasonsAt(typescript, 'declaration.variable', 'value', 'arrow_function')).toEqual(['unread']);
+	it('never makes an arrow function raw, since its parameters hold no receiver, though a function takes the same kind of list with one', () => {
+		const kinds = setIn(typescript, 'declaration.variable', 'value').raw.map((arm) => arm.kind);
+		expect(kinds).not.toContain('arrow_function');
 	});
 
 	it('puts an unclaimed kind in unmapped and never in raw', () => {

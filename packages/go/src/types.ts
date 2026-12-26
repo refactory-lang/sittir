@@ -2233,6 +2233,19 @@ export interface FunctionDeclaration {
 			| readonly ParameterDeclaration[]
 			| ParameterListElements;
 		readonly results?:
+			| {
+					readonly $type: TSKindId.ParameterList;
+					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+			  }
+			| {
+					readonly $type: TSKindId.ParameterDeclaration;
+					readonly names: () => readonly [];
+					readonly type: () => SimpleType;
+			  }
+			| {
+					readonly $type: TSKindId.ParameterListElements;
+					readonly items: () => NonEmptyArray<ParameterDeclaration>;
+			  }
 			| BareArray<
 					Omit<ParameterList, '_elements'> & {
 						readonly _elements: ReturnType<
@@ -2395,7 +2408,17 @@ export interface MethodDeclaration {
 		readonly parameters: ParameterList;
 	};
 	readonly __looseHints__?: {
-		readonly receiver: NonEmptyArray<ParameterDeclaration> | ParameterListElements;
+		readonly receiver:
+			| {
+					readonly $type: TSKindId.ParameterList;
+					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+			  }
+			| {
+					readonly $type: TSKindId.ParameterListElements;
+					readonly items: () => NonEmptyArray<ParameterDeclaration>;
+			  }
+			| NonEmptyArray<ParameterDeclaration>
+			| ParameterListElements;
 		readonly type_parameters?: NonEmptyArray<TypeParameterDeclaration> | TypeParameterDeclarations;
 		readonly parameters:
 			| NonEmptyArray<ParameterDeclaration>
@@ -2403,6 +2426,19 @@ export interface MethodDeclaration {
 			| readonly ParameterDeclaration[]
 			| ParameterListElements;
 		readonly results?:
+			| {
+					readonly $type: TSKindId.ParameterList;
+					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+			  }
+			| {
+					readonly $type: TSKindId.ParameterDeclaration;
+					readonly names: () => readonly [];
+					readonly type: () => SimpleType;
+			  }
+			| {
+					readonly $type: TSKindId.ParameterListElements;
+					readonly items: () => NonEmptyArray<ParameterDeclaration>;
+			  }
 			| BareArray<
 					Omit<ParameterList, '_elements'> & {
 						readonly _elements: ReturnType<
@@ -3628,6 +3664,19 @@ export interface MethodElem {
 			| readonly ParameterDeclaration[]
 			| ParameterListElements;
 		readonly results?:
+			| {
+					readonly $type: TSKindId.ParameterList;
+					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+			  }
+			| {
+					readonly $type: TSKindId.ParameterDeclaration;
+					readonly names: () => readonly [];
+					readonly type: () => SimpleType;
+			  }
+			| {
+					readonly $type: TSKindId.ParameterListElements;
+					readonly items: () => NonEmptyArray<ParameterDeclaration>;
+			  }
 			| BareArray<
 					Omit<ParameterList, '_elements'> & {
 						readonly _elements: ReturnType<
@@ -3913,6 +3962,19 @@ export interface FunctionType {
 			| readonly ParameterDeclaration[]
 			| ParameterListElements;
 		readonly results?:
+			| {
+					readonly $type: TSKindId.ParameterList;
+					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+			  }
+			| {
+					readonly $type: TSKindId.ParameterDeclaration;
+					readonly names: () => readonly [];
+					readonly type: () => SimpleType;
+			  }
+			| {
+					readonly $type: TSKindId.ParameterListElements;
+					readonly items: () => NonEmptyArray<ParameterDeclaration>;
+			  }
 			| BareArray<
 					Omit<ParameterList, '_elements'> & {
 						readonly _elements: ReturnType<
@@ -5651,6 +5713,19 @@ export interface FuncLiteral {
 			| readonly ParameterDeclaration[]
 			| ParameterListElements;
 		readonly results?:
+			| {
+					readonly $type: TSKindId.ParameterList;
+					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+			  }
+			| {
+					readonly $type: TSKindId.ParameterDeclaration;
+					readonly names: () => readonly [];
+					readonly type: () => SimpleType;
+			  }
+			| {
+					readonly $type: TSKindId.ParameterListElements;
+					readonly items: () => NonEmptyArray<ParameterDeclaration>;
+			  }
 			| BareArray<
 					Omit<ParameterList, '_elements'> & {
 						readonly _elements: ReturnType<

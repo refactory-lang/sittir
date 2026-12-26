@@ -829,6 +829,16 @@ const DIFFERENTIALS: readonly Differential[] = [
 	},
 	{
 		grammar: 'typescript',
+		conflict: ['_call_signature', 'function_type'],
+		reads: [
+			'let f: () => T;', 'let f: (a: string) => T;', 'let f: <T>(a: T) => T;', 'let f: { (a: string): T; };', 'let f = (a: string): T => a;', 'let f = <T>(a: T) => a;',
+			'let f = (): (() => T) => a;', 'x = <() => T>a;', 'x = <(a: string) => T>b;', 'x = <<T>(a: T) => T>b;', 'x = <(a: () => T) => U>b;', 'let f: (this: A) => T;'
+		].map(line),
+		reshapes: [{ kind: 'call_signature', in: 'arrow_function' }, { kind: 'type_arguments', in: 'type_assertion' }, { kind: 'required_parameter', in: 'formal_parameters', by: 'formal_parameters_elements' }],
+		narrowed: ['x = (this: A) => 1;\n', 'x = async (this: A, b) => 1;\n']
+	},
+	{
+		grammar: 'typescript',
 		conflict: ['_call_signature', 'constructor_type'],
 		reads: [
 			'let f: new () => T;', 'let f: abstract new (a: string) => T;', 'let f: new <T>(a: T) => T;', 'let f: { new (a: string): T; };', 'interface I { new (): new () => T }',

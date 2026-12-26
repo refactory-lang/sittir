@@ -368,3 +368,29 @@ describe('type arguments before an operator', () => {
 		expect(errorsOf(source)).toEqual([]);
 	});
 });
+
+describe('this as a parameter', () => {
+	it.each([
+		['arrow function', 'let f = (this: string) => 1;\n'],
+		['async arrow function', 'let f = async (this: string, b: number) => 1;\n'],
+		['generic arrow function', 'let f = <T>(this: T) => 1;\n'],
+		['construct signature', 'interface I { new (this: string): I }\n'],
+		['constructor type', 'type F = new (this: string) => string;\n'],
+		['optional parameter', 'function f(this?: string) {}\n'],
+		['optional parameter of a function type', 'type F = (this?: string) => void;\n'],
+		['constructor', 'class C { constructor(this: C) {} }\n'],
+		['constructor signature', 'declare class C { constructor(this: C); }\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		['function', 'function f(this: string) {}\nlet g = function (this: string) {};\n'],
+		['method', 'class C { m(this: C) {} }\nlet o = { m(this: string) {}, constructor(this: string) {} };\n'],
+		['function type', 'type F = (this: string) => void;\n'],
+		['call and method signatures', 'interface I { (this: string): void; m(this: string): void }\n'],
+		['this in the body of an arrow function', 'let f = (a: number) => this;\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

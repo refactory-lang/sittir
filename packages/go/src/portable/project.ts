@@ -4759,14 +4759,6 @@ const unread2 = (item: any): any => {
 	switch (item.$type) {
 		case 252:
 			return severalIn(item.items()) ? 'items' : undefined;
-		default:
-			return undefined;
-	}
-};
-const unread3 = (item: any): any => {
-	switch (item.$type) {
-		case 252:
-			return severalIn(item.items()) ? 'items' : undefined;
 		case 296:
 			return severalIn(item.items()) ? 'items' : undefined;
 		default:
@@ -4778,7 +4770,7 @@ const unread1 = (item: any): any => {
 		case 161:
 			return unreadIn(storedRead(item, nativeSlots[161]!.elements!, 'elements', '_elements'), unread2);
 		case 295:
-			return unreadIn(storedRead(item, nativeSlots[295]!.elements!, 'elements', '_elements'), unread3);
+			return unreadIn(storedRead(item, nativeSlots[295]!.elements!, 'elements', '_elements'), unread2);
 		default:
 			return undefined;
 	}

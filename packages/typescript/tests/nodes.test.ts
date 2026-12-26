@@ -2269,12 +2269,16 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('optional_parameter', () => {
 		it('factory produces correct type', () => {
-			const node = ir.optionalParameter({ name: TSKindId.This as never });
+			const node = ir.optionalParameter({
+				name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+			});
 			expect(node.$type).toBe(TSKindId.OptionalParameter);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.optionalParameter({ name: TSKindId.This as never });
+			const node = ir.optionalParameter({
+				name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

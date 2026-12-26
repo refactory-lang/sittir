@@ -72,6 +72,7 @@ export interface FoldFacts {
 			readonly elements: {
 				readonly texts: {};
 				readonly leaf: never;
+				readonly list: TSKindId.FormalParametersElements;
 			};
 		};
 		readonly [TSKindId.FormalParametersElements]: {

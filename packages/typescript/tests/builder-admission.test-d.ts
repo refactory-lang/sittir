@@ -84,3 +84,23 @@ export function thisTypeInATypePosition(): void {
 export function anOptionalSlotTakesItsArgumentListOrUndefined(receiver: T.ReceiverParameterDeclaration.Parsed, group: T.FormalParametersElementsReceiverGroup.BuildArgs | undefined): string {
 	return tsStrict.build.formalParametersElementsReceiver({ receiver, formalParametersElementsReceiverGroup: group }).$render();
 }
+
+export function anArrowFunctionAConstructSignatureAndAConstructorTypeTakeNoReceiver(plain: T.FormalParametersElements.Bound, receiver: T.FormalParametersElementsReceiver.Bound, parameter: T.RequiredParameter.Bound): void {
+	const { arrowFunction, callSignature, formalParameters, constructSignature, constructorType, functionType } = ts.build;
+	arrowFunction({ content: formalParameters(plain), body: 'x' });
+	arrowFunction({ content: formalParameters([parameter]), body: 'x' });
+	arrowFunction({ content: formalParameters(), body: 'x' });
+	arrowFunction({ content: callSignature({ parameters: formalParameters(plain) }), body: 'x' });
+	arrowFunction({ content: callSignature({ parameters: [parameter] }), body: 'x' });
+	constructSignature({ parameters: formalParameters(plain) });
+	constructorType({ parameters: [parameter], type: 'T' });
+	functionType({ parameters: formalParameters(receiver), returnType: 'T' });
+	// @ts-expect-error an arrow function declares no receiver
+	arrowFunction({ content: formalParameters(receiver), body: 'x' });
+	// @ts-expect-error an arrow function declares no receiver
+	arrowFunction({ content: callSignature({ parameters: formalParameters(receiver) }), body: 'x' });
+	// @ts-expect-error a construct signature declares no receiver
+	constructSignature({ parameters: formalParameters(receiver) });
+	// @ts-expect-error a constructor type declares no receiver
+	constructorType({ parameters: formalParameters(receiver), type: 'T' });
+}

@@ -1404,12 +1404,6 @@
 				"admitted": "required_parameter"
 			},
 			{
-				"copy": "_parameter_name_formal_parameter",
-				"source": "_parameter_name",
-				"part": ".",
-				"context": "formal_parameter"
-			},
-			{
 				"copy": "_formal_parameters_elements_receiver",
 				"source": "formal_parameters_elements",
 				"part": ".",
@@ -1485,7 +1479,6 @@
 			"leadFrom": {
 				"_parameter_name_receiver": "_parameter_name",
 				"_required_parameter_receiver": "required_parameter",
-				"_parameter_name_formal_parameter": "_parameter_name",
 				"_formal_parameters_elements_receiver": "formal_parameters_elements"
 			},
 			"bindingEffects": [

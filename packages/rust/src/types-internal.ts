@@ -317,6 +317,7 @@ export interface FoldFacts {
 			readonly elements: {
 				readonly texts: {};
 				readonly leaf: ParametersElements;
+				readonly list: TSKindId.ParametersElements;
 			};
 		};
 		readonly [TSKindId.ParametersElements]: {

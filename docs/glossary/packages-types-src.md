@@ -1134,6 +1134,16 @@ What text and scalars build depends on the grammar and not on the builder, so it
 
 A slot whose read is a list goes to `FoldList`, any other to `FoldValue`, through `FoldThrough` for a slot that reads through a wrapper. Some node types are list-like, so `ListIn` counts only the members with no `$type`. A value typed `any` reads as `any`, so it passes in a narrower place as it does everywhere.
 
+A slot that holds a list as a node, beside nodes of other kinds, names the list an array builds there (`Slot.list`), and an array goes to `FoldListed`.
+
+### `packages/types/src/node-surface.ts::FoldListed`
+
+What a slot that names a list kind reads from an array: the list node the array builds, read as a config of that kind with the array as its items. An array with no items builds no node, so it reads as what the slot reads when left empty (`EmptyIn`), and so may an array of unknown length.
+
+### `packages/types/src/node-surface.ts::EmptyIn`
+
+What a slot's read says of an empty slot: `undefined`, or the empty list an accessor gives that reads through a wrapper.
+
 ### `packages/types/src/node-surface.ts::FoldThrough`
 
 What a slot that reads through a wrapper reads from the wrapper passed whole: what the wrapper's own accessor gives, so a list built one step before keeps what it was given. `Slot.through` names that accessor by the wrapper's kind id. Any other value reads as `Otherwise`.
