@@ -51,7 +51,7 @@ export function emitGrammarBindings(builders: B, input: GrammarBindingsEmitInput
 			case 'function':
 				return lambda(edit.member ? ['$', 'member'] : ['$'], ruleOf(edit.body));
 			case 'merge':
-				return apply('merge', str(edit.name), t.array(...edit.kinds.map(str)));
+				return apply('merge', str(edit.name), t.array(...edit.kinds.map(str)), ...(edit.places === undefined ? [] : [obj(Object.entries(edit.places).map(([kind, place]) => [kind, str(place)]))]));
 			case 'lead':
 				return apply('lead', str(edit.item), str(edit.field), ...edit.admits.map(matchOf));
 			default:

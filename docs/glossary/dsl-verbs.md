@@ -41,7 +41,7 @@ A kind rename's effect: the kind `from` is now `to` wherever a kind is named. On
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::MergeEffect`
 
-A fold the layer declared: the display `name` and the `kinds` shown under it. Its references are logged as `AliasEffect`s, so it records only that the kinds were declared together, which is what the compiler reads to tell a declared fold from a display that happens to cover several kinds.
+A fold the layer declared: the display `name` and the `kinds` shown under it. Its references are logged as `AliasEffect`s, so beside its `places` it records only that the kinds were declared together, which is what the compiler reads to tell a declared fold from a display that happens to cover several kinds.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::CopyEffect`
 
@@ -438,17 +438,13 @@ The rule with every field that holds the list holding a choice of the list and t
 
 How many places reference each rule (`rule-patterns.ts::countSymbols`), counted after the head has copied its forms, so a form that still holds a hidden rule keeps it from narrowing in place. Every symbol in every rule counts, each occurrence apart, except the list's own: the rest narrows every item of the list alike, so the list counts its item expression once (each occurrence in it apart) and its separator once.
 
-### `packages/codegen/src/dsl/verbs/merge.ts::MergeEntry`
-
-A queued `merge`: the display `name` and its `kinds`.
-
 ### `packages/codegen/src/dsl/verbs/merge.ts::applyMerges`
 
 Applies each queued merge, a refusal of one leaving the grammar as it was and filing its diagnostic. `splitFrom` maps each copy to its source over the layers below and this one, so a copy the grammar layer declared follows its source when the bindings layer merges it.
 
 ### `packages/codegen/src/dsl/verbs/merge.ts::applyMerge`
 
-Shows every reference to a listed kind, in every rule of the layer, as the display: a reference an alias already shows stays as it is, unless the alias shows a copy as the listed kind it was split from (`splitFrom`), which then shows the display as its source does. It logs one `AliasEffect` per reference, scoped to the rule it sits in when that rule is shown (not hidden and not a base supertype), then the `MergeEffect`. It refuses fewer than two kinds, a kind that is no rule, and a display the grammar already names. It does not compare the kinds: the compiler holds them to the same slots and template structure (`mergeDifference`).
+Shows every reference to a listed kind, in every rule of the layer, as the display: a reference an alias already shows stays as it is, unless the alias shows a copy as the listed kind it was split from (`splitFrom`), which then shows the display as its source does. It logs one `AliasEffect` per reference, scoped to the rule it sits in when that rule is shown (not hidden and not a base supertype), then the `MergeEffect`. It refuses fewer than two kinds, a kind that is no rule, a display the grammar already names, a place for a kind it does not list, and one place for two kinds, which would give both one type name. It does not compare the kinds: the compiler holds them to the same slots and template structure (`mergeDifference`).
 
 ### `packages/codegen/src/dsl/verbs/rename.ts::RenameEntry`
 
