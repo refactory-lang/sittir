@@ -75661,6 +75661,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 	};
 	readonly bareTexts: {};
+	readonly onlyTexts: {
+		readonly 'expression.meta': PortableTexts['expression.meta'];
+		readonly 'modifier.visibility': PortableTexts['modifier.visibility'];
+	};
 }
 
 declare module '@sittir/types/vocabulary' {

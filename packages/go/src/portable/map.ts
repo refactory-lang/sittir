@@ -9979,6 +9979,7 @@ export interface GoMap extends V.GrammarMap {
 		};
 	};
 	readonly bareTexts: {};
+	readonly onlyTexts: {};
 }
 
 declare module '@sittir/types/vocabulary' {

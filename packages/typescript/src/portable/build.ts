@@ -47,8 +47,10 @@ const isNode = (value: unknown): value is TypescriptNode => isAnyNode(value);
 const missing = (owner: string): never => {
 	throw new Error(owner + ' is required');
 };
-const unlisted = (owner: string): never => {
-	throw new Error(owner + ' holds one value, not a list');
+const onlyOf = <T>(owner: string, items: ReadonlyArray<T>): T => {
+	const item = items[0];
+	if (item === undefined || items.length > 1) throw new Error(owner + ' holds one value, not ' + items.length);
+	return item;
 };
 const sitsIn = (value: unknown, paths: ReadonlyArray<unknown>, kinds: ReadonlyArray<unknown>): boolean => {
 	if (typeof value !== 'object' || value === null) return kinds.includes(value);
@@ -169645,7 +169647,11 @@ const attribute$283 = (
 						: b.arguments(...(input.arguments ?? []).map(attribute$283_arguments))
 			})
 		);
-	if (input.path === undefined && (input.typeArguments ?? []).length === 0 && input.arguments === undefined)
+	if (
+		input.path === undefined &&
+		(input.typeArguments ?? []).length === 0 &&
+		(input.arguments === undefined || (input.expression !== undefined && (input.arguments ?? []).length === 0))
+	)
 		return b.decorator(
 			b.parenthesizedExpression(
 				input.expression === undefined ? missing('attribute.expression') : attribute$283_expression(input.expression)
@@ -169661,12 +169667,15 @@ const clause_case_switch$228 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
 ): ReturnType<typeof b.switchCase> => {
 	refuseUnheld('clause.case.switch', input, ['labels', 'statements']);
+	if (input.labels === undefined) return missing('clause.case.switch.labels');
 	const labels$only = clause_case_switch$228_labels$only(input.labels);
 	if (labels$only !== undefined)
 		return b.switchCase({
 			labels: labels$only,
 			statements: (input.statements ?? []).map(clause_case_switch$228_statements)
 		});
+	if ((input.labels ?? []).length > 1)
+		throw new Error('clause.case.switch.labels holds one value, not ' + (input.labels ?? []).length);
 	throw noFormBuildsError('typescript', 'clause.case.switch', input, []);
 };
 const clause_case_switch$229 = (
@@ -169704,7 +169713,7 @@ const clause_catch$230 = (
 					input.type === undefined
 						? undefined
 						: listed(input.type)
-							? unlisted('clause.catch.type')
+							? clause_catch$230_type(onlyOf('clause.catch.type', input.type))
 							: clause_catch$230_type(input.type)
 			});
 };
@@ -169741,12 +169750,14 @@ const clause_export_specifier$192 = (
 };
 const clause_extends$305 = (input: PathInput<TypeScriptMap, 'clause.extends'>): ReturnType<typeof b.extendsClause> => {
 	refuseUnheld('clause.extends', input, ['types']);
+	if (input.types === undefined) return missing('clause.extends.types');
 	return b.extendsClause(...atLeast('clause.extends.types', 1, (input.types ?? []).map(clause_extends$305_types)));
 };
 const clause_extends_type$316 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.extends.type'>, clause_extends_type$Slots>
 ): ReturnType<typeof b.extendsTypeClause> => {
 	refuseUnheld('clause.extends.type', input, ['types']);
+	if (input.types === undefined) return missing('clause.extends.type.types');
 	return b.extendsTypeClause(
 		...atLeast('clause.extends.type.types', 1, (input.types ?? []).map(clause_extends_type$316_types))
 	);
@@ -169755,6 +169766,7 @@ const clause_implements$307 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.implements'>, clause_implements$Slots>
 ): ReturnType<typeof b.implementsClause> => {
 	refuseUnheld('clause.implements', input, ['types']);
+	if (input.types === undefined) return missing('clause.implements.types');
 	return b.implementsClause(
 		...atLeast('clause.implements.types', 1, (input.types ?? []).map(clause_implements$307_types))
 	);
@@ -169847,6 +169859,7 @@ const declaration_function$247 = (
 		['name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -169947,6 +169960,7 @@ const declaration_function$249 = (
 		['name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async', 'generator']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -170050,6 +170064,7 @@ const declaration_function_signature$300 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -170152,7 +170167,8 @@ const declaration_import_clause$197 = (
 	refuseUnheld('declaration.import.clause', input, ['name', 'specifiers']);
 	const specifiers$first = (input.specifiers ?? [])[0];
 	const specifiers$rest = (input.specifiers ?? []).slice(1);
-	if (input.name === undefined)
+	if (input.name === undefined) {
+		if (input.specifiers === undefined) return missing('declaration.import.clause.specifiers');
 		return b.importClause(
 			!holdsNone('declaration.import.clause.specifiers', specifiers$first, input.specifiers ?? []) &&
 				specifiers$rest.length === 0 &&
@@ -170167,6 +170183,7 @@ const declaration_import_clause$197 = (
 								)
 					)
 		);
+	}
 	if ((input.specifiers ?? []).length === 0 || input.name !== undefined)
 		return holdsNone('declaration.import.clause.specifiers', specifiers$first, input.specifiers ?? [])
 			? b.importClause.defaultImport({
@@ -170978,6 +170995,7 @@ const declaration_member_constructor$489 = (
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	refuseUnheld('declaration.member.constructor', input, ['attributes', 'parameters', 'statements']);
+	if (input.parameters === undefined) return missing('declaration.member.constructor.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -171006,6 +171024,7 @@ const declaration_member_constructor_private$489 = (
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	refuseUnheld('declaration.member.constructor.private', input, ['attributes', 'parameters', 'statements']);
+	if (input.parameters === undefined) return missing('declaration.member.constructor.private.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -171035,6 +171054,7 @@ const declaration_member_constructor_protected$489 = (
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	refuseUnheld('declaration.member.constructor.protected', input, ['attributes', 'parameters', 'statements']);
+	if (input.parameters === undefined) return missing('declaration.member.constructor.protected.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -171064,6 +171084,7 @@ const declaration_member_constructor_public$489 = (
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	refuseUnheld('declaration.member.constructor.public', input, ['attributes', 'parameters', 'statements']);
+	if (input.parameters === undefined) return missing('declaration.member.constructor.public.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -171638,6 +171659,7 @@ const declaration_member_method$469 = (
 		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -171765,6 +171787,7 @@ const declaration_member_method_private$469 = (
 		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.private.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -171894,6 +171917,7 @@ const declaration_member_method_protected$469 = (
 		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.protected.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -172027,6 +172051,7 @@ const declaration_member_method_public$469 = (
 		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.public.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -172156,6 +172181,7 @@ const declaration_member_method_signature$472 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -172265,6 +172291,7 @@ const declaration_member_method_signature_abstract$477 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['computed', 'generator', 'optional', 'override', 'privateName']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.abstract.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -172374,6 +172401,7 @@ const declaration_member_method_signature_abstract_private$477 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['computed', 'generator', 'optional', 'override', 'privateName']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.abstract.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -172489,6 +172517,8 @@ const declaration_member_method_signature_abstract_protected$477 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['computed', 'generator', 'optional', 'override', 'privateName']
 	);
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.abstract.protected.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -172600,6 +172630,7 @@ const declaration_member_method_signature_abstract_public$477 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['computed', 'generator', 'optional', 'override', 'privateName']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.abstract.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -172711,6 +172742,7 @@ const declaration_member_method_signature_private$472 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -172822,6 +172854,7 @@ const declaration_member_method_signature_protected$472 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.protected.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -172933,6 +172966,7 @@ const declaration_member_method_signature_public$472 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -173044,6 +173078,7 @@ const declaration_member_method_signature_static$472 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -173159,6 +173194,7 @@ const declaration_member_method_signature_static_private$472 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -173280,6 +173316,7 @@ const declaration_member_method_signature_static_protected$472 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.protected.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -173401,6 +173438,7 @@ const declaration_member_method_signature_static_public$472 = (
 		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -173518,6 +173556,7 @@ const declaration_member_method_static$469 = (
 		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -173647,6 +173686,7 @@ const declaration_member_method_static_private$469 = (
 		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.private.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -173786,6 +173826,7 @@ const declaration_member_method_static_protected$469 = (
 		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.protected.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -173921,6 +173962,7 @@ const declaration_member_method_static_public$469 = (
 		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async', 'computed', 'generator', 'optional', 'override', 'privateName', 'readonly']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.public.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -174315,6 +174357,7 @@ const declaration_member_signature_call$356 = (
 	>
 ): ReturnType<typeof b.callSignature> => {
 	refuseUnheld('declaration.member.signature.call', input, ['parameters', 'receiver', 'returnType', 'typeParameters']);
+	if (input.parameters === undefined) return missing('declaration.member.signature.call.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -174389,6 +174432,7 @@ const declaration_member_signature_construct$362 = (
 	>
 ): ReturnType<typeof b.constructSignature> => {
 	refuseUnheld('declaration.member.signature.construct', input, ['parameters', 'type', 'typeParameters'], ['abstract']);
+	if (input.parameters === undefined) return missing('declaration.member.signature.construct.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -174445,6 +174489,7 @@ const declaration_member_static_block$287 = (
 	>
 ): ReturnType<typeof b.classStaticBlock> => {
 	refuseUnheld('declaration.member.static_block', input, ['statements']);
+	if (input.statements === undefined) return missing('declaration.member.static_block.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.classStaticBlock(
@@ -174775,6 +174820,7 @@ const declaration_type_class$244 = (
 		'name',
 		'typeParameters'
 	]);
+	if (input.members === undefined) return missing('declaration.type.class.members');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -174869,6 +174915,7 @@ const declaration_type_class$309 = (
 		['attributes', 'extends', 'implements', 'members', 'name', 'typeParameters'],
 		['abstract']
 	);
+	if (input.members === undefined) return missing('declaration.type.class.members');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -174955,6 +175002,7 @@ const declaration_type_enum$317 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumDeclaration> => {
 	refuseUnheld('declaration.type.enum', input, ['members', 'name'], ['const']);
+	if (input.members === undefined) return missing('declaration.type.enum.members');
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
 	return b.enumDeclaration({
@@ -174974,6 +175022,7 @@ const declaration_type_interface$315 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 ): ReturnType<typeof b.interfaceDeclaration> => {
 	refuseUnheld('declaration.type.interface', input, ['extends', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.interface.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -175028,6 +175077,8 @@ const declaration_type_parameter$359 = (
 			constraint: bounds$only === undefined ? undefined : b.constraint(bounds$only),
 			const: (input.$modifiers ?? []).includes('const')
 		});
+	if ((input.bounds ?? []).length > 1)
+		throw new Error('declaration.type_parameter.bounds holds one value, not ' + (input.bounds ?? []).length);
 	throw noFormBuildsError('typescript', 'declaration.type_parameter', input, []);
 };
 const declaration_type_type_alias$320 = (
@@ -175066,6 +175117,7 @@ const declaration_variable$207 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$207$Slots>
 ): ReturnType<typeof b.usingDeclaration> => {
 	refuseUnheld('declaration.variable', input, ['declarators'], ['async', 'disposable']);
+	if (input.declarators === undefined) return missing('declaration.variable.declarators');
 	return b.usingDeclaration({
 		declarators: atLeast(
 			'declaration.variable.declarators',
@@ -175106,18 +175158,22 @@ const declaration_variable$442 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$442$Slots>
 ): ReturnType<typeof b.forDeclarationDisposable> => {
 	refuseUnheld('declaration.variable', input, ['declarators'], ['async', 'disposable']);
+	if (input.declarators === undefined) return missing('declaration.variable.declarators');
 	const declarators$only = declaration_variable$442_declarators$only(input.declarators);
 	if (declarators$only !== undefined)
 		return b.forDeclarationDisposable({
 			declarators: declarators$only,
 			async: (input.$modifiers ?? []).includes('async')
 		});
+	if ((input.declarators ?? []).length > 1)
+		throw new Error('declaration.variable.declarators holds one value, not ' + (input.declarators ?? []).length);
 	throw noFormBuildsError('typescript', 'declaration.variable', input, []);
 };
 const declaration_variable$445 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$445$Slots>
 ): ReturnType<typeof b.forInitializerDisposable> => {
 	refuseUnheld('declaration.variable', input, ['declarators'], ['async', 'disposable']);
+	if (input.declarators === undefined) return missing('declaration.variable.declarators');
 	return b.forInitializerDisposable({
 		declarators: atLeast(
 			'declaration.variable.declarators',
@@ -175134,6 +175190,7 @@ const declaration_variable_constant$206 = (
 	>
 ): ReturnType<typeof b.lexicalDeclaration> => {
 	refuseUnheld('declaration.variable.constant', input, ['declarators']);
+	if (input.declarators === undefined) return missing('declaration.variable.constant.declarators');
 	return b.lexicalDeclaration({
 		declarators: atLeast(
 			'declaration.variable.constant.declarators',
@@ -175150,8 +175207,13 @@ const declaration_variable_constant$441 = (
 	>
 ): ReturnType<typeof b.forDeclarationBlockScoped> => {
 	refuseUnheld('declaration.variable.constant', input, ['declarators']);
+	if (input.declarators === undefined) return missing('declaration.variable.constant.declarators');
 	const declarators$only = declaration_variable_constant$441_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationBlockScoped({ declarators: declarators$only, kind: 12 });
+	if ((input.declarators ?? []).length > 1)
+		throw new Error(
+			'declaration.variable.constant.declarators holds one value, not ' + (input.declarators ?? []).length
+		);
 	throw noFormBuildsError('typescript', 'declaration.variable.constant', input, []);
 };
 const declaration_variable_constant$443 = (
@@ -175161,6 +175223,7 @@ const declaration_variable_constant$443 = (
 	>
 ): ReturnType<typeof b.forInitializerBlockScoped> => {
 	refuseUnheld('declaration.variable.constant', input, ['declarators']);
+	if (input.declarators === undefined) return missing('declaration.variable.constant.declarators');
 	return b.forInitializerBlockScoped({
 		declarators: atLeast(
 			'declaration.variable.constant.declarators',
@@ -175199,6 +175262,7 @@ const declaration_variable_reassignable$206 = (
 	>
 ): ReturnType<typeof b.lexicalDeclaration> => {
 	refuseUnheld('declaration.variable.reassignable', input, ['declarators']);
+	if (input.declarators === undefined) return missing('declaration.variable.reassignable.declarators');
 	return b.lexicalDeclaration({
 		declarators: atLeast(
 			'declaration.variable.reassignable.declarators',
@@ -175215,8 +175279,13 @@ const declaration_variable_reassignable$441 = (
 	>
 ): ReturnType<typeof b.forDeclarationBlockScoped> => {
 	refuseUnheld('declaration.variable.reassignable', input, ['declarators']);
+	if (input.declarators === undefined) return missing('declaration.variable.reassignable.declarators');
 	const declarators$only = declaration_variable_reassignable$441_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationBlockScoped({ declarators: declarators$only, kind: 69 });
+	if ((input.declarators ?? []).length > 1)
+		throw new Error(
+			'declaration.variable.reassignable.declarators holds one value, not ' + (input.declarators ?? []).length
+		);
 	throw noFormBuildsError('typescript', 'declaration.variable.reassignable', input, []);
 };
 const declaration_variable_reassignable$443 = (
@@ -175226,6 +175295,7 @@ const declaration_variable_reassignable$443 = (
 	>
 ): ReturnType<typeof b.forInitializerBlockScoped> => {
 	refuseUnheld('declaration.variable.reassignable', input, ['declarators']);
+	if (input.declarators === undefined) return missing('declaration.variable.reassignable.declarators');
 	return b.forInitializerBlockScoped({
 		declarators: atLeast(
 			'declaration.variable.reassignable.declarators',
@@ -175242,6 +175312,7 @@ const declaration_variable_reassignable_function_scoped$205 = (
 	>
 ): ReturnType<typeof b.variableDeclaration> => {
 	refuseUnheld('declaration.variable.reassignable.function_scoped', input, ['declarators']);
+	if (input.declarators === undefined) return missing('declaration.variable.reassignable.function_scoped.declarators');
 	return b.variableDeclaration(
 		...atLeast(
 			'declaration.variable.reassignable.function_scoped.declarators',
@@ -175257,8 +175328,14 @@ const declaration_variable_reassignable_function_scoped$440 = (
 	>
 ): ReturnType<typeof b.forDeclarationFunctionScoped> => {
 	refuseUnheld('declaration.variable.reassignable.function_scoped', input, ['declarators']);
+	if (input.declarators === undefined) return missing('declaration.variable.reassignable.function_scoped.declarators');
 	const declarators$only = declaration_variable_reassignable_function_scoped$440_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationFunctionScoped(declarators$only);
+	if ((input.declarators ?? []).length > 1)
+		throw new Error(
+			'declaration.variable.reassignable.function_scoped.declarators holds one value, not ' +
+				(input.declarators ?? []).length
+		);
 	throw noFormBuildsError('typescript', 'declaration.variable.reassignable.function_scoped', input, []);
 };
 const declaration_variable_reassignable_function_scoped$444 = (
@@ -175268,6 +175345,7 @@ const declaration_variable_reassignable_function_scoped$444 = (
 	>
 ): ReturnType<typeof b.forInitializerFunctionScoped> => {
 	refuseUnheld('declaration.variable.reassignable.function_scoped', input, ['declarators']);
+	if (input.declarators === undefined) return missing('declaration.variable.reassignable.function_scoped.declarators');
 	return b.forInitializerFunctionScoped(
 		...atLeast(
 			'declaration.variable.reassignable.function_scoped.declarators',
@@ -176021,6 +176099,7 @@ const expression_call$419 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.callExpressionCall> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee', 'typeArguments']);
+	if (input.arguments === undefined) return missing('expression.call.arguments');
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
@@ -176051,6 +176130,7 @@ const expression_call$421 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.callExpressionMember> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee', 'typeArguments'], ['optionalChain']);
+	if (input.arguments === undefined) return missing('expression.call.arguments');
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
@@ -176081,6 +176161,7 @@ const expression_call_construct$255 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
 ): ReturnType<typeof b.newExpression> => {
 	refuseUnheld('expression.call.construct', input, ['arguments', 'callee', 'typeArguments']);
+	if (input.arguments === undefined) return missing('expression.call.construct.arguments');
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.newExpression({
@@ -176132,6 +176213,7 @@ const expression_call_member$419 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.callExpressionCall> => {
 	refuseUnheld('expression.call.member', input, ['arguments', 'callee', 'typeArguments']);
+	if (input.arguments === undefined) return missing('expression.call.member.arguments');
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
@@ -176205,6 +176287,7 @@ const expression_class$243 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
 ): ReturnType<typeof b.class> => {
 	refuseUnheld('expression.class', input, ['attributes', 'extends', 'implements', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('expression.class.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -176314,6 +176397,8 @@ const expression_function$246 = (
 		['name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
+	if (input.parameters === undefined) return missing('expression.function.parameters');
+	if (input.statements === undefined) return missing('expression.function.statements');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -176398,6 +176483,8 @@ const expression_function$248 = (
 		['name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async', 'generator']
 	);
+	if (input.parameters === undefined) return missing('expression.function.parameters');
+	if (input.statements === undefined) return missing('expression.function.statements');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -176477,6 +176564,7 @@ const expression_instantiation$304 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 ): ReturnType<typeof b.instantiationExpression> => {
 	refuseUnheld('expression.instantiation', input, ['function', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('expression.instantiation.typeArguments');
 	return b.instantiationExpression({
 		function: expression_instantiation$304_function(input.function),
 		typeArguments: b.typeArguments(
@@ -176497,6 +176585,7 @@ const expression_instantiation$346 = (
 	>
 ): ReturnType<typeof b.typeQueryInstantiationExpression> => {
 	refuseUnheld('expression.instantiation', input, ['function', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('expression.instantiation.typeArguments');
 	return b.typeQueryInstantiationExpression({
 		function: expression_instantiation$346_function(input.function),
 		typeArguments: b.typeArguments(
@@ -176529,6 +176618,7 @@ const expression_lambda$250 = (
 		['body', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
+	if (input.parameters === undefined) return missing('expression.lambda.parameters');
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -176536,8 +176626,10 @@ const expression_lambda$250 = (
 	if (
 		(input.typeParameters ?? []).length === 0 &&
 		input.returnType === undefined &&
-		input.statements === undefined &&
-		(input.parameters === undefined || !listed(input.parameters))
+		(input.statements === undefined || (input.body !== undefined && (input.statements ?? []).length === 0)) &&
+		(input.parameters === undefined ||
+			!listed(input.parameters) ||
+			(listed(input.parameters) && input.parameters.length === 1 && typeof input.parameters[0] === 'string'))
 	)
 		return b.arrowFunction.parameter({
 			body: input.body === undefined ? missing('expression.lambda.body') : expression_lambda$250_body(input.body),
@@ -176545,12 +176637,12 @@ const expression_lambda$250 = (
 				input.parameters === undefined
 					? missing('expression.lambda.parameters')
 					: listed(input.parameters)
-						? unlisted('expression.lambda.parameters')
+						? expression_lambda$250_parameters(onlyOf('expression.lambda.parameters', input.parameters))
 						: expression_lambda$250_parameters(input.parameters),
 			async: (input.$modifiers ?? []).includes('async')
 		});
 	if (
-		input.statements === undefined &&
+		(input.statements === undefined || (input.body !== undefined && (input.statements ?? []).length === 0)) &&
 		(input.parameters === undefined ||
 			(listed(input.parameters) && input.parameters.length === 0) ||
 			listed(input.parameters)) &&
@@ -176584,14 +176676,17 @@ const expression_lambda$250 = (
 		input.body === undefined &&
 		(input.typeParameters ?? []).length === 0 &&
 		input.returnType === undefined &&
-		(input.parameters === undefined || !listed(input.parameters))
-	)
+		(input.parameters === undefined ||
+			!listed(input.parameters) ||
+			(listed(input.parameters) && input.parameters.length === 1 && typeof input.parameters[0] === 'string'))
+	) {
+		if (input.statements === undefined) return missing('expression.lambda.statements');
 		return b.arrowFunction.parameter({
 			content:
 				input.parameters === undefined
 					? missing('expression.lambda.parameters')
 					: listed(input.parameters)
-						? unlisted('expression.lambda.parameters')
+						? expression_lambda$250_parameters(onlyOf('expression.lambda.parameters', input.parameters))
 						: expression_lambda$250_parameters(input.parameters),
 			body:
 				input.statements === undefined
@@ -176599,6 +176694,7 @@ const expression_lambda$250 = (
 					: b.statementBlock(...(input.statements ?? []).map(expression_lambda$250_statements)),
 			async: (input.$modifiers ?? []).includes('async')
 		});
+	}
 	if (
 		input.body === undefined &&
 		(input.parameters === undefined ||
@@ -176606,7 +176702,8 @@ const expression_lambda$250 = (
 			listed(input.parameters)) &&
 		((input.typeParameters ?? []).length === 0 || input.parameters !== undefined) &&
 		(input.returnType === undefined || input.parameters !== undefined)
-	)
+	) {
+		if (input.statements === undefined) return missing('expression.lambda.statements');
 		return b.arrowFunction({
 			content: b.callSignature({
 				parameters: b.formalParameters(
@@ -176633,6 +176730,7 @@ const expression_lambda$250 = (
 					: b.statementBlock(...(input.statements ?? []).map(expression_lambda$250_statements)),
 			async: (input.$modifiers ?? []).includes('async')
 		});
+	}
 	throw noFormBuildsError('typescript', 'expression.lambda', input, []);
 };
 const expression_member$257 = (
@@ -176668,6 +176766,7 @@ const expression_sequence$270 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
 ): ReturnType<typeof b.sequenceExpression> => {
 	refuseUnheld('expression.sequence', input, ['expressions']);
+	if (input.expressions === undefined) return missing('expression.sequence.expressions');
 	return b.sequenceExpression(
 		...atLeast('expression.sequence.expressions', 1, (input.expressions ?? []).map(expression_sequence$270_expressions))
 	);
@@ -177085,6 +177184,7 @@ const literal_string_escape$104 = (
 ): ReturnType<typeof b.escapeSequence> => {
 	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
+	if (typeof text !== 'string') return unbuilt('literal.string.escape.$value', text);
 	return b.escapeSequence(text);
 };
 const literal_string_interpolated$272 = (
@@ -177337,6 +177437,7 @@ const statement_if$211 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
 ): ReturnType<typeof b.ifStatement> => {
 	refuseUnheld('statement.if', input, ['alternative', 'condition', 'statements']);
+	if (input.statements === undefined) return missing('statement.if.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	{
@@ -177407,6 +177508,7 @@ const statement_loop_counted$213 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
 ): ReturnType<typeof b.forStatement> => {
 	refuseUnheld('statement.loop.counted', input, ['condition', 'increment', 'initializer', 'label', 'statements']);
+	if (input.statements === undefined) return missing('statement.loop.counted.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.forStatement({
@@ -177425,6 +177527,7 @@ const statement_loop_do_while$217 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
 ): ReturnType<typeof b.doStatement> => {
 	refuseUnheld('statement.loop.do_while', input, ['condition', 'label', 'statements']);
+	if (input.statements === undefined) return missing('statement.loop.do_while.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.doStatement({
@@ -177441,6 +177544,7 @@ const statement_loop_for_each$214 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.forInStatement> => {
 	refuseUnheld('statement.loop.for_each', input, ['iterable', 'label', 'statements', 'target'], ['async']);
+	if (input.statements === undefined) return missing('statement.loop.for_each.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.forInStatement({
@@ -177469,6 +177573,7 @@ const statement_loop_for_each_enumerate$214 = (
 	>
 ): ReturnType<typeof b.forInStatement> => {
 	refuseUnheld('statement.loop.for_each.enumerate', input, ['iterable', 'label', 'statements', 'target'], ['async']);
+	if (input.statements === undefined) return missing('statement.loop.for_each.enumerate.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.forInStatement({
@@ -177494,6 +177599,7 @@ const statement_loop_while$216 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.whileStatement> => {
 	refuseUnheld('statement.loop.while', input, ['condition', 'label', 'statements']);
+	if (input.statements === undefined) return missing('statement.loop.while.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.whileStatement({
@@ -177527,6 +177633,7 @@ const statement_switch$212 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.switch', 'switch'>, statement_switch$Slots>
 ): ReturnType<typeof b.switchStatement> => {
 	refuseUnheld('statement.switch', input, ['cases', 'value']);
+	if (input.cases === undefined) return missing('statement.switch.cases');
 	const cases$first = (input.cases ?? [])[0];
 	const cases$rest = (input.cases ?? []).slice(1);
 	return b.switchStatement({
@@ -177567,6 +177674,8 @@ const statement_try$218 = (
 					? undefined
 					: b.finallyClause(b.statementBlock(...(input.finalizer ?? []).map(statement_try$218_finalizer)))
 		});
+	if ((input.handlers ?? []).length > 1)
+		throw new Error('statement.try.handlers holds one value, not ' + (input.handlers ?? []).length);
 	throw noFormBuildsError('typescript', 'statement.try', input, []);
 };
 const type_declaration_type_parameter$339 = (
@@ -177603,6 +177712,7 @@ const type_expression_binary_logical_and$448 = (
 	>
 ): Built$AndTypeExpression.Bound => {
 	refuseUnheld('type.expression.binary.logical.and', input, ['types']);
+	if (input.types === undefined) return missing('type.expression.binary.logical.and.types');
 	return b.andTypeExpression(
 		...atLeast(
 			'type.expression.binary.logical.and.types',
@@ -177618,6 +177728,7 @@ const type_expression_binary_logical_or$446 = (
 	>
 ): Built$OrTypeExpression.Bound => {
 	refuseUnheld('type.expression.binary.logical.or', input, ['types']);
+	if (input.types === undefined) return missing('type.expression.binary.logical.or.types');
 	return b.orTypeExpression(
 		...atLeast(
 			'type.expression.binary.logical.or.types',
@@ -177720,6 +177831,7 @@ const type_expression_function$369 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionType> => {
 	refuseUnheld('type.expression.function', input, ['parameters', 'receiver', 'returnType', 'typeParameters']);
+	if (input.parameters === undefined) return missing('type.expression.function.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -177803,6 +177915,7 @@ const type_expression_function_constructor$335 = (
 		['parameters', 'receiver', 'type', 'typeParameters'],
 		['abstract']
 	);
+	if (input.parameters === undefined) return missing('type.expression.function.constructor.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -177877,6 +177990,7 @@ const type_expression_instantiation$341 = (
 	>
 ): ReturnType<typeof b.genericType> => {
 	refuseUnheld('type.expression.instantiation', input, ['type', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('type.expression.instantiation.typeArguments');
 	return b.genericType({
 		type:
 			input.type === undefined
@@ -178206,7 +178320,7 @@ const attribute = (
 	return attribute$283(input);
 };
 const clause_case_label_default = (input: PathInput<TypeScriptMap, 'clause.case.label.default'>) => {
-	refuseOtherPath('clause.case.label.default', input);
+	refuseOtherPath('clause.case.label.default', input, ['default']);
 	return clause_case_label_default$405(input);
 };
 const clause_case_switch = (
@@ -178269,7 +178383,7 @@ const comment_block_doc = (input: PathInput<TypeScriptMap, 'comment.block.doc'>)
 	return comment_block_doc$130(input);
 };
 const comment_html = (input: PathInput<TypeScriptMap, 'comment.html'>): ReturnType<typeof b.htmlComment> => {
-	refuseOtherPath('comment.html', input);
+	refuseOtherPath('comment.html', input, true);
 	return comment_html$174(input);
 };
 const comment_line = (input: PathInput<TypeScriptMap, 'comment.line'>): ReturnType<typeof b.commentLine> => {
@@ -179539,7 +179653,7 @@ const expression_call_construct_bare = (
 	return expression_call_construct_bare$255(input);
 };
 const expression_call_import = (input: PathInput<TypeScriptMap, 'expression.call.import'>) => {
-	refuseOtherPath('expression.call.import', input);
+	refuseOtherPath('expression.call.import', input, ['import']);
 	return expression_call_import$195(input);
 };
 const expression_call_member = (
@@ -179637,7 +179751,7 @@ const expression_member = (
 	return expression_member$257(input);
 };
 const expression_meta = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
-	refuseOtherPath('expression.meta', input);
+	refuseOtherPath('expression.meta', input, ['import.meta', 'new.target']);
 	if (input === 'import.meta') return expression_meta$439(input);
 	if (input === 'new.target') return expression_meta$438(input);
 	throw noFormBuildsError('typescript', 'expression.meta', input, []);
@@ -179735,15 +179849,15 @@ const file = (input: ArmInput<PathInput<TypeScriptMap, 'file'>, file$Slots>): Re
 	return file$188(input);
 };
 const identifier = (input: PathInput<TypeScriptMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	refuseOtherPath('identifier', input);
+	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
 };
 const identifier_receiver = (input: PathInput<TypeScriptMap, 'identifier.receiver'>) => {
-	refuseOtherPath('identifier.receiver', input);
+	refuseOtherPath('identifier.receiver', input, ['this']);
 	return identifier_receiver$277(input);
 };
 const identifier_super = (input: PathInput<TypeScriptMap, 'identifier.super'>) => {
-	refuseOtherPath('identifier.super', input);
+	refuseOtherPath('identifier.super', input, ['super']);
 	return identifier_super$278(input);
 };
 const literal_boolean_false = (input: PathInput<TypeScriptMap, 'literal.boolean.false'>) => {
@@ -179777,7 +179891,7 @@ const literal_number = (
 	| ReturnType<typeof b.numberFloatLeadingPoint>
 	| ReturnType<typeof b.numberFloatScientific>
 	| ReturnType<typeof b.number.decimal> => {
-	refuseOtherPath('literal.number', input);
+	refuseOtherPath('literal.number', input, true);
 	if (typeof input.$value === 'bigint') return literal_number$142(input);
 	if (typeof input.$value === 'number') {
 		if (Number.isSafeInteger(input.$value)) return literal_number$136(input);
@@ -179819,7 +179933,7 @@ const literal_number_float_scientific = (
 const literal_number_integer = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer'>
 ): ReturnType<typeof b.number.decimal> => {
-	refuseOtherPath('literal.number.integer', input);
+	refuseOtherPath('literal.number.integer', input, true);
 	return literal_number_integer$136(input);
 };
 const literal_number_integer_big = (
@@ -179877,13 +179991,13 @@ const literal_regex = (input: PathInput<TypeScriptMap, 'literal.regex'>): Return
 const literal_regex_flags = (
 	input: PathInput<TypeScriptMap, 'literal.regex.flags'>
 ): ReturnType<typeof b.regexFlags> => {
-	refuseOtherPath('literal.regex.flags', input);
+	refuseOtherPath('literal.regex.flags', input, true);
 	return literal_regex_flags$110(input);
 };
 const literal_regex_pattern = (
 	input: PathInput<TypeScriptMap, 'literal.regex.pattern'>
 ): ReturnType<typeof b.regexPattern> => {
-	refuseOtherPath('literal.regex.pattern', input);
+	refuseOtherPath('literal.regex.pattern', input, true);
 	return literal_regex_pattern$109(input);
 };
 const literal_string = (
@@ -179909,26 +180023,26 @@ const literal_string_interpolated = (
 const literal_string_text = (
 	input: PathInput<TypeScriptMap, 'literal.string.text'>
 ): ReturnType<typeof b.templateChars> => {
-	refuseOtherPath('literal.string.text', input);
+	refuseOtherPath('literal.string.text', input, true);
 	return literal_string_text$172(input);
 };
 const modifier_visibility = (input: PathInput<TypeScriptMap, 'modifier.visibility'>) => {
-	refuseOtherPath('modifier.visibility', input);
+	refuseOtherPath('modifier.visibility', input, ['private', 'protected', 'public']);
 	if (input === 'public') return modifier_visibility$52(input);
 	if (input === 'private') return modifier_visibility$53(input);
 	if (input === 'protected') return modifier_visibility$54(input);
 	throw noFormBuildsError('typescript', 'modifier.visibility', input, []);
 };
 const modifier_visibility_private = (input: PathInput<TypeScriptMap, 'modifier.visibility.private'>) => {
-	refuseOtherPath('modifier.visibility.private', input);
+	refuseOtherPath('modifier.visibility.private', input, ['private']);
 	return modifier_visibility_private$53(input);
 };
 const modifier_visibility_protected = (input: PathInput<TypeScriptMap, 'modifier.visibility.protected'>) => {
-	refuseOtherPath('modifier.visibility.protected', input);
+	refuseOtherPath('modifier.visibility.protected', input, ['protected']);
 	return modifier_visibility_protected$54(input);
 };
 const modifier_visibility_public = (input: PathInput<TypeScriptMap, 'modifier.visibility.public'>) => {
-	refuseOtherPath('modifier.visibility.public', input);
+	refuseOtherPath('modifier.visibility.public', input, ['public']);
 	return modifier_visibility_public$52(input);
 };
 const pattern_element_pair = (
@@ -179985,7 +180099,7 @@ const statement_debugger = (
 	return statement_debugger$222(input);
 };
 const statement_empty = (input: PathInput<TypeScriptMap, 'statement.empty'>) => {
-	refuseOtherPath('statement.empty', input);
+	refuseOtherPath('statement.empty', input, [';']);
 	return statement_empty$225(input);
 };
 const statement_export = (
@@ -180231,7 +180345,7 @@ const type_expression_unary_typeof = (
 	return type_expression_unary_typeof$347(input);
 };
 const type_expression_unary_unique = (input: PathInput<TypeScriptMap, 'type.expression.unary.unique'>) => {
-	refuseOtherPath('type.expression.unary.unique', input);
+	refuseOtherPath('type.expression.unary.unique', input, ['unique symbol']);
 	return type_expression_unary_unique$123(input);
 };
 const type_mapped = (
@@ -180302,7 +180416,18 @@ const type_predicate = (
 	return type_predicate$342(input);
 };
 const type_primitive = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	refuseOtherPath('type.primitive', input);
+	refuseOtherPath('type.primitive', input, [
+		'any',
+		'boolean',
+		'never',
+		'number',
+		'object',
+		'string',
+		'symbol',
+		'unique symbol',
+		'unknown',
+		'void'
+	]);
 	if (input === 'any') return type_primitive$58(input);
 	if (input === 'number') return type_primitive$59(input);
 	if (input === 'boolean') return type_primitive$60(input);
@@ -180316,43 +180441,43 @@ const type_primitive = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	throw noFormBuildsError('typescript', 'type.primitive', input, []);
 };
 const type_primitive_boolean = (input: PathInput<TypeScriptMap, 'type.primitive.boolean'>) => {
-	refuseOtherPath('type.primitive.boolean', input);
+	refuseOtherPath('type.primitive.boolean', input, ['boolean']);
 	return type_primitive_boolean$60(input);
 };
 const type_primitive_floating_float64 = (input: PathInput<TypeScriptMap, 'type.primitive.floating.float64'>) => {
-	refuseOtherPath('type.primitive.floating.float64', input);
+	refuseOtherPath('type.primitive.floating.float64', input, ['number']);
 	return type_primitive_floating_float64$59(input);
 };
 const type_primitive_never = (input: PathInput<TypeScriptMap, 'type.primitive.never'>) => {
-	refuseOtherPath('type.primitive.never', input);
+	refuseOtherPath('type.primitive.never', input, ['never']);
 	return type_primitive_never$125(input);
 };
 const type_primitive_object = (input: PathInput<TypeScriptMap, 'type.primitive.object'>) => {
-	refuseOtherPath('type.primitive.object', input);
+	refuseOtherPath('type.primitive.object', input, ['object']);
 	return type_primitive_object$63(input);
 };
 const type_primitive_string = (input: PathInput<TypeScriptMap, 'type.primitive.string'>) => {
-	refuseOtherPath('type.primitive.string', input);
+	refuseOtherPath('type.primitive.string', input, ['string']);
 	return type_primitive_string$61(input);
 };
 const type_primitive_symbol = (input: PathInput<TypeScriptMap, 'type.primitive.symbol'>) => {
-	refuseOtherPath('type.primitive.symbol', input);
+	refuseOtherPath('type.primitive.symbol', input, ['symbol']);
 	return type_primitive_symbol$62(input);
 };
 const type_primitive_unchecked = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) => {
-	refuseOtherPath('type.primitive.unchecked', input);
+	refuseOtherPath('type.primitive.unchecked', input, ['any']);
 	return type_primitive_unchecked$58(input);
 };
 const type_primitive_unknown = (input: PathInput<TypeScriptMap, 'type.primitive.unknown'>) => {
-	refuseOtherPath('type.primitive.unknown', input);
+	refuseOtherPath('type.primitive.unknown', input, ['unknown']);
 	return type_primitive_unknown$124(input);
 };
 const type_primitive_void = (input: PathInput<TypeScriptMap, 'type.primitive.void'>) => {
-	refuseOtherPath('type.primitive.void', input);
+	refuseOtherPath('type.primitive.void', input, ['void']);
 	return type_primitive_void$39(input);
 };
 const type_receiver = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
-	refuseOtherPath('type.receiver', input);
+	refuseOtherPath('type.receiver', input, ['this']);
 	return type_receiver$529(input);
 };
 const type_rest = (

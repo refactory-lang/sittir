@@ -19097,6 +19097,7 @@ const attribute$236 = (
 	input: ArmInput<PathInput<JavaMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.annotation> => {
 	refuseUnheld('attribute', input, ['arguments', 'path']);
+	if (input.arguments === undefined) return missing('attribute.arguments');
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
 	return b.annotation({
@@ -19138,6 +19139,7 @@ const declaration_member_field$274 = (
 	input: PathInput<JavaMap, 'declaration.member.field'>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld('declaration.member.field', input, ['declarators', 'type'], ['readonly', 'static']);
+	if (input.declarators === undefined) return missing('declaration.member.field.declarators');
 	return b.fieldDeclaration({
 		type:
 			input.type === undefined
@@ -19163,6 +19165,7 @@ const declaration_member_field_private$274 = (
 	input: PathInput<JavaMap, 'declaration.member.field.private'>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld('declaration.member.field.private', input, ['declarators', 'type'], ['readonly', 'static']);
+	if (input.declarators === undefined) return missing('declaration.member.field.private.declarators');
 	return b.fieldDeclaration({
 		type:
 			input.type === undefined
@@ -19184,6 +19187,7 @@ const declaration_member_field_protected$274 = (
 	input: PathInput<JavaMap, 'declaration.member.field.protected'>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld('declaration.member.field.protected', input, ['declarators', 'type'], ['readonly', 'static']);
+	if (input.declarators === undefined) return missing('declaration.member.field.protected.declarators');
 	return b.fieldDeclaration({
 		type:
 			input.type === undefined
@@ -19205,6 +19209,7 @@ const declaration_member_field_public$274 = (
 	input: PathInput<JavaMap, 'declaration.member.field.public'>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld('declaration.member.field.public', input, ['declarators', 'type'], ['readonly', 'static']);
+	if (input.declarators === undefined) return missing('declaration.member.field.public.declarators');
 	return b.fieldDeclaration({
 		type:
 			input.type === undefined
@@ -19707,6 +19712,7 @@ const expression_call$192 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.methodInvocation> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee']);
+	if (input.arguments === undefined) return missing('expression.call.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	return b.methodInvocation({
@@ -19727,6 +19733,7 @@ const expression_call_member$192 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.methodInvocation> => {
 	refuseUnheld('expression.call.member', input, ['arguments', 'callee', 'typeArguments']);
+	if (input.arguments === undefined) return missing('expression.call.member.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
@@ -19808,6 +19815,7 @@ const expression_lambda$177 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.lambdaExpression> => {
 	refuseUnheld('expression.lambda', input, ['body', 'parameters']);
+	if (input.parameters === undefined) return missing('expression.lambda.parameters');
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
 	return b.lambdaExpression({
@@ -19978,6 +19986,7 @@ const literal_string_escape$131 = (
 ): ReturnType<typeof b.escapeSequenceArm2> => {
 	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
+	if (typeof text !== 'string') return unbuilt('literal.string.escape.$value', text);
 	return b.escapeSequenceArm2(text);
 };
 const literal_string_escape$132 = (
@@ -20081,6 +20090,7 @@ const type_expression_instantiation$292 = (
 	input: PathInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
 ): ReturnType<typeof b.genericType> => {
 	refuseUnheld('type.expression.instantiation', input, ['type', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('type.expression.instantiation.typeArguments');
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.genericType({
@@ -20501,15 +20511,15 @@ const expression_parenthesized = (
 	return expression_parenthesized$185(input);
 };
 const identifier = (input: PathInput<JavaMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	refuseOtherPath('identifier', input);
+	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
 };
 const identifier_receiver = (input: PathInput<JavaMap, 'identifier.receiver'>) => {
-	refuseOtherPath('identifier.receiver', input);
+	refuseOtherPath('identifier.receiver', input, ['this']);
 	return identifier_receiver$115(input);
 };
 const identifier_super = (input: PathInput<JavaMap, 'identifier.super'>) => {
-	refuseOtherPath('identifier.super', input);
+	refuseOtherPath('identifier.super', input, ['super']);
 	return identifier_super$116(input);
 };
 const literal_boolean_false = (input: PathInput<JavaMap, 'literal.boolean.false'>) => {
@@ -20535,7 +20545,7 @@ const literal_null = (input: PathInput<JavaMap, 'literal.null'>) => {
 const literal_number_integer = (
 	input: PathInput<JavaMap, 'literal.number.integer'>
 ): ReturnType<typeof b.decimalIntegerLiteral.arm2> | ReturnType<typeof b.decimalIntegerLiteral.arm1> => {
-	refuseOtherPath('literal.number.integer', input);
+	refuseOtherPath('literal.number.integer', input, true);
 	return literal_number_integer$121(input);
 };
 const literal_number_integer_binary = (
@@ -20547,7 +20557,7 @@ const literal_number_integer_binary = (
 const literal_number_integer_hex = (
 	input: PathInput<JavaMap, 'literal.number.integer.hex'>
 ): ReturnType<typeof b.hexIntegerLiteral> => {
-	refuseOtherPath('literal.number.integer.hex', input);
+	refuseOtherPath('literal.number.integer.hex', input, true);
 	return literal_number_integer_hex$2(input);
 };
 const literal_number_integer_octal = (
@@ -20596,7 +20606,7 @@ const literal_string_multiline = (
 	return literal_string_multiline$330(input);
 };
 const pattern_wildcard = (input: PathInput<JavaMap, 'pattern.wildcard'>) => {
-	refuseOtherPath('pattern.wildcard', input);
+	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$67(input);
 };
 const statement_block = (
@@ -20642,29 +20652,29 @@ const type_expression_instantiation = (
 	return type_expression_instantiation$292(input);
 };
 const type_primitive_boolean = (input: PathInput<JavaMap, 'type.primitive.boolean'>) => {
-	refuseOtherPath('type.primitive.boolean', input);
+	refuseOtherPath('type.primitive.boolean', input, ['boolean']);
 	return type_primitive_boolean$109(input);
 };
 const type_primitive_character = (input: PathInput<JavaMap, 'type.primitive.character'>) => {
-	refuseOtherPath('type.primitive.character', input);
+	refuseOtherPath('type.primitive.character', input, ['char']);
 	return type_primitive_character$106(input);
 };
 const type_primitive_floating = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
-	refuseOtherPath('type.primitive.floating', input);
+	refuseOtherPath('type.primitive.floating', input, ['double', 'float']);
 	if (input === 'float') return type_primitive_floating$107(input);
 	if (input === 'double') return type_primitive_floating$108(input);
 	throw noFormBuildsError('java', 'type.primitive.floating', input, []);
 };
 const type_primitive_floating_float32 = (input: PathInput<JavaMap, 'type.primitive.floating.float32'>) => {
-	refuseOtherPath('type.primitive.floating.float32', input);
+	refuseOtherPath('type.primitive.floating.float32', input, ['float']);
 	return type_primitive_floating_float32$107(input);
 };
 const type_primitive_floating_float64 = (input: PathInput<JavaMap, 'type.primitive.floating.float64'>) => {
-	refuseOtherPath('type.primitive.floating.float64', input);
+	refuseOtherPath('type.primitive.floating.float64', input, ['double']);
 	return type_primitive_floating_float64$108(input);
 };
 const type_primitive_integral = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
-	refuseOtherPath('type.primitive.integral', input);
+	refuseOtherPath('type.primitive.integral', input, ['byte', 'char', 'int', 'long', 'short']);
 	if (input === 'byte') return type_primitive_integral$102(input);
 	if (input === 'short') return type_primitive_integral$103(input);
 	if (input === 'int') return type_primitive_integral$104(input);
@@ -20673,23 +20683,23 @@ const type_primitive_integral = (input: PathInput<JavaMap, 'type.primitive.integ
 	throw noFormBuildsError('java', 'type.primitive.integral', input, []);
 };
 const type_primitive_integral_int16 = (input: PathInput<JavaMap, 'type.primitive.integral.int16'>) => {
-	refuseOtherPath('type.primitive.integral.int16', input);
+	refuseOtherPath('type.primitive.integral.int16', input, ['short']);
 	return type_primitive_integral_int16$103(input);
 };
 const type_primitive_integral_int32 = (input: PathInput<JavaMap, 'type.primitive.integral.int32'>) => {
-	refuseOtherPath('type.primitive.integral.int32', input);
+	refuseOtherPath('type.primitive.integral.int32', input, ['int']);
 	return type_primitive_integral_int32$104(input);
 };
 const type_primitive_integral_int64 = (input: PathInput<JavaMap, 'type.primitive.integral.int64'>) => {
-	refuseOtherPath('type.primitive.integral.int64', input);
+	refuseOtherPath('type.primitive.integral.int64', input, ['long']);
 	return type_primitive_integral_int64$105(input);
 };
 const type_primitive_integral_int8 = (input: PathInput<JavaMap, 'type.primitive.integral.int8'>) => {
-	refuseOtherPath('type.primitive.integral.int8', input);
+	refuseOtherPath('type.primitive.integral.int8', input, ['byte']);
 	return type_primitive_integral_int8$102(input);
 };
 const type_primitive_void = (input: PathInput<JavaMap, 'type.primitive.void'>) => {
-	refuseOtherPath('type.primitive.void', input);
+	refuseOtherPath('type.primitive.void', input, ['void']);
 	return type_primitive_void$110(input);
 };
 const literal_boolean = (input: PathInput<JavaMap, 'literal.boolean'>) => {

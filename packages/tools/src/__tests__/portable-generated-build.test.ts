@@ -125,7 +125,7 @@ describe.each(GRAMMARS)('the portable build of %s, given an empty list where eve
 });
 
 describe.each(GRAMMARS)('the portable build of %s, given an absent list slot', (grammar) => {
-	it('builds it as the empty list where every arm routes it with no empty container stamped, never as the empty container where every route stamps one', async () => {
+	it('refuses it, or builds it as the empty list where every arm routes it with no empty container stamped, never as the empty container where every route stamps one', async () => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
 		const portable = await portableOn(engine);
 		const functions = await portableFunctions(grammar);
@@ -148,7 +148,7 @@ describe.each(GRAMMARS)('the portable build of %s, given an absent list slot', (
 					const asEmpty = stamping === 0 && row.arms.every((arm) => arm.slots.some((route) => route.name === name));
 					const { [name]: _, ...absent } = structure as Structure & Readonly<Record<string, unknown>>;
 					const [whenAbsent, whenEmpty] = [absent, { ...structure, [name]: [] }].map((given) => textOrRefused(engine.render, () => portable.build(given)));
-					if ((asEmpty && whenAbsent !== whenEmpty) || (stamping !== 0 && whenAbsent !== 'refused' && whenAbsent === whenEmpty))
+					if ((asEmpty && whenAbsent !== 'refused' && whenAbsent !== whenEmpty) || (stamping !== 0 && whenAbsent !== 'refused' && whenAbsent === whenEmpty))
 						differences.push(`${slot}: builds absent as ${JSON.stringify(whenAbsent)}, empty as ${JSON.stringify(whenEmpty)}`);
 				}
 			}

@@ -103,9 +103,10 @@ export function refuseOtherValue(path: string, structure: string | { readonly $v
 	if (value !== undefined && !literalValueIs(value, own)) throw new Error(`${path} takes no $value ${typeof value === 'string' ? JSON.stringify(value) : String(value)}`);
 }
 
-export function refuseOtherPath(path: string, structure: unknown): void {
-	if (structure === null) unbuilt(path, structure);
-	if (typeof structure !== 'object' || structure === null) return;
-	const given = structure as { readonly $path?: string };
-	if (given.$path !== undefined && given.$path !== path) unbuilt(path, given);
+export function refuseOtherPath(path: string, structure: unknown, texts?: true | readonly string[]): void {
+	if (typeof structure === 'object' && structure !== null) {
+		const given = structure as { readonly $path?: string };
+		if (given.$path !== undefined && given.$path !== path) unbuilt(path, given);
+	} else if (typeof structure !== 'string') unbuilt(path, structure as null | undefined);
+	else if (texts !== true && texts?.includes(structure) !== true) throw new Error(`${path} takes no text ${JSON.stringify(structure)}`);
 }

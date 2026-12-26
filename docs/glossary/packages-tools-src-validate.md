@@ -2072,7 +2072,7 @@ A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its comm
 
 ### `packages/tools/src/portable/input-census.ts::inputCensus`
 
-What a language's portable build functions build, compared with what their types take, over inputs made from the language's own corpus. The corpus is read node by node, and each path keeps its shortest read of each shape. A build function gets each of those reads, only its path, a bare value of each type, and the read again with one thing changed: a slot left out, a text, a number or a boolean in a slot, a list emptied, doubled or given for one value, a structure without its `$path`, the bare value of one that has it. With `everyRead` it also gets one read of every path in every slot. A read its function can't build is tried as it is and not changed, since every change would fail for the same reason.
+What a language's portable build functions build, compared with what their types take, over inputs made from the language's own corpus. The corpus is read node by node, and each path keeps its shortest read of each shape. A build function gets each of those reads, only its path, its path with a `$value` of each type, a bare value of each type in place of the structure, and the read again with one thing changed: a slot left out, a text, a number or a boolean in a slot, a list emptied, doubled or given for one value, a structure without its `$path`, the bare value of one that has it. With `everyRead` it also gets one read of every path in every slot. A read its function can't build is tried as it is and not changed, since every change would fail for the same reason.
 
 The build judges by building. The type judges by one type-check of a file with a call per input: a call with an error is refused. An input that both take or both refuse is only counted; the others are `onlyType`, which would fail or write wrong code when run, and `onlyBuild`, which a caller could not write. A function no corpus source reads as (`unread`) is tried only with its path and the bare values.
 
@@ -2082,11 +2082,11 @@ The census of one grammar: how many build functions it has, those with no read i
 
 ### `packages/tools/src/portable/input-census.ts::InputRow`
 
-One input that only one side takes: the path and slot it was changed at, what was changed, the input as source text, and the other side's refusal.
+One input that only one side takes: the path and slot it was changed at, what was changed, the input as source text, the other side's refusal, and what the build made of it (`outcome`): its refusal, or the text it built.
 
 ### `packages/tools/src/portable/input-census.ts::InputExceptions`
 
-What `packages/tools/portable-input-exceptions.json` holds for a grammar: the places where the type and the build differ and why, those found only with every read in every slot (`everyRead`), and the build functions no corpus source reads as. The list can only shrink. A new difference is a type or a build to correct, and it goes on the list only when it can't be, with its reason.
+What `packages/tools/portable-input-exceptions.json` holds for a grammar: the differences between the type and the build by their reason, those found only with every read in every slot (`everyRead`), and the build functions no corpus source reads as. A difference names the path and slot, how the input differs, and what came out: the build's refusal, or the text it built. Another defect at the same place is so a new difference. The list can only shrink. A new difference is a type or a build to correct, and it goes on the list only when it can't be, with its reason.
 
 ### `packages/tools/src/portable/input-census.ts::inputExceptions`
 
@@ -2094,7 +2094,7 @@ The exceptions of every grammar with a portable build, read from their file.
 
 ### `packages/tools/src/portable/input-census.ts::censusChanges`
 
-How a census differs from the exceptions listed for it, one line each: a difference that isn't listed, with its input and the refusal; a listed one that no longer shows; a build function that lost its reads or gained some. Empty when they agree. A difference counts once per path and slot, however many inputs show it, so a new corpus entry adds a line only where it shows something new. With `everyRead` the exceptions found only that way are expected too.
+How a census differs from the exceptions listed for it, one line each: a difference that isn't listed, with its input and the refusal; a listed one that no longer shows; a build function that lost its reads or gained some. Empty when they agree. A difference counts once per path and slot, change and outcome, however many inputs show it, so a new corpus entry adds a line only where it shows something new. With `everyRead` the exceptions found only that way are expected too.
 
 ### `packages/tools/src/portable/input-census.ts::PortableInputCensusOptions`
 

@@ -46,6 +46,11 @@ const missing = (owner: string): never => {
 const unlisted = (owner: string): never => {
 	throw new Error(owner + ' holds one value, not a list');
 };
+const onlyOf = <T>(owner: string, items: ReadonlyArray<T>): T => {
+	const item = items[0];
+	if (item === undefined || items.length > 1) throw new Error(owner + ' holds one value, not ' + items.length);
+	return item;
+};
 const unbranched = (owner: string, slot: string, needed: string): never => {
 	throw new Error(owner + ': ' + slot + ' needs ' + needed);
 };
@@ -88584,7 +88589,12 @@ const clause_catch$165 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	const type$first = (listed(input.type) ? input.type : [])[0];
 	const type$rest = (listed(input.type) ? input.type : []).slice(1);
-	if ((input.type === undefined || !listed(input.type)) && (input.name === undefined || input.type !== undefined))
+	if (
+		(input.type === undefined ||
+			!listed(input.type) ||
+			(listed(input.type) && input.type.length === 1 && input.name !== undefined)) &&
+		(input.name === undefined || input.type !== undefined)
+	)
 		return input.type === undefined
 			? b.exceptClause({
 					body: holdsNone('clause.catch.statements', statements$first, input.statements ?? [])
@@ -88609,7 +88619,9 @@ const clause_catch$165 = (
 					group: (input.$modifiers ?? []).includes('group'),
 					exception: [
 						{
-							value: listed(input.type) ? unlisted('clause.catch.type') : clause_catch$165_type(input.type),
+							value: listed(input.type)
+								? clause_catch$165_type(onlyOf('clause.catch.type', input.type))
+								: clause_catch$165_type(input.type),
 							alias: input.name === undefined ? undefined : clause_catch$165_name(input.name)
 						}
 					]
@@ -88648,6 +88660,7 @@ const clause_comprehension_for$248 = (
 	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.for', 'for'>, clause_comprehension_for$Slots>
 ): ReturnType<typeof b.forInClause> => {
 	refuseUnheld('clause.comprehension.for', input, ['iterables', 'target'], ['async', 'trailingComma']);
+	if (input.iterables === undefined) return missing('clause.comprehension.for.iterables');
 	return b.forInClause(
 		{
 			target: clause_comprehension_for$248_target(input.target),
@@ -88753,6 +88766,7 @@ const declaration_function$170 = (
 		['decorators', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -88816,6 +88830,7 @@ const declaration_function$327 = (
 		['decorators', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -88882,6 +88897,7 @@ const declaration_function$373 = (
 		['decorators', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -89103,6 +89119,7 @@ const declaration_member_constructor$327 = (
 		['decorators', 'doc', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.constructor.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -89163,6 +89180,7 @@ const declaration_member_method$373 = (
 		['async', 'override', 'privateName'],
 		['override']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method', 'override');
 	const spelled = respelled('declaration.member.method', input, {
@@ -89232,6 +89250,7 @@ const declaration_member_method_class$373 = (
 		['async', 'override'],
 		['class', 'override']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.class.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.class', 'override');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -89298,6 +89317,7 @@ const declaration_member_method_special$373 = (
 		['async', 'override'],
 		['override']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.special.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.special', 'override');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -89368,6 +89388,7 @@ const declaration_member_method_special$373$1 = (
 		['async', 'override'],
 		['override']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.special.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.special', 'override');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -89441,6 +89462,7 @@ const declaration_member_method_static$373 = (
 		['async', 'override'],
 		['override', 'static']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.static', 'override');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -89536,6 +89558,7 @@ const declaration_type_class$179 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class', 'class' | 'type.class'>, declaration_type_class$Slots>
 ): ReturnType<typeof b.classDefinition> => {
 	refuseUnheld('declaration.type.class', input, ['bases', 'decorators', 'doc', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.class.members');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const bases$first = (input.bases ?? [])[0];
@@ -89604,6 +89627,8 @@ const declaration_type_parameter$321 = (
 					: declaration_type_parameter$321_name(input.name),
 			bounds: bounds$only
 		});
+	if ((input.bounds ?? []).length > 1)
+		throw new Error('declaration.type_parameter.bounds holds one value, not ' + (input.bounds ?? []).length);
 	throw noFormBuildsError('python', 'declaration.type_parameter', input, []);
 };
 const declaration_type_parameter_parameters$323 = (
@@ -90209,6 +90234,7 @@ const expression_binary_comparison_chain$217 = (
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
 	refuseUnheld('expression.binary.comparison.chain', input, ['comparators', 'left']);
+	if (input.comparators === undefined) return missing('expression.binary.comparison.chain.comparators');
 	return b.comparisonOperator({
 		left:
 			input.left === undefined
@@ -90552,6 +90578,7 @@ const expression_call$228 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.call> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee']);
+	if (input.arguments === undefined) return missing('expression.call.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	return b.call({
@@ -90577,6 +90604,7 @@ const expression_call_member$228 = (
 	>
 ): ReturnType<typeof b.call> => {
 	refuseUnheld('expression.call.member', input, ['arguments', 'callee']);
+	if (input.arguments === undefined) return missing('expression.call.member.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	return b.call({
@@ -90630,6 +90658,7 @@ const expression_collection_set$238 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
 ): ReturnType<typeof b.set> => {
 	refuseUnheld('expression.collection.set', input, ['elements']);
+	if (input.elements === undefined) return missing('expression.collection.set.elements');
 	return b.set(
 		b.collectionElements(
 			...atLeast(
@@ -90662,6 +90691,7 @@ const expression_collection_tuple_bare$186 = (
 	>
 ): ReturnType<typeof b.expressionList> => {
 	refuseUnheld('expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
+	if (input.elements === undefined) return missing('expression.collection.tuple.bare.elements');
 	return (input.$modifiers ?? []).includes('trailingComma')
 		? b.expressionList(
 				{ delimiter: 2 },
@@ -90686,6 +90716,7 @@ const expression_collection_tuple_bare$270 = (
 	>
 ): ReturnType<typeof b.subscripts> => {
 	refuseUnheld('expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
+	if (input.elements === undefined) return missing('expression.collection.tuple.bare.elements');
 	return (input.$modifiers ?? []).includes('trailingComma') || (input.elements ?? []).length === 1
 		? b.subscripts(
 				{ delimiter: 2 },
@@ -90710,6 +90741,7 @@ const expression_collection_tuple_bare$305$147 = (
 	>
 ): ReturnType<typeof b.expressionStatement.tuple> => {
 	refuseUnheld('expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
+	if (input.elements === undefined) return missing('expression.collection.tuple.bare.elements');
 	return (input.$modifiers ?? []).includes('trailingComma') || (input.elements ?? []).length === 1
 		? b.expressionStatement.tuple(
 				{ delimiter: 2 },
@@ -90734,6 +90766,7 @@ const expression_comprehension_generator$245 = (
 	>
 ): ReturnType<typeof b.generatorExpression> => {
 	refuseUnheld('expression.comprehension.generator', input, ['body', 'clauses']);
+	if (input.clauses === undefined) return missing('expression.comprehension.generator.clauses');
 	return b.generatorExpression({
 		body: expression_comprehension_generator$245_body(input.body),
 		clauses: b.comprehensionClauses(
@@ -90752,6 +90785,7 @@ const expression_comprehension_list$242 = (
 	>
 ): ReturnType<typeof b.listComprehension> => {
 	refuseUnheld('expression.comprehension.list', input, ['body', 'clauses']);
+	if (input.clauses === undefined) return missing('expression.comprehension.list.clauses');
 	return b.listComprehension({
 		body: expression_comprehension_list$242_body(input.body),
 		clauses: b.comprehensionClauses(
@@ -90770,6 +90804,7 @@ const expression_comprehension_map$243 = (
 	>
 ): ReturnType<typeof b.dictionaryComprehension> => {
 	refuseUnheld('expression.comprehension.map', input, ['body', 'clauses']);
+	if (input.clauses === undefined) return missing('expression.comprehension.map.clauses');
 	return b.dictionaryComprehension({
 		body: expression_comprehension_map$243_body(input.body),
 		clauses: b.comprehensionClauses(
@@ -90788,6 +90823,7 @@ const expression_comprehension_set$244 = (
 	>
 ): ReturnType<typeof b.setComprehension> => {
 	refuseUnheld('expression.comprehension.set', input, ['body', 'clauses']);
+	if (input.clauses === undefined) return missing('expression.comprehension.set.clauses');
 	return b.setComprehension({
 		body: expression_comprehension_set$244_body(input.body),
 		clauses: b.comprehensionClauses(
@@ -91218,6 +91254,7 @@ const literal_string_concatenated$251 = (
 	>
 ): ReturnType<typeof b.concatenatedString> => {
 	refuseUnheld('literal.string.concatenated', input, ['strings']);
+	if (input.strings === undefined) return missing('literal.string.concatenated.strings');
 	return b.concatenatedString(
 		...atLeast(
 			'literal.string.concatenated.strings',
@@ -91252,6 +91289,7 @@ const literal_string_escape$107 = (
 ): ReturnType<typeof b.escapeSequenceOctal> => {
 	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = typeof input === 'string' ? input : input.$value;
+	if (typeof text !== 'string') return unbuilt('literal.string.escape.$value', text);
 	return b.escapeSequenceOctal(text);
 };
 const literal_string_escape$108 = (
@@ -91527,6 +91565,7 @@ const pattern_expression_binary_logical_or$191 = (
 	>
 ): ReturnType<typeof b.unionPattern> => {
 	refuseUnheld('pattern.expression.binary.logical.or', input, ['patterns']);
+	if (input.patterns === undefined) return missing('pattern.expression.binary.logical.or.patterns');
 	return b.unionPattern(
 		...atLeast(
 			'pattern.expression.binary.logical.or.patterns',
@@ -91670,6 +91709,7 @@ const pattern_expression_collection_tuple_bare$222 = (
 	>
 ): SupertypeSurface<PatternList, BoundByKindId> => {
 	refuseUnheld('pattern.expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
+	if (input.elements === undefined) return missing('pattern.expression.collection.tuple.bare.elements');
 	return (input.$modifiers ?? []).includes('trailingComma')
 		? b.bareTuplePattern(
 				{ delimiter: 2 },
@@ -91694,6 +91734,7 @@ const pattern_expression_collection_tuple_bare$280 = (
 	>
 ): SupertypeSurface<CasePatternList, BoundByKindId> => {
 	refuseUnheld('pattern.expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
+	if (input.elements === undefined) return missing('pattern.expression.collection.tuple.bare.elements');
 	return (input.$modifiers ?? []).includes('trailingComma')
 		? b.bareTuplePattern(
 				{ delimiter: 2 },
@@ -91778,6 +91819,7 @@ const statement_global$175 = (
 	input: PathInput<PythonMap, 'statement.global', 'global'>
 ): ReturnType<typeof b.globalStatement> => {
 	refuseUnheld('statement.global', input, ['names']);
+	if (input.names === undefined) return missing('statement.global.names');
 	return b.globalStatement(
 		...atLeast('statement.global.names', 1, (input.names ?? []).map(statement_global$175_names))
 	);
@@ -91872,6 +91914,7 @@ const statement_import$136 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import', 'import'>, statement_import$Slots>
 ): ReturnType<typeof b.importStatement> => {
 	refuseUnheld('statement.import', input, ['names']);
+	if (input.names === undefined) return missing('statement.import.names');
 	return b.importStatement(
 		b.names(...atLeast('statement.import.names', 1, (input.names ?? []).map(statement_import$136_names$item)))
 	);
@@ -91880,6 +91923,7 @@ const statement_import_from$140 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import.from', 'from'>, statement_import_from$Slots>
 ): ReturnType<typeof b.importFromStatement> => {
 	refuseUnheld('statement.import.from', input, ['module', 'names']);
+	if (input.names === undefined) return missing('statement.import.from.names');
 	const names$first = (input.names ?? [])[0];
 	const names$rest = (input.names ?? []).slice(1);
 	return b.importFromStatement({
@@ -91898,6 +91942,7 @@ const statement_import_future$139 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import.future', 'future'>, statement_import_future$Slots>
 ): ReturnType<typeof b.futureImportStatement> => {
 	refuseUnheld('statement.import.future', input, ['names']);
+	if (input.names === undefined) return missing('statement.import.future.names');
 	return b.futureImportStatement(
 		b.importList(
 			...atLeast('statement.import.future.names', 1, (input.names ?? []).map(statement_import_future$139_names$item))
@@ -91976,6 +92021,7 @@ const statement_match$159 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.match', 'match'>, statement_match$Slots>
 ): ReturnType<typeof b.matchStatement> => {
 	refuseUnheld('statement.match', input, ['arms', 'subject']);
+	if (input.arms === undefined) return missing('statement.match.arms');
 	const arms$first = (input.arms ?? [])[0];
 	const arms$rest = (input.arms ?? []).slice(1);
 	return b.matchStatement({
@@ -91990,6 +92036,7 @@ const statement_nonlocal$176 = (
 	input: PathInput<PythonMap, 'statement.nonlocal', 'nonlocal'>
 ): ReturnType<typeof b.nonlocalStatement> => {
 	refuseUnheld('statement.nonlocal', input, ['names']);
+	if (input.names === undefined) return missing('statement.nonlocal.names');
 	return b.nonlocalStatement(
 		...atLeast('statement.nonlocal.names', 1, (input.names ?? []).map(statement_nonlocal$176_names))
 	);
@@ -92028,6 +92075,7 @@ const statement_print$286 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.print', 'print'>, statement_print$Slots>
 ): ReturnType<typeof b.printStatementPlain> => {
 	refuseUnheld('statement.print', input, ['arguments'], ['suppressNewline']);
+	if (input.arguments === undefined) return missing('statement.print.arguments');
 	if ((input.$modifiers ?? []).includes('suppressNewline') && (input.arguments ?? []).length === 0)
 		throw new Error(
 			'portable build: statement.print: suppressNewline is the trailing separator of arguments, which holds nothing'
@@ -92047,6 +92095,7 @@ const statement_resource$167 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.resource', 'resource'>, statement_resource$Slots>
 ): ReturnType<typeof b.withStatement> => {
 	refuseUnheld('statement.resource', input, ['resources', 'statements'], ['async']);
+	if (input.resources === undefined) return missing('statement.resource.resources');
 	const resources$first = (input.resources ?? [])[0];
 	const resources$rest = (input.resources ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -92141,6 +92190,7 @@ const type_expression_binary_logical_or$233 = (
 	input: ArmInput<PathInput<PythonMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.unionType> => {
 	refuseUnheld('type.expression.binary.logical.or', input, ['types']);
+	if (input.types === undefined) return missing('type.expression.binary.logical.or.types');
 	return b.unionType(
 		...atLeast(
 			'type.expression.binary.logical.or.types',
@@ -92156,6 +92206,7 @@ const type_expression_instantiation$232 = (
 	>
 ): ReturnType<typeof b.genericType> => {
 	refuseUnheld('type.expression.instantiation', input, ['type', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('type.expression.instantiation.typeArguments');
 	return b.genericType({
 		type:
 			input.type === undefined
@@ -92233,7 +92284,7 @@ const clause_import_relative = (
 	return clause_import_relative$138(input);
 };
 const clause_import_wildcard = (input: PathInput<PythonMap, 'clause.import.wildcard'>) => {
-	refuseOtherPath('clause.import.wildcard', input);
+	refuseOtherPath('clause.import.wildcard', input, ['*']);
 	return clause_import_wildcard$143(input);
 };
 const comment_line = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
@@ -93035,7 +93086,7 @@ const expression_conditional = (
 const expression_interpolation_conversion = (
 	input: PathInput<PythonMap, 'expression.interpolation.conversion'>
 ): ReturnType<typeof b.typeConversion> => {
-	refuseOtherPath('expression.interpolation.conversion', input);
+	refuseOtherPath('expression.interpolation.conversion', input, true);
 	return expression_interpolation_conversion$66(input);
 };
 const expression_interpolation_format = (
@@ -93115,7 +93166,7 @@ const file = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): Return
 	return file$133(input);
 };
 const identifier = (input: PathInput<PythonMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	refuseOtherPath('identifier', input);
+	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
 };
 const literal_boolean_false = (input: PathInput<PythonMap, 'literal.boolean.false'>) => {
@@ -93153,7 +93204,7 @@ const literal_number_float_scientific = (
 const literal_number_integer = (
 	input: PathInput<PythonMap, 'literal.number.integer'>
 ): ReturnType<typeof b.integerDecimal.plain> => {
-	refuseOtherPath('literal.number.integer', input);
+	refuseOtherPath('literal.number.integer', input, true);
 	return literal_number_integer$100(input);
 };
 const literal_number_integer_big = (
@@ -93247,7 +93298,7 @@ const literal_string_escape = (
 	| ReturnType<typeof b.escapeSequenceUnicodeFixed>
 	| ReturnType<typeof b.escapeSequenceUnicodeWide>
 	| ReturnType<typeof b.escapeInterpolation> => {
-	refuseOtherPath('literal.string.escape', input);
+	refuseOtherPath('literal.string.escape', input, true);
 	if (
 		(typeof (typeof input === 'string' ? input : input.$value) !== 'string' ||
 			/^(?:(?:['"abfrntv\\]))$/u.test(typeof input === 'string' ? input : input.$value)) &&
@@ -93377,7 +93428,7 @@ const literal_string_raw_multiline = (
 const literal_string_text = (
 	input: PathInput<PythonMap, 'literal.string.text'>
 ): ReturnType<typeof b.stringFragment> => {
-	refuseOtherPath('literal.string.text', input);
+	refuseOtherPath('literal.string.text', input, true);
 	return literal_string_text$125(input);
 };
 const literal_string_unicode = (input: PathInput<PythonMap, 'literal.string.unicode'>): ReturnType<typeof b.string> => {
@@ -93442,7 +93493,7 @@ const pattern_expression_collection_map = (
 	return pattern_expression_collection_map$192(input);
 };
 const pattern_wildcard = (input: PathInput<PythonMap, 'pattern.wildcard'>) => {
-	refuseOtherPath('pattern.wildcard', input);
+	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$287(input);
 };
 const statement_assert = (
@@ -93452,11 +93503,11 @@ const statement_assert = (
 	return statement_assert$146(input);
 };
 const statement_break = (input: PathInput<PythonMap, 'statement.break'>) => {
-	refuseOtherPath('statement.break', input);
+	refuseOtherPath('statement.break', input, ['break']);
 	return statement_break$154(input);
 };
 const statement_continue = (input: PathInput<PythonMap, 'statement.continue'>) => {
-	refuseOtherPath('statement.continue', input);
+	refuseOtherPath('statement.continue', input, ['continue']);
 	return statement_continue$155(input);
 };
 const statement_delete = (
@@ -93466,7 +93517,7 @@ const statement_delete = (
 	return statement_delete$151(input);
 };
 const statement_empty = (input: PathInput<PythonMap, 'statement.empty'>) => {
-	refuseOtherPath('statement.empty', input);
+	refuseOtherPath('statement.empty', input, ['pass']);
 	return statement_empty$153(input);
 };
 const statement_exec = (

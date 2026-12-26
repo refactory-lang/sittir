@@ -278,6 +278,10 @@ The grammar's map with its exact sets (`PortableMapOutput`), from the same route
 
 `src/portable/index.ts`: the types of a bound grammar's portable surface. It holds no value. `PortableIds` names, per path, the union of the kind ids read at or under it (`namespaceTree`). `PortableKindsAt` and `PortableIsAt` type each path's `kinds` node (its `$path`, or at a vocabulary namespace its `$namespace`) and guard (`PortableGuard` over the path's ids, the grammar's node union from `./types.js` and its `TSKindId`, so a node or kind id of another language, or a node widened to a bare `$type`, is refused at compile time, and a kind id narrows to the path's ids), both with their child segments, each referring to the next path by key. A path is reached only by its full path: no segment is linked under a further ancestor. `PortableKinds` and `PortableIs` are the roots. In `./types.js` it fills the grammar's `PortableReads` with its `PortableIds` (`interface PortableReads extends PortableIds {}`), merged by declaration into the empty interface the types module declares, so a parsed node's query views narrow a portable kind by the paths this grammar reads, and a grammar without bindings, which has no portable module, keeps it empty. It also declares each flagged kind's flags on its node interface there (`readonly __flags__?: …`, `flagTypes`), merged by declaration, so a recorder's `is` takes only the flags the view's kind declares (`types/src/query.ts::FlagOf`), and declares each slot's readable flags beside them (`readonly __slotFlags__?: { readonly <accessor>: … }`, `slotFlagTypes`), so a slot's `is` takes only those (`types/src/query.ts::SlotRef`). The grammar's `api.ts` imports this module, and its index imports `api.ts`, so the declaration is in every program that imports the grammar package, portable surface used or not.
 
+### `packages/codegen/src/emitters/overlays/portable/surface.ts::fixedTextsOf`
+
+The fixed texts of a set of kinds, but not those of kinds that hold a value (python's `True`), which read as the value. The surface types a path's guard and bare text by it (`PortableTexts`), and the generated build takes just these texts in place of the path's structure (`refuseOtherPath`).
+
 ### `packages/codegen/src/emitters/overlays/portable/read-table.ts::portableReadTable`
 
 A bound grammar's read table (`PortableReadTable`): each path's kind ids, each kind id's read entries in read order (placement kinds nearest first, `null` for a wildcard, and the compiled test), its container-spelled facts, every fixed kind's text, and the modifier plans. Kinds the parser shows by one name share one id, so their entries are written once under it and a path's ids are listed once each. A kind that is read and has no kind id fails generation, naming it.
@@ -405,6 +409,10 @@ The least list of forms that admits what the given forms admit: a form whose fac
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapForms::arms`
 
 The forms of each arm of a path, by the kind it is read from. The map writes at the path, as `$arms`, those that some read type in it names (`namedArmsOf`). A folded copy has no name of its own, so its arm is named after the kind it is folded into and its kind id (`pair$468`), as its type is (`emitters/types.ts::foldMemberNameOf`).
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapForms::neededLists`
+
+For each build arm of a path and each of its forms, the slots that take a list and that the form's type asks for (`NeededLists`). The generated build refuses one that is left out by name, where it would otherwise write an empty list. Type and build read the same facts here: a slot the vocabulary requires, one the arm's pick test requires, or one whose presence tells the form from another.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapArmsOf`
 

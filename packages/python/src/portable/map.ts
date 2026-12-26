@@ -39547,4 +39547,5 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.string.multiline': { readonly elements: 'literal.string.text' };
 		readonly 'literal.string.unicode': { readonly elements: 'literal.string.text' };
 	};
+	readonly onlyTexts: {};
 }

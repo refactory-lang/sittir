@@ -154,6 +154,7 @@ export interface PortableBuildArm {
 	readonly numeric?: readonly string[] | PortableDecimalParts;
 	readonly carriesNode?: true;
 	readonly scientific?: true;
+	readonly numberTaken?: true;
 	readonly digits?: { readonly base: 2 | 8 | 10 | 16; readonly affix: string };
 	readonly literal?: { readonly value?: boolean | number };
 	readonly fixedText?: string;

@@ -22607,6 +22607,7 @@
 				{
 					"kind": 131,
 					"builder": "escapeSequenceArm2",
+					"numberTaken": true,
 					"slots": [],
 					"presets": [],
 					"modifiers": {},

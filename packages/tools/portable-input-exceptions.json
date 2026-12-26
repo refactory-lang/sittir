@@ -1,68 +1,144 @@
 {
 	"python": {
 		"onlyType": {
-			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": [
-				"argument.named.value",
-				"expression.interpolation.conversion.$value",
-				"literal.number.float.imaginary",
-				"literal.number.float.scientific.imaginary",
-				"literal.number.integer.$value",
-				"literal.number.integer.binary.$value",
-				"literal.number.integer.hex.$value",
-				"literal.number.integer.imaginary.$value",
-				"literal.number.integer.octal.$value"
-			],
-			"a star stands alone in its list": [
-				"statement.import.from.names"
-			],
-			"the read holds the attributes or decorators its wrapper writes, and the path's own function builds no wrapper": [
-				"declaration.type.class"
-			],
-			"what one slot holds decides what another takes": [
-				"clause.catch.type"
-			]
+			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
+				"argument.named.value, the bare $value of literal.string.raw": [
+					"identifier: text does not match pattern: .*\\.txt$"
+				],
+				"expression.interpolation.conversion, a bare string": [
+					"type_conversion: text does not match pattern: a"
+				],
+				"expression.interpolation.conversion.$value, only a string": [
+					"type_conversion: text does not match pattern: a"
+				],
+				"literal.number.float.imaginary, a string": [
+					"float_point.imaginary: text does not match pattern: a"
+				],
+				"literal.number.float.scientific.imaginary, a string": [
+					"float_scientific.imaginary: text does not match pattern: a"
+				],
+				"literal.number.integer.$value, only a number": [
+					"integer_decimal_plain: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.binary.$value, only a number": [
+					"integer_binary_plain.content: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.hex.$value, only a number": [
+					"integer_hex_plain.content: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.imaginary.$value, only a number": [
+					"integer_decimal_imaginary.content: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.octal.$value, only a number": [
+					"integer_octal_plain.content: text does not match pattern: 1.5"
+				]
+			},
+			"a star stands alone in its list": {
+				"statement.import.from.names, a list of two": [
+					"statement.import.from.names has no route that seats the text \"*\""
+				]
+			},
+			"the read holds the attributes or decorators its wrapper writes, and the path's own function builds no wrapper": {
+				"declaration.type.class, a read": [
+					"declaration.type.class has no slot decorators"
+				]
+			}
 		},
 		"onlyBuild": {
-			"a list left out builds as an empty one, and the type asks for it": [
-				"declaration.function.parameters",
-				"declaration.member.constructor",
-				"declaration.member.method.parameters",
-				"declaration.type.class.members",
-				"statement.match.arms"
-			],
-			"a number builds from its text, and a bigint from a whole number": [
-				"literal.number.float.$value",
-				"literal.number.float.leading_point.$value",
-				"literal.number.float.scientific.$value",
-				"literal.number.integer.$value",
-				"literal.number.integer.big.$value",
-				"literal.number.integer.big.binary.$value",
-				"literal.number.integer.big.hex.$value",
-				"literal.number.integer.big.octal.$value",
-				"literal.number.integer.binary.$value",
-				"literal.number.integer.hex.$value",
-				"literal.number.integer.imaginary.$value"
-			],
-			"a path of one fixed text builds without its $value, and the type asks for it": [
-				"literal.boolean.false",
-				"literal.boolean.true",
-				"pattern.wildcard",
-				"statement.empty"
-			],
-			"one item builds without its list": [
-				"statement.import.from.names"
-			]
+			"a number builds from its text, and a bigint from a whole number": {
+				"literal.number.float.$value, its value as text": [
+					"1.0",
+					"5.0j"
+				],
+				"literal.number.float.leading_point.$value, its value as text": [
+					"0.0"
+				],
+				"literal.number.float.scientific.$value, its value as text": [
+					"1e3",
+					"1e34j"
+				],
+				"literal.number.integer.$value, its value as text": [
+					"1"
+				],
+				"literal.number.integer.big.$value, its value as a number": [
+					"0L"
+				],
+				"literal.number.integer.big.$value, its value as text": [
+					"0L"
+				],
+				"literal.number.integer.big.$value, only a number": [
+					"1L"
+				],
+				"literal.number.integer.big.binary.$value, only a number": [
+					"0b1L"
+				],
+				"literal.number.integer.big.hex.$value, only a number": [
+					"0x1L"
+				],
+				"literal.number.integer.big.hex.$value, only a string": [
+					"0xaL"
+				],
+				"literal.number.integer.big.octal.$value, only a number": [
+					"0o1L"
+				],
+				"literal.number.integer.binary.$value, its value as text": [
+					"0b1"
+				],
+				"literal.number.integer.hex.$value, its value as text": [
+					"0x57005"
+				],
+				"literal.number.integer.hex.$value, only a string": [
+					"0xa"
+				],
+				"literal.number.integer.imaginary.$value, its value as text": [
+					"1j"
+				]
+			},
+			"a path of one fixed text builds from its $path alone, and the type asks for its text or value": {
+				"literal.boolean.false, only the path": [
+					"False"
+				],
+				"literal.boolean.true, only the path": [
+					"True"
+				],
+				"pattern.wildcard, only the path": [
+					"_"
+				],
+				"statement.empty, only the path": [
+					"pass"
+				]
+			},
+			"one item builds without its list": {
+				"statement.import.from.names, one item, no list": [
+					"from a import *"
+				]
+			}
 		},
 		"everyRead": {
 			"onlyType": {
-				"the slot builds the path as another kind, which takes other elements": [
-					"clause.case.match.pattern",
-					"declaration.parameter.name",
-					"pattern.declaration.variable.pattern",
-					"pattern.element.pair.value",
-					"pattern.element.struct.field.pattern",
-					"pattern.expression.call.construct.arguments"
-				]
+				"the slot builds the path as another kind, which takes other elements": {
+					"clause.case.match.pattern, pattern.expression.collection.tuple": [
+						"pattern.expression.collection.tuple.elements has no route that seats the text \"a\""
+					],
+					"clause.case.match.pattern, pattern.expression.collection.tuple.bare": [
+						"pattern.expression.collection.tuple.bare.elements has no route that seats the text \"a\""
+					],
+					"declaration.parameter.name, pattern.expression.collection.tuple": [
+						"declaration.parameter.name takes no pattern.expression.collection.tuple"
+					],
+					"pattern.declaration.variable.pattern, pattern.expression.collection.tuple": [
+						"pattern.expression.collection.tuple.elements has no route that seats the text \"a\""
+					],
+					"pattern.element.pair.value, pattern.expression.collection.tuple": [
+						"pattern.expression.collection.tuple.elements has no route that seats the text \"a\""
+					],
+					"pattern.element.struct.field.pattern, pattern.expression.collection.tuple": [
+						"pattern.expression.collection.tuple.elements has no route that seats the text \"a\""
+					],
+					"pattern.expression.call.construct.arguments, pattern.expression.collection.tuple": [
+						"pattern.expression.collection.tuple.elements has no route that seats the text \"a\""
+					]
+				}
 			},
 			"onlyBuild": {}
 		},
@@ -104,81 +180,138 @@
 	},
 	"rust": {
 		"onlyType": {
-			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": [
-				"literal.character.content",
-				"literal.number.integer.$value",
-				"literal.number.integer.binary.$value",
-				"literal.number.integer.hex.$value",
-				"literal.number.integer.octal.$value"
-			],
-			"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": [
-				"declaration.extension.implements",
-				"declaration.variable.name",
-				"declaration.variable.type",
-				"pattern.declaration.variable.$modifiers",
-				"pattern.declaration.variable.pattern"
-			],
-			"the read holds the attributes or decorators its wrapper writes, and the path's own function builds no wrapper": [
-				"declaration.member.enum_member.struct",
-				"declaration.member.enum_member.tuple",
-				"declaration.type_parameter"
-			],
-			"what one slot holds decides what another takes": [
-				"element.struct.field.name",
-				"element.struct.field.value",
-				"expression.call.callee"
-			]
+			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
+				"literal.character.content, the bare $value of literal.string.escape": [
+					"literal.character has no slot content"
+				],
+				"literal.number.integer.$value, only a number": [
+					"integer_literal_decimal.content: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.binary.$value, only a number": [
+					"integer_literal_binary.content: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.hex.$value, only a number": [
+					"integer_literal_hex.content: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.octal.$value, only a number": [
+					"integer_literal_octal.content: text does not match pattern: 1.5"
+				]
+			},
+			"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
+				"declaration.extension.implements, left out": [
+					"declaration.extension.implements is required"
+				],
+				"declaration.variable.name, a boolean": [
+					"portable build: declaration.variable.name builds no boolean"
+				],
+				"declaration.variable.name, a number": [
+					"declaration.variable.name builds no integer number"
+				],
+				"declaration.variable.type, left out": [
+					"declaration.variable builds no modifier static"
+				],
+				"pattern.declaration.variable.$modifiers, left out": [
+					"pattern.declaration.variable.pattern is required"
+				],
+				"pattern.declaration.variable.pattern, left out": [
+					"pattern.declaration.variable.pattern is required"
+				]
+			},
+			"the read holds the attributes or decorators its wrapper writes, and the path's own function builds no wrapper": {
+				"declaration.member.enum_member.struct, a read": [
+					"declaration.member.enum_member.struct has no slot attributes"
+				],
+				"declaration.member.enum_member.tuple, a read": [
+					"declaration.member.enum_member.tuple has no slot attributes"
+				],
+				"declaration.type_parameter, a read": [
+					"declaration.type_parameter has no slot attributes"
+				]
+			},
+			"what one slot holds decides what another takes": {
+				"element.struct.field.name, a number": [
+					"element.struct.field.name builds no integer number"
+				],
+				"element.struct.field.value, left out": [
+					"element.struct.field.name takes no literal.number.integer"
+				],
+				"expression.call.callee, a boolean": [
+					"portable build: expression.call.callee builds no boolean"
+				],
+				"expression.call.callee, a number": [
+					"expression.call.callee builds no integer number"
+				]
+			}
 		},
 		"onlyBuild": {
-			"a list left out builds as an empty one, and the type asks for it": [
-				"declaration.extension.members",
-				"declaration.function.parameters",
-				"declaration.function.private.parameters",
-				"declaration.function.public.internal.parameters",
-				"declaration.function.public.parameters",
-				"declaration.function.public.parent.parameters",
-				"declaration.function.public.restricted.parameters",
-				"declaration.function.signature.public.parameters",
-				"declaration.member.method.parameters",
-				"declaration.member.method.signature.parameters",
-				"declaration.member.method.static.parameters",
-				"declaration.module.foreign.statements",
-				"declaration.type.enum.public.members",
-				"declaration.type.interface.trait.members",
-				"declaration.type.interface.trait.public.members",
-				"declaration.type.struct.tuple.fields",
-				"declaration.type.struct.tuple.public.fields",
-				"declaration.type.struct.tuple.public.internal.fields",
-				"declaration.type.union.public.fields",
-				"expression.call.qualified.arguments",
-				"expression.collection.struct.fields",
-				"expression.lambda.statements",
-				"statement.match.arms",
-				"type.expression.function",
-				"type.expression.function.parameters"
-			],
-			"a number builds from its text, and a bigint from a whole number": [
-				"literal.number.integer.$value"
-			],
-			"a path of one fixed text builds without its $value, and the type asks for it": [
-				"expression.unit",
-				"identifier.receiver",
-				"literal.boolean.false",
-				"literal.boolean.true",
-				"pattern.element.struct.base",
-				"pattern.wildcard",
-				"statement.empty",
-				"type.expression.unit",
-				"type.primitive.boolean",
-				"type.primitive.character",
-				"type.primitive.floating.float32",
-				"type.primitive.floating.float64",
-				"type.primitive.never",
-				"type.primitive.string"
-			]
+			"a number builds from its text, and a bigint from a whole number": {
+				"literal.number.integer.$value, its value as text": [
+					"1i32",
+					"2"
+				]
+			},
+			"a path of one fixed text builds from its $path alone, and the type asks for its text or value": {
+				"expression.unit, only the path": [
+					"()"
+				],
+				"identifier.receiver, only the path": [
+					"self"
+				],
+				"literal.boolean.false, only the path": [
+					"false"
+				],
+				"literal.boolean.true, only the path": [
+					"true"
+				],
+				"pattern.element.struct.base, only the path": [
+					".."
+				],
+				"pattern.wildcard, only the path": [
+					"_"
+				],
+				"statement.empty, only the path": [
+					";"
+				],
+				"type.expression.unit, only the path": [
+					"()"
+				],
+				"type.primitive.boolean, only the path": [
+					"bool"
+				],
+				"type.primitive.character, only the path": [
+					"char"
+				],
+				"type.primitive.floating.float32, only the path": [
+					"f32"
+				],
+				"type.primitive.floating.float64, only the path": [
+					"f64"
+				],
+				"type.primitive.never, only the path": [
+					"!"
+				],
+				"type.primitive.string, only the path": [
+					"str"
+				]
+			}
 		},
 		"everyRead": {
-			"onlyType": {},
+			"onlyType": {
+				"what one slot holds decides what another takes": {
+					"element.struct.field.name, literal.number.integer": [
+						"element.struct.field.name takes no literal.number.integer"
+					],
+					"element.struct.field.name, literal.number.integer.binary": [
+						"element.struct.field.name takes no literal.number.integer.binary"
+					],
+					"element.struct.field.name, literal.number.integer.hex": [
+						"element.struct.field.name takes no literal.number.integer.hex"
+					],
+					"element.struct.field.name, literal.number.integer.octal": [
+						"element.struct.field.name takes no literal.number.integer.octal"
+					]
+				}
+			},
 			"onlyBuild": {}
 		},
 		"unread": [
@@ -341,108 +474,159 @@
 	},
 	"typescript": {
 		"onlyType": {
-			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": [
-				"comment.block.doc.$value",
-				"comment.html.$value",
-				"literal.number.integer.$value",
-				"literal.number.integer.binary.$value",
-				"literal.number.integer.hex.$value",
-				"literal.number.integer.octal.$value"
-			],
-			"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": [
-				"declaration.module.global",
-				"type.predicate.$modifiers",
-				"type.predicate.type"
-			],
-			"the read holds the attributes or decorators its wrapper writes, and the path's own function builds no wrapper": [
-				"declaration.member.method"
-			],
-			"the vocabulary's slot takes one value or a list, and this language holds one value there": [
-				"clause.catch.type"
-			],
-			"what one slot holds decides what another takes": [
-				"expression.lambda.parameters",
-				"statement.export.module"
-			]
+			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
+				"comment.block.doc.$value, only a string": [
+					"portable build: the comment_block built for comment.block.doc does not read as comment.block.doc"
+				],
+				"comment.html, a bare string": [
+					"html_comment: text does not match pattern: a"
+				],
+				"comment.html.$value, only a string": [
+					"html_comment: text does not match pattern: a"
+				],
+				"literal.number.integer.$value, only a number": [
+					"number_decimal: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.binary.$value, only a number": [
+					"number_binary.content: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.hex.$value, only a number": [
+					"number_hex.content: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.octal.$value, only a number": [
+					"number_octal.content: text does not match pattern: 1.5"
+				]
+			},
+			"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
+				"declaration.module.global, a read": [
+					"portable build: declaration.module.global needs ambient in its $modifiers"
+				],
+				"declaration.module.global, only the path": [
+					"portable build: declaration.module.global needs ambient in its $modifiers"
+				],
+				"type.predicate.$modifiers, left out": [
+					"type.predicate.type is required"
+				],
+				"type.predicate.type, left out": [
+					"type.predicate.type is required"
+				]
+			},
+			"the read holds the attributes or decorators its wrapper writes, and the path's own function builds no wrapper": {
+				"declaration.member.method, a read": [
+					"declaration.member.method has no slot attributes"
+				]
+			},
+			"what one slot holds decides what another takes": {
+				"expression.lambda.parameters, a string": [
+					"expression.lambda.parameters has no route that seats the text \"a\""
+				],
+				"expression.lambda.parameters, one item, no list": [
+					"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters, returnType)"
+				],
+				"statement.export.module, left out": [
+					"portable build: no typescript form of statement.export builds this structure (slots exportClause, modifiers typeOnly)"
+				]
+			}
 		},
 		"onlyBuild": {
-			"a list left out builds as an empty one, and the type asks for it": [
-				"declaration.function.parameters",
-				"declaration.function.signature.parameters",
-				"declaration.import.clause",
-				"declaration.member.constructor",
-				"declaration.member.constructor.parameters",
-				"declaration.member.constructor.private",
-				"declaration.member.constructor.protected",
-				"declaration.member.constructor.public",
-				"declaration.member.method.parameters",
-				"declaration.member.method.private.parameters",
-				"declaration.member.method.public.parameters",
-				"declaration.member.method.signature.abstract.parameters",
-				"declaration.member.method.signature.abstract.protected.parameters",
-				"declaration.member.method.signature.parameters",
-				"declaration.member.method.signature.public.parameters",
-				"declaration.member.method.signature.static.private.parameters",
-				"declaration.member.method.static.parameters",
-				"declaration.member.signature.call",
-				"declaration.member.signature.call.parameters",
-				"declaration.member.signature.construct",
-				"declaration.member.static_block",
-				"declaration.type.class.members",
-				"declaration.type.enum.members",
-				"declaration.type.interface.members",
-				"expression.class",
-				"expression.class.members",
-				"expression.function",
-				"expression.function.parameters",
-				"expression.function.statements",
-				"statement.if.statements",
-				"statement.loop.counted.statements",
-				"statement.loop.do_while.statements",
-				"statement.loop.for_each.enumerate.statements",
-				"statement.switch.cases",
-				"type.expression.function.constructor.parameters",
-				"type.expression.function.parameters"
-			],
-			"a number builds from its text, and a bigint from a whole number": [
-				"literal.number.integer.$value",
-				"literal.number.integer.big.$value",
-				"literal.number.integer.big.binary.$value",
-				"literal.number.integer.big.hex.$value",
-				"literal.number.integer.big.octal.$value",
-				"literal.number.integer.hex.$value",
-				"literal.string.escape.$value"
-			],
-			"a path of one fixed text builds without its $value, and the type asks for it": [
-				"expression.call.import",
-				"identifier.receiver",
-				"identifier.super",
-				"literal.boolean.false",
-				"literal.boolean.true",
-				"statement.empty",
-				"type.expression.unary.unique",
-				"type.primitive.boolean",
-				"type.primitive.floating.float64",
-				"type.primitive.never",
-				"type.primitive.object",
-				"type.primitive.string",
-				"type.primitive.symbol",
-				"type.primitive.unchecked",
-				"type.primitive.unknown",
-				"type.primitive.void",
-				"type.receiver"
-			]
+			"a number builds from its text, and a bigint from a whole number": {
+				"literal.number.integer.$value, its value as text": [
+					"1"
+				],
+				"literal.number.integer.big.$value, only a number": [
+					"1n"
+				],
+				"literal.number.integer.big.binary.$value, only a number": [
+					"0b1n"
+				],
+				"literal.number.integer.big.hex.$value, only a number": [
+					"0x1n"
+				],
+				"literal.number.integer.big.octal.$value, only a number": [
+					"0o1n"
+				],
+				"literal.number.integer.hex.$value, only a string": [
+					"0xa"
+				]
+			},
+			"a path of one fixed text builds from its $path alone, and the type asks for its text or value": {
+				"expression.call.import, only the path": [
+					"import"
+				],
+				"identifier.receiver, only the path": [
+					"this"
+				],
+				"identifier.super, only the path": [
+					"super"
+				],
+				"literal.boolean.false, only the path": [
+					"false"
+				],
+				"literal.boolean.true, only the path": [
+					"true"
+				],
+				"statement.empty, only the path": [
+					";"
+				],
+				"type.expression.unary.unique, only the path": [
+					"unique symbol"
+				],
+				"type.primitive.boolean, only the path": [
+					"boolean"
+				],
+				"type.primitive.floating.float64, only the path": [
+					"number"
+				],
+				"type.primitive.never, only the path": [
+					"never"
+				],
+				"type.primitive.object, only the path": [
+					"object"
+				],
+				"type.primitive.string, only the path": [
+					"string"
+				],
+				"type.primitive.symbol, only the path": [
+					"symbol"
+				],
+				"type.primitive.unchecked, only the path": [
+					"any"
+				],
+				"type.primitive.unknown, only the path": [
+					"unknown"
+				],
+				"type.primitive.void, only the path": [
+					"void"
+				],
+				"type.receiver, only the path": [
+					"this"
+				]
+			}
 		},
 		"everyRead": {
 			"onlyType": {
-				"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": [
-					"clause.case.switch.statements"
-				],
-				"what one slot holds decides what another takes": [
-					"expression.call.callee",
-					"expression.lambda.typeParameters",
-					"statement.loop.for_each.enumerate.target"
-				]
+				"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
+					"clause.case.switch.statements, declaration.import.alias": [
+						"portable build: declaration.import.alias needs ambient in its $modifiers"
+					]
+				},
+				"what one slot holds decides what another takes": {
+					"expression.call.callee, expression.member": [
+						"expression.call.callee takes no expression.member"
+					],
+					"expression.lambda.parameters, declaration.parameter": [
+						"expression.lambda.parameters takes no declaration.parameter"
+					],
+					"expression.lambda.typeParameters, declaration.type_parameter": [
+						"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters)"
+					],
+					"statement.loop.for_each.enumerate.target, declaration.variable.constant": [
+						"declaration.variable has no slot type"
+					],
+					"statement.loop.for_each.enumerate.target, declaration.variable.reassignable": [
+						"declaration.variable has no slot type"
+					]
+				}
 			},
 			"onlyBuild": {}
 		},
@@ -606,51 +790,106 @@
 	},
 	"java": {
 		"onlyType": {
-			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": [
-				"comment.block.$value",
-				"comment.block.doc.$value",
-				"literal.number.$value",
-				"literal.number.integer.$value",
-				"literal.number.integer.binary.$value",
-				"literal.number.integer.hex.$value",
-				"literal.number.integer.octal.$value"
-			]
+			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
+				"comment.block.$value, only a string": [
+					"block_comment.content: text does not match pattern: a"
+				],
+				"comment.block.doc.$value, only a string": [
+					"portable build: the block_comment built for comment.block.doc does not read as comment.block.doc"
+				],
+				"literal.number.$value, only a number": [
+					"portable build: no java form of literal.number builds this structure (value 1.5)"
+				],
+				"literal.number.integer.$value, only a number": [
+					"decimal_integer_literal_arm2: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.binary.$value, only a number": [
+					"binary_integer_literal.content: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.hex.$value, only a number": [
+					"hex_integer_literal: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.octal.$value, only a number": [
+					"octal_integer_literal.content: text does not match pattern: 1.5"
+				]
+			}
 		},
 		"onlyBuild": {
-			"a list left out builds as an empty one, and the type asks for it": [
-				"type.expression.instantiation.typeArguments"
-			],
-			"a number builds from its text, and a bigint from a whole number": [
-				"literal.number.integer.$value",
-				"literal.number.integer.binary.$value"
-			],
-			"a path of one fixed text builds without its $value, and the type asks for it": [
-				"identifier.receiver",
-				"identifier.super",
-				"literal.boolean.false",
-				"literal.boolean.true",
-				"pattern.wildcard",
-				"type.primitive.boolean",
-				"type.primitive.character",
-				"type.primitive.floating.float32",
-				"type.primitive.floating.float64",
-				"type.primitive.integral.int16",
-				"type.primitive.integral.int32",
-				"type.primitive.integral.int64",
-				"type.primitive.integral.int8",
-				"type.primitive.void"
-			],
-			"java's final pattern variable is a constant, which the vocabulary's slot doesn't name": [
-				"expression.binary.membership.instanceof",
-				"expression.binary.membership.instanceof.left"
-			]
+			"a number builds from its text, and a bigint from a whole number": {
+				"literal.number.integer.$value, its value as text": [
+					"5"
+				],
+				"literal.number.integer.binary.$value, its value as text": [
+					"0b1"
+				]
+			},
+			"a path of one fixed text builds from its $path alone, and the type asks for its text or value": {
+				"identifier.receiver, only the path": [
+					"this"
+				],
+				"identifier.super, only the path": [
+					"super"
+				],
+				"literal.boolean.false, only the path": [
+					"false"
+				],
+				"literal.boolean.true, only the path": [
+					"true"
+				],
+				"pattern.wildcard, only the path": [
+					"_"
+				],
+				"type.primitive.boolean, only the path": [
+					"boolean"
+				],
+				"type.primitive.character, only the path": [
+					"char"
+				],
+				"type.primitive.floating.float32, only the path": [
+					"float"
+				],
+				"type.primitive.floating.float64, only the path": [
+					"double"
+				],
+				"type.primitive.integral.int16, only the path": [
+					"short"
+				],
+				"type.primitive.integral.int32, only the path": [
+					"int"
+				],
+				"type.primitive.integral.int64, only the path": [
+					"long"
+				],
+				"type.primitive.integral.int8, only the path": [
+					"byte"
+				],
+				"type.primitive.void, only the path": [
+					"void"
+				]
+			},
+			"java's final pattern variable is a constant, which the vocabulary's slot doesn't name": {
+				"expression.binary.membership.instanceof, a read": [
+					"d instanceof final D bar"
+				],
+				"expression.binary.membership.instanceof.left, a boolean": [
+					"true instanceof final D bar"
+				],
+				"expression.binary.membership.instanceof.left, a number": [
+					"1 instanceof final D bar"
+				],
+				"expression.binary.membership.instanceof.left, a string": [
+					"a instanceof final D bar"
+				]
+			}
 		},
 		"everyRead": {
 			"onlyType": {},
 			"onlyBuild": {
-				"java's final pattern variable is a constant, which the vocabulary's slot doesn't name": [
-					"expression.binary.membership.instanceof.right"
-				]
+				"java's final pattern variable is a constant, which the vocabulary's slot doesn't name": {
+					"expression.binary.membership.instanceof.right, declaration.variable.constant": [
+						"c instanceof final D bar"
+					]
+				}
 			}
 		},
 		"unread": [
@@ -694,35 +933,70 @@
 	},
 	"go": {
 		"onlyType": {
-			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": [
-				"comment.block.$value",
-				"literal.character.content",
-				"literal.number.integer.$value",
-				"literal.number.integer.binary.$value",
-				"literal.number.integer.hex.$value",
-				"literal.number.integer.octal.$value"
-			]
+			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
+				"comment.block.$value, only a string": [
+					"comment_arm2.content: text does not match pattern: a"
+				],
+				"literal.character.content, the bare $value of literal.string.escape": [
+					"literal.character.content has no route that seats the text \"'\""
+				],
+				"literal.number.integer.$value, its value as a number": [
+					"numberText: 1.7014118346046923e+38 is past Number.MAX_SAFE_INTEGER and has lost precision; pass it as a bigint"
+				],
+				"literal.number.integer.$value, only a number": [
+					"int_literal_arm3: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.binary.$value, only a number": [
+					"int_literal_arm1: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.hex.$value, only a number": [
+					"int_literal_arm5: text does not match pattern: 1.5"
+				],
+				"literal.number.integer.octal.$value, only a number": [
+					"int_literal_arm4: text does not match pattern: 1.5"
+				]
+			}
 		},
 		"onlyBuild": {
-			"a number builds from its text, and a bigint from a whole number": [
-				"literal.number.integer.$value"
-			],
-			"a path of one fixed text builds without its $value, and the type asks for it": [
-				"literal.boolean.false",
-				"literal.boolean.true",
-				"pattern.wildcard",
-				"statement.empty"
-			]
+			"a number builds from its text, and a bigint from a whole number": {
+				"literal.number.integer.$value, its value as text": [
+					"170141183460469231731687303715884105727"
+				]
+			},
+			"a path of one fixed text builds from its $path alone, and the type asks for its text or value": {
+				"literal.boolean.false, only the path": [
+					"false"
+				],
+				"literal.boolean.true, only the path": [
+					"true"
+				],
+				"pattern.wildcard, only the path": [
+					"_"
+				],
+				"statement.empty, only the path": [
+					";"
+				]
+			}
 		},
 		"everyRead": {
 			"onlyType": {
-				"the type names a path whose kind the slot's build has no route for": [
-					"declaration.parameter.type",
-					"declaration.parameter.variadic.type",
-					"type.expression.collection.list.element",
-					"type.expression.instantiation.typeArguments",
-					"type.expression.parenthesized.type"
-				]
+				"the type names a path whose kind the slot's build has no route for": {
+					"declaration.parameter.type, type.expression.collection.list.sized": [
+						"declaration.parameter.type takes no type.expression.collection.list.sized"
+					],
+					"declaration.parameter.variadic.type, type.expression.collection.list.sized": [
+						"declaration.parameter.variadic.type takes no type.expression.collection.list.sized"
+					],
+					"type.expression.collection.list.element, type.expression.collection.list.sized": [
+						"type.expression.collection.list.element takes no type.expression.collection.list.sized"
+					],
+					"type.expression.instantiation.typeArguments, type.expression.collection.list.sized": [
+						"type.expression.instantiation.typeArguments takes no type.expression.collection.list.sized"
+					],
+					"type.expression.parenthesized.type, type.expression.collection.list.sized": [
+						"type.expression.parenthesized.type takes no type.expression.collection.list.sized"
+					]
+				}
 			},
 			"onlyBuild": {}
 		},

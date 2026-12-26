@@ -90,3 +90,8 @@ export const elseBlock: Own<'statement.if'> = { condition: 'a', statements: [], 
 export const twoAlternatives: Own<'statement.if'> = { condition: 'a', statements: [], alternative: [{ $path: 'statement.block', statements: [] }, { $path: 'statement.block', statements: [] }] };
 // @ts-expect-error a receiver is a structure, never a text
 export const textReceiver: Own<'declaration.member.method'> = { name: 'f', receiver: 'self', parameters: [], statements: [] };
+
+declare const typeArguments: readonly { readonly argument: string }[];
+export const genericCall: V.PathInput<RustMap, 'expression.call'> = { callee: 'f', arguments: [], typeArguments };
+export const genericMember: V.PathInput<RustMap, 'expression.call.member'>['typeArguments'] = typeArguments;
+export const genericQualified: V.PathInput<RustMap, 'expression.call.qualified'>['typeArguments'] = typeArguments;

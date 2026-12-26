@@ -27,6 +27,7 @@ export interface InputRow {
 	readonly how: string;
 	readonly input: string;
 	readonly refusal: string;
+	readonly outcome: string;
 }
 
 export interface InputCensus extends Readonly<Record<Side, readonly InputRow[]>> {
@@ -37,7 +38,7 @@ export interface InputCensus extends Readonly<Record<Side, readonly InputRow[]>>
 	readonly refused: number;
 }
 
-type Listed = Readonly<Record<Side, Readonly<Record<string, readonly string[]>>>>;
+type Listed = Readonly<Record<Side, Readonly<Record<string, Readonly<Record<string, readonly string[]>>>>>>;
 
 export interface InputExceptions extends Listed {
 	readonly everyRead: Listed;
@@ -130,10 +131,11 @@ interface InputCase {
 	readonly path: string;
 	readonly at: string;
 	readonly how: string;
-	readonly input: Structure;
+	readonly input: unknown;
 }
 
 function* ownCases(path: string, reads: readonly Structure[], built: readonly Structure[]): Iterable<InputCase> {
+	for (const bare of SCALARS) yield { path, at: path, how: `a bare ${typeof bare}`, input: bare };
 	yield { path, at: path, how: 'only the path', input: { $path: path } };
 	for (const $value of [...SCALARS, 1.5]) yield { path, at: `${path}.$value`, how: `only a ${typeof $value}`, input: { $path: path, $value } };
 	for (const read of reads.slice(0, READS_PER_PATH)) {
@@ -171,12 +173,13 @@ function typeRefusals(grammar: string, cases: readonly InputCase[]): ReadonlyMap
 	return refusals;
 }
 
-const buildRefusal = (build: BuildFunction, input: Structure): string | undefined => {
+type Built = { readonly node: unknown } | { readonly refusal: string };
+
+const builtFrom = (build: BuildFunction, input: unknown): Built => {
 	try {
-		build(input);
-		return undefined;
+		return { node: build(input) };
 	} catch (error) {
-		return (error as Error).message.split('\n')[0]!;
+		return { refusal: (error as Error).message.split('\n')[0]! };
 	}
 };
 
@@ -191,7 +194,7 @@ export async function inputCensus(grammar: string, everyRead = false): Promise<I
 		})
 	);
 	const functions = functionsByPath(portable.build);
-	const buildable = new Map([...functions].map(([path, build]) => [path, (reads.get(path) ?? []).filter((read) => buildRefusal(build, read) === undefined)] as const));
+	const buildable = new Map([...functions].map(([path, build]) => [path, (reads.get(path) ?? []).filter((read) => 'node' in builtFrom(build, read))] as const));
 	const smallest = [...reads].map(([path, own]) => (buildable.get(path) ?? own)[0]);
 	const pool = everyRead ? [...SCALARS, ...smallest.filter((read) => read !== undefined && sourceOf(read).length < LONGEST_SWAPPED)] : [];
 	const cases = new Map<string, InputCase>();
@@ -205,9 +208,12 @@ export async function inputCensus(grammar: string, everyRead = false): Promise<I
 	const rows: Record<Side, InputRow[]> = { onlyType: [], onlyBuild: [] };
 	const counts = { taken: 0, refused: 0 };
 	for (const [i, { path, at, how, input }] of made.entries()) {
-		const [type, build] = [byType.get(i), buildRefusal(functions.get(path)!, input)];
-		if ((type === undefined) === (build === undefined)) counts[type === undefined ? 'taken' : 'refused']++;
-		else rows[type === undefined ? 'onlyType' : 'onlyBuild'].push({ at, how, input: sourceOf(input), refusal: (type ?? build)! });
+		const [type, built] = [byType.get(i), builtFrom(functions.get(path)!, input)];
+		if ('node' in built) {
+			if (type === undefined) counts.taken++;
+			else rows.onlyBuild.push({ at, how, input: sourceOf(input), refusal: type, outcome: String(portable.render(built.node as never)) });
+		} else if (type === undefined) rows.onlyType.push({ at, how, input: sourceOf(input), refusal: built.refusal, outcome: built.refusal });
+		else counts.refused++;
 	}
 	return { grammar, paths: functions.size, unread: [...functions.keys()].filter((path) => !reads.has(path)).sort(), ...counts, ...rows };
 }
@@ -218,12 +224,13 @@ const TAKEN_BY: Readonly<Record<Side, string>> = { onlyType: 'only the type take
 
 export function censusChanges(census: InputCensus, exceptions: InputExceptions, everyRead = false): readonly string[] {
 	const changes = SIDES.flatMap((side) => {
-		const found = new Map<string, InputRow>();
-		for (const row of census[side]) if (!found.has(row.at)) found.set(row.at, row);
-		const listed = new Set([exceptions[side], ...(everyRead ? [exceptions.everyRead[side]] : [])].flatMap((reasons) => Object.values(reasons).flat()));
+		const found = new Map(census[side].map((row) => [`${row.at}, ${row.how}: ${row.outcome}`, row]));
+		const listed = new Set(
+			[exceptions[side], ...(everyRead ? [exceptions.everyRead[side]] : [])].flatMap((reasons) => Object.values(reasons).flatMap((places) => Object.entries(places).flatMap(([place, outcomes]) => outcomes.map((outcome) => `${place}: ${outcome}`))))
+		);
 		return [
-			...[...found].flatMap(([at, { how, input, refusal }]) => (listed.has(at) ? [] : [`${TAKEN_BY[side]} ${at} (${how}): ${input}\n    ${refusal}`])),
-			...[...listed].flatMap((at) => (found.has(at) ? [] : [`${TAKEN_BY[side]} ${at} no longer: take it off the list`]))
+			...[...found].flatMap(([key, { input, refusal }]) => (listed.has(key) ? [] : [`${TAKEN_BY[side]} ${key}\n    ${input}\n    ${refusal}`])),
+			...[...listed].flatMap((key) => (found.has(key) ? [] : [`${TAKEN_BY[side]} no longer ${key}: take it off the list`]))
 		];
 	});
 	const [unread, listed] = [new Set(census.unread), new Set(exceptions.unread)];
@@ -251,7 +258,7 @@ export async function run({ grammars, everyRead = false, rows = false }: Portabl
 		process.stdout.write(
 			`${grammar}: ${paths} build functions, ${unread.length} with no corpus read; ${taken + refused + onlyType + onlyBuild} inputs: ${taken} both take, ${refused} both refuse, ${onlyType} only the type takes, ${onlyBuild} only the build takes; ${changes.length} not as listed\n${changes.map((change) => `  ${change}\n`).join('')}`
 		);
-		if (rows) for (const side of SIDES) for (const { at, how, input, refusal } of census[side]) process.stdout.write(`${JSON.stringify({ grammar, side, at, how, input, refusal })}\n`);
+		if (rows) for (const side of SIDES) for (const row of census[side]) process.stdout.write(`${JSON.stringify({ grammar, side, ...row })}\n`);
 		if (changes.length > 0) code = 1;
 	}
 	return code;

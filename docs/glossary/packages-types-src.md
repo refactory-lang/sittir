@@ -2088,7 +2088,15 @@ The path a bare text stands for at member `M` of the read `R`, from the map's `b
 
 ### `packages/types/src/vocabulary/input.ts::HoldsOneAtMost`
 
-Whether a list type is an `AtMostOneArray` and no tuple of a known length. The mapped types over a list's keys (`MemberInput`, `ArmItems`) rebuild such a list by name: mapped over, its `length` would become a member like any other, and the list a plain one.
+Whether a list type is an `AtMostOneArray` and no tuple of a known length. `MemberInput` makes the input of such a list by name (`AtMostOneInput`): mapped over its keys, its `length` would become a member like any other, and the list a plain one.
+
+### `packages/types/src/vocabulary/input.ts::AtMostOneInput`
+
+What a build takes for a list a read gives as `AtMostOneArray`: any array whose length the compiler doesn't know, and one known to hold no more than one item. `'1'?: never` refuses a written-out second item, and `'0'` makes the compiler read a literal as a tuple, so that it sees one. A second item in an array of unknown length is refused by the build, by name.
+
+### `packages/types/src/vocabulary/input.ts::TakesOneAtMost`
+
+Whether a list of an input type is an `AtMostOneInput`: it declares the member `'1'` as a tuple of two does, but no item there.
 
 ### `packages/types/src/vocabulary/input.ts::PathInput`
 
@@ -2124,7 +2132,7 @@ One slot of `ArmInput`: the vocabulary's slot type `V` with its values replaced 
 
 ### `packages/types/src/vocabulary/input.ts::ArmItems`
 
-A list type `A` with each item replaced by `E`, its shape kept: a mapped type over the list's own keys, so `readonly [X, ...X[]]` becomes `readonly [E, ...E[]]` and `readonly X[]` becomes `readonly E[]`, distributing over a union of lists. `ArmSlot` narrows a list slot through it, which keeps the length a vocabulary list requires (`NonEmptyArray`, `TwoOrMoreArray`). A list of one item at most is rebuilt as `AtMostOneArray` (`HoldsOneAtMost`). The vocabulary's lists hold one item type throughout, so replacing every position with `E` loses no positional distinction.
+A list type `A` with each item replaced by `E`, its shape kept: a mapped type over the list's own keys, so `readonly [X, ...X[]]` becomes `readonly [E, ...E[]]` and `readonly X[]` becomes `readonly E[]`, distributing over a union of lists. `ArmSlot` narrows a list slot through it, which keeps the length a vocabulary list requires (`NonEmptyArray`, `TwoOrMoreArray`). A list of one item at most is rebuilt as `AtMostOneInput` (`TakesOneAtMost`). The vocabulary's lists hold one item type throughout, so replacing every position with `E` loses no positional distinction.
 
 ### `packages/types/src/vocabulary/input.ts::InputLists`
 
@@ -2167,6 +2175,14 @@ A path's read as a structure, without the bare text (`Valued`) that `Read` adds 
 ### `packages/types/src/vocabulary/map.ts::GrammarMap::bareTexts`
 
 For each path and slot that has no text of its own and yet takes a bare text, the path that text stands for (`ExactSet::textPath`): python's `literal.string` takes `elements: ['a']` as `literal.string.text`. A slot of a string with interpolations has no entry, since a bare text there could be its text or an expression.
+
+### `packages/types/src/vocabulary/map.ts::GrammarMap::onlyTexts`
+
+The paths that read as a text alone, although the vocabulary gives them a structure, with their texts: typescript's `expression.meta` reads as `'import.meta'` or `'new.target'`. No structure of such a path builds, so its `$forms` is `never`.
+
+### `packages/types/src/vocabulary/map.ts::OnlyText`
+
+The texts of a path that reads as a text alone (`GrammarMap::onlyTexts`), else `never`. `Read` and `BuildInput` take them in. It looks the path up by its key and tests no form, so that a type generic over the path can still index the read.
 
 ### `packages/types/src/vocabulary/map.ts::FormMisfit`
 
@@ -2486,7 +2502,7 @@ The list a rule that needs two items holds: two or more, never one (`readonly [T
 
 ### `packages/types/src/index.ts::AtMostOneArray`
 
-The list of a slot whose build route seats one item: that item, or none (`readonly T[] & { readonly length: 0 | 1 }`). It is no union of `[]` and `[T]`, because reads and inputs share it: `includes` on that union takes nothing but `never`, and this is one array type whose methods take a `T`. An array of unknown length doesn't fit it, so a caller slices or checks the length first.
+The list of a slot whose build route seats one item: that item, or none (`readonly T[] & { readonly length: 0 | 1 }`). It is no union of `[]` and `[T]`, because reads give it: `includes` on that union takes nothing but `never`, and this is one array type whose methods take a `T`. An input takes more (`AtMostOneInput`): an array of unknown length too.
 
 ### `packages/types/src/index.ts::TwoOrMoreArgs`
 

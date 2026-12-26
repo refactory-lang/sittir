@@ -3364,6 +3364,8 @@ const declaration_type_parameter$148 = (
 	input: PathInput<GoMap, 'declaration.type_parameter'>
 ): ReturnType<typeof b.typeParameterDeclaration> => {
 	refuseUnheld('declaration.type_parameter', input, ['bounds', 'names']);
+	if (input.bounds === undefined) return missing('declaration.type_parameter.bounds');
+	if (input.names === undefined) return missing('declaration.type_parameter.names');
 	const bounds$only = declaration_type_parameter$148_bounds$only(input.bounds);
 	if (bounds$only !== undefined)
 		return b.typeParameterDeclaration({
@@ -3374,6 +3376,8 @@ const declaration_type_parameter$148 = (
 			),
 			bounds: bounds$only
 		});
+	if ((input.bounds ?? []).length > 1)
+		throw new Error('declaration.type_parameter.bounds holds one value, not ' + (input.bounds ?? []).length);
 	throw noFormBuildsError('go', 'declaration.type_parameter', input, []);
 };
 const identifier$1 = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
@@ -3506,6 +3510,7 @@ const literal_string_escape$76 = (
 ): ReturnType<typeof b.escapeSequenceArm2> => {
 	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
+	if (typeof text !== 'string') return unbuilt('literal.string.escape.$value', text);
 	return b.escapeSequenceArm2(text);
 };
 const literal_string_escape$77 = (
@@ -3574,6 +3579,7 @@ const type_expression_instantiation$158 = (
 	input: PathInput<GoMap, 'type.expression.instantiation', 'instantiation'>
 ): ReturnType<typeof b.genericType> => {
 	refuseUnheld('type.expression.instantiation', input, ['type', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('type.expression.instantiation.typeArguments');
 	return b.genericType({
 		type:
 			input.type === undefined
@@ -3639,7 +3645,7 @@ const declaration_type_parameter = (
 	return declaration_type_parameter$148(input);
 };
 const identifier = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	refuseOtherPath('identifier', input);
+	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
 };
 const literal_boolean_false = (input: PathInput<GoMap, 'literal.boolean.false'>) => {
@@ -3698,20 +3704,20 @@ const literal_null = (input: PathInput<GoMap, 'literal.null'>) => {
 	return literal_null$69(input);
 };
 const literal_number_integer = (input: PathInput<GoMap, 'literal.number.integer'>) => {
-	refuseOtherPath('literal.number.integer', input);
+	refuseOtherPath('literal.number.integer', input, true);
 	if (literalValueIs(input.$value, 0)) return literal_number_integer$81(input);
 	return literal_number_integer$82(input);
 };
 const literal_number_integer_binary = (
 	input: PathInput<GoMap, 'literal.number.integer.binary'>
 ): ReturnType<typeof b.intLiteral.arm1> => {
-	refuseOtherPath('literal.number.integer.binary', input);
+	refuseOtherPath('literal.number.integer.binary', input, true);
 	return literal_number_integer_binary$80(input);
 };
 const literal_number_integer_hex = (
 	input: PathInput<GoMap, 'literal.number.integer.hex'>
 ): ReturnType<typeof b.intLiteral.arm5> => {
-	refuseOtherPath('literal.number.integer.hex', input);
+	refuseOtherPath('literal.number.integer.hex', input, true);
 	return literal_number_integer_hex$84(input);
 };
 const literal_number_integer_imaginary = (
@@ -3748,7 +3754,7 @@ const literal_number_integer_imaginary = (
 const literal_number_integer_octal = (
 	input: PathInput<GoMap, 'literal.number.integer.octal'>
 ): ReturnType<typeof b.intLiteral.arm4> => {
-	refuseOtherPath('literal.number.integer.octal', input);
+	refuseOtherPath('literal.number.integer.octal', input, true);
 	return literal_number_integer_octal$83(input);
 };
 const literal_string = (input: PathInput<GoMap, 'literal.string'>): ReturnType<typeof b.interpretedStringLiteral> => {
@@ -3785,7 +3791,7 @@ const literal_string_raw = (input: PathInput<GoMap, 'literal.string.raw'>): Retu
 	return literal_string_raw$227(input);
 };
 const pattern_wildcard = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
-	refuseOtherPath('pattern.wildcard', input);
+	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$6(input);
 };
 const statement_break = (input: PathInput<GoMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
@@ -3797,7 +3803,7 @@ const statement_continue = (input: PathInput<GoMap, 'statement.continue'>): Retu
 	return statement_continue$190(input);
 };
 const statement_empty = (input: PathInput<GoMap, 'statement.empty'>) => {
-	refuseOtherPath('statement.empty', input);
+	refuseOtherPath('statement.empty', input, [';']);
 	return statement_empty$177(input);
 };
 const type_expression_collection_list = (

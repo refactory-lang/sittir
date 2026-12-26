@@ -1,6 +1,7 @@
 import { createEngine } from '@sittir/common';
 import { portableOn } from '@sittir/common/testing';
 import python from '@sittir/python';
+import type { Language, PortableLanguageAPI } from '@sittir/types';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../../src/languages.ts';
 
@@ -109,4 +110,40 @@ it.each(['python', 'rust', 'typescript', 'java', 'go'])("%s's true and false rea
 		const structure = { $path: `literal.boolean.${$value}`, $value };
 		expect(read(build(structure as never) as never)).toEqual(structure);
 	}
+});
+
+describe("a path's own build function given a bare value", () => {
+	const functionOf = (build: object, path: string) => path.split('.').reduce<unknown>((at, name) => (at as Record<string, unknown>)[name], build) as (input: unknown) => unknown;
+	it.each([
+		['python', 'literal.string', 'hello', 'literal.string takes no text "hello"'],
+		['typescript', 'statement.return', 1, 'statement.return takes no number'],
+		['typescript', 'statement.break', 'outer', 'statement.break takes no text "outer"'],
+		['rust', 'literal.boolean.true', false, 'literal.boolean.true takes no boolean'],
+		['java', 'type.primitive.boolean', 'int', 'type.primitive.boolean takes no text "int"'],
+		['go', 'literal.null', undefined, 'literal.null takes no undefined'],
+		['typescript', 'expression.meta', 'a', 'expression.meta takes no text "a"']
+	])("%s's %s refuses %o", async (grammar, path, bare, message) => {
+		using engine = await createEngine((await languageByName(grammar)) as Language<PortableLanguageAPI>, { api: 'portable' });
+		expect(() => functionOf(engine.build, path)(bare)).toThrow(message);
+	});
+
+	it.each([
+		['python', 'identifier', 'x', 'x'],
+		['python', 'statement.break', 'break', 'break'],
+		['typescript', 'expression.meta', 'import.meta', 'import.meta'],
+		['java', 'type.primitive.boolean', 'boolean', 'boolean']
+	])("%s's %s takes %o, the text it reads as", async (grammar, path, bare, text) => {
+		using engine = await createEngine((await languageByName(grammar)) as Language<PortableLanguageAPI>, { api: 'portable' });
+		expect(String(engine.render(functionOf(engine.build, path)(bare) as never))).toBe(text);
+	});
+});
+
+it.each([
+	['typescript', 'literal.string.escape.$value takes no'],
+	['python', 'text must be a string'],
+	['go', 'text must be a string']
+])("%s's escape in a string takes its text, never a number", async (grammar, message) => {
+	using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+	const { build } = await portableOn(engine);
+	for (const $value of [1, 1n]) expect(() => build({ $path: 'literal.string.escape', $value } as never)).toThrow(message);
 });

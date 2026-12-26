@@ -48,7 +48,7 @@ const missing = (owner: string): never => {
 };
 const onlyOf = <T>(owner: string, items: ReadonlyArray<T>): T => {
 	const item = items[0];
-	if (item === undefined || items.length > 1) throw new Error(owner + ' holds one value, not a list');
+	if (item === undefined || items.length > 1) throw new Error(owner + ' holds one value, not ' + items.length);
 	return item;
 };
 const dividedAt = <T>(owner: string, items: ReadonlyArray<T>, count: number | undefined) => {
@@ -164260,6 +164260,7 @@ const type_qualified$236_type = (value: type_qualified$Slots['type']) => {
 };
 const argument$431 = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$Slots>) => {
 	refuseUnheld('argument', input, ['attributes', 'value']);
+	if (input.attributes === undefined) return missing('argument.attributes');
 	return {
 		attributeItems: (input.attributes ?? []).map(argument$431_attributes),
 		expression: argument$431_value(input.value)
@@ -164289,6 +164290,7 @@ const clause_bounds_higher_ranked$216 = (
 	input: ArmInput<PathInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
 ): ReturnType<typeof b.higherRankedTraitBound> => {
 	refuseUnheld('clause.bounds.higher_ranked', input, ['type', 'typeParameters']);
+	if (input.typeParameters === undefined) return missing('clause.bounds.higher_ranked.typeParameters');
 	return b.higherRankedTraitBound({
 		typeParameters: b.typeParameters(
 			b.typeParametersElements(
@@ -164572,6 +164574,7 @@ const declaration_extension$212 = (
 		['bounds', 'implements', 'members', 'type', 'typeParameters'],
 		['negative', 'unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.extension.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -164703,6 +164706,7 @@ const declaration_function$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -164854,6 +164858,7 @@ const declaration_function_private$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.private.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -165009,6 +165014,7 @@ const declaration_function_public$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.public.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -165164,6 +165170,7 @@ const declaration_function_public_internal$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.public.internal.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -165331,6 +165338,7 @@ const declaration_function_public_parent$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.public.parent.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -165491,6 +165499,7 @@ const declaration_function_public_restricted$208 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.public.restricted.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -165652,6 +165661,7 @@ const declaration_function_signature$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -165761,6 +165771,7 @@ const declaration_function_signature_private$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -165876,6 +165887,7 @@ const declaration_function_signature_public$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -165991,6 +166003,7 @@ const declaration_function_signature_public_internal$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -166112,6 +166125,7 @@ const declaration_function_signature_public_parent$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.public.parent.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -166229,6 +166243,7 @@ const declaration_function_signature_public_restricted$209 = (
 		['bounds', 'extern', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.function.signature.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167139,6 +167154,7 @@ const declaration_member_method$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167234,6 +167250,7 @@ const declaration_member_method_private$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.private.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167389,6 +167406,7 @@ const declaration_member_method_public$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.public.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167544,6 +167562,7 @@ const declaration_member_method_public_internal$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.public.internal.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167713,6 +167732,7 @@ const declaration_member_method_public_parent$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.public.parent.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -167881,6 +167901,7 @@ const declaration_member_method_public_restricted$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.public.restricted.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168044,6 +168065,7 @@ const declaration_member_method_signature$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168157,6 +168179,7 @@ const declaration_member_method_signature_private$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168274,6 +168297,7 @@ const declaration_member_method_signature_public$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168391,6 +168415,7 @@ const declaration_member_method_signature_public_internal$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168524,6 +168549,7 @@ const declaration_member_method_signature_public_parent$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.parent.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168657,6 +168683,8 @@ const declaration_member_method_signature_public_restricted$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168794,6 +168822,7 @@ const declaration_member_method_signature_static$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -168909,6 +168938,7 @@ const declaration_member_method_signature_static_private$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -169042,6 +169072,7 @@ const declaration_member_method_signature_static_public$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -169179,6 +169210,8 @@ const declaration_member_method_signature_static_public_internal$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.static.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -169318,6 +169351,8 @@ const declaration_member_method_signature_static_public_parent$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.static.public.parent.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -169459,6 +169494,8 @@ const declaration_member_method_signature_static_public_restricted$494 = (
 		['bounds', 'extern', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.static.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -169616,6 +169653,7 @@ const declaration_member_method_static$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -169769,6 +169807,7 @@ const declaration_member_method_static_private$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.private.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -169938,6 +169977,7 @@ const declaration_member_method_static_public$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.public.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -170109,6 +170149,7 @@ const declaration_member_method_static_public_internal$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.public.internal.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -170298,6 +170339,7 @@ const declaration_member_method_static_public_parent$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.public.parent.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -170476,6 +170518,7 @@ const declaration_member_method_static_public_restricted$492 = (
 		],
 		['async', 'const', 'default', 'unsafe']
 	);
+	if (input.parameters === undefined) return missing('declaration.member.method.static.public.restricted.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -170655,6 +170698,7 @@ const declaration_module$391 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module', input, ['name', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -170671,6 +170715,7 @@ const declaration_module_foreign$194 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.foreign', 'foreign'>, declaration_module_foreign$Slots>
 ): ReturnType<typeof b.foreignModItem> => {
 	refuseUnheld('declaration.module.foreign', input, ['extern', 'statements'], ['unsafe']);
+	if (input.statements === undefined) return missing('declaration.module.foreign.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.foreignModItem({
@@ -170700,6 +170745,7 @@ const declaration_module_private$391 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.private', input, ['name', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.private.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -170732,6 +170778,7 @@ const declaration_module_public$391 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.public', input, ['name', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.public.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -170770,6 +170817,7 @@ const declaration_module_public_internal$391 = (
 	>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.public.internal', input, ['name', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.public.internal.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -170808,6 +170856,7 @@ const declaration_module_public_parent$391 = (
 	>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.public.parent', input, ['name', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.public.parent.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -170848,6 +170897,7 @@ const declaration_module_public_restricted$391 = (
 	>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.public.restricted', input, ['name', 'path', 'statements']);
+	if (input.statements === undefined) return missing('declaration.module.public.restricted.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
@@ -170880,6 +170930,7 @@ const declaration_parameter$430 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$486_232_430$Slots>
 ) => {
 	refuseUnheld('declaration.parameter', input, ['attributes', 'type']);
+	if (input.attributes === undefined) return missing('declaration.parameter.attributes');
 	const attributes$only = declaration_parameter$430_attributes$only(input.attributes);
 	if (attributes$only !== undefined)
 		return {
@@ -170887,6 +170938,8 @@ const declaration_parameter$430 = (
 			content:
 				input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$430_type(input.type)
 		};
+	if ((input.attributes ?? []).length > 1)
+		throw new Error('declaration.parameter.attributes holds one value, not ' + (input.attributes ?? []).length);
 	throw noFormBuildsError('rust', 'declaration.parameter', input, []);
 };
 const declaration_parameter$486 = (
@@ -170933,6 +170986,7 @@ const declaration_type_enum$198 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld('declaration.type.enum', input, ['bounds', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.enum.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -170974,6 +171028,7 @@ const declaration_type_enum_private$198 = (
 	>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld('declaration.type.enum.private', input, ['bounds', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.enum.private.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -171017,6 +171072,7 @@ const declaration_type_enum_public$198 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld('declaration.type.enum.public', input, ['bounds', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.enum.public.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -171063,6 +171119,7 @@ const declaration_type_enum_public_internal$198 = (
 	>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld('declaration.type.enum.public.internal', input, ['bounds', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.enum.public.internal.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -171109,6 +171166,7 @@ const declaration_type_enum_public_parent$198 = (
 	>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld('declaration.type.enum.public.parent', input, ['bounds', 'members', 'name', 'typeParameters']);
+	if (input.members === undefined) return missing('declaration.type.enum.public.parent.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -171161,6 +171219,7 @@ const declaration_type_enum_public_restricted$198 = (
 		'path',
 		'typeParameters'
 	]);
+	if (input.members === undefined) return missing('declaration.type.enum.public.restricted.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
@@ -171214,6 +171273,7 @@ const declaration_type_interface_trait$213 = (
 		['bounds', 'extends', 'members', 'name', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -171271,6 +171331,7 @@ const declaration_type_interface_trait_private$213 = (
 		['bounds', 'extends', 'members', 'name', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.private.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -171329,6 +171390,7 @@ const declaration_type_interface_trait_public$213 = (
 		['bounds', 'extends', 'members', 'name', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.public.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -171387,6 +171449,7 @@ const declaration_type_interface_trait_public_internal$213 = (
 		['bounds', 'extends', 'members', 'name', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.public.internal.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -171445,6 +171508,7 @@ const declaration_type_interface_trait_public_parent$213 = (
 		['bounds', 'extends', 'members', 'name', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.public.parent.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -171503,6 +171567,7 @@ const declaration_type_interface_trait_public_restricted$213 = (
 		['bounds', 'extends', 'members', 'name', 'path', 'typeParameters'],
 		['unsafe']
 	);
+	if (input.members === undefined) return missing('declaration.type.interface.trait.public.restricted.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -171614,6 +171679,7 @@ const declaration_type_struct$425 = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseUnheld('declaration.type.struct', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171659,6 +171725,7 @@ const declaration_type_struct$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171729,6 +171796,7 @@ const declaration_type_struct_private$425 = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseUnheld('declaration.type.struct.private', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.private.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171775,6 +171843,7 @@ const declaration_type_struct_public$425 = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseUnheld('declaration.type.struct.public', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.public.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171821,6 +171890,7 @@ const declaration_type_struct_public_internal$425 = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseUnheld('declaration.type.struct.public.internal', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.public.internal.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171867,6 +171937,7 @@ const declaration_type_struct_public_parent$425 = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseUnheld('declaration.type.struct.public.parent', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.public.parent.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171919,6 +171990,7 @@ const declaration_type_struct_public_restricted$425 = (
 		'path',
 		'typeParameters'
 	]);
+	if (input.fields === undefined) return missing('declaration.type.struct.public.restricted.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -171967,6 +172039,7 @@ const declaration_type_struct_tuple$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct.tuple', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -172012,6 +172085,7 @@ const declaration_type_struct_tuple_private$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct.tuple.private', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.private.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -172058,6 +172132,7 @@ const declaration_type_struct_tuple_public$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct.tuple.public', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.public.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -172104,6 +172179,7 @@ const declaration_type_struct_tuple_public_internal$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct.tuple.public.internal', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.public.internal.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -172150,6 +172226,7 @@ const declaration_type_struct_tuple_public_parent$426 = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseUnheld('declaration.type.struct.tuple.public.parent', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.public.parent.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -172202,6 +172279,7 @@ const declaration_type_struct_tuple_public_restricted$426 = (
 		'path',
 		'typeParameters'
 	]);
+	if (input.fields === undefined) return missing('declaration.type.struct.tuple.public.restricted.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -172865,6 +172943,7 @@ const declaration_type_union$197 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
 ): ReturnType<typeof b.unionItem> => {
 	refuseUnheld('declaration.type.union', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.union.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -172906,6 +172985,7 @@ const declaration_type_union_private$197 = (
 	>
 ): ReturnType<typeof b.unionItem> => {
 	refuseUnheld('declaration.type.union.private', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.union.private.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -172952,6 +173032,7 @@ const declaration_type_union_public$197 = (
 	>
 ): ReturnType<typeof b.unionItem> => {
 	refuseUnheld('declaration.type.union.public', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.union.public.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -172998,6 +173079,7 @@ const declaration_type_union_public_internal$197 = (
 	>
 ): ReturnType<typeof b.unionItem> => {
 	refuseUnheld('declaration.type.union.public.internal', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.union.public.internal.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -173044,6 +173126,7 @@ const declaration_type_union_public_parent$197 = (
 	>
 ): ReturnType<typeof b.unionItem> => {
 	refuseUnheld('declaration.type.union.public.parent', input, ['bounds', 'fields', 'name', 'typeParameters']);
+	if (input.fields === undefined) return missing('declaration.type.union.public.parent.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -173096,6 +173179,7 @@ const declaration_type_union_public_restricted$197 = (
 		'path',
 		'typeParameters'
 	]);
+	if (input.fields === undefined) return missing('declaration.type.union.public.restricted.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -173292,6 +173376,7 @@ const element_attributed$369 = (
 	input: ArmInput<PathInput<RustMap, 'element.attributed', 'attributed'>, element_attributed$Slots>
 ): ReturnType<typeof b.attributedElement> => {
 	refuseUnheld('element.attributed', input, ['attributes', 'value']);
+	if (input.attributes === undefined) return missing('element.attributed.attributes');
 	return b.attributedElement({
 		attributes: atLeast(
 			'element.attributed.attributes',
@@ -173305,6 +173390,7 @@ const element_predicate$389 = (
 	input: ArmInput<PathInput<RustMap, 'element.predicate', 'predicate'>, element_predicate$Slots>
 ): ReturnType<typeof b.wherePredicateTypeBound> => {
 	refuseUnheld('element.predicate', input, ['bounded', 'bounds', 'typeParameters']);
+	if (input.bounds === undefined) return missing('element.predicate.bounds');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	return b.wherePredicateTypeBound({
@@ -173329,6 +173415,7 @@ const element_predicate_lifetime$388 = (
 	>
 ): ReturnType<typeof b.wherePredicateLifetime> => {
 	refuseUnheld('element.predicate.lifetime', input, ['bounded', 'bounds']);
+	if (input.bounds === undefined) return missing('element.predicate.lifetime.bounds');
 	return b.wherePredicateLifetime({
 		bounded: element_predicate_lifetime$388_bounded(input.bounded),
 		bounds: b.traitBounds(
@@ -173877,6 +173964,7 @@ const expression_call$273 = (
 	input: ArmInput<PathInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.callExpression> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee', 'typeArguments']);
+	if (input.arguments === undefined) return missing('expression.call.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	if ((input.typeArguments ?? []).length === 0)
@@ -173901,7 +173989,8 @@ const expression_call$273 = (
 			(input.typeArguments !== undefined &&
 				!(Array.isArray(input.typeArguments) && input.typeArguments.length === 0))) &&
 		((input.typeArguments ?? []).length === 0 || input.callee !== undefined)
-	)
+	) {
+		if (input.typeArguments === undefined) return missing('expression.call.typeArguments');
 		return b.callExpression({
 			arguments: listed(input.arguments)
 				? b.arguments(
@@ -173929,6 +174018,7 @@ const expression_call$273 = (
 				)
 			})
 		});
+	}
 	throw noFormBuildsError('rust', 'expression.call', input, []);
 };
 const expression_call_macro$256 = (
@@ -173944,6 +174034,7 @@ const expression_call_member$273 = (
 	input: ArmInput<PathInput<RustMap, 'expression.call.member', 'call.member' | 'member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.callExpression> => {
 	refuseUnheld('expression.call.member', input, ['arguments', 'callee', 'typeArguments']);
+	if (input.arguments === undefined) return missing('expression.call.member.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	if ((input.typeArguments ?? []).length === 0)
@@ -173969,7 +174060,8 @@ const expression_call_member$273 = (
 			(input.typeArguments !== undefined &&
 				!(Array.isArray(input.typeArguments) && input.typeArguments.length === 0))) &&
 		((input.typeArguments ?? []).length === 0 || input.callee !== undefined)
-	)
+	) {
+		if (input.typeArguments === undefined) return missing('expression.call.member.typeArguments');
 		return b.callExpression({
 			arguments: listed(input.arguments)
 				? b.arguments(
@@ -173998,6 +174090,7 @@ const expression_call_member$273 = (
 				)
 			})
 		});
+	}
 	throw noFormBuildsError('rust', 'expression.call.member', input, []);
 };
 const expression_call_qualified$273 = (
@@ -174007,6 +174100,7 @@ const expression_call_qualified$273 = (
 	>
 ): ReturnType<typeof b.callExpression> => {
 	refuseUnheld('expression.call.qualified', input, ['arguments', 'callee', 'typeArguments']);
+	if (input.arguments === undefined) return missing('expression.call.qualified.arguments');
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
 	if ((input.typeArguments ?? []).length === 0)
@@ -174026,7 +174120,8 @@ const expression_call_qualified$273 = (
 			(input.typeArguments !== undefined &&
 				!(Array.isArray(input.typeArguments) && input.typeArguments.length === 0))) &&
 		((input.typeArguments ?? []).length === 0 || input.callee !== undefined)
-	)
+	) {
+		if (input.typeArguments === undefined) return missing('expression.call.qualified.typeArguments');
 		return b.callExpression({
 			arguments: b.arguments(
 				holdsNone('expression.call.qualified.arguments', arguments$first, input.arguments ?? [])
@@ -174049,6 +174144,7 @@ const expression_call_qualified$273 = (
 				)
 			})
 		});
+	}
 	throw noFormBuildsError('rust', 'expression.call.qualified', input, []);
 };
 const expression_cast_conversion$270 = (
@@ -174094,6 +174190,7 @@ const expression_collection_struct$279 = (
 	>
 ): ReturnType<typeof b.structExpression> => {
 	refuseUnheld('expression.collection.struct', input, ['fields', 'type']);
+	if (input.fields === undefined) return missing('expression.collection.struct.fields');
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.structExpression({
@@ -174115,6 +174212,7 @@ const expression_collection_tuple$277 = (
 	>
 ): ReturnType<typeof b.tupleExpression> => {
 	refuseUnheld('expression.collection.tuple', input, ['elements']);
+	if (input.elements === undefined) return missing('expression.collection.tuple.elements');
 	return b.tupleExpression(
 		b.tupleExpressionElements(
 			...atLeast(
@@ -174129,6 +174227,7 @@ const expression_instantiation$242 = (
 	input: ArmInput<PathInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 ): ReturnType<typeof b.genericFunction> => {
 	refuseUnheld('expression.instantiation', input, ['function', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('expression.instantiation.typeArguments');
 	return b.genericFunction({
 		function: expression_instantiation$242_function(input.function),
 		typeArguments: b.typeArguments(
@@ -174151,6 +174250,8 @@ const expression_lambda$375 = (
 		['parameters', 'returnType', 'statements', 'trailingExpression'],
 		['async', 'move', 'static']
 	);
+	if (input.parameters === undefined) return missing('expression.lambda.parameters');
+	if (input.statements === undefined) return missing('expression.lambda.statements');
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -174193,9 +174294,13 @@ const expression_lambda$376 = (
 		['body', 'parameters', 'statements', 'trailingExpression'],
 		['async', 'move', 'static']
 	);
+	if (input.parameters === undefined) return missing('expression.lambda.parameters');
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
-	if (input.statements === undefined && input.trailingExpression === undefined)
+	if (
+		(input.statements === undefined || (input.body !== undefined && (input.statements ?? []).length === 0)) &&
+		input.trailingExpression === undefined
+	)
 		return b.closureExpressionExpr({
 			parameters: listed(input.parameters)
 				? holdsNone('expression.lambda.parameters', parameters$first, listed(input.parameters) ? input.parameters : [])
@@ -174212,7 +174317,8 @@ const expression_lambda$376 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			move: (input.$modifiers ?? []).includes('move')
 		});
-	if (input.body === undefined)
+	if (input.body === undefined) {
+		if (input.statements === undefined) return missing('expression.lambda.statements');
 		return b.closureExpressionExpr({
 			parameters: listed(input.parameters)
 				? holdsNone('expression.lambda.parameters', parameters$first, listed(input.parameters) ? input.parameters : [])
@@ -174236,6 +174342,7 @@ const expression_lambda$376 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			move: (input.$modifiers ?? []).includes('move')
 		});
+	}
 	throw noFormBuildsError('rust', 'expression.lambda', input, []);
 };
 const expression_member$305 = (
@@ -175041,6 +175148,7 @@ const pattern_expression_binary_logical_or$441 = (
 	>
 ): ReturnType<typeof b.orPatternList> => {
 	refuseUnheld('pattern.expression.binary.logical.or', input, ['patterns']);
+	if (input.patterns === undefined) return missing('pattern.expression.binary.logical.or.patterns');
 	return b.orPatternList(
 		b.orPatternElements(
 			...atLeast(
@@ -175058,6 +175166,7 @@ const pattern_expression_call_construct$315 = (
 	>
 ): ReturnType<typeof b.tupleStructPattern> => {
 	refuseUnheld('pattern.expression.call.construct', input, ['arguments', 'type']);
+	if (input.arguments === undefined) return missing('pattern.expression.call.construct.arguments');
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
 	return b.tupleStructPattern({
@@ -175080,6 +175189,7 @@ const pattern_expression_call_construct$316 = (
 	>
 ): ReturnType<typeof b.structPattern> => {
 	refuseUnheld('pattern.expression.call.construct', input, ['fields', 'type']);
+	if (input.fields === undefined) return missing('pattern.expression.call.construct.fields');
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.structPattern({
@@ -175147,6 +175257,7 @@ const pattern_expression_instantiation$312 = (
 	>
 ): ReturnType<typeof b.genericPattern> => {
 	refuseUnheld('pattern.expression.instantiation', input, ['type', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('pattern.expression.instantiation.typeArguments');
 	return b.genericPattern({
 		type: pattern_expression_instantiation$312_type(input.type),
 		typeArguments: b.typeArguments(
@@ -175473,6 +175584,8 @@ const statement_if$284 = (
 			}),
 			alternative: alternative$only === undefined ? undefined : b.elseClause(alternative$only)
 		});
+	if ((input.alternative ?? []).length > 1)
+		throw new Error('statement.if.alternative holds one value, not ' + (input.alternative ?? []).length);
 	throw noFormBuildsError('rust', 'statement.if', input, []);
 };
 const statement_import$223 = (
@@ -175631,6 +175744,7 @@ const statement_match$289 = (
 	input: ArmInput<PathInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
 ): ReturnType<typeof b.matchExpression> => {
 	refuseUnheld('statement.match', input, ['arms', 'subject']);
+	if (input.arms === undefined) return missing('statement.match.arms');
 	const arms$last = (input.arms ?? []).at(-1);
 	const arms$before = (input.arms ?? []).slice(0, -1);
 	return b.matchExpression({
@@ -175653,6 +175767,7 @@ const type_abstract$252 = (
 	input: ArmInput<PathInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
 ): ReturnType<typeof b.abstractType> => {
 	refuseUnheld('type.abstract', input, ['bounds']);
+	if (input.bounds === undefined) return missing('type.abstract.bounds');
 	return b.abstractType(
 		b.abstractTypeElements(...atLeast('type.abstract.bounds', 1, (input.bounds ?? []).map(type_abstract$252_bounds)))
 	);
@@ -175661,6 +175776,7 @@ const type_dynamic$253 = (
 	input: ArmInput<PathInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
 ): ReturnType<typeof b.dynamicType> => {
 	refuseUnheld('type.dynamic', input, ['bounds']);
+	if (input.bounds === undefined) return missing('type.dynamic.bounds');
 	return b.dynamicType(
 		b.dynamicTypeElements(...atLeast('type.dynamic.bounds', 1, (input.bounds ?? []).map(type_dynamic$253_bounds)))
 	);
@@ -175669,6 +175785,7 @@ const type_dynamic_bare$245 = (
 	input: ArmInput<PathInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
 ): ReturnType<typeof b.boundedType> => {
 	refuseUnheld('type.dynamic.bare', input, ['bounds']);
+	if (input.bounds === undefined) return missing('type.dynamic.bare.bounds');
 	return b.boundedType(
 		b.boundedTypeElements(
 			...atLeast('type.dynamic.bare.bounds', 1, (input.bounds ?? []).map(type_dynamic_bare$245_bounds))
@@ -175716,6 +175833,7 @@ const type_expression_collection_tuple$240 = (
 	>
 ): ReturnType<typeof b.tupleType> => {
 	refuseUnheld('type.expression.collection.tuple', input, ['elements']);
+	if (input.elements === undefined) return missing('type.expression.collection.tuple.elements');
 	return b.tupleType(
 		b.tupleTypeElements(
 			...atLeast(
@@ -175730,6 +175848,7 @@ const type_expression_function$386 = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionTypeTrait> => {
 	refuseUnheld('type.expression.function', input, ['parameters', 'returnType', 'trait']);
+	if (input.parameters === undefined) return missing('type.expression.function.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	return b.functionTypeTrait({
@@ -175752,6 +175871,7 @@ const type_expression_function$387 = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionTypePointer> => {
 	refuseUnheld('type.expression.function', input, ['extern', 'parameters', 'returnType', 'typeParameters'], ['unsafe']);
+	if (input.parameters === undefined) return missing('type.expression.function.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -175789,6 +175909,7 @@ const type_expression_instantiation$243 = (
 	>
 ): ReturnType<typeof b.genericType> => {
 	refuseUnheld('type.expression.instantiation', input, ['type', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('type.expression.instantiation.typeArguments');
 	return b.genericType({
 		type:
 			input.type === undefined
@@ -175812,6 +175933,7 @@ const type_expression_instantiation_turbofish$244 = (
 	>
 ): ReturnType<typeof b.genericTypeWithTurbofish> => {
 	refuseUnheld('type.expression.instantiation.turbofish', input, ['type', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('type.expression.instantiation.turbofish.typeArguments');
 	return b.genericTypeWithTurbofish({
 		type: type_expression_instantiation_turbofish$244_type(input.type),
 		typeArguments: b.typeArguments(
@@ -177725,7 +177847,7 @@ const expression_unary_not = (
 	return expression_unary_not$264(input);
 };
 const expression_unit = (input: PathInput<RustMap, 'expression.unit'>) => {
-	refuseOtherPath('expression.unit', input);
+	refuseOtherPath('expression.unit', input, ['()']);
 	return expression_unit$278(input);
 };
 const expression_yield = (
@@ -177739,7 +177861,7 @@ const file = (input: ArmInput<PathInput<RustMap, 'file'>, file$Slots>): ReturnTy
 	return file$176(input);
 };
 const identifier = (input: PathInput<RustMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	refuseOtherPath('identifier', input);
+	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
 };
 const identifier_label = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
@@ -177751,7 +177873,7 @@ const identifier_lifetime = (input: PathInput<RustMap, 'identifier.lifetime'>): 
 	return identifier_lifetime$237(input);
 };
 const identifier_receiver = (input: PathInput<RustMap, 'identifier.receiver'>) => {
-	refuseOtherPath('identifier.receiver', input);
+	refuseOtherPath('identifier.receiver', input, ['self']);
 	return identifier_receiver$128(input);
 };
 const literal_boolean = (input: PathInput<RustMap, 'literal.boolean'>) => {
@@ -177777,7 +177899,7 @@ const literal_character = (
 	| ReturnType<typeof b.charLiteralEscapedUnicodeBraced>
 	| ReturnType<typeof b.charLiteralEscapedUnicodeFixed>
 	| ReturnType<typeof b.charLiteral.empty> => {
-	refuseOtherPath('literal.character', input);
+	refuseOtherPath('literal.character', input, true);
 	if (
 		(typeof input.content !== 'string'
 			? !partIs(input.content, 'literal.string.escape')
@@ -177812,7 +177934,7 @@ const literal_character = (
 	return literal_character$146(input);
 };
 const literal_number_float = (input: PathInput<RustMap, 'literal.number.float'>): ReturnType<typeof b.floatLiteral> => {
-	refuseOtherPath('literal.number.float', input);
+	refuseOtherPath('literal.number.float', input, true);
 	return literal_number_float$162(input);
 };
 const literal_number_integer = (
@@ -178219,7 +178341,7 @@ const modifier_visibility_public = (
 	return modifier_visibility_public$385$234(input);
 };
 const modifier_visibility_public_internal = (input: PathInput<RustMap, 'modifier.visibility.public.internal'>) => {
-	refuseOtherPath('modifier.visibility.public.internal', input);
+	refuseOtherPath('modifier.visibility.public.internal', input, ['crate']);
 	if (input === 'crate') return modifier_visibility_public_internal$488(input);
 	return modifier_visibility_public_internal$385$234(input);
 };
@@ -178253,7 +178375,7 @@ const pattern_declaration_variable = (
 	return pattern_declaration_variable$322(input);
 };
 const pattern_element_struct_base = (input: PathInput<RustMap, 'pattern.element.struct.base'>) => {
-	refuseOtherPath('pattern.element.struct.base', input);
+	refuseOtherPath('pattern.element.struct.base', input, ['..']);
 	return pattern_element_struct_base$318(input);
 };
 const pattern_element_struct_field = (
@@ -178361,7 +178483,7 @@ const pattern_statement_block_const = (
 	return pattern_statement_block_const$487(input);
 };
 const pattern_wildcard = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
-	refuseOtherPath('pattern.wildcard', input);
+	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$438(input);
 };
 const statement_block = (
@@ -178413,7 +178535,7 @@ const statement_continue = (
 	return statement_continue$302(input);
 };
 const statement_empty = (input: PathInput<RustMap, 'statement.empty'>) => {
-	refuseOtherPath('statement.empty', input);
+	refuseOtherPath('statement.empty', input, [';']);
 	return statement_empty$178(input);
 };
 const statement_if = (
@@ -178571,11 +178693,30 @@ const type_expression_reference_raw = (
 	return type_expression_reference_raw$392(input);
 };
 const type_expression_unit = (input: PathInput<RustMap, 'type.expression.unit'>) => {
-	refuseOtherPath('type.expression.unit', input);
+	refuseOtherPath('type.expression.unit', input, ['()']);
 	return type_expression_unit$241(input);
 };
 const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {
-	refuseOtherPath('type.primitive', input);
+	refuseOtherPath('type.primitive', input, [
+		'!',
+		'bool',
+		'char',
+		'f32',
+		'f64',
+		'i128',
+		'i16',
+		'i32',
+		'i64',
+		'i8',
+		'isize',
+		'str',
+		'u128',
+		'u16',
+		'u32',
+		'u64',
+		'u8',
+		'usize'
+	]);
 	if (input === 'u8') return type_primitive$61(input);
 	if (input === 'i8') return type_primitive$62(input);
 	if (input === 'u16') return type_primitive$63(input);
@@ -178596,63 +178737,63 @@ const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {
 	throw noFormBuildsError('rust', 'type.primitive', input, []);
 };
 const type_primitive_boolean = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
-	refuseOtherPath('type.primitive.boolean', input);
+	refuseOtherPath('type.primitive.boolean', input, ['bool']);
 	return type_primitive_boolean$75(input);
 };
 const type_primitive_character = (input: PathInput<RustMap, 'type.primitive.character'>) => {
-	refuseOtherPath('type.primitive.character', input);
+	refuseOtherPath('type.primitive.character', input, ['char']);
 	return type_primitive_character$77(input);
 };
 const type_primitive_floating_float32 = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
-	refuseOtherPath('type.primitive.floating.float32', input);
+	refuseOtherPath('type.primitive.floating.float32', input, ['f32']);
 	return type_primitive_floating_float32$73(input);
 };
 const type_primitive_floating_float64 = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
-	refuseOtherPath('type.primitive.floating.float64', input);
+	refuseOtherPath('type.primitive.floating.float64', input, ['f64']);
 	return type_primitive_floating_float64$74(input);
 };
 const type_primitive_integral_int128 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
-	refuseOtherPath('type.primitive.integral.int128', input);
+	refuseOtherPath('type.primitive.integral.int128', input, ['i128', 'u128']);
 	if (input === 'u128') return type_primitive_integral_int128$69(input);
 	if (input === 'i128') return type_primitive_integral_int128$70(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int128', input, []);
 };
 const type_primitive_integral_int16 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
-	refuseOtherPath('type.primitive.integral.int16', input);
+	refuseOtherPath('type.primitive.integral.int16', input, ['i16', 'u16']);
 	if (input === 'u16') return type_primitive_integral_int16$63(input);
 	if (input === 'i16') return type_primitive_integral_int16$64(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int16', input, []);
 };
 const type_primitive_integral_int32 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
-	refuseOtherPath('type.primitive.integral.int32', input);
+	refuseOtherPath('type.primitive.integral.int32', input, ['i32', 'u32']);
 	if (input === 'u32') return type_primitive_integral_int32$65(input);
 	if (input === 'i32') return type_primitive_integral_int32$66(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int32', input, []);
 };
 const type_primitive_integral_int64 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
-	refuseOtherPath('type.primitive.integral.int64', input);
+	refuseOtherPath('type.primitive.integral.int64', input, ['i64', 'u64']);
 	if (input === 'u64') return type_primitive_integral_int64$67(input);
 	if (input === 'i64') return type_primitive_integral_int64$68(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int64', input, []);
 };
 const type_primitive_integral_int8 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
-	refuseOtherPath('type.primitive.integral.int8', input);
+	refuseOtherPath('type.primitive.integral.int8', input, ['i8', 'u8']);
 	if (input === 'u8') return type_primitive_integral_int8$61(input);
 	if (input === 'i8') return type_primitive_integral_int8$62(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int8', input, []);
 };
 const type_primitive_integral_size = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
-	refuseOtherPath('type.primitive.integral.size', input);
+	refuseOtherPath('type.primitive.integral.size', input, ['isize', 'usize']);
 	if (input === 'isize') return type_primitive_integral_size$71(input);
 	if (input === 'usize') return type_primitive_integral_size$72(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.size', input, []);
 };
 const type_primitive_never = (input: PathInput<RustMap, 'type.primitive.never'>) => {
-	refuseOtherPath('type.primitive.never', input);
+	refuseOtherPath('type.primitive.never', input, ['!']);
 	return type_primitive_never$251(input);
 };
 const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'>) => {
-	refuseOtherPath('type.primitive.string', input);
+	refuseOtherPath('type.primitive.string', input, ['str']);
 	return type_primitive_string$76(input);
 };
 const type_qualified = (

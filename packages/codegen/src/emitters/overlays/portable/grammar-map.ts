@@ -1,5 +1,5 @@
 import { GENERATED_HEADER } from '../../../util/generated-source.ts';
-import { byCodepoint, compositionOf, lineageOf, textKind, textValued } from '../../../bindings/vocabulary.ts';
+import { byCodepoint, compositionOf, lineageOf, takesLists, textKind, textValued } from '../../../bindings/vocabulary.ts';
 import { posix } from 'node:path';
 import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier } from '../../../grammars.ts';
 import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
@@ -212,10 +212,13 @@ export interface UnformedTest {
 
 type FormArm = Pick<PortableBuildArm, 'when' | 'slots' | 'owners' | 'modifiers' | 'builder'>;
 
+export type NeededLists = ReadonlyMap<string, readonly (readonly (readonly string[])[])[]>;
+
 export interface MapForms {
 	readonly forms: ReadonlyMap<string, readonly string[]>;
 	readonly arms: ReadonlyMap<string, ReadonlyMap<string, readonly string[]>>;
 	readonly unformed: readonly UnformedTest[];
+	readonly neededLists: NeededLists;
 }
 
 export function mapFormsOf(
@@ -231,10 +234,7 @@ export function mapFormsOf(
 	for (const entry of kindEntries) (kindsOfId.get(entry.id) ?? kindsOfId.set(entry.id, []).get(entry.id)!).push(entry.kind);
 	const readsId = (reader: string, id: number): boolean => findKindEntry(kindEntries, reader)?.id === id;
 	const builtBy = (path: string, ids: ReadonlySet<number>): boolean => (table.paths[path]?.arms ?? []).some((arm) => ids.has(arm.kind));
-	const listed = (path: string, slot: string): boolean => {
-		const arity = vocabulary.slots(path).get(slot)?.arity;
-		return arity === 'list' || arity === 'either';
-	};
+	const listed = (path: string, slot: string): boolean => takesLists(vocabulary.slots(path).get(slot));
 	const unionAt = (path: string, slot: string, set: ExactSet): string => {
 		const arity = vocabulary.slots(path).get(slot)?.arity;
 		const held = armsOf(set);
@@ -335,7 +335,12 @@ export function mapFormsOf(
 		if (facts.some(({ fact, slot }) => without.get(slot) === 'absent' && (fact === 'required' || held.has(slot)))) return [];
 		const typed = new Map(facts.flatMap((fact) => (fact.fact === 'typed' ? [[fact.slot, fact] as const] : [])));
 		const counted = new Set(facts.flatMap(({ fact, slot }) => (without.has(slot) || (fact !== 'nonEmpty' && fact !== 'twoOrMore') ? [] : [slot])));
-		return [factsOf(facts.filter((fact) => (fact.fact === 'required' && !counted.has(fact.slot)) || fact.fact === without.get(fact.slot) || (!without.has(fact.slot) && (fact.fact !== 'typed' || typed.get(fact.slot) === fact))))];
+		const states = (fact: FormFact): boolean => {
+			if (fact.fact === 'required') return !counted.has(fact.slot);
+			if (without.has(fact.slot)) return fact.fact === without.get(fact.slot);
+			return fact.fact !== 'typed' || typed.get(fact.slot) === fact;
+		};
+		return [factsOf(facts.filter(states))];
 	};
 	const armForms = (path: string, arm: FormArm, held: ReadonlySet<string>, sets = slots.get(path), own: readonly FormFact[] = []): readonly FormFacts[] => {
 		const tested = arm.when.flatMap((test) => testFacts(path, test, sets));
@@ -407,7 +412,21 @@ export function mapFormsOf(
 				return stated.length === 0 ? [] : [[path, new Map(stated)]];
 			})
 	);
-	return { forms, arms: formsByKind, unformed };
+	const neededIn = (path: string, arm: PortableBuildArm, routes: readonly PortableSlotRoute[], held: ReadonlySet<string>): readonly string[] => {
+		const own = byName(routes);
+		const [required, absent] = [new Set(arm.when.flatMap((test) => ('absent' in test ? test.required : []))), new Set(arm.when.flatMap((test) => ('absent' in test ? test.absent : [])))];
+		return [...new Set(arm.slots.map(({ name }) => name))]
+			.filter((slot) => listed(path, slot) && !absent.has(slot) && (held.has(slot) || required.has(slot) || (own.has(slot) && tellsForm(path, arm, slot, own.get(slot)!, own))))
+			.sort(byCodepoint);
+	};
+	const neededLists = new Map(
+		Object.entries(table.paths).flatMap(([path, { arms: built }]) => {
+			const held = heldBy(path);
+			const lists = built.map((arm) => (arm.when.some((test) => 'text' in test) ? [] : routesOf(arm).map((routes) => neededIn(path, arm, routes, held))));
+			return lists.flat(2).length === 0 ? [] : [[path, lists] as const];
+		})
+	);
+	return { forms, arms: formsByKind, unformed, neededLists };
 }
 
 export const textBuiltPaths = ({ table }: PortableMapInput): readonly string[] =>
@@ -549,6 +568,7 @@ export interface GrammarMapOutput {
 	readonly source: string;
 	readonly fits: string;
 	readonly unformed: readonly UnformedTest[];
+	readonly neededLists: NeededLists;
 	readonly slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>;
 	readonly textInputs: readonly string[];
 	readonly textValues: readonly string[];
@@ -576,7 +596,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		stated = formed.arms;
 		formed = formsWith(stated);
 	}
-	const { forms, arms: statedArms, unformed, armsOf, namesOf, held } = formed;
+	const { forms, arms: statedArms, unformed, neededLists, armsOf, namesOf, held } = formed;
 	const flags = mapModifiersOf(mapInput);
 	const facts = mapFactsOf(mapInput);
 	const lines = [
@@ -656,6 +676,9 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 			return bare.length === 0 ? [] : [`\t\treadonly ${q(path)}: { ${bare.join(' ')} };`];
 		}),
 		'\t};',
+		'\treadonly onlyTexts: {',
+		...reads.textPaths.filter((path) => forms.get(path)?.length === 0).map((path) => `\t\treadonly ${q(path)}: PortableTexts[${q(path)}];`),
+		'\t};',
 		'}',
 		'',
 		...unmappedKindsBlock(VOCABULARY_MODULE, input.grammar, nodeMap, unmapped),
@@ -692,6 +715,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		source: lines.join('\n'),
 		fits: fits.join('\n'),
 		unformed,
+		neededLists,
 		slots,
 		textInputs,
 		textValues: textInputs.filter((path) => textValued(mapInput.input.vocabulary, path)),

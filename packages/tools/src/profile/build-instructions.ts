@@ -72,6 +72,7 @@ export interface BuildInstructionsOptions {
 }
 
 export function buildInstructions(grammar: string, { base, other, pairs = 4, rounds = 20 }: BuildInstructionsOptions): BuildInstructions | undefined {
+	for (const [name, count] of Object.entries({ pairs, rounds })) if (!Number.isInteger(count) || count < 1) throw new Error(`${name} is ${count}: it must be a whole number of 1 or more`);
 	const scratch = mkdtempSync(join(tmpdir(), 'sittir-build-instructions-'));
 	try {
 		const languages = [base, other].map((tree) => {

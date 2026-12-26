@@ -1567,6 +1567,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 						...(unfilled ? { seated: node.factoryShape } : seated === undefined ? {} : { seated }),
 						...(numeric === undefined ? {} : { numeric }),
 						...(scientific ? { scientific } : {}),
+						...(scalar === undefined && content !== undefined && contentSlot !== undefined && numericSlotShape(contentSlot) !== undefined ? { numberTaken: true as const } : {}),
 						...(digits === undefined ? {} : { digits }),
 						...(literals.has(kind) ? { literal: declaredValues.has(kind) ? { value: declaredValues.get(kind)! } : {} } : {}),
 						slots: anchoredSlots.map(splitting),

@@ -77258,6 +77258,7 @@
 				{
 					"kind": 104,
 					"builder": "escapeSequence",
+					"numberTaken": true,
 					"slots": [],
 					"presets": [],
 					"modifiers": {},

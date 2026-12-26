@@ -12,6 +12,7 @@ export interface GrammarMap {
 	readonly narrowings: object;
 	readonly tails: object;
 	readonly bareTexts: object;
+	readonly onlyTexts: object;
 }
 
 export interface Contract<F extends object> extends GrammarMap {
@@ -25,6 +26,7 @@ export interface Contract<F extends object> extends GrammarMap {
 	readonly narrowings: {};
 	readonly tails: {};
 	readonly bareTexts: {};
+	readonly onlyTexts: {};
 }
 
 export interface Paths<G extends GrammarMap> {}
@@ -82,6 +84,8 @@ type NodeArm<G extends GrammarMap, H, M, D> = {} extends G['nodes'] ? Unmapped :
 export type TextInput<G extends GrammarMap, P> = P extends keyof G['inputs'] ? Extract<G['inputs'][P], string> : never;
 
 export type Valued<G extends GrammarMap, D> = D extends { readonly $path: infer P; readonly $value: string } ? TextInput<G, P> : never;
+
+export type OnlyText<G extends GrammarMap, P> = P extends keyof G['onlyTexts'] ? G['onlyTexts'][P] : never;
 
 export type Slot<G extends GrammarMap, P extends string, M extends string, D> =
 	OverrideAt<G, P, M> extends [infer O] ? O : NamedModifiers<G, D> | NodeArm<G, P, M, D> | Valued<G, D>;
@@ -154,7 +158,8 @@ export type Structure<G extends GrammarMap, P extends keyof Paths<G>, A extends 
  */
 export type Read<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> =
 	| Structure<G, P, A>
-	| Valued<G, Paths<G>[P]>;
+	| Valued<G, Paths<G>[P]>
+	| OnlyText<G, P>;
 
 type Defaults<G extends GrammarMap> = Paths<Contract<G['features']>>;
 

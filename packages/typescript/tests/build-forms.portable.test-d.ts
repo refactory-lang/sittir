@@ -50,11 +50,13 @@ export const bounded: Own<'declaration.type_parameter'> = { name: 'T', bounds: [
 // @ts-expect-error a type parameter extends one type
 export const twiceBounded: Own<'declaration.type_parameter'> = { name: 'T', bounds: ['A', 'B'] };
 declare const names: readonly string[];
-// @ts-expect-error a list of unknown length may hold more than the one type
 export const manyBounds: Own<'declaration.type_parameter'> = { name: 'T', bounds: names };
+export const mappedBounds: Own<'declaration.type_parameter'> = { name: 'T', bounds: ['A'].map((name) => name) };
 declare const parameterRead: At<'declaration.type_parameter'>;
 export const boundRead: boolean | undefined = parameterRead.bounds?.includes('A');
 // @ts-expect-error a case has one label
 export const twoLabels: Own<'clause.case.switch'> = { labels: ['a', 'b'], statements: [] };
+export const metaRead: At<'expression.meta'> = 'import.meta';
+export const visibilityRead: At<'modifier.visibility'> = 'private';
 // @ts-expect-error a try has one catch
 export const twoHandlers: Own<'statement.try'> = { statements: [], handlers: [{ statements: [] }, { statements: [] }] };

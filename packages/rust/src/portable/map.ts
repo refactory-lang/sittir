@@ -27520,9 +27520,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
-			readonly $forms:
-				| V.Form<'arguments' | 'callee', never, { readonly typeArguments?: readonly [] }>
-				| V.Form<'arguments' | 'callee', never, {}, 'typeArguments'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.macro': {
 			readonly arguments:
@@ -27653,9 +27651,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.WhileExpression.Parsed;
 			readonly callee: V.Read<RustMap, 'expression.member'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
-			readonly $forms:
-				| V.Form<'arguments' | 'callee', never, { readonly typeArguments?: readonly [] }>
-				| V.Form<'arguments' | 'callee', never, {}, 'typeArguments'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.qualified': {
 			readonly arguments:
@@ -27774,9 +27770,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.WhileExpression.Parsed;
 			readonly callee: V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
-			readonly $forms:
-				| V.Form<'arguments' | 'callee', never, { readonly typeArguments?: readonly [] }>
-				| V.Form<'arguments' | 'callee', never, {}, 'typeArguments'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.cast.conversion': {
 			readonly expression:
@@ -71068,4 +71062,5 @@ export interface RustMap extends V.GrammarMap {
 		};
 	};
 	readonly bareTexts: {};
+	readonly onlyTexts: {};
 }

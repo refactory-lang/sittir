@@ -1,5 +1,5 @@
 import type { AtMostOneArray } from '../index.ts';
-import type { Formed, FormsRead, GrammarMap, NodesAt, Paths, Read, Valued } from './map.ts';
+import type { Formed, FormsRead, GrammarMap, NodesAt, OnlyText, Paths, Read, Valued } from './map.ts';
 import type { Missing, NamedModifiers } from './utils.ts';
 
 type Extra<G extends GrammarMap, P> = P extends keyof G['inputs'] ? Exclude<G['inputs'][P], string> : never;
@@ -14,11 +14,15 @@ type Narrowings<G extends GrammarMap, R, M> = AtSlot<G['narrowings'], R, M, {}>;
 
 type BareText<G extends GrammarMap, R, M> = AtSlot<G['bareTexts'], R, M, never>;
 
+type AtMostOneInput<T> = readonly T[] & { readonly '0'?: T; readonly '1'?: never };
+
 type HoldsOneAtMost<T> = T extends AtMostOneArray<unknown> ? (T extends readonly [] | readonly [unknown] ? false : true) : false;
+
+type TakesOneAtMost<T> = '1' extends keyof T ? (T extends readonly [unknown, unknown, ...unknown[]] ? false : true) : false;
 
 type MemberInput<T, G extends GrammarMap, D, S, N, B> = T extends readonly unknown[]
 	? HoldsOneAtMost<T> extends true
-		? AtMostOneArray<MemberInput<T[number], G, D, S, N, B>>
+		? AtMostOneInput<MemberInput<T[number], G, D, S, N, B>>
 		: { readonly [I in keyof T]: MemberInput<T[I], G, D, S, N, B> }
 	: T extends { readonly $path: infer P }
 		? Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodesAt<G, P>)
@@ -42,13 +46,13 @@ export type InputOf<R, G extends GrammarMap> = Inputs<NamedModifiers<G, Formed<G
 
 export type StructureInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = Inputs<NamedModifiers<G, FormsRead<G, P, A>>, G>;
 
-export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = StructureInput<G, P, A> | Valued<G, Paths<G>[P]>;
+export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = StructureInput<G, P, A> | Valued<G, Paths<G>[P]> | OnlyText<G, P>;
 
 export type TailInput<G extends GrammarMap, P extends keyof Paths<G>, S, A extends string = never> = Tailed<NamedModifiers<G, FormsRead<G, P, A>>, G, S>;
 
 type TextRead<G extends GrammarMap, P> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $text: infer T } ? T : never) : never;
 
-type ArmItems<A, E> = HoldsOneAtMost<A> extends true ? AtMostOneArray<E> : { readonly [I in keyof A]: E };
+type ArmItems<A, E> = TakesOneAtMost<A> extends true ? AtMostOneInput<E> : { readonly [I in keyof A]: E };
 
 type InputLists<V> = Exclude<Extract<V, readonly unknown[]>, readonly ({ readonly $type: unknown } | number)[]>;
 
