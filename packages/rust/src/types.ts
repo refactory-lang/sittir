@@ -31354,9 +31354,17 @@ export namespace MatchBlockArms {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.MatchBlockArms, 'arms'>
+								BareNodesAt<T.MatchBlockArms, 'arms'>,
+								T.MatchArm | T.LastMatchArm
 							>[],
-							LooseValue<T.LastMatchArm, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+							LooseValue<
+								T.LastMatchArm,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.MatchArm | T.LastMatchArm
+							>
 					  ]
 					| [Admit<T.MatchBlockArms> | T.MatchBlockArms.LooseConfig]
 		  ]
@@ -31368,9 +31376,17 @@ export namespace MatchBlockArms {
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
-							BareNodesAt<T.MatchBlockArms, 'arms'>
+							BareNodesAt<T.MatchBlockArms, 'arms'>,
+							T.MatchArm | T.LastMatchArm
 						>[],
-						LooseValue<T.LastMatchArm, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						LooseValue<
+							T.LastMatchArm,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							unknown,
+							T.MatchArm | T.LastMatchArm
+						>
 					]
 				>
 		  ];

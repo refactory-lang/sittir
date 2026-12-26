@@ -4490,9 +4490,9 @@ export function wrapComplexPattern(data: T.ComplexPattern, tree: TreeHandle): T.
 		$type: TSKindId.ComplexPattern as const,
 		$with: undefined as unknown as object,
 		negative: O.objectComplexPattern$negative,
-		real: O.objectComplexPattern$real,
+		left: O.objectComplexPattern$left,
 		operator: O.objectComplexPattern$operator,
-		imaginary: O.objectComplexPattern$imaginary,
+		right: O.objectComplexPattern$right,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4511,9 +4511,9 @@ export function wrapComplexPattern(data: T.ComplexPattern, tree: TreeHandle): T.
 	};
 	node.$with = {
 		negative: O.objectComplexPattern$with$negative,
-		real: O.objectComplexPattern$with$real,
+		left: O.objectComplexPattern$with$left,
 		operator: O.objectComplexPattern$with$operator,
-		imaginary: O.objectComplexPattern$with$imaginary,
+		right: O.objectComplexPattern$with$right,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -4533,10 +4533,10 @@ function wrapComplexPattern$with(node: Held, setter: string, args: readonly unkn
 					)
 				)
 			);
-		case 'real':
-			return applySetter(args, (v: NonNullable<T.ComplexPattern['_real']>) =>
+		case 'left':
+			return applySetter(args, (v: NonNullable<T.ComplexPattern['_left']>) =>
 				rebuilt(node, handle, () =>
-					wrapComplexPattern({ ...$edited(data), _real: admitSlot(handle, TSKindId.ComplexPattern, 'real', v) }, tree)
+					wrapComplexPattern({ ...$edited(data), _left: admitSlot(handle, TSKindId.ComplexPattern, 'left', v) }, tree)
 				)
 			);
 		case 'operator':
@@ -4548,13 +4548,10 @@ function wrapComplexPattern$with(node: Held, setter: string, args: readonly unkn
 					)
 				)
 			);
-		case 'imaginary':
-			return applySetter(args, (v: NonNullable<T.ComplexPattern['_imaginary']>) =>
+		case 'right':
+			return applySetter(args, (v: NonNullable<T.ComplexPattern['_right']>) =>
 				rebuilt(node, handle, () =>
-					wrapComplexPattern(
-						{ ...$edited(data), _imaginary: admitSlot(handle, TSKindId.ComplexPattern, 'imaginary', v) },
-						tree
-					)
+					wrapComplexPattern({ ...$edited(data), _right: admitSlot(handle, TSKindId.ComplexPattern, 'right', v) }, tree)
 				)
 			);
 	}
@@ -17856,13 +17853,13 @@ function viewClassPattern(data: RecordPosition, tree: TreeHandle): T.ClassPatter
 function viewComplexPattern$negative(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewComplexPattern$real(this: RecordHandle) {
+function viewComplexPattern$left(this: RecordHandle) {
 	return viewSlot<T.Integer | T.Float>(this, 3);
 }
 function viewComplexPattern$operator(this: RecordHandle) {
 	return childSlot(this, 4);
 }
-function viewComplexPattern$imaginary(this: RecordHandle) {
+function viewComplexPattern$right(this: RecordHandle) {
 	return viewSlot<T.Integer | T.Float>(this, 5);
 }
 function viewComplexPattern(data: RecordPosition, tree: TreeHandle): T.ComplexPattern.Parsed {
@@ -17874,9 +17871,9 @@ function viewComplexPattern(data: RecordPosition, tree: TreeHandle): T.ComplexPa
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		negative: viewComplexPattern$negative,
-		real: viewComplexPattern$real,
+		left: viewComplexPattern$left,
 		operator: viewComplexPattern$operator,
-		imaginary: viewComplexPattern$imaginary,
+		right: viewComplexPattern$right,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -17890,9 +17887,9 @@ function viewComplexPattern(data: RecordPosition, tree: TreeHandle): T.ComplexPa
 	};
 	node.$with = {
 		negative: $with$negative,
-		real: $with$real,
+		left: $with$left,
 		operator: $with$operator,
-		imaginary: $with$imaginary,
+		right: $with$right,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -23942,9 +23939,6 @@ function $with$quote(this: Received<RecordPosition>, ...args: unknown[]): unknow
 }
 function $with$radixPrefix(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.radixPrefix'), _wrap, 'radixPrefix', args);
-}
-function $with$real(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.real'), _wrap, 'real', args);
 }
 function $with$resources(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.resources'), _wrap, 'resources', args);

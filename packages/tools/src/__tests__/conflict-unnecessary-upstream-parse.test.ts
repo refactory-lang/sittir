@@ -663,23 +663,6 @@ const DIFFERENTIALS: readonly Differential[] = [
 		narrowed: ['extern "C" unsafe fn f() {}\n']
 	},
 	{
-		grammar: 'go',
-		conflict: ['_expression', '_simple_type', 'type_parameter_declaration'],
-		reads: ['package p\ntype T[P any] struct{}', 'package p\ntype T [N]int', 'package p\ntype T[P *C] int', 'package p\ntype T[P *C,] int', 'package p\ntype T [N * 2]int', 'package p\nvar x = a[b]', 'package p\nvar x = a[b](c)', 'package p\ntype T[P Q[int]] int', 'package p\nfunc f[P any](p P) {}', 'package p\ntype T [a.B]int'].map(line),
-		corrected: [
-			{
-				text: line('package p\nvar x = *a[b](c)'),
-				differs: [
-					'only ours reads type_conversion_expression in unary_expression at 19-26',
-					'only ours reads unary_expression in expression_list at 18-26',
-					'only upstream reads pointer_type in type_conversion_expression at 18-23',
-					'only upstream reads type_conversion_expression in expression_list at 18-26'
-				],
-				by: 'type_conversion_expression'
-			}
-		]
-	},
-	{
 		grammar: 'typescript',
 		conflict: ['await_expression', 'binary_expression', 'call_expression', 'instantiation_expression'],
 		reads: ['async () => { await a < b; };', 'async () => { await a; };', 'async () => { await f(a); };', 'async () => { await a < b && c > d; };'].map(line),

@@ -158,8 +158,9 @@ async function sittirRejection(grammar: string, text: string): Promise<{ hasErro
 	using tree = parser.parse(before + witness + after);
 	const [start, end] = [before.length, before.length + witness.length];
 	const root = tree.root;
-	const first = root.child(0);
-	const last = root.child(root.childCount - 1);
+	const statements = root.childCount === 1 && root.child(0)!.childCount > 0 ? root.child(0)! : root;
+	const first = statements.child(0);
+	const last = statements.children.findLast((child) => child?.isNamed === true && child.childCount > 0) ?? null;
 	const confined =
 		!root.isError &&
 		first !== null &&

@@ -1533,15 +1533,24 @@ function admitNodes(type: string): string {
 	return `Admit<${type}>`;
 }
 
-function looseValueOf(elementType: string, nodes?: string): string {
-	return `LooseValue<${elementType}, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap${nodes === undefined ? '' : `, ${nodes}`}>`;
+function looseValueOf(elementType: string, nodes?: string, beside?: string): string {
+	const given = beside === undefined ? (nodes === undefined ? [] : [nodes]) : [nodes ?? 'unknown', beside];
+	return `LooseValue<${[elementType, 'T.LeafScalarMap', 'T.LeafStringMap', 'T.NamespaceMap', ...given].join(', ')}>`;
 }
 
-function looseSlotOf(elementType: string, owner: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+function looseSeatOf(element: (slot: AssembledNonterminal) => string, owner: AssembledNode, whole: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): (slot: AssembledNonterminal) => string {
+	const held = element(whole);
+	return (slot) => {
+		const own = element(slot);
+		return looseSlotOf(own, owner, slot, nodeMap, kindEntries, own === held ? undefined : held);
+	};
+}
+
+function looseSlotOf(elementType: string, owner: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], beside?: string): string {
 	const array = defaultArrayKind(slot, nodeMap, kindEntries);
 	const taken = bareNodesType(owner.kind, slot, nodeMap, kindEntries);
 	const nodes = taken === undefined ? undefined : isFoldedCopy(owner) ? printTypeExpression(taken) : `BareNodesAt<T.${owner.typeName}, ${asciiJson(slot.name)}>`;
-	return looseValueOf(array === undefined ? elementType : `${elementType} | ${printTypeExpression(bareArrayTypeOf(array, nodeMap, qualifiedIdentifier('T', array.typeName)))}`, nodes);
+	return looseValueOf(array === undefined ? elementType : `${elementType} | ${printTypeExpression(bareArrayTypeOf(array, nodeMap, qualifiedIdentifier('T', array.typeName)))}`, nodes, beside);
 }
 
 function looseNodeOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], own = `T.${node.typeName}.Loose`): string {
@@ -1659,8 +1668,10 @@ function resolveConfigFactorySurface(
 		const elementType = spreadElementType(spreadFacts.slot, nodeMap, kindEntries);
 		const looseChild = childElementType({ children: [spreadFacts.slot] }, nodeMap, kindEntries);
 		if (spreadFacts.multiple) {
-			const looseElementOf = (s: AssembledNonterminal): string =>
-				[...new Set([childElementType({ children: [s] }, nodeMap, kindEntries), coercedChildElementType(s, nodeMap, kindEntries)].map((type) => looseSlotOf(withHoles(spreadFacts.slot, type), node, s, nodeMap, kindEntries)))].join(' | ');
+			const looseSeats = [(s: AssembledNonterminal) => childElementType({ children: [s] }, nodeMap, kindEntries), (s: AssembledNonterminal) => coercedChildElementType(s, nodeMap, kindEntries)].map((typeOf) =>
+				looseSeatOf((s) => withHoles(spreadFacts.slot, typeOf(s)), node, spreadFacts.slot, nodeMap, kindEntries)
+			);
+			const looseElementOf = (s: AssembledNonterminal): string => [...new Set(looseSeats.map((seat) => seat(s)))].join(' | ');
 			const { nonEmpty } = spreadFacts;
 			const strictOf = (s: AssembledNonterminal): string => spreadElementType(s, nodeMap, kindEntries);
 			const seated = seatedElementOf(node, nodeMap, kindEntries);
@@ -3506,9 +3517,10 @@ export function separatedListSurface(
 	const storageOf = (slot: AssembledNonterminal): string => fieldElementType(slot, nodeMap, kindEntries);
 	const rawOf = (slot: AssembledNonterminal): string => withAdmittedTypes(storageOf(slot), slot, nodeMap, kindEntries);
 	const looseElemTypeForArray = parenthesizeUnion(looseElemType);
+	const looseSeat = looseSeatOf(storageOf, node, contentSlot, nodeMap, kindEntries);
 	const itemsOver = (side: BuilderSurface, element: (own: string, slot: AssembledNonterminal) => string): string =>
 		seated
-			? slotItemsTypeOf(contentSlot, (slot) => element(side === 'strict' ? admitNodes(rawOf(slot)) : looseSlotOf(storageOf(slot), node, slot, nodeMap, kindEntries), slot))
+			? slotItemsTypeOf(contentSlot, (slot) => element(side === 'strict' ? admitNodes(rawOf(slot)) : looseSeat(slot), slot))
 			: itemsTypeOf(nodeStorage.minimum, element(side === 'strict' ? strictElemType : looseSlotOf(looseElemTypeForArray, node, contentSlot, nodeMap, kindEntries), contentSlot));
 	return {
 		elemType,

@@ -5000,9 +5000,9 @@ export function resolveComplexPattern_negative(
 	return _resolveBooleanKeyword(value);
 }
 
-export function resolveComplexPattern_real(
-	value: T.ComplexPattern.LooseConfig['real']
-): Admit<T.ComplexPattern['_real']> {
+export function resolveComplexPattern_left(
+	value: T.ComplexPattern.LooseConfig['left']
+): Admit<T.ComplexPattern['_left']> {
 	return _resolveOne<T.Integer | T.Float>(value, _K25, _K26);
 }
 
@@ -5015,9 +5015,9 @@ export function resolveComplexPattern_operator(
 	);
 }
 
-export function resolveComplexPattern_imaginary(
-	value: T.ComplexPattern.LooseConfig['imaginary']
-): Admit<T.ComplexPattern['_imaginary']> {
+export function resolveComplexPattern_right(
+	value: T.ComplexPattern.LooseConfig['right']
+): Admit<T.ComplexPattern['_right']> {
 	return _resolveOne<T.Integer | T.Float>(value, _K25, _K26);
 }
 
@@ -5031,9 +5031,9 @@ export function coerceToComplexPattern(input: T.ComplexPattern.Loose): ReturnTyp
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [input]);
 	return F.buildComplexPattern({
 		negative: resolveComplexPattern_negative(input.negative),
-		real: resolveComplexPattern_real(input.real),
+		left: resolveComplexPattern_left(input.left),
 		operator: resolveComplexPattern_operator(input.operator),
-		imaginary: resolveComplexPattern_imaginary(input.imaginary)
+		right: resolveComplexPattern_right(input.right)
 	});
 }
 
@@ -11731,7 +11731,7 @@ export const _slotKeys: {
 	key_value_pattern: ['key', 'value'],
 	keyword_pattern: ['member', 'pattern'],
 	class_pattern: ['type', 'arguments'],
-	complex_pattern: ['negative', 'real', 'operator', 'imaginary'],
+	complex_pattern: ['negative', 'left', 'operator', 'right'],
 	parameters_elements: ['items'],
 	patterns: ['items'],
 	tuple_pattern: ['elements'],

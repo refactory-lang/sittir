@@ -29,11 +29,10 @@ const SLOTS: Readonly<Record<string, readonly (readonly [kind: string, slot: str
 		['FunctionDeclaration', 'typeParameters'],
 		['LiteralValue', 'elements'],
 		['ParameterList', 'elements'],
-		['ReturnStatement', 'expressionList'],
+		['ReturnStatement', 'values'],
 		['TypeAlias', 'typeParameters'],
 		['TypeSpec', 'typeParameters'],
-		['TypeSwitchStatement', 'alias'],
-		['VarSpecTyped', 'value']
+		['VarSpecTyped', 'values']
 	],
 	java: [
 		['AnnotationTypeElementDeclaration', 'dimensions'],

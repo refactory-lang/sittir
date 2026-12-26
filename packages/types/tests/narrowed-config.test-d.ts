@@ -56,9 +56,9 @@ interface Path {
 
 interface Group {
 	readonly $type: Kind.Group;
-	readonly _content?: Word | Call;
+	readonly _content?: Word | Call | Param;
 	readonly __slotNames__?: { readonly _content: 'content' };
-	readonly content: () => Word | Call | undefined;
+	readonly content: () => Word | Call | Param | undefined;
 }
 
 interface Param {
@@ -103,6 +103,12 @@ type WordGroup = {
 	readonly content: () => Word | undefined;
 };
 
+/** A group that holds a call. */
+type CallGroup = {
+	readonly $type: Kind.Group;
+	readonly content: () => Call;
+};
+
 interface Texts {
 	readonly [Kind.Up]: 'up';
 	readonly [Kind.Here]: 'here';
@@ -127,6 +133,7 @@ type Wide = LooseValue<Path, {}, Texts, Rows>;
 type Narrow = LooseValue<WordPath, {}, Texts, Rows>;
 type Started = LooseValue<StartedPath, {}, Texts, Rows>;
 type Grouped = LooseValue<WordGroup, {}, Texts, Rows>;
+type Calling = LooseValue<CallGroup, {}, Texts, Rows>;
 type Result = LooseValue<Params | BareParam, {}, Texts, Rows>;
 type Bare = LooseValue<BareParam, {}, Texts, Rows>;
 declare function bare<const V extends Bare>(value: V & RefuseUndeclared<V, Bare>): void;
@@ -135,6 +142,7 @@ declare function wide<const V extends Wide>(value: V & RefuseUndeclared<V, Wide>
 declare function narrow<const V extends Narrow>(value: V & RefuseUndeclared<V, Narrow>): void;
 declare function started<const V extends Started>(value: V & RefuseUndeclared<V, Started>): void;
 declare function grouped<const V extends Grouped>(value: V & RefuseUndeclared<V, Grouped>): void;
+declare function calling<const V extends Calling>(value: V & RefuseUndeclared<V, Calling>): void;
 declare const word: Word & HoldsSource;
 declare const call: Call & HoldsSource;
 declare const items: Items & HoldsSource;
@@ -206,6 +214,13 @@ export function aValueThatIsNoConfigIsRefused(): void {
 	grouped([word]);
 	// @ts-expect-error a boolean is no config
 	grouped(true);
+}
+
+export function aConfigNamesItsKindWhereTheKindsOwnSlotTakesSeveral(): void {
+	calling({ content: call });
+	calling({ content: { $type: Kind.Call, callee: 'f' } });
+	// @ts-expect-error the builder reads the content of any group, so a config there says which kind it is
+	calling({ content: { callee: 'f' } });
 }
 
 export function aNarrowedKindAmongOthersTakesWhatItsBareSlotReads(text: string): void {

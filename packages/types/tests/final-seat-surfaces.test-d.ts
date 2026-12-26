@@ -13,8 +13,8 @@ type Arms = readonly [...Arm[], LastArm];
 
 declare const arm: Admit<Arm>;
 declare const last: Admit<LastArm>;
-declare const looseArm: LooseValue<Arm>;
-declare const looseLast: LooseValue<LastArm>;
+declare const looseArm: { readonly $type: 1 };
+declare const looseLast: { readonly $type: 2 };
 
 export const admitsRestThenLast: Admit<Arms> = [arm, arm, last];
 export const admitsLastAlone: Admit<Arms> = [last];
@@ -30,6 +30,12 @@ export const looseAdmitsRestThenLast: LooseValue<Arms> = [looseArm, looseArm, lo
 export const looseAdmitsOneLast: LooseValue<Arms> = looseLast;
 // @ts-expect-error a loose final seat keeps its order
 export const looseRefusesLastBeforeRest: LooseValue<Arms> = [looseArm, looseLast, looseArm];
+
+// @ts-expect-error the resolver tells a config's kind by its tag at every place of a list that holds several kinds
+export const looseRefusesUntaggedRest: LooseValue<Arms> = [{}, looseLast];
+// @ts-expect-error the same for the last one
+export const looseRefusesUntaggedLast: LooseValue<Arms> = [looseArm, {}];
+export const looseAdmitsUntaggedOfOneKind: LooseValue<readonly Arm[]> = [{}, looseArm];
 
 export type Cases = [
 	Expect<KeyRefusesEmpty<{ readonly arms: Arms }, 'arms'>>,

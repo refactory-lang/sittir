@@ -1266,8 +1266,8 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				}
 			case 196:
 				switch (slot) {
-					case 'real':
-					case 'imaginary':
+					case 'left':
+					case 'right':
 						return slot9(modifier);
 					default:
 						return undefined;
@@ -1683,13 +1683,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return false;
 				}
-			case 'imaginary':
-				switch (modifier) {
-					case 'imaginary':
-						return true;
-					default:
-						return false;
-				}
 			case 'index':
 				switch (modifier) {
 					case 'trailingComma':
@@ -1791,13 +1784,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				switch (modifier) {
 					case 'imaginary':
 					case 'privateName':
-						return true;
-					default:
-						return false;
-				}
-			case 'real':
-				switch (modifier) {
-					case 'imaginary':
 						return true;
 					default:
 						return false;

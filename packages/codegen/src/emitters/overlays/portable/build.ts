@@ -1655,7 +1655,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	const claimedTextOf = (kind: string, path: string, claimed: readonly { readonly preset: PortablePreset }[], presets: readonly PortablePreset[]): string => {
 		const node = nodeMap.nodes.get(kind);
 		const [only, ...others] = presets;
-		const whole = node !== undefined && others.length === 0 && only?.steps.length === 1 && claimed.some(({ preset }) => preset === only) && storageNodeOf(node).slots.length === 1 && addsNoText(kind, nodeMap);
+		const testsItself = others.length === 0 && only?.steps.length === 0;
+		const whole = testsItself || (node !== undefined && others.length === 0 && only?.steps.length === 1 && claimed.some(({ preset }) => preset === only) && storageNodeOf(node).slots.length === 1 && addsNoText(kind, nodeMap));
 		if (!whole || only?.text === undefined)
 			throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', message: `${kind} as ${path}: the path reads as text, and the claim doesn't say which text the node has` });
 		return only.text;

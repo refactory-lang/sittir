@@ -3923,33 +3923,33 @@ export interface ClassPattern {
 export interface ComplexPattern {
 	readonly $type: TSKindId.ComplexPattern;
 	readonly _negative: boolean;
-	readonly _real: Integer | Float;
+	readonly _left: Integer | Float;
 	readonly _operator: TSKindId.Plus | TSKindId.Dash;
-	readonly _imaginary: Integer | Float;
+	readonly _right: Integer | Float;
 	readonly __slotNames__?: {
 		readonly _negative: 'negative';
-		readonly _real: 'real';
+		readonly _left: 'left';
 		readonly _operator: 'operator';
-		readonly _imaginary: 'imaginary';
+		readonly _right: 'right';
 	};
 	readonly __inputHints__?: {
 		readonly negative?: BaseBooleanKeyword<'-'>;
 		readonly operator: KindEnum<'+' | '-', TSKindId.Plus | TSKindId.Dash>;
 	};
 	readonly __bareNodes__?: {
-		readonly real: never;
-		readonly imaginary: never;
+		readonly left: never;
+		readonly right: never;
 	};
 	readonly __slotHints__?: {
 		readonly negative: SlotHint<NonNullable<T.ComplexPattern.Config>['negative'], true>;
-		readonly real: SlotHint<T.Integer | T.Float>;
+		readonly left: SlotHint<T.Integer | T.Float>;
 		readonly operator: SlotHint<NonNullable<T.ComplexPattern.Config>['operator']>;
-		readonly imaginary: SlotHint<T.Integer | T.Float>;
+		readonly right: SlotHint<T.Integer | T.Float>;
 	};
 	readonly negative: () => boolean;
-	readonly real: () => Integer | Float;
+	readonly left: () => Integer | Float;
 	readonly operator: () => TSKindId.Plus | TSKindId.Dash;
-	readonly imaginary: () => Integer | Float;
+	readonly right: () => Integer | Float;
 }
 
 export interface ParametersElements {
@@ -19698,11 +19698,32 @@ export namespace DictPatternElements {
 		| [
 				...elements:
 					| [
-							LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
-							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+							LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>,
+							...LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>[]
 					  ]
 					| [
-							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
+							...LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>[],
 							LooseValue<
 								T.KeyValuePattern | T.SplatPatternDictionary,
 								T.LeafScalarMap,
@@ -19716,11 +19737,32 @@ export namespace DictPatternElements {
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements:
 					| [
-							LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
-							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+							LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>,
+							...LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>[]
 					  ]
 					| [
-							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
+							...LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>[],
 							LooseValue<
 								T.KeyValuePattern | T.SplatPatternDictionary,
 								T.LeafScalarMap,
@@ -19733,11 +19775,32 @@ export namespace DictPatternElements {
 		| [
 				elements: ListItems<
 					| [
-							LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
-							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+							LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>,
+							...LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>[]
 					  ]
 					| [
-							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
+							...LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>[],
 							LooseValue<
 								T.KeyValuePattern | T.SplatPatternDictionary,
 								T.LeafScalarMap,
@@ -19752,11 +19815,32 @@ export namespace DictPatternElements {
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				elements: ListItems<
 					| [
-							LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
-							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+							LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>,
+							...LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>[]
 					  ]
 					| [
-							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
+							...LooseValue<
+								T.KeyValuePattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.KeyValuePattern | T.SplatPatternDictionary
+							>[],
 							LooseValue<
 								T.KeyValuePattern | T.SplatPatternDictionary,
 								T.LeafScalarMap,

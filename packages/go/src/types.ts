@@ -15328,14 +15328,16 @@ export namespace StatementList {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>,
 							...LooseValue<
 								T.Statement,
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>[]
 					  ]
 					| [
@@ -15344,7 +15346,8 @@ export namespace StatementList {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>[],
 							LooseValue<
 								T.Statement | T.EmptyLabeledStatement,
@@ -15367,14 +15370,16 @@ export namespace StatementList {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>,
 							...LooseValue<
 								T.Statement,
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>[]
 					  ]
 					| [
@@ -15383,7 +15388,8 @@ export namespace StatementList {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>[],
 							LooseValue<
 								T.Statement | T.EmptyLabeledStatement,
@@ -15402,14 +15408,16 @@ export namespace StatementList {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>,
 							...LooseValue<
 								T.Statement,
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>[]
 					  ]
 					| [
@@ -15418,7 +15426,8 @@ export namespace StatementList {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>[],
 							LooseValue<
 								T.Statement | T.EmptyLabeledStatement,
@@ -15442,14 +15451,16 @@ export namespace StatementList {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>,
 							...LooseValue<
 								T.Statement,
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>[]
 					  ]
 					| [
@@ -15458,7 +15469,8 @@ export namespace StatementList {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.StatementList, 'item'>
+								BareNodesAt<T.StatementList, 'item'>,
+								T.Statement | T.EmptyLabeledStatement
 							>[],
 							LooseValue<
 								T.Statement | T.EmptyLabeledStatement,
@@ -16580,14 +16592,16 @@ export namespace ParameterListElements {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>,
 							...LooseValue<
 								T.ParameterDeclaration,
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>[]
 					  ]
 					| [
@@ -16596,7 +16610,8 @@ export namespace ParameterListElements {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>[],
 							LooseValue<
 								T.ParameterDeclaration | T.VariadicParameterDeclaration,
@@ -16616,14 +16631,16 @@ export namespace ParameterListElements {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>,
 							...LooseValue<
 								T.ParameterDeclaration,
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>[]
 					  ]
 					| [
@@ -16632,7 +16649,8 @@ export namespace ParameterListElements {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>[],
 							LooseValue<
 								T.ParameterDeclaration | T.VariadicParameterDeclaration,
@@ -16651,14 +16669,16 @@ export namespace ParameterListElements {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>,
 							...LooseValue<
 								T.ParameterDeclaration,
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>[]
 					  ]
 					| [
@@ -16667,7 +16687,8 @@ export namespace ParameterListElements {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>[],
 							LooseValue<
 								T.ParameterDeclaration | T.VariadicParameterDeclaration,
@@ -16688,14 +16709,16 @@ export namespace ParameterListElements {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>,
 							...LooseValue<
 								T.ParameterDeclaration,
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>[]
 					  ]
 					| [
@@ -16704,7 +16727,8 @@ export namespace ParameterListElements {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ParameterListElements, 'item'>
+								BareNodesAt<T.ParameterListElements, 'item'>,
+								T.ParameterDeclaration | T.VariadicParameterDeclaration
 							>[],
 							LooseValue<
 								T.ParameterDeclaration | T.VariadicParameterDeclaration,

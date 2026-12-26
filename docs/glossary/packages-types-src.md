@@ -928,7 +928,7 @@ The match-arm clause of rust's declarations: an arm's `attributes`.
 
 ### `packages/types/src/vocabulary/features/complex-numbers/pattern.ts::Pattern::Expression::Binary::Arithmetic`
 
-The `pattern.expression.binary.arithmetic` node: python's complex-number pattern, `case 1+2j:`, which `ast` reads as a `MatchValue` holding a `BinOp`. It holds `real` and `imaginary`, and `negative` when the real part is negated; `.add` and `.subtract` name the operator.
+The `pattern.expression.binary.arithmetic` node: python's complex-number pattern, `case 1+2j:`, which `ast` reads as a `MatchValue` holding a `BinOp`. It holds the two numbers as `left` and `right`, as every binary operation does, and `negative` when the left one is negated; `.add` and `.subtract` name the operator.
 
 ### `packages/types/src/vocabulary/identifier.ts::Identifier::Qualified`
 
@@ -3555,6 +3555,8 @@ The keys of a narrowing its config must give: those whose read is never `undefin
 ### `packages/types/src/index.ts::NarrowedLooseValue`
 
 The loose form of one key of a narrowing: what the narrowing reads there (`Read`), widened as a slot's stored type is, with the words the kind refuses at that key. The widening starts at the depth a row's own config starts at, so a narrowing that holds itself, as a path holds a path, nests as deep as the kind does.
+
+The kind's own read (`Wide`) decides whether a config there needs its tag: the coercer is the kind's, so it chooses among all the kinds the slot takes, even where the narrowing reads one.
 
 A wrapper the slot is read through is taken as the kind takes it (`WrapperLooseValue`), because the narrowing says what the slot reads and nothing of what the wrapper may hold; under `verifyStructure: 'runtime'` its items are checked. A text that would build a kind the narrowing leaves out is refused as a literal (`NarrowedOutTexts`), the way a shadowed text is.
 

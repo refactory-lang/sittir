@@ -21,7 +21,12 @@ export function aListOfWhatItWasGivenFitsTheReceiverAndTheResults(): void {
 	direct.methodDeclaration({ ...base, receiver: direct.parameterList(direct.parameterListElements(parameter)) });
 	direct.methodDeclaration({ ...base, receiver: [parameter], results: direct.parameterList(parameter) });
 	ir.methodDeclaration({ name: 'm', parameters: [], receiver: ir.parameterList(parameter) });
-	ir.methodDeclaration({ name: 'm', parameters: [], receiver: ir.parameterList({ names: ['r'], type: 'T' }) });
+	ir.methodDeclaration({ name: 'm', parameters: [], receiver: ir.parameterList({ $type: kinds.ParameterDeclaration, names: ['r'], type: 'T' }) });
+	// @ts-expect-error a list of parameters also holds a variadic one, so a config says which it is
+	ir.parameterList({ names: ['r'], type: 'T' });
+	ir.functionDeclaration({ name: 'm', parameters: [{ $type: kinds.ParameterDeclaration, names: ['r'], type: 'T' }] });
+	// @ts-expect-error the same list as a function's parameters
+	ir.functionDeclaration({ name: 'm', parameters: [{ names: ['r'], type: 'T' }] });
 	ir.methodDeclaration({ name: 'm', parameters: [], receiver: [parameter], results: ir.parameterList(parameter) });
 }
 

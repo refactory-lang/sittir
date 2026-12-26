@@ -15851,7 +15851,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'member' | 'pattern'>;
 		};
 		readonly 'pattern.expression.binary.arithmetic': {
-			readonly imaginary:
+			readonly left:
 				| V.Read<PythonMap, 'literal.number.float'>
 				| V.Read<PythonMap, 'literal.number.float.leading_point'>
 				| V.Read<PythonMap, 'literal.number.float.scientific'>
@@ -15867,7 +15867,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed;
-			readonly real:
+			readonly right:
 				| V.Read<PythonMap, 'literal.number.float'>
 				| V.Read<PythonMap, 'literal.number.float.leading_point'>
 				| V.Read<PythonMap, 'literal.number.float.scientific'>
@@ -15885,7 +15885,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed;
 		};
 		readonly 'pattern.expression.binary.arithmetic.add': {
-			readonly imaginary:
+			readonly left:
 				| V.Read<PythonMap, 'literal.number.float'>
 				| V.Read<PythonMap, 'literal.number.float.leading_point'>
 				| V.Read<PythonMap, 'literal.number.float.scientific'>
@@ -15901,7 +15901,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed;
-			readonly real:
+			readonly right:
 				| V.Read<PythonMap, 'literal.number.float'>
 				| V.Read<PythonMap, 'literal.number.float.leading_point'>
 				| V.Read<PythonMap, 'literal.number.float.scientific'>
@@ -15917,10 +15917,10 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed;
-			readonly $forms: V.Form<'imaginary' | 'real'>;
+			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'pattern.expression.binary.arithmetic.subtract': {
-			readonly imaginary:
+			readonly left:
 				| V.Read<PythonMap, 'literal.number.float'>
 				| V.Read<PythonMap, 'literal.number.float.leading_point'>
 				| V.Read<PythonMap, 'literal.number.float.scientific'>
@@ -15936,7 +15936,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed;
-			readonly real:
+			readonly right:
 				| V.Read<PythonMap, 'literal.number.float'>
 				| V.Read<PythonMap, 'literal.number.float.leading_point'>
 				| V.Read<PythonMap, 'literal.number.float.scientific'>
@@ -15952,7 +15952,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed;
-			readonly $forms: V.Form<'imaginary' | 'real'>;
+			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'pattern.expression.binary.logical.or': {
 			readonly patterns:
@@ -36072,7 +36072,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'pattern.expression.binary.arithmetic': {
-			readonly imaginary: {
+			readonly left: {
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.float.leading_point': 'leading_point';
 				readonly 'literal.number.float.scientific': 'scientific';
@@ -36086,7 +36086,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary': 'imaginary';
 				readonly 'literal.number.integer.octal': 'integer.octal';
 			};
-			readonly real: {
+			readonly right: {
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.float.leading_point': 'leading_point';
 				readonly 'literal.number.float.scientific': 'scientific';
@@ -36102,7 +36102,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'pattern.expression.binary.arithmetic.add': {
-			readonly imaginary: {
+			readonly left: {
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.float.leading_point': 'leading_point';
 				readonly 'literal.number.float.scientific': 'scientific';
@@ -36116,7 +36116,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary': 'imaginary';
 				readonly 'literal.number.integer.octal': 'integer.octal';
 			};
-			readonly real: {
+			readonly right: {
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.float.leading_point': 'leading_point';
 				readonly 'literal.number.float.scientific': 'scientific';
@@ -36132,7 +36132,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'pattern.expression.binary.arithmetic.subtract': {
-			readonly imaginary: {
+			readonly left: {
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.float.leading_point': 'leading_point';
 				readonly 'literal.number.float.scientific': 'scientific';
@@ -36146,7 +36146,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary': 'imaginary';
 				readonly 'literal.number.integer.octal': 'integer.octal';
 			};
-			readonly real: {
+			readonly right: {
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.float.leading_point': 'leading_point';
 				readonly 'literal.number.float.scientific': 'scientific';

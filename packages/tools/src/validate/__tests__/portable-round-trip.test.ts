@@ -5,7 +5,7 @@ import { runPortableRoundTrip } from '../portable-round-trip.ts';
 const CARRIED_CEILING = {
 	java: 0,
 	python: 4,
-	rust: 1,
+	rust: 0,
 	typescript: 6
 };
 
@@ -16,7 +16,7 @@ const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
 		'interpolation modifiers',
 		'string readOnly'
 	],
-	rust: ['char_literal_plain modifiers'],
+	rust: [],
 	typescript: ['extends_clause_single unclaimed']
 };
 
@@ -35,11 +35,11 @@ describe('the portable round trip', () => {
 	});
 
 	it('counts an entry the read carries a node of whole, with the modifiers no arm at its path builds', async () => {
-		const result = await runPortableRoundTrip('rust', [{ name: 'byte', source: "let c = b'a';" }]);
+		const result = await runPortableRoundTrip('python', [{ name: 'debug', source: 'f"{x=}"\n' }]);
 		expect(result).toMatchObject({
 			total: 1,
 			pass: 1,
-			carried: [{ entry: 'byte', carries: [{ reason: 'modifiers', modifiers: ['byte'] }] }]
+			carried: [{ entry: 'debug', carries: [{ reason: 'modifiers', modifiers: ['debug'] }] }]
 		});
 	});
 

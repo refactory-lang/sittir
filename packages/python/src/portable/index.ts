@@ -3741,7 +3741,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly pattern: 'imaginary' | 'negative' };
 	}
 	interface ComplexPattern {
-		readonly __slotModifiers__?: { readonly real: 'imaginary'; readonly imaginary: 'imaginary' };
+		readonly __slotModifiers__?: { readonly left: 'imaginary'; readonly right: 'imaginary' };
 	}
 	interface Patterns {
 		readonly __slotModifiers__?: { readonly items: 'privateName' };

@@ -5582,37 +5582,30 @@ export function objectClassPattern$with$arguments(this: WithMembers, ...args: un
 }
 
 export function buildComplexPattern<
-	RealSlot extends T.ComplexPattern.Config['real'],
-	ImaginarySlot extends T.ComplexPattern.Config['imaginary']
->(
-	config: RefusingConfig<T.ComplexPattern.Config, { real: RealSlot; imaginary: ImaginarySlot }>
-): T.ComplexPattern.Bound;
+	LeftSlot extends T.ComplexPattern.Config['left'],
+	RightSlot extends T.ComplexPattern.Config['right']
+>(config: RefusingConfig<T.ComplexPattern.Config, { left: LeftSlot; right: RightSlot }>): T.ComplexPattern.Bound;
 export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [config]);
 	const _negative = strictBooleanStorage(config.negative);
-	const _real = config.real;
+	const _left = config.left;
 	const _operator = kindIdStorage<NonNullable<T.ComplexPattern['_operator']>>(config.operator);
-	const _imaginary = config.imaginary;
+	const _right = config.right;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'complex_pattern', {
-			negative: _negative,
-			real: _real,
-			operator: _operator,
-			imaginary: _imaginary
-		});
+		admitChildren(handle, 'complex_pattern', { negative: _negative, left: _left, operator: _operator, right: _right });
 	const node = {
 		$type: TSKindId.ComplexPattern as const,
 		_negative,
-		_real,
+		_left,
 		_operator,
-		_imaginary,
+		_right,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		negative: objectComplexPattern$negative,
-		real: objectComplexPattern$real,
+		left: objectComplexPattern$left,
 		operator: objectComplexPattern$operator,
-		imaginary: objectComplexPattern$imaginary,
+		right: objectComplexPattern$right,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -5627,9 +5620,9 @@ export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexP
 	};
 	node.$with = {
 		negative: objectComplexPattern$with$negative,
-		real: objectComplexPattern$with$real,
+		left: objectComplexPattern$with$left,
 		operator: objectComplexPattern$with$operator,
-		imaginary: objectComplexPattern$with$imaginary,
+		right: objectComplexPattern$with$right,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -5644,17 +5637,17 @@ function buildComplexPattern$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (value?: Admit<NonNullable<T.ComplexPattern.Config>['negative']>) =>
 				rebuilt(node, handle, () => buildComplexPattern({ ...config, negative: value }))
 			);
-		case 'real':
+		case 'left':
 			return applySetter(args, (value: Admit<T.Integer | T.Float>) =>
-				rebuilt(node, handle, () => buildComplexPattern({ ...config, real: value }))
+				rebuilt(node, handle, () => buildComplexPattern({ ...config, left: value }))
 			);
 		case 'operator':
 			return applySetter(args, (value: Admit<NonNullable<T.ComplexPattern.Config>['operator']>) =>
 				rebuilt(node, handle, () => buildComplexPattern({ ...config, operator: value }))
 			);
-		case 'imaginary':
+		case 'right':
 			return applySetter(args, (value: Admit<T.Integer | T.Float>) =>
-				rebuilt(node, handle, () => buildComplexPattern({ ...config, imaginary: value }))
+				rebuilt(node, handle, () => buildComplexPattern({ ...config, right: value }))
 			);
 	}
 	throw new Error(`complex_pattern has no $with.${setter}`);
@@ -5662,26 +5655,26 @@ function buildComplexPattern$with(node: Held, setter: string, args: readonly unk
 export function objectComplexPattern$negative(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._negative;
 }
-export function objectComplexPattern$real(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_real');
+export function objectComplexPattern$left(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_left');
 }
 export function objectComplexPattern$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._operator;
 }
-export function objectComplexPattern$imaginary(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_imaginary');
+export function objectComplexPattern$right(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_right');
 }
 export function objectComplexPattern$with$negative(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'negative', args);
 }
-export function objectComplexPattern$with$real(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'real', args);
+export function objectComplexPattern$with$left(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'left', args);
 }
 export function objectComplexPattern$with$operator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'operator', args);
 }
-export function objectComplexPattern$with$imaginary(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'imaginary', args);
+export function objectComplexPattern$with$right(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'right', args);
 }
 
 export function buildParametersElements<A extends NonEmptyArgs<Admit<T.Parameter>>>(

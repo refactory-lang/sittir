@@ -76,6 +76,8 @@ const KNOWN_DIFFERENCES: Readonly<Record<string, readonly string[]>> = {
 		'[]string{ "hi", "hello", } -> []string{"hi", "hello"}',
 		'a( b, c, ) -> a(b, c)',
 		'a( b, c..., ) -> a(b, c ...)',
+		'i3 = 0600 -> i3 = 0o600',
+		'i4 = 0_600 -> i4 = 0o600',
 		'import ("fmt") -> import "fmt"',
 		'map[string]string{ "hi": "hello", "bye": "goodbye", } -> map[string]string{"hi": "hello", "bye": "goodbye"}',
 		'struct{i int;} -> struct { i int }',

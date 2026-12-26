@@ -43,8 +43,8 @@ const SOURCE_FILE_GAP = [
 const PACKAGE_WITNESSES = [
 	{
 		text: 'import "a"\npackage p\n',
-		form: [{ symbol: 'package_clause' }],
-		kind: '_top_level_declaration',
+		form: [{ symbol: 'import_declaration' }, '\n', { symbol: 'package_clause' }, '\n'],
+		kind: 'source_file',
 		production: 'Go spec, Source file organization: a file has one package clause, before everything else, where upstream reads one as a declaration anywhere in it'
 	}
 ] as const;
@@ -150,9 +150,10 @@ const IMAGINARY_GAP = [
 const ESCAPE_PRODUCTION =
 	'Go spec, Rune literals and String literals: escaped_char is `\\` with one of `a b f n r t v \\ "`, octal_byte_value takes exactly three octal digits and hex_byte_value exactly two hex digits; "all other sequences starting with a backslash are illegal"';
 
-const ESCAPE_WITNESSES = [{ text: 'x := "\\q"\n', form: ['\\', 'q'], kind: 'escape_sequence', production: ESCAPE_PRODUCTION }] as const;
-
-const ESCAPE_MISREAD = [{ text: 'x := "\\x414"\n', form: ['\\', 'x41'], kind: 'escape_sequence', nodeText: '\\x41' }] as const;
+const ESCAPE_WITNESSES = [
+	{ text: 'x := "\\q"\n', form: ['\\', 'q'], kind: 'escape_sequence', production: ESCAPE_PRODUCTION },
+	{ text: 'x := "\\12"\n', form: ['\\', '12'], kind: 'escape_sequence', production: ESCAPE_PRODUCTION }
+] as const;
 
 const DECIMAL_DIGITS = /[0-9](_?[0-9])*/;
 const BINARY_DIGITS = /_?[01](_?[01])*/;
@@ -416,15 +417,10 @@ export default grammar(enrich(base), wire({
 			)
 		),
 		primitive_type: vocabulary(() => choice(...PRIMITIVE_TYPES)),
-		escape_sequence: reauthored(
-			[
-				['accepts-invalid-syntax', ESCAPE_WITNESSES],
-				['misreads-valid-syntax', ESCAPE_MISREAD]
-			],
-			() =>
-				token.immediate(
-					seq('\\', choice(/[abfnrtv\\"]/, field('content', /[0-7]{3}/), field('content', /x[0-9a-fA-F]{2}/), field('content', /u[0-9a-fA-F]{4}/), field('content', /U[0-9a-fA-F]{8}/)))
-				)
+		escape_sequence: reauthored('accepts-invalid-syntax', ESCAPE_WITNESSES, () =>
+			token.immediate(
+				seq('\\', choice(/[abfnrtv\\"]/, field('content', /[0-7]{3}/), field('content', /x[0-9a-fA-F]{2}/), field('content', /u[0-9a-fA-F]{4}/), field('content', /U[0-9a-fA-F]{8}/)))
+			)
 		)
 	},
 	edits: {

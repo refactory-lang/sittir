@@ -296,6 +296,13 @@ describe('a copy shown as its source', () => {
 		expect(heldBy(nodeMap, 'holder', 'pair')).toEqual([['pair', '_pair_holder']]);
 	});
 
+	it("lets a bare input reach the source only through the copy's slots", async () => {
+		const { nodeMap, kindEntries } = await assembledRowsWith("seq('h', field('pair', replace(copy($.pair), 'left:', $.word)))", "seq('(', field('left', choice($.word, $.other)), ')')");
+		const taken = bareAcceptClosure(nodeMap, kindEntries);
+		expect([...taken.get('pair')!].sort()).toEqual(['other', 'word']);
+		expect([...taken.get('holder')!].sort()).toEqual(['pair', 'word']);
+	});
+
 	it.each([
 		['admits a kind its source slot does not', "seq('h', field('pair', replace(copy($.pair), 'left:', choice($.word, $.num))))", /left admits num, which the source slot does not/],
 		[
@@ -974,14 +981,15 @@ describe('the copies the grammars show as their source', () => {
 		async () => {
 			const { nodeMap } = await emitReadyModel('go');
 			const pointer = nodeMap.nodes.get('pointer_type')!;
-			expect(pointer.foldedKinds?.map((kind) => kind.kind)).toEqual(['pointer_type', '_pointer_type_field_declaration_arm']);
-			const copy = nodeMap.nodes.get('_pointer_type_field_declaration_arm')!;
+			expect(pointer.foldedKinds?.map((kind) => kind.kind)).toEqual(['pointer_type', '_pointer_type_field_declaration_embedded']);
+			const copy = nodeMap.nodes.get('_pointer_type_field_declaration_embedded')!;
 			expect([copy.foldedInto, copy.irKey]).toEqual([pointer, undefined]);
-			expect(heldBy(nodeMap, 'field_declaration_arm', 'type')).toEqual([
-				['pointer_type', '_pointer_type_field_declaration_arm'],
+			expect(heldBy(nodeMap, 'field_declaration_embedded', 'type')).toEqual([
+				['pointer_type', '_pointer_type_field_declaration_embedded'],
 				['identifier', undefined],
 				['qualified_type', undefined],
-				['generic_type', undefined]
+				['generic_type', undefined],
+				['primitive_type', undefined]
 			]);
 		},
 		FULL_PIPELINE_TIMEOUT
@@ -994,15 +1002,6 @@ describe('the copies the grammars show as their source', () => {
 			const fold = nodeMap.nodes.get('lambda_expression')!;
 			const body = compoundStructureRow(fold as never, nodeMap, kindEntries)?.narrowings?.find(([name]) => name === 'lambda')?.[1].find(([accessor]) => accessor === 'body');
 			expect(body?.[3]).toEqual([[fold.kindId, ['lambda']]]);
-		},
-		FULL_PIPELINE_TIMEOUT
-	);
-
-	it(
-		"lets a bare input reach the folded source only through the copy's slots",
-		async () => {
-			const { nodeMap, kindEntries } = await emitReadyModel('go');
-			expect([...bareAcceptClosure(nodeMap, kindEntries).get('field_declaration_arm')!].sort()).toEqual(['generic_type', 'identifier', 'pointer_type', 'qualified_type']);
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

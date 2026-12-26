@@ -1662,9 +1662,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('keywordPattern.complexPattern builds the parent', () => {
 			const node = ir.casePattern.keywordPattern.complexPattern({
 				member: { $type: TSKindId.Identifier, text: 'test' } as never,
-				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
+				left: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
+				right: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.CasePattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.KeywordPattern);
@@ -1803,9 +1803,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('simplePattern.complexPattern builds the parent', () => {
 			const node = ir.casePattern.simplePattern.complexPattern({
-				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
+				left: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
+				right: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.CasePattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.SimplePattern);
@@ -2089,9 +2089,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					} as never,
 					identifier: { $type: TSKindId.Identifier, text: 'test' } as never
 				} as never,
-				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
+				left: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
+				right: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.KeyValuePattern);
 			expect((node as any).key()).toBeDefined();
@@ -2283,9 +2283,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('complexPattern builds the parent', () => {
 			const node = ir.keywordPattern.complexPattern({
 				member: { $type: TSKindId.Identifier, text: 'test' } as never,
-				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
+				left: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
+				right: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.KeywordPattern);
 			expect((node as any).pattern()).toBeDefined();
@@ -2345,18 +2345,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('complex_pattern', () => {
 		it('factory produces correct type', () => {
 			const node = ir.complexPattern({
-				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
+				left: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
+				right: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.ComplexPattern);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.complexPattern({
-				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
+				left: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
+				right: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

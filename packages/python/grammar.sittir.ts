@@ -495,9 +495,9 @@ export default grammar(enrich(base), wire({
 
 		complex_pattern: {
 			0: field('negative'),
-			1: field('real'),
+			1: field('left'),
 			2: field('operator'),
-			3: field('imaginary')
+			3: field('right')
 		},
 
 		conditional_expression: {

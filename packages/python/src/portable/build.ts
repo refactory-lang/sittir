@@ -72164,12 +72164,12 @@ const pattern_element_struct_field$194_pattern = (value: pattern_element_struct_
 			return unbuilt('pattern.element.struct.field.pattern', value);
 	}
 };
-type pattern_expression_binary_arithmetic_add$196_imaginary$Item = _I37;
-const pattern_expression_binary_arithmetic_add$196_imaginary = (
-	value: pattern_expression_binary_arithmetic_add$196_imaginary$Item
+type pattern_expression_binary_arithmetic_add$196_left$Item = _I37;
+const pattern_expression_binary_arithmetic_add$196_left = (
+	value: pattern_expression_binary_arithmetic_add$196_left$Item
 ) => {
 	if (typeof value === 'string') {
-		return untexted('pattern.expression.binary.arithmetic.add.imaginary', value);
+		return untexted('pattern.expression.binary.arithmetic.add.left', value);
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -72183,10 +72183,9 @@ const pattern_expression_binary_arithmetic_add$196_imaginary = (
 	if (isNode(value)) {
 		if (seated(value, [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 290, 291, 292, 293, 294]))
 			return value;
-		return unseated('pattern.expression.binary.arithmetic.add.imaginary', value);
+		return unseated('pattern.expression.binary.arithmetic.add.left', value);
 	}
-	if (value === null || value === undefined)
-		return unbuilt('pattern.expression.binary.arithmetic.add.imaginary', value);
+	if (value === null || value === undefined) return unbuilt('pattern.expression.binary.arithmetic.add.left', value);
 	switch (value.$path) {
 		case 'float':
 		case 'literal.number.float':
@@ -72225,15 +72224,15 @@ const pattern_expression_binary_arithmetic_add$196_imaginary = (
 		case 'literal.number.integer.octal':
 			return literal_number_integer_octal$93(value);
 		default:
-			return unbuilt('pattern.expression.binary.arithmetic.add.imaginary', value);
+			return unbuilt('pattern.expression.binary.arithmetic.add.left', value);
 	}
 };
-type pattern_expression_binary_arithmetic_add$196_real$Item = _I37;
-const pattern_expression_binary_arithmetic_add$196_real = (
-	value: pattern_expression_binary_arithmetic_add$196_real$Item
+type pattern_expression_binary_arithmetic_add$196_right$Item = _I37;
+const pattern_expression_binary_arithmetic_add$196_right = (
+	value: pattern_expression_binary_arithmetic_add$196_right$Item
 ) => {
 	if (typeof value === 'string') {
-		return untexted('pattern.expression.binary.arithmetic.add.real', value);
+		return untexted('pattern.expression.binary.arithmetic.add.right', value);
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -72247,9 +72246,9 @@ const pattern_expression_binary_arithmetic_add$196_real = (
 	if (isNode(value)) {
 		if (seated(value, [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 290, 291, 292, 293, 294]))
 			return value;
-		return unseated('pattern.expression.binary.arithmetic.add.real', value);
+		return unseated('pattern.expression.binary.arithmetic.add.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('pattern.expression.binary.arithmetic.add.real', value);
+	if (value === null || value === undefined) return unbuilt('pattern.expression.binary.arithmetic.add.right', value);
 	switch (value.$path) {
 		case 'float':
 		case 'literal.number.float':
@@ -72288,15 +72287,15 @@ const pattern_expression_binary_arithmetic_add$196_real = (
 		case 'literal.number.integer.octal':
 			return literal_number_integer_octal$93(value);
 		default:
-			return unbuilt('pattern.expression.binary.arithmetic.add.real', value);
+			return unbuilt('pattern.expression.binary.arithmetic.add.right', value);
 	}
 };
-type pattern_expression_binary_arithmetic_subtract$196_imaginary$Item = _I37;
-const pattern_expression_binary_arithmetic_subtract$196_imaginary = (
-	value: pattern_expression_binary_arithmetic_subtract$196_imaginary$Item
+type pattern_expression_binary_arithmetic_subtract$196_left$Item = _I37;
+const pattern_expression_binary_arithmetic_subtract$196_left = (
+	value: pattern_expression_binary_arithmetic_subtract$196_left$Item
 ) => {
 	if (typeof value === 'string') {
-		return untexted('pattern.expression.binary.arithmetic.subtract.imaginary', value);
+		return untexted('pattern.expression.binary.arithmetic.subtract.left', value);
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -72310,10 +72309,10 @@ const pattern_expression_binary_arithmetic_subtract$196_imaginary = (
 	if (isNode(value)) {
 		if (seated(value, [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 290, 291, 292, 293, 294]))
 			return value;
-		return unseated('pattern.expression.binary.arithmetic.subtract.imaginary', value);
+		return unseated('pattern.expression.binary.arithmetic.subtract.left', value);
 	}
 	if (value === null || value === undefined)
-		return unbuilt('pattern.expression.binary.arithmetic.subtract.imaginary', value);
+		return unbuilt('pattern.expression.binary.arithmetic.subtract.left', value);
 	switch (value.$path) {
 		case 'float':
 		case 'literal.number.float':
@@ -72352,15 +72351,15 @@ const pattern_expression_binary_arithmetic_subtract$196_imaginary = (
 		case 'literal.number.integer.octal':
 			return literal_number_integer_octal$93(value);
 		default:
-			return unbuilt('pattern.expression.binary.arithmetic.subtract.imaginary', value);
+			return unbuilt('pattern.expression.binary.arithmetic.subtract.left', value);
 	}
 };
-type pattern_expression_binary_arithmetic_subtract$196_real$Item = _I37;
-const pattern_expression_binary_arithmetic_subtract$196_real = (
-	value: pattern_expression_binary_arithmetic_subtract$196_real$Item
+type pattern_expression_binary_arithmetic_subtract$196_right$Item = _I37;
+const pattern_expression_binary_arithmetic_subtract$196_right = (
+	value: pattern_expression_binary_arithmetic_subtract$196_right$Item
 ) => {
 	if (typeof value === 'string') {
-		return untexted('pattern.expression.binary.arithmetic.subtract.real', value);
+		return untexted('pattern.expression.binary.arithmetic.subtract.right', value);
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -72374,10 +72373,10 @@ const pattern_expression_binary_arithmetic_subtract$196_real = (
 	if (isNode(value)) {
 		if (seated(value, [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 290, 291, 292, 293, 294]))
 			return value;
-		return unseated('pattern.expression.binary.arithmetic.subtract.real', value);
+		return unseated('pattern.expression.binary.arithmetic.subtract.right', value);
 	}
 	if (value === null || value === undefined)
-		return unbuilt('pattern.expression.binary.arithmetic.subtract.real', value);
+		return unbuilt('pattern.expression.binary.arithmetic.subtract.right', value);
 	switch (value.$path) {
 		case 'float':
 		case 'literal.number.float':
@@ -72416,7 +72415,7 @@ const pattern_expression_binary_arithmetic_subtract$196_real = (
 		case 'literal.number.integer.octal':
 			return literal_number_integer_octal$93(value);
 		default:
-			return unbuilt('pattern.expression.binary.arithmetic.subtract.real', value);
+			return unbuilt('pattern.expression.binary.arithmetic.subtract.right', value);
 	}
 };
 type pattern_expression_binary_logical_or$191_patterns$Item = _I45;
@@ -91164,10 +91163,10 @@ const pattern_element_struct_field$194 = (
 const pattern_expression_binary_arithmetic_add$196 = (
 	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
 ): ReturnType<typeof b.complexPattern> => {
-	refuseUnheld('pattern.expression.binary.arithmetic.add', input, ['imaginary', 'real'], ['negative']);
+	refuseUnheld('pattern.expression.binary.arithmetic.add', input, ['left', 'right'], ['negative']);
 	return b.complexPattern({
-		real: pattern_expression_binary_arithmetic_add$196_real(input.real),
-		imaginary: pattern_expression_binary_arithmetic_add$196_imaginary(input.imaginary),
+		left: pattern_expression_binary_arithmetic_add$196_left(input.left),
+		right: pattern_expression_binary_arithmetic_add$196_right(input.right),
 		operator: 48,
 		negative: (input.$modifiers ?? []).includes('negative')
 	});
@@ -91175,10 +91174,10 @@ const pattern_expression_binary_arithmetic_add$196 = (
 const pattern_expression_binary_arithmetic_subtract$196 = (
 	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 ): ReturnType<typeof b.complexPattern> => {
-	refuseUnheld('pattern.expression.binary.arithmetic.subtract', input, ['imaginary', 'real'], ['negative']);
+	refuseUnheld('pattern.expression.binary.arithmetic.subtract', input, ['left', 'right'], ['negative']);
 	return b.complexPattern({
-		real: pattern_expression_binary_arithmetic_subtract$196_real(input.real),
-		imaginary: pattern_expression_binary_arithmetic_subtract$196_imaginary(input.imaginary),
+		left: pattern_expression_binary_arithmetic_subtract$196_left(input.left),
+		right: pattern_expression_binary_arithmetic_subtract$196_right(input.right),
 		operator: 49,
 		negative: (input.$modifiers ?? []).includes('negative')
 	});

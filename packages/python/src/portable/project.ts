@@ -1758,19 +1758,18 @@ const route140 = (node: any): any => {
 	return pattern_seated;
 };
 const route141 = (node: any): any => {
-	const node_real = node.real();
-	const real0_0 = node_real;
-	const real_value = presentValue(real0_0);
-	const real_seated = real_value === undefined ? undefined : slotValue(real_value, seat142, false, false, false);
-	return real_seated;
+	const node_left = node.left();
+	const left0_0 = node_left;
+	const left_value = presentValue(left0_0);
+	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat142, false, false, false);
+	return left_seated;
 };
 const route142 = (node: any): any => {
-	const node_imaginary = node.imaginary();
-	const imaginary0_0 = node_imaginary;
-	const imaginary_value = presentValue(imaginary0_0);
-	const imaginary_seated =
-		imaginary_value === undefined ? undefined : slotValue(imaginary_value, seat143, false, false, false);
-	return imaginary_seated;
+	const node_right = node.right();
+	const right0_0 = node_right;
+	const right_value = presentValue(right0_0);
+	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat143, false, false, false);
+	return right_seated;
 };
 const route143 = (node: any): any => {
 	const node_patterns = node.patterns();
@@ -8371,8 +8370,8 @@ const pattern_expression_binary_arithmetic_add$196 = (
 	const own = nodeText(node);
 	if (own !== undefined)
 		return spelledText(node, own, mode, false, 'pattern.expression.binary.arithmetic.add', carried);
-	const real_seated = route141(node);
-	const imaginary_seated = route142(node);
+	const left_seated = route141(node);
+	const right_seated = route142(node);
 	const node_negative = node.negative();
 	const flags = keywordItems(node_negative, '-', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['negative']
@@ -8380,8 +8379,8 @@ const pattern_expression_binary_arithmetic_add$196 = (
 	const structure0 = {
 		$path: 'pattern.expression.binary.arithmetic.add',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
-		...(real_seated === undefined ? {} : { real: read(real_seated, carried, 1) }),
-		...(imaginary_seated === undefined ? {} : { imaginary: read(imaginary_seated, carried, 1) })
+		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
+		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
 	const unread = lostIn(node_negative, false, meaning0) && !flags.includes('negative') ? 'negative' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
@@ -8402,8 +8401,8 @@ const pattern_expression_binary_arithmetic_subtract$196 = (
 	const own = nodeText(node);
 	if (own !== undefined)
 		return spelledText(node, own, mode, false, 'pattern.expression.binary.arithmetic.subtract', carried);
-	const real_seated = route141(node);
-	const imaginary_seated = route142(node);
+	const left_seated = route141(node);
+	const right_seated = route142(node);
 	const node_negative = node.negative();
 	const flags = keywordItems(node_negative, '-', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['negative']
@@ -8411,8 +8410,8 @@ const pattern_expression_binary_arithmetic_subtract$196 = (
 	const structure0 = {
 		$path: 'pattern.expression.binary.arithmetic.subtract',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
-		...(real_seated === undefined ? {} : { real: read(real_seated, carried, 1) }),
-		...(imaginary_seated === undefined ? {} : { imaginary: read(imaginary_seated, carried, 1) })
+		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
+		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
 	const unread = lostIn(node_negative, false, meaning0) && !flags.includes('negative') ? 'negative' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
