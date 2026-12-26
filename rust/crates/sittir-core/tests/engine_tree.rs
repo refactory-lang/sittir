@@ -1,11 +1,10 @@
-//! The tree queries the engine answers outside a read: the node a span and
-//! kind name, the regions of a source that did not parse, and a list's last
-//! child.
+//! The tree queries the engine answers outside a read: the regions of a
+//! source that did not parse, and a list's last child.
 
 use sittir_core::engine::node_at_index;
 use sittir_core::layout::LayoutWorkCounter;
 use sittir_core::nodes::{Nodes, TreeNodes};
-use sittir_core::read::{descendant_count, display_id, grammar_id, kind_named};
+use sittir_core::read::{descendant_count, kind_named};
 use sittir_core::tree_sitter;
 use sittir_core::types::{NodeIndex, Span};
 use sittir_core::{ErrorHolder, ErrorRegion, ErrorRegionKind};
@@ -14,57 +13,6 @@ fn parse_tree(language: &tree_sitter::Language, source: &str) -> tree_sitter::Tr
     let mut parser = tree_sitter::Parser::new();
     parser.set_language(language).expect("set language");
     parser.parse(source, None).expect("parse succeeds")
-}
-
-/// Every node of a parse, asked for by its span and either kind it carries (the
-/// grammar symbol that parsed it, or the kind it shows as), is the node a
-/// pre-order walk meets first with that span and kind: the outermost one, and
-/// among zero-width siblings at one byte the first. The sources hold
-/// zero-width comment contents and aliased type identifiers.
-#[test]
-fn node_at_span_finds_the_first_node_a_pre_order_walk_meets_with_that_span_and_kind() {
-    use sittir_core::engine::node_at_span;
-    use std::collections::HashMap;
-    let sources = [
-        include_str!("../src/engine.rs"),
-        "\n//!\n\n/*!*/\n\n//\n\n///\nlet x;\n",
-        "fn f(\n    x: Foo,\n) -> Bar<T> {\n    let y: Baz = x;\n}\n",
-    ];
-    let mut parser = tree_sitter::Parser::new();
-    parser.set_language(&tree_sitter_rust::LANGUAGE.into()).unwrap();
-    for source in sources {
-        let tree = parser.parse(source, None).unwrap();
-        let mut by_span: HashMap<(u32, u32), Vec<tree_sitter::Node<'_>>> = HashMap::new();
-        let mut cursor = tree.walk();
-        let mut nodes = Vec::new();
-        'walk: loop {
-            let node = cursor.node();
-            nodes.push(node);
-            let Span { start, end } = Span::of(&node);
-            by_span.entry((start, end)).or_default().push(node);
-            if cursor.goto_first_child() {
-                continue;
-            }
-            while !cursor.goto_next_sibling() {
-                if !cursor.goto_parent() {
-                    break 'walk;
-                }
-            }
-        }
-        let work = LayoutWorkCounter::default();
-        let mut navigation = TreeNodes::new(&tree, source.as_bytes(), &work);
-        for node in &nodes {
-            let span = Span::of(node);
-            for kind in [grammar_id(node), display_id(node)] {
-                let expected = by_span[&(span.start, span.end)]
-                    .iter()
-                    .find(|candidate| grammar_id(candidate) == kind || display_id(candidate) == kind)
-                    .map(tree_sitter::Node::id);
-                let found = node_at_span(&mut navigation, NodeIndex::ROOT, span, kind).and_then(|found| node_at_index(&tree, found.index)).map(|found| found.id());
-                assert_eq!(found, expected, "{} at {}..{}", node.kind(), span.start, span.end);
-            }
-        }
-    }
 }
 
 #[test]

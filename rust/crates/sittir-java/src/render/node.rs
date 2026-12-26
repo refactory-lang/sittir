@@ -26475,7 +26475,7 @@ fn prepare_resources<N: ResourcesPrepare + ?Sized>(node: &mut N, overlay: &mut N
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_RESOURCES_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(311), ctx.options.delimiter_at(options::DELIM_RESOURCES_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_RESOURCES_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.item, overlay, ctx)?;
     Ok(())
@@ -26571,7 +26571,7 @@ fn prepare_element_values<N: ElementValuesPrepare + ?Sized>(node: &mut N, overla
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_ELEMENT_VALUES_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(312), ctx.options.delimiter_at(options::DELIM_ELEMENT_VALUES_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_ELEMENT_VALUES_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.item, overlay, ctx)?;
     Ok(())
@@ -26667,7 +26667,7 @@ fn prepare_enum_constants<N: EnumConstantsPrepare + ?Sized>(node: &mut N, overla
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_ENUM_CONSTANTS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(313), ctx.options.delimiter_at(options::DELIM_ENUM_CONSTANTS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_ENUM_CONSTANTS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.item, overlay, ctx)?;
     Ok(())
@@ -26931,7 +26931,7 @@ fn prepare_variable_initializers<N: VariableInitializersPrepare + ?Sized>(node: 
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_VARIABLE_INITIALIZERS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(316), ctx.options.delimiter_at(options::DELIM_VARIABLE_INITIALIZERS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_VARIABLE_INITIALIZERS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.item, overlay, ctx)?;
     Ok(())

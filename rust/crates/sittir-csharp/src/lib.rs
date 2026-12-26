@@ -36,7 +36,7 @@ use render::{AnyNode, RENDER_MODULE_HASH};
 use render::RenderRoot;
 
 #[cfg(feature = "napi-bindings")]
-const NATIVE_RENDER_NODE_ABI: u32 = 27;
+const NATIVE_RENDER_NODE_ABI: u32 = 28;
 
 #[derive(Clone, Copy, Default)]
 pub struct CsharpGrammar;

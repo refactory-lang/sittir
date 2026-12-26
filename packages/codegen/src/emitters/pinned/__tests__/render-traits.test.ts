@@ -17,7 +17,7 @@ const full: PrepareFunctionInput = {
 		{ field: 'items', table: 'ITEMS_SEATS', runs: { table: 'ITEMS_RUNS', any: 'ITEMS_ANY' } },
 		{ field: 'rest', table: 'REST_SEATS' }
 	],
-	delimiter: { site: 'SITE_DELIMITER', sourceKindId: 9 },
+	delimiter: { site: 'SITE_DELIMITER', trailingChoice: true },
 	separator: { type: 'FullNode', key: '_items', site: 'SITE_SEPARATOR' },
 	units: [{ field: 'mark', site: 'SITE_MARK' }],
 	slots: ['items'],
@@ -180,7 +180,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the trait impls and prepare fu
 			'::sittir_core::prepare::SeatSlot::fill_runs(&mut parts.items, overlay, options::ITEMS_SEATS, options::ITEMS_RUNS, options::ITEMS_ANY, ctx);',
 			'::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.items, overlay, options::ITEMS_SEATS, ctx);',
 			'::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.rest, overlay, options::REST_SEATS, ctx);',
-			`let delimiter = ::sittir_core::prepare::source_trailing_delimiter(${layout}::sides(&parts.layout, overlay).as_ref(), ${id(9)}, ctx.options.delimiter_at(options::SITE_DELIMITER), ctx);`,
+			`let delimiter = ${layout}::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::SITE_DELIMITER))?;`,
 			`${setting}(&mut parts.delimiter, overlay, delimiter);`,
 			`if let Some(kind) = ${layout}::slot(&parts.layout, overlay, "_items").and_then(|slot| slot.separator).and_then(FullNode::separator_kind_of) { ${setting}(&mut parts.separator_kind, overlay, kind); }`,
 			`${setting}(&mut parts.separator_kind, overlay, ctx.options.site_arm(options::SITE_SEPARATOR).arm);`,

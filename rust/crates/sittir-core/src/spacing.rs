@@ -615,10 +615,6 @@ impl crate::render::SourceTable for MeasuringTable<'_> {
         self.sources.token_breaks(coord, layout)
     }
 
-    fn list_delimiter(&self, at: crate::slot::NodeIdOrCoordinate<'_>, kind: crate::types::KindId) -> Option<crate::types::Delimiter> {
-        self.sources.list_delimiter(at, kind)
-    }
-
     fn for_each_edge_level(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side, f: &mut dyn FnMut(crate::render::EdgeLevel)) {
         self.sources.for_each_edge_level(coord, side, f);
     }

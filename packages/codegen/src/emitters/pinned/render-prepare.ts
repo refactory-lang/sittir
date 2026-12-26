@@ -95,9 +95,9 @@ export const prepareFunctionOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 		...(runs === undefined ? [] : [done(target('SeatSlot', 'fill_runs', mutRef(part(name)), 'overlay', option(table), option(runs.table), option(runs.any), 'ctx'))]),
 		done(target('SeatSlot', 'fill_seats', mutRef(part(name)), 'overlay', option(table), 'ctx'))
 	];
-	const delimiter = ({ site, sourceKindId }: NonNullable<PrepareFunctionInput['delimiter']>): readonly RustStatement[] => {
+	const delimiter = ({ site, trailingChoice }: NonNullable<PrepareFunctionInput['delimiter']>): readonly RustStatement[] => {
 		const fallback = on(options, 'delimiter_at', option(site));
-		const value = sourceKindId === undefined ? fallback : call(inCore('prepare', 'source_trailing_delimiter'), on(target('LayoutTarget', 'sides', ref(layout()), 'overlay'), 'as_ref'), kindId(sourceKindId), fallback, 'ctx');
+		const value = trailingChoice ? t.tryExpression(target('LayoutTarget', 'chosen_delimiter', ref(layout()), 'overlay', fallback)) : fallback;
 		return [bind('delimiter', value), set('delimiter', 'delimiter')];
 	};
 	const separator = ({ type, key, site }: NonNullable<PrepareFunctionInput['separator']>): readonly RustStatement[] => [

@@ -523,6 +523,7 @@ impl SideRecord {
             changed: layout.changed,
             delimiter: None,
             separator_kind: None,
+            trailing_choice: layout.trailing,
             flanks: layout.flanks,
             slots,
             ..SideRecord::default()
@@ -556,6 +557,7 @@ mod tests {
             span: None,
             flanks: crate::layout_kinds::Flanks::default(),
             sides: Some(coordinate(1, 2)),
+            trailing: Some(false),
             changed: ChangedEdges { leading: false, trailing: true },
             units: Vec::new(),
             slots: vec![SlotLayout { slot: "_items".to_owned(), before: Some(KindId(7)), after: None, separator: Some(KindId(8)) }],
@@ -571,6 +573,7 @@ mod tests {
         assert_eq!(record.edges, layout().edges);
         assert_eq!(record.sides, Some(Sides { tree: TreeId(3), index: NodeIndex(1), end: NodeIndex(2), span: Span { start: 4, end: 9 } }));
         assert_eq!(record.changed, ChangedEdges { leading: false, trailing: true });
+        assert_eq!(record.trailing_choice, Some(false));
         assert_eq!(
             record.slots,
             vec![SideSlot { word: 4, before: Some(KindId(7)), after: None, separator: Some(KindId(8)), space_before: None, space_after: None }]

@@ -305,14 +305,13 @@ describe.each(['object', 'arena'] as const)('the text of a leaf in a draft, in %
 		expect(fn.$withEdits((draft: any) => void (draft.name.text = 'f'))).toBe(fn);
 	});
 
-	it('is refused for a node made of parts, with the parts to write', () => {
+	it('is refused for a node made of parts, which has no text to write', () => {
 		const root = parsed('fn f() { 1u8; }\n');
 		const literal = (): any => root.statements()[0].body().statements()[0].content().expression();
-		const parts = 'its text is made of its parts, so write those: draft.content, draft.suffix';
-		expect(() => literal().$update((draft: any) => void (draft.text = '2'))).toThrow(parts);
-		expect(() => root.statements()[0].$update((draft: any) => void (draft.text = 'x'))).toThrow('function_item: its text is made of its parts');
+		expect(() => literal().$update((draft: any) => void (draft.text = '2'))).toThrow('Cannot add property text');
+		expect(() => root.statements()[0].$update((draft: any) => void (draft.text = 'x'))).toThrow('Cannot add property text');
 		literal().$update((draft: any) => {
-			expect(draft.text).toBeUndefined();
+			expect('text' in draft).toBe(false);
 			draft.content = '2';
 		});
 		expect(text(root)).toContain('2u8;');

@@ -329,49 +329,6 @@ pub fn error_regions(nodes: &mut dyn Nodes<'_>) -> Vec<ErrorRegion> {
     regions
 }
 
-/// The node a coordinate names: of the nodes spanning exactly `start..end`,
-/// the outermost the read stamped `kind`, either the grammar symbol that
-/// parsed it or the kind the parser shows it as (`identity`), since a node
-/// read as an alias envelope is addressed by the kind it shows.
-///
-/// The search descends from the node at `from` by byte: at each level it steps to the
-/// child at `start` (`Nodes::child_past`) without visiting the children
-/// before it. A span of at least one byte can only sit in that child, since
-/// siblings never overlap; a zero-width span can also sit at the end of a
-/// sibling ending at `start` or in a zero-width sibling there, so the search
-/// first steps back over the siblings ending at `start`, then tries each
-/// child forward, in source order, while it starts at or before `start`.
-#[must_use]
-pub fn node_at_span(nodes: &mut dyn Nodes<'_>, from: NodeIndex, span: Span, kind: KindId) -> Option<Kid> {
-    fn search(nodes: &mut dyn Nodes<'_>, node: Kid, span: Span, kind: KindId) -> Option<Kid> {
-        if node.span() == span && (node.grammar == kind || node.display == kind) {
-            return Some(node);
-        }
-        let mut child = match nodes.child_past(node.index, span.start) {
-            Some(child) => child,
-            None => nodes.edge(node.index, crate::options::Side::After)?,
-        };
-        if span.start == span.end {
-            while let Some(back) = nodes.previous(child.index).filter(|back| back.end >= span.start) {
-                child = back;
-            }
-        }
-        loop {
-            if child.start > span.start {
-                return None;
-            }
-            if span.end <= child.end {
-                if let Some(found) = search(nodes, child, span, kind) {
-                    return Some(found);
-                }
-            }
-            child = nodes.next(child.index)?;
-        }
-    }
-    let from = nodes.kid(from);
-    search(nodes, from, span, kind)
-}
-
 // ─── ParsedTree ────────────────────────────────────────────────────────────────────────────
 
 /// Owned parse result — tree + source + format.
@@ -2116,16 +2073,19 @@ impl<G: EngineGrammar> ParsedTree<G> {
 impl<G: EngineGrammar> ParsedTree<G> {
     /// The layout of the node at `index` that a node rebuilt from it takes
     /// over: each side with entries (`trivia_side`), its units' sides
-    /// (`unit_sides`), its list slots' stored layouts (`slot_layouts`) and,
-    /// for the source's root, the flanks beside its inner entries
-    /// (`inner_flanks`), found through one set of lookups.
+    /// (`unit_sides`), its list slots' stored layouts (`slot_layouts`), a
+    /// list's trailing choice (`NodeLayout::trailing`) and, for the source's
+    /// root, the flanks beside its inner entries (`inner_flanks`), found
+    /// through one set of lookups.
     #[must_use]
     pub fn node_layout(&self, index: crate::types::NodeIndex) -> crate::layout::NodeLayout<G::Trivia> {
         let seating = self.seating();
         let side = |side| seating.lookups.borrow_mut().side_entries(index, side, false);
         let inner = side(TriviaSide::Inner);
+        let trailing = seating.lookups.borrow_mut().trailing_choice(index);
         crate::layout::NodeLayout {
             flanks: if index == NodeIndex::ROOT { inner_flanks(&inner, self.source().as_bytes()) } else { crate::layout_kinds::Flanks::default() },
+            trailing,
             trivia: trivia_of([side(TriviaSide::Leading), side(TriviaSide::Trailing), inner]),
             units: seating.unit_sides(index),
             slots: crate::read::SideLookup::slots(&seating, index),
@@ -2914,11 +2874,12 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         Some(token_breaks(&mut self.nodes, index, self.tree.source().as_bytes(), G::WHITESPACE, layout))
     }
 
-    /// What `SourceTable::list_delimiter` answers: the delimiter of the node
-    /// of `kind` at the span `at` names, going down from it.
-    fn list_delimiter(&mut self, at: Named, kind: KindId) -> Option<crate::types::Delimiter> {
-        let list = node_at_span(&mut self.nodes, at.index, at.span, kind)?;
-        self.tree.grammar().delimiter(&mut self.nodes, &list)
+    /// The trailing choice of the node at `index` (`NodeLayout::trailing`):
+    /// whether the delimiters its read stamps on it hold `TRAILING`; none
+    /// for a node that is no list with an optional flank.
+    fn trailing_choice(&mut self, index: NodeIndex) -> Option<bool> {
+        let list = self.kid(index)?;
+        self.tree.grammar().delimiter(&mut self.nodes, &list).map(crate::types::Delimiter::trailing_choice)
     }
 
     /// Visits the levels at the edge on `side` of `at`
@@ -3195,11 +3156,6 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for Seating<'_, G, B> {
         let Some(mut cursor) = cursor else { return false };
         read(&mut cursor, &mut self.ctx());
         true
-    }
-
-    fn list_delimiter(&self, at: crate::slot::NodeIdOrCoordinate<'_>, kind: KindId) -> Option<crate::types::Delimiter> {
-        let (mut lookups, named) = self.own(at)?;
-        lookups.list_delimiter(named, kind)
     }
 
     fn for_each_edge_level(&self, at: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side, f: &mut dyn FnMut(crate::render::EdgeLevel)) {
@@ -3933,10 +3889,6 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
 
     fn read_node(&self, coord: &NodeCoordinate, read: &mut dyn FnMut(&mut tree_sitter::TreeCursor<'_>, &mut crate::read::ReadCtx<'_>)) -> bool {
         self.seating(coord.into()).is_some_and(|seating| seating.read_node(coord, read))
-    }
-
-    fn list_delimiter(&self, at: crate::slot::NodeIdOrCoordinate<'_>, kind: KindId) -> Option<crate::types::Delimiter> {
-        self.seating(at)?.list_delimiter(at, kind)
     }
 
     fn for_each_edge_level(&self, at: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side, f: &mut dyn FnMut(crate::render::EdgeLevel)) {

@@ -636,7 +636,7 @@ A node's comments and layout as data: its own sides (`sidesOf`), its units' (`un
 
 ### `packages/common/src/node-data.ts::CarriedLayout`
 
-The part of a node's layout that a node made from it takes over (`layoutOf`, `storedLayoutOf`).
+The part of a node's layout that a node made from it takes over (`layoutOf`, `storedLayoutOf`): its sides, its units' sides, its list slots' stored layout, a root's flanks, and a list's own trailing choice.
 
 ### `packages/common/src/node-data.ts::editNameOf`
 
@@ -1117,7 +1117,7 @@ The required numeric codec exports supplied by each native addon. JavaScript val
 
 ### `packages/common/src/record-cell.ts::CellFormat`
 
-The checked JavaScript decoder format derived from native codec exports. A cell is one word, an address above two edge bits, and what the address names is told by the kind of chunk it lies in, so the format holds no cell tags. It carries the chunk-0 offset a built blank arm's cell names (`blankUnit`), a `TextRef`'s head (`textRef`: the bits of its length field, the reserved length `whole` of a `TextRef` naming its pool entry's whole text, and the reserved length `extended` of one whose length takes a word of its own), the inline-record header size, packed chunk addressing, ordered side fields, the mask bit of the one that holds a parsed record's span (`sideAt`, a `TextRef` whose head gives its words, `SideSpanField`), the way to a parsed record's run and to the site of its own node's cell (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), the source side record's `source` field (`sideSource`), a parsed record's `read` field (`sideRead`), the mask bit of the word a document's two flanks share (`sideFlanks`, `flanksBeside`), the layout of a source side record's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a pool entry (`sourceEntry`: its bytes, one word holding the entry's length), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). A slot's word remains a literal argument from generated accessors rather than a runtime format lookup.
+The checked JavaScript decoder format derived from native codec exports. A cell is one word, an address above two edge bits, and what the address names is told by the kind of chunk it lies in, so the format holds no cell tags. It carries the chunk-0 offset a built blank arm's cell names (`blankUnit`), a `TextRef`'s head (`textRef`: the bits of its length field, the reserved length `whole` of a `TextRef` naming its pool entry's whole text, and the reserved length `extended` of one whose length takes a word of its own), the inline-record header size, packed chunk addressing, ordered side fields, the mask bit of the one that holds a parsed record's span (`sideAt`, a `TextRef` whose head gives its words, `SideSpanField`), the way to a parsed record's run and to the site of its own node's cell (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), the source side record's `source` field (`sideSource`), a parsed record's `read` field (`sideRead`), the mask bit of the word a document's two flanks share (`sideFlanks`, `flanksBeside`), the two mask bits of a list's own trailing choice, which take no words (`sideTrailingChoice`: `bit`, whether the record holds a choice, and `value`, set only beside it, whether that is for a separator), the layout of a source side record's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a pool entry (`sourceEntry`: its bytes, one word holding the entry's length), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). A slot's word remains a literal argument from generated accessors rather than a runtime format lookup.
 
 ### `packages/common/src/record-cell.ts::RecordCell`
 
@@ -1218,11 +1218,13 @@ Reads the address of the read's own side record that a read record's side record
 
 ### `packages/common/src/record-cell.ts::BuiltSide`
 
-What a side record says of a record a copy of it must keep, as words: the parsed node it stands for (`sides`), the delimiters its list chose (`delimiter`), its separator, the two gaps a document of comments alone has in its source, before its first comment and after its last (`flanks`), and its list slots' stored layout with its count first (`slots`). A read's side record holds more, its source, its run and its place in the read, which stay with the read's record. `undefined` for a field the record does not have.
+What a side record says of a record a copy of it must keep, as words: the parsed node it stands for (`sides`), the delimiters its list chose (`delimiter`), its separator, its list's own trailing choice (`trailingChoice`: `true` for a separator after its last item, `false` against one), the two gaps a document of comments alone has in its source, before its first comment and after its last (`flanks`), and its list slots' stored layout with its count first (`slots`). A read's side record holds more, its source, its run and its place in the read, which stay with the read's record. `undefined` for a field the record does not have.
+
+The trailing choice is the list's own fact, apart from its delimiters setting: a read stamps it from the delimiters it finds in the source, a setting set and taken back leaves it, and it decides the last separator wherever no setting does. It takes no words, two bits of the mask, so every way a record is copied (`Arena::copy`, a copy into another tree, a list setting written, a document's flanks kept) carries it by keeping the `BuiltSide` it decoded. A list a builder makes has none, and a list put in the place of another keeps its own and takes nothing from the one that goes.
 
 ### `packages/common/src/record-cell.ts::decodeBuiltSide`
 
-Reads a side record's `BuiltSide` fields, a read's or a builder's, stepping over each other field in the order native writes them.
+Reads a side record's `BuiltSide` fields, a read's or a builder's, stepping over each other field in the order native writes them. A mask that holds a trailing choice's value without the choice is refused: no writer writes one, and reading it as either value would answer what the record does not say.
 
 ### `packages/common/src/record-cell.ts::builtSideWords`
 
@@ -1392,7 +1394,7 @@ A read's identity as JavaScript carries it: `[at, allocation]`, the address of t
 
 ### `packages/common/src/read.ts::NodeLayoutWire`
 
-What `TreeHandle.nodeLayout` answers for a parsed node: its sides, its units' sides, its list slots' stored layouts and, for the root of a file that holds comments alone or text that did not parse, the gaps beside its inner entries (`flanksBeside`), each part and each side present only when it holds something. The first three are what `triviaSide`, `unitSides` and `slotLayouts` give one by one. An edit in object storage copies all of them onto the edited node, and one crossing for the three costs less than three. An arena tree has no such call: its sides are words JavaScript reads itself.
+What `TreeHandle.nodeLayout` answers for a parsed node: its sides, its units' sides, its list slots' stored layouts, a list's own trailing choice (`trailing`, whether the delimiters its read stamps on it hold a separator after its last item; absent for a node that is no list with an optional flank) and, for the root of a file that holds comments alone or text that did not parse, the gaps beside its inner entries (`flanksBeside`), each part and each side present only when it holds something. The first three are what `triviaSide`, `unitSides` and `slotLayouts` give one by one. An edit in object storage copies all of them onto the edited node, and one crossing for them costs less than one each. An arena tree has no such call: its sides and its lists' choices are words JavaScript reads itself.
 
 ### `packages/common/src/read.ts::TreeHandle::copied`
 
@@ -2082,6 +2084,10 @@ The arena a node is in, built or read: a record's or a held leaf's from its own 
 ### `packages/common/src/node-data.ts::isSameItem`
 
 Whether two values are one item of a holder in `arena`, through whichever views they came (`nodeIdentity`). Two equal units are one item, since nothing tells them apart; two texts, and two values that are no item, are not.
+
+### `packages/common/src/node-data.ts::NodeDataLayout`
+
+A node's layout as it crosses to native code as `$_layout`: the trivia that crosses with it, its list slots' stored layout, a snapshot node's span, a root's flanks, a list's own trailing choice (`trailing`), the node a built node was rebuilt from (`sides`, a coordinate) and the edges whose neighbour changed (`changed`). Native code reads it into `NodeLayout`. `trailing` is what a list in object storage carries in place of a record's two mask bits: an edit takes it from the list it changes, with the rest of that list's layout (`CarriedLayout`), so a parsed list's own last separator stays through any number of rebuilds and after its file is released, without native code looking the list up in its tree at render. Absent when the node has none of these.
 
 ### `packages/common/src/record-cell.ts::unpackedSite`
 
@@ -3337,10 +3343,6 @@ The text of a leaf's view: the text this draft wrote (`DraftEdit::setText`), els
 
 Writes the text of a leaf's view, checked as the kind's builder checks it (`DraftSession::leafText`). The text the leaf has already counts as no write. The leaf is made anew at its place when the draft is published, and comments the place holds are written beside it again unless the draft changed them (`#placeLeafSides`).
 
-### `packages/common/src/with-draft.ts::DraftEdit::refuseText`
-
-The refusal of a text written to a part that isn't a leaf, such as a number with its suffix or a string with its prefix: it names the parts to write instead. Every view class of a kind with slots has it as the setter of `text` (`viewClassOf`), unless a slot of the kind is named so.
-
 ### `packages/common/src/with-draft.ts::DraftEdit::writtenText`
 
 The text the draft wrote to the part its callback got, when that part is a leaf and its text was written; `updateLeaf` takes it for the leaf itself.
@@ -3987,7 +3989,7 @@ A function on the path of every read tests, and leaves the words of a refusal to
 
 ### `packages/common/src/side-next.ts::CODEC_VERSION`
 
-The version of the record codec this package reads and writes. An addon exports its own as `RECORD_CODEC_VERSION`. Words of one version can read as other fields of another without an error. `[184553472, 196612, 3, 0]` is in version 1 a read's own side record: the cell 196612 of its list of replaced ranges, its source at 3, and no spans and starts yet. In this version it is one whose source is at 196612 and whose spans and starts are at 3. No mask tells the two apart, so `sideFormatOf` compares the versions before a word is read.
+The version of the record codec this package reads and writes. An addon exports its own as `RECORD_CODEC_VERSION`. Words of one version can read as other fields of another without an error. `[143, 5, 12, 3, 0, 2147483679, 1, 2, 3, 0, 2, 5, 6, 10, 14, 2]` is in version 1 the side record of a list with a place, edges, a span, the five words `2, 5, 6, 10, 14` of the node it was rebuilt from, and the delimiters 2. In this version the first of those five words is a replacement table and the second, 5, the delimiters. No mask tells the two apart, so `sideFormatOf` compares the versions before a word is read.
 
 ### `packages/common/src/side-next.ts::SideConstants`
 

@@ -41,6 +41,11 @@ pub mod field {
     pub const CHANGED_TRAILING: u32 = super::mask::CHANGED_TRAILING;
     pub const DELIMITER: u32 = super::mask::DELIMITER;
     pub const SEPARATOR_KIND: u32 = super::mask::SEPARATOR_KIND;
+    /// A list's own trailing choice, two bits that take no words: whether it
+    /// holds one, and whether that is for a separator after its last item
+    /// (`SideRecord::trailing_choice`).
+    pub const TRAILING_CHOICE: u32 = super::mask::TRAILING_CHOICE;
+    pub const TRAILING_CHOICE_VALUE: u32 = super::mask::TRAILING_CHOICE_VALUE;
     pub const LEADING: u32 = super::mask::LEADING;
     pub const TRAILING: u32 = super::mask::TRAILING;
     pub const INNER: u32 = super::mask::INNER;
@@ -119,13 +124,16 @@ pub(crate) mod mask {
     pub const NEXT: u32 = 1 << 23;
     pub const REPLACED: u32 = 1 << 24;
     pub const SPANS_AND_STARTS: u32 = 1 << 25;
+    pub const TRAILING_CHOICE: u32 = 1 << 26;
     pub const BREAKS_LF: u32 = 1 << 27;
     pub const AT_SITE: u32 = 1 << 28;
+    /// Set only beside `TRAILING_CHOICE` (`super::read_mask`).
+    pub const TRAILING_CHOICE_VALUE: u32 = 1 << 29;
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    /// Every field a side record holds: bit 26 names none.
-    pub const ALL: u32 = ((1 << 29) - 1) & !(1 << 26);
+    /// Every field a side record holds.
+    pub const ALL: u32 = (1 << 30) - 1;
     /// A source side record (`super::READ_SIDE_MASK`) whose source spells
     /// each line break outside its tokens `\r\n`; refused in any other side
     /// record and beside `BREAKS_LF` (`super::read_mask`).
@@ -916,6 +924,12 @@ pub struct SideRecord {
     pub delimiter: Option<Delimiter>,
     /// A list's chosen separator setting, a builder's preference.
     pub separator_kind: Option<KindId>,
+    /// A list's own choice for (`true`) or against a separator after its
+    /// last item, which its delimiters default takes when no setting says
+    /// otherwise: its read takes it from its source (`hydrate::parsed_side`),
+    /// and each copy of the record keeps it. None for a list that has made
+    /// none.
+    pub trailing_choice: Option<bool>,
     /// A root's stamped flanks (`layout_kinds::Flanks`).
     pub flanks: crate::layout_kinds::Flanks,
     pub slots: Vec<SideSlot>,
@@ -1169,6 +1183,11 @@ impl SideRecord {
             flags |= mask::SEPARATOR_KIND;
             words(&[u32::from(kind.0)]);
         }
+        flags |= match self.trailing_choice {
+            None => 0,
+            Some(false) => mask::TRAILING_CHOICE,
+            Some(true) => mask::TRAILING_CHOICE | mask::TRAILING_CHOICE_VALUE,
+        };
         if !self.flanks.is_none() {
             flags |= mask::FLANKS;
             words(&[self.flanks.word()]);
@@ -1369,6 +1388,7 @@ impl SideRecord {
         record.changed = ChangedEdges { leading: has(mask::CHANGED_LEADING), trailing: has(mask::CHANGED_TRAILING) };
         record.held_by_error = has(mask::HELD_BY_ERROR);
         record.breaks = breaks_of(flags);
+        record.trailing_choice = has(mask::TRAILING_CHOICE).then_some(has(mask::TRAILING_CHOICE_VALUE));
         let mut found = ListsAt::default();
         each_field(&mut fields, at, flags, #[inline(always)] |field| {
             found.keep(&field);
@@ -1704,11 +1724,13 @@ impl<'a> HolderRows<'a> {
 
 /// A side record's mask, its first word, refused when it names no field or
 /// a bit past the fields, save `mask::BREAKS_CRLF` on a source side record
-/// that does not hold `mask::BREAKS_LF` too.
+/// that does not hold `mask::BREAKS_LF` too, and when it holds a trailing
+/// choice's value without the choice.
 fn read_mask(fields: &mut Fields<'_>) -> Result<u32, ArenaError> {
     let [flags] = fields.array()?;
     let named = flags & !mask::BREAKS_CRLF;
-    if named & !mask::ALL != 0 || named == 0 || (flags & mask::BREAKS_CRLF != 0 && named != READ_SIDE_MASK) {
+    let value_alone = flags & mask::TRAILING_CHOICE_VALUE != 0 && flags & mask::TRAILING_CHOICE == 0;
+    if named & !mask::ALL != 0 || named == 0 || value_alone || (flags & mask::BREAKS_CRLF != 0 && named != READ_SIDE_MASK) {
         return Err(malformed("side record mask", flags));
     }
     Ok(flags)
@@ -2169,6 +2191,7 @@ mod tests {
             changed: ChangedEdges { leading: true, trailing: false },
             delimiter: Some(Delimiter::TRAILING),
             separator_kind: Some(KindId(12)),
+            trailing_choice: Some(true),
             flanks: crate::layout_kinds::Flanks { before: crate::layout_kinds::LayoutKinds::NEWLINE, after: crate::layout_kinds::LayoutKinds::NONE },
             slots: vec![
                 SideSlot {
@@ -2472,6 +2495,8 @@ mod tests {
             SideRecord { delimiter: Some(Delimiter::NONE), ..SideRecord::default() },
             SideRecord { delimiter: Some(Delimiter::TRAILING_IF_BROKEN), ..SideRecord::default() },
             SideRecord { separator_kind: whole.separator_kind, ..SideRecord::default() },
+            SideRecord { trailing_choice: Some(true), ..SideRecord::default() },
+            SideRecord { trailing_choice: Some(false), ..SideRecord::default() },
             SideRecord { flanks: whole.flanks, ..SideRecord::default() },
             SideRecord { slots: whole.slots, ..SideRecord::default() },
             SideRecord { parent: whole.parent, ..SideRecord::default() },
@@ -2635,6 +2660,9 @@ mod tests {
             vec![mask::SIDES, 1, 2, 3, 9, 4],
             vec![mask::DELIMITER, 8],
             vec![mask::DELIMITER],
+            vec![mask::TRAILING_CHOICE_VALUE],
+            vec![mask::TRAILING_CHOICE_VALUE | mask::SEPARATOR_KIND, 7],
+            vec![mask::LEADING | mask::TRAILING_CHOICE, 0],
             vec![mask::SEPARATOR_KIND, 70_000],
             vec![mask::SLOTS, u32::MAX],
             vec![mask::SLOTS, 1, 2, 70_002, 0, 0, 0, 0],

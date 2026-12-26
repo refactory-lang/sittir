@@ -1,12 +1,18 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
 import { layoutWorkOf } from '../src/validate/stored-layout.ts';
 
 const ts = await createEngine(typescript, { nodeStorage: 'object' });
 const work = await layoutWorkOf('typescript');
+const rs = await createEngine(rust, { nodeStorage: 'object' });
+const rustWork = await layoutWorkOf('rust');
 
-afterAll(() => ts.dispose());
+afterAll(() => {
+	ts.dispose();
+	rs.dispose();
+});
 
 const ROOT_DESCENT_CEILING = 12;
 
@@ -57,5 +63,18 @@ describe('a render moves one cursor through the tree it reads', () => {
 		const [small, large] = [codemodDescents(20), codemodDescents(80)];
 		expect(large).toBe(small);
 		expect(large).toBeLessThanOrEqual(ROOT_DESCENT_CEILING);
+	});
+});
+
+describe('a rebuilt list renders without its tree', () => {
+	it('a list given built items keeps its last separator and takes no step through the tree it was read from', () => {
+		const root = rs.parse('fn m() { f(a, b,); }\n');
+		const list = root.$query().$descendants.ofType(rs.kinds.ArgumentsElements).at(0);
+		if (list === undefined || !rs.is.argumentsElements(list)) throw new Error('expected the arguments');
+		const rebuilt = list.$with.items(rs.build.identifier('z'));
+		const before = rustWork(root);
+		expect(rebuilt.$render()).toBe('z,');
+		const after = rustWork(root);
+		expect(Object.fromEntries(Object.entries(after).map(([key, count]) => [key, count - before[key as keyof typeof before]]))).toEqual({ cursorClimbs: 0, siblingSteps: 0, rootDescents: 0, depthNodes: 0, treeReads: 0 });
 	});
 });

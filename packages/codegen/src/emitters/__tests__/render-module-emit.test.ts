@@ -336,7 +336,7 @@ describe('render options on nodes', () => {
 		const listFill = prepareBody(src, 'FormalParametersElements');
 		expect(listFill).not.toContain('SEPARATOR_SPACE');
 		expect(listFill).toMatch(
-			/let delimiter = ::sittir_core::prepare::source_trailing_delimiter\(::sittir_core::prepare::LayoutTarget::sides\(&parts\.layout, overlay\)\.as_ref\(\), ::sittir_core::types::KindId\(\d+\), ctx\.options\.delimiter_at\(options::DELIM_FORMAL_PARAMETERS_ELEMENTS_ITEM\), ctx\);\n\s*::sittir_core::prepare::Setting::fill\(&mut parts\.delimiter, overlay, delimiter\);/
+			/let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter\(&parts\.layout, overlay, ctx\.options\.delimiter_at\(options::DELIM_FORMAL_PARAMETERS_ELEMENTS_ITEM\)\)\?;\n\s*::sittir_core::prepare::Setting::fill\(&mut parts\.delimiter, overlay, delimiter\);/
 		);
 		expect(extractStructBody(src, 'FormalParametersElementsNode')).toMatch(
 			/    #\[space\(slot = \d+, side = before, site = options::SITE_FORMAL_PARAMETERS_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE\)\]\n    pub item_separator_space_before: Option<KindId>,/

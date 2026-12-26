@@ -563,6 +563,26 @@ impl Delimiter {
     pub const fn within(self, allowed: Self) -> bool {
         self.0 & !allowed.0 == 0
     }
+
+    /// The trailing choice a list makes whose read stamped this set on it
+    /// (`layout::NodeLayout::trailing`): for a separator after its last item
+    /// when the set holds `TRAILING`.
+    #[must_use]
+    pub(crate) const fn trailing_choice(self) -> bool {
+        self.has(Self::TRAILING)
+    }
+
+    /// The set with its `TRAILING` delimiter as a list's trailing choice
+    /// says (`layout::NodeLayout::trailing`): added for `true`, removed for
+    /// `false`, left as it is for none.
+    #[must_use]
+    pub(crate) const fn chosen(self, trailing: Option<bool>) -> Self {
+        match trailing {
+            None => self,
+            Some(true) => self.with(Self::TRAILING),
+            Some(false) => self.without(Self::TRAILING),
+        }
+    }
 }
 
 id_newtype! {

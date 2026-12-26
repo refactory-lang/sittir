@@ -172,9 +172,6 @@ const viewClasses = new WeakMap<object, Map<number, new (token: DraftToken) => D
 
 function viewClassOf(names: ReadonlySet<string>): new (token: DraftToken) => DraftView {
 	class KindView extends DraftView {}
-	if (!names.has('text')) Object.defineProperty(KindView.prototype, 'text', { set(this: DraftView) {
-		DraftView.editOf(this).refuseText(this);
-	} });
 	for (const name of names) {
 		Object.defineProperty(KindView.prototype, name, {
 			enumerable: true,
@@ -286,11 +283,6 @@ export class DraftEdit implements PartEdit {
 		if (checked === this.textOf(view)) return;
 		item.text = checked;
 		this.#writes++;
-	}
-
-	refuseText(view: object): never {
-		const { kind } = this.itemOf(view);
-		throw new TypeError(`${this.#kindName(kind)}: its text is made of its parts, so write those: ${this.#rows(kind).map(([slot]) => `draft.${slot}`).join(', ')}`);
 	}
 
 	get(view: object, name: string): unknown {

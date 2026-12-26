@@ -740,10 +740,11 @@ export function createNativeEngine<
 				writeUnitSides: (index, _read, units) => engine.writeUnitSides(written(), index, units),
 				slotLayouts: (index) => engine.slotLayouts(parsed.id, index),
 				nodeLayout: (index) => {
-					const { trivia, units, slots, flanks } = engine.nodeLayout(sides(), index);
+					const { trivia, units, slots, flanks, trailing } = engine.nodeLayout(sides(), index);
 					return {
 						...(slots !== undefined && { slots }),
 						...(flanks !== undefined && { flanks }),
+						...(trailing !== undefined && { trailing }),
 						...(trivia !== undefined && { trivia: mapTriviaEntries(trivia, (entries) => readOwnEntries(tree, entries, token)) }),
 						...(units !== undefined && { units: readOwnUnits(tree, units, token) })
 					};

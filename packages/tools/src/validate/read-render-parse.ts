@@ -531,8 +531,9 @@ function commonPrefixLength(a: string, b: string): number {
  * through `view`, the view the render read), which names no tree. A
  * storage-less trivia entry keeps only its text and its kind,
  * `{ $type, $text }`, an ERROR's in-line adjacency (`$before`, `$after`)
- * kept beside it. A node's list slots' stored layout (`$_layout.slots`)
- * travels as it is.
+ * kept beside it. A node's list slots' stored layout (`$_layout.slots`) and
+ * a list's own trailing choice (`$_layout.trailing`) travel as they are; a
+ * root's flanks don't, so its edges are its options'.
  */
 export function selfContainedRenderInput(data: unknown, view: KindView): unknown {
 	const hasStorage = (record: Record<string, unknown>): boolean => Object.keys(record).some(isStorageKey);
@@ -552,6 +553,7 @@ export function selfContainedRenderInput(data: unknown, view: KindView): unknown
 	const layoutOf = (layout: NodeDataLayout): Record<string, unknown> => ({
 		...(layout.trivia === undefined ? {} : { trivia: mapTriviaEntries(layout.trivia as TriviaSides<unknown>, walkTrivia) }),
 		...(layout.slots === undefined ? {} : { slots: layout.slots }),
+		...(layout.trailing === undefined ? {} : { trailing: layout.trailing }),
 		...(layout.changed === undefined ? {} : { changed: layout.changed }),
 		...(layout.units === undefined ? {} : { units: layout.units.map((unit) => ({ ...(unit as object), ...mapTriviaEntries(unit as TriviaSides<unknown>, walkTrivia) })) })
 	});

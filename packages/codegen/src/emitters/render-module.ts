@@ -2725,19 +2725,9 @@ function preparedEdgesOf(plan: RenderPlan, node: AssembledNode, templateBody: Bo
 	return { kindId: node.kindId, ...(before === undefined ? {} : { before: rustFieldIdent(before) }), ...(after === undefined ? {} : { after: rustFieldIdent(after) }) };
 }
 
-function preparedDelimiterOf(plan: RenderPlan, node: AssembledList, kindEntries: readonly KindEnumEntry[]): PrepareFunctionInput['delimiter'] {
+function preparedDelimiterOf(plan: RenderPlan, node: AssembledList): PrepareFunctionInput['delimiter'] {
 	const site = delimiterSiteOf(plan, node)?.constName;
-	if (site === undefined || node.trailingDelimiter !== 'optional') return site === undefined ? undefined : { site };
-	const sourceKindId = findKindEntry(kindEntries, node.kind)?.id;
-	if (sourceKindId === undefined) {
-		throw emitShapeFailure({
-			code: 'trailing-delimiter-without-kind-id',
-			ownerKind: node.kind,
-			message: `list '${node.kind}' has an optional trailing delimiter and no kind id to find its source by`,
-			details: {}
-		});
-	}
-	return { site, sourceKindId };
+	return site === undefined ? undefined : { site, trailingChoice: node.trailingDelimiter === 'optional' };
 }
 
 function prepareFunctionOf(
@@ -2757,7 +2747,7 @@ function prepareFunctionOf(
 	const separator = list === undefined ? undefined : separatorSiteOf(plan, list)?.constName;
 	const rootFlanks = rootFlanksOf(plan, node, fillFields);
 	const edges = preparedEdgesOf(plan, node, templateBody);
-	const delimiter = list === undefined ? undefined : preparedDelimiterOf(plan, list, kindEntries);
+	const delimiter = list === undefined ? undefined : preparedDelimiterOf(plan, list);
 	const delimiters = delimitersOf(node, kindEntries);
 	return {
 		...own,

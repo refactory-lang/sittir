@@ -490,11 +490,12 @@ macro_rules! napi_engine {
         }
 
         /// What `triviaSide`, `unitSides` and `slotLayouts` answer for the
-        /// node at `index` of the live tree `treeId`, and a root's flanks
-        /// (`Flanks::word`), in one call: `{ trivia?, units?, slots?,
-        /// flanks? }`, each field and each side only when it holds
-        /// something. Refuses as `triviaSide` does.
-        #[::napi_derive::napi(ts_return_type = "{ trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number }")]
+        /// node at `index` of the live tree `treeId`, a root's flanks
+        /// (`Flanks::word`) and a list's trailing choice
+        /// (`NodeLayout::trailing`), in one call: `{ trivia?, units?,
+        /// slots?, flanks?, trailing? }`, each field and each side only
+        /// when it holds something. Refuses as `triviaSide` does.
+        #[::napi_derive::napi(ts_return_type = "{ trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean }")]
         pub fn node_layout(env: ::napi::Env, tree_id: $crate::types::TreeId, index: $crate::types::NodeIndex) -> ::napi::Result<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>> {
             with_live_node(&env, tree_id, index, |parsed, index| Ok(parsed.node_layout(index)))
         }
@@ -943,6 +944,12 @@ macro_rules! napi_engine {
             pub const SIDE_FIELD_DELIMITER: u32 = $crate::arena::side::field::DELIMITER;
             #[::napi_derive::napi]
             pub const SIDE_FIELD_SEPARATOR_KIND: u32 = $crate::arena::side::field::SEPARATOR_KIND;
+            /// A list's own trailing choice, two bits of the mask that take
+            /// no words (`arena::side::field::TRAILING_CHOICE`).
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_TRAILING_CHOICE: u32 = $crate::arena::side::field::TRAILING_CHOICE;
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_TRAILING_CHOICE_VALUE: u32 = $crate::arena::side::field::TRAILING_CHOICE_VALUE;
             /// A side record of rows' fields, each one's mask bit, and the
             /// words a site takes in its table (`arena::side::RowFields`).
             #[::napi_derive::napi]
@@ -2348,10 +2355,6 @@ where
 
     fn token_breaks(&self, at: crate::slot::NodeIdOrCoordinate<'_>, layout: &dyn Fn(crate::types::KindId) -> bool) -> Vec<u32> {
         self.table(at).token_breaks(at, layout)
-    }
-
-    fn list_delimiter(&self, at: crate::slot::NodeIdOrCoordinate<'_>, kind: crate::types::KindId) -> Option<crate::types::Delimiter> {
-        self.table(at).list_delimiter(at, kind)
     }
 
     fn for_each_edge_level(&self, at: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side, f: &mut dyn FnMut(crate::render::EdgeLevel)) {

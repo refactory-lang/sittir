@@ -40,10 +40,16 @@ pub struct NodeLayout<T> {
     /// none.
     pub flanks: crate::layout_kinds::Flanks,
     /// The node a built node was rebuilt from (`$_layout.sides`). It names the
-    /// built node's frame as `at` names a read node's, and a list takes its
-    /// trailing delimiter from it (`prepare::source_trailing_delimiter`). The
-    /// built node's sides and slot layouts are the ones it holds itself.
+    /// built node's frame as `at` names a read node's. The built node's sides
+    /// and slot layouts are the ones it holds itself.
     pub sides: Option<NodeCoordinate>,
+    /// A list's own choice for (`true`) or against a separator after its
+    /// last item (`$_layout.trailing`), which its delimiters default takes
+    /// when no setting says otherwise (`prepare::LayoutTarget::chosen_delimiter`):
+    /// a parsed list's as its read stamped its delimiters, carried by each
+    /// copy and each list its items were set on, never by a list put in its
+    /// place. None for a list that has made none.
+    pub trailing: Option<bool>,
     /// The edges whose neighbour a built holder changed (`$_layout.changed`):
     /// at prepare the node's sides there drop their layout runs and balance
     /// the depth of the runs they keep (`trivia::on_changed_edge`).
@@ -75,7 +81,7 @@ pub struct NodeLayout<T> {
 
 impl<T: HeapBytes> HeapBytes for NodeLayout<T> {
     fn heap_bytes(&self) -> usize {
-        let Self { trivia, edges, at, span, flanks, sides, changed: crate::slot::ChangedEdges { leading: _, trailing: _ }, units, slots, captures, unit_rows } = self;
+        let Self { trivia, edges, at, span, flanks, sides, trailing: _, changed: crate::slot::ChangedEdges { leading: _, trailing: _ }, units, slots, captures, unit_rows } = self;
         trivia.heap_bytes()
             + edges.heap_bytes()
             + at.heap_bytes()
@@ -350,6 +356,7 @@ impl<T> Default for NodeLayout<T> {
             span: None,
             flanks: crate::layout_kinds::Flanks::default(),
             sides: None,
+            trailing: None,
             changed: crate::slot::ChangedEdges { leading: false, trailing: false },
             units: Vec::new(),
             slots: Vec::new(),
@@ -377,8 +384,8 @@ pub trait Layout {
     fn edges_mut(&mut self) -> &mut Edges;
     /// The stored layout of the node's list slot `slot` (`SlotLayout`).
     fn slot(&self, slot: &str) -> Option<&SlotLayout>;
-    /// The node a built node was rebuilt from (`NodeLayout::sides`).
-    fn sides(&self) -> Option<&crate::slot::NodeCoordinate>;
+    /// A list's own trailing choice (`NodeLayout::trailing`).
+    fn trailing(&self) -> Option<bool>;
     /// Where a snapshot node lies, and how far its leading and trailing
     /// trivia reach (`NodeLayout::span`).
     fn snapshot_edge(&self) -> Option<crate::prepare::SnapshotEdge>;
@@ -416,8 +423,8 @@ impl<T: Prepare + TriviaSeam> Layout for Option<Box<NodeLayout<T>>> {
         slot_layout(self.as_deref(), slot)
     }
 
-    fn sides(&self) -> Option<&crate::slot::NodeCoordinate> {
-        self.as_ref()?.sides.as_ref()
+    fn trailing(&self) -> Option<bool> {
+        self.as_ref()?.trailing
     }
 
     fn snapshot_edge(&self) -> Option<crate::prepare::SnapshotEdge> {
@@ -506,8 +513,8 @@ impl<L: Layout + ?Sized> Layout for &mut L {
         (**self).slot(slot)
     }
 
-    fn sides(&self) -> Option<&crate::slot::NodeCoordinate> {
-        (**self).sides()
+    fn trailing(&self) -> Option<bool> {
+        (**self).trailing()
     }
 
     fn snapshot_edge(&self) -> Option<crate::prepare::SnapshotEdge> {
@@ -669,6 +676,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue
                     ),
                     None => None,
                 },
+                trailing: property(env, napi_val, c"trailing")?,
                 units: property(env, napi_val, c"units")?.unwrap_or_default(),
                 slots: property(env, napi_val, c"slots")?.unwrap_or_default(),
                 captures: Vec::new(),
@@ -762,7 +770,7 @@ impl ::napi::bindgen_prelude::ToNapiValue for StoredLayout {
 
 #[cfg(feature = "napi-bindings")]
 impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for NodeLayout<T> {
-    /// `{ trivia?, at?, span?, flanks?, units?, slots? }`, each only when present: what a read writes.
+    /// `{ trivia?, at?, span?, flanks?, trailing?, units?, slots? }`, each only when present: what a read writes.
     /// The edges never cross back.
     unsafe fn to_napi_value(env: ::napi::sys::napi_env, val: Self) -> ::napi::Result<::napi::sys::napi_value> {
         use crate::boundary::{object_with_present, present, present_with};
@@ -773,6 +781,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for NodeLay
                 present_with(c"at", val.at, |at| crate::slot::coordinate_to_napi(env, &at))?,
                 present(env, c"span", val.span)?,
                 present(env, c"flanks", (!val.flanks.is_none()).then(|| val.flanks.word()))?,
+                present(env, c"trailing", val.trailing)?,
                 present(env, c"units", (!val.units.is_empty()).then_some(val.units))?,
                 present(env, c"slots", (!val.slots.is_empty()).then_some(val.slots))?,
             ])
@@ -1148,5 +1157,39 @@ mod tests {
         let through_trait = written(&|w| Some(&layout).render_inner(w));
         assert!(through_trait.starts_with("/* a */"));
         assert_eq!(through_trait, written(&|w| crate::trivia::render_inner(layout.trivia.as_ref(), w)));
+    }
+
+    /// The delimiters a list with the trailing choice `choice` takes where its options' default is `default`, through its layout as a prepare reads it.
+    fn chosen(choice: Option<bool>, default: u8) -> u8 {
+        use crate::prepare::LayoutTarget as _;
+        let layout: Option<Box<crate::layout::NodeLayout<MockTrivia>>> = Some(Box::new(crate::layout::NodeLayout { trailing: choice, ..crate::layout::NodeLayout::default() }));
+        layout.chosen_delimiter(&(), crate::types::Delimiter(default)).expect("a native layout refuses nothing").get()
+    }
+
+    #[test]
+    fn a_list_s_trailing_choice_for_a_separator_adds_it_to_the_default() {
+        assert_eq!(chosen(Some(true), 0), 2);
+        assert_eq!(chosen(Some(true), 4), 6);
+    }
+
+    #[test]
+    fn a_list_s_trailing_choice_against_a_separator_clears_a_trailing_default() {
+        assert_eq!(chosen(Some(false), 2), 0);
+        assert_eq!(chosen(Some(false), 6), 4, "only the trailing bit changes");
+    }
+
+    #[test]
+    fn a_list_that_made_no_trailing_choice_takes_the_options_default() {
+        assert_eq!(chosen(None, 0), 0);
+        assert_eq!(chosen(None, 2), 2);
+        assert_eq!(chosen(None, 4), 4);
+        let none: Option<Box<crate::layout::NodeLayout<MockTrivia>>> = None;
+        assert_eq!(crate::prepare::LayoutTarget::chosen_delimiter(&none, &(), crate::types::Delimiter(2)).expect("a native layout refuses nothing").get(), 2, "a node with no layout made none");
+    }
+
+    #[test]
+    fn the_leading_flag_always_comes_from_the_options_default() {
+        assert_eq!(chosen(Some(true), 1), 3);
+        assert_eq!(chosen(Some(false), 3), 1);
     }
 }

@@ -128,12 +128,16 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		}
 	});
 
-	it("writes what a copy keeps of a side record, the node it was edited from, its list's settings, its document's flanks and its slots' layouts, and reads each back", () => {
-		const whole: BuiltSide = { sides: [9, 0, 0, 3, 8], delimiter: 2, separator: 5, flanks: 1 + 8 * 2 ** 8, slots: [1, ...Array.from({ length: format!.sideRun.slots.words }, (_, n) => n + 1)] };
+	it("writes what a copy keeps of a side record, the node it was edited from, its list's settings and trailing choice, its document's flanks and its slots' layouts, and reads each back", () => {
+		const whole: BuiltSide = { sides: [9, 0, 0, 3, 8], delimiter: 2, separator: 5, trailingChoice: true, flanks: 1 + 8 * 2 ** 8, slots: [1, ...Array.from({ length: format!.sideRun.slots.words }, (_, n) => n + 1)] };
 		const fields = Object.keys(whole) as (keyof BuiltSide)[];
-		for (let held = 0; held < 2 ** fields.length; held++) {
-			const side = Object.fromEntries(fields.map((field, n) => [field, (held & (2 ** n)) === 0 ? undefined : whole[field]])) as unknown as BuiltSide;
-			expect(decodeBuiltSide([7, ...builtSideWords(side, format!)], 1, format!)).toEqual(side);
+		for (const trailingChoice of [true, false]) {
+			for (let held = 0; held < 2 ** fields.length; held++) {
+				const side = Object.fromEntries(fields.map((field, n) => [field, (held & (2 ** n)) === 0 ? undefined : field === 'trailingChoice' ? trailingChoice : whole[field]])) as unknown as BuiltSide;
+				expect(decodeBuiltSide([7, ...builtSideWords(side, format!)], 1, format!)).toEqual(side);
+			}
 		}
+		expect(builtSideWords({ sides: undefined, delimiter: undefined, separator: undefined, trailingChoice: false, flanks: undefined, slots: undefined }, format!)).toEqual([format!.sideTrailingChoice.bit]);
+		expect(() => decodeBuiltSide([format!.sideTrailingChoice.value], 0, format!)).toThrow("a trailing choice's value without the choice");
 	});
 });

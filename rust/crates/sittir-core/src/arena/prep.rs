@@ -22,7 +22,7 @@ use crate::prepare::{
 };
 use crate::record::HEADER_WORDS;
 use crate::render::{RenderError, SourceTable};
-use crate::slot::{NodeIdOrCoordinate, NodeIdOrOwnedCoordinate, SeamArm};
+use crate::slot::{NodeIdOrCoordinate, SeamArm};
 use crate::trivia::{NodeTrivia, TriviaSeam};
 use crate::trivia_store::{Place, Site, TriviaStore};
 use crate::types::{Delimiter, ItemIndex, KindId, NodeId, SiteId};
@@ -350,12 +350,13 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
         Ok(prep.view(self.key.node)?.read_node(self.key.place).map(NodeIdOrCoordinate::of))
     }
 
-    /// The node the record was rebuilt from (`NodeLayout::sides`).
-    fn rebuilt_from(&self, prep: &RecordPrep<'_, T>) -> Result<Option<NodeIdOrOwnedCoordinate>, ArenaError> {
+    /// Its own trailing choice (`NodeLayout::trailing`), from its side
+    /// record.
+    fn trailing(&self, prep: &RecordPrep<'_, T>) -> Result<Option<bool>, ArenaError> {
         if self.enveloped() {
             return Ok(None);
         }
-        Ok(self.key.side(prep)?.sides.map(super::Sides::at))
+        Ok(self.key.side(prep)?.trailing_choice)
     }
 
     /// The layouts its list slots store (`NodeLayout::slots`): a parsed
@@ -443,8 +444,8 @@ impl<'r, T: Prepare + TriviaSeam + Clone + crate::trivia::FromTriviaText + 'stat
         self.stored_slots(prep).ok()?.into_iter().find(|entry| entry.slot == slot).map(Cow::Owned)
     }
 
-    fn sides(&self, prep: &RecordPrep<'r, T>) -> Option<NodeIdOrOwnedCoordinate> {
-        self.rebuilt_from(prep).ok()?
+    fn chosen_delimiter(&self, prep: &RecordPrep<'r, T>, default: Delimiter) -> Result<Delimiter, RenderError> {
+        Ok(default.chosen(self.trailing(prep)?))
     }
 
     fn snapshot_edge(&self, prep: &RecordPrep<'r, T>) -> Option<SnapshotEdge> {

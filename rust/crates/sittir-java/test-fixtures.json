@@ -13967,6 +13967,9 @@
           "_body": {
             "$type": 255,
             "_enum_constants": {
+              "$_layout": {
+                "trailing": false
+              },
               "$type": 313,
               "_delimiter": 0,
               "_item": [
@@ -14024,6 +14027,9 @@
       "_body": {
         "$type": 255,
         "_enum_constants": {
+          "$_layout": {
+            "trailing": false
+          },
           "$type": 313,
           "_delimiter": 0,
           "_item": [
@@ -14077,6 +14083,9 @@
     "input": {
       "$type": 255,
       "_enum_constants": {
+        "$_layout": {
+          "trailing": false
+        },
         "$type": 313,
         "_delimiter": 0,
         "_item": [
@@ -14123,6 +14132,9 @@
     "expectedOutput": "SCISSOR,\nPAPER,\nSTONE",
     "grammar": "java",
     "input": {
+      "$_layout": {
+        "trailing": false
+      },
       "$type": 313,
       "_delimiter": 0,
       "_item": [
@@ -14256,6 +14268,9 @@
                 "_body": {
                   "$type": 255,
                   "_enum_constants": {
+                    "$_layout": {
+                      "trailing": false
+                    },
                     "$type": 313,
                     "_delimiter": 0,
                     "_item": [
@@ -14331,6 +14346,9 @@
             "_body": {
               "$type": 255,
               "_enum_constants": {
+                "$_layout": {
+                  "trailing": false
+                },
                 "$type": 313,
                 "_delimiter": 0,
                 "_item": [
@@ -14426,6 +14444,9 @@
           "_body": {
             "$type": 255,
             "_enum_constants": {
+              "$_layout": {
+                "trailing": false
+              },
               "$type": 313,
               "_delimiter": 0,
               "_item": [
@@ -14483,6 +14504,9 @@
       "_body": {
         "$type": 255,
         "_enum_constants": {
+          "$_layout": {
+            "trailing": false
+          },
           "$type": 313,
           "_delimiter": 0,
           "_item": [
@@ -14536,6 +14560,9 @@
     "input": {
       "$type": 255,
       "_enum_constants": {
+        "$_layout": {
+          "trailing": false
+        },
         "$type": 313,
         "_delimiter": 0,
         "_item": [
@@ -14582,6 +14609,9 @@
     "expectedOutput": "SCISSOR,\nPAPER,\nSTONE",
     "grammar": "java",
     "input": {
+      "$_layout": {
+        "trailing": false
+      },
       "$type": 313,
       "_delimiter": 0,
       "_item": [
@@ -29368,6 +29398,9 @@
           "_resources": {
             "$type": 228,
             "_resources": {
+              "$_layout": {
+                "trailing": false
+              },
               "$type": 311,
               "_delimiter": 0,
               "_item": [
@@ -29476,6 +29509,9 @@
       "_resources": {
         "$type": 228,
         "_resources": {
+          "$_layout": {
+            "trailing": false
+          },
           "$type": 311,
           "_delimiter": 0,
           "_item": [
@@ -29543,6 +29579,9 @@
     "input": {
       "$type": 228,
       "_resources": {
+        "$_layout": {
+          "trailing": false
+        },
         "$type": 311,
         "_delimiter": 0,
         "_item": [
@@ -29607,6 +29646,9 @@
     "expectedOutput": "FileInputStream input = new FileInputStream(\"file.txt\")",
     "grammar": "java",
     "input": {
+      "$_layout": {
+        "trailing": false
+      },
       "$type": 311,
       "_delimiter": 0,
       "_item": [

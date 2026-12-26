@@ -587,7 +587,7 @@ export class ObjectStorage {
 		return isObject(value) ? this.copyOf(value, tokens) : value;
 	}
 
-	#carriedLayout({ trivia, units, slots, flanks }: CarriedLayout, from: NodeData, changes: readonly SlotChange[], tokens: CopyTokens | undefined): NodeData['$_layout'] {
+	#carriedLayout({ trivia, units, slots, flanks, trailing }: CarriedLayout, from: NodeData, changes: readonly SlotChange[], tokens: CopyTokens | undefined): NodeData['$_layout'] {
 		const own = tokens === undefined ? (entry: unknown): unknown => entry : (entry: unknown): unknown => this.#ownCopy(entry, tokens);
 		const carried: NodeDataLayout = {};
 		if (trivia != null) carried.trivia = mapSideEntries(trivia as TriviaSides<unknown>, own);
@@ -597,6 +597,7 @@ export class ObjectStorage {
 		}
 		if (slots !== undefined && slots.length > 0) carried.slots = slots;
 		if (flanks !== undefined) carried.flanks = flanks;
+		if (trailing !== undefined) carried.trailing = trailing;
 		return Object.keys(carried).length === 0 ? undefined : carried;
 	}
 

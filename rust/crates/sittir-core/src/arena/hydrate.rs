@@ -1478,12 +1478,13 @@ fn abuts_next(text: &[u8], whitespace: &crate::render::WhitespaceTable, kid: &cr
 
 
 /// The list settings of a parsed record's side record: a list's
-/// delimiters, and the separator of its slot at a word
-/// (`list_slots::parsed_separator`).
+/// delimiters, the trailing choice they make (`SideRecord::trailing_choice`),
+/// and the separator of its slot at a word (`list_slots::parsed_separator`).
 #[must_use]
 pub fn parsed_side(delimiter: Option<crate::types::Delimiter>, separator: Option<(u32, KindId)>) -> SideRecord {
     let slots = separator.map(|(word, separator)| super::SideSlot { word, separator: Some(separator), ..super::SideSlot::default() }).into_iter().collect();
-    SideRecord { delimiter, slots, ..SideRecord::default() }
+    let trailing_choice = delimiter.map(crate::types::Delimiter::trailing_choice);
+    SideRecord { delimiter, trailing_choice, slots, ..SideRecord::default() }
 }
 
 /// The byte span of the child `at`, the whole source for the root, as a
@@ -1786,6 +1787,17 @@ mod tests {
     fn left_out(mut run: OpenRun, shape: RecordShape) -> Vec<bool> {
         run.leave_named_out(Some(shape), false);
         run.beside.iter().map(|beside| beside.in_cell).collect()
+    }
+
+    #[test]
+    fn a_parsed_list_s_side_record_holds_the_trailing_choice_its_delimiters_make() {
+        use crate::types::Delimiter;
+        let choice = |delimiter| parsed_side(delimiter, None).trailing_choice;
+        assert_eq!(choice(Some(Delimiter::TRAILING)), Some(true));
+        assert_eq!(choice(Some(Delimiter::LEADING.with(Delimiter::TRAILING))), Some(true));
+        assert_eq!(choice(Some(Delimiter::LEADING)), Some(false));
+        assert_eq!(choice(Some(Delimiter::NONE)), Some(false));
+        assert_eq!(choice(None), None, "a record that is no list with an optional flank makes none");
     }
 
     #[test]

@@ -18,6 +18,8 @@ export interface NodeLayoutWire<Node extends object = object> {
 	readonly slots?: readonly SlotLayoutWire[];
 	/** The gap kinds before a root's first inner entry and after its last (`flanksBeside`). */
 	readonly flanks?: number;
+	/** A list's own choice for or against a separator after its last item, as its read stamped its delimiters. */
+	readonly trailing?: boolean;
 }
 
 /** A parsed tree: the read of any node in it, and the text of any span of the source it was read from, which stays native. */

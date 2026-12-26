@@ -940,10 +940,11 @@ export interface PointSpanData {
  * A node's layout as the native node sends it (`$_layout`): the trivia that
  * crosses with it, its list slots' stored layout (`slots`, as a read gives
  * it), a snapshot node's span, the flanks of a snapshot's root as its read
- * stamped them or those an edited root carries (`flanks`), the node a built
- * node takes its missing sides and slots from (`sides`, a coordinate), and
- * the edges whose neighbour changed (`changed`), where its sides drop their
- * layout runs. Absent when the node has none of these.
+ * stamped them or those an edited root carries (`flanks`), a list's own
+ * trailing choice (`trailing`), the node a built node takes its missing sides
+ * and slots from (`sides`, a coordinate), and the edges whose neighbour
+ * changed (`changed`), where its sides drop their layout runs. Absent when
+ * the node has none of these.
  */
 export interface NodeDataLayout {
 	trivia?: unknown;
@@ -951,11 +952,12 @@ export interface NodeDataLayout {
 	slots?: readonly unknown[];
 	span?: PointSpanData;
 	flanks?: number;
+	trailing?: boolean;
 	sides?: Record<string, unknown>;
 	changed?: ChangedEdges;
 }
 
-export type CarriedLayout = Pick<NodeDataLayout, 'trivia' | 'units' | 'slots' | 'flanks'>;
+export type CarriedLayout = Pick<NodeDataLayout, 'trivia' | 'units' | 'slots' | 'flanks' | 'trailing'>;
 
 const DECIDED_LAYOUT_KEYS: ReadonlySet<string> = new Set(['at', 'trivia', 'units', 'slots', 'sides', 'changed']);
 

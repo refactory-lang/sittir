@@ -411,8 +411,9 @@ describe('the version of the record codec', () => {
 		}
 		const { RECORD_CODEC_VERSION: _version, ...unversioned } = constants;
 		expect(() => sideFormatOf(unversioned as SideConstants)).toThrow('no version');
-		// A read of that version whose list of replaced ranges is not empty: another field is taken for its source.
-		const { chunk, at } = placed([sides[4]![0]!, 196612, 3, 0]);
-		expect(decodeSideSource(chunk, at, format)).toBe(196612);
+		// A word of the place that version's record was rebuilt from is taken for the delimiters behind it.
+		const { chunk, at } = placed(sides[0]!);
+		expect(sides[0]!.at(-1)).toBe(2);
+		expect(decodeSideDelimiter(chunk, at, format)).toBe(5);
 	});
 });

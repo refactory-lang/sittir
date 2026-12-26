@@ -53,6 +53,8 @@ export interface RecordCodecConstants {
 	readonly SIDE_FIELD_CHANGED_TRAILING: number;
 	readonly SIDE_FIELD_DELIMITER: number;
 	readonly SIDE_FIELD_SEPARATOR_KIND: number;
+	readonly SIDE_FIELD_TRAILING_CHOICE: number;
+	readonly SIDE_FIELD_TRAILING_CHOICE_VALUE: number;
 	readonly SIDE_FIELD_NEXT: number;
 	readonly SIDE_FIELD_LEADING: number;
 	readonly SIDE_FIELD_TRAILING: number;
@@ -183,6 +185,8 @@ export interface CellFormat {
 	readonly sideChanged: { readonly leading: number; readonly trailing: number };
 	/** The mask bit of a list's chosen separator, the one word after its delimiters setting. */
 	readonly sideSeparatorKind: number;
+	/** The mask bits of a list's own trailing choice, which take no words: whether it holds one, and whether that is for a separator. */
+	readonly sideTrailingChoice: { readonly bit: number; readonly value: number };
 	readonly sideFlanks: { readonly bit: number };
 	readonly sideRows: SideRowFields;
 	readonly sideCodes: SideCodes;
@@ -220,7 +224,7 @@ export interface RecordListCell {
 	readonly len: number;
 }
 
-const RECORD_CODEC_VERSION = 3;
+const RECORD_CODEC_VERSION = 4;
 
 const CODEC_KEYS = [
 	'RECORD_CODEC_VERSION',
@@ -268,6 +272,8 @@ const CODEC_KEYS = [
 	'SIDE_FIELD_CHANGED_TRAILING',
 	'SIDE_FIELD_DELIMITER',
 	'SIDE_FIELD_SEPARATOR_KIND',
+	'SIDE_FIELD_TRAILING_CHOICE',
+	'SIDE_FIELD_TRAILING_CHOICE_VALUE',
 	'SIDE_FIELD_NEXT',
 	'SIDE_FIELD_LEADING',
 	'SIDE_FIELD_TRAILING',
@@ -360,6 +366,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES },
 		sideChanged: { leading: codec.SIDE_FIELD_CHANGED_LEADING, trailing: codec.SIDE_FIELD_CHANGED_TRAILING },
 		sideSeparatorKind: codec.SIDE_FIELD_SEPARATOR_KIND,
+		sideTrailingChoice: { bit: codec.SIDE_FIELD_TRAILING_CHOICE, value: codec.SIDE_FIELD_TRAILING_CHOICE_VALUE },
 		sideFlanks: { bit: codec.SIDE_FIELD_FLANKS },
 		sideRows: { next: codec.SIDE_FIELD_NEXT, leading: codec.SIDE_FIELD_LEADING, trailing: codec.SIDE_FIELD_TRAILING, inner: codec.SIDE_FIELD_INNER, sites: codec.SIDE_FIELD_SITES, siteWords: codec.SIDE_WORDS_SITE, siteSideBits: codec.SIDE_SITE_SIDE_BITS },
 		sideCodes: { leading: codec.SIDE_LEADING, trailing: codec.SIDE_TRAILING, inner: codec.SIDE_INNER },
@@ -642,6 +649,7 @@ export interface BuiltSide {
 	readonly sides: readonly number[] | undefined;
 	readonly delimiter: number | undefined;
 	readonly separator: number | undefined;
+	readonly trailingChoice: boolean | undefined;
 	readonly flanks: number | undefined;
 	readonly slots: readonly number[] | undefined;
 }
@@ -668,10 +676,14 @@ export function decodeBuiltSide(words: ArrayLike<number>, at: number, format: Ce
 		else if (field.bit === format.sideFlanks.bit) flanks = words[next];
 		next += length;
 	}
-	return { sides, delimiter, separator, flanks, slots: (mask & slots.bit) === 0 ? undefined : wordsFrom(words, next, 1 + words[next]! * slots.words) };
+	const { bit, value } = format.sideTrailingChoice;
+	const choice = mask & (bit | value);
+	if (choice === value) throw new Error(`the side record at word ${at} holds a trailing choice's value without the choice, which no writer writes`);
+	const trailingChoice = choice === 0 ? undefined : choice !== bit;
+	return { sides, delimiter, separator, trailingChoice, flanks, slots: (mask & slots.bit) === 0 ? undefined : wordsFrom(words, next, 1 + words[next]! * slots.words) };
 }
 
-export function builtSideWords({ sides, delimiter, separator, flanks, slots }: BuiltSide, format: CellFormat): number[] {
+export function builtSideWords({ sides, delimiter, separator, trailingChoice, flanks, slots }: BuiltSide, format: CellFormat): number[] {
 	const words = [0];
 	const put = (bit: number, field: readonly number[]): void => {
 		words[0] = (words[0]! | bit) >>> 0;
@@ -680,6 +692,7 @@ export function builtSideWords({ sides, delimiter, separator, flanks, slots }: B
 	if (sides !== undefined) put(format.sideSides.bit, sides);
 	if (delimiter !== undefined) put(format.sideDelimiter, [delimiter]);
 	if (separator !== undefined) put(format.sideSeparatorKind, [separator]);
+	if (trailingChoice !== undefined) put(trailingChoice ? format.sideTrailingChoice.bit | format.sideTrailingChoice.value : format.sideTrailingChoice.bit, []);
 	if (flanks !== undefined) put(format.sideFlanks.bit, [flanks]);
 	if (slots !== undefined) put(format.sideRun.slots.bit, slots);
 	return words;

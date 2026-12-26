@@ -15,7 +15,7 @@ use crate::options::Edges;
 use crate::render::{Render, RenderError, RenderResult, RenderSink};
 use crate::slot::SlotValue;
 use crate::trivia::TriviaSeam;
-use crate::types::{KindId, SiteId};
+use crate::types::{Delimiter, KindId, SiteId};
 
 /// A node's layout as its prepare reads and writes it: prepared and its edges
 /// filled.
@@ -34,8 +34,14 @@ pub trait LayoutTarget<O> {
     fn edges_mut<'s>(&'s mut self, overlay: &'s mut O) -> &'s mut Edges;
     /// The stored layout of the node's list slot `slot` (`Layout::slot`).
     fn slot(&self, overlay: &O, slot: &str) -> Option<Cow<'_, SlotLayout>>;
-    /// The node a built node was rebuilt from (`Layout::sides`).
-    fn sides(&self, overlay: &O) -> Option<crate::slot::NodeIdOrOwnedCoordinate>;
+    /// The delimiters a list takes where no setting says: `default`, its
+    /// options', with its own trailing choice (`Layout::trailing`) in place
+    /// of `default`'s `TRAILING` (`Delimiter::chosen`).
+    ///
+    /// # Errors
+    ///
+    /// What reading a record's side record refuses.
+    fn chosen_delimiter(&self, overlay: &O, default: Delimiter) -> Result<Delimiter, RenderError>;
     /// `Layout::snapshot_edge`.
     fn snapshot_edge(&self, overlay: &O) -> Option<SnapshotEdge>;
     /// `Layout::inner_item`.
@@ -57,8 +63,8 @@ impl<T: Prepare + TriviaSeam + 'static> LayoutTarget<()> for Option<Box<NodeLayo
         Layout::slot(self, slot).map(Cow::Borrowed)
     }
 
-    fn sides(&self, (): &()) -> Option<crate::slot::NodeIdOrOwnedCoordinate> {
-        Layout::sides(self).cloned().map(crate::slot::NodeIdOrOwnedCoordinate::Coordinate)
+    fn chosen_delimiter(&self, (): &(), default: Delimiter) -> Result<Delimiter, RenderError> {
+        Ok(default.chosen(Layout::trailing(self)))
     }
 
     fn snapshot_edge(&self, (): &()) -> Option<SnapshotEdge> {
@@ -87,8 +93,8 @@ impl<O, L: LayoutTarget<O> + ?Sized> LayoutTarget<O> for &mut L {
         (**self).slot(overlay, slot)
     }
 
-    fn sides(&self, overlay: &O) -> Option<crate::slot::NodeIdOrOwnedCoordinate> {
-        (**self).sides(overlay)
+    fn chosen_delimiter(&self, overlay: &O, default: Delimiter) -> Result<Delimiter, RenderError> {
+        (**self).chosen_delimiter(overlay, default)
     }
 
     fn snapshot_edge(&self, overlay: &O) -> Option<SnapshotEdge> {

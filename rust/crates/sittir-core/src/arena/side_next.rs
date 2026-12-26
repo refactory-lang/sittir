@@ -27,15 +27,13 @@ use crate::types::{Delimiter, KindId};
 pub const RECORD_CODEC_VERSION: u32 = 2;
 
 pub(crate) mod mask {
-    pub use super::super::side::mask::{AT, AT_SITE, BREAKS_LF, CHANGED_LEADING, CHANGED_TRAILING, DELIMITER, DEPTH, EDGES, FLANKS, INNER, LEADING, NEXT, SEPARATOR_KIND, SITES, SLOTS, SOURCE, SPAN, SPANS, SPANS_AND_STARTS, STARTS, TRAILING};
+    pub use super::super::side::mask::{AT, AT_SITE, BREAKS_LF, CHANGED_LEADING, CHANGED_TRAILING, DELIMITER, DEPTH, EDGES, FLANKS, INNER, LEADING, NEXT, SEPARATOR_KIND, SITES, SLOTS, SOURCE, SPAN, SPANS, SPANS_AND_STARTS, STARTS, TRAILING, TRAILING_CHOICE, TRAILING_CHOICE_VALUE};
     pub const TABLE: u32 = 1 << 3;
-    pub const TRAILING_CHOICE: u32 = 1 << 24;
-    pub const TRAILING_CHOICE_VALUE: u32 = 1 << 29;
     pub const OPAQUE_TOKEN: u32 = 1 << 30;
     /// The rows a side record holds itself: all that one a link names may
     /// hold.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES;
-    /// Every bit that names a field: bits 10, 11, 14, 17, 18, 26 and 31 name
+    /// Every bit that names a field: bits 10, 11, 14, 17, 18, 24 and 31 name
     /// none.
     pub const ALL: u32 = AT
         | EDGES
@@ -1300,7 +1298,7 @@ mod tests {
         let constants: serde_json::Map<String, Value> = constants.into_iter().map(|(name, value)| (name.to_owned(), Value::from(value))).collect();
         assert_eq!(forms()["constants"], Value::Object(constants));
         assert_eq!(mask::ALL.count_ones(), 25, "the bits that name a field");
-        assert_eq!(mask::ALL & (1 << 10 | 1 << 11 | 1 << 14 | 1 << 17 | 1 << 18 | 1 << 26 | 1 << 31), 0, "the bits that name none");
+        assert_eq!(mask::ALL & (1 << 10 | 1 << 11 | 1 << 14 | 1 << 17 | 1 << 18 | 1 << 24 | 1 << 31), 0, "the bits that name none");
     }
 
     #[test]
@@ -1861,10 +1859,12 @@ mod tests {
         let refused = &forms["refusedByVersion"];
         assert_ne!(number(&refused["version"]), RECORD_CODEC_VERSION);
         assert_eq!(refused["sides"], cases(&cells, "sides").iter().map(|side| side["words"].clone()).collect::<Value>());
-        // A read of that version whose list of replaced ranges is not empty.
+        // A word of the place that version's record was rebuilt from is taken for the delimiters behind it.
+        let words = numbers(&refused["sides"][0]);
         let mut image = BuiltImage::new();
-        let at = put(&mut image, &[numbers(&refused["sides"][4])[0], 196_612, 3, 0]);
-        assert_eq!(SideRecord::read(&image, at), Ok(SideRecord { source: Some(196_612), spans_and_starts: Some(Address(3)), trailing_choice: Some(false), breaks_lf: true, ..SideRecord::default() }));
+        let at = put(&mut image, &words);
+        assert_eq!(words.last(), Some(&2), "the delimiters its version wrote");
+        assert_eq!(SideRecord::read(&image, at).map(|side| side.delimiter), Ok(Some(Delimiter(5))));
     }
 
     #[test]

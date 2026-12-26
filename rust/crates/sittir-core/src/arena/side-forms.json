@@ -8,7 +8,7 @@
 		"NODE_ID_HOLDER_BITS": 30,
 		"NODE_ID_ITEM_BITS": 18,
 		"NODE_ID_WORD_BITS": 5,
-		"SIDE_FIELD_ALL": 2079962111,
+		"SIDE_FIELD_ALL": 2130293759,
 		"SIDE_FIELD_NEXT": 8388608,
 		"SIDE_FIELD_LEADING": 524288,
 		"SIDE_FIELD_TRAILING": 1048576,
@@ -35,7 +35,7 @@
 		"SIDE_WORDS_AT_SITE": 1,
 		"SIDE_FIELD_CHANGED_LEADING": 16,
 		"SIDE_FIELD_CHANGED_TRAILING": 32,
-		"SIDE_FIELD_TRAILING_CHOICE": 16777216,
+		"SIDE_FIELD_TRAILING_CHOICE": 67108864,
 		"SIDE_FIELD_TRAILING_CHOICE_VALUE": 536870912,
 		"SIDE_FIELD_OPAQUE_TOKEN": 1073741824
 	},
@@ -79,9 +79,9 @@
 			"words": [8388617, 16384, 65534, 32780, 3, 65534, 65536]
 		},
 		{ "name": "a link alone", "next": 16386, "words": [8388608, 16386] },
-		{ "name": "a trailing choice against a separator", "trailingChoice": false, "words": [16777216] },
-		{ "name": "a trailing choice for a separator", "trailingChoice": true, "words": [553648128] },
-		{ "name": "a trailing choice with a delimiters setting", "trailingChoice": true, "delimiter": 0, "words": [553648256, 0] },
+		{ "name": "a trailing choice against a separator", "trailingChoice": false, "words": [67108864] },
+		{ "name": "a trailing choice for a separator", "trailingChoice": true, "words": [603979776] },
+		{ "name": "a trailing choice with a delimiters setting", "trailingChoice": true, "delimiter": 0, "words": [603979904, 0] },
 		{ "name": "an opaque token", "at": { "entry": 32780, "offset": 0, "length": 5 }, "opaqueToken": true, "words": [1073741825, 5, 32780, 0] },
 		{ "name": "an opaque token's bytes without its mark", "at": { "entry": 32780, "offset": 0, "length": 5 }, "words": [1, 5, 32780, 0] },
 		{ "name": "an extended opaque token with its rows", "leading": 196612, "at": { "entry": 32780, "offset": 0, "length": 70000 }, "opaqueToken": true, "words": [1074266113, 196612, 65534, 32780, 0, 70000] },
@@ -107,7 +107,7 @@
 			"slots": [[2, 1, 0, 9, 0, 4], [7, 0, 0, 0, 0, 0], [9, 0, 0, 0, 1, 0]],
 			"depth": -2,
 			"atSite": { "word": 4, "item": 0 },
-			"words": [829957087, 196612, 0, 196628, 2, 1048576, 196644, 1048583, 196660, 5, 32780, 3, 0, 2147483679, 1, 2, 3, 0, 65536, 2, 12, 8, 3, 2, 1, 0, 9, 0, 4, 7, 0, 0, 0, 0, 0, 9, 0, 0, 0, 1, 0, 4294967294, 4]
+			"words": [880288735, 196612, 0, 196628, 2, 1048576, 196644, 1048583, 196660, 5, 32780, 3, 0, 2147483679, 1, 2, 3, 0, 65536, 2, 12, 8, 3, 2, 1, 0, 9, 0, 4, 7, 0, 0, 0, 0, 0, 9, 0, 0, 0, 1, 0, 4294967294, 4]
 		},
 		{
 			"name": "every field of a record with a link",
@@ -124,7 +124,7 @@
 			"slots": [[2, 1, 0, 9, 0, 4], [7, 0, 0, 0, 0, 0], [9, 0, 0, 0, 1, 0]],
 			"depth": -2,
 			"atSite": { "word": 4, "item": 0 },
-			"words": [830481375, 16386, 5, 32780, 3, 0, 2147483679, 1, 2, 3, 0, 65536, 2, 12, 8, 3, 2, 1, 0, 9, 0, 4, 7, 0, 0, 0, 0, 0, 9, 0, 0, 0, 1, 0, 4294967294, 4]
+			"words": [880813023, 16386, 5, 32780, 3, 0, 2147483679, 1, 2, 3, 0, 65536, 2, 12, 8, 3, 2, 1, 0, 9, 0, 4, 7, 0, 0, 0, 0, 0, 9, 0, 0, 0, 1, 0, 4294967294, 4]
 		},
 		{ "name": "no delimiters", "delimiter": 0, "words": [128, 0] },
 		{ "name": "a separator after the last item of a broken list", "delimiter": 4, "words": [128, 4] },
@@ -158,7 +158,7 @@
 			"starts": [0, 4, 11],
 			"spansAndStarts": 81920,
 			"breaksLf": true,
-			"words": [997831663, 196612, 0, 196628, 2, 1048576, 196644, 1048583, 196660, 5, 32780, 3, 0, 2147483679, 1, 2, 3, 0, 65536, 32820, 2, 12, 8, 1, 2, 1, 0, 9, 0, 4, 4294967294, 4, 2, 2147500032, 2147500148, 2147565568, 2147581952, 3, 0, 4, 11, 81920]
+			"words": [1048163311, 196612, 0, 196628, 2, 1048576, 196644, 1048583, 196660, 5, 32780, 3, 0, 2147483679, 1, 2, 3, 0, 65536, 32820, 2, 12, 8, 1, 2, 1, 0, 9, 0, 4, 4294967294, 4, 2, 2147500032, 2147500148, 2147565568, 2147581952, 3, 0, 4, 11, 81920]
 		}
 	],
 	"refused": [
@@ -168,7 +168,7 @@
 		{ "why": "the unused bit 14", "words": [16384, 2, 2147483648, 49157], "mask": true },
 		{ "why": "the unused bit 17", "words": [131072, 49161], "mask": true },
 		{ "why": "the unused bit 18", "words": [262144], "mask": true },
-		{ "why": "the unused bit 26", "words": [67108864, 1, 4], "mask": true },
+		{ "why": "the unused bit 24", "words": [16777216, 1, 4], "mask": true },
 		{ "why": "the unused bit 31", "words": [2147483648], "mask": true },
 		{ "why": "a trailing choice's value without the choice", "words": [536870912], "mask": true },
 		{ "why": "a replacement table without a base slice", "words": [8, 65536], "mask": true },
