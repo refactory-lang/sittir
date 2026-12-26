@@ -1197,3 +1197,86 @@ x = a
       (binary_expression_default
         (identifier)
         (identifier)))))
+
+================================================================================
+`bigint` as a built-in type and as a name
+================================================================================
+
+function f(bigint: bigint): bigint { return bigint; }
+let y = { bigint: 1n };
+type T = [bigint: string, bigint?: bigint];
+namespace bigint { export type A = 1 }
+let x: bigint.A;
+interface I extends bigint {}
+x = y as bigint < 1;
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (formal_parameters
+      (formal_parameters_elements
+        (required_parameter
+          (lhs_expression
+            (identifier))
+          (type_annotation
+            (predefined_type)))))
+    (type_annotation
+      (predefined_type))
+    (statement_block
+      (return_statement
+        (identifier))
+      (automatic_semicolon))
+    (automatic_semicolon))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (object
+        (object_properties
+          (pair
+            (identifier)
+            (number_bigint_decimal))))))
+  (type_alias_declaration
+    (identifier)
+    (tuple_type
+      (tuple_type_members
+        (tuple_parameter
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (optional_tuple_parameter
+          (identifier)
+          (type_annotation
+            (predefined_type))))))
+  (internal_module
+    (identifier)
+    (statement_block
+      (export_statement_default_declaration
+        (type_alias_declaration
+          (identifier)
+          (literal_type
+            (number_decimal))
+          (automatic_semicolon)))
+      (automatic_semicolon)))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (type_annotation
+        (qualified_identifier
+          (identifier)
+          (identifier)))))
+  (interface_declaration
+    (identifier)
+    (extends_type_clause
+      (identifier))
+    (interface_body))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (as_expression
+          (identifier)
+          (predefined_type))
+        (number_decimal)))))

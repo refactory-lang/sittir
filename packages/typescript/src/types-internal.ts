@@ -165,6 +165,7 @@ export interface FoldFacts {
 					readonly unknown: TSKindId.UnknownKeyword;
 					readonly never: TSKindId.NeverKeyword;
 					readonly object: TSKindId.ObjectKeyword;
+					readonly bigint: TSKindId.BigintKeyword;
 					readonly this: TSKindId.ThisType;
 				};
 				readonly leaf: Identifier;
@@ -183,6 +184,7 @@ export interface FoldFacts {
 					readonly unknown: TSKindId.UnknownKeyword;
 					readonly never: TSKindId.NeverKeyword;
 					readonly object: TSKindId.ObjectKeyword;
+					readonly bigint: TSKindId.BigintKeyword;
 					readonly this: TSKindId.ThisType;
 				};
 				readonly leaf: Identifier;

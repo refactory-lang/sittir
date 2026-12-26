@@ -690,6 +690,7 @@ export const vocabularyPaths = /* @__PURE__ */ Object.freeze([
 	'type.primitive.floating.float32',
 	'type.primitive.floating.float64',
 	'type.primitive.integral',
+	'type.primitive.integral.big',
 	'type.primitive.integral.int128',
 	'type.primitive.integral.int16',
 	'type.primitive.integral.int32',

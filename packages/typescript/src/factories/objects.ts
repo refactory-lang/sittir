@@ -1502,6 +1502,7 @@ export function place26<T>(value: T): T {
 		case TSKindId.StringKeyword:
 		case TSKindId.SymbolKeyword:
 		case TSKindId.ObjectKeyword:
+		case TSKindId.BigintKeyword:
 		case TSKindId.Undefined:
 		case TSKindId.Unique:
 		case TSKindId.UnknownKeyword:
@@ -1594,6 +1595,7 @@ export function place28<T>(value: T): T {
 		case TSKindId.StringKeyword:
 		case TSKindId.SymbolKeyword:
 		case TSKindId.ObjectKeyword:
+		case TSKindId.BigintKeyword:
 		case TSKindId.Undefined:
 		case TSKindId.Unique:
 		case TSKindId.UnknownKeyword:
@@ -2367,6 +2369,7 @@ export function place43<T>(value: T): T {
 		case TSKindId.StringKeyword:
 		case TSKindId.SymbolKeyword:
 		case TSKindId.ObjectKeyword:
+		case TSKindId.BigintKeyword:
 		case TSKindId.Undefined:
 		case TSKindId.Unique:
 		case TSKindId.UnknownKeyword:
@@ -2493,6 +2496,7 @@ export function place47<T>(value: T): T {
 		case TSKindId.StringKeyword:
 		case TSKindId.SymbolKeyword:
 		case TSKindId.ObjectKeyword:
+		case TSKindId.BigintKeyword:
 		case TSKindId.Undefined:
 		case TSKindId.Unique:
 		case TSKindId.UnknownKeyword:
@@ -2642,6 +2646,7 @@ export function place51<T>(value: T): T {
 		case TSKindId.StringKeyword:
 		case TSKindId.SymbolKeyword:
 		case TSKindId.ObjectKeyword:
+		case TSKindId.BigintKeyword:
 		case TSKindId.Undefined:
 		case TSKindId.Unique:
 		case TSKindId.UnknownKeyword:
@@ -2759,6 +2764,7 @@ export function place54<T>(value: T): T {
 		case TSKindId.StringKeyword:
 		case TSKindId.SymbolKeyword:
 		case TSKindId.ObjectKeyword:
+		case TSKindId.BigintKeyword:
 		case TSKindId.Undefined:
 		case TSKindId.Unique:
 		case TSKindId.UnknownKeyword:
@@ -2823,6 +2829,7 @@ export function place55<T>(value: T): T {
 		case TSKindId.StringKeyword:
 		case TSKindId.SymbolKeyword:
 		case TSKindId.ObjectKeyword:
+		case TSKindId.BigintKeyword:
 		case TSKindId.Undefined:
 		case TSKindId.Unique:
 		case TSKindId.UnknownKeyword:
@@ -2887,6 +2894,7 @@ export function place56<T>(value: T): T {
 		case TSKindId.StringKeyword:
 		case TSKindId.SymbolKeyword:
 		case TSKindId.ObjectKeyword:
+		case TSKindId.BigintKeyword:
 		case TSKindId.Undefined:
 		case TSKindId.Unique:
 		case TSKindId.UnknownKeyword:
@@ -3456,6 +3464,7 @@ export function place70<T>(value: T): T {
 		case TSKindId.StringKeyword:
 		case TSKindId.SymbolKeyword:
 		case TSKindId.ObjectKeyword:
+		case TSKindId.BigintKeyword:
 		case TSKindId.Undefined:
 		case TSKindId.Unique:
 		case TSKindId.UnknownKeyword:

@@ -553,6 +553,9 @@
 				"literal.number.integer.$value, its value as text": [
 					"1"
 				],
+				"literal.number.integer.big.$value, its value as text": [
+					"1n"
+				],
 				"literal.number.integer.big.$value, only a number": [
 					"1n"
 				],
@@ -596,6 +599,9 @@
 				],
 				"type.primitive.floating.float64, only the path": [
 					"number"
+				],
+				"type.primitive.integral.big, only the path": [
+					"bigint"
 				],
 				"type.primitive.never, only the path": [
 					"never"
@@ -767,7 +773,6 @@
 			"literal.number.float",
 			"literal.number.float.leading_point",
 			"literal.number.float.scientific",
-			"literal.number.integer.big",
 			"literal.number.integer.big.binary",
 			"literal.number.integer.big.hex",
 			"literal.number.integer.big.octal",
@@ -796,6 +801,7 @@
 			"type.primitive",
 			"type.primitive.boolean",
 			"type.primitive.floating.float64",
+			"type.primitive.integral.big",
 			"type.primitive.never",
 			"type.primitive.object",
 			"type.primitive.string",

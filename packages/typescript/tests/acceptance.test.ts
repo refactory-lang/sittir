@@ -249,3 +249,21 @@ describe('members on their own lines', () => {
 		expect(errorsOf(source)).toEqual([]);
 	});
 });
+
+describe('bigint', () => {
+	it.each([['type arguments on bigint', 'type T = bigint<string>;\n']])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		[
+			'bigint as every name',
+			'function f(bigint: bigint): bigint { return bigint; }\nlet y = { bigint: 1n };\ntype T = [bigint: string, bigint?: bigint];\n'
+		],
+		['namespace named bigint', 'namespace bigint { export type A = 1 }\nlet x: bigint.A;\n'],
+		['interface that extends bigint', 'interface I extends bigint {}\n'],
+		['assertion before a comparison', 'x = y as bigint < 1;\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

@@ -1749,6 +1749,7 @@ function _resolve21(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -1936,6 +1937,7 @@ function _resolve_type_arguments(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -2604,6 +2606,7 @@ function _resolve_type(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -2655,6 +2658,7 @@ function _resolve39(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -2713,6 +2717,7 @@ function _resolve_type_arguments1(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -2973,6 +2978,7 @@ function _resolve_type_annotation(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -3127,6 +3133,7 @@ function _resolve_type_annotation1(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -3168,6 +3175,7 @@ function _resolve46(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -3210,6 +3218,7 @@ function _resolve47(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
 				case TSKindId.NeverKeyword:
@@ -3239,6 +3248,8 @@ function _resolve47(v: unknown, where: string): any {
 					return TSKindId.NeverKeyword;
 				case 'object':
 					return TSKindId.ObjectKeyword;
+				case 'bigint':
+					return TSKindId.BigintKeyword;
 				case 'unique symbol':
 					return _member(where, 'unique symbol', 'Unique');
 			}
@@ -3335,6 +3346,7 @@ function _resolve50(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
 				case TSKindId.NeverKeyword:
@@ -3363,6 +3375,8 @@ function _resolve50(v: unknown, where: string): any {
 					return TSKindId.NeverKeyword;
 				case 'object':
 					return TSKindId.ObjectKeyword;
+				case 'bigint':
+					return TSKindId.BigintKeyword;
 			}
 			const lexed0 =
 				_lexed_number_hex(v) ??
@@ -3450,6 +3464,7 @@ function _resolve53(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -3501,6 +3516,7 @@ function _resolve_primary_type(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -3602,6 +3618,7 @@ function _resolve_types(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -3686,6 +3703,7 @@ function _resolve_constraint(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -3728,6 +3746,7 @@ function _resolve_default_type(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -3770,6 +3789,7 @@ function _resolve_tuple_type_members(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -3812,6 +3832,7 @@ function _resolve55(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -3951,6 +3972,7 @@ function _resolve57(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -4711,6 +4733,7 @@ function _resolve_implements_clause(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -5201,6 +5224,7 @@ function _resolve76(v: unknown, where: string): any {
 				case TSKindId.StringKeyword:
 				case TSKindId.SymbolKeyword:
 				case TSKindId.ObjectKeyword:
+				case TSKindId.BigintKeyword:
 				case TSKindId.Undefined:
 				case TSKindId.Unique:
 				case TSKindId.UnknownKeyword:
@@ -5974,7 +5998,7 @@ function _tagged30(
 			return coerceToSubscriptExpression(v as never);
 		case TSKindId.LhsExpression:
 			return coerceToLhsExpression(v as never);
-		case 528:
+		case 530:
 			return coerceToLhsExpression(v as never);
 		case TSKindId.RestPattern:
 			return coerceToRestPattern(v as never);
@@ -6445,7 +6469,7 @@ function _tagged51(
 			return coerceToParenthesizedExpression(v as never);
 		case TSKindId.LhsExpression:
 			return coerceToLhsExpression(v as never);
-		case 528:
+		case 530:
 			return coerceToLhsExpression(v as never);
 		default:
 			return _tagged29(v, where);

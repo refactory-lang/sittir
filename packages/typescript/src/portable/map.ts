@@ -6,7 +6,7 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type Pair$465 = { readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String };
+export type Pair$466 = { readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String };
 
 export interface TypeScriptMap extends V.GrammarMap {
 	readonly features: V.TypeScriptFeatures;
@@ -275,6 +275,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -285,6 +286,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -752,6 +754,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -762,6 +765,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -867,6 +871,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -877,6 +882,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -895,10 +901,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'clause.import.attributes': {
-			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$465'>;
+			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$466'>;
 		};
 		readonly 'clause.import.attributes.legacy': {
-			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$465'>;
+			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$466'>;
 		};
 		readonly 'comment.block': {
 			readonly $forms: V.Form<'$value'>;
@@ -970,6 +976,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -980,6 +987,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -1197,6 +1205,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -1207,6 +1216,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -1232,7 +1242,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$468'>;
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$470'>;
 			readonly $forms: V.Form<'name' | 'path', 'module'> | V.Form<'module' | 'name', 'path'>;
 		};
 		readonly 'declaration.import.clause': {
@@ -1552,6 +1562,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -1562,6 +1573,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -1876,6 +1888,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -1886,6 +1899,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -2200,6 +2214,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -2210,6 +2225,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -2524,6 +2540,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -2534,6 +2551,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -2708,6 +2726,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -2718,6 +2737,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -2892,6 +2912,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -2902,6 +2923,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -3076,6 +3098,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -3086,6 +3109,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -3260,6 +3284,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -3270,6 +3295,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -3444,6 +3470,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -3454,6 +3481,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -3628,6 +3656,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -3638,6 +3667,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -3812,6 +3842,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -3822,6 +3853,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -3996,6 +4028,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -4006,6 +4039,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -6914,6 +6948,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -6924,6 +6959,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -7200,6 +7236,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -7210,6 +7247,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -7486,6 +7524,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -7496,6 +7535,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -7772,6 +7812,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -7782,6 +7823,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -8058,6 +8100,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -8068,6 +8111,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -8344,6 +8388,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -8354,6 +8399,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -8630,6 +8676,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -8640,6 +8687,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -8916,6 +8964,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -8926,6 +8975,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -9202,6 +9252,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -9212,6 +9263,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -9488,6 +9540,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -9498,6 +9551,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -9774,6 +9828,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -9784,6 +9839,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -10060,6 +10116,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -10070,6 +10127,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -10346,6 +10404,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -10356,6 +10415,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -10529,6 +10589,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -10539,6 +10600,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -10712,6 +10774,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -10722,6 +10785,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -10895,6 +10959,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -10905,6 +10970,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -11085,6 +11151,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -11095,6 +11162,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -11416,6 +11484,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -11426,6 +11495,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -11747,6 +11817,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -11757,6 +11828,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -12078,6 +12150,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -12088,6 +12161,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -12409,6 +12483,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -12419,6 +12494,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -12600,6 +12676,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -12610,6 +12687,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -12791,6 +12869,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -12801,6 +12880,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -12982,6 +13062,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -12992,6 +13073,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -13173,6 +13255,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -13183,6 +13266,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -13364,6 +13448,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -13374,6 +13459,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -13555,6 +13641,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -13565,6 +13652,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -13746,6 +13834,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -13756,6 +13845,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -13937,6 +14027,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -13947,6 +14038,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -14128,6 +14220,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -14138,6 +14231,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -14319,6 +14413,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -14329,6 +14424,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -14510,6 +14606,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -14520,6 +14617,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -14701,6 +14799,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -14711,6 +14810,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -15032,6 +15132,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -15042,6 +15143,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -15363,6 +15465,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -15373,6 +15476,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -15694,6 +15798,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -15704,6 +15809,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -16018,6 +16124,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -16028,6 +16135,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -16304,6 +16412,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -16314,6 +16423,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -16487,6 +16597,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -16497,6 +16608,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -16670,6 +16782,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -16680,6 +16793,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -16853,6 +16967,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -16863,6 +16978,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -17036,6 +17152,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -17046,6 +17163,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -17322,6 +17440,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -17332,6 +17451,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -17608,6 +17728,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -17618,6 +17739,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -17894,6 +18016,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -17904,6 +18027,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -18082,6 +18206,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -18092,6 +18217,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -18164,6 +18290,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -18174,6 +18301,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -18241,6 +18369,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -18251,6 +18380,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -18316,6 +18446,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -18326,6 +18457,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -19095,6 +19227,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -19105,6 +19238,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -19308,6 +19442,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -19318,6 +19453,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -19521,6 +19657,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -19531,6 +19668,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -19734,6 +19872,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -19744,6 +19883,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -19935,6 +20075,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -19945,6 +20086,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -20013,6 +20155,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -20023,6 +20166,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -20208,6 +20352,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -20218,6 +20363,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -20285,6 +20431,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -20295,6 +20442,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -20359,6 +20507,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -20369,6 +20518,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -20445,6 +20595,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -20455,6 +20606,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -20793,6 +20945,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -20803,6 +20956,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -21433,7 +21587,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
-				readonly pair$465: V.Form<
+				readonly pair$466: V.Form<
 					'value',
 					never,
 					{
@@ -21713,6 +21867,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -21723,6 +21878,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -21794,6 +21950,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -21804,6 +21961,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -21872,6 +22030,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -21882,6 +22041,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -29634,6 +29794,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -29644,6 +29805,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -29860,6 +30022,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -29870,6 +30033,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -29981,6 +30145,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -29991,6 +30156,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -30167,6 +30333,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -30177,6 +30344,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -30397,6 +30565,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -30407,6 +30576,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -30578,6 +30748,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -30588,6 +30759,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -30807,6 +30979,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -30817,6 +30990,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -30886,6 +31060,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -30896,6 +31071,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -31493,6 +31669,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -31503,6 +31680,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -31757,6 +31935,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -31767,6 +31946,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -32119,6 +32299,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -32129,6 +32310,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -34260,6 +34442,17 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Unmapped<'typescript:type_query_subscript_expression'>;
 			readonly $forms: V.Form<'name' | 'qualifier'>;
 			readonly $arms: {
+				readonly qualified_identifier$470: V.Form<
+					never,
+					never,
+					{
+						readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
+						readonly qualifier:
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$470'>;
+					}
+				>;
 				readonly qualified_identifier$468: V.Form<
 					never,
 					never,
@@ -34271,7 +34464,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$468'>;
 					}
 				>;
-				readonly qualified_identifier$467: V.Form<
+				readonly qualified_identifier$469: V.Form<
 					never,
 					never,
 					{
@@ -34279,7 +34472,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						readonly qualifier:
 							| V.Read<TypeScriptMap, 'identifier'>
 							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$467'>;
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$469'>;
 					}
 				>;
 				readonly nested_identifier: V.Form<
@@ -34301,7 +34494,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						readonly qualifier:
 							| V.Read<TypeScriptMap, 'identifier'>
 							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_identifier'>;
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$469'>;
 					}
 				>;
 			};
@@ -37548,6 +37741,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -37558,6 +37752,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -37622,6 +37817,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -37632,6 +37828,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -37695,6 +37892,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -37705,6 +37903,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -37727,7 +37926,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly qualifier:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$467'>;
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$468'>;
 			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -37778,6 +37977,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -37788,6 +37988,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -37848,6 +38049,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -37858,6 +38060,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -37955,6 +38158,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.optional'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -37966,6 +38170,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.rest'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38032,6 +38237,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38042,6 +38248,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38106,6 +38313,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38116,6 +38324,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38180,6 +38389,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38190,6 +38400,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38254,6 +38465,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38264,6 +38476,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38338,6 +38551,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.predicate'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38348,6 +38562,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38423,6 +38638,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38433,6 +38649,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38505,6 +38722,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38515,6 +38733,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38582,6 +38801,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38592,6 +38812,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38659,6 +38880,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38669,6 +38891,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38726,6 +38949,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38736,6 +38960,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38798,6 +39023,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38808,6 +39034,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38870,6 +39097,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38880,6 +39108,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -38962,6 +39191,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -38972,6 +39202,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39036,6 +39267,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39046,6 +39278,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39114,6 +39347,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39124,6 +39358,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39188,6 +39423,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39198,6 +39434,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39266,6 +39503,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39276,6 +39514,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39340,6 +39579,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39350,6 +39590,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39418,6 +39659,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39428,6 +39670,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39492,6 +39735,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39502,6 +39746,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39570,6 +39815,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39580,6 +39826,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39644,6 +39891,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39654,6 +39902,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39722,6 +39971,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39732,6 +39982,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39796,6 +40047,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39806,6 +40058,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39874,6 +40127,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39884,6 +40138,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -39948,6 +40203,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -39958,6 +40214,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -40026,6 +40283,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -40036,6 +40294,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -40100,6 +40359,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -40110,6 +40370,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -40178,6 +40439,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -40188,6 +40450,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -40252,6 +40515,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -40262,6 +40526,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -40330,6 +40595,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -40340,6 +40606,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -40365,6 +40632,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -40373,6 +40641,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'never'
 				| 'number'
@@ -40432,6 +40701,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -40442,6 +40712,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -40467,6 +40738,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'type.primitive.floating.float64': {
 			readonly $text: PortableTexts['type.primitive.floating.float64'];
+		};
+		readonly 'type.primitive.integral.big': {
+			readonly $text: PortableTexts['type.primitive.integral.big'];
 		};
 		readonly 'type.primitive.never': {
 			readonly $text: PortableTexts['type.primitive.never'];
@@ -40542,6 +40816,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
 				| V.Text<TypeScriptMap, 'type.primitive.object'>
 				| V.Text<TypeScriptMap, 'type.primitive.string'>
@@ -40552,6 +40827,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
+				| 'bigint'
 				| 'boolean'
 				| 'const'
 				| 'never'
@@ -40919,6 +41195,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'type.predicate': TSKindId.Asserts | TSKindId.TypePredicate;
 			readonly 'type.primitive.boolean': TSKindId.BooleanKeyword;
 			readonly 'type.primitive.floating.float64': TSKindId.NumberKeyword;
+			readonly 'type.primitive.integral.big': TSKindId.BigintKeyword;
 			readonly 'type.primitive.never': TSKindId.NeverKeyword;
 			readonly 'type.primitive.object': TSKindId.ObjectKeyword;
 			readonly 'type.primitive.string': TSKindId.StringKeyword;
@@ -41475,6 +41752,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.primitive': never;
 		readonly 'type.primitive.boolean': never;
 		readonly 'type.primitive.floating.float64': never;
+		readonly 'type.primitive.integral.big': never;
 		readonly 'type.primitive.never': never;
 		readonly 'type.primitive.object': never;
 		readonly 'type.primitive.string': never;
@@ -41700,17 +41978,17 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.import.attributes': {
 			readonly elements: {
 				readonly 'element.pair':
-					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$465['$type'] }>
-					| SupertypeSurface<Pair$465, T.BoundByKindId>
-					| SupertypeSurface<Pair$465, T.ParsedByKindId>;
+					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$466['$type'] }>
+					| SupertypeSurface<Pair$466, T.BoundByKindId>
+					| SupertypeSurface<Pair$466, T.ParsedByKindId>;
 			};
 		};
 		readonly 'clause.import.attributes.legacy': {
 			readonly elements: {
 				readonly 'element.pair':
-					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$465['$type'] }>
-					| SupertypeSurface<Pair$465, T.BoundByKindId>
-					| SupertypeSurface<Pair$465, T.ParsedByKindId>;
+					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$466['$type'] }>
+					| SupertypeSurface<Pair$466, T.BoundByKindId>
+					| SupertypeSurface<Pair$466, T.ParsedByKindId>;
 			};
 		};
 	};

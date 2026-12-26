@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'ff7b17eaf90a32ac8a9d3719ae1c3e6332cb86a726f16c73f04d3feab6ddc34e';
+export const hash = 'efc886c76fe150d5f1c8521fb51d47a6d801c1d4acfc609aef9ced5f3f5f7885';
 
 export const renames = {
 	program: 'file',
@@ -133,6 +133,7 @@ export default grammar(
 			_import_type_nested_identifier: { '0': field('qualifier'), '2': field('name') },
 			_number: { '1': field('value') },
 			_parameter_name: { '0/0': field('attributes'), '4': field('name') },
+			_type_nested_identifier: { '0': field('qualifier'), '2': field('name') },
 			abstract_class_declaration: { '0/0': field('attributes'), '1': field('abstract') },
 			abstract_method_signature_plain: { '3/0': field('generator') },
 			as_expression: { '2': field('type') },

@@ -349,13 +349,13 @@ export interface PortableIds {
 		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.VariableDeclaration;
 	element:
-		| 465
+		| 466
 		| TSKindId.OptionalTupleParameter
 		| TSKindId.Pair
 		| TSKindId.SpreadElement
 		| TSKindId.TemplateType
 		| TSKindId.TupleParameter;
-	'element.pair': 465 | TSKindId.Pair;
+	'element.pair': 466 | TSKindId.Pair;
 	'element.spread': TSKindId.SpreadElement;
 	'element.template': TSKindId.TemplateType;
 	'element.template.substitution': TSKindId.TemplateType;
@@ -363,9 +363,10 @@ export interface PortableIds {
 	'element.tuple.member': TSKindId.OptionalTupleParameter | TSKindId.TupleParameter;
 	'element.tuple.member.optional': TSKindId.OptionalTupleParameter;
 	expression:
+		| 470
 		| 468
-		| 467
 		| TSKindId.TemplateChars
+		| 469
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
 		| TSKindId.AsExpression
@@ -511,8 +512,9 @@ export interface PortableIds {
 	'expression.conditional': TSKindId.TernaryExpression;
 	'expression.function': TSKindId.FunctionExpression | TSKindId.GeneratorFunction;
 	'expression.identifier':
+		| 470
 		| 468
-		| 467
+		| 469
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -572,8 +574,9 @@ export interface PortableIds {
 	'expression.yield.delegate': TSKindId.YieldExpression;
 	file: TSKindId.Program;
 	identifier:
+		| 470
 		| 468
-		| 467
+		| 469
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -583,8 +586,9 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
 	'identifier.qualified':
+		| 470
 		| 468
-		| 467
+		| 469
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.TypeQueryMemberExpression;
@@ -685,9 +689,10 @@ export interface PortableIds {
 	'modifier.visibility.protected': TSKindId.ProtectedKeyword;
 	'modifier.visibility.public': TSKindId.PublicKeyword;
 	pattern:
+		| 470
 		| 468
-		| 467
 		| TSKindId.TemplateChars
+		| 469
 		| TSKindId.ArrayPattern
 		| TSKindId.AssignmentPattern
 		| TSKindId.DefaultKeyword
@@ -741,8 +746,9 @@ export interface PortableIds {
 	'pattern.expression.collection.list': TSKindId.ArrayPattern;
 	'pattern.expression.collection.object': TSKindId.ObjectPattern;
 	'pattern.identifier':
+		| 470
 		| 468
-		| 467
+		| 469
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -780,9 +786,10 @@ export interface PortableIds {
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
 	statement:
+		| 470
 		| 468
-		| 467
 		| TSKindId.TemplateChars
+		| 469
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -997,9 +1004,10 @@ export interface PortableIds {
 	'statement.export.all': TSKindId.ExportStatementDefaultFrom;
 	'statement.export.default': TSKindId.ExportStatementDefaultDeclaration;
 	'statement.expression':
+		| 470
 		| 468
-		| 467
 		| TSKindId.TemplateChars
+		| 469
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
 		| TSKindId.AsExpression
@@ -1083,12 +1091,14 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
+		| 470
 		| 468
-		| 467
 		| TSKindId.TemplateChars
+		| 469
 		| TSKindId.AnyKeyword
 		| TSKindId.ArrayType
 		| TSKindId.Asserts
+		| TSKindId.BigintKeyword
 		| TSKindId.BooleanKeyword
 		| TSKindId.ConditionalType
 		| TSKindId.ConstructorType
@@ -1207,8 +1217,9 @@ export interface PortableIds {
 	'type.expression.unary.typeof': TSKindId.TypeQuery;
 	'type.expression.unary.unique': TSKindId.Unique;
 	'type.identifier':
+		| 470
 		| 468
-		| 467
+		| 469
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -1259,6 +1270,7 @@ export interface PortableIds {
 	'type.predicate': TSKindId.Asserts | TSKindId.TypePredicate;
 	'type.primitive':
 		| TSKindId.AnyKeyword
+		| TSKindId.BigintKeyword
 		| TSKindId.BooleanKeyword
 		| TSKindId.NeverKeyword
 		| TSKindId.NumberKeyword
@@ -1271,6 +1283,8 @@ export interface PortableIds {
 	'type.primitive.boolean': TSKindId.BooleanKeyword;
 	'type.primitive.floating': TSKindId.NumberKeyword;
 	'type.primitive.floating.float64': TSKindId.NumberKeyword;
+	'type.primitive.integral': TSKindId.BigintKeyword;
+	'type.primitive.integral.big': TSKindId.BigintKeyword;
 	'type.primitive.never': TSKindId.NeverKeyword;
 	'type.primitive.object': TSKindId.ObjectKeyword;
 	'type.primitive.string': TSKindId.StringKeyword;
@@ -1590,6 +1604,7 @@ export interface PortableTexts {
 	'statement.try': never;
 	type:
 		| 'any'
+		| 'bigint'
 		| 'boolean'
 		| 'default'
 		| 'never'
@@ -1642,6 +1657,7 @@ export interface PortableTexts {
 	'type.predicate': never;
 	'type.primitive':
 		| 'any'
+		| 'bigint'
 		| 'boolean'
 		| 'never'
 		| 'number'
@@ -1654,6 +1670,8 @@ export interface PortableTexts {
 	'type.primitive.boolean': 'boolean';
 	'type.primitive.floating': 'number';
 	'type.primitive.floating.float64': 'number';
+	'type.primitive.integral': 'bigint';
+	'type.primitive.integral.big': 'bigint';
 	'type.primitive.never': 'never';
 	'type.primitive.object': 'object';
 	'type.primitive.string': 'string';
@@ -2563,6 +2581,7 @@ export interface PortableKindsAt {
 		readonly $path: 'type.primitive';
 		readonly boolean: PortableKindsAt['type.primitive.boolean'];
 		readonly floating: PortableKindsAt['type.primitive.floating'];
+		readonly integral: PortableKindsAt['type.primitive.integral'];
 		readonly never: PortableKindsAt['type.primitive.never'];
 		readonly object: PortableKindsAt['type.primitive.object'];
 		readonly string: PortableKindsAt['type.primitive.string'];
@@ -2577,6 +2596,11 @@ export interface PortableKindsAt {
 		readonly float64: PortableKindsAt['type.primitive.floating.float64'];
 	};
 	'type.primitive.floating.float64': { readonly $path: 'type.primitive.floating.float64' };
+	'type.primitive.integral': {
+		readonly $path: 'type.primitive.integral';
+		readonly big: PortableKindsAt['type.primitive.integral.big'];
+	};
+	'type.primitive.integral.big': { readonly $path: 'type.primitive.integral.big' };
 	'type.primitive.never': { readonly $path: 'type.primitive.never' };
 	'type.primitive.object': { readonly $path: 'type.primitive.object' };
 	'type.primitive.string': { readonly $path: 'type.primitive.string' };
@@ -4952,6 +4976,7 @@ export interface PortableIsAt {
 	> & {
 		readonly boolean: PortableIsAt['type.primitive.boolean'];
 		readonly floating: PortableIsAt['type.primitive.floating'];
+		readonly integral: PortableIsAt['type.primitive.integral'];
 		readonly never: PortableIsAt['type.primitive.never'];
 		readonly object: PortableIsAt['type.primitive.object'];
 		readonly string: PortableIsAt['type.primitive.string'];
@@ -4977,6 +5002,18 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['type.primitive.floating.float64']
+	> & {};
+	'type.primitive.integral': PortableGuard<
+		PortableIds['type.primitive.integral'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral']
+	> & { readonly big: PortableIsAt['type.primitive.integral.big'] };
+	'type.primitive.integral.big': PortableGuard<
+		PortableIds['type.primitive.integral.big'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral.big']
 	> & {};
 	'type.primitive.never': PortableGuard<
 		PortableIds['type.primitive.never'],

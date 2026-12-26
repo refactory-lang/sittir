@@ -482,6 +482,7 @@
 (predefined_type) @type.primitive
 ((predefined_type) @type.primitive.unchecked (#eq? @type.primitive.unchecked "any"))
 ((predefined_type) @type.primitive.floating.float64 (#eq? @type.primitive.floating.float64 "number"))
+((predefined_type) @type.primitive.integral.big (#eq? @type.primitive.integral.big "bigint"))
 ((predefined_type) @type.primitive.boolean (#eq? @type.primitive.boolean "boolean"))
 ((predefined_type) @type.primitive.string (#eq? @type.primitive.string "string"))
 ((predefined_type) @type.primitive.symbol (#eq? @type.primitive.symbol "symbol"))

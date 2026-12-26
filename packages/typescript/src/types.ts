@@ -82,7 +82,7 @@ export type LeafStringMap = {
 	[TSKindId.OptionalChainMarker]: '?.';
 	[TSKindId.MetaPropertyNewTarget]: 'new.target';
 	[TSKindId.MetaPropertyImportMeta]: 'import.meta';
-	[451]: '()';
+	[452]: '()';
 	[TSKindId.AutomaticSemicolon]: '\n';
 	[TSKindId.FunctionSignatureAutomaticSemicolon]: '\n';
 	[TSKindId.ThisType]: 'this';
@@ -195,6 +195,7 @@ export type LeafStringMap = {
 	[TSKindId.UnknownKeyword]: 'unknown';
 	[TSKindId.NeverKeyword]: 'never';
 	[TSKindId.ObjectKeyword]: 'object';
+	[TSKindId.BigintKeyword]: 'bigint';
 	[TSKindId.Comma]: ',';
 	[TSKindId.AmpAmp]: '&&';
 	[TSKindId.PipePipe]: '||';
@@ -239,7 +240,8 @@ export type LeafStringMap = {
 		| 'void'
 		| 'unknown'
 		| 'never'
-		| 'object';
+		| 'object'
+		| 'bigint';
 };
 
 export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
@@ -314,444 +316,445 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[69, 'let_keyword'],
 	[70, 'abstract_keyword'],
 	[71, 'accessor_keyword'],
-	[72, 'constructor_keyword'],
-	[73, 'colon'],
-	[74, 'using_keyword'],
-	[75, 'yield_keyword'],
-	[76, 'eq'],
-	[77, 'lbrack'],
-	[78, 'rbrack'],
-	[79, 'dot'],
-	[80, 'eq_gt'],
-	[81, 'qmark_dot'],
-	[82, 'plus_eq'],
-	[83, 'dash_eq'],
-	[84, 'star_eq'],
-	[85, 'slash_eq'],
-	[86, 'percent_eq'],
-	[87, 'caret_eq'],
-	[88, 'amp_eq'],
-	[89, 'pipe_eq'],
-	[90, 'gt_gt_eq'],
-	[91, 'gt_gt_gt_eq'],
-	[92, 'lt_lt_eq'],
-	[93, 'star_star_eq'],
-	[94, 'amp_amp_eq'],
-	[95, 'pipe_pipe_eq'],
-	[96, 'qmark_qmark_eq'],
-	[97, 'dot_dot_dot'],
-	[98, 'bang'],
-	[99, 'tilde'],
-	[100, 'dash'],
-	[101, 'plus'],
-	[102, 'unescaped_double_string_fragment'],
-	[103, 'unescaped_single_string_fragment'],
-	[104, 'escape_sequence'],
-	[105, 'bquote'],
-	[106, 'dollar_lbrace'],
-	[107, 'slash'],
-	[108, 'slash2'],
-	[109, 'regex_pattern'],
-	[110, 'regex_flags'],
-	[111, 'private_property_identifier'],
-	[112, 'undefined'],
-	[113, 'at'],
-	[114, 'lt'],
-	[115, 'gt'],
-	[116, 'satisfies_keyword'],
-	[117, 'implements_keyword'],
-	[118, 'interface_keyword'],
-	[119, 'qmark'],
-	[120, 'infer_keyword'],
-	[121, 'is_keyword'],
-	[122, 'keyof_keyword'],
-	[123, 'unique'],
-	[124, 'unknown_keyword'],
-	[125, 'never_keyword'],
-	[126, 'of_keyword'],
-	[127, 'comment_line'],
-	[128, 'comment_block'],
-	[129, 'number_hex'],
-	[130, 'number_float_point'],
-	[131, 'number_float_leading_point'],
-	[132, 'number_float_scientific'],
-	[133, 'number_legacy_octal'],
-	[134, 'number_decimal'],
-	[135, 'number_binary'],
-	[136, 'number_octal'],
-	[137, 'number_bigint_hex'],
-	[138, 'number_bigint_binary'],
-	[139, 'number_bigint_octal'],
-	[140, 'number_bigint_decimal'],
-	[141, 'amp_amp'],
-	[142, 'pipe_pipe'],
-	[143, 'gt_gt'],
-	[144, 'gt_gt_gt'],
-	[145, 'lt_lt'],
-	[146, 'amp'],
-	[147, 'caret'],
-	[148, 'pipe'],
-	[149, 'percent'],
-	[150, 'star_star'],
-	[151, 'lt_eq'],
-	[152, 'eq_eq'],
-	[153, 'eq_eq_eq'],
-	[154, 'bang_eq'],
-	[155, 'bang_eq_eq'],
-	[156, 'gt_eq'],
-	[157, 'qmark_qmark'],
-	[158, 'global_keyword'],
-	[159, 'dquote'],
-	[160, 'dquote2'],
-	[161, 'squote'],
-	[162, 'squote2'],
-	[163, 'plus_plus'],
-	[164, 'dash_dash'],
-	[165, 'target_keyword'],
-	[166, 'meta_keyword'],
-	[167, 'require_keyword'],
-	[168, 'asserts_keyword'],
-	[169, '_automatic_semicolon'],
-	[170, '_template_chars'],
-	[171, '_ternary_qmark'],
-	[172, 'html_comment'],
-	[173, 'jsx_text'],
-	[174, '_function_signature_automatic_semicolon'],
-	[175, '__error_recovery'],
-	[176, '_tight'],
-	[177, '_space'],
-	[178, '_tab'],
-	[179, '_newline'],
-	[180, '_blankline'],
-	[181, '_double_blankline'],
-	[182, '_indent'],
-	[183, '_dedent'],
-	[184, '_after_let'],
-	[185, '_type_member_automatic_semicolon'],
-	[186, '_after_member_name'],
-	[187, 'program'],
-	[188, 'export_statement'],
-	[189, 'namespace_export'],
-	[190, 'export_clause'],
-	[191, 'export_specifier'],
-	[192, '_module_export_name'],
-	[193, 'declaration'],
-	[194, 'import'],
-	[195, 'import_statement'],
-	[196, 'import_clause'],
-	[197, '_from_clause'],
-	[198, 'namespace_import'],
-	[199, 'named_imports'],
-	[200, 'import_specifier'],
-	[201, 'import_attribute'],
-	[202, 'statement'],
-	[203, 'expression_statement'],
-	[204, 'variable_declaration'],
-	[205, 'lexical_declaration'],
-	[206, 'using_declaration'],
-	[207, 'variable_declarator'],
-	[208, 'statement_block'],
-	[209, 'else_clause'],
-	[210, 'if_statement'],
-	[211, 'switch_statement'],
-	[212, 'for_statement'],
-	[213, 'for_in_statement'],
-	[214, '_for_header'],
-	[215, 'while_statement'],
-	[216, 'do_statement'],
-	[217, 'try_statement'],
-	[218, 'with_statement'],
-	[219, 'break_statement'],
-	[220, 'continue_statement'],
-	[221, 'debugger_statement'],
-	[222, 'return_statement'],
-	[223, 'throw_statement'],
-	[224, 'empty_statement'],
-	[225, 'labeled_statement'],
-	[226, 'switch_body'],
-	[227, 'switch_case'],
-	[228, 'switch_default'],
-	[229, 'catch_clause'],
-	[230, 'finally_clause'],
-	[231, 'parenthesized_expression'],
-	[232, 'expression'],
-	[233, 'primary_expression'],
-	[234, 'yield_expression'],
-	[235, 'object'],
-	[236, 'object_pattern'],
-	[237, 'assignment_pattern'],
-	[238, 'object_assignment_pattern'],
-	[239, 'array'],
-	[240, 'array_pattern'],
-	[241, 'qualified_identifier'],
-	[242, 'class'],
-	[243, 'class_declaration'],
-	[244, 'class_heritage'],
-	[245, 'function_expression'],
-	[246, 'function_declaration'],
-	[247, 'generator_function'],
-	[248, 'generator_function_declaration'],
-	[249, 'arrow_function'],
-	[250, '_call_signature'],
-	[251, '_formal_parameter'],
-	[252, 'optional_chain'],
-	[253, 'call_expression'],
-	[254, 'new_expression'],
-	[255, 'await_expression'],
-	[256, 'member_expression'],
-	[257, 'subscript_expression'],
-	[258, '_lhs_expression'],
-	[528, '_lhs_expression'],
-	[259, 'assignment_expression'],
-	[260, '_augmented_assignment_lhs'],
-	[261, 'augmented_assignment_expression'],
-	[262, '_initializer'],
-	[263, '_destructuring_pattern'],
-	[264, 'spread_element'],
-	[265, 'ternary_expression'],
-	[266, 'binary_expression'],
-	[267, 'unary_expression'],
-	[268, 'update_expression'],
-	[269, 'sequence_expression'],
-	[270, 'string'],
-	[271, 'template_string'],
-	[272, 'template_substitution'],
-	[273, 'regex'],
-	[274, 'number'],
-	[275, 'meta_property'],
-	[276, 'this'],
-	[277, 'super'],
-	[278, 'true'],
-	[279, 'false'],
-	[280, 'null'],
-	[281, 'arguments'],
-	[282, 'decorator'],
-	[283, 'decorator_call_expression'],
-	[284, 'class_body'],
-	[285, 'formal_parameters'],
-	[286, 'class_static_block'],
-	[287, 'pattern'],
-	[288, 'rest_pattern'],
-	[289, 'method_definition'],
-	[290, 'pair'],
-	[291, 'pair_pattern'],
-	[292, '_property_name'],
-	[293, 'computed_property_name'],
-	[294, 'public_field_definition'],
-	[295, '_import_identifier'],
-	[296, 'non_null_expression'],
-	[297, 'method_signature'],
-	[298, 'abstract_method_signature'],
-	[299, 'function_signature'],
-	[300, 'type_assertion'],
-	[301, 'as_expression'],
-	[302, 'satisfies_expression'],
-	[303, 'instantiation_expression'],
-	[304, 'extends_clause'],
-	[305, 'extends_clause_single'],
-	[306, 'implements_clause'],
-	[307, 'ambient_declaration'],
-	[308, 'abstract_class_declaration'],
-	[309, 'module'],
-	[310, 'internal_module'],
-	[311, '_module'],
-	[312, 'import_alias'],
-	[313, 'nested_type_identifier'],
-	[314, 'interface_declaration'],
-	[315, 'extends_type_clause'],
-	[316, 'enum_declaration'],
-	[317, 'enum_body'],
-	[318, 'enum_assignment'],
-	[319, 'type_alias_declaration'],
-	[320, 'accessibility_modifier'],
-	[321, 'override_modifier'],
-	[322, 'required_parameter'],
-	[323, 'optional_parameter'],
-	[324, '_parameter_name'],
-	[325, 'type_annotation'],
-	[326, 'asserts'],
-	[327, 'asserts_annotation'],
-	[328, 'type'],
-	[329, 'tuple_parameter'],
-	[330, 'optional_tuple_parameter'],
-	[331, 'optional_type'],
-	[332, 'rest_type'],
-	[333, '_tuple_type_member'],
-	[334, 'constructor_type'],
-	[335, 'primary_type'],
-	[336, 'template_type'],
-	[337, 'template_literal_type'],
-	[338, 'infer_type'],
-	[339, 'conditional_type'],
-	[340, 'generic_type'],
-	[341, 'type_predicate'],
-	[342, 'type_predicate_annotation'],
-	[343, 'type_query_member_expression'],
-	[344, 'type_query_subscript_expression'],
-	[345, 'type_query_instantiation_expression'],
-	[346, 'type_query'],
-	[347, 'index_type_query'],
-	[348, 'lookup_type'],
-	[349, 'literal_type'],
-	[350, '_number'],
-	[351, 'parenthesized_type'],
-	[352, 'predefined_type'],
-	[353, 'type_arguments'],
-	[354, 'object_type'],
-	[355, 'call_signature'],
-	[356, 'property_signature'],
-	[357, 'type_parameters'],
-	[358, 'type_parameter'],
-	[359, 'default_type'],
-	[360, 'constraint'],
-	[361, 'construct_signature'],
-	[362, 'index_signature'],
-	[363, 'array_type'],
-	[364, 'tuple_type'],
-	[365, 'readonly_type'],
-	[366, 'union_type'],
-	[367, 'intersection_type'],
-	[368, 'function_type'],
-	[369, 'export_specifiers'],
-	[370, 'import_specifiers'],
-	[371, '_class_body_member'],
-	[372, 'formal_parameters_elements'],
-	[373, 'enum_body_element_name'],
-	[374, '_enum_body_element'],
-	[375, 'enum_body_elements'],
-	[376, 'types'],
-	[377, 'type_parameters_elements'],
-	[378, 'tuple_type_members'],
-	[379, 'import_clause_group'],
-	[380, 'catch_clause_group'],
-	[381, '_get_accessor_signature'],
-	[382, '_set_accessor_signature'],
-	[383, '_for_initializer'],
-	[384, 'import_attribute_elements'],
-	[385, '_union_type_member'],
-	[386, '_intersection_type_member'],
-	[387, 'import_type_attributes'],
-	[388, '_import_type_attributes_argument'],
-	[389, '_import_type_qualifier'],
-	[390, 'import_type'],
-	[391, 'mapped_type_type_parameter'],
-	[392, '_mapped_type_name_type'],
-	[393, 'mapped_type_readonly_token'],
-	[394, 'mapped_type_question_token'],
-	[395, 'mapped_type'],
-	[396, '_identifier_name'],
-	[397, '_member_type_annotation'],
-	[398, 'for_declaration'],
-	[399, 'for_binding'],
-	[400, 'object_type_content'],
-	[401, 'literal_type_negative_number'],
-	[402, 'number_bigint'],
-	[403, 'binary_expression_in'],
-	[404, 'binary_expression_default'],
-	[405, 'default_case_label'],
-	[406, 'empty_member'],
-	[407, 'class_body_member_method'],
-	[408, 'class_body_member_method_sig'],
-	[409, 'class_body_member_declaration'],
-	[410, 'ambient_declaration_global'],
-	[411, 'import_statement_clause'],
-	[412, 'yield_expression_delegate'],
-	[413, 'optional_chain_marker'],
-	[414, 'import_specifier_name'],
-	[415, 'import_specifier_renamed'],
-	[416, 'export_statement_default'],
-	[417, 'export_statement_assignment'],
-	[418, 'export_statement_namespace_export'],
-	[419, 'call_expression_call'],
-	[420, 'call_expression_template_call'],
-	[421, 'call_expression_member'],
-	[422, 'string_double'],
-	[423, 'string_single'],
-	[424, 'update_expression_postfix'],
-	[425, 'update_expression_prefix'],
-	[426, 'arrow_function_parameter'],
-	[427, 'class_heritage_extends_clause'],
-	[428, 'import_clause_default_import'],
-	[429, 'export_statement_default_from'],
-	[430, 'export_statement_default_declaration'],
-	[431, 'export_statement_default_from_all'],
-	[432, 'export_statement_default_from_namespace'],
-	[433, 'export_statement_default_from_named'],
-	[434, 'export_statement_default_declaration_default'],
-	[435, 'export_statement_default_declaration_default_value'],
-	[436, 'variable_declarator_plain'],
-	[437, 'variable_declarator_definite'],
-	[438, 'meta_property_new_target'],
-	[439, 'meta_property_import_meta'],
-	[440, 'for_declaration_function_scoped'],
-	[441, 'for_declaration_block_scoped'],
-	[442, 'for_declaration_disposable'],
-	[443, 'for_initializer_block_scoped'],
-	[444, 'for_initializer_function_scoped'],
-	[445, 'for_initializer_disposable'],
-	[446, 'or_type_expression'],
-	[447, 'union_type_prefix'],
-	[448, 'and_type_expression'],
-	[449, 'intersection_type_prefix'],
-	[451, '_formal_parameters_get_accessor_signature'],
-	[452, 'setter_parameters'],
-	[453, 'setter_parameter'],
-	[469, 'method_definition_plain'],
-	[470, 'method_definition_getter'],
-	[471, 'method_definition_setter'],
-	[472, 'method_signature_plain'],
-	[473, 'method_signature_getter'],
-	[474, 'method_signature_setter'],
-	[475, 'import_alias_entity_name'],
-	[476, 'import_alias_external_module_reference'],
-	[477, 'abstract_method_signature_plain'],
-	[478, 'abstract_method_signature_getter'],
-	[479, 'abstract_method_signature_setter'],
-	[480, 'public_field_definition_plain'],
-	[481, 'public_field_definition_accessor'],
-	[482, 'public_field_definition_accessor_definite'],
-	[483, 'object_properties'],
-	[484, 'object_pattern_properties'],
-	[485, '_for_header_arm1_for_declaration'],
-	[486, '_for_header_arm2_for_declaration'],
-	[487, '_for_header_arm3_for_declaration'],
-	[488, '_for_binding_name'],
-	[489, 'constructor_declaration'],
-	[492, '_parameter_name_receiver'],
-	[493, 'receiver_parameter_declaration'],
-	[494, '_parameter_name_formal_parameter'],
-	[495, 'formal_parameters_elements_receiver'],
-	[496, 'formal_parameters_elements_receiver_group'],
-	[497, 'program_repeat1'],
-	[498, 'variable_declaration_repeat1'],
-	[499, 'switch_body_repeat1'],
-	[500, 'switch_case_repeat1'],
-	[501, 'array_repeat1'],
-	[502, 'array_pattern_repeat1'],
-	[503, 'class_repeat1'],
-	[504, 'sequence_expression_repeat1'],
-	[505, 'template_string_repeat1'],
-	[506, 'class_body_repeat1'],
-	[507, 'extends_clause_repeat1'],
-	[508, 'implements_clause_repeat1'],
-	[509, 'extends_type_clause_repeat1'],
-	[510, 'template_literal_type_repeat1'],
-	[511, 'export_specifiers_repeat1'],
-	[512, 'import_specifiers_repeat1'],
-	[513, 'formal_parameters_elements_repeat1'],
-	[514, 'enum_body_elements_repeat1'],
-	[515, 'types_repeat1'],
-	[516, 'type_parameters_elements_repeat1'],
-	[517, 'tuple_type_members_repeat1'],
-	[518, '_import_attribute_elements_repeat1'],
-	[519, 'object_type_content_repeat1'],
-	[520, 'class_body_member_method_repeat1'],
-	[521, 'string_double_repeat1'],
-	[522, 'string_single_repeat1'],
-	[523, 'union_type_list_repeat1'],
-	[524, 'intersection_type_list_repeat1'],
-	[527, 'interface_body'],
-	[529, 'this_type'],
+	[72, 'bigint_keyword'],
+	[73, 'constructor_keyword'],
+	[74, 'colon'],
+	[75, 'using_keyword'],
+	[76, 'yield_keyword'],
+	[77, 'eq'],
+	[78, 'lbrack'],
+	[79, 'rbrack'],
+	[80, 'dot'],
+	[81, 'eq_gt'],
+	[82, 'qmark_dot'],
+	[83, 'plus_eq'],
+	[84, 'dash_eq'],
+	[85, 'star_eq'],
+	[86, 'slash_eq'],
+	[87, 'percent_eq'],
+	[88, 'caret_eq'],
+	[89, 'amp_eq'],
+	[90, 'pipe_eq'],
+	[91, 'gt_gt_eq'],
+	[92, 'gt_gt_gt_eq'],
+	[93, 'lt_lt_eq'],
+	[94, 'star_star_eq'],
+	[95, 'amp_amp_eq'],
+	[96, 'pipe_pipe_eq'],
+	[97, 'qmark_qmark_eq'],
+	[98, 'dot_dot_dot'],
+	[99, 'bang'],
+	[100, 'tilde'],
+	[101, 'dash'],
+	[102, 'plus'],
+	[103, 'unescaped_double_string_fragment'],
+	[104, 'unescaped_single_string_fragment'],
+	[105, 'escape_sequence'],
+	[106, 'bquote'],
+	[107, 'dollar_lbrace'],
+	[108, 'slash'],
+	[109, 'slash2'],
+	[110, 'regex_pattern'],
+	[111, 'regex_flags'],
+	[112, 'private_property_identifier'],
+	[113, 'undefined'],
+	[114, 'at'],
+	[115, 'lt'],
+	[116, 'gt'],
+	[117, 'satisfies_keyword'],
+	[118, 'implements_keyword'],
+	[119, 'interface_keyword'],
+	[120, 'qmark'],
+	[121, 'infer_keyword'],
+	[122, 'is_keyword'],
+	[123, 'keyof_keyword'],
+	[124, 'unique'],
+	[125, 'unknown_keyword'],
+	[126, 'never_keyword'],
+	[127, 'of_keyword'],
+	[128, 'comment_line'],
+	[129, 'comment_block'],
+	[130, 'number_hex'],
+	[131, 'number_float_point'],
+	[132, 'number_float_leading_point'],
+	[133, 'number_float_scientific'],
+	[134, 'number_legacy_octal'],
+	[135, 'number_decimal'],
+	[136, 'number_binary'],
+	[137, 'number_octal'],
+	[138, 'number_bigint_hex'],
+	[139, 'number_bigint_binary'],
+	[140, 'number_bigint_octal'],
+	[141, 'number_bigint_decimal'],
+	[142, 'amp_amp'],
+	[143, 'pipe_pipe'],
+	[144, 'gt_gt'],
+	[145, 'gt_gt_gt'],
+	[146, 'lt_lt'],
+	[147, 'amp'],
+	[148, 'caret'],
+	[149, 'pipe'],
+	[150, 'percent'],
+	[151, 'star_star'],
+	[152, 'lt_eq'],
+	[153, 'eq_eq'],
+	[154, 'eq_eq_eq'],
+	[155, 'bang_eq'],
+	[156, 'bang_eq_eq'],
+	[157, 'gt_eq'],
+	[158, 'qmark_qmark'],
+	[159, 'global_keyword'],
+	[160, 'dquote'],
+	[161, 'dquote2'],
+	[162, 'squote'],
+	[163, 'squote2'],
+	[164, 'plus_plus'],
+	[165, 'dash_dash'],
+	[166, 'target_keyword'],
+	[167, 'meta_keyword'],
+	[168, 'require_keyword'],
+	[169, 'asserts_keyword'],
+	[170, '_automatic_semicolon'],
+	[171, '_template_chars'],
+	[172, '_ternary_qmark'],
+	[173, 'html_comment'],
+	[174, 'jsx_text'],
+	[175, '_function_signature_automatic_semicolon'],
+	[176, '__error_recovery'],
+	[177, '_tight'],
+	[178, '_space'],
+	[179, '_tab'],
+	[180, '_newline'],
+	[181, '_blankline'],
+	[182, '_double_blankline'],
+	[183, '_indent'],
+	[184, '_dedent'],
+	[185, '_after_let'],
+	[186, '_type_member_automatic_semicolon'],
+	[187, '_after_member_name'],
+	[188, 'program'],
+	[189, 'export_statement'],
+	[190, 'namespace_export'],
+	[191, 'export_clause'],
+	[192, 'export_specifier'],
+	[193, '_module_export_name'],
+	[194, 'declaration'],
+	[195, 'import'],
+	[196, 'import_statement'],
+	[197, 'import_clause'],
+	[198, '_from_clause'],
+	[199, 'namespace_import'],
+	[200, 'named_imports'],
+	[201, 'import_specifier'],
+	[202, 'import_attribute'],
+	[203, 'statement'],
+	[204, 'expression_statement'],
+	[205, 'variable_declaration'],
+	[206, 'lexical_declaration'],
+	[207, 'using_declaration'],
+	[208, 'variable_declarator'],
+	[209, 'statement_block'],
+	[210, 'else_clause'],
+	[211, 'if_statement'],
+	[212, 'switch_statement'],
+	[213, 'for_statement'],
+	[214, 'for_in_statement'],
+	[215, '_for_header'],
+	[216, 'while_statement'],
+	[217, 'do_statement'],
+	[218, 'try_statement'],
+	[219, 'with_statement'],
+	[220, 'break_statement'],
+	[221, 'continue_statement'],
+	[222, 'debugger_statement'],
+	[223, 'return_statement'],
+	[224, 'throw_statement'],
+	[225, 'empty_statement'],
+	[226, 'labeled_statement'],
+	[227, 'switch_body'],
+	[228, 'switch_case'],
+	[229, 'switch_default'],
+	[230, 'catch_clause'],
+	[231, 'finally_clause'],
+	[232, 'parenthesized_expression'],
+	[233, 'expression'],
+	[234, 'primary_expression'],
+	[235, 'yield_expression'],
+	[236, 'object'],
+	[237, 'object_pattern'],
+	[238, 'assignment_pattern'],
+	[239, 'object_assignment_pattern'],
+	[240, 'array'],
+	[241, 'array_pattern'],
+	[242, 'qualified_identifier'],
+	[243, 'class'],
+	[244, 'class_declaration'],
+	[245, 'class_heritage'],
+	[246, 'function_expression'],
+	[247, 'function_declaration'],
+	[248, 'generator_function'],
+	[249, 'generator_function_declaration'],
+	[250, 'arrow_function'],
+	[251, '_call_signature'],
+	[252, '_formal_parameter'],
+	[253, 'optional_chain'],
+	[254, 'call_expression'],
+	[255, 'new_expression'],
+	[256, 'await_expression'],
+	[257, 'member_expression'],
+	[258, 'subscript_expression'],
+	[259, '_lhs_expression'],
+	[530, '_lhs_expression'],
+	[260, 'assignment_expression'],
+	[261, '_augmented_assignment_lhs'],
+	[262, 'augmented_assignment_expression'],
+	[263, '_initializer'],
+	[264, '_destructuring_pattern'],
+	[265, 'spread_element'],
+	[266, 'ternary_expression'],
+	[267, 'binary_expression'],
+	[268, 'unary_expression'],
+	[269, 'update_expression'],
+	[270, 'sequence_expression'],
+	[271, 'string'],
+	[272, 'template_string'],
+	[273, 'template_substitution'],
+	[274, 'regex'],
+	[275, 'number'],
+	[276, 'meta_property'],
+	[277, 'this'],
+	[278, 'super'],
+	[279, 'true'],
+	[280, 'false'],
+	[281, 'null'],
+	[282, 'arguments'],
+	[283, 'decorator'],
+	[284, 'decorator_call_expression'],
+	[285, 'class_body'],
+	[286, 'formal_parameters'],
+	[287, 'class_static_block'],
+	[288, 'pattern'],
+	[289, 'rest_pattern'],
+	[290, 'method_definition'],
+	[291, 'pair'],
+	[292, 'pair_pattern'],
+	[293, '_property_name'],
+	[294, 'computed_property_name'],
+	[295, 'public_field_definition'],
+	[296, '_import_identifier'],
+	[297, 'non_null_expression'],
+	[298, 'method_signature'],
+	[299, 'abstract_method_signature'],
+	[300, 'function_signature'],
+	[301, 'type_assertion'],
+	[302, 'as_expression'],
+	[303, 'satisfies_expression'],
+	[304, 'instantiation_expression'],
+	[305, 'extends_clause'],
+	[306, 'extends_clause_single'],
+	[307, 'implements_clause'],
+	[308, 'ambient_declaration'],
+	[309, 'abstract_class_declaration'],
+	[310, 'module'],
+	[311, 'internal_module'],
+	[312, '_module'],
+	[313, 'import_alias'],
+	[314, 'nested_type_identifier'],
+	[315, 'interface_declaration'],
+	[316, 'extends_type_clause'],
+	[317, 'enum_declaration'],
+	[318, 'enum_body'],
+	[319, 'enum_assignment'],
+	[320, 'type_alias_declaration'],
+	[321, 'accessibility_modifier'],
+	[322, 'override_modifier'],
+	[323, 'required_parameter'],
+	[324, 'optional_parameter'],
+	[325, '_parameter_name'],
+	[326, 'type_annotation'],
+	[327, 'asserts'],
+	[328, 'asserts_annotation'],
+	[329, 'type'],
+	[330, 'tuple_parameter'],
+	[331, 'optional_tuple_parameter'],
+	[332, 'optional_type'],
+	[333, 'rest_type'],
+	[334, '_tuple_type_member'],
+	[335, 'constructor_type'],
+	[336, 'primary_type'],
+	[337, 'template_type'],
+	[338, 'template_literal_type'],
+	[339, 'infer_type'],
+	[340, 'conditional_type'],
+	[341, 'generic_type'],
+	[342, 'type_predicate'],
+	[343, 'type_predicate_annotation'],
+	[344, 'type_query_member_expression'],
+	[345, 'type_query_subscript_expression'],
+	[346, 'type_query_instantiation_expression'],
+	[347, 'type_query'],
+	[348, 'index_type_query'],
+	[349, 'lookup_type'],
+	[350, 'literal_type'],
+	[351, '_number'],
+	[352, 'parenthesized_type'],
+	[353, 'predefined_type'],
+	[354, 'type_arguments'],
+	[355, 'object_type'],
+	[356, 'call_signature'],
+	[357, 'property_signature'],
+	[358, 'type_parameters'],
+	[359, 'type_parameter'],
+	[360, 'default_type'],
+	[361, 'constraint'],
+	[362, 'construct_signature'],
+	[363, 'index_signature'],
+	[364, 'array_type'],
+	[365, 'tuple_type'],
+	[366, 'readonly_type'],
+	[367, 'union_type'],
+	[368, 'intersection_type'],
+	[369, 'function_type'],
+	[370, 'export_specifiers'],
+	[371, 'import_specifiers'],
+	[372, '_class_body_member'],
+	[373, 'formal_parameters_elements'],
+	[374, 'enum_body_element_name'],
+	[375, '_enum_body_element'],
+	[376, 'enum_body_elements'],
+	[377, 'types'],
+	[378, 'type_parameters_elements'],
+	[379, 'tuple_type_members'],
+	[380, 'import_clause_group'],
+	[381, 'catch_clause_group'],
+	[382, '_get_accessor_signature'],
+	[383, '_set_accessor_signature'],
+	[384, '_for_initializer'],
+	[385, 'import_attribute_elements'],
+	[386, '_union_type_member'],
+	[387, '_intersection_type_member'],
+	[388, 'import_type_attributes'],
+	[389, '_import_type_attributes_argument'],
+	[390, '_import_type_qualifier'],
+	[391, 'import_type'],
+	[392, 'mapped_type_type_parameter'],
+	[393, '_mapped_type_name_type'],
+	[394, 'mapped_type_readonly_token'],
+	[395, 'mapped_type_question_token'],
+	[396, 'mapped_type'],
+	[397, '_identifier_name'],
+	[398, '_member_type_annotation'],
+	[399, 'for_declaration'],
+	[400, 'for_binding'],
+	[401, 'object_type_content'],
+	[402, 'literal_type_negative_number'],
+	[403, 'number_bigint'],
+	[404, 'binary_expression_in'],
+	[405, 'binary_expression_default'],
+	[406, 'default_case_label'],
+	[407, 'empty_member'],
+	[408, 'class_body_member_method'],
+	[409, 'class_body_member_method_sig'],
+	[410, 'class_body_member_declaration'],
+	[411, 'ambient_declaration_global'],
+	[412, 'import_statement_clause'],
+	[413, 'yield_expression_delegate'],
+	[414, 'optional_chain_marker'],
+	[415, 'import_specifier_name'],
+	[416, 'import_specifier_renamed'],
+	[417, 'export_statement_default'],
+	[418, 'export_statement_assignment'],
+	[419, 'export_statement_namespace_export'],
+	[420, 'call_expression_call'],
+	[421, 'call_expression_template_call'],
+	[422, 'call_expression_member'],
+	[423, 'string_double'],
+	[424, 'string_single'],
+	[425, 'update_expression_postfix'],
+	[426, 'update_expression_prefix'],
+	[427, 'arrow_function_parameter'],
+	[428, 'class_heritage_extends_clause'],
+	[429, 'import_clause_default_import'],
+	[430, 'export_statement_default_from'],
+	[431, 'export_statement_default_declaration'],
+	[432, 'export_statement_default_from_all'],
+	[433, 'export_statement_default_from_namespace'],
+	[434, 'export_statement_default_from_named'],
+	[435, 'export_statement_default_declaration_default'],
+	[436, 'export_statement_default_declaration_default_value'],
+	[437, 'variable_declarator_plain'],
+	[438, 'variable_declarator_definite'],
+	[439, 'meta_property_new_target'],
+	[440, 'meta_property_import_meta'],
+	[441, 'for_declaration_function_scoped'],
+	[442, 'for_declaration_block_scoped'],
+	[443, 'for_declaration_disposable'],
+	[444, 'for_initializer_block_scoped'],
+	[445, 'for_initializer_function_scoped'],
+	[446, 'for_initializer_disposable'],
+	[447, 'or_type_expression'],
+	[448, 'union_type_prefix'],
+	[449, 'and_type_expression'],
+	[450, 'intersection_type_prefix'],
+	[452, '_formal_parameters_get_accessor_signature'],
+	[453, 'setter_parameters'],
+	[454, 'setter_parameter'],
+	[471, 'method_definition_plain'],
+	[472, 'method_definition_getter'],
+	[473, 'method_definition_setter'],
+	[474, 'method_signature_plain'],
+	[475, 'method_signature_getter'],
+	[476, 'method_signature_setter'],
+	[477, 'import_alias_entity_name'],
+	[478, 'import_alias_external_module_reference'],
+	[479, 'abstract_method_signature_plain'],
+	[480, 'abstract_method_signature_getter'],
+	[481, 'abstract_method_signature_setter'],
+	[482, 'public_field_definition_plain'],
+	[483, 'public_field_definition_accessor'],
+	[484, 'public_field_definition_accessor_definite'],
+	[485, 'object_properties'],
+	[486, 'object_pattern_properties'],
+	[487, '_for_header_arm1_for_declaration'],
+	[488, '_for_header_arm2_for_declaration'],
+	[489, '_for_header_arm3_for_declaration'],
+	[490, '_for_binding_name'],
+	[491, 'constructor_declaration'],
+	[494, '_parameter_name_receiver'],
+	[495, 'receiver_parameter_declaration'],
+	[496, '_parameter_name_formal_parameter'],
+	[497, 'formal_parameters_elements_receiver'],
+	[498, 'formal_parameters_elements_receiver_group'],
+	[499, 'program_repeat1'],
+	[500, 'variable_declaration_repeat1'],
+	[501, 'switch_body_repeat1'],
+	[502, 'switch_case_repeat1'],
+	[503, 'array_repeat1'],
+	[504, 'array_pattern_repeat1'],
+	[505, 'class_repeat1'],
+	[506, 'sequence_expression_repeat1'],
+	[507, 'template_string_repeat1'],
+	[508, 'class_body_repeat1'],
+	[509, 'extends_clause_repeat1'],
+	[510, 'implements_clause_repeat1'],
+	[511, 'extends_type_clause_repeat1'],
+	[512, 'template_literal_type_repeat1'],
+	[513, 'export_specifiers_repeat1'],
+	[514, 'import_specifiers_repeat1'],
+	[515, 'formal_parameters_elements_repeat1'],
+	[516, 'enum_body_elements_repeat1'],
+	[517, 'types_repeat1'],
+	[518, 'type_parameters_elements_repeat1'],
+	[519, 'tuple_type_members_repeat1'],
+	[520, '_import_attribute_elements_repeat1'],
+	[521, 'object_type_content_repeat1'],
+	[522, 'class_body_member_method_repeat1'],
+	[523, 'string_double_repeat1'],
+	[524, 'string_single_repeat1'],
+	[525, 'union_type_list_repeat1'],
+	[526, 'intersection_type_list_repeat1'],
+	[529, 'interface_body'],
+	[531, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -830,444 +833,445 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[69, 'let'],
 	[70, 'abstract'],
 	[71, 'accessor'],
-	[72, 'identifier'],
-	[73, ':'],
-	[74, 'using'],
-	[75, 'yield'],
-	[76, '='],
-	[77, '['],
-	[78, ']'],
-	[79, '.'],
-	[80, '=>'],
-	[81, '?.'],
-	[82, '+='],
-	[83, '-='],
-	[84, '*='],
-	[85, '/='],
-	[86, '%='],
-	[87, '^='],
-	[88, '&='],
-	[89, '|='],
-	[90, '>>='],
-	[91, '>>>='],
-	[92, '<<='],
-	[93, '**='],
-	[94, '&&='],
-	[95, '||='],
-	[96, '??='],
-	[97, '...'],
-	[98, '!'],
-	[99, '~'],
-	[100, '-'],
-	[101, '+'],
-	[102, 'string_fragment'],
+	[72, 'bigint'],
+	[73, 'identifier'],
+	[74, ':'],
+	[75, 'using'],
+	[76, 'yield'],
+	[77, '='],
+	[78, '['],
+	[79, ']'],
+	[80, '.'],
+	[81, '=>'],
+	[82, '?.'],
+	[83, '+='],
+	[84, '-='],
+	[85, '*='],
+	[86, '/='],
+	[87, '%='],
+	[88, '^='],
+	[89, '&='],
+	[90, '|='],
+	[91, '>>='],
+	[92, '>>>='],
+	[93, '<<='],
+	[94, '**='],
+	[95, '&&='],
+	[96, '||='],
+	[97, '??='],
+	[98, '...'],
+	[99, '!'],
+	[100, '~'],
+	[101, '-'],
+	[102, '+'],
 	[103, 'string_fragment'],
-	[104, 'escape_sequence'],
-	[105, '`'],
-	[106, '${'],
-	[107, '/'],
+	[104, 'string_fragment'],
+	[105, 'escape_sequence'],
+	[106, '`'],
+	[107, '${'],
 	[108, '/'],
-	[109, 'regex_pattern'],
-	[110, 'regex_flags'],
-	[111, 'private_property_identifier'],
-	[112, 'undefined'],
-	[113, '@'],
-	[114, '<'],
-	[115, '>'],
-	[116, 'satisfies'],
-	[117, 'implements'],
-	[118, 'interface'],
-	[119, '?'],
-	[120, 'infer'],
-	[121, 'is'],
-	[122, 'keyof'],
-	[123, 'unique symbol'],
-	[124, 'unknown'],
-	[125, 'never'],
-	[126, 'of'],
-	[127, 'comment_line'],
-	[128, 'comment_block'],
-	[129, 'number_hex'],
-	[130, 'number_float_point'],
-	[131, 'number_float_leading_point'],
-	[132, 'number_float_scientific'],
-	[133, 'number_legacy_octal'],
-	[134, 'number_decimal'],
-	[135, 'number_binary'],
-	[136, 'number_octal'],
-	[137, 'number_bigint_hex'],
-	[138, 'number_bigint_binary'],
-	[139, 'number_bigint_octal'],
-	[140, 'number_bigint_decimal'],
-	[141, '&&'],
-	[142, '||'],
-	[143, '>>'],
-	[144, '>>>'],
-	[145, '<<'],
-	[146, '&'],
-	[147, '^'],
-	[148, '|'],
-	[149, '%'],
-	[150, '**'],
-	[151, '<='],
-	[152, '=='],
-	[153, '==='],
-	[154, '!='],
-	[155, '!=='],
-	[156, '>='],
-	[157, '??'],
-	[158, 'global'],
-	[159, '"'],
+	[109, '/'],
+	[110, 'regex_pattern'],
+	[111, 'regex_flags'],
+	[112, 'private_property_identifier'],
+	[113, 'undefined'],
+	[114, '@'],
+	[115, '<'],
+	[116, '>'],
+	[117, 'satisfies'],
+	[118, 'implements'],
+	[119, 'interface'],
+	[120, '?'],
+	[121, 'infer'],
+	[122, 'is'],
+	[123, 'keyof'],
+	[124, 'unique symbol'],
+	[125, 'unknown'],
+	[126, 'never'],
+	[127, 'of'],
+	[128, 'comment_line'],
+	[129, 'comment_block'],
+	[130, 'number_hex'],
+	[131, 'number_float_point'],
+	[132, 'number_float_leading_point'],
+	[133, 'number_float_scientific'],
+	[134, 'number_legacy_octal'],
+	[135, 'number_decimal'],
+	[136, 'number_binary'],
+	[137, 'number_octal'],
+	[138, 'number_bigint_hex'],
+	[139, 'number_bigint_binary'],
+	[140, 'number_bigint_octal'],
+	[141, 'number_bigint_decimal'],
+	[142, '&&'],
+	[143, '||'],
+	[144, '>>'],
+	[145, '>>>'],
+	[146, '<<'],
+	[147, '&'],
+	[148, '^'],
+	[149, '|'],
+	[150, '%'],
+	[151, '**'],
+	[152, '<='],
+	[153, '=='],
+	[154, '==='],
+	[155, '!='],
+	[156, '!=='],
+	[157, '>='],
+	[158, '??'],
+	[159, 'global'],
 	[160, '"'],
-	[161, "'"],
+	[161, '"'],
 	[162, "'"],
-	[163, '++'],
-	[164, '--'],
-	[165, 'target'],
-	[166, 'meta'],
-	[167, 'require'],
-	[168, 'asserts'],
-	[169, 'automatic_semicolon'],
-	[170, 'string_fragment'],
-	[171, '?'],
-	[172, 'html_comment'],
-	[173, 'jsx_text'],
-	[174, 'function_signature_automatic_semicolon'],
-	[175, '__error_recovery'],
-	[176, '_tight'],
-	[177, '_space'],
-	[178, '_tab'],
-	[179, '_newline'],
-	[180, '_blankline'],
-	[181, '_double_blankline'],
-	[182, '_indent'],
-	[183, '_dedent'],
-	[184, '_after_let'],
-	[185, 'automatic_semicolon'],
-	[186, '_after_member_name'],
-	[187, 'program'],
-	[188, 'export_statement'],
-	[189, 'namespace_export'],
-	[190, 'export_clause'],
-	[191, 'export_specifier'],
-	[192, '_module_export_name'],
-	[193, 'declaration'],
-	[194, 'import'],
-	[195, 'import_statement'],
-	[196, 'import_clause'],
-	[197, '_from_clause'],
-	[198, 'namespace_import'],
-	[199, 'named_imports'],
-	[200, 'import_specifier'],
-	[201, 'import_attribute'],
-	[202, 'statement'],
-	[203, 'expression_statement'],
-	[204, 'variable_declaration'],
-	[205, 'lexical_declaration'],
-	[206, 'using_declaration'],
-	[207, 'variable_declarator'],
-	[208, 'statement_block'],
-	[209, 'else_clause'],
-	[210, 'if_statement'],
-	[211, 'switch_statement'],
-	[212, 'for_statement'],
-	[213, 'for_in_statement'],
-	[214, '_for_header'],
-	[215, 'while_statement'],
-	[216, 'do_statement'],
-	[217, 'try_statement'],
-	[218, 'with_statement'],
-	[219, 'break_statement'],
-	[220, 'continue_statement'],
-	[221, 'debugger_statement'],
-	[222, 'return_statement'],
-	[223, 'throw_statement'],
-	[224, 'empty_statement'],
-	[225, 'labeled_statement'],
-	[226, 'switch_body'],
-	[227, 'switch_case'],
-	[228, 'switch_default'],
-	[229, 'catch_clause'],
-	[230, 'finally_clause'],
-	[231, 'parenthesized_expression'],
-	[232, 'expression'],
-	[233, 'primary_expression'],
-	[234, 'yield_expression'],
-	[235, 'object'],
-	[236, 'object_pattern'],
-	[237, 'assignment_pattern'],
-	[238, 'object_assignment_pattern'],
-	[239, 'array'],
-	[240, 'array_pattern'],
-	[241, 'qualified_identifier'],
-	[242, 'class'],
-	[243, 'class_declaration'],
-	[244, 'class_heritage'],
-	[245, 'function_expression'],
-	[246, 'function_declaration'],
-	[247, 'generator_function'],
-	[248, 'generator_function_declaration'],
-	[249, 'arrow_function'],
-	[250, '_call_signature'],
-	[251, '_formal_parameter'],
-	[252, 'optional_chain'],
-	[253, 'call_expression'],
-	[254, 'new_expression'],
-	[255, 'await_expression'],
-	[256, 'member_expression'],
-	[257, 'subscript_expression'],
-	[258, '_lhs_expression'],
-	[528, 'lhs_expression'],
-	[259, 'assignment_expression'],
-	[260, '_augmented_assignment_lhs'],
-	[261, 'augmented_assignment_expression'],
-	[262, '_initializer'],
-	[263, '_destructuring_pattern'],
-	[264, 'spread_element'],
-	[265, 'ternary_expression'],
-	[266, 'binary_expression'],
-	[267, 'unary_expression'],
-	[268, 'update_expression'],
-	[269, 'sequence_expression'],
-	[270, 'string'],
-	[271, 'template_string'],
-	[272, 'template_substitution'],
-	[273, 'regex'],
-	[274, 'number'],
-	[275, 'meta_property'],
-	[276, 'this'],
-	[277, 'super'],
-	[278, 'true'],
-	[279, 'false'],
-	[280, 'null'],
-	[281, 'arguments'],
-	[282, 'decorator'],
-	[283, 'decorator_call_expression'],
-	[284, 'class_body'],
-	[285, 'formal_parameters'],
-	[286, 'class_static_block'],
-	[287, 'pattern'],
-	[288, 'rest_pattern'],
-	[289, 'method_definition'],
-	[290, 'pair'],
-	[291, 'pair_pattern'],
-	[292, '_property_name'],
-	[293, 'computed_property_name'],
-	[294, 'public_field_definition'],
-	[295, '_import_identifier'],
-	[296, 'non_null_expression'],
-	[297, 'method_signature'],
-	[298, 'abstract_method_signature'],
-	[299, 'function_signature'],
-	[300, 'type_assertion'],
-	[301, 'as_expression'],
-	[302, 'satisfies_expression'],
-	[303, 'instantiation_expression'],
-	[304, 'extends_clause'],
-	[305, 'extends_clause_single'],
-	[306, 'implements_clause'],
-	[307, 'ambient_declaration'],
-	[308, 'abstract_class_declaration'],
-	[309, 'module'],
-	[310, 'internal_module'],
-	[311, '_module'],
-	[312, 'import_alias'],
-	[313, 'qualified_identifier'],
-	[314, 'interface_declaration'],
-	[315, 'extends_type_clause'],
-	[316, 'enum_declaration'],
-	[317, 'enum_body'],
-	[318, 'enum_assignment'],
-	[319, 'type_alias_declaration'],
-	[320, 'accessibility_modifier'],
-	[321, 'override_modifier'],
-	[322, 'required_parameter'],
-	[323, 'optional_parameter'],
-	[324, '_parameter_name'],
-	[325, 'type_annotation'],
-	[326, 'asserts'],
-	[327, 'asserts_annotation'],
-	[328, 'type'],
-	[329, 'tuple_parameter'],
-	[330, 'optional_tuple_parameter'],
-	[331, 'optional_type'],
-	[332, 'rest_type'],
-	[333, '_tuple_type_member'],
-	[334, 'constructor_type'],
-	[335, 'primary_type'],
-	[336, 'template_type'],
-	[337, 'template_literal_type'],
-	[338, 'infer_type'],
-	[339, 'conditional_type'],
-	[340, 'generic_type'],
-	[341, 'type_predicate'],
-	[342, 'type_predicate_annotation'],
-	[343, 'type_query_member_expression'],
-	[344, 'type_query_subscript_expression'],
-	[345, 'type_query_instantiation_expression'],
-	[346, 'type_query'],
-	[347, 'index_type_query'],
-	[348, 'lookup_type'],
-	[349, 'literal_type'],
-	[350, '_number'],
-	[351, 'parenthesized_type'],
-	[352, 'predefined_type'],
-	[353, 'type_arguments'],
-	[354, 'object_type'],
-	[355, 'call_signature'],
-	[356, 'property_signature'],
-	[357, 'type_parameters'],
-	[358, 'type_parameter'],
-	[359, 'default_type'],
-	[360, 'constraint'],
-	[361, 'construct_signature'],
-	[362, 'index_signature'],
-	[363, 'array_type'],
-	[364, 'tuple_type'],
-	[365, 'readonly_type'],
-	[366, 'union_type'],
-	[367, 'intersection_type'],
-	[368, 'function_type'],
-	[369, 'export_specifiers'],
-	[370, 'import_specifiers'],
-	[371, '_class_body_member'],
-	[372, 'formal_parameters_elements'],
-	[373, 'enum_body_element_name'],
-	[374, '_enum_body_element'],
-	[375, 'enum_body_elements'],
-	[376, 'types'],
-	[377, 'type_parameters_elements'],
-	[378, 'tuple_type_members'],
-	[379, 'import_clause_group'],
-	[380, 'catch_clause_group'],
-	[381, '_get_accessor_signature'],
-	[382, '_set_accessor_signature'],
-	[383, '_for_initializer'],
-	[384, 'import_attribute_elements'],
-	[385, '_union_type_member'],
-	[386, '_intersection_type_member'],
-	[387, 'import_type_attributes'],
-	[388, '_import_type_attributes_argument'],
-	[389, '_import_type_qualifier'],
-	[390, 'import_type'],
-	[391, 'mapped_type_type_parameter'],
-	[392, '_mapped_type_name_type'],
-	[393, 'mapped_type_readonly_token'],
-	[394, 'mapped_type_question_token'],
-	[395, 'mapped_type'],
-	[396, '_identifier_name'],
-	[397, '_member_type_annotation'],
-	[398, 'for_declaration'],
-	[399, 'for_binding'],
-	[400, 'object_type_content'],
-	[401, 'literal_type_negative_number'],
-	[402, 'number_bigint'],
-	[403, 'binary_expression_in'],
-	[404, 'binary_expression_default'],
-	[405, 'default_case_label'],
-	[406, 'empty_member'],
-	[407, 'class_body_member_method'],
-	[408, 'class_body_member_method_sig'],
-	[409, 'class_body_member_declaration'],
-	[410, 'ambient_declaration_global'],
-	[411, 'import_statement_clause'],
-	[412, 'yield_expression_delegate'],
-	[413, 'optional_chain_marker'],
-	[414, 'import_specifier_name'],
-	[415, 'import_specifier_renamed'],
-	[416, 'export_statement_default'],
-	[417, 'export_statement_assignment'],
-	[418, 'export_statement_namespace_export'],
-	[419, 'call_expression_call'],
-	[420, 'call_expression_template_call'],
-	[421, 'call_expression_member'],
-	[422, 'string_double'],
-	[423, 'string_single'],
-	[424, 'update_expression_postfix'],
-	[425, 'update_expression_prefix'],
-	[426, 'arrow_function_parameter'],
-	[427, 'class_heritage_extends_clause'],
-	[428, 'import_clause_default_import'],
-	[429, 'export_statement_default_from'],
-	[430, 'export_statement_default_declaration'],
-	[431, 'export_statement_default_from_all'],
-	[432, 'export_statement_default_from_namespace'],
-	[433, 'export_statement_default_from_named'],
-	[434, 'export_statement_default_declaration_default'],
-	[435, 'export_statement_default_declaration_default_value'],
-	[436, 'variable_declarator_plain'],
-	[437, 'variable_declarator_definite'],
-	[438, 'meta_property_new_target'],
-	[439, 'meta_property_import_meta'],
-	[440, 'for_declaration_function_scoped'],
-	[441, 'for_declaration_block_scoped'],
-	[442, 'for_declaration_disposable'],
-	[443, 'for_initializer_block_scoped'],
-	[444, 'for_initializer_function_scoped'],
-	[445, 'for_initializer_disposable'],
-	[446, 'or_type_expression'],
+	[163, "'"],
+	[164, '++'],
+	[165, '--'],
+	[166, 'target'],
+	[167, 'meta'],
+	[168, 'require'],
+	[169, 'asserts'],
+	[170, 'automatic_semicolon'],
+	[171, 'string_fragment'],
+	[172, '?'],
+	[173, 'html_comment'],
+	[174, 'jsx_text'],
+	[175, 'function_signature_automatic_semicolon'],
+	[176, '__error_recovery'],
+	[177, '_tight'],
+	[178, '_space'],
+	[179, '_tab'],
+	[180, '_newline'],
+	[181, '_blankline'],
+	[182, '_double_blankline'],
+	[183, '_indent'],
+	[184, '_dedent'],
+	[185, '_after_let'],
+	[186, 'automatic_semicolon'],
+	[187, '_after_member_name'],
+	[188, 'program'],
+	[189, 'export_statement'],
+	[190, 'namespace_export'],
+	[191, 'export_clause'],
+	[192, 'export_specifier'],
+	[193, '_module_export_name'],
+	[194, 'declaration'],
+	[195, 'import'],
+	[196, 'import_statement'],
+	[197, 'import_clause'],
+	[198, '_from_clause'],
+	[199, 'namespace_import'],
+	[200, 'named_imports'],
+	[201, 'import_specifier'],
+	[202, 'import_attribute'],
+	[203, 'statement'],
+	[204, 'expression_statement'],
+	[205, 'variable_declaration'],
+	[206, 'lexical_declaration'],
+	[207, 'using_declaration'],
+	[208, 'variable_declarator'],
+	[209, 'statement_block'],
+	[210, 'else_clause'],
+	[211, 'if_statement'],
+	[212, 'switch_statement'],
+	[213, 'for_statement'],
+	[214, 'for_in_statement'],
+	[215, '_for_header'],
+	[216, 'while_statement'],
+	[217, 'do_statement'],
+	[218, 'try_statement'],
+	[219, 'with_statement'],
+	[220, 'break_statement'],
+	[221, 'continue_statement'],
+	[222, 'debugger_statement'],
+	[223, 'return_statement'],
+	[224, 'throw_statement'],
+	[225, 'empty_statement'],
+	[226, 'labeled_statement'],
+	[227, 'switch_body'],
+	[228, 'switch_case'],
+	[229, 'switch_default'],
+	[230, 'catch_clause'],
+	[231, 'finally_clause'],
+	[232, 'parenthesized_expression'],
+	[233, 'expression'],
+	[234, 'primary_expression'],
+	[235, 'yield_expression'],
+	[236, 'object'],
+	[237, 'object_pattern'],
+	[238, 'assignment_pattern'],
+	[239, 'object_assignment_pattern'],
+	[240, 'array'],
+	[241, 'array_pattern'],
+	[242, 'qualified_identifier'],
+	[243, 'class'],
+	[244, 'class_declaration'],
+	[245, 'class_heritage'],
+	[246, 'function_expression'],
+	[247, 'function_declaration'],
+	[248, 'generator_function'],
+	[249, 'generator_function_declaration'],
+	[250, 'arrow_function'],
+	[251, '_call_signature'],
+	[252, '_formal_parameter'],
+	[253, 'optional_chain'],
+	[254, 'call_expression'],
+	[255, 'new_expression'],
+	[256, 'await_expression'],
+	[257, 'member_expression'],
+	[258, 'subscript_expression'],
+	[259, '_lhs_expression'],
+	[530, 'lhs_expression'],
+	[260, 'assignment_expression'],
+	[261, '_augmented_assignment_lhs'],
+	[262, 'augmented_assignment_expression'],
+	[263, '_initializer'],
+	[264, '_destructuring_pattern'],
+	[265, 'spread_element'],
+	[266, 'ternary_expression'],
+	[267, 'binary_expression'],
+	[268, 'unary_expression'],
+	[269, 'update_expression'],
+	[270, 'sequence_expression'],
+	[271, 'string'],
+	[272, 'template_string'],
+	[273, 'template_substitution'],
+	[274, 'regex'],
+	[275, 'number'],
+	[276, 'meta_property'],
+	[277, 'this'],
+	[278, 'super'],
+	[279, 'true'],
+	[280, 'false'],
+	[281, 'null'],
+	[282, 'arguments'],
+	[283, 'decorator'],
+	[284, 'decorator_call_expression'],
+	[285, 'class_body'],
+	[286, 'formal_parameters'],
+	[287, 'class_static_block'],
+	[288, 'pattern'],
+	[289, 'rest_pattern'],
+	[290, 'method_definition'],
+	[291, 'pair'],
+	[292, 'pair_pattern'],
+	[293, '_property_name'],
+	[294, 'computed_property_name'],
+	[295, 'public_field_definition'],
+	[296, '_import_identifier'],
+	[297, 'non_null_expression'],
+	[298, 'method_signature'],
+	[299, 'abstract_method_signature'],
+	[300, 'function_signature'],
+	[301, 'type_assertion'],
+	[302, 'as_expression'],
+	[303, 'satisfies_expression'],
+	[304, 'instantiation_expression'],
+	[305, 'extends_clause'],
+	[306, 'extends_clause_single'],
+	[307, 'implements_clause'],
+	[308, 'ambient_declaration'],
+	[309, 'abstract_class_declaration'],
+	[310, 'module'],
+	[311, 'internal_module'],
+	[312, '_module'],
+	[313, 'import_alias'],
+	[314, 'qualified_identifier'],
+	[315, 'interface_declaration'],
+	[316, 'extends_type_clause'],
+	[317, 'enum_declaration'],
+	[318, 'enum_body'],
+	[319, 'enum_assignment'],
+	[320, 'type_alias_declaration'],
+	[321, 'accessibility_modifier'],
+	[322, 'override_modifier'],
+	[323, 'required_parameter'],
+	[324, 'optional_parameter'],
+	[325, '_parameter_name'],
+	[326, 'type_annotation'],
+	[327, 'asserts'],
+	[328, 'asserts_annotation'],
+	[329, 'type'],
+	[330, 'tuple_parameter'],
+	[331, 'optional_tuple_parameter'],
+	[332, 'optional_type'],
+	[333, 'rest_type'],
+	[334, '_tuple_type_member'],
+	[335, 'constructor_type'],
+	[336, 'primary_type'],
+	[337, 'template_type'],
+	[338, 'template_literal_type'],
+	[339, 'infer_type'],
+	[340, 'conditional_type'],
+	[341, 'generic_type'],
+	[342, 'type_predicate'],
+	[343, 'type_predicate_annotation'],
+	[344, 'type_query_member_expression'],
+	[345, 'type_query_subscript_expression'],
+	[346, 'type_query_instantiation_expression'],
+	[347, 'type_query'],
+	[348, 'index_type_query'],
+	[349, 'lookup_type'],
+	[350, 'literal_type'],
+	[351, '_number'],
+	[352, 'parenthesized_type'],
+	[353, 'predefined_type'],
+	[354, 'type_arguments'],
+	[355, 'object_type'],
+	[356, 'call_signature'],
+	[357, 'property_signature'],
+	[358, 'type_parameters'],
+	[359, 'type_parameter'],
+	[360, 'default_type'],
+	[361, 'constraint'],
+	[362, 'construct_signature'],
+	[363, 'index_signature'],
+	[364, 'array_type'],
+	[365, 'tuple_type'],
+	[366, 'readonly_type'],
+	[367, 'union_type'],
+	[368, 'intersection_type'],
+	[369, 'function_type'],
+	[370, 'export_specifiers'],
+	[371, 'import_specifiers'],
+	[372, '_class_body_member'],
+	[373, 'formal_parameters_elements'],
+	[374, 'enum_body_element_name'],
+	[375, '_enum_body_element'],
+	[376, 'enum_body_elements'],
+	[377, 'types'],
+	[378, 'type_parameters_elements'],
+	[379, 'tuple_type_members'],
+	[380, 'import_clause_group'],
+	[381, 'catch_clause_group'],
+	[382, '_get_accessor_signature'],
+	[383, '_set_accessor_signature'],
+	[384, '_for_initializer'],
+	[385, 'import_attribute_elements'],
+	[386, '_union_type_member'],
+	[387, '_intersection_type_member'],
+	[388, 'import_type_attributes'],
+	[389, '_import_type_attributes_argument'],
+	[390, '_import_type_qualifier'],
+	[391, 'import_type'],
+	[392, 'mapped_type_type_parameter'],
+	[393, '_mapped_type_name_type'],
+	[394, 'mapped_type_readonly_token'],
+	[395, 'mapped_type_question_token'],
+	[396, 'mapped_type'],
+	[397, '_identifier_name'],
+	[398, '_member_type_annotation'],
+	[399, 'for_declaration'],
+	[400, 'for_binding'],
+	[401, 'object_type_content'],
+	[402, 'literal_type_negative_number'],
+	[403, 'number_bigint'],
+	[404, 'binary_expression_in'],
+	[405, 'binary_expression_default'],
+	[406, 'default_case_label'],
+	[407, 'empty_member'],
+	[408, 'class_body_member_method'],
+	[409, 'class_body_member_method_sig'],
+	[410, 'class_body_member_declaration'],
+	[411, 'ambient_declaration_global'],
+	[412, 'import_statement_clause'],
+	[413, 'yield_expression_delegate'],
+	[414, 'optional_chain_marker'],
+	[415, 'import_specifier_name'],
+	[416, 'import_specifier_renamed'],
+	[417, 'export_statement_default'],
+	[418, 'export_statement_assignment'],
+	[419, 'export_statement_namespace_export'],
+	[420, 'call_expression_call'],
+	[421, 'call_expression_template_call'],
+	[422, 'call_expression_member'],
+	[423, 'string_double'],
+	[424, 'string_single'],
+	[425, 'update_expression_postfix'],
+	[426, 'update_expression_prefix'],
+	[427, 'arrow_function_parameter'],
+	[428, 'class_heritage_extends_clause'],
+	[429, 'import_clause_default_import'],
+	[430, 'export_statement_default_from'],
+	[431, 'export_statement_default_declaration'],
+	[432, 'export_statement_default_from_all'],
+	[433, 'export_statement_default_from_namespace'],
+	[434, 'export_statement_default_from_named'],
+	[435, 'export_statement_default_declaration_default'],
+	[436, 'export_statement_default_declaration_default_value'],
+	[437, 'variable_declarator_plain'],
+	[438, 'variable_declarator_definite'],
+	[439, 'meta_property_new_target'],
+	[440, 'meta_property_import_meta'],
+	[441, 'for_declaration_function_scoped'],
+	[442, 'for_declaration_block_scoped'],
+	[443, 'for_declaration_disposable'],
+	[444, 'for_initializer_block_scoped'],
+	[445, 'for_initializer_function_scoped'],
+	[446, 'for_initializer_disposable'],
 	[447, 'or_type_expression'],
-	[448, 'and_type_expression'],
+	[448, 'or_type_expression'],
 	[449, 'and_type_expression'],
-	[451, 'formal_parameters'],
-	[452, 'setter_parameters'],
-	[453, 'setter_parameter'],
-	[469, 'method_definition_plain'],
-	[470, 'method_definition_getter'],
-	[471, 'method_definition_setter'],
-	[472, 'method_signature_plain'],
-	[473, 'method_signature_getter'],
-	[474, 'method_signature_setter'],
-	[475, 'import_alias_entity_name'],
-	[476, 'import_alias_external_module_reference'],
-	[477, 'abstract_method_signature_plain'],
-	[478, 'abstract_method_signature_getter'],
-	[479, 'abstract_method_signature_setter'],
-	[480, 'public_field_definition_plain'],
-	[481, 'public_field_definition_accessor'],
-	[482, 'public_field_definition_accessor_definite'],
-	[483, 'object_properties'],
-	[484, 'object_pattern_properties'],
-	[485, '_for_header_arm1_for_declaration'],
-	[486, '_for_header_arm2_for_declaration'],
-	[487, '_for_header_arm3_for_declaration'],
-	[488, '_for_binding_name'],
-	[489, 'constructor_declaration'],
-	[492, '_parameter_name_receiver'],
-	[493, 'receiver_parameter_declaration'],
-	[494, '_parameter_name_formal_parameter'],
-	[495, 'formal_parameters_elements_receiver'],
-	[496, 'formal_parameters_elements_receiver_group'],
-	[497, 'program_repeat1'],
-	[498, 'variable_declaration_repeat1'],
-	[499, 'switch_body_repeat1'],
-	[500, 'switch_case_repeat1'],
-	[501, 'array_repeat1'],
-	[502, 'array_pattern_repeat1'],
-	[503, 'class_repeat1'],
-	[504, 'sequence_expression_repeat1'],
-	[505, 'template_string_repeat1'],
-	[506, 'class_body_repeat1'],
-	[507, 'extends_clause_repeat1'],
-	[508, 'implements_clause_repeat1'],
-	[509, 'extends_type_clause_repeat1'],
-	[510, 'template_literal_type_repeat1'],
-	[511, 'export_specifiers_repeat1'],
-	[512, 'import_specifiers_repeat1'],
-	[513, 'formal_parameters_elements_repeat1'],
-	[514, 'enum_body_elements_repeat1'],
-	[515, 'types_repeat1'],
-	[516, 'type_parameters_elements_repeat1'],
-	[517, 'tuple_type_members_repeat1'],
-	[518, '_import_attribute_elements_repeat1'],
-	[519, 'object_type_content_repeat1'],
-	[520, 'class_body_member_method_repeat1'],
-	[521, 'string_double_repeat1'],
-	[522, 'string_single_repeat1'],
-	[523, 'union_type_list_repeat1'],
-	[524, 'intersection_type_list_repeat1'],
-	[527, 'interface_body'],
-	[529, 'this_type'],
+	[450, 'and_type_expression'],
+	[452, 'formal_parameters'],
+	[453, 'setter_parameters'],
+	[454, 'setter_parameter'],
+	[471, 'method_definition_plain'],
+	[472, 'method_definition_getter'],
+	[473, 'method_definition_setter'],
+	[474, 'method_signature_plain'],
+	[475, 'method_signature_getter'],
+	[476, 'method_signature_setter'],
+	[477, 'import_alias_entity_name'],
+	[478, 'import_alias_external_module_reference'],
+	[479, 'abstract_method_signature_plain'],
+	[480, 'abstract_method_signature_getter'],
+	[481, 'abstract_method_signature_setter'],
+	[482, 'public_field_definition_plain'],
+	[483, 'public_field_definition_accessor'],
+	[484, 'public_field_definition_accessor_definite'],
+	[485, 'object_properties'],
+	[486, 'object_pattern_properties'],
+	[487, '_for_header_arm1_for_declaration'],
+	[488, '_for_header_arm2_for_declaration'],
+	[489, '_for_header_arm3_for_declaration'],
+	[490, '_for_binding_name'],
+	[491, 'constructor_declaration'],
+	[494, '_parameter_name_receiver'],
+	[495, 'receiver_parameter_declaration'],
+	[496, '_parameter_name_formal_parameter'],
+	[497, 'formal_parameters_elements_receiver'],
+	[498, 'formal_parameters_elements_receiver_group'],
+	[499, 'program_repeat1'],
+	[500, 'variable_declaration_repeat1'],
+	[501, 'switch_body_repeat1'],
+	[502, 'switch_case_repeat1'],
+	[503, 'array_repeat1'],
+	[504, 'array_pattern_repeat1'],
+	[505, 'class_repeat1'],
+	[506, 'sequence_expression_repeat1'],
+	[507, 'template_string_repeat1'],
+	[508, 'class_body_repeat1'],
+	[509, 'extends_clause_repeat1'],
+	[510, 'implements_clause_repeat1'],
+	[511, 'extends_type_clause_repeat1'],
+	[512, 'template_literal_type_repeat1'],
+	[513, 'export_specifiers_repeat1'],
+	[514, 'import_specifiers_repeat1'],
+	[515, 'formal_parameters_elements_repeat1'],
+	[516, 'enum_body_elements_repeat1'],
+	[517, 'types_repeat1'],
+	[518, 'type_parameters_elements_repeat1'],
+	[519, 'tuple_type_members_repeat1'],
+	[520, '_import_attribute_elements_repeat1'],
+	[521, 'object_type_content_repeat1'],
+	[522, 'class_body_member_method_repeat1'],
+	[523, 'string_double_repeat1'],
+	[524, 'string_single_repeat1'],
+	[525, 'union_type_list_repeat1'],
+	[526, 'intersection_type_list_repeat1'],
+	[529, 'interface_body'],
+	[531, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -1277,10 +1281,10 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 > = new Map([
 	[45, ','],
 	[47, ';'],
-	[169, '\n']
+	[170, '\n']
 ]);
 
-export function kindIdFromName(kindName: string): TSKindId | 451 {
+export function kindIdFromName(kindName: string): TSKindId | 452 {
 	switch (kindName) {
 		case 'identifier':
 			return TSKindId.Identifier;
@@ -1424,6 +1428,8 @@ export function kindIdFromName(kindName: string): TSKindId | 451 {
 			return TSKindId.AbstractKeyword;
 		case 'accessor_keyword':
 			return TSKindId.AccessorKeyword;
+		case 'bigint_keyword':
+			return TSKindId.BigintKeyword;
 		case 'constructor_keyword':
 			return TSKindId.ConstructorKeyword;
 		case 'colon':
@@ -2181,7 +2187,7 @@ export function kindIdFromName(kindName: string): TSKindId | 451 {
 		case 'intersection_type_prefix':
 			return TSKindId.IntersectionTypePrefix;
 		case '_formal_parameters_get_accessor_signature':
-			return 451;
+			return 452;
 		case 'setter_parameters':
 			return TSKindId.SetterParameters;
 		case 'setter_parameter':
@@ -2414,6 +2420,8 @@ export function kindIdFromName(kindName: string): TSKindId | 451 {
 			return TSKindId.AbstractKeyword;
 		case 'accessor':
 			return TSKindId.AccessorKeyword;
+		case 'bigint':
+			return TSKindId.BigintKeyword;
 		case ':':
 			return TSKindId.Colon;
 		case 'using':
@@ -5418,6 +5426,7 @@ export interface NewExpression {
 							| 'unknown'
 							| 'never'
 							| 'object'
+							| 'bigint'
 							| 'this'
 							| 'const',
 							| TSKindId.ConstKeyword
@@ -5428,6 +5437,7 @@ export interface NewExpression {
 							| TSKindId.StringKeyword
 							| TSKindId.SymbolKeyword
 							| TSKindId.ObjectKeyword
+							| TSKindId.BigintKeyword
 							| TSKindId.Unique
 							| TSKindId.UnknownKeyword
 							| TSKindId.NeverKeyword
@@ -6214,6 +6224,7 @@ export interface DecoratorCallExpression {
 							| 'unknown'
 							| 'never'
 							| 'object'
+							| 'bigint'
 							| 'this'
 							| 'const',
 							| TSKindId.ConstKeyword
@@ -6224,6 +6235,7 @@ export interface DecoratorCallExpression {
 							| TSKindId.StringKeyword
 							| TSKindId.SymbolKeyword
 							| TSKindId.ObjectKeyword
+							| TSKindId.BigintKeyword
 							| TSKindId.Unique
 							| TSKindId.UnknownKeyword
 							| TSKindId.NeverKeyword
@@ -6675,6 +6687,7 @@ export interface TypeAssertion {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -6685,6 +6698,7 @@ export interface TypeAssertion {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -6765,6 +6779,7 @@ export interface AsExpression {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this',
 					| TSKindId.ConstKeyword
 					| TSKindId.VoidKeyword
@@ -6774,6 +6789,7 @@ export interface AsExpression {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -6840,6 +6856,7 @@ export interface SatisfiesExpression {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -6850,6 +6867,7 @@ export interface SatisfiesExpression {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -6924,6 +6942,7 @@ export interface InstantiationExpression {
 							| 'unknown'
 							| 'never'
 							| 'object'
+							| 'bigint'
 							| 'this'
 							| 'const',
 							| TSKindId.ConstKeyword
@@ -6934,6 +6953,7 @@ export interface InstantiationExpression {
 							| TSKindId.StringKeyword
 							| TSKindId.SymbolKeyword
 							| TSKindId.ObjectKeyword
+							| TSKindId.BigintKeyword
 							| TSKindId.Unique
 							| TSKindId.UnknownKeyword
 							| TSKindId.NeverKeyword
@@ -7032,6 +7052,7 @@ export interface ExtendsClauseSingle {
 							| 'unknown'
 							| 'never'
 							| 'object'
+							| 'bigint'
 							| 'this'
 							| 'const',
 							| TSKindId.ConstKeyword
@@ -7042,6 +7063,7 @@ export interface ExtendsClauseSingle {
 							| TSKindId.StringKeyword
 							| TSKindId.SymbolKeyword
 							| TSKindId.ObjectKeyword
+							| TSKindId.BigintKeyword
 							| TSKindId.Unique
 							| TSKindId.UnknownKeyword
 							| TSKindId.NeverKeyword
@@ -7101,6 +7123,7 @@ export interface ImplementsClause {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -7111,6 +7134,7 @@ export interface ImplementsClause {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -7586,6 +7610,7 @@ export interface TypeAliasDeclaration {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -7596,6 +7621,7 @@ export interface TypeAliasDeclaration {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -7893,6 +7919,7 @@ export interface TypeAnnotation {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -7903,6 +7930,7 @@ export interface TypeAnnotation {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -8069,6 +8097,7 @@ export interface OptionalType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -8079,6 +8108,7 @@ export interface OptionalType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -8126,6 +8156,7 @@ export interface RestType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -8136,6 +8167,7 @@ export interface RestType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -8192,6 +8224,7 @@ export interface ConstructorType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -8202,6 +8235,7 @@ export interface ConstructorType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -8275,6 +8309,7 @@ export interface TemplateType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -8285,6 +8320,7 @@ export interface TemplateType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -8355,6 +8391,7 @@ export interface InferType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -8365,6 +8402,7 @@ export interface InferType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -8421,6 +8459,7 @@ export interface ConditionalType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -8431,6 +8470,7 @@ export interface ConditionalType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -8449,6 +8489,7 @@ export interface ConditionalType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -8459,6 +8500,7 @@ export interface ConditionalType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -8477,6 +8519,7 @@ export interface ConditionalType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -8487,6 +8530,7 @@ export interface ConditionalType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -8505,6 +8549,7 @@ export interface ConditionalType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -8515,6 +8560,7 @@ export interface ConditionalType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -8592,6 +8638,7 @@ export interface GenericType {
 							| 'unknown'
 							| 'never'
 							| 'object'
+							| 'bigint'
 							| 'this'
 							| 'const',
 							| TSKindId.ConstKeyword
@@ -8602,6 +8649,7 @@ export interface GenericType {
 							| TSKindId.StringKeyword
 							| TSKindId.SymbolKeyword
 							| TSKindId.ObjectKeyword
+							| TSKindId.BigintKeyword
 							| TSKindId.Unique
 							| TSKindId.UnknownKeyword
 							| TSKindId.NeverKeyword
@@ -8652,7 +8700,8 @@ export interface TypePredicate {
 		| TSKindId.VoidKeyword
 		| TSKindId.UnknownKeyword
 		| TSKindId.NeverKeyword
-		| TSKindId.ObjectKeyword;
+		| TSKindId.ObjectKeyword
+		| TSKindId.BigintKeyword;
 	readonly _type: Type;
 	readonly __slotNames__?: {
 		readonly _parameter: 'parameter';
@@ -8671,7 +8720,8 @@ export interface TypePredicate {
 					| 'void'
 					| 'unknown'
 					| 'never'
-					| 'object',
+					| 'object'
+					| 'bigint',
 					| TSKindId.This
 					| TSKindId.AnyKeyword
 					| TSKindId.NumberKeyword
@@ -8683,6 +8733,7 @@ export interface TypePredicate {
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 			  >
 			| Identifier;
 		readonly type:
@@ -8697,6 +8748,7 @@ export interface TypePredicate {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -8707,6 +8759,7 @@ export interface TypePredicate {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -8748,7 +8801,8 @@ export interface TypePredicate {
 		| TSKindId.VoidKeyword
 		| TSKindId.UnknownKeyword
 		| TSKindId.NeverKeyword
-		| TSKindId.ObjectKeyword;
+		| TSKindId.ObjectKeyword
+		| TSKindId.BigintKeyword;
 	readonly type: () => Type;
 }
 
@@ -8814,6 +8868,7 @@ export interface TypeQuerySubscriptExpression {
 		| TSKindId.UnknownKeyword
 		| TSKindId.NeverKeyword
 		| TSKindId.ObjectKeyword
+		| TSKindId.BigintKeyword
 		| String
 		| Number;
 	readonly __slotNames__?: {
@@ -8839,7 +8894,8 @@ export interface TypeQuerySubscriptExpression {
 					| 'void'
 					| 'unknown'
 					| 'never'
-					| 'object',
+					| 'object'
+					| 'bigint',
 					| TSKindId.AnyKeyword
 					| TSKindId.NumberKeyword
 					| TSKindId.BooleanKeyword
@@ -8850,6 +8906,7 @@ export interface TypeQuerySubscriptExpression {
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 			  >
 			| String
 			| Number;
@@ -8891,6 +8948,7 @@ export interface TypeQuerySubscriptExpression {
 		| TSKindId.UnknownKeyword
 		| TSKindId.NeverKeyword
 		| TSKindId.ObjectKeyword
+		| TSKindId.BigintKeyword
 		| String
 		| Number;
 }
@@ -8923,6 +8981,7 @@ export interface TypeQueryInstantiationExpression {
 							| 'unknown'
 							| 'never'
 							| 'object'
+							| 'bigint'
 							| 'this'
 							| 'const',
 							| TSKindId.ConstKeyword
@@ -8933,6 +8992,7 @@ export interface TypeQueryInstantiationExpression {
 							| TSKindId.StringKeyword
 							| TSKindId.SymbolKeyword
 							| TSKindId.ObjectKeyword
+							| TSKindId.BigintKeyword
 							| TSKindId.Unique
 							| TSKindId.UnknownKeyword
 							| TSKindId.NeverKeyword
@@ -9036,6 +9096,7 @@ export interface IndexTypeQuery {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -9046,6 +9107,7 @@ export interface IndexTypeQuery {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -9097,6 +9159,7 @@ export interface LookupType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -9107,6 +9170,7 @@ export interface LookupType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -9125,6 +9189,7 @@ export interface LookupType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -9135,6 +9200,7 @@ export interface LookupType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -9247,6 +9313,7 @@ export interface ParenthesizedType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -9257,6 +9324,7 @@ export interface ParenthesizedType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -9311,6 +9379,7 @@ export interface TypeArguments {
 							| 'unknown'
 							| 'never'
 							| 'object'
+							| 'bigint'
 							| 'this'
 							| 'const',
 							| TSKindId.ConstKeyword
@@ -9321,6 +9390,7 @@ export interface TypeArguments {
 							| TSKindId.StringKeyword
 							| TSKindId.SymbolKeyword
 							| TSKindId.ObjectKeyword
+							| TSKindId.BigintKeyword
 							| TSKindId.Unique
 							| TSKindId.UnknownKeyword
 							| TSKindId.NeverKeyword
@@ -9638,6 +9708,7 @@ export interface DefaultType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -9648,6 +9719,7 @@ export interface DefaultType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -9698,6 +9770,7 @@ export interface Constraint {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -9708,6 +9781,7 @@ export interface Constraint {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -9830,6 +9904,7 @@ export interface IndexSignature {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -9840,6 +9915,7 @@ export interface IndexSignature {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -9902,6 +9978,7 @@ export interface ArrayType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -9912,6 +9989,7 @@ export interface ArrayType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -9968,6 +10046,7 @@ export interface TupleType {
 							| 'unknown'
 							| 'never'
 							| 'object'
+							| 'bigint'
 							| 'this'
 							| 'const',
 							| TSKindId.ConstKeyword
@@ -9978,6 +10057,7 @@ export interface TupleType {
 							| TSKindId.StringKeyword
 							| TSKindId.SymbolKeyword
 							| TSKindId.ObjectKeyword
+							| TSKindId.BigintKeyword
 							| TSKindId.Unique
 							| TSKindId.UnknownKeyword
 							| TSKindId.NeverKeyword
@@ -10042,6 +10122,7 @@ export interface ReadonlyType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -10052,6 +10133,7 @@ export interface ReadonlyType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -10107,6 +10189,7 @@ export interface FunctionType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -10117,6 +10200,7 @@ export interface FunctionType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -10628,6 +10712,7 @@ export interface ImportType {
 							| 'unknown'
 							| 'never'
 							| 'object'
+							| 'bigint'
 							| 'this'
 							| 'const',
 							| TSKindId.ConstKeyword
@@ -10638,6 +10723,7 @@ export interface ImportType {
 							| TSKindId.StringKeyword
 							| TSKindId.SymbolKeyword
 							| TSKindId.ObjectKeyword
+							| TSKindId.BigintKeyword
 							| TSKindId.Unique
 							| TSKindId.UnknownKeyword
 							| TSKindId.NeverKeyword
@@ -10705,6 +10791,7 @@ export interface MappedTypeTypeParameter {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -10715,6 +10802,7 @@ export interface MappedTypeTypeParameter {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -10807,6 +10895,7 @@ export interface MappedType {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -10817,6 +10906,7 @@ export interface MappedType {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -11798,6 +11888,7 @@ export interface CallExpressionCall {
 							| 'unknown'
 							| 'never'
 							| 'object'
+							| 'bigint'
 							| 'this'
 							| 'const',
 							| TSKindId.ConstKeyword
@@ -11808,6 +11899,7 @@ export interface CallExpressionCall {
 							| TSKindId.StringKeyword
 							| TSKindId.SymbolKeyword
 							| TSKindId.ObjectKeyword
+							| TSKindId.BigintKeyword
 							| TSKindId.Unique
 							| TSKindId.UnknownKeyword
 							| TSKindId.NeverKeyword
@@ -11970,6 +12062,7 @@ export interface CallExpressionMember {
 							| 'unknown'
 							| 'never'
 							| 'object'
+							| 'bigint'
 							| 'this'
 							| 'const',
 							| TSKindId.ConstKeyword
@@ -11980,6 +12073,7 @@ export interface CallExpressionMember {
 							| TSKindId.StringKeyword
 							| TSKindId.SymbolKeyword
 							| TSKindId.ObjectKeyword
+							| TSKindId.BigintKeyword
 							| TSKindId.Unique
 							| TSKindId.UnknownKeyword
 							| TSKindId.NeverKeyword
@@ -12193,6 +12287,7 @@ export interface ClassHeritageExtendsClause {
 					| 'unknown'
 					| 'never'
 					| 'object'
+					| 'bigint'
 					| 'this'
 					| 'const',
 					| TSKindId.ConstKeyword
@@ -12203,6 +12298,7 @@ export interface ClassHeritageExtendsClause {
 					| TSKindId.StringKeyword
 					| TSKindId.SymbolKeyword
 					| TSKindId.ObjectKeyword
+					| TSKindId.BigintKeyword
 					| TSKindId.Unique
 					| TSKindId.UnknownKeyword
 					| TSKindId.NeverKeyword
@@ -14675,7 +14771,8 @@ type _W3 =
 	| 'void'
 	| 'unknown'
 	| 'never'
-	| 'object';
+	| 'object'
+	| 'bigint';
 type _W4 =
 	| 'break'
 	| 'case'
@@ -14756,7 +14853,8 @@ type _W5 =
 	| 'symbol'
 	| 'unknown'
 	| 'never'
-	| 'object';
+	| 'object'
+	| 'bigint';
 type _W6 = 'unique symbol';
 type _N0 =
 	| TSKindId.Identifier
@@ -15291,6 +15389,7 @@ type _N25 =
 	| TSKindId.StringKeyword
 	| TSKindId.SymbolKeyword
 	| TSKindId.ObjectKeyword
+	| TSKindId.BigintKeyword
 	| TSKindId.Undefined
 	| TSKindId.Unique
 	| TSKindId.UnknownKeyword
@@ -15345,6 +15444,7 @@ type _N26 =
 	| TSKindId.StringKeyword
 	| TSKindId.SymbolKeyword
 	| TSKindId.ObjectKeyword
+	| TSKindId.BigintKeyword
 	| TSKindId.Undefined
 	| TSKindId.Unique
 	| TSKindId.UnknownKeyword
@@ -15364,6 +15464,7 @@ type _N28 =
 	| TSKindId.StringKeyword
 	| TSKindId.SymbolKeyword
 	| TSKindId.ObjectKeyword
+	| TSKindId.BigintKeyword
 	| TSKindId.Undefined
 	| TSKindId.Unique
 	| TSKindId.UnknownKeyword
@@ -15772,6 +15873,7 @@ type _N45 =
 	| TSKindId.StringKeyword
 	| TSKindId.SymbolKeyword
 	| TSKindId.ObjectKeyword
+	| TSKindId.BigintKeyword
 	| TSKindId.Undefined
 	| TSKindId.Unique
 	| TSKindId.UnknownKeyword
@@ -16275,7 +16377,8 @@ export type PredefinedType =
 	| TSKindId.VoidKeyword
 	| TSKindId.UnknownKeyword
 	| TSKindId.NeverKeyword
-	| TSKindId.ObjectKeyword;
+	| TSKindId.ObjectKeyword
+	| TSKindId.BigintKeyword;
 
 export type NumberDecimal = Terminal<TSKindId.NumberDecimal, string>;
 
@@ -21825,6 +21928,10 @@ export namespace PredefinedType {
 				readonly after?: LayoutKindId;
 				readonly before?: LayoutKindId;
 			};
+			readonly bigintKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 			readonly booleanKeyword?: {
 				readonly after?: LayoutKindId;
 				readonly before?: LayoutKindId;
@@ -26322,7 +26429,7 @@ export type FixedTextKindId =
 	| TSKindId.OptionalChainMarker
 	| TSKindId.MetaPropertyNewTarget
 	| TSKindId.MetaPropertyImportMeta
-	| 451
+	| 452
 	| TSKindId.AutomaticSemicolon
 	| TSKindId.FunctionSignatureAutomaticSemicolon
 	| TSKindId.Space
@@ -26440,6 +26547,7 @@ export type FixedTextKindId =
 	| TSKindId.UnknownKeyword
 	| TSKindId.NeverKeyword
 	| TSKindId.ObjectKeyword
+	| TSKindId.BigintKeyword
 	| TSKindId.Comma
 	| TSKindId.AmpAmp
 	| TSKindId.PipePipe

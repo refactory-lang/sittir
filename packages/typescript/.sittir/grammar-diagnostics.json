@@ -1209,6 +1209,44 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between optional_tuple_parameter, predefined_type on '?' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "optional_tuple_parameter",
+          "predefined_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "optional_tuple_parameter"
+        ],
+        [
+          "predefined_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'<'",
+          "'['",
+          "'bigint'"
+        ],
+        "lookahead": "'?'",
+        "interpretations": [
+          "optional_tuple_parameter",
+          "predefined_type"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between optional_tuple_parameter, primary_type on '?' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -2088,15 +2126,15 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between primary_expression, nested_identifier, nested_type_identifier on '.' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between primary_expression, nested_type_identifier, _type_nested_identifier on '.' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "primary_expression",
-          "nested_identifier",
-          "nested_type_identifier"
+          "nested_type_identifier",
+          "_type_nested_identifier"
         ]
       },
       "step": "upstream-declared",
@@ -2105,23 +2143,24 @@
           "primary_expression"
         ],
         [
-          "nested_identifier"
+          "nested_type_identifier"
         ],
         [
-          "nested_type_identifier"
+          "_type_nested_identifier",
+          "nested_identifier"
         ]
       ],
       "conflict": {
         "symbolSequence": [
           "'<'",
           "'('",
-          "identifier"
+          "'bigint'"
         ],
         "lookahead": "'.'",
         "interpretations": [
           "primary_expression",
-          "nested_identifier",
-          "nested_type_identifier"
+          "nested_type_identifier",
+          "_type_nested_identifier"
         ]
       }
     }
@@ -2365,6 +2404,7 @@
           "index_signature",
           "index_signature",
           "index_signature",
+          "index_signature",
           "mapped_type_readonly_token",
           "method_definition_plain",
           "method_definition_plain",
@@ -2419,6 +2459,7 @@
           "property_signature",
           "property_signature",
           "property_signature",
+          "index_signature",
           "index_signature",
           "index_signature",
           "index_signature",

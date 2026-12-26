@@ -6612,6 +6612,7 @@ declare module './type.ts' {
 			}
 			type Integral<G extends GrammarMap> = primitiveIntegerTypes.Type.Primitive.Integral<G>;
 			namespace Integral {
+				type Big<G extends GrammarMap> = arbitraryPrecisionIntegers.Type.Primitive.Integral.Big<G>;
 				type Int128<G extends GrammarMap> = primitiveWideIntegerTypes.Type.Primitive.Integral.Int128<G>;
 				type Int16<G extends GrammarMap> = primitiveSizedNumberTypes.Type.Primitive.Integral.Int16<G>;
 				type Int32<G extends GrammarMap> = primitiveSizedNumberTypes.Type.Primitive.Integral.Int32<G>;
@@ -6620,6 +6621,7 @@ declare module './type.ts' {
 				type Size<G extends GrammarMap> = primitivePointerSizedIntegerTypes.Type.Primitive.Integral.Size<G>;
 				type Any<G extends GrammarMap> =
 					| V.Type.Primitive.Integral<G>
+					| V.Type.Primitive.Integral.Big<G>
 					| V.Type.Primitive.Integral.Int128<G>
 					| V.Type.Primitive.Integral.Int16<G>
 					| V.Type.Primitive.Integral.Int32<G>
@@ -6642,6 +6644,7 @@ declare module './type.ts' {
 				| V.Type.Primitive.Floating.Float32<G>
 				| V.Type.Primitive.Floating.Float64<G>
 				| V.Type.Primitive.Integral<G>
+				| V.Type.Primitive.Integral.Big<G>
 				| V.Type.Primitive.Integral.Int128<G>
 				| V.Type.Primitive.Integral.Int16<G>
 				| V.Type.Primitive.Integral.Int32<G>
@@ -6735,6 +6738,7 @@ declare module './type.ts' {
 			| V.Type.Primitive.Floating.Float32<G>
 			| V.Type.Primitive.Floating.Float64<G>
 			| V.Type.Primitive.Integral<G>
+			| V.Type.Primitive.Integral.Big<G>
 			| V.Type.Primitive.Integral.Int128<G>
 			| V.Type.Primitive.Integral.Int16<G>
 			| V.Type.Primitive.Integral.Int32<G>
@@ -8696,6 +8700,11 @@ declare module './map.ts' {
 			V.Type.Primitive.Floating.Float64<G>
 		>;
 		readonly 'type.primitive.integral': gate.In<G, features.PrimitiveIntegerTypes, V.Type.Primitive.Integral<G>>;
+		readonly 'type.primitive.integral.big': gate.In<
+			G,
+			features.ArbitraryPrecisionIntegers,
+			V.Type.Primitive.Integral.Big<G>
+		>;
 		readonly 'type.primitive.integral.int128': gate.In<
 			G,
 			features.PrimitiveWideIntegerTypes,
@@ -10337,6 +10346,7 @@ declare module './utils.ts' {
 		readonly 'type.expression.reference.raw': { readonly writable: features.References };
 		readonly 'type.predicate': { readonly asserts: object };
 		readonly 'type.primitive.integral': { readonly unsigned: object };
+		readonly 'type.primitive.integral.big': { readonly unsigned: object };
 		readonly 'type.primitive.integral.int128': { readonly unsigned: object };
 		readonly 'type.primitive.integral.int16': { readonly unsigned: object };
 		readonly 'type.primitive.integral.int32': { readonly unsigned: object };

@@ -56,8 +56,14 @@ const ENUM_AS_IDENTIFIER_WITNESSES = [
 	{ text: 'let enum = 1;\n', form: ['enum'], kind: 'identifier', production: 'ECMA-262 Identifier: an IdentifierName but not a ReservedWord, and `enum` is a ReservedWord in every context (tsc refuses it as a binding name)' }
 ] as const;
 
-const MEMBER_MODIFIER_WORDS = ['abstract', 'accessor'] as const;
-const withMemberModifierNames = ($: any, names: any): any => choice(...(names.type === 'CHOICE' ? names.members : [names]), ...MEMBER_MODIFIER_WORDS.map((word) => alias(word, $.identifier)));
+const CONTEXTUAL_KEYWORDS = ['abstract', 'accessor', 'bigint'] as const;
+const withNames =
+	(words: readonly string[]) =>
+	($: any, names: any): any =>
+		choice(...(names.type === 'CHOICE' ? names.members : [names]), ...words.map((word) => alias(word, $.identifier)));
+const withContextualKeywords = withNames(CONTEXTUAL_KEYWORDS);
+const withBuiltInTypeNames = withNames(['bigint']);
+const BIGINT_TYPE_WITNESSES = [{ text: 'let x: bigint;\n', form: ['bigint'], kind: 'predefined_type', read: 'type_identifier' }] as const;
 const MEMBER_NAMED_AS_MODIFIER_WITNESSES = [
 	{ text: 'class A { accessor() {} }\n', form: [{ symbol: 'identifier' }, { symbol: 'formal_parameters' }, { symbol: 'statement_block' }], kind: 'method_definition' },
 	{ text: 'class A { abstract() {} }\n', form: [{ symbol: 'identifier' }, { symbol: 'formal_parameters' }, { symbol: 'statement_block' }], kind: 'method_definition' }
@@ -136,7 +142,7 @@ const IDENTIFIER_NAME_WORDS = [...RESERVED_WORDS, 'get', 'set', 'async', 'await'
 const reservedShorthand = ($: unknown, member: any): any => reserved('global', member);
 const PROPERTY_LIST = '1/elements:/0';
 const withoutHoles = ($: unknown, list: any): GrammarRule => {
-	const property = () => field('item', reservedShorthand($, withMemberModifierNames($, withoutExportAndNewArms(list.members[0].members[0]))));
+	const property = () => field('item', reservedShorthand($, withContextualKeywords($, withoutExportAndNewArms(list.members[0].members[0]))));
 	return seq(property(), repeat(seq(',', property())), optional(','));
 };
 const PROPERTY_HOLE = 'ECMAScript ObjectLiteral and ObjectBindingPattern: a comma separates two properties or ends the list, so none stands where a property is missing (tsc TS1136, TS1180)';
@@ -746,15 +752,17 @@ export default grammar(enrich(base), wire({
 			24: variant('in'),
 			'*': variant('', { default: true })
 		},
-		object_assignment_pattern: [{ '0/0': withMemberModifierNames }, { '0/0': reservedShorthand }],
-		labeled_statement: { 'label:': withMemberModifierNames },
-		primary_expression: { 0: withMemberModifierNames },
-		_lhs_expression: { 0: withMemberModifierNames },
-		_augmented_assignment_lhs: { 0: withMemberModifierNames },
-		index_signature: { '2/0/name:': withMemberModifierNames },
-		arrow_function_parameter: { 'parameter:': withMemberModifierNames },
-		tuple_parameter: { 'name:': withMemberModifierNames },
-		optional_tuple_parameter: { 'name:': withMemberModifierNames },
+		object_assignment_pattern: [{ '0/0': withContextualKeywords }, { '0/0': reservedShorthand }],
+		labeled_statement: { 'label:': withContextualKeywords },
+		primary_expression: { 0: withContextualKeywords },
+		_lhs_expression: { 0: withContextualKeywords },
+		_augmented_assignment_lhs: { 0: withContextualKeywords },
+		index_signature: { '2/0/name:': withContextualKeywords },
+		arrow_function_parameter: { 'parameter:': withContextualKeywords },
+		tuple_parameter: { 'name:': withContextualKeywords },
+		optional_tuple_parameter: { 'name:': withContextualKeywords },
+		asserts: { 1: withBuiltInTypeNames },
+		extends_type_clause: { 'type:': withBuiltInTypeNames },
 		switch_body: {
 			1: field('cases')
 		},
@@ -1360,10 +1368,18 @@ export default grammar(enrich(base), wire({
 			)
 		})),
 
-		_property_name: reauthored('rejects-valid-syntax', MEMBER_NAMED_AS_MODIFIER_WITNESSES, (_$, original) => edit(original, { '.': withMemberModifierNames })),
+		_property_name: reauthored('rejects-valid-syntax', MEMBER_NAMED_AS_MODIFIER_WITNESSES, (_$, original) => edit(original, { '.': withContextualKeywords })),
 		_identifier_name: vocabulary(($) => reserved('properties', choice($.identifier, ...IDENTIFIER_NAME_WORDS.map((word) => alias(word, $.identifier))))),
 		nested_identifier: reauthored('rejects-valid-syntax', DOTTED_NAME_WITNESSES, ($, original) => edit(original, { 'property:': $._identifier_name })),
-		nested_type_identifier: reauthored('rejects-valid-syntax', DOTTED_TYPE_NAME_WITNESSES, ($, original) => edit(original, { 'name:': $._identifier_name })),
+		nested_type_identifier: reauthored('rejects-valid-syntax', DOTTED_TYPE_NAME_WITNESSES, ($, original) =>
+			edit(original, { 'module:': withBuiltInTypeNames($, choice($.identifier, alias($._type_nested_identifier, $.nested_identifier))), 'name:': $._identifier_name })
+		),
+		_type_nested_identifier: vocabulary(($) =>
+			edit(copy('nested_identifier', { name: '_type_nested_identifier' }), {
+				'object:': withBuiltInTypeNames($, choice($.identifier, alias($._type_nested_identifier, $.nested_identifier)))
+			})
+		),
+		predefined_type: reauthored('misreads-valid-syntax', BIGINT_TYPE_WITNESSES, (_$, original) => choice(...original.members, 'bigint')),
 		_import_alias_nested_identifier: vocabulary(($) =>
 			edit(copy('nested_identifier', { name: '_import_alias_nested_identifier' }), {
 				'object:': choice($.identifier, alias($._import_alias_nested_identifier, $.nested_identifier)),

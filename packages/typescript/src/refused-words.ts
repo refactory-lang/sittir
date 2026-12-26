@@ -355,6 +355,7 @@ export const refusedWords8 = (text: string): string | undefined => {
 export const refusedWords9 = (text: string): string | undefined => {
 	switch (text) {
 		case 'any':
+		case 'bigint':
 		case 'boolean':
 		case 'never':
 		case 'number':

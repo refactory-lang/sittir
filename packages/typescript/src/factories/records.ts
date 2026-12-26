@@ -34957,509 +34957,508 @@ export type _FactoryMap = typeof _factoryMap;
 export const builtViews: BuiltViews = Object.freeze({
 	withs: Object.freeze({
 		2: withHashBangLine,
-		104: withEscapeSequence,
-		111: withPrivatePropertyIdentifier,
-		127: withCommentLine,
-		128: withCommentBlock,
-		129: withNumberHex,
-		130: withNumberFloatPoint,
-		131: withNumberFloatLeadingPoint,
-		132: withNumberFloatScientific,
-		133: withNumberLegacyOctal,
-		135: withNumberBinary,
-		136: withNumberOctal,
-		137: withNumberBigintHex,
-		138: withNumberBigintBinary,
-		139: withNumberBigintOctal,
-		140: withNumberBigintDecimal,
-		187: withProgram,
-		189: withNamespaceExport,
-		190: withExportClause,
-		191: withExportSpecifier,
-		195: withImportStatement,
-		196: withImportClause,
-		198: withNamespaceImport,
-		199: withNamedImports,
-		201: withImportAttribute,
-		203: withExpressionStatement,
-		204: withVariableDeclaration,
-		205: withLexicalDeclaration,
-		206: withUsingDeclaration,
-		208: withStatementBlock,
-		209: withElseClause,
-		210: withIfStatement,
-		211: withSwitchStatement,
-		212: withForStatement,
-		213: withForInStatement,
-		215: withWhileStatement,
-		216: withDoStatement,
-		217: withTryStatement,
-		218: withWithStatement,
-		219: withBreakStatement,
-		220: withContinueStatement,
-		221: withDebuggerStatement,
-		222: withReturnStatement,
-		223: withThrowStatement,
-		225: withLabeledStatement,
-		226: withSwitchBody,
-		227: withSwitchCase,
-		228: withSwitchDefault,
-		229: withCatchClause,
-		230: withFinallyClause,
-		231: withParenthesizedExpression,
-		234: withYieldExpression,
-		235: withObject,
-		236: withObjectPattern,
-		237: withAssignmentPattern,
-		238: withObjectAssignmentPattern,
-		239: withArray,
-		240: withArrayPattern,
-		241: withQualifiedIdentifier,
-		242: withClass,
-		243: withClassDeclaration,
-		244: withClassHeritage,
-		245: withFunctionExpression,
-		246: withFunctionDeclaration,
-		247: withGeneratorFunction,
-		248: withGeneratorFunctionDeclaration,
-		249: withArrowFunction,
-		254: withNewExpression,
-		255: withAwaitExpression,
-		256: withMemberExpression,
-		257: withSubscriptExpression,
-		258: withLhsExpression,
-		259: withAssignmentExpression,
-		261: withAugmentedAssignmentExpression,
-		264: withSpreadElement,
-		265: withTernaryExpression,
-		267: withUnaryExpression,
-		269: withSequenceExpression,
-		271: withTemplateString,
-		272: withTemplateSubstitution,
-		273: withRegex,
-		281: withArguments,
-		282: withDecorator,
-		283: withDecoratorCallExpression,
-		284: withClassBody,
-		285: withFormalParameters,
-		286: withClassStaticBlock,
-		288: withRestPattern,
-		290: withPair,
-		291: withPairPattern,
-		293: withComputedPropertyName,
-		296: withNonNullExpression,
-		299: withFunctionSignature,
-		300: withTypeAssertion,
-		301: withAsExpression,
-		302: withSatisfiesExpression,
-		303: withInstantiationExpression,
-		304: withExtendsClause,
-		305: withExtendsClauseSingle,
-		306: withImplementsClause,
-		307: withAmbientDeclaration,
-		308: withAbstractClassDeclaration,
-		309: withModule,
-		310: withInternalModule,
-		314: withInterfaceDeclaration,
-		315: withExtendsTypeClause,
-		316: withEnumDeclaration,
-		317: withEnumBody,
-		318: withEnumAssignment,
-		319: withTypeAliasDeclaration,
-		322: withRequiredParameter,
-		323: withOptionalParameter,
-		325: withTypeAnnotation,
-		326: withAsserts,
-		327: withAssertsAnnotation,
-		329: withTupleParameter,
-		330: withOptionalTupleParameter,
-		331: withOptionalType,
-		332: withRestType,
-		334: withConstructorType,
-		336: withTemplateType,
-		337: withTemplateLiteralType,
-		338: withInferType,
-		339: withConditionalType,
-		340: withGenericType,
-		341: withTypePredicate,
-		342: withTypePredicateAnnotation,
-		343: withTypeQueryMemberExpression,
-		344: withTypeQuerySubscriptExpression,
-		345: withTypeQueryInstantiationExpression,
-		346: withTypeQuery,
-		347: withIndexTypeQuery,
-		348: withLookupType,
-		349: withLiteralType,
-		351: withParenthesizedType,
-		353: withTypeArguments,
-		354: withObjectType,
-		355: withCallSignature,
-		356: withPropertySignature,
-		357: withTypeParameters,
-		358: withTypeParameter,
-		359: withDefaultType,
-		360: withConstraint,
-		361: withConstructSignature,
-		362: withIndexSignature,
-		363: withArrayType,
-		364: withTupleType,
-		365: withReadonlyType,
-		368: withFunctionType,
-		369: withExportSpecifiers,
-		370: withImportSpecifiers,
-		372: withFormalParametersElements,
-		373: withEnumBodyElementName,
-		375: withEnumBodyElements,
-		376: withTypes,
-		377: withTypeParametersElements,
-		378: withTupleTypeMembers,
-		379: withImportClauseGroup,
-		380: withCatchClauseGroup,
-		381: withGetAccessorSignature,
-		384: withImportAttributeElements,
-		387: withImportTypeAttributes,
-		390: withImportType,
-		391: withMappedTypeTypeParameter,
-		393: withMappedTypeReadonlyToken,
-		394: withMappedTypeQuestionToken,
-		395: withMappedType,
-		399: withForBinding,
-		400: withObjectTypeContent,
-		401: withLiteralTypeNegativeNumber,
-		403: withBinaryExpressionIn,
-		404: withBinaryExpressionDefault,
-		407: withClassBodyMemberMethod,
-		408: withClassBodyMemberMethodSig,
-		409: withClassBodyMemberDeclaration,
-		410: withAmbientDeclarationGlobal,
-		411: withImportStatementClause,
-		412: withYieldExpressionDelegate,
-		414: withImportSpecifierName,
-		415: withImportSpecifierRenamed,
-		417: withExportStatementAssignment,
-		418: withExportStatementNamespaceExport,
-		419: withCallExpressionCall,
-		420: withCallExpressionTemplateCall,
-		421: withCallExpressionMember,
-		422: withStringDouble,
-		423: withStringSingle,
-		424: withUpdateExpressionPostfix,
-		425: withUpdateExpressionPrefix,
-		426: withArrowFunctionParameter,
-		427: withClassHeritageExtendsClause,
-		428: withImportClauseDefaultImport,
-		429: withExportStatementDefaultFrom,
-		430: withExportStatementDefaultDeclaration,
-		431: withExportStatementDefaultFromAll,
-		432: withExportStatementDefaultFromNamespace,
-		433: withExportStatementDefaultFromNamed,
-		434: withExportStatementDefaultDeclarationDefault,
-		435: withExportStatementDefaultDeclarationDefaultValue,
-		436: withVariableDeclaratorPlain,
-		437: withVariableDeclaratorDefinite,
-		440: withForDeclarationFunctionScoped,
-		441: withForDeclarationBlockScoped,
-		442: withForDeclarationDisposable,
-		443: withForInitializerBlockScoped,
-		444: withForInitializerFunctionScoped,
-		445: withForInitializerDisposable,
-		446: withOrTypeExpression,
-		448: withAndTypeExpression,
-		452: withSetterParameters,
-		453: withSetterParameter,
-		469: withMethodDefinitionPlain,
-		470: withMethodDefinitionGetter,
-		471: withMethodDefinitionSetter,
-		472: withMethodSignaturePlain,
-		473: withMethodSignatureGetter,
-		474: withMethodSignatureSetter,
-		475: withImportAliasEntityName,
-		476: withImportAliasExternalModuleReference,
-		477: withAbstractMethodSignaturePlain,
-		478: withAbstractMethodSignatureGetter,
-		479: withAbstractMethodSignatureSetter,
-		480: withPublicFieldDefinitionPlain,
-		481: withPublicFieldDefinitionAccessor,
-		482: withPublicFieldDefinitionAccessorDefinite,
-		483: withObjectProperties,
-		484: withObjectPatternProperties,
-		489: withConstructorDeclaration,
-		493: withReceiverParameterDeclaration,
-		495: withFormalParametersElementsReceiver,
-		496: withFormalParametersElementsReceiverGroup,
-		527: withInterfaceBody
+		105: withEscapeSequence,
+		112: withPrivatePropertyIdentifier,
+		128: withCommentLine,
+		129: withCommentBlock,
+		130: withNumberHex,
+		131: withNumberFloatPoint,
+		132: withNumberFloatLeadingPoint,
+		133: withNumberFloatScientific,
+		134: withNumberLegacyOctal,
+		136: withNumberBinary,
+		137: withNumberOctal,
+		138: withNumberBigintHex,
+		139: withNumberBigintBinary,
+		140: withNumberBigintOctal,
+		141: withNumberBigintDecimal,
+		188: withProgram,
+		190: withNamespaceExport,
+		191: withExportClause,
+		192: withExportSpecifier,
+		196: withImportStatement,
+		197: withImportClause,
+		199: withNamespaceImport,
+		200: withNamedImports,
+		202: withImportAttribute,
+		204: withExpressionStatement,
+		205: withVariableDeclaration,
+		206: withLexicalDeclaration,
+		207: withUsingDeclaration,
+		209: withStatementBlock,
+		210: withElseClause,
+		211: withIfStatement,
+		212: withSwitchStatement,
+		213: withForStatement,
+		214: withForInStatement,
+		216: withWhileStatement,
+		217: withDoStatement,
+		218: withTryStatement,
+		219: withWithStatement,
+		220: withBreakStatement,
+		221: withContinueStatement,
+		222: withDebuggerStatement,
+		223: withReturnStatement,
+		224: withThrowStatement,
+		226: withLabeledStatement,
+		227: withSwitchBody,
+		228: withSwitchCase,
+		229: withSwitchDefault,
+		230: withCatchClause,
+		231: withFinallyClause,
+		232: withParenthesizedExpression,
+		235: withYieldExpression,
+		236: withObject,
+		237: withObjectPattern,
+		238: withAssignmentPattern,
+		239: withObjectAssignmentPattern,
+		240: withArray,
+		241: withArrayPattern,
+		242: withQualifiedIdentifier,
+		243: withClass,
+		244: withClassDeclaration,
+		245: withClassHeritage,
+		246: withFunctionExpression,
+		247: withFunctionDeclaration,
+		248: withGeneratorFunction,
+		249: withGeneratorFunctionDeclaration,
+		250: withArrowFunction,
+		255: withNewExpression,
+		256: withAwaitExpression,
+		257: withMemberExpression,
+		258: withSubscriptExpression,
+		259: withLhsExpression,
+		260: withAssignmentExpression,
+		262: withAugmentedAssignmentExpression,
+		265: withSpreadElement,
+		266: withTernaryExpression,
+		268: withUnaryExpression,
+		270: withSequenceExpression,
+		272: withTemplateString,
+		273: withTemplateSubstitution,
+		274: withRegex,
+		282: withArguments,
+		283: withDecorator,
+		284: withDecoratorCallExpression,
+		285: withClassBody,
+		286: withFormalParameters,
+		287: withClassStaticBlock,
+		289: withRestPattern,
+		291: withPair,
+		292: withPairPattern,
+		294: withComputedPropertyName,
+		297: withNonNullExpression,
+		300: withFunctionSignature,
+		301: withTypeAssertion,
+		302: withAsExpression,
+		303: withSatisfiesExpression,
+		304: withInstantiationExpression,
+		305: withExtendsClause,
+		306: withExtendsClauseSingle,
+		307: withImplementsClause,
+		308: withAmbientDeclaration,
+		309: withAbstractClassDeclaration,
+		310: withModule,
+		311: withInternalModule,
+		315: withInterfaceDeclaration,
+		316: withExtendsTypeClause,
+		317: withEnumDeclaration,
+		318: withEnumBody,
+		319: withEnumAssignment,
+		320: withTypeAliasDeclaration,
+		323: withRequiredParameter,
+		324: withOptionalParameter,
+		326: withTypeAnnotation,
+		327: withAsserts,
+		328: withAssertsAnnotation,
+		330: withTupleParameter,
+		331: withOptionalTupleParameter,
+		332: withOptionalType,
+		333: withRestType,
+		335: withConstructorType,
+		337: withTemplateType,
+		338: withTemplateLiteralType,
+		339: withInferType,
+		340: withConditionalType,
+		341: withGenericType,
+		342: withTypePredicate,
+		343: withTypePredicateAnnotation,
+		344: withTypeQueryMemberExpression,
+		345: withTypeQuerySubscriptExpression,
+		346: withTypeQueryInstantiationExpression,
+		347: withTypeQuery,
+		348: withIndexTypeQuery,
+		349: withLookupType,
+		350: withLiteralType,
+		352: withParenthesizedType,
+		354: withTypeArguments,
+		355: withObjectType,
+		356: withCallSignature,
+		357: withPropertySignature,
+		358: withTypeParameters,
+		359: withTypeParameter,
+		360: withDefaultType,
+		361: withConstraint,
+		362: withConstructSignature,
+		363: withIndexSignature,
+		364: withArrayType,
+		365: withTupleType,
+		366: withReadonlyType,
+		369: withFunctionType,
+		370: withExportSpecifiers,
+		371: withImportSpecifiers,
+		373: withFormalParametersElements,
+		374: withEnumBodyElementName,
+		376: withEnumBodyElements,
+		377: withTypes,
+		378: withTypeParametersElements,
+		379: withTupleTypeMembers,
+		380: withImportClauseGroup,
+		381: withCatchClauseGroup,
+		382: withGetAccessorSignature,
+		385: withImportAttributeElements,
+		388: withImportTypeAttributes,
+		391: withImportType,
+		392: withMappedTypeTypeParameter,
+		394: withMappedTypeReadonlyToken,
+		395: withMappedTypeQuestionToken,
+		396: withMappedType,
+		400: withForBinding,
+		401: withObjectTypeContent,
+		402: withLiteralTypeNegativeNumber,
+		404: withBinaryExpressionIn,
+		405: withBinaryExpressionDefault,
+		408: withClassBodyMemberMethod,
+		409: withClassBodyMemberMethodSig,
+		410: withClassBodyMemberDeclaration,
+		411: withAmbientDeclarationGlobal,
+		412: withImportStatementClause,
+		413: withYieldExpressionDelegate,
+		415: withImportSpecifierName,
+		416: withImportSpecifierRenamed,
+		418: withExportStatementAssignment,
+		419: withExportStatementNamespaceExport,
+		420: withCallExpressionCall,
+		421: withCallExpressionTemplateCall,
+		422: withCallExpressionMember,
+		423: withStringDouble,
+		424: withStringSingle,
+		425: withUpdateExpressionPostfix,
+		426: withUpdateExpressionPrefix,
+		427: withArrowFunctionParameter,
+		428: withClassHeritageExtendsClause,
+		429: withImportClauseDefaultImport,
+		430: withExportStatementDefaultFrom,
+		431: withExportStatementDefaultDeclaration,
+		432: withExportStatementDefaultFromAll,
+		433: withExportStatementDefaultFromNamespace,
+		434: withExportStatementDefaultFromNamed,
+		435: withExportStatementDefaultDeclarationDefault,
+		436: withExportStatementDefaultDeclarationDefaultValue,
+		437: withVariableDeclaratorPlain,
+		438: withVariableDeclaratorDefinite,
+		441: withForDeclarationFunctionScoped,
+		442: withForDeclarationBlockScoped,
+		443: withForDeclarationDisposable,
+		444: withForInitializerBlockScoped,
+		445: withForInitializerFunctionScoped,
+		446: withForInitializerDisposable,
+		447: withOrTypeExpression,
+		449: withAndTypeExpression,
+		453: withSetterParameters,
+		454: withSetterParameter,
+		471: withMethodDefinitionPlain,
+		472: withMethodDefinitionGetter,
+		473: withMethodDefinitionSetter,
+		474: withMethodSignaturePlain,
+		475: withMethodSignatureGetter,
+		476: withMethodSignatureSetter,
+		477: withImportAliasEntityName,
+		478: withImportAliasExternalModuleReference,
+		479: withAbstractMethodSignaturePlain,
+		480: withAbstractMethodSignatureGetter,
+		481: withAbstractMethodSignatureSetter,
+		482: withPublicFieldDefinitionPlain,
+		483: withPublicFieldDefinitionAccessor,
+		484: withPublicFieldDefinitionAccessorDefinite,
+		485: withObjectProperties,
+		486: withObjectPatternProperties,
+		491: withConstructorDeclaration,
+		495: withReceiverParameterDeclaration,
+		497: withFormalParametersElementsReceiver,
+		498: withFormalParametersElementsReceiverGroup,
+		529: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
-		104: 4,
-		111: 4,
-		127: 4,
+		105: 4,
+		112: 4,
 		128: 4,
-		129: 5,
-		130: 8,
-		131: 7,
+		129: 4,
+		130: 5,
+		131: 8,
 		132: 7,
-		133: 4,
-		135: 5,
+		133: 7,
+		134: 4,
 		136: 5,
-		137: 4,
+		137: 5,
 		138: 4,
 		139: 4,
 		140: 4,
-		187: 4,
-		189: 3,
+		141: 4,
+		188: 4,
 		190: 3,
-		191: 5,
-		195: 6,
-		196: 3,
-		198: 3,
+		191: 3,
+		192: 5,
+		196: 6,
+		197: 3,
 		199: 3,
-		201: 4,
-		203: 4,
+		200: 3,
+		202: 4,
 		204: 4,
-		205: 5,
+		205: 4,
 		206: 5,
-		208: 4,
-		209: 3,
-		210: 5,
-		211: 4,
-		212: 6,
-		213: 7,
-		215: 4,
-		216: 5,
+		207: 5,
+		209: 4,
+		210: 3,
+		211: 5,
+		212: 4,
+		213: 6,
+		214: 7,
+		216: 4,
 		217: 5,
-		218: 4,
+		218: 5,
 		219: 4,
 		220: 4,
-		221: 3,
-		222: 4,
+		221: 4,
+		222: 3,
 		223: 4,
-		225: 4,
-		226: 3,
-		227: 4,
-		228: 3,
-		229: 4,
-		230: 3,
+		224: 4,
+		226: 4,
+		227: 3,
+		228: 4,
+		229: 3,
+		230: 4,
 		231: 3,
-		234: 3,
+		232: 3,
 		235: 3,
 		236: 3,
-		237: 4,
+		237: 3,
 		238: 4,
-		239: 3,
+		239: 4,
 		240: 3,
-		241: 4,
-		242: 7,
-		243: 8,
-		244: 3,
-		245: 8,
-		246: 9,
-		247: 8,
-		248: 9,
-		249: 5,
-		254: 5,
-		255: 3,
-		256: 5,
+		241: 3,
+		242: 4,
+		243: 7,
+		244: 8,
+		245: 3,
+		246: 8,
+		247: 9,
+		248: 8,
+		249: 9,
+		250: 5,
+		255: 5,
+		256: 3,
 		257: 5,
-		258: 3,
-		259: 4,
-		261: 5,
-		264: 3,
-		265: 5,
-		267: 4,
-		269: 3,
-		271: 3,
+		258: 5,
+		259: 3,
+		260: 4,
+		262: 5,
+		265: 3,
+		266: 5,
+		268: 4,
+		270: 3,
 		272: 3,
-		273: 4,
-		281: 3,
+		273: 3,
+		274: 4,
 		282: 3,
-		283: 5,
-		284: 3,
+		283: 3,
+		284: 5,
 		285: 3,
-		286: 4,
-		288: 3,
-		290: 4,
+		286: 3,
+		287: 4,
+		289: 3,
 		291: 4,
-		293: 3,
-		296: 3,
-		299: 8,
-		300: 4,
+		292: 4,
+		294: 3,
+		297: 3,
+		300: 8,
 		301: 4,
 		302: 4,
 		303: 4,
-		304: 3,
-		305: 4,
-		306: 3,
+		304: 4,
+		305: 3,
+		306: 4,
 		307: 3,
-		308: 7,
-		309: 4,
+		308: 3,
+		309: 7,
 		310: 4,
-		314: 6,
-		315: 3,
-		316: 5,
-		317: 3,
-		318: 4,
-		319: 6,
-		322: 8,
+		311: 4,
+		315: 6,
+		316: 3,
+		317: 5,
+		318: 3,
+		319: 4,
+		320: 6,
 		323: 8,
-		325: 3,
+		324: 8,
 		326: 3,
 		327: 3,
-		329: 4,
+		328: 3,
 		330: 4,
-		331: 3,
+		331: 4,
 		332: 3,
-		334: 6,
-		336: 3,
+		333: 3,
+		335: 6,
 		337: 3,
-		338: 4,
-		339: 6,
-		340: 4,
+		338: 3,
+		339: 4,
+		340: 6,
 		341: 4,
-		342: 3,
-		343: 5,
+		342: 4,
+		343: 3,
 		344: 5,
-		345: 4,
-		346: 3,
+		345: 5,
+		346: 4,
 		347: 3,
-		348: 4,
-		349: 3,
-		351: 3,
-		353: 3,
+		348: 3,
+		349: 4,
+		350: 3,
+		352: 3,
 		354: 3,
-		355: 5,
-		356: 6,
-		357: 3,
-		358: 6,
-		359: 3,
-		360: 4,
-		361: 6,
+		355: 3,
+		356: 5,
+		357: 6,
+		358: 3,
+		359: 6,
+		360: 3,
+		361: 4,
 		362: 6,
-		363: 3,
+		363: 6,
 		364: 3,
 		365: 3,
-		368: 5,
-		369: 3,
+		366: 3,
+		369: 5,
 		370: 3,
-		372: 3,
+		371: 3,
 		373: 3,
-		375: 3,
+		374: 3,
 		376: 3,
 		377: 3,
 		378: 3,
 		379: 3,
-		380: 4,
-		381: 3,
-		384: 3,
-		387: 4,
-		390: 6,
-		391: 4,
-		393: 3,
+		380: 3,
+		381: 4,
+		382: 3,
+		385: 3,
+		388: 4,
+		391: 6,
+		392: 4,
 		394: 3,
-		395: 9,
-		399: 3,
+		395: 3,
+		396: 9,
 		400: 3,
 		401: 3,
-		403: 4,
-		404: 5,
-		407: 5,
-		408: 4,
+		402: 3,
+		404: 4,
+		405: 5,
+		408: 5,
 		409: 4,
-		410: 3,
-		411: 4,
-		412: 3,
-		414: 4,
-		415: 5,
-		417: 4,
+		410: 4,
+		411: 3,
+		412: 4,
+		413: 3,
+		415: 4,
+		416: 5,
 		418: 4,
-		419: 5,
-		420: 4,
-		421: 5,
-		422: 3,
+		419: 4,
+		420: 5,
+		421: 4,
+		422: 5,
 		423: 3,
-		424: 4,
+		424: 3,
 		425: 4,
-		426: 3,
-		427: 4,
+		426: 4,
+		427: 3,
 		428: 4,
-		429: 5,
-		430: 4,
-		431: 3,
-		432: 4,
+		429: 4,
+		430: 5,
+		431: 4,
+		432: 3,
 		433: 4,
-		434: 3,
-		435: 4,
-		436: 5,
-		437: 4,
-		440: 3,
-		441: 5,
+		434: 4,
+		435: 3,
+		436: 4,
+		437: 5,
+		438: 4,
+		441: 3,
 		442: 5,
-		443: 4,
-		444: 3,
-		445: 4,
-		446: 3,
-		448: 3,
-		452: 4,
-		453: 7,
-		469: 9,
-		470: 7,
-		471: 7,
-		472: 8,
-		473: 6,
-		474: 6,
-		475: 5,
+		443: 5,
+		444: 4,
+		445: 3,
+		446: 4,
+		447: 3,
+		449: 3,
+		453: 4,
+		454: 7,
+		471: 9,
+		472: 7,
+		473: 7,
+		474: 8,
+		475: 6,
 		476: 6,
-		477: 8,
+		477: 5,
 		478: 6,
-		479: 6,
-		480: 9,
-		481: 8,
-		482: 7,
-		483: 3,
-		484: 3,
-		489: 5,
-		493: 7,
-		495: 4,
-		496: 3,
-		527: 3
+		479: 8,
+		480: 6,
+		481: 6,
+		482: 9,
+		483: 8,
+		484: 7,
+		485: 3,
+		486: 3,
+		491: 5,
+		495: 7,
+		497: 4,
+		498: 3,
+		529: 3
 	}),
 	cells: Object.freeze({
 		2: 2,
-		104: 2,
-		111: 2,
-		127: 2,
+		105: 2,
+		112: 2,
 		128: 2,
 		129: 2,
 		130: 2,
 		131: 2,
 		132: 2,
 		133: 2,
-		135: 2,
+		134: 2,
 		136: 2,
 		137: 2,
 		138: 2,
 		139: 2,
 		140: 2,
-		187: 2,
-		189: 2,
+		141: 2,
+		188: 2,
 		190: 2,
-		191: 3,
-		195: 3,
-		196: 2,
-		198: 2,
+		191: 2,
+		192: 3,
+		196: 3,
+		197: 2,
 		199: 2,
-		201: 2,
-		203: 2,
+		200: 2,
+		202: 2,
 		204: 2,
 		205: 2,
-		206: 3,
-		208: 2,
+		206: 2,
+		207: 3,
 		209: 2,
 		210: 2,
 		211: 2,
 		212: 2,
-		213: 3,
-		215: 2,
+		213: 2,
+		214: 3,
 		216: 2,
 		217: 2,
 		218: 2,
@@ -35468,14 +35467,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		221: 2,
 		222: 2,
 		223: 2,
-		225: 2,
+		224: 2,
 		226: 2,
 		227: 2,
 		228: 2,
 		229: 2,
 		230: 2,
 		231: 2,
-		234: 2,
+		232: 2,
 		235: 2,
 		236: 2,
 		237: 2,
@@ -35486,38 +35485,38 @@ export const builtViews: BuiltViews = Object.freeze({
 		242: 2,
 		243: 2,
 		244: 2,
-		245: 3,
+		245: 2,
 		246: 3,
 		247: 3,
 		248: 3,
 		249: 3,
-		254: 2,
+		250: 3,
 		255: 2,
 		256: 2,
-		257: 3,
-		258: 2,
+		257: 2,
+		258: 3,
 		259: 2,
-		261: 2,
-		264: 2,
+		260: 2,
+		262: 2,
 		265: 2,
-		267: 2,
-		269: 2,
-		271: 2,
+		266: 2,
+		268: 2,
+		270: 2,
 		272: 2,
 		273: 2,
-		281: 2,
+		274: 2,
 		282: 2,
 		283: 2,
 		284: 2,
 		285: 2,
 		286: 2,
-		288: 2,
-		290: 2,
+		287: 2,
+		289: 2,
 		291: 2,
-		293: 2,
-		296: 2,
-		299: 3,
-		300: 2,
+		292: 2,
+		294: 2,
+		297: 2,
+		300: 3,
 		301: 2,
 		302: 2,
 		303: 2,
@@ -35528,23 +35527,23 @@ export const builtViews: BuiltViews = Object.freeze({
 		308: 2,
 		309: 2,
 		310: 2,
-		314: 2,
+		311: 2,
 		315: 2,
-		316: 3,
-		317: 2,
+		316: 2,
+		317: 3,
 		318: 2,
 		319: 2,
-		322: 3,
+		320: 2,
 		323: 3,
-		325: 2,
+		324: 3,
 		326: 2,
 		327: 2,
-		329: 2,
+		328: 2,
 		330: 2,
 		331: 2,
 		332: 2,
-		334: 3,
-		336: 2,
+		333: 2,
+		335: 3,
 		337: 2,
 		338: 2,
 		339: 2,
@@ -35552,59 +35551,59 @@ export const builtViews: BuiltViews = Object.freeze({
 		341: 2,
 		342: 2,
 		343: 2,
-		344: 3,
-		345: 2,
+		344: 2,
+		345: 3,
 		346: 2,
 		347: 2,
 		348: 2,
 		349: 2,
-		351: 2,
-		353: 2,
+		350: 2,
+		352: 2,
 		354: 2,
 		355: 2,
-		356: 3,
-		357: 2,
-		358: 3,
-		359: 2,
+		356: 2,
+		357: 3,
+		358: 2,
+		359: 3,
 		360: 2,
-		361: 3,
+		361: 2,
 		362: 3,
-		363: 2,
+		363: 3,
 		364: 2,
 		365: 2,
-		368: 2,
+		366: 2,
 		369: 2,
 		370: 2,
-		372: 2,
+		371: 2,
 		373: 2,
-		375: 2,
+		374: 2,
 		376: 2,
 		377: 2,
 		378: 2,
 		379: 2,
 		380: 2,
 		381: 2,
-		384: 2,
-		387: 2,
-		390: 2,
+		382: 2,
+		385: 2,
+		388: 2,
 		391: 2,
-		393: 2,
+		392: 2,
 		394: 2,
 		395: 2,
-		399: 2,
+		396: 2,
 		400: 2,
 		401: 2,
-		403: 2,
+		402: 2,
 		404: 2,
-		407: 2,
+		405: 2,
 		408: 2,
 		409: 2,
 		410: 2,
 		411: 2,
 		412: 2,
-		414: 3,
+		413: 2,
 		415: 3,
-		417: 2,
+		416: 3,
 		418: 2,
 		419: 2,
 		420: 2,
@@ -35616,8 +35615,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		426: 2,
 		427: 2,
 		428: 2,
-		429: 3,
-		430: 2,
+		429: 2,
+		430: 3,
 		431: 2,
 		432: 2,
 		433: 2,
@@ -35625,225 +35624,226 @@ export const builtViews: BuiltViews = Object.freeze({
 		435: 2,
 		436: 2,
 		437: 2,
-		440: 2,
+		438: 2,
 		441: 2,
-		442: 3,
-		443: 2,
+		442: 2,
+		443: 3,
 		444: 2,
-		445: 3,
-		446: 2,
-		448: 2,
-		452: 2,
-		453: 3,
-		469: 3,
-		470: 3,
+		445: 2,
+		446: 3,
+		447: 2,
+		449: 2,
+		453: 2,
+		454: 3,
 		471: 3,
 		472: 3,
 		473: 3,
 		474: 3,
-		475: 2,
+		475: 3,
 		476: 3,
-		477: 3,
+		477: 2,
 		478: 3,
 		479: 3,
 		480: 3,
 		481: 3,
 		482: 3,
-		483: 2,
-		484: 2,
-		489: 2,
-		493: 3,
-		495: 2,
-		496: 2,
-		527: 2
+		483: 3,
+		484: 3,
+		485: 2,
+		486: 2,
+		491: 2,
+		495: 3,
+		497: 2,
+		498: 2,
+		529: 2
 	}),
 	places: Object.freeze({
 		2: [[2, false, '_content']],
-		104: [[2, false, '_content']],
-		111: [[2, false, '_content']],
-		127: [[2, false, '_content']],
+		105: [[2, false, '_content']],
+		112: [[2, false, '_content']],
 		128: [[2, false, '_content']],
-		129: [
+		129: [[2, false, '_content']],
+		130: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		130: [
+		131: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
 			[5, false, '_exponent_sign'],
 			[6, false, '_exponent']
 		],
-		131: [
+		132: [
 			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent']
 		],
-		132: [
+		133: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent']
 		],
-		133: [[2, false, '_content']],
-		135: [
-			[2, false, '_radix_prefix'],
-			[3, false, '_content']
-		],
+		134: [[2, false, '_content']],
 		136: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		137: [[2, false, '_content']],
+		137: [
+			[2, false, '_radix_prefix'],
+			[3, false, '_content']
+		],
 		138: [[2, false, '_content']],
 		139: [[2, false, '_content']],
 		140: [[2, false, '_content']],
-		187: [
+		141: [[2, false, '_content']],
+		188: [
 			[2, false, '_shebang'],
 			[3, true, '_statements']
 		],
-		189: [[2, false, '_module_export_name']],
-		190: [[2, false, '_export_specifiers']],
-		191: [
+		190: [[2, false, '_module_export_name']],
+		191: [[2, false, '_export_specifiers']],
+		192: [
 			[2, 0, '_type_only'],
 			[3, false, '_name'],
 			[4, false, '_alias']
 		],
-		195: [
+		196: [
 			[2, 0, '_type_only'],
 			[3, false, '_module_specifier'],
 			[4, false, '_attributes'],
 			[5, false, '_terminator']
 		],
-		196: [[2, false, '_content']],
-		198: [[2, false, '_name']],
-		199: [[2, false, '_import_specifiers']],
-		201: [
+		197: [[2, false, '_content']],
+		199: [[2, false, '_name']],
+		200: [[2, false, '_import_specifiers']],
+		202: [
 			[2, false, '_operator'],
 			[3, false, '_elements']
 		],
-		203: [
+		204: [
 			[2, false, '_expression'],
 			[3, false, '_terminator']
 		],
-		204: [
+		205: [
 			[2, true, '_declarators'],
 			[3, false, '_terminator']
 		],
-		205: [
+		206: [
 			[2, false, '_kind'],
 			[3, true, '_declarators'],
 			[4, false, '_terminator']
 		],
-		206: [
+		207: [
 			[2, 0, '_async'],
 			[3, true, '_declarators'],
 			[4, false, '_terminator']
 		],
-		208: [
+		209: [
 			[2, true, '_statements'],
 			[3, false, '_terminator']
 		],
-		209: [[2, false, '_body']],
-		210: [
+		210: [[2, false, '_body']],
+		211: [
 			[2, false, '_condition'],
 			[3, false, '_consequence'],
 			[4, false, '_alternative']
 		],
-		211: [
+		212: [
 			[2, false, '_value'],
 			[3, false, '_body']
 		],
-		212: [
+		213: [
 			[2, false, '_initializer'],
 			[3, false, '_condition'],
 			[4, false, '_increment'],
 			[5, false, '_body']
 		],
-		213: [
+		214: [
 			[2, 0, '_async'],
 			[3, false, '_target'],
 			[4, false, '_operator'],
 			[5, false, '_iterable'],
 			[6, false, '_body']
 		],
-		215: [
+		216: [
 			[2, false, '_condition'],
 			[3, false, '_body']
 		],
-		216: [
+		217: [
 			[2, false, '_body'],
 			[3, false, '_condition'],
 			[4, false, '_terminator']
 		],
-		217: [
+		218: [
 			[2, false, '_body'],
 			[3, false, '_handlers'],
 			[4, false, '_finalizer']
 		],
-		218: [
+		219: [
 			[2, false, '_object'],
 			[3, false, '_body']
-		],
-		219: [
-			[2, false, '_label'],
-			[3, false, '_terminator']
 		],
 		220: [
 			[2, false, '_label'],
 			[3, false, '_terminator']
 		],
-		221: [[2, false, '_terminator']],
-		222: [
-			[2, false, '_expression'],
+		221: [
+			[2, false, '_label'],
 			[3, false, '_terminator']
 		],
+		222: [[2, false, '_terminator']],
 		223: [
 			[2, false, '_expression'],
 			[3, false, '_terminator']
 		],
-		225: [
+		224: [
+			[2, false, '_expression'],
+			[3, false, '_terminator']
+		],
+		226: [
 			[2, false, '_label'],
 			[3, false, '_body']
 		],
-		226: [[2, true, '_cases']],
-		227: [
+		227: [[2, true, '_cases']],
+		228: [
 			[2, false, '_labels'],
 			[3, true, '_statements']
 		],
-		228: [[2, true, '_statements']],
-		229: [
+		229: [[2, true, '_statements']],
+		230: [
 			[2, false, '_catch_clause_group'],
 			[3, false, '_body']
 		],
-		230: [[2, false, '_body']],
-		231: [[2, false, '_expression']],
-		234: [[2, false, '_expression']],
-		235: [[2, false, '_properties']],
+		231: [[2, false, '_body']],
+		232: [[2, false, '_expression']],
+		235: [[2, false, '_expression']],
 		236: [[2, false, '_properties']],
-		237: [
-			[2, false, '_name'],
-			[3, false, '_default']
-		],
+		237: [[2, false, '_properties']],
 		238: [
 			[2, false, '_name'],
 			[3, false, '_default']
 		],
-		239: [[2, true, '_elements']],
+		239: [
+			[2, false, '_name'],
+			[3, false, '_default']
+		],
 		240: [[2, true, '_elements']],
-		241: [
+		241: [[2, true, '_elements']],
+		242: [
 			[2, false, '_qualifier'],
 			[3, false, '_name']
 		],
-		242: [
+		243: [
 			[2, true, '_attributes'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_heritage'],
 			[6, false, '_body']
 		],
-		243: [
+		244: [
 			[2, true, '_attributes'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -35851,23 +35851,14 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_body'],
 			[7, false, '_terminator']
 		],
-		244: [[2, false, '_content']],
-		245: [
-			[2, 0, '_async'],
-			[3, false, '_name'],
-			[4, false, '_type_parameters'],
-			[5, false, '_parameters'],
-			[6, false, '_return_type'],
-			[7, false, '_body']
-		],
+		245: [[2, false, '_content']],
 		246: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_parameters'],
 			[6, false, '_return_type'],
-			[7, false, '_body'],
-			[8, false, '_terminator']
+			[7, false, '_body']
 		],
 		247: [
 			[2, 0, '_async'],
@@ -35875,9 +35866,18 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, false, '_type_parameters'],
 			[5, false, '_parameters'],
 			[6, false, '_return_type'],
-			[7, false, '_body']
+			[7, false, '_body'],
+			[8, false, '_terminator']
 		],
 		248: [
+			[2, 0, '_async'],
+			[3, false, '_name'],
+			[4, false, '_type_parameters'],
+			[5, false, '_parameters'],
+			[6, false, '_return_type'],
+			[7, false, '_body']
+		],
+		249: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -35886,79 +35886,79 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_body'],
 			[8, false, '_terminator']
 		],
-		249: [
+		250: [
 			[2, 0, '_async'],
 			[3, false, '_content'],
 			[4, false, '_body']
 		],
-		254: [
+		255: [
 			[2, false, '_callee'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
-		255: [[2, false, '_expression']],
-		256: [
+		256: [[2, false, '_expression']],
+		257: [
 			[2, false, '_object'],
 			[3, false, '_operator'],
 			[4, false, '_property']
 		],
-		257: [
+		258: [
 			[3, false, '_object'],
 			[2, 0, '_optional_chain'],
 			[4, false, '_index']
 		],
-		258: [[2, false, '_content']],
-		259: [
+		259: [[2, false, '_content']],
+		260: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		261: [
+		262: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		264: [[2, false, '_expression']],
-		265: [
+		265: [[2, false, '_expression']],
+		266: [
 			[2, false, '_condition'],
 			[3, false, '_consequence'],
 			[4, false, '_alternative']
 		],
-		267: [
+		268: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		269: [[2, true, '_expression']],
-		271: [[2, true, '_elements']],
-		272: [[2, false, '_expression']],
-		273: [
+		270: [[2, true, '_expression']],
+		272: [[2, true, '_elements']],
+		273: [[2, false, '_expression']],
+		274: [
 			[2, false, '_pattern'],
 			[3, false, '_flags']
 		],
-		281: [[2, true, '_elements']],
-		282: [[2, false, '_expression']],
-		283: [
+		282: [[2, true, '_elements']],
+		283: [[2, false, '_expression']],
+		284: [
 			[2, false, '_function'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
-		284: [[2, true, '_members']],
-		285: [[2, false, '_elements']],
-		286: [
+		285: [[2, true, '_members']],
+		286: [[2, false, '_elements']],
+		287: [
 			[2, false, '_terminator'],
 			[3, false, '_body']
 		],
-		288: [[2, false, '_lhs_expression']],
-		290: [
-			[2, false, '_key'],
-			[3, false, '_value']
-		],
+		289: [[2, false, '_lhs_expression']],
 		291: [
 			[2, false, '_key'],
 			[3, false, '_value']
 		],
-		293: [[2, false, '_expression']],
-		296: [[2, false, '_expression']],
-		299: [
+		292: [
+			[2, false, '_key'],
+			[3, false, '_value']
+		],
+		294: [[2, false, '_expression']],
+		297: [[2, false, '_expression']],
+		300: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -35966,75 +35966,66 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_return_type'],
 			[7, false, '_terminator']
 		],
-		300: [
+		301: [
 			[2, false, '_type'],
 			[3, false, '_expression']
-		],
-		301: [
-			[2, false, '_expression'],
-			[3, false, '_type']
 		],
 		302: [
 			[2, false, '_expression'],
 			[3, false, '_type']
 		],
 		303: [
+			[2, false, '_expression'],
+			[3, false, '_type']
+		],
+		304: [
 			[2, false, '_function'],
 			[3, false, '_type_arguments']
 		],
-		304: [[2, true, '_types']],
-		305: [
+		305: [[2, true, '_types']],
+		306: [
 			[2, false, '_value'],
 			[3, false, '_type_arguments']
 		],
-		306: [[2, true, '_type']],
-		307: [[2, false, '_content']],
-		308: [
+		307: [[2, true, '_type']],
+		308: [[2, false, '_content']],
+		309: [
 			[2, true, '_attributes'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_heritage'],
 			[6, false, '_body']
 		],
-		309: [
-			[2, false, '_name'],
-			[3, false, '_body']
-		],
 		310: [
 			[2, false, '_name'],
 			[3, false, '_body']
 		],
-		314: [
+		311: [
+			[2, false, '_name'],
+			[3, false, '_body']
+		],
+		315: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_extends_type_clause'],
 			[5, false, '_body']
 		],
-		315: [[2, true, '_type']],
-		316: [
+		316: [[2, true, '_type']],
+		317: [
 			[2, 0, '_const'],
 			[3, false, '_name'],
 			[4, false, '_body']
 		],
-		317: [[2, false, '_elements']],
-		318: [
+		318: [[2, false, '_elements']],
+		319: [
 			[2, false, '_name'],
 			[3, false, '_value']
 		],
-		319: [
+		320: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_value'],
 			[5, false, '_terminator']
-		],
-		322: [
-			[3, true, '_attributes'],
-			[4, false, '_accessibility_modifier'],
-			[2, 0, '_override'],
-			[2, 1, '_readonly'],
-			[5, false, '_name'],
-			[6, false, '_type'],
-			[7, false, '_value']
 		],
 		323: [
 			[3, true, '_attributes'],
@@ -36045,76 +36036,85 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		325: [[2, false, '_type']],
-		326: [[2, false, '_content']],
-		327: [[2, false, '_asserts']],
-		329: [
-			[2, false, '_name'],
-			[3, false, '_type']
+		324: [
+			[3, true, '_attributes'],
+			[4, false, '_accessibility_modifier'],
+			[2, 0, '_override'],
+			[2, 1, '_readonly'],
+			[5, false, '_name'],
+			[6, false, '_type'],
+			[7, false, '_value']
 		],
+		326: [[2, false, '_type']],
+		327: [[2, false, '_content']],
+		328: [[2, false, '_asserts']],
 		330: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		331: [[2, false, '_type']],
+		331: [
+			[2, false, '_name'],
+			[3, false, '_type']
+		],
 		332: [[2, false, '_type']],
-		334: [
+		333: [[2, false, '_type']],
+		335: [
 			[2, 0, '_abstract'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_type']
 		],
-		336: [[2, false, '_type']],
-		337: [[2, true, '_elements']],
-		338: [
+		337: [[2, false, '_type']],
+		338: [[2, true, '_elements']],
+		339: [
 			[2, false, '_name'],
 			[3, false, '_bounds']
 		],
-		339: [
+		340: [
 			[2, false, '_check_type'],
 			[3, false, '_extends_type'],
 			[4, false, '_consequence'],
 			[5, false, '_alternative']
 		],
-		340: [
+		341: [
 			[2, false, '_type'],
 			[3, false, '_type_arguments']
 		],
-		341: [
+		342: [
 			[2, false, '_parameter'],
 			[3, false, '_type']
 		],
-		342: [[2, false, '_type_predicate']],
-		343: [
+		343: [[2, false, '_type_predicate']],
+		344: [
 			[2, false, '_object'],
 			[3, false, '_operator'],
 			[4, false, '_property']
 		],
-		344: [
+		345: [
 			[3, false, '_object'],
 			[2, 0, '_optional_chain'],
 			[4, false, '_index']
 		],
-		345: [
+		346: [
 			[2, false, '_function'],
 			[3, false, '_type_arguments']
 		],
-		346: [[2, false, '_expression']],
-		347: [[2, false, '_type']],
-		348: [
+		347: [[2, false, '_expression']],
+		348: [[2, false, '_type']],
+		349: [
 			[2, false, '_object_type'],
 			[3, false, '_index_type']
 		],
-		349: [[2, false, '_content']],
-		351: [[2, false, '_type']],
-		353: [[2, false, '_types']],
-		354: [[2, false, '_members']],
-		355: [
+		350: [[2, false, '_content']],
+		352: [[2, false, '_type']],
+		354: [[2, false, '_types']],
+		355: [[2, false, '_members']],
+		356: [
 			[2, false, '_type_parameters'],
 			[3, false, '_parameters'],
 			[4, false, '_return_type']
 		],
-		356: [
+		357: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -36123,55 +36123,51 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 3, '_optional'],
 			[5, false, '_type']
 		],
-		357: [[2, false, '_elements']],
-		358: [
+		358: [[2, false, '_elements']],
+		359: [
 			[2, 0, '_const'],
 			[3, false, '_name'],
 			[4, false, '_constraint'],
 			[5, false, '_default']
 		],
-		359: [[2, false, '_type']],
-		360: [
+		360: [[2, false, '_type']],
+		361: [
 			[2, false, '_operator'],
 			[3, false, '_type']
 		],
-		361: [
+		362: [
 			[2, 0, '_abstract'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_type']
 		],
-		362: [
+		363: [
 			[2, 0, '_readonly'],
 			[3, false, '_name'],
 			[4, false, '_index_type'],
 			[5, false, '_type']
 		],
-		363: [[2, false, '_element']],
-		364: [[2, false, '_tuple_type_members']],
-		365: [[2, false, '_type']],
-		368: [
+		364: [[2, false, '_element']],
+		365: [[2, false, '_tuple_type_members']],
+		366: [[2, false, '_type']],
+		369: [
 			[2, false, '_type_parameters'],
 			[3, false, '_parameters'],
 			[4, false, '_return_type']
-		],
-		369: [
-			[2, true, '_item'],
-			['side', true, false]
 		],
 		370: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		372: [
+		371: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		373: [[2, false, '_name']],
-		375: [
+		373: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
+		374: [[2, false, '_name']],
 		376: [
 			[2, true, '_item'],
 			['side', true, false]
@@ -36184,33 +36180,37 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		379: [[2, false, '_content']],
-		380: [
-			[2, false, '_parameter'],
-			[3, false, '_type']
-		],
-		381: [[2, false, '_type']],
-		384: [
+		379: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		387: [
+		380: [[2, false, '_content']],
+		381: [
+			[2, false, '_parameter'],
+			[3, false, '_type']
+		],
+		382: [[2, false, '_type']],
+		385: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		388: [
 			[2, false, '_elements'],
 			[3, false, '_trailing_comma']
 		],
-		390: [
+		391: [
 			[2, false, '_source'],
 			[3, false, '_attributes'],
 			[4, false, '_qualifier'],
 			[5, false, '_type_arguments']
 		],
-		391: [
+		392: [
 			[2, false, '_name'],
 			[3, false, '_bounds']
 		],
-		393: [[2, false, '_sign']],
 		394: [[2, false, '_sign']],
-		395: [
+		395: [[2, false, '_sign']],
+		396: [
 			[2, false, '_readonly_token'],
 			[3, false, '_type_parameter'],
 			[4, false, '_name_type'],
@@ -36219,155 +36219,155 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_terminator'],
 			[8, false, '_members']
 		],
-		399: [[2, false, '_name']],
-		400: [
+		400: [[2, false, '_name']],
+		401: [
 			[2, true, '_item'],
 			['side', true, true]
 		],
-		401: [[2, false, '_value']],
-		403: [
+		402: [[2, false, '_value']],
+		404: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		404: [
+		405: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		407: [
+		408: [
 			[2, true, '_decorator'],
 			[3, false, '_method_definition'],
 			[4, false, '_terminator']
 		],
-		408: [
+		409: [
 			[2, false, '_method_signature'],
 			[3, false, '_terminator']
 		],
-		409: [
+		410: [
 			[2, false, '_member'],
 			[3, false, '_terminator']
 		],
-		410: [[2, false, '_body']],
-		411: [
+		411: [[2, false, '_body']],
+		412: [
 			[2, false, '_import_clause'],
 			[3, false, '_source']
 		],
-		412: [[2, false, '_expression']],
-		414: [
+		413: [[2, false, '_expression']],
+		415: [
 			[2, 0, '_type_only'],
 			[3, false, '_name']
 		],
-		415: [
+		416: [
 			[2, 0, '_type_only'],
 			[3, false, '_export'],
 			[4, false, '_name']
 		],
-		417: [
+		418: [
 			[2, false, '_value'],
 			[3, false, '_terminator']
 		],
-		418: [
+		419: [
 			[2, false, '_name'],
 			[3, false, '_terminator']
 		],
-		419: [
+		420: [
 			[2, false, '_callee'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
-		],
-		420: [
-			[2, false, '_callee'],
-			[3, false, '_arguments']
 		],
 		421: [
 			[2, false, '_callee'],
+			[3, false, '_arguments']
+		],
+		422: [
+			[2, false, '_callee'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
-		422: [[2, true, '_elements']],
 		423: [[2, true, '_elements']],
-		424: [
+		424: [[2, true, '_elements']],
+		425: [
 			[2, false, '_argument'],
 			[3, false, '_operator']
 		],
-		425: [
+		426: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		426: [[2, false, '_parameter']],
-		427: [
+		427: [[2, false, '_parameter']],
+		428: [
 			[2, false, '_extends_clause'],
 			[3, false, '_implements_clause']
 		],
-		428: [
+		429: [
 			[2, false, '_identifier'],
 			[3, false, '_import_clause_group']
 		],
-		429: [
+		430: [
 			[2, 0, '_type_only'],
 			[3, false, '_content'],
 			[4, false, '_terminator']
 		],
-		430: [
+		431: [
 			[2, true, '_attributes'],
 			[3, false, '_content']
 		],
-		431: [[2, false, '_source']],
-		432: [
+		432: [[2, false, '_source']],
+		433: [
 			[2, false, '_namespace_export'],
 			[3, false, '_source']
 		],
-		433: [
+		434: [
 			[2, false, '_export_clause'],
 			[3, false, '_source']
 		],
-		434: [[2, false, '_content']],
-		435: [
+		435: [[2, false, '_content']],
+		436: [
 			[2, false, '_value'],
 			[3, false, '_automatic_semicolon']
 		],
-		436: [
+		437: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_value']
 		],
-		437: [
+		438: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		440: [[2, false, '_declarators']],
-		441: [
-			[2, false, '_kind'],
-			[3, false, '_declarators'],
-			[4, false, '_terminator']
-		],
+		441: [[2, false, '_declarators']],
 		442: [
-			[2, 0, '_async'],
+			[2, false, '_kind'],
 			[3, false, '_declarators'],
 			[4, false, '_terminator']
 		],
 		443: [
+			[2, 0, '_async'],
+			[3, false, '_declarators'],
+			[4, false, '_terminator']
+		],
+		444: [
 			[2, false, '_kind'],
 			[3, true, '_declarators']
 		],
-		444: [[2, true, '_declarators']],
-		445: [
+		445: [[2, true, '_declarators']],
+		446: [
 			[2, 0, '_async'],
 			[3, true, '_declarators']
 		],
-		446: [
+		447: [
 			[2, true, '_types'],
 			['side', true, false]
 		],
-		448: [
+		449: [
 			[2, true, '_types'],
 			['side', true, false]
 		],
-		452: [
+		453: [
 			[2, false, '_parameter'],
 			[3, false, '_trailing_comma']
 		],
-		453: [
+		454: [
 			[3, true, '_decorator'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -36375,7 +36375,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_pattern'],
 			[6, false, '_type']
 		],
-		469: [
+		471: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -36389,7 +36389,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_return_type'],
 			[8, false, '_body']
 		],
-		470: [
+		472: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -36397,7 +36397,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_body']
 		],
-		471: [
+		473: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -36405,7 +36405,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_parameter'],
 			[6, false, '_body']
 		],
-		472: [
+		474: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -36418,32 +36418,32 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		473: [
+		475: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		474: [
+		476: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		475: [
+		477: [
 			[2, false, '_name'],
 			[3, false, '_path'],
 			[4, false, '_terminator']
 		],
-		476: [
+		478: [
 			[2, 0, '_type_only'],
 			[3, false, '_name'],
 			[4, false, '_module'],
 			[5, false, '_terminator']
 		],
-		477: [
+		479: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[2, 1, '_generator'],
@@ -36453,19 +36453,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		478: [
+		480: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		479: [
+		481: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		480: [
+		482: [
 			[3, true, '_attributes'],
 			[2, 0, '_ambient'],
 			[4, false, '_accessibility_modifier'],
@@ -36478,7 +36478,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_type'],
 			[8, false, '_value']
 		],
-		481: [
+		483: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
@@ -36488,27 +36488,27 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		482: [
+		484: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[5, false, '_name'],
 			[6, false, '_type']
 		],
-		483: [
+		485: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		484: [
+		486: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		489: [
+		491: [
 			[2, false, '_accessibility_modifier'],
 			[3, false, '_parameters'],
 			[4, false, '_body']
 		],
-		493: [
+		495: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -36516,24 +36516,24 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_value']
 		],
-		495: [
+		497: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		496: [[2, false, '_elements']],
-		527: [[2, false, '_members']]
+		498: [[2, false, '_elements']],
+		529: [[2, false, '_members']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,
-		102: leafUnescapedDoubleStringFragment,
-		103: leafUnescapedSingleStringFragment,
-		109: leafRegexPattern,
-		110: leafRegexFlags,
-		134: leafNumberDecimal,
-		170: leafTemplateChars,
-		171: leafTernaryQmark,
-		172: leafHtmlComment,
-		173: leafJsxText,
-		175: leafErrorRecovery
+		103: leafUnescapedDoubleStringFragment,
+		104: leafUnescapedSingleStringFragment,
+		110: leafRegexPattern,
+		111: leafRegexFlags,
+		135: leafNumberDecimal,
+		171: leafTemplateChars,
+		172: leafTernaryQmark,
+		173: leafHtmlComment,
+		174: leafJsxText,
+		176: leafErrorRecovery
 	})
 });
