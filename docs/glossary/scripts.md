@@ -258,33 +258,6 @@ The cargo configuration files a build of the grammar's crate reads, in cargo's d
 
 Reads the stamp recorded for `binary` (the host binary by default), or undefined when the binary was never stamped.
 
-### `packages/codegen/src/scripts/reconcile-naming.ts::isAllowlisted`
-
-```text
-/** A divergence is allowlisted only if it matches an expected rename on ALL fields. */
-```
-
-### `packages/codegen/src/scripts/reconcile-naming.ts::diffSlotNames`
-
-```text
-/**
- * Compare one slot's legacy projected names against the values the §2 PROJECTION
- * computes from `values` + `fieldName`. Returns one Divergence per mismatched
- * projection (empty array = fully consistent).
- *
- * `parseNames` is deliberately NOT an axis here. Unlike storageName/name/etc.
- * (which compare against the slot's REAL legacy stored fields), there is no
- * stored legacy `parseNames` to compare against — only `parseNamesNew` (which IS
- * this projection). The only "legacy" stand-in would be `kindsOf`, a
- * reconstruction that returns un-normalized SOURCE names (`_X`) the real reader
- * never used (it resolves `alias($._X, $.X)` → `X` at runtime). The projection's
- * `parseNames` is the alias target `X` — what tree-sitter actually emits — and
- * it's validated where it counts: the read-render-parse / AST-match metrics in
- * `validate:native` (tree-sitter ground truth), not by diffing against invented
- * legacy code.
- */
-```
-
 ### `packages/codegen/src/scripts/emit-diff.ts::ranges`
 
 ```text
@@ -358,50 +331,6 @@ The profile of the build that wrote this binary, when the build stamp names it.
  * itself, whose format changes legitimately require a re-stamp.
  */
 ```
-
-### `packages/codegen/src/scripts/reconcile-naming.ts::ALLOWLISTED_RENAMES`
-
-```text
-/**
- * Intended §2 renames, accepted as count-gated improvements (not byte-identical
- * to legacy). Each entry pins the EXACT expected delta — kind, slot, projection,
- * AND both the legacy and recomputed values. A divergence is allowlisted only if
- * it matches an entry on all five fields, so a NEW mismatch on the same slot (a
- * different projection, or the same projection with different values) is still
- * UNEXPECTED and fails the gate. This keeps the "count-gated" promise: the
- * allowlist suppresses precisely the known rename, nothing adjacent.
- *
- * These are inferred UNNAMED slots with a GENUINELY single parse-kind that §2
- * projects to the kind name, where legacy hard-coded the generic `content`; the
- * kind name is the desired surface, which renaming the field gives.
- *
- * NB: only TRULY single-kind slots belong here. `splat_pattern.content` looked
- * single-kind but holds `[identifier, "_"]` (a literal with no parseKind); its
- * `content` name is correct and is now produced by the projection's
- * `hasUnnamedValue` guard — NOT allowlisted.
- */
-```
-
-### `packages/codegen/src/scripts/reconcile-naming.ts::ALLOWLISTED_RENAMES`
-
-Each entry records a slot-name divergence between the legacy identity and the
-recomputed projection that is EXPECTED and therefore must not fail the
-reconciliation gate. Three clusters, one per root cause:
-
-- `format_specifier.content` — the slot genuinely holds exactly one value, so
-  the recomputed name resolves to the kind, `format_expression`.
-- `_suite.block` — the opposite-direction correction (kind name → `content`).
-  `_suite`'s values have storage kinds `{_simple_statements, block, _newline}`,
-  all with `parseKind=block`. The storage-kind → storage-name derivation
-  therefore sees MULTI-storage and yields `content`, while the legacy name was
-  cross-wired to the parse name `block`. All five derived projections flip
-  `block` → `content`.
-- `match_block.match_arm` (rust) — the same multi-storage-kind pattern as
-  `_suite`. The arm slot holds `{match_arm, last_match_arm}`, two distinct
-  non-aliased storage kinds, so the derivation yields `content` while the
-  legacy name was cross-wired to the kind name `match_arm`. Whether
-  `last_match_arm` SHOULD be unified with `match_arm` so the slot reads
-  `matchArms` is a separate open design question, not part of this allowlist.
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::module`
 
@@ -519,59 +448,6 @@ Whether a repo-relative path is a codegen source that takes part in generation: 
 Freshness of grammar-owned napi binaries (`*.node`). A binary compiles in the grammar crate's generated sources, the grammar's generated parser, and the crates it depends on (sittir-core and the node macros), under the workspace's `Cargo.toml`, `Cargo.lock` and toolchain; a binary built from any other version of them renders stale code, or segfaults mid-gate. Freshness is content, not time: the binary and its inputs must equal the stamp the build that wrote it recorded (`writeNativeBuildStamp`). The stamp also records the profile, the toolchain and the build configuration. Validation accepts any of them (`hostBinaryFreshnessFor`), so a binary built elsewhere validates wherever its stamp travels with it; a regeneration accepts only what it would build now (`nativeBuildFreshness`).
 
 Shared leaf module, consumed by `generated-manifest.ts` (manifest verification), `validate/common.ts` (`loadNativeEngine`), `tools/src/regen.ts` (the regeneration skip) and `scripts/build-native.mts` (the stamp). It imports only `grammars.ts` and `@sittir/common/engine` (for the host platform suffix), so no consumer picks up an import cycle.
-
-### `packages/codegen/src/scripts/reconcile-naming.ts::module`
-
-```text
-/**
- * reconcile-naming — WIDE slot-naming divergence probe.
- *
- * For every AssembledNonterminal in each grammar's NodeMap, assert each legacy
- * projected slot name equals the value the §2 PROJECTION computes from the slot's
- * `values` + `fieldName` (`projectSlotNaming`): storageName, name,
- * propertyName, paramName. The probe drives `collect-slots` until 0 — proving
- * a swap to the projection's getters is byte-identical.
- *
- * Projections, not stored `_new` fields: `parseNames` is the live set of CST
- * kinds tree-sitter emits (per-value `parseKind.name`), so it can't go stale
- * across `mergeSlotsByName`'s value-union (the old stored `parseNamesNew` did).
- * No emitter reads the projection yet — this is the acceptance probe.
- *
- * ## Usage
- *   npx tsx packages/codegen/src/scripts/reconcile-naming.ts            # all grammars
- *   npx tsx packages/codegen/src/scripts/reconcile-naming.ts --grammar rust
- *   npx tsx packages/codegen/src/scripts/reconcile-naming.ts --first 20 # first-N per grammar
- */
-```
-
-### `packages/codegen/src/scripts/reconcile-naming.ts::Divergence::slot`
-
-```text
-// the legacy slot.name (its current identity)
-```
-
-### `packages/codegen/src/scripts/reconcile-naming.ts::run`
-
-#### body
-
-```text
-// Phase passes log via console.log/warn — route to stderr so stdout stays clean.
-```
-
-#### body
-
-```text
-// Non-zero exit only when an UNEXPECTED divergence remains (allowlisted §2
-// renames are accepted) — lets CI/the gate fail on genuine regressions.
-```
-
-### `packages/codegen/src/scripts/reconcile-naming.ts::_isMain`
-
-```text
-// `process.argv[1]` is a filesystem path; convert it to a normalized file:// URL
-// (handles absolute paths / escaping) rather than string-interpolating, so the
-// `npx tsx reconcile-naming.ts` invocation is detected reliably.
-```
 
 ### `packages/codegen/src/scripts/emit-diff.ts::module`
 
