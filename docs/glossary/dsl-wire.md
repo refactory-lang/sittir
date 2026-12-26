@@ -935,12 +935,75 @@ its enriched form stay untouched.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireGetLiftBody`
 
-A lift's current body: its patched body, else the base body.
+A lift's body as the rule whose edits run now has it (`liftVersionFor`): that rule's own version, else the version of the innermost enclosing lift that has one, else the body before any holder edited it. A lift no holder edited gives its current body (`currentBodyOf`): its patched body, else the body its own layer function gives, else the base body. So one holder never edits on top of another's edit, and an edit through the lift's holder applies after the lift's own `rules:` callback and edits entries, as a kind's own entries apply after its callback. Nothing for a name the base has no rule for: a `variant()` may have given the arm's reference the name of a rule it minted, and that rule is no lift.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireSetLiftBody`
 
-Records a patched lift body in the active wire context's patched lift bodies, and credits the lift to the patch sites
-applying (`recordLiftClaim`).
+Records a patched lift body in the active wire context's patched lift bodies, and as the body its layer function gave, so the rule and every later reader have the edit. It also records it as the editing rule's version of the lift (`recordLiftVersion`). It credits the lift to the patch sites applying (`recordLiftClaim`).
+
+An edit that would be lost is refused as `edit-site-conflict`, which names the lift. That is one made after another rule has taken the lift's earlier body (`earlierReaderOf`), and one whose replacing function made the same rule edit the lift, so that the body it started from (`edited`) is no longer the current one. Edits of one lift by two rules are judged once every rule has run (`divergeSharedLifts`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::earlierReaderOf`
+
+The rule that would keep a lift as it was before an edit: one that has read a body the edit changes (`WireContext::liftReads`), or the lift itself while its own layer function runs, since the function's result would replace the edit.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::liftReads`
+
+The last rule that took each lift's body, with that body. A copy takes it, and so does a mint of the lift's name, which is compared with it (`sourceBodyOf`). An edit that would change a body already taken is refused, so every rule that took one took the same.
+
+### `packages/codegen/src/dsl/wire/wire.ts::LiftRead`
+
+A rule that took a lift's body, and the body it took.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::liftHolders`
+
+The base rules that hold each lift (`shared-lifts.ts::liftHoldersOf`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::evaluating`
+
+The rule whose layer function is running now, the innermost one where one runs another. That rule alone may copy itself while it runs, and then reads its base body; a copy any other rule makes of a rule still running is refused as `edit-site-conflict` (`freshCopyBody`), because the body it needs does not exist yet.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::liftHoldersOf`
+
+For each lift, the rules whose bodies reference it as a lift, the lift itself left out.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::LiftVersions`
+
+The bodies each edited lift has: lift → editor → body, where an editor is the rule whose entries edited it. The lift's own name holds its body before any other rule's edit, its own entries included, which is what a rule that did not edit the lift keeps.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::liftVersionFor`
+
+The version of a lift the first of the given editors has, else the body before any edit, or `undefined` for a lift no rule edited. A caller lists the editing rule first and the lifts around the edit after it, so a nested lift is read as its enclosing lift's own entries left it.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::liftEditorsOf`
+
+The rules that edited a lift, in the order of their first edit, without the lift itself.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::SharedLiftSettlement`
+
+What `divergeSharedLifts` needs beside the bodies: the symbol source for names, the lifts that are hidden, and two callbacks. `declare` registers a copy with the lift it is of and the rule that keeps it. `refuse` reports a lift two rules changed differently.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::divergeSharedLifts`
+
+Settles the lifts that several rules share and some of them edited, once every rule has run. A path that goes through a lift edits the lift in place, so the rules that edited it keep the lift, and every other holder is pointed at a copy of the body it had before those edits.
+
+Two rules that edited one lift must have made the same body of it, nested lifts included (`differingLift`); otherwise the lift is refused, because one name can hold only one body. A rule that another editor holds as a lift is no second editor: its edit is part of the outer one. A variant counts as the rule it was split from.
+
+Lifts are settled from the outside in (`outermostFirst`), so a nested lift finds the copy of the lift around it as a holder of its own, and that copy keeps the version its original had.
+
+A copy of a hidden lift is hidden and named like one (`hiddenCopyName`), because a visible name would add a node to the parse. Any other copy is named as a group of its holder (`visibleGroupSynthName`).
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::variantsOf`
+
+The variants an owner's body references, and theirs in turn, read from each reference's `variantOf`.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::holdsLift`
+
+Whether a body references a lift as a lift.
+
+### `packages/codegen/src/dsl/wire/wire.ts::runLiftHolders`
+
+Runs the layer functions of the rules that hold a lift, so that every edit that reaches the lift through one of them is made before the lift is read. A holder that is a lift has its own holders run first, and a rule the layer minted that holds the lift, such as a variant with entries of its own, runs too. A holder that has run or is running is left alone. A name that is no lift has no holders.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireWithLiftScope`
 
@@ -1016,7 +1079,11 @@ Whether the edit applying now edits a copy's body.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::sourceBodyOf`
 
-A source rule's body as the layer leaves it: a lift's body as an edit in place left it, or its deposit, or else the body its own layer function gives (`evaluateLayerRule`, which runs it now if it has not run), or else the base's body. A kind the layer's edits mint has no body until its deposit exists. So a copy carries what the layer does to its source, through its `rules:` callback and its edits entries. The body is taken below the pattern and visible-external rewrites, as a deposit is.
+A source rule's body as the layer leaves it, for a rule that takes it: its current body (`currentBodyOf`), and for a lift the body it has once every rule that holds it has run (`runLiftHolders`), with the reader recorded (`WireContext::liftReads`). So a copy carries what the layer does to its source, through its `rules:` callback and its edits entries. The body is taken below the pattern and visible-external rewrites, as a deposit is.
+
+### `packages/codegen/src/dsl/wire/wire.ts::currentBodyOf`
+
+A rule's body as the layer has it now: a lift's body as an edit in place left it, or its deposit, or else the body its own layer function gives (`evaluateLayerRule`, which runs it now if it has not run), or else the base's body. A kind the layer's edits mint has no body until its deposit exists.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::sameCopy`
 
@@ -1479,10 +1546,9 @@ The body patterns (`GroupsConfig`), with the same `$` typing as `rules`: each en
 
 ```text
 /**
- * Rule fn for a base rule wire doesn't otherwise author: returns the rule's
- * patched lift body from the active wire context when a patch descended
- * into it, and `previous` otherwise. The pattern-replacement pass wraps this
- * fn so the returned body is structurally walked and substituted.
+ * Rule fn for a base rule wire doesn't otherwise author: returns
+ * `previous`, the base body. The pattern-replacement pass wraps this fn so
+ * the returned body is structurally walked and substituted.
  */
 ```
 
@@ -2130,7 +2196,7 @@ The kinds a config's own `factoryInline:` callback names, evaluated with the run
 
 ### `packages/codegen/src/dsl/wire/wire.ts::evaluateLayerRule`
 
-Evaluates a rule's own layer function once: its `rules:` callback, or the base passthrough, with its edits entries applied (`wrapAllRuleFns`), below the pattern and visible-external rewrites. The first call runs it and keeps the body in `WireContext.layerBodies`, and later calls return that body, so the function runs once whether a copy needs the body first (`sourceBodyOf`), a mint of the rule's name is compared with it (`grammarRuleOf`), or the layer's own pass reaches it (`memoizeLayerRules`). What it reported is kept by rule (`WireContext::ruleDiagnostics`), for an undo that makes the rule run again. It runs outside the caller's entry: the entry scope, the patch sites, the entry path and the copy depth are cleared for the call and restored after it. A function that is running is no longer pending, so a copy of a rule made inside its own evaluation reads the base body.
+Evaluates a rule's own layer function once: its `rules:` callback, or the base passthrough, with its edits entries applied (`wrapAllRuleFns`), below the pattern and visible-external rewrites. The first call runs it and keeps the body in `WireContext.layerBodies`, and later calls return that body, so the function runs once whether a copy needs the body first (`sourceBodyOf`), a mint of the rule's name is compared with it (`grammarRuleOf`), or the layer's own pass reaches it (`memoizeLayerRules`). What it reported is kept by rule (`WireContext::ruleDiagnostics`), for an undo that makes the rule run again. It runs outside the caller's entry: the entry scope, the patch sites, the entry path and the copy depth are cleared for the call and restored after it. A function that is running is no longer pending, so a copy a rule makes of itself reads the base body (`WireContext::evaluating`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireMintKeyword`
 
@@ -2142,7 +2208,7 @@ Once every rule of the layer has run, a field minted over one text takes the bar
 
 ### `packages/codegen/src/dsl/wire/wire.ts::memoizeLayerRules`
 
-Moves each rule's own layer function into `WireContext.pendingRules` and puts in its place one that evaluates it once (`evaluateLayerRule`). It sits between the rule wrapper (`wrapAllRuleFns`) and the pattern and visible-external rewrites, so the pattern pass, which evaluates every authored rule when it first runs, and the layer's pass reuse a body a copy evaluated earlier instead of running its callback again.
+Moves each rule's own layer function into `WireContext.pendingRules` and puts in its place one that evaluates it once (`evaluateLayerRule`), a lift after the rules that hold it (`runLiftHolders`). It sits between the rule wrapper (`wrapAllRuleFns`) and the pattern and visible-external rewrites, so the pattern pass, which evaluates every authored rule when it first runs, and the layer's pass reuse a body a copy evaluated earlier instead of running its callback again.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::namedAliasValues`
 
@@ -2276,9 +2342,29 @@ Whether a wire is applied inside a path edit.
 
 Whether a rule is shown under a display name.
 
-### `packages/codegen/src/dsl/wire/wire.ts::WireContext::currentLift`
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::enclosingLifts`
 
-The rule the wire pass is lifting now, or null outside a lift. Under a refused entry it is `'scoped'`.
+The lifts the running edit has entered, outermost first, empty outside a lift. The innermost one owns the fields the edit writes (`wireGetFieldOwner`). Under a refused entry it is `'scoped'`.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::liftVersions`
+
+The version of each edited lift that each editing rule has (`LiftVersions`). `recordLiftVersion` is its only writer, and it replaces the inner map on every write, because a refused entry restores the outer map alone (`'undone'`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::liftCopies`
+
+Each copy `divergeSharedLifts` made, by name, with the lift it is of and the rule that keeps it (`LiftCopy`). The layer's fixpoint check reads it, so enrich recognises a copy as its own earlier work.
+
+### `packages/codegen/src/dsl/wire/wire.ts::recordLiftVersion`
+
+Stores a lift body as the editing rule's version (`liftEditorOf`). The first edit of a lift also stores `before`, the body it had until then, under the lift's own name.
+
+### `packages/codegen/src/dsl/wire/wire.ts::liftEditorOf`
+
+The rule an edit belongs to: the one whose layer function runs, or the rule it was split from when it is a variant, so a variant and its parent edit a lift as one.
+
+### `packages/codegen/src/dsl/wire/wire.ts::sharedLiftRefusal`
+
+The blocking `edit-site-conflict` for a lift two rules changed differently. It names both rules and the lift, and proposes an edit of the lift itself, which every holder gets.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireGetFieldOwner`
 
@@ -2298,7 +2384,7 @@ The message the refusal carries.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireRuleBody`
 
-A rule's body as the active wire context's layer leaves it (`sourceBodyOf`): its deposit, else its own layer function's body, else the base's. Undefined outside a wire, and for a kind the layer's edits mint before its deposit exists.
+A rule's body as the active wire context's layer has it now (`currentBodyOf`): its deposit, else its own layer function's body, else the base's. Undefined outside a wire, and for a kind the layer's edits mint before its deposit exists.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireInfo`
 
@@ -2524,7 +2610,7 @@ A rule that already has the name a mint wants, with its body. The body is undefi
 
 ### `packages/codegen/src/dsl/wire/wire.ts::grammarRuleOf`
 
-The rule this layer's `rules:` authors or the base has under a name, with the body it has in this layer (`sourceBodyOf`, after `evaluateLayerRule` has run its layer function), so an edit the layer makes to that rule counts. Nothing for a name neither has. Two rules are given with no body, which no mint equals (`holdsBody`): one whose layer function is still running, since a rule that mints its own name would refer to itself, and one that is a copy under its own name, since a copy's rule is never shared with a mint.
+The rule this layer's `rules:` authors or the base has under a name, with the body it has in this layer (`sourceBodyOf`, after `evaluateLayerRule` has run its layer function, and for a lift those of its holders), so an edit the layer makes to that rule counts. Nothing for a name neither has. Two rules are given with no body, which no mint equals (`holdsBody`): one whose layer function is still running, since a rule that mints its own name would refer to itself, and one that is a copy under its own name, since a copy's rule is never shared with a mint.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::settleGroups`
 

@@ -100,6 +100,16 @@ describe('emitRule — arms whose text before the slot differs, gated on the kin
 		expect(written(choice(joined('no', 'lifted-previous'), seq(str('='), joined('expr_list', 'own-next'))))).toEqual(both);
 	});
 
+	it('counts a lone fixed token as the slot, and one beside a kind as text, whatever seams are around them', () => {
+		const seamAt = (side: string) =>
+			({ type: CHOICE, fieldName: `semi_${side}`, members: ['tight', 'space'].map((arm) => ({ type: SYMBOL, name: `_${arm}`, spacing: { at: 'seam', token: 'semi', side }, arm, default: arm === 'tight' })) }) as unknown as RenderRule;
+		const token = (name: string) => ({ ...(v(name) as object), nonterminal: false }) as unknown as RenderRule;
+		const nodes = { no: keyword('no'), yes: keyword('yes'), expr: branch('expr') };
+		const kindsOf = (rule: RenderRule) => emitKindGatedLiterals(rule as Extract<RenderRule, { type: 'CHOICE' }>, undefined, ctxWithKinds(nodes))?.flatMap((n) => (n.kind === 'if' ? n.arms.map((arm) => arm.kinds) : []));
+		expect(kindsOf(choice(seq(v('expr'), seamAt('before'), str(';')), seq(seamAt('before'), token('no'), seamAt('after'))))).toEqual([['expr']]);
+		expect(kindsOf(choice(seq(token('yes'), v('expr')), seq(seamAt('before'), token('no'), seamAt('after'))))).toEqual([['expr']]);
+	});
+
 	it('names a supertype in the gate when its members are not admitted by the other arm', () => {
 		const body = emitRule(choice(seq(str('extends'), v('_type')), v('bounds_arm')), ctxWithKinds({ _type: supertype('_type', ['a', 'b']), a: branch('a'), b: branch('b'), bounds_arm: branch('bounds_arm') }));
 		expect(shape(body)).toEqual([{ if: [['v', ['_type'], ['extends']]] }, { slot: 'v' }]);

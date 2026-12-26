@@ -7623,7 +7623,10 @@ With a separator, the verdict is derivable when neither the separator's first no
 ### `packages/codegen/src/emitters/templates.ts::armSlotKinds`
 
 The kinds a choice arm admits into the slot it carries: the names of its
-symbol members, a supertype standing for its members. `undefined` when the
+symbol members, a supertype standing for its members. A fixed token beside
+them (`isFixedToken`) is the arm's text and admits none, while an arm with
+nothing but that token, whatever seams are around it, admits the token's kind
+(typescript's `empty_statement` as a `for` condition). `undefined` when the
 arm carries no symbol or more than one, since a literal cannot be gated on
 two slots at once.
 
@@ -7839,17 +7842,11 @@ A choice whose arms share no slot lowers to one block per arm, each gated on its
 
 ### `packages/codegen/src/emitters/templates.ts::selfGatedSlotUnits`
 
-Splits an arm body into self-gated slot units: each is a slot (`unitSlotOf`) together with the seams named for it. A `<slot>_after` seam right after the slot joins that slot's unit, and a `<slot>_before` seam right before the next slot joins the next unit. Real gen emits templates in a spaced pass and a seamed pass, and only the seamed pass's bodies carry seams. Keeping a slot's seams in its unit lets both passes take the flat path for the same choice. Returns null when anything else appears: literal text, a seam named for no neighbouring slot, nested gates, or a gate over more than its own slot.
+Splits an arm body into self-gated slot units: each is a slot (`unitSlotOf`) together with the seams named for it. A `<slot>_after` seam right after the slot joins that slot's unit, and a `<slot>_before` seam right before the next slot joins the next unit. Real gen emits templates in a spaced pass and a seamed pass, and only the seamed pass's bodies carry seams. Keeping a slot's seams in its unit lets both passes take the flat path for the same choice. A tight join joins the unit of the slot it leads into, inside that slot's test, so it is written only with the slot. Returns null when anything else appears: literal text, a seam named for no neighbouring slot, a tight join that leads into no slot, nested gates, or a gate over more than its own slot. Each unit comes in two forms (`SlotUnit`).
 
-#### body
+### `packages/codegen/src/emitters/templates.ts::SlotUnit`
 
-```text
-// A bare ungated scalar ref is also a unit — an arm whose sole member is
-// required WITHIN the arm emits it ungated (the arm's own optionality
-// lived on the choice). Flat emission drops arm exclusivity, so the
-// unit gets the standard presence gate here (identical output for a
-// present slot).
-```
+One slot of an arm body with what is written beside it: `tested` writes the slot under its presence test, and `untested` without one. `untested` is `undefined` when the arm itself tests the slot. Two arms agree on a slot when their `tested` forms are equal, whether or not each arm tests it.
 
 ### `packages/codegen/src/emitters/client-utils.ts::resolveTriviaTypeNames`
 
@@ -11861,7 +11858,7 @@ The order in which `flatSlotBody` writes the slots of arms that are runs of self
 
 ### `packages/codegen/src/emitters/templates.ts::flatSlotBody`
 
-The flat path of `emitChoice`, used when every arm's body splits into self-gated slot units (`selfGatedSlotUnits`) and some slot occurs in two arms. It writes each slot's unit once, in `flatSlotOrder`'s order, and returns that body with the slot names it claims. Otherwise it returns `undefined`, which for a choice assemble stamped `flat` is an internal error. Arms of this shape are forms of one set of optional slots, such as typescript's public_field_definition modifier positions, or C's sized_type_specifier, whose second arm adds type_qualifier. One arm merges into another when the other's body, with the parts only the other holds left out, equals it.
+The flat path of `emitChoice`, used when every arm's body splits into self-gated slot units (`selfGatedSlotUnits`) and some slot occurs in two arms. It writes each slot's unit once, in `flatSlotOrder`'s order, and returns that body with the slot names it claims. A slot that every arm holds and writes without a test is written without one, since a node always has it; any other slot is written under its presence test. Otherwise it returns `undefined`, which for a choice assemble stamped `flat` is an internal error. Arms of this shape are forms of one set of optional slots, such as typescript's public_field_definition modifier positions, or C's sized_type_specifier, whose second arm adds type_qualifier. One arm merges into another when the other's body, with the parts only the other holds left out, equals it.
 
 A flat body renders any present subset in flat order, and the grammar accepts that only when some arm parses the order. So the flat order, projected onto each arm's slots, must be a subsequence of some arm's own order. Any subset of a subsequence is still a subsequence, so checking the full sets covers partial presence too. Arms that hold a shared slot at different relative positions fail the check (rust function_type's two forms around `parameters`). A slot whose unit differs between arms also declines, for example when one arm carries a seam beside it and another does not: one body cannot hold both. Join marks are no such difference: the units are compared without them, and each slot of the flat body gets the marks it has in any arm (`withSlotArms`).
 

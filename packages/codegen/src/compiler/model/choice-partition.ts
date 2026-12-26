@@ -1,11 +1,11 @@
-import { isBlank } from '../../dsl/rule-patterns.ts';
+import { isBlank, isFixedToken } from '../../dsl/rule-patterns.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { Multiplicity } from '@sittir/model/multiplicity';
 import type { RenderRule, RuleId } from '@sittir/model/rule';
 import { guaranteesOne } from '@sittir/model/multiplicity';
 import type { EmitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import { concreteKindsOf, isFixedTextLeaf, isMultiple, slotWrittenAt, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
+import { concreteKindsOf, fixedTextOfKind, isFixedTextLeaf, isMultiple, slotWrittenAt, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
 import { isSeamChoice } from './render-rules.ts';
 
 export interface ArmTest {
@@ -220,8 +220,8 @@ function partitionOfChoice(kind: string, choice: Extract<RenderRule, { type: 'CH
 	};
 	const isOtherOrder = (later: RenderRule, earlier: RenderRule): boolean => {
 		if (!holdsOnlyKeywords(later)) return false;
-		const written = new Set(fixedTextsOf(earlier));
-		if (!fixedTextsOf(later).every((text) => written.has(text))) return false;
+		const written = new Set(fixedTextsOf(earlier, input));
+		if (!fixedTextsOf(later, input).every((text) => written.has(text))) return false;
 		const admitted = slotSetsOf(earlier);
 		const sets = slotSetsOf(later);
 		return admitted !== undefined && sets !== undefined && [...sets].every((set) => admitted.has(set));
@@ -267,16 +267,17 @@ function partitionOfChoice(kind: string, choice: Extract<RenderRule, { type: 'CH
 	return { form: 'chain', tree, required };
 }
 
-function fixedTextsOf(rule: RenderRule): string[] {
+function fixedTextsOf(rule: RenderRule, input: ChoicePartitionInput): string[] {
 	if (isSeamChoice(rule)) return [];
-	if (rule.type === STRING) return (rule as { nonterminal?: boolean }).nonterminal === true ? [] : [rule.value];
-	return rule.type === SEQ || rule.type === CHOICE ? rule.members.flatMap((member) => fixedTextsOf(member as RenderRule)) : [];
+	if (isFixedToken(rule)) return [rule.type === SYMBOL ? (rule.literal ?? fixedTextOfKind(input.nodes.get(rule.name)) ?? rule.name) : (rule as { value: string }).value];
+	return rule.type === SEQ || rule.type === CHOICE ? rule.members.flatMap((member) => fixedTextsOf(member as RenderRule, input)) : [];
 }
 
 function symbolNamesOf(rule: RenderRule): string[] {
 	if (isSeamChoice(rule)) return [];
 	if (rule.type === SYMBOL) return [rule.name];
-	return rule.type === SEQ || rule.type === CHOICE ? rule.members.flatMap((member) => symbolNamesOf(member as RenderRule)) : [];
+	if (rule.type === SEQ) return rule.members.flatMap((member) => (isFixedToken(member) ? [] : symbolNamesOf(member)));
+	return rule.type === CHOICE ? rule.members.flatMap((member) => symbolNamesOf(member as RenderRule)) : [];
 }
 
 function slotChoiceTextFailure(kind: string, choice: Extract<RenderRule, { type: 'CHOICE' }>, slot: AssembledNonterminal, input: ChoicePartitionInput): EmitShapeFailure | undefined {
@@ -285,7 +286,7 @@ function slotChoiceTextFailure(kind: string, choice: Extract<RenderRule, { type:
 		.filter((rule) => !isBlank(rule))
 		.map((rule) => {
 			const kinds = [...new Set(symbolNamesOf(rule).flatMap((name) => concreteKindsOf(name, { nodes: input.nodes as Map<string, AssembledNode> })))];
-			const written = rule.type === SEQ ? fixedTextsOf(rule) : [];
+			const written = rule.type === SEQ ? fixedTextsOf(rule, input) : [];
 			return { kinds, texts: kinds.length === 0 && written.length < 2 ? [] : written };
 		});
 	const spellings = new Set(arms.map((arm) => JSON.stringify(arm.texts)));

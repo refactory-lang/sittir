@@ -8,10 +8,11 @@ import {
 	visibleGroupSynthName,
 	elementSupertypeOrigin,
 	listKindElementPlural,
-	coveredByAuthoredGroup
+	coveredByAuthoredGroup,
+	hiddenSubsequenceName
 } from './automatic-groups.ts';
 import { withOwnAnnotations, withAnnotations, withHoistedAnnotation } from './annotations.ts';
-import { EnrichCtx, enrichSymbolSource, isMintOrigin, recordMintOwner, type EnrichRuleOrigin } from './enrich-ctx.ts';
+import { EnrichCtx, enrichSymbolSource, isMintOrigin, recordMintOwner, withLiftCopies, type EnrichRuleOrigin, type LiftCopy } from './enrich-ctx.ts';
 import { ENRICH_SHAPES_KEY } from './enrich-shapes.ts';
 import { keywordRuleName } from './wire/keyword-names.ts';
 import type { Rule, AnyRule } from '@sittir/model/rule';
@@ -413,10 +414,11 @@ export const ENRICH_WHITESPACE_KEY = '__enrichedWhitespace__' as const;
 
 const ENRICH_SIDECAR_KEYS = [ENRICH_WHITESPACE_KEY, ENRICH_RULE_ORIGINS_KEY, ENRICH_AUTOMATIC_VARIANTS_KEY] as const;
 
-export function withEnrichSidecarsOf<G extends object>(grammar: G, enriched: unknown): G {
+export function withEnrichSidecarsOf<G extends object>(grammar: G, enriched: unknown, copies: ReadonlyMap<string, LiftCopy> = new Map()): G {
 	const out = { ...grammar };
 	for (const key of ENRICH_SIDECAR_KEYS) {
-		Object.defineProperty(out, key, { value: (enriched as Record<string, unknown>)[key], enumerable: false, writable: false, configurable: true });
+		const value = key === ENRICH_RULE_ORIGINS_KEY && copies.size > 0 ? withLiftCopies(getEnrichRuleOrigins(enriched), copies) : (enriched as Record<string, unknown>)[key];
+		Object.defineProperty(out, key, { value, enumerable: false, writable: false, configurable: true });
 	}
 	return out;
 }
@@ -2221,7 +2223,7 @@ function clauseHoistSynthName(
 		return existing;
 	}
 	counter.opt += 1;
-	const name = `_${parentKind}_optional${counter.opt}`;
+	const name = hiddenSubsequenceName(parentKind, counter.opt);
 	if (name in rulesBag) {
 		process.stderr.write(
 			`enrich: clause-hoist skipped for '${parentKind}' — rule '${name}' already exists in base.grammar.rules\n`

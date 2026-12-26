@@ -1831,6 +1831,10 @@ export interface FixedLiteralCtx {
 	wordMatcher?: RegExp;
 }
 
+export function isFixedToken(rule: RenderRule): boolean {
+	return rule.type === STRING ? rule.nonterminal !== true : rule.type === SYMBOL && rule.nonterminal === false;
+}
+
 export function collectFixedLiteral(
 	rule: RenderRule,
 	ctxIn: FixedLiteralCtx = { tokenized: false, deterministic: false }

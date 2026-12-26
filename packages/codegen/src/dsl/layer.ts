@@ -331,7 +331,7 @@ function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, effects: readonly 
 	const before = baseRulesOf<unknown>(result) ?? {};
 	const displayFamilies = displayFamiliesOf(effects, shownDisplaysOf(before as Record<string, AnyRule>));
 	const sentinels = sentinelNamesOf(new Map([...(ctx.inherited?.records.externalRoles ?? []), ...roles]));
-	const checked = enrich(withEnrichSidecarsOf(result, ctx.base), { displayFamilies, sentinels }) as unknown as GrammarResult;
+	const checked = enrich(withEnrichSidecarsOf(result, ctx.base, ctx.wire.liftCopies), { displayFamilies, sentinels }) as unknown as GrammarResult;
 	const after = baseRulesOf<unknown>(checked) ?? {};
 	const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])]
 		.filter((name) => JSON.stringify(before[name]) !== JSON.stringify(after[name]))

@@ -3686,6 +3686,10 @@ the text a SEQ collapses to is spaced by the grammar's word shape, not `\w`.
 // multi slot (no head single + tail array split).
 ```
 
+### `packages/codegen/src/compiler/flatten.ts::fixedReferencesOf`
+
+The test for a reference whose text is fixed: one single-cardinality symbol that link minted for a literal (`literal`), or that names a rule whose body is one fixed string (`collectFixedLiteral`). `factorChoiceArms` asks it before the terminality stamp exists, and `stampTerminality` writes the stamp from it.
+
 ### `packages/codegen/src/compiler/flatten.ts::stampTerminality`
 
 ```text
@@ -3718,9 +3722,11 @@ parts with the space its parser needs.
 
 ### `packages/codegen/src/compiler/flatten.ts::factorChoiceArms`
 
-A choice distributed over seq arms is one seq with a choice at the position that varies: `choice(seq(l, op1, r), seq(l, op2, r), …)` becomes `seq(l, choice(op1, op2, …), r)`. It applies when the seq arms have equal length, differ (by `structuralKey`) at exactly one position, and can factor without losing a fact (`armsCanFactor`); other arms (a lifted arm referenced as a symbol, such as typescript's `binary_expression_in`) stay beside the factored seq. The rebuilt choice directly wraps the varying members, so `attributeBuilder.choice` makes it the slot: this is how a fielded literal that differs between arms (`binary_expression.operator`) is an enum slot without any field-based rule. The choice carries the arms' unanimous fieldName and multiplicity (`sharedArmAttrs`).
+A choice distributed over seq arms is one seq with a choice at the position that varies: `choice(seq(l, op1, r), seq(l, op2, r), …)` becomes `seq(l, choice(op1, op2, …), r)`. It applies when the seq arms have equal length, differ (by `structuralKey`) at one position, or at several that each hold one field in every arm where some arm's is a fixed token, and can factor without losing a fact (`armsCanFactor`); other arms (a lifted arm referenced as a symbol, such as typescript's `binary_expression_in`) stay beside the factored seq. The rebuilt choice directly wraps the varying members, so `attributeBuilder.choice` makes it the slot: this is how a fielded literal that differs between arms (`binary_expression.operator`) is an enum slot without any field-based rule. The choice carries the arms' unanimous fieldName and multiplicity (`sharedArmAttrs`).
 
-An id follows the node it identifies. When every arm is a seq, the rebuilt choice is the source choice narrowed to the varying position, so it keeps the choice's id, absorbed ids and other non-position facts, and the seq around it is `factoredSeqOf` the arms, taking the choice's positional attributes but not its id (`withoutIdentity`). When other arms stay beside it, the source choice keeps its id, and the factored seq and its choice are nodes no source rule names: the seq stands for the seq arms at their indices in the choice (`memberRuleId(choice, indices)`), absorbs their ids and carries the facts they share, and the choice inside it is that seq's member at the varying position.
+Each position that varies gets a choice of its own, so `choice(seq(l, *, r), seq(l, ??, r2))` with a field on each member becomes `seq(l, choice(*, ??), choice(r, r2))`. Which operator goes with which right side is not kept, and no slot could say it: arms that hold the same slots give one slot per field with the values of all arms. Were the arms left apart, each operator would be fixed text of its arm, and the node would hold no slot that tells them apart. That is the reason to merge, so arms that differ in no fixed token stay as they are: each of their fields is a slot already. Positions without a field don't merge that way either, since the text or the kinds at one of them may be all that names the arm.
+
+An id follows the node it identifies. When every arm is a seq, the rebuilt choice is the source choice narrowed to the varying position, so it keeps the choice's id, absorbed ids and other non-position facts, and the seq around it is `factoredSeqOf` the arms, taking the choice's positional attributes but not its id (`withoutIdentity`). That holds for one varying position. With several, no one choice is the source choice, so the seq absorbs its id. There, and when other arms stay beside it and the source choice keeps its id, the factored seq and its choices are nodes no source rule names: the seq stands for the seq arms at their indices in the choice (`memberRuleId(choice, indices)`), absorbs their ids and carries the facts they share, and each choice inside it is that seq's member at its position.
 
 ### `packages/codegen/src/compiler/flatten.ts::permutationKey`
 
@@ -7228,7 +7234,7 @@ A rule's attributes without its id and absorbed ids. A factored seq takes these 
 
 ### `packages/codegen/src/compiler/flatten.ts::hasLiteralBesideTextArm`
 
-Whether an unfielded choice has exactly two arms, one a bare literal and the other a seq holding both fixed text and a slot: `choice(seq('return', $.expression), 'break')`. The slot being present or absent tells those two forms apart, so the literal is fixed text and not a value of the slot. Two literals, a third arm, a field on the choice or a repeated or optional choice leave the slot's presence unable to name the form, so the choice is not stamped and stays subject to the `slot-choice-text-lost` refusal.
+Whether an unfielded choice has exactly two arms, one a bare literal and the other a seq holding both a fixed token (`isFixedToken`, fielded or not) and a slot: `choice(seq('return', $.expression), 'break')`. The slot being present or absent tells those two forms apart, so the literal is fixed text and not a value of the slot. Two literals, a third arm, a field on the choice or a repeated or optional choice leave the slot's presence unable to name the form, so the choice is not stamped and stays subject to the `slot-choice-text-lost` refusal.
 
 ### `packages/codegen/src/compiler/generated-metadata.ts::foldedSymbols`
 
