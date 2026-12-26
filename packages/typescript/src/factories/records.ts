@@ -1421,7 +1421,7 @@ export function buildVariableDeclaration(...args: unknown[]): T.VariableDeclarat
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'terminator');
+		Object.keys(args[0] as object).every((key) => key === 'terminator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.VariableDeclaration.Options;
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const children = restItems(given) as unknown as NonEmptyArgs<Admit<T.VariableDeclarator>>;
@@ -1450,7 +1450,7 @@ function buildVariableDeclaration$patch(source: object, ...args: unknown[]): T.V
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'terminator');
+		Object.keys(args[0] as object).every((key) => key === 'terminator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.VariableDeclaration.Options;
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const children = restItems(given) as unknown as NonEmptyArgs<Admit<T.VariableDeclarator>>;
@@ -1530,7 +1530,7 @@ function withVariableDeclaration(node: object, setter: string, args: readonly un
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'terminator')
+					Object.keys(vs[0] as object).every((key) => key === 'terminator')
 						? withOptions(
 								buildVariableDeclaration$set(
 									node,
@@ -1855,7 +1855,7 @@ export function buildStatementBlock(...args: unknown[]): T.StatementBlock.Bound 
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'terminator');
+		Object.keys(args[0] as object).every((key) => key === 'terminator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.StatementBlock.Options;
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const children = restItems(given) as unknown as Admit<T.Statement[]>;
@@ -1885,7 +1885,7 @@ function buildStatementBlock$patch(source: object, ...args: unknown[]): T.Statem
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'terminator');
+		Object.keys(args[0] as object).every((key) => key === 'terminator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.StatementBlock.Options;
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const children = restItems(given) as unknown as Admit<T.Statement[]>;
@@ -1965,7 +1965,7 @@ function withStatementBlock(node: object, setter: string, args: readonly unknown
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'terminator')
+					Object.keys(vs[0] as object).every((key) => key === 'terminator')
 						? withOptions(
 								buildStatementBlock$set(
 									node,
@@ -4349,16 +4349,7 @@ function withCatchClause(node: object, setter: string, args: readonly unknown[])
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'catchClauseGroup',
-							stored: '_catch_clause_group',
-							make: buildCatchClauseGroup,
-							keys: [
-								{ name: 'parameter', rest: false, required: true },
-								{ name: 'type', rest: false }
-							]
-						},
-						'parameter',
+						{ slot: 'catchClauseGroup', key: 'parameter', field: 'parameter', make: buildCatchClauseGroup },
 						args,
 						(value?: Admit<T.CatchClauseGroup>) =>
 							buildCatchClause$set(node, 'catchClauseGroup', { catchClauseGroup: value }),
@@ -4373,16 +4364,7 @@ function withCatchClause(node: object, setter: string, args: readonly unknown[])
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'catchClauseGroup',
-							stored: '_catch_clause_group',
-							make: buildCatchClauseGroup,
-							keys: [
-								{ name: 'parameter', rest: false, required: true },
-								{ name: 'type', rest: false }
-							]
-						},
-						'type',
+						{ slot: 'catchClauseGroup', key: 'type', field: 'type', missing: 'parameter', make: buildCatchClauseGroup },
 						args,
 						(value?: Admit<T.CatchClauseGroup>) =>
 							buildCatchClause$set(node, 'catchClauseGroup', { catchClauseGroup: value }),
@@ -18312,7 +18294,7 @@ export function buildExportSpecifiers(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18461,7 +18443,7 @@ function withExportSpecifiers(node: object, setter: string, args: readonly unkno
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildExportSpecifiers$set(
 											node,
@@ -18502,7 +18484,7 @@ export function buildImportSpecifiers(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18613,7 +18595,7 @@ function withImportSpecifiers(node: object, setter: string, args: readonly unkno
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildImportSpecifiers$set(
 									node,
@@ -18655,7 +18637,7 @@ export function buildFormalParametersElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18782,7 +18764,7 @@ function withFormalParametersElements(node: object, setter: string, args: readon
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildFormalParametersElements$set(
 									node,
@@ -18884,7 +18866,7 @@ export function buildEnumBodyElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18995,7 +18977,7 @@ function withEnumBodyElements(node: object, setter: string, args: readonly unkno
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildEnumBodyElements$set(
 									node,
@@ -19035,7 +19017,7 @@ export function buildTypes(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -19139,7 +19121,7 @@ function withTypes(node: object, setter: string, args: readonly unknown[]): unkn
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildTypes$set(node, 'items', placeEach(restItems(vs.slice(1)) as unknown as typeof vs, placeType)),
 								vs[0] as object
@@ -19175,7 +19157,7 @@ export function buildTypeParametersElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -19316,7 +19298,7 @@ function withTypeParametersElements(node: object, setter: string, args: readonly
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildTypeParametersElements$set(
 											node,
@@ -19369,7 +19351,7 @@ export function buildTupleTypeMembers(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -19509,7 +19491,7 @@ function withTupleTypeMembers(node: object, setter: string, args: readonly unkno
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									_buildTupleTypeMembers$set(
 										node,
@@ -19806,7 +19788,7 @@ export function buildImportAttributeElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -19927,7 +19909,7 @@ function withImportAttributeElements(node: object, setter: string, args: readonl
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									_buildImportAttributeElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 									vs[0] as object
@@ -21011,7 +20993,7 @@ export function buildObjectTypeContent(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'separator' || k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'separator' || key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
 		delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both | Delimiter.TrailingIfBroken;
@@ -21258,7 +21240,7 @@ function withObjectTypeContent(node: object, setter: string, args: readonly unkn
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'separator' || k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'separator' || key === 'delimiter')
 							? withOptions(
 									_buildObjectTypeContent$set(
 										node,
@@ -32534,7 +32516,7 @@ export function buildObjectProperties(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -32653,7 +32635,7 @@ function withObjectProperties(node: object, setter: string, args: readonly unkno
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									_buildObjectProperties$set(
 										node,
@@ -32701,7 +32683,7 @@ export function buildObjectPatternProperties(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -32822,7 +32804,7 @@ function withObjectPatternProperties(node: object, setter: string, args: readonl
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									_buildObjectPatternProperties$set(
 										node,
@@ -34143,7 +34125,7 @@ export function buildOrTypeExpression(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as NonEmptyArray<
@@ -34215,7 +34197,7 @@ function withOrTypeExpression(node: object, setter: string, args: readonly unkno
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									_buildOrTypeExpression$patch(
 										node,
@@ -34275,7 +34257,7 @@ export function buildAndTypeExpression(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>;
@@ -34335,7 +34317,7 @@ function withAndTypeExpression(node: object, setter: string, args: readonly unkn
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildAndTypeExpression$patch(
 									node,

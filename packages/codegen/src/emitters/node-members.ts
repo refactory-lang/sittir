@@ -285,7 +285,7 @@ export function seatedSetters(setters: readonly SetterEntry[], plan: SeatPlan): 
 		return entry;
 	});
 	const keyed: SetterEntry[] = [];
-	for (const { hint, spec, given } of plan.groups) {
+	for (const { hint, specs, given } of plan.groups) {
 		const seat = seated.find((entry) => entry.name === hint.slot);
 		if (seat === undefined) continue;
 		const base = `(${seat.params}) => ${seat.body}`;
@@ -294,7 +294,7 @@ export function seatedSetters(setters: readonly SetterEntry[], plan: SeatPlan): 
 			keyed.push({
 				name: key.name,
 				params: '...args: unknown[]',
-				body: `seatWith(${spec}, ${asciiJson(key.name)}, args, ${base}, () => ${readGroupName(hint.slot)}.call(node)${value === undefined ? '' : `, ${value}`})`,
+				body: `seatWith(${specs[index]!}, args, ${base}, () => ${readGroupName(hint.slot)}.call(node)${value === undefined ? '' : `, ${value}`})`,
 				reads: seat.reads
 			});
 		}

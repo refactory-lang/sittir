@@ -209,7 +209,7 @@ function wrapTerm$with(node: Held, setter: string, args: readonly unknown[]): un
 					elementsWith(
 						node,
 						args,
-						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: RAW.buildTermGroup },
+						{ slot: 'termGroups', keys: (key) => key === 'content' || key === 'quantifier', make: RAW.buildTermGroup },
 						(...v: NonEmptyArray<NonNullable<T.Term['_term_group']>[number]>) =>
 							wrapTerm(
 								{

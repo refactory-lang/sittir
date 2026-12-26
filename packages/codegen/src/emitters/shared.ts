@@ -527,8 +527,16 @@ export function kindEnumTextEntries(
 	return byText;
 }
 
+export function isOneOf(name: string, texts: readonly string[]): string {
+	return texts.length === 0 ? 'false' : texts.map((text) => `${name} === ${text}`).join(' || ');
+}
+
 export function oneOfTest(name: string, texts: readonly string[]): string {
-	return `(${name}) => ${texts.map((text) => `${name} === ${text}`).join(' || ')}`;
+	return `(${name}) => ${isOneOf(name, texts)}`;
+}
+
+export function keyTest(keys: readonly string[]): string {
+	return oneOfTest('key', keys.map((key) => asciiJson(key)));
 }
 
 function enumTextEntries(node: AssembledNode | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): KindEnumTextEntry[] {

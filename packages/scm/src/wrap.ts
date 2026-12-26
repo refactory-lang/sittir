@@ -634,7 +634,11 @@ function wrapGrouping$with(node: Held, setter: string, args: readonly unknown[])
 					elementsWith(
 						node,
 						args,
-						{ slot: 'groupingGroups', keys: ['groupExpression', 'anchor'], make: RAW.buildGroupingGroup },
+						{
+							slot: 'groupingGroups',
+							keys: (key) => key === 'groupExpression' || key === 'anchor',
+							make: RAW.buildGroupingGroup
+						},
 						(...v: NonEmptyArray<NonNullable<T.Grouping['_grouping_group']>[number]>) =>
 							wrapGrouping(
 								{
@@ -1517,7 +1521,11 @@ function wrapNamedNodeGroupChildren$with(node: Held, setter: string, args: reado
 					elementsWith(
 						node,
 						args,
-						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: RAW.buildNamedNodeExpressionArm },
+						{
+							slot: 'namedNodeExpressions',
+							keys: (key) => key === 'left' || key === 'right',
+							make: RAW.buildNamedNodeExpressionArm
+						},
 						(...v: NonEmptyArray<NonNullable<T.NamedNodeGroupChildren['_named_node_expressions']>[number]>) =>
 							wrapNamedNodeGroupChildren(
 								{
@@ -1595,7 +1603,11 @@ function wrapNamedNodeGroupAnchoredLast$with(node: Held, setter: string, args: r
 					elementsWith(
 						node,
 						args,
-						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: RAW.buildNamedNodeExpressionArm },
+						{
+							slot: 'namedNodeExpressions',
+							keys: (key) => key === 'left' || key === 'right',
+							make: RAW.buildNamedNodeExpressionArm
+						},
 						(...v: NonNullable<T.NamedNodeGroupAnchoredLast['_named_node_expressions']>[number][]) =>
 							wrapNamedNodeGroupAnchoredLast(
 								{

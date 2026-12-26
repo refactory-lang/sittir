@@ -3540,11 +3540,10 @@ export const string$flatten$stringStart =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
-		const keys: Record<string, string> = { prefix: 'prefix' };
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
-			if (Object.hasOwn(keys, key)) inner[keys[key]!] = value;
+			if (key === 'prefix') inner[key] = value;
 			else rest[key] = value;
 		}
 		return _fwd<ReturnType<PF>>(
@@ -3561,12 +3560,10 @@ export const string$flatten$stringEnd =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
-		const keys: Record<string, string> = {};
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
-			if (Object.hasOwn(keys, key)) inner[keys[key]!] = value;
-			else rest[key] = value;
+			rest[key] = value;
 		}
 		return _fwd<ReturnType<PF>>(parent, { ...rest, stringEnd: _c(child)(inner) }, options);
 	};
@@ -3590,7 +3587,8 @@ export const comparisonOperator$comparators = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['operators', 'primaryExpression']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'operators' || key === 'primaryExpression');
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['comparators'];

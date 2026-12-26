@@ -1125,7 +1125,7 @@ export const term$termGroups = <PF extends (...args: never[]) => unknown, CF ext
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['content', 'quantifier']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'content' || key === 'quantifier');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };

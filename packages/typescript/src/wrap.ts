@@ -1060,7 +1060,7 @@ function wrapVariableDeclaration$with(node: Held, setter: string, args: readonly
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'terminator')
+					Object.keys(v[0] as object).every((key) => key === 'terminator')
 						? withOptions(
 								wrapVariableDeclaration(
 									{
@@ -1303,7 +1303,7 @@ function wrapStatementBlock$with(node: Held, setter: string, args: readonly unkn
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'terminator')
+					Object.keys(v[0] as object).every((key) => key === 'terminator')
 						? withOptions(
 								wrapStatementBlock(
 									{
@@ -2777,16 +2777,7 @@ function wrapCatchClause$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'catchClauseGroup',
-							stored: '_catch_clause_group',
-							make: RAW.buildCatchClauseGroup,
-							keys: [
-								{ name: 'parameter', rest: false, required: true },
-								{ name: 'type', rest: false }
-							]
-						},
-						'parameter',
+						{ slot: 'catchClauseGroup', key: 'parameter', field: 'parameter', make: RAW.buildCatchClauseGroup },
 						args,
 						(v: NonNullable<T.CatchClause['_catch_clause_group']>) =>
 							wrapCatchClause(
@@ -2809,14 +2800,11 @@ function wrapCatchClause$with(node: Held, setter: string, args: readonly unknown
 					seatWith(
 						{
 							slot: 'catchClauseGroup',
-							stored: '_catch_clause_group',
-							make: RAW.buildCatchClauseGroup,
-							keys: [
-								{ name: 'parameter', rest: false, required: true },
-								{ name: 'type', rest: false }
-							]
+							key: 'type',
+							field: 'type',
+							missing: 'parameter',
+							make: RAW.buildCatchClauseGroup
 						},
-						'type',
 						args,
 						(v: NonNullable<T.CatchClause['_catch_clause_group']>) =>
 							wrapCatchClause(
@@ -12064,7 +12052,7 @@ function wrapExportSpecifiers$with(node: Held, setter: string, args: readonly un
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapExportSpecifiers(
 											{
@@ -12186,7 +12174,7 @@ function wrapImportSpecifiers$with(node: Held, setter: string, args: readonly un
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapImportSpecifiers(
 									{
@@ -12310,7 +12298,7 @@ function wrapFormalParametersElements$with(node: Held, setter: string, args: rea
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapFormalParametersElements(
 									{
@@ -12490,7 +12478,7 @@ function wrapEnumBodyElements$with(node: Held, setter: string, args: readonly un
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapEnumBodyElements(
 									{
@@ -12607,7 +12595,7 @@ function wrapTypes$with(node: Held, setter: string, args: readonly unknown[]): u
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapTypes(
 									{
@@ -12740,7 +12728,7 @@ function wrapTypeParametersElements$with(node: Held, setter: string, args: reado
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapTypeParametersElements(
 											{
@@ -12862,7 +12850,7 @@ function wrapTupleTypeMembers$with(node: Held, setter: string, args: readonly un
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapTupleTypeMembers(
 									{
@@ -13177,7 +13165,7 @@ function wrapImportAttributeElements$with(node: Held, setter: string, args: read
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapImportAttributeElements(
 									{
@@ -13981,7 +13969,7 @@ function wrapObjectTypeContent$with(node: Held, setter: string, args: readonly u
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'separator' || k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'separator' || key === 'delimiter')
 						? withOptions(
 								wrapObjectTypeContent(
 									{
@@ -20733,7 +20721,7 @@ function wrapObjectProperties$with(node: Held, setter: string, args: readonly un
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapObjectProperties(
 									{
@@ -20852,7 +20840,7 @@ function wrapObjectPatternProperties$with(node: Held, setter: string, args: read
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapObjectPatternProperties(
 									{
@@ -21662,7 +21650,7 @@ function wrapOrTypeExpression$with(node: Held, setter: string, args: readonly un
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapOrTypeExpression(
 									{
@@ -21797,7 +21785,7 @@ function wrapAndTypeExpression$with(node: Held, setter: string, args: readonly u
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapAndTypeExpression(
 									{

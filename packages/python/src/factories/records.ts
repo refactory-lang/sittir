@@ -785,7 +785,7 @@ export function buildImportList(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -896,7 +896,7 @@ function withImportList(node: object, setter: string, args: readonly unknown[]):
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildImportList$set(node, 'names', placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place6)),
 								vs[0] as object
@@ -5410,7 +5410,7 @@ export function buildExpressionList(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -5474,7 +5474,7 @@ function withExpressionList(node: object, setter: string, args: readonly unknown
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildExpressionList$patch(
 									node,
@@ -6830,7 +6830,7 @@ export function buildParametersElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -6941,7 +6941,7 @@ function withParametersElements(node: object, setter: string, args: readonly unk
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildParametersElements$set(
 									node,
@@ -6981,7 +6981,7 @@ export function buildPatterns(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -7085,7 +7085,7 @@ function withPatterns(node: object, setter: string, args: readonly unknown[]): u
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildPatterns$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -8305,7 +8305,11 @@ function withComparisonOperator(node: object, setter: string, args: readonly unk
 					elementsWith(
 						node,
 						args,
-						{ slot: 'comparators', keys: ['operators', 'primaryExpression'], make: buildComparisonOperatorComparator },
+						{
+							slot: 'comparators',
+							keys: (key) => key === 'operators' || key === 'primaryExpression',
+							make: buildComparisonOperatorComparator
+						},
 						(...values: Admit<NonEmptyArray<T.ComparisonOperatorComparator>>) =>
 							buildComparisonOperator$set(node, 'comparators', { comparators: restItems(values) })
 					)
@@ -8809,8 +8813,7 @@ function withSlice(node: object, setter: string, args: readonly unknown[]): unkn
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{ slot: 'step', stored: '_step', make: buildSliceGroup, keys: [{ name: 'expression', rest: false }] },
-						'expression',
+						{ slot: 'step', key: 'expression', field: 'expression', make: buildSliceGroup },
 						args,
 						(value?: Admit<T.SliceGroup>) => buildSlice$set(node, 'step', { step: place37(value) }),
 						() => readGroup_step.call(node)
@@ -10874,7 +10877,7 @@ export function buildCollectionElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -11005,7 +11008,7 @@ function withCollectionElements(node: object, setter: string, args: readonly unk
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									_buildCollectionElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 									vs[0] as object
@@ -11549,13 +11552,7 @@ function withString(node: object, setter: string, args: readonly unknown[]): unk
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'stringStart',
-							stored: '_string_start',
-							make: buildStringStart,
-							keys: [{ name: 'prefix', rest: false }]
-						},
-						'prefix',
+						{ slot: 'stringStart', key: 'prefix', field: 'prefix', make: buildStringStart },
 						args,
 						(value: Admit<T.StringStart>) => buildString$patch(node, { ...config, stringStart: value }, options),
 						() => readGroup_stringStart.call(node)
@@ -12114,7 +12111,7 @@ export function buildSimpleStatementsElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -12229,7 +12226,7 @@ function withSimpleStatementsElements(node: object, setter: string, args: readon
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildSimpleStatementsElements$set(
 									node,
@@ -12269,7 +12266,7 @@ export function buildWithClauseWithItems(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -12391,7 +12388,7 @@ function withWithClauseWithItems(node: object, setter: string, args: readonly un
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildWithClauseWithItems$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 										vs[0] as object
@@ -12431,7 +12428,7 @@ export function buildTypes(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -12546,7 +12543,7 @@ function withTypes(node: object, setter: string, args: readonly unknown[]): unkn
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildTypes$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 										vs[0] as object
@@ -12602,7 +12599,7 @@ export function buildArgumentListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -12748,7 +12745,7 @@ function withArgumentListElements(node: object, setter: string, args: readonly u
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									_buildArgumentListElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 									vs[0] as object
@@ -12786,7 +12783,7 @@ export function buildListPatternCasePatterns(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -12901,7 +12898,7 @@ function withListPatternCasePatterns(node: object, setter: string, args: readonl
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildListPatternCasePatterns$set(
 									node,
@@ -12945,7 +12942,7 @@ export function buildDictPatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -13065,7 +13062,7 @@ function withDictPatternElements(node: object, setter: string, args: readonly un
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									_buildDictPatternElements$set(
 										node,
@@ -13105,7 +13102,7 @@ export function buildSubscripts(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -13220,7 +13217,7 @@ function withSubscripts(node: object, setter: string, args: readonly unknown[]):
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildSubscripts$set(node, 'elements', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -13256,7 +13253,7 @@ export function buildDictionaryElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -13371,7 +13368,7 @@ function withDictionaryElements(node: object, setter: string, args: readonly unk
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildDictionaryElements$set(
 									node,
@@ -13575,7 +13572,7 @@ export function buildTypeParamsItems(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -13686,7 +13683,7 @@ function withTypeParamsItems(node: object, setter: string, args: readonly unknow
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildTypeParamsItems$set(
 									node,
@@ -13726,7 +13723,7 @@ export function buildTuplePatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -13790,7 +13787,7 @@ function withTuplePatternElements(node: object, setter: string, args: readonly u
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildTuplePatternElements$patch(
 									node,
@@ -13851,7 +13848,7 @@ export function buildTupleElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -13927,7 +13924,7 @@ function withTupleElements(node: object, setter: string, args: readonly unknown[
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									_buildTupleElements$patch(
 										node,
@@ -13987,7 +13984,7 @@ export function buildCaseTuplePatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -14053,7 +14050,7 @@ function withCaseTuplePatternElements(node: object, setter: string, args: readon
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildCaseTuplePatternElements$patch(
 									node,
@@ -14108,7 +14105,7 @@ export function buildPrintArguments(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -14219,7 +14216,7 @@ function withPrintArguments(node: object, setter: string, args: readonly unknown
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildPrintArguments$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -14255,7 +14252,7 @@ export function buildPrintChevronArguments(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -14366,7 +14363,7 @@ function withPrintChevronArguments(node: object, setter: string, args: readonly 
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildPrintChevronArguments$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -14698,7 +14695,7 @@ export function buildClassPatternArguments(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -14820,7 +14817,7 @@ function withClassPatternArguments(node: object, setter: string, args: readonly 
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildClassPatternArguments$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 										vs[0] as object
@@ -18438,7 +18435,7 @@ export function buildExpressionStatementTuple(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18553,7 +18550,7 @@ function withExpressionStatementTuple(node: object, setter: string, args: readon
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildExpressionStatementTuple$set(node, 'elements', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -18589,7 +18586,7 @@ export function buildWithClauseBare(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18711,7 +18708,7 @@ function withWithClauseBare(node: object, setter: string, args: readonly unknown
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildWithClauseBare$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 										vs[0] as object
@@ -20072,7 +20069,7 @@ export function buildNames(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -20180,7 +20177,7 @@ function withNames(node: object, setter: string, args: readonly unknown[]): unkn
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildNames$set(node, 'names', placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place61)),
 								vs[0] as object
@@ -21342,7 +21339,7 @@ export function buildBareTuplePattern(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -21414,7 +21411,7 @@ function withBareTuplePattern(node: object, setter: string, args: readonly unkno
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildBareTuplePattern$patch(
 									node,

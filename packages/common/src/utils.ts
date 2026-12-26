@@ -531,8 +531,10 @@ interface ListViewWrapper {
 
 type KindPredicate = (kind: number) => boolean;
 
+type KeyPredicate = (key: string) => boolean;
+
 interface ElementConfig {
-	readonly keys?: readonly string[];
+	readonly keys?: KeyPredicate;
 	readonly make: (config: never) => unknown;
 	readonly wrapper?: { readonly kind: number; readonly content: string; readonly place?: (item: unknown) => unknown };
 }
@@ -696,12 +698,12 @@ export function refuseParsedStub(storage: string): never {
 	throw new Error(`list view: ${storage} is a read stub, which a node built without its tree cannot hold; build it from its tree`);
 }
 
-export const isGroupConfig = (value: unknown, keys: readonly string[]): boolean =>
+export const isGroupConfig = (value: unknown, keys: KeyPredicate): boolean =>
 	typeof value === 'object' &&
 	value !== null &&
 	!('$type' in value) &&
 	Object.keys(value).length > 0 &&
-	Object.keys(value).every((key) => keys.includes(key));
+	Object.keys(value).every((key) => keys(key));
 
 export function toElement(item: unknown, element: ElementConfig): unknown {
 	const make = element.make as (config: unknown) => unknown;
@@ -792,18 +794,13 @@ export function elementsWith(
 	return (set as (...args: unknown[]) => unknown)(...convertElements(items, spec));
 }
 
-interface GroupSeatKey {
-	readonly name: string;
-	readonly field?: string;
-	readonly rest: boolean;
-	readonly required?: boolean;
-}
-
 interface GroupSeatSpec {
 	readonly slot: string;
-	readonly stored: string;
+	readonly key: string;
+	readonly field: string;
+	readonly rest?: true;
+	readonly missing?: string;
 	readonly make: (config: never) => unknown;
-	readonly keys: readonly GroupSeatKey[];
 }
 
 export function groupField(group: object | undefined, field: string): unknown {
@@ -818,29 +815,25 @@ export function groupField(group: object | undefined, field: string): unknown {
  */
 export function seatWith(
 	spec: GroupSeatSpec,
-	keyName: string,
 	args: readonly unknown[],
 	set: (...args: never[]) => unknown,
 	readGroup: () => object | undefined,
 	given?: (args: readonly unknown[]) => unknown
 ): unknown {
 	const seat = set as (...args: unknown[]) => unknown;
-	const key = spec.keys.find((candidate) => candidate.name === keyName)!;
 	const make = spec.make as (config: unknown) => unknown;
-	const fieldName = key.field ?? key.name;
 	const group = readGroup() as { readonly $with: unknown } | undefined;
 	if (group !== undefined) {
-		return seat(((group.$with as unknown as Members)[fieldName] as (...values: unknown[]) => unknown)(...args));
+		return seat(((group.$with as unknown as Members)[spec.field] as (...values: unknown[]) => unknown)(...args));
 	}
-	const value = key.rest ? args : args[0];
-	if (key.rest ? args.length === 0 : value === undefined) return seat();
-	const missing = spec.keys.filter((other) => other !== key && other.required === true).map((other) => other.name);
-	if (missing.length > 0) {
+	const value = spec.rest === true ? args : args[0];
+	if (spec.rest === true ? args.length === 0 : value === undefined) return seat();
+	if (spec.missing !== undefined) {
 		throw new TypeError(
-			`$with.${key.name} cannot build the absent '${spec.slot}' group without its required ${missing.join(', ')}; set ${missing.length === 1 ? 'it' : 'them'} first, or pass the whole group to $with.${spec.slot}`
+			`$with.${spec.key} cannot build the absent '${spec.slot}' group without its required ${spec.missing}; set ${spec.missing.includes(', ') ? 'them' : 'it'} first, or pass the whole group to $with.${spec.slot}`
 		);
 	}
-	return seat(make({ [fieldName]: given === undefined ? value : given(args) }));
+	return seat(make({ [spec.field]: given === undefined ? value : given(args) }));
 }
 
 export function isNode(v: unknown): v is AnyUntypedNode {

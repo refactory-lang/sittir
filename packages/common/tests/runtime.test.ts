@@ -8,9 +8,7 @@ import {
 	admitAliasContent,
 	bindRuntime,
 	choiceBuilder,
-	coerceMixedEnumStorage,
 	delegate,
-	listStorage,
 	rejectBareText
 } from '../src/utils.ts';
 
@@ -52,14 +50,6 @@ describe('grammar-free runtime helpers', () => {
 		expect(admitAliasContent({ $type: 4 }, builds4)).toEqual({ alias: { $type: 4 } });
 		expect(admitAliasContent(4, builds4)).toEqual({ alias: 4 });
 		expect(admitAliasContent([{ $type: 5 }], builds4)).toEqual([{ $type: 5 }]);
-	});
-
-	it('coerceMixedEnumStorage maps text to ids and keeps unmapped text', () => {
-		const byText = [['+', 10] as const];
-		expect(coerceMixedEnumStorage('+', byText)).toBe(10);
-		expect(coerceMixedEnumStorage('other', byText)).toBe('other');
-		expect(coerceMixedEnumStorage({ $type: 10 }, byText)).toBe(10);
-		expect(listStorage(['+', undefined], (item) => coerceMixedEnumStorage(item, byText))).toEqual([10]);
 	});
 
 	it('delegate forwards every argument to the shared builder it wraps, as a function of its own', () => {

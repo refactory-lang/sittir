@@ -12,7 +12,7 @@ export interface DelimitedSpec {
 	readonly open?: string;
 	readonly close?: string;
 	readonly host: string;
-	readonly nodeKinds: readonly number[];
+	readonly nodeKinds?: (kind: number) => boolean;
 }
 
 interface Parsed {
@@ -29,7 +29,7 @@ type Facet = { readonly $descendants: { ofType(kind: number): Iterable<Spanned> 
 const pairings = new WeakMap<DelimitedSpec, Set<string>>();
 
 
-function leafTexts(value: unknown, skip: ReadonlySet<number>, into: string[]): string[] {
+function leafTexts(value: unknown, skip: DelimitedSpec['nodeKinds'], into: string[]): string[] {
 	const work: unknown[] = [value];
 	const path = new Set<object>();
 	const pushReversed = (items: readonly unknown[]): void => {
@@ -51,7 +51,7 @@ function leafTexts(value: unknown, skip: ReadonlySet<number>, into: string[]): s
 			continue;
 		}
 		const node = next as Record<string, unknown>;
-		if (typeof node.$type === 'number' && skip.has(node.$type)) continue;
+		if (typeof node.$type === 'number' && skip?.(node.$type) === true) continue;
 		const text = nodeText(node);
 		if (text !== undefined) into.push(text);
 		else if (typeof next === 'object') pushReversed(storedSlotValues(next).map(([, child]) => child));
@@ -59,10 +59,10 @@ function leafTexts(value: unknown, skip: ReadonlySet<number>, into: string[]): s
 	return into;
 }
 
-function kindsOf(values: readonly unknown[], keep: ReadonlySet<number>): number[] {
+function kindsOf(values: readonly unknown[], keep: DelimitedSpec['nodeKinds']): number[] {
 	return values.flat().flatMap((value) => {
 		const kind = (value as { $type?: unknown } | null)?.$type;
-		return typeof kind === 'number' && keep.has(kind) ? [kind] : [];
+		return typeof kind === 'number' && keep?.(kind) === true ? [kind] : [];
 	});
 }
 
@@ -84,9 +84,9 @@ function parseBack(
 	if (found === undefined) return `no ${spec.kind} starts where it was rendered`;
 	const end = found.span.end;
 	if (end !== hosted.offset + text.length) return `the ${spec.kind} ends early, at ${end - hosted.offset}`;
-	if (spec.nodeKinds.length === 0) return undefined;
-	const keep = new Set(spec.nodeKinds);
-	const actual = [...(engine.query(found.node) as Facet).$children].map((child) => child.$type).filter((kind) => keep.has(kind));
+	const keep = spec.nodeKinds;
+	if (keep === undefined) return undefined;
+	const actual = [...(engine.query(found.node) as Facet).$children].map((child) => child.$type).filter((kind) => keep(kind));
 	return actual.join() === expectedKinds.join() ? undefined : 'its children change';
 }
 
@@ -114,8 +114,7 @@ export function checkDelimited(
 ): void {
 	const openText = spec.open ?? nodeText(open) ?? '';
 	const closeText = spec.close ?? nodeText(close) ?? '';
-	const skip = new Set(spec.nodeKinds);
-	const texts = content.flatMap((value) => leafTexts(value, skip, []));
+	const texts = content.flatMap((value) => leafTexts(value, spec.nodeKinds, []));
 	const clean = texts.every((text) => !spec.excluded.test(text));
 	const engine = handle !== undefined && isLive(handle.current) ? (handle.current as LiveEngine & { parse(source: string): Parsed }) : undefined;
 	const body = texts.join('');
@@ -133,8 +132,7 @@ export function checkDelimited(
 	}
 	if (clean) return;
 	if (engine === undefined) throw refusal(spec, body, openText, closeText, 'this content needs an engine to be checked');
-	const keep = new Set(spec.nodeKinds);
-	const nodes = kindsOf(content, keep);
+	const nodes = kindsOf(content, spec.nodeKinds);
 	const why = parseBack(engine, spec, engine.render(node as AnyUntypedNode).toString(), nodes);
 	if (why !== undefined) throw refusal(spec, body, openText, closeText, why);
 }

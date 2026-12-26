@@ -133,20 +133,21 @@ describe('setter bodies', () => {
 
 	it('elementsWith: takes its elements or one array of them, refuses an array among them, and builds element groups into elements', () => {
 		const set = vi.fn((...values: unknown[]) => values);
-		const spec = { slot: 'items', keys: ['a'], make: (config: never) => ({ built: config }) };
+		const spec = { slot: 'items', keys: (key: string) => key === 'a', make: (config: never) => ({ built: config }) };
 		expect(elementsWith({}, [{ a: 1 }, 'x'], spec, set)).toEqual([{ built: { a: 1 } }, 'x']);
 		expect(elementsWith({}, [[{ a: 1 }, 'x']], spec, set)).toEqual([{ built: { a: 1 } }, 'x']);
 		expect(() => elementsWith({}, ['x', [1, 2]], spec, set)).toThrow('an element is never an array');
 	});
 
 	it('seatWith: writes through a present group, and builds an absent one from a lone field', () => {
-		const spec = { slot: 'seat', stored: '_seat', make: (config: never) => ({ $type: 7, ...(config as object) }), keys: [{ name: 'left', rest: false }, { name: 'right', rest: false, required: true }] };
+		const make = (config: never) => ({ $type: 7, ...(config as object) });
+		const left = { slot: 'seat', key: 'left', field: 'left', missing: 'right', make }, right = { slot: 'seat', key: 'right', field: 'right', make };
 		const seat = vi.fn((value?: unknown) => ({ seated: value }));
 		const group = { $type: 7, $with: { left: (v: string) => ({ $type: 7, left: v }) } } as never;
-		expect(seatWith(spec, 'left', ['L'], seat, () => group)).toEqual({ seated: { $type: 7, left: 'L' } });
-		expect(() => seatWith(spec, 'left', ['L'], seat, () => undefined)).toThrow("without its required right");
-		expect(seatWith(spec, 'right', ['R'], seat, () => undefined)).toEqual({ seated: { $type: 7, right: 'R' } });
-		expect(seatWith(spec, 'right', [], seat, () => undefined)).toEqual({ seated: undefined });
+		expect(seatWith(left, ['L'], seat, () => group)).toEqual({ seated: { $type: 7, left: 'L' } });
+		expect(() => seatWith(left, ['L'], seat, () => undefined)).toThrow("without its required right");
+		expect(seatWith(right, ['R'], seat, () => undefined)).toEqual({ seated: { $type: 7, right: 'R' } });
+		expect(seatWith(right, [], seat, () => undefined)).toEqual({ seated: undefined });
 	});
 });
 

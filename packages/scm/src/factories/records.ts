@@ -871,7 +871,11 @@ function withGrouping(node: object, setter: string, args: readonly unknown[]): u
 					elementsWith(
 						node,
 						args,
-						{ slot: 'groupingGroups', keys: ['groupExpression', 'anchor'], make: buildGroupingGroup },
+						{
+							slot: 'groupingGroups',
+							keys: (key) => key === 'groupExpression' || key === 'anchor',
+							make: buildGroupingGroup
+						},
 						(...values: Admit<NonEmptyArray<T.GroupingGroup>>) =>
 							buildGrouping$set(node, 'groupingGroups', { groupingGroups: placeEach(restItems(values), place2) })
 					)
@@ -2188,7 +2192,11 @@ function withNamedNodeGroupChildren(node: object, setter: string, args: readonly
 					elementsWith(
 						node,
 						args,
-						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
+						{
+							slot: 'namedNodeExpressions',
+							keys: (key) => key === 'left' || key === 'right',
+							make: buildNamedNodeExpressionArm
+						},
 						(...values: Admit<NonEmptyArray<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>>) =>
 							buildNamedNodeGroupChildren$set(node, 'namedNodeExpressions', {
 								namedNodeExpressions: placeEach(restItems(values), place7)
@@ -2338,7 +2346,11 @@ function withNamedNodeGroupAnchoredLast(node: object, setter: string, args: read
 					elementsWith(
 						node,
 						args,
-						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
+						{
+							slot: 'namedNodeExpressions',
+							keys: (key) => key === 'left' || key === 'right',
+							make: buildNamedNodeExpressionArm
+						},
 						(...values: Admit<(T.Definition | T.NegatedField | T.NamedNodeExpressionArm)[]>) =>
 							buildNamedNodeGroupAnchoredLast$set(node, 'namedNodeExpressions', {
 								namedNodeExpressions: placeEach(restItems(values), place7)

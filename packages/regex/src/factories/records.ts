@@ -210,7 +210,7 @@ function withTerm(node: object, setter: string, args: readonly unknown[]): unkno
 					elementsWith(
 						node,
 						args,
-						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: buildTermGroup },
+						{ slot: 'termGroups', keys: (key) => key === 'content' || key === 'quantifier', make: buildTermGroup },
 						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm$patch(node, ...placeEach(restItems(vs), place1))
 					)
 				)

@@ -1008,7 +1008,7 @@ function wrapUnionItem$with(node: Held, setter: string, args: readonly unknown[]
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -1091,7 +1091,7 @@ function wrapUnionItem$with(node: Held, setter: string, args: readonly unknown[]
 											...RAW.placeEach(items, RAW.place52)
 										),
 									element: {
-										keys: ['attributeItems', 'fieldDeclaration'],
+										keys: (key) => key === 'attributeItems' || key === 'fieldDeclaration',
 										make: RAW.buildAttributedFieldDeclaration,
 										wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 									},
@@ -1243,7 +1243,7 @@ function wrapEnumItem$with(node: Held, setter: string, args: readonly unknown[])
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -1323,7 +1323,7 @@ function wrapEnumItem$with(node: Held, setter: string, args: readonly unknown[])
 											...RAW.placeEach(items, RAW.place51)
 										),
 									element: {
-										keys: ['attributeItems', 'enumVariant'],
+										keys: (key) => key === 'attributeItems' || key === 'enumVariant',
 										make: RAW.buildAttributedEnumVariant,
 										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: RAW.place66 }
 									},
@@ -1475,7 +1475,7 @@ function wrapEnumVariantList$with(node: Held, setter: string, args: readonly unk
 											...RAW.placeEach(items, RAW.place51)
 										),
 									element: {
-										keys: ['attributeItems', 'enumVariant'],
+										keys: (key) => key === 'attributeItems' || key === 'enumVariant',
 										make: RAW.buildAttributedEnumVariant,
 										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: RAW.place66 }
 									}
@@ -1603,7 +1603,7 @@ function wrapEnumVariant$with(node: Held, setter: string, args: readonly unknown
 									...RAW.placeEach(items, RAW.place52)
 								),
 							element: {
-								keys: ['attributeItems', 'fieldDeclaration'],
+								keys: (key) => key === 'attributeItems' || key === 'fieldDeclaration',
 								make: RAW.buildAttributedFieldDeclaration,
 								wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 							},
@@ -1748,7 +1748,7 @@ function wrapFieldDeclarationList$with(node: Held, setter: string, args: readonl
 											...RAW.placeEach(items, RAW.place52)
 										),
 									element: {
-										keys: ['attributeItems', 'fieldDeclaration'],
+										keys: (key) => key === 'attributeItems' || key === 'fieldDeclaration',
 										make: RAW.buildAttributedFieldDeclaration,
 										wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 									}
@@ -1995,7 +1995,7 @@ function wrapOrderedFieldDeclarationList$with(node: Held, setter: string, args: 
 											...RAW.placeEach(items, RAW.place53)
 										),
 									element: {
-										keys: ['attributeItems', 'visibilityModifier', 'type'],
+										keys: (key) => key === 'attributeItems' || key === 'visibilityModifier' || key === 'type',
 										make: RAW.buildAttributedOrderedField,
 										wrapper: { kind: TSKindId.AttributedOrderedField, content: 'type', place: RAW.placeType }
 									}
@@ -2460,7 +2460,7 @@ function wrapTypeItem$with(node: Held, setter: string, args: readonly unknown[])
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -2718,7 +2718,7 @@ function wrapFunctionItem$with(node: Held, setter: string, args: readonly unknow
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -2769,7 +2769,7 @@ function wrapFunctionItem$with(node: Held, setter: string, args: readonly unknow
 							...RAW.placeEach(items, RAW.place55)
 						),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: RAW.buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
 					},
@@ -3042,7 +3042,7 @@ function wrapFunctionSignatureItem$with(node: Held, setter: string, args: readon
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -3093,7 +3093,7 @@ function wrapFunctionSignatureItem$with(node: Held, setter: string, args: readon
 							...RAW.placeEach(items, RAW.place55)
 						),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: RAW.buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
 					},
@@ -3403,7 +3403,7 @@ function wrapImplItem$with(node: Held, setter: string, args: readonly unknown[])
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -3643,7 +3643,7 @@ function wrapTraitItem$with(node: Held, setter: string, args: readonly unknown[]
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -3877,7 +3877,7 @@ function wrapAssociatedType$with(node: Held, setter: string, args: readonly unkn
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -4104,7 +4104,7 @@ function wrapHigherRankedTraitBound$with(node: Held, setter: string, args: reado
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -4304,7 +4304,7 @@ function wrapTypeParameters$with(node: Held, setter: string, args: readonly unkn
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									}
@@ -5132,13 +5132,7 @@ function wrapUseWildcard$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'useWildcardGroup',
-							stored: '_use_wildcard_group',
-							make: RAW.buildUseWildcardGroup,
-							keys: [{ name: 'path', rest: false }]
-						},
-						'path',
+						{ slot: 'useWildcardGroup', key: 'path', field: 'path', make: RAW.buildUseWildcardGroup },
 						args,
 						(v: NonNullable<T.UseWildcard['_use_wildcard_group']>) =>
 							wrapUseWildcard(
@@ -5204,7 +5198,7 @@ function wrapParameters$with(node: Held, setter: string, args: readonly unknown[
 									...RAW.placeEach(items, RAW.place55)
 								),
 							element: {
-								keys: ['attributeItem', 'content'],
+								keys: (key) => key === 'attributeItem' || key === 'content',
 								make: RAW.buildAttributedParameter,
 								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
 							},
@@ -5850,7 +5844,7 @@ function wrapGenericFunction$with(node: Held, setter: string, args: readonly unk
 											...RAW.placeEach(items, RAW.place56)
 										),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: RAW.buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
 									},
@@ -5960,7 +5954,7 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 											...RAW.placeEach(items, RAW.place56)
 										),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: RAW.buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
 									},
@@ -6073,7 +6067,7 @@ function wrapGenericTypeWithTurbofish$with(node: Held, setter: string, args: rea
 											...RAW.placeEach(items, RAW.place56)
 										),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: RAW.buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
 									},
@@ -6171,7 +6165,10 @@ function wrapBoundedType$with(node: Held, setter: string, args: readonly unknown
 										(RAW.buildBoundedTypeElements as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place60)
 										),
-									element: { keys: ['trait', 'parameters', 'returnType'], make: RAW.buildFunctionTypeTrait }
+									element: {
+										keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+										make: RAW.buildFunctionTypeTrait
+									}
 								},
 								(v: NonNullable<T.BoundedType['_elements']>) =>
 									wrapBoundedType(
@@ -6428,7 +6425,7 @@ function wrapTypeArguments$with(node: Held, setter: string, args: readonly unkno
 											...RAW.placeEach(items, RAW.place56)
 										),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: RAW.buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
 									}
@@ -6535,7 +6532,7 @@ function wrapTypeBinding$with(node: Held, setter: string, args: readonly unknown
 											...RAW.placeEach(items, RAW.place56)
 										),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: RAW.buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
 									},
@@ -6711,7 +6708,10 @@ function wrapAbstractType$with(node: Held, setter: string, args: readonly unknow
 										(RAW.buildAbstractTypeElements as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place60)
 										),
-									element: { keys: ['trait', 'parameters', 'returnType'], make: RAW.buildFunctionTypeTrait }
+									element: {
+										keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+										make: RAW.buildFunctionTypeTrait
+									}
 								},
 								(v: NonNullable<T.AbstractType['_elements']>) =>
 									wrapAbstractType(
@@ -6798,7 +6798,10 @@ function wrapDynamicType$with(node: Held, setter: string, args: readonly unknown
 										(RAW.buildDynamicTypeElements as unknown as (...items: never[]) => never)(
 											...RAW.placeEach(items, RAW.place60)
 										),
-									element: { keys: ['trait', 'parameters', 'returnType'], make: RAW.buildFunctionTypeTrait }
+									element: {
+										keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+										make: RAW.buildFunctionTypeTrait
+									}
 								},
 								(v: NonNullable<T.DynamicType['_elements']>) =>
 									wrapDynamicType(
@@ -7437,7 +7440,7 @@ function wrapCallExpression$with(node: Held, setter: string, args: readonly unkn
 											...RAW.placeEach(items, RAW.place57)
 										),
 									element: {
-										keys: ['attributeItems', 'expression'],
+										keys: (key) => key === 'attributeItems' || key === 'expression',
 										make: RAW.buildArgument,
 										wrapper: { kind: TSKindId.Argument, content: 'expression' }
 									},
@@ -7582,7 +7585,7 @@ function wrapArguments$with(node: Held, setter: string, args: readonly unknown[]
 											...RAW.placeEach(items, RAW.place57)
 										),
 									element: {
-										keys: ['attributeItems', 'expression'],
+										keys: (key) => key === 'attributeItems' || key === 'expression',
 										make: RAW.buildArgument,
 										wrapper: { kind: TSKindId.Argument, content: 'expression' }
 									}
@@ -8765,16 +8768,7 @@ function wrapLastMatchArm$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: RAW.buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'pattern',
+						{ slot: 'match', key: 'pattern', field: 'pattern', make: RAW.buildMatchPattern },
 						args,
 						(v: NonNullable<T.LastMatchArm['_match']>) =>
 							wrapLastMatchArm(
@@ -8789,16 +8783,7 @@ function wrapLastMatchArm$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: RAW.buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'condition',
+						{ slot: 'match', key: 'condition', field: 'condition', missing: 'pattern', make: RAW.buildMatchPattern },
 						args,
 						(v: NonNullable<T.LastMatchArm['_match']>) =>
 							wrapLastMatchArm(
@@ -9800,7 +9785,7 @@ function wrapGenericPattern$with(node: Held, setter: string, args: readonly unkn
 											...RAW.placeEach(items, RAW.place56)
 										),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: RAW.buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
 									},
@@ -10707,13 +10692,7 @@ function wrapRawStringLiteral$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'rawStringLiteralStart',
-							stored: '_raw_string_literal_start',
-							make: RAW.buildRawStringLiteralStart,
-							keys: [{ name: 'prefix', rest: false, required: true }]
-						},
-						'prefix',
+						{ slot: 'rawStringLiteralStart', key: 'prefix', field: 'prefix', make: RAW.buildRawStringLiteralStart },
 						args,
 						(v: NonNullable<T.RawStringLiteral['_raw_string_literal_start']>) =>
 							wrapRawStringLiteral(
@@ -10976,7 +10955,7 @@ function wrapMacroRules$with(node: Held, setter: string, args: readonly unknown[
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapMacroRules(
 									{
@@ -11093,7 +11072,7 @@ function wrapEnumVariantListElements$with(node: Held, setter: string, args: read
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItems', 'enumVariant'],
+							keys: (key) => key === 'attributeItems' || key === 'enumVariant',
 							make: RAW.buildAttributedEnumVariant,
 							wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: RAW.place66 }
 						},
@@ -11102,7 +11081,7 @@ function wrapEnumVariantListElements$with(node: Held, setter: string, args: read
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapEnumVariantListElements(
 											{
@@ -11233,7 +11212,7 @@ function wrapFieldDeclarationListElements$with(node: Held, setter: string, args:
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItems', 'fieldDeclaration'],
+							keys: (key) => key === 'attributeItems' || key === 'fieldDeclaration',
 							make: RAW.buildAttributedFieldDeclaration,
 							wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 						},
@@ -11242,7 +11221,7 @@ function wrapFieldDeclarationListElements$with(node: Held, setter: string, args:
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapFieldDeclarationListElements(
 											{
@@ -11376,7 +11355,7 @@ function wrapOrderedFieldDeclarationListElements$with(node: Held, setter: string
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItems', 'visibilityModifier', 'type'],
+							keys: (key) => key === 'attributeItems' || key === 'visibilityModifier' || key === 'type',
 							make: RAW.buildAttributedOrderedField,
 							wrapper: { kind: TSKindId.AttributedOrderedField, content: 'type', place: RAW.placeType }
 						},
@@ -11385,7 +11364,7 @@ function wrapOrderedFieldDeclarationListElements$with(node: Held, setter: string
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapOrderedFieldDeclarationListElements(
 											{
@@ -11510,7 +11489,7 @@ function wrapWherePredicates$with(node: Held, setter: string, args: readonly unk
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapWherePredicates(
 									{
@@ -11632,7 +11611,7 @@ function wrapTypeParametersElements$with(node: Held, setter: string, args: reado
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItems', 'content'],
+							keys: (key) => key === 'attributeItems' || key === 'content',
 							make: RAW.buildAttributedTypeParameter,
 							wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 						},
@@ -11641,7 +11620,7 @@ function wrapTypeParametersElements$with(node: Held, setter: string, args: reado
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapTypeParametersElements(
 											{
@@ -11759,7 +11738,7 @@ function wrapUseClauses$with(node: Held, setter: string, args: readonly unknown[
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapUseClauses(
 									{
@@ -11881,7 +11860,7 @@ function wrapParametersElements$with(node: Held, setter: string, args: readonly 
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItem', 'content'],
+							keys: (key) => key === 'attributeItem' || key === 'content',
 							make: RAW.buildAttributedParameter,
 							wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
 						},
@@ -11890,7 +11869,7 @@ function wrapParametersElements$with(node: Held, setter: string, args: readonly 
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapParametersElements(
 											{
@@ -12012,7 +11991,7 @@ function wrapUseBoundsElements$with(node: Held, setter: string, args: readonly u
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapUseBoundsElements(
 									{
@@ -12134,7 +12113,7 @@ function wrapTypeArgumentsElements$with(node: Held, setter: string, args: readon
 						args,
 						{
 							slot: 'items',
-							keys: ['content', 'traitBounds'],
+							keys: (key) => key === 'content' || key === 'traitBounds',
 							make: RAW.buildTypeArgument,
 							wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
 						},
@@ -12143,7 +12122,7 @@ function wrapTypeArgumentsElements$with(node: Held, setter: string, args: readon
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapTypeArgumentsElements(
 											{
@@ -12271,7 +12250,7 @@ function wrapArgumentsElements$with(node: Held, setter: string, args: readonly u
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItems', 'expression'],
+							keys: (key) => key === 'attributeItems' || key === 'expression',
 							make: RAW.buildArgument,
 							wrapper: { kind: TSKindId.Argument, content: 'expression' }
 						},
@@ -12280,7 +12259,7 @@ function wrapArgumentsElements$with(node: Held, setter: string, args: readonly u
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapArgumentsElements(
 											{
@@ -12405,7 +12384,7 @@ function wrapFieldInitializerListElements$with(node: Held, setter: string, args:
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapFieldInitializerListElements(
 									{
@@ -12522,7 +12501,7 @@ function wrapPatterns$with(node: Held, setter: string, args: readonly unknown[])
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapPatterns(
 									{
@@ -12641,7 +12620,7 @@ function wrapStructPatternElements$with(node: Held, setter: string, args: readon
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapStructPatternElements(
 									{
@@ -12810,7 +12789,11 @@ function wrapDynamicTypeElements$with(node: Held, setter: string, args: readonly
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: RAW.buildFunctionTypeTrait },
+						{
+							slot: 'items',
+							keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+							make: RAW.buildFunctionTypeTrait
+						},
 						(...v: NonEmptyArray<NonNullable<T.DynamicTypeElements['_item']>[number]>) =>
 							wrapDynamicTypeElements(
 								{
@@ -12872,7 +12855,11 @@ function wrapAbstractTypeElements$with(node: Held, setter: string, args: readonl
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: RAW.buildFunctionTypeTrait },
+						{
+							slot: 'items',
+							keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+							make: RAW.buildFunctionTypeTrait
+						},
 						(...v: NonEmptyArray<NonNullable<T.AbstractTypeElements['_item']>[number]>) =>
 							wrapAbstractTypeElements(
 								{
@@ -12931,7 +12918,11 @@ function wrapBoundedTypeElements$with(node: Held, setter: string, args: readonly
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: RAW.buildFunctionTypeTrait },
+						{
+							slot: 'items',
+							keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+							make: RAW.buildFunctionTypeTrait
+						},
 						(...v: NonEmptyArray<NonNullable<T.BoundedTypeElements['_item']>[number]>) =>
 							wrapBoundedTypeElements(
 								{
@@ -13077,7 +13068,7 @@ function wrapTupleTypeElements$with(node: Held, setter: string, args: readonly u
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapTupleTypeElements(
 									{
@@ -13347,7 +13338,7 @@ function wrapArrayExpressionListElements$with(node: Held, setter: string, args: 
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapArrayExpressionListElements(
 									{
@@ -13466,7 +13457,7 @@ function wrapTupleExpressionElements$with(node: Held, setter: string, args: read
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapTupleExpressionElements(
 									{
@@ -15190,7 +15181,7 @@ function wrapFunctionTypeTrait$with(node: Held, setter: string, args: readonly u
 							...RAW.placeEach(items, RAW.place55)
 						),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: RAW.buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
 					},
@@ -15322,7 +15313,7 @@ function wrapFunctionTypePointer$with(node: Held, setter: string, args: readonly
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -15391,7 +15382,7 @@ function wrapFunctionTypePointer$with(node: Held, setter: string, args: readonly
 							...RAW.placeEach(items, RAW.place55)
 						),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: RAW.buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
 					},
@@ -15631,7 +15622,7 @@ function wrapWherePredicateTypeBound$with(node: Held, setter: string, args: read
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -16353,16 +16344,7 @@ function wrapMatchArmExpression$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: RAW.buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'pattern',
+						{ slot: 'match', key: 'pattern', field: 'pattern', make: RAW.buildMatchPattern },
 						args,
 						(v: NonNullable<T.MatchArmExpression['_match']>) =>
 							wrapMatchArmExpression(
@@ -16377,16 +16359,7 @@ function wrapMatchArmExpression$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: RAW.buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'condition',
+						{ slot: 'match', key: 'condition', field: 'condition', missing: 'pattern', make: RAW.buildMatchPattern },
 						args,
 						(v: NonNullable<T.MatchArmExpression['_match']>) =>
 							wrapMatchArmExpression(
@@ -16474,16 +16447,7 @@ function wrapMatchArmBlock$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: RAW.buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'pattern',
+						{ slot: 'match', key: 'pattern', field: 'pattern', make: RAW.buildMatchPattern },
 						args,
 						(v: NonNullable<T.MatchArmBlock['_match']>) =>
 							wrapMatchArmBlock(
@@ -16498,16 +16462,7 @@ function wrapMatchArmBlock$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: RAW.buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'condition',
+						{ slot: 'match', key: 'condition', field: 'condition', missing: 'pattern', make: RAW.buildMatchPattern },
 						args,
 						(v: NonNullable<T.MatchArmBlock['_match']>) =>
 							wrapMatchArmBlock(
@@ -17591,7 +17546,7 @@ function wrapStructItemNamed$with(node: Held, setter: string, args: readonly unk
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -17677,7 +17632,7 @@ function wrapStructItemNamed$with(node: Held, setter: string, args: readonly unk
 											...RAW.placeEach(items, RAW.place52)
 										),
 									element: {
-										keys: ['attributeItems', 'fieldDeclaration'],
+										keys: (key) => key === 'attributeItems' || key === 'fieldDeclaration',
 										make: RAW.buildAttributedFieldDeclaration,
 										wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 									},
@@ -17832,7 +17787,7 @@ function wrapStructItemTuple$with(node: Held, setter: string, args: readonly unk
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -17892,7 +17847,7 @@ function wrapStructItemTuple$with(node: Held, setter: string, args: readonly unk
 											...RAW.placeEach(items, RAW.place53)
 										),
 									element: {
-										keys: ['attributeItems', 'visibilityModifier', 'type'],
+										keys: (key) => key === 'attributeItems' || key === 'visibilityModifier' || key === 'type',
 										make: RAW.buildAttributedOrderedField,
 										wrapper: { kind: TSKindId.AttributedOrderedField, content: 'type', place: RAW.placeType }
 									},
@@ -18069,7 +18024,7 @@ function wrapStructItemUnit$with(node: Held, setter: string, args: readonly unkn
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -19049,7 +19004,7 @@ function wrapTuplePatternElements$with(node: Held, setter: string, args: readonl
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapTuplePatternElements(
 									{
@@ -19820,7 +19775,7 @@ function wrapParametersElementsReceiver$with(node: Held, setter: string, args: r
 									...RAW.placeEach(items, RAW.place55)
 								),
 							element: {
-								keys: ['attributeItem', 'content'],
+								keys: (key) => key === 'attributeItem' || key === 'content',
 								make: RAW.buildAttributedParameter,
 								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
 							},
@@ -19849,14 +19804,11 @@ function wrapParametersElementsReceiver$with(node: Held, setter: string, args: r
 					seatWith(
 						{
 							slot: 'receiver',
-							stored: '_receiver',
-							make: RAW.buildAttributedParameterReceiver,
-							keys: [
-								{ name: 'attributeItem', rest: false },
-								{ name: 'content', rest: false, required: true }
-							]
+							key: 'attributeItem',
+							field: 'attributeItem',
+							missing: 'content',
+							make: RAW.buildAttributedParameterReceiver
 						},
-						'attributeItem',
 						args,
 						(v: NonNullable<T.ParametersElementsReceiver['_receiver']>) =>
 							wrapParametersElementsReceiver(
@@ -19874,16 +19826,7 @@ function wrapParametersElementsReceiver$with(node: Held, setter: string, args: r
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'receiver',
-							stored: '_receiver',
-							make: RAW.buildAttributedParameterReceiver,
-							keys: [
-								{ name: 'attributeItem', rest: false },
-								{ name: 'content', rest: false, required: true }
-							]
-						},
-						'content',
+						{ slot: 'receiver', key: 'content', field: 'content', make: RAW.buildAttributedParameterReceiver },
 						args,
 						(v: NonNullable<T.ParametersElementsReceiver['_receiver']>) =>
 							wrapParametersElementsReceiver(
@@ -20015,7 +19958,7 @@ function wrapParametersElementsReceiverGroup$with(node: Held, setter: string, ar
 											...RAW.placeEach(items, RAW.place55)
 										),
 									element: {
-										keys: ['attributeItem', 'content'],
+										keys: (key) => key === 'attributeItem' || key === 'content',
 										make: RAW.buildAttributedParameter,
 										wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
 									}
@@ -20679,7 +20622,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -20730,7 +20673,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 							...RAW.placeEach(items, RAW.place55)
 						),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: RAW.buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
 					},
@@ -21012,7 +20955,7 @@ function wrapSignatureMethodDeclaration$with(node: Held, setter: string, args: r
 											...RAW.placeEach(items, RAW.place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: RAW.buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
 									},
@@ -21063,7 +21006,7 @@ function wrapSignatureMethodDeclaration$with(node: Held, setter: string, args: r
 							...RAW.placeEach(items, RAW.place55)
 						),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: RAW.buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
 					},

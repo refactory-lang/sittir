@@ -435,10 +435,6 @@ A strict builder's storage for a boolean-keyword slot: bare text (a string or a 
 
 The runtime half of `aliasContentAdmission`: it maps arrays element-wise, reads a value's id from its `$type` (or the value itself when it is a stored kind id), and hands both to `build`, a `switch` over the ids whose cases build the aliases; its default gives the value back.
 
-### `packages/common/src/runtime.ts::coerceMixedEnumStorage`
-
-Storage for a slot that holds either a fixed text's kind id or a node: text in the slot's table becomes its id, any other text is kept, and a node whose `$type` is one of the table's ids becomes that id. A list slot maps its items through it with `listStorage`.
-
 ### `packages/common/src/utils.ts::isNodeOfKind`
 
 Whether a value is a node of one kind id, a coordinate of that kind included (`isNodeValue`). It answers a boolean and never narrows. Narrowing an argument typed as a union that holds a node's `.Bound` beside its storage type filters the members against each other, and that comparison exceeds the checker's depth on deeply nested grammars; a caller that already knows what it will do with a hit casts once instead.
@@ -485,7 +481,7 @@ The names a list node takes from `ReadonlyArray`: its non-mutating methods and `
 
 ### `packages/common/src/utils.ts::isGroupConfig`
 
-Whether a value is a group's config object rather than a node: a non-empty plain object without a `$type` whose keys are all among the group's config keys. The overlay factories, the elements setters (`elementsWith`) and the list-slot setters share it, so a config object means the same thing on every surface.
+Whether a value is a group's config object rather than a node: a non-empty plain object without a `$type` whose keys all pass `keys`, the test for the group's config keys. The overlay factories, the elements setters (`elementsWith`) and the list-slot setters share it, so a config object means the same thing on every surface.
 
 ### `packages/common/src/node-data.ts::treeHandleOf`
 
@@ -672,7 +668,7 @@ An elements slot's `$with` setter. Its elements are its arguments, or the one ar
 
 ### `packages/common/src/utils.ts::seatWith`
 
-A seated key's `$with` setter. Through a present group it writes the group's own field; with no value it leaves the group absent; with a value it builds an absent group from that field alone when no other field is required, and otherwise throws naming the required fields. The group's builder takes the value as `given` makes it from the arguments, where it doesn't take the argument itself. A key that spells the seat's slot also takes the whole group.
+A seated key's `$with` setter. Through a present group it writes the group's own field; with no value it leaves the group absent; with a value it builds an absent group from that field alone when no other field is required, and otherwise throws naming the required fields (`missing`, which the generated setter states, since it is the same at every call). The group's builder takes the value as `given` makes it from the arguments, where it doesn't take the argument itself. A key that spells the seat's slot also takes the whole group.
 
 ### `packages/common/src/node-data.ts::isSlotKey`
 

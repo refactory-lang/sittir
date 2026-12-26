@@ -2082,7 +2082,7 @@ function withUnionItem(node: object, setter: string, args: readonly unknown[]): 
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -2155,7 +2155,7 @@ function withUnionItem(node: object, setter: string, args: readonly unknown[]): 
 											...placeEach(items, place52)
 										),
 									element: {
-										keys: ['attributeItems', 'fieldDeclaration'],
+										keys: (key) => key === 'attributeItems' || key === 'fieldDeclaration',
 										make: buildAttributedFieldDeclaration,
 										wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 									},
@@ -2486,7 +2486,7 @@ function withEnumItem(node: object, setter: string, args: readonly unknown[]): u
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -2557,7 +2557,7 @@ function withEnumItem(node: object, setter: string, args: readonly unknown[]): u
 									make: (...items: never[]) =>
 										(buildEnumVariantList as unknown as (...items: never[]) => never)(...placeEach(items, place51)),
 									element: {
-										keys: ['attributeItems', 'enumVariant'],
+										keys: (key) => key === 'attributeItems' || key === 'enumVariant',
 										make: buildAttributedEnumVariant,
 										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: place66 }
 									},
@@ -2699,7 +2699,7 @@ function withEnumVariantList(node: object, setter: string, args: readonly unknow
 											...placeEach(items, place51)
 										),
 									element: {
-										keys: ['attributeItems', 'enumVariant'],
+										keys: (key) => key === 'attributeItems' || key === 'enumVariant',
 										make: buildAttributedEnumVariant,
 										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: place66 }
 									}
@@ -2914,7 +2914,7 @@ function withEnumVariant(node: object, setter: string, args: readonly unknown[])
 							make: (...items: never[]) =>
 								(buildFieldDeclarationList as unknown as (...items: never[]) => never)(...placeEach(items, place52)),
 							element: {
-								keys: ['attributeItems', 'fieldDeclaration'],
+								keys: (key) => key === 'attributeItems' || key === 'fieldDeclaration',
 								make: buildAttributedFieldDeclaration,
 								wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 							},
@@ -3050,7 +3050,7 @@ function withFieldDeclarationList(node: object, setter: string, args: readonly u
 											...placeEach(items, place52)
 										),
 									element: {
-										keys: ['attributeItems', 'fieldDeclaration'],
+										keys: (key) => key === 'attributeItems' || key === 'fieldDeclaration',
 										make: buildAttributedFieldDeclaration,
 										wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 									}
@@ -3349,7 +3349,7 @@ function withOrderedFieldDeclarationList(node: object, setter: string, args: rea
 											...placeEach(items, place53)
 										),
 									element: {
-										keys: ['attributeItems', 'visibilityModifier', 'type'],
+										keys: (key) => key === 'attributeItems' || key === 'visibilityModifier' || key === 'type',
 										make: buildAttributedOrderedField,
 										wrapper: { kind: TSKindId.AttributedOrderedField, content: 'type', place: placeType }
 									}
@@ -4270,7 +4270,7 @@ function withTypeItem(node: object, setter: string, args: readonly unknown[]): u
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -4807,7 +4807,7 @@ function withFunctionItem(node: object, setter: string, args: readonly unknown[]
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -4850,7 +4850,7 @@ function withFunctionItem(node: object, setter: string, args: readonly unknown[]
 					make: (...items: never[]) =>
 						(buildParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place55)),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
 					},
@@ -5356,7 +5356,7 @@ function withFunctionSignatureItem(node: object, setter: string, args: readonly 
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -5399,7 +5399,7 @@ function withFunctionSignatureItem(node: object, setter: string, args: readonly 
 					make: (...items: never[]) =>
 						(buildParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place55)),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
 					},
@@ -5855,7 +5855,7 @@ function withImplItem(node: object, setter: string, args: readonly unknown[]): u
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -6319,7 +6319,7 @@ function withTraitItem(node: object, setter: string, args: readonly unknown[]): 
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -6663,7 +6663,7 @@ function withAssociatedType(node: object, setter: string, args: readonly unknown
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -6996,7 +6996,7 @@ function withHigherRankedTraitBound(node: object, setter: string, args: readonly
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -7192,7 +7192,7 @@ function withTypeParameters(node: object, setter: string, args: readonly unknown
 											...placeEach(items, place54)
 										),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									}
@@ -8510,13 +8510,7 @@ function withUseWildcard(node: object, setter: string, args: readonly unknown[])
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'useWildcardGroup',
-							stored: '_use_wildcard_group',
-							make: buildUseWildcardGroup,
-							keys: [{ name: 'path', rest: false }]
-						},
-						'path',
+						{ slot: 'useWildcardGroup', key: 'path', field: 'path', make: buildUseWildcardGroup },
 						args,
 						(value?: Admit<T.UseWildcardGroup>) => _buildUseWildcard$patch(node, place26(value)),
 						() => readGroup_useWildcardGroup.call(node)
@@ -8580,7 +8574,7 @@ function withParameters(node: object, setter: string, args: readonly unknown[]):
 							make: (...items: never[]) =>
 								(buildParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place55)),
 							element: {
-								keys: ['attributeItem', 'content'],
+								keys: (key) => key === 'attributeItem' || key === 'content',
 								make: buildAttributedParameter,
 								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
 							},
@@ -9534,7 +9528,7 @@ function withGenericFunction(node: object, setter: string, args: readonly unknow
 									make: (...items: never[]) =>
 										(buildTypeArguments as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
 									},
@@ -9700,7 +9694,7 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 									make: (...items: never[]) =>
 										(buildTypeArguments as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
 									},
@@ -9882,7 +9876,7 @@ function withGenericTypeWithTurbofish(node: object, setter: string, args: readon
 									make: (...items: never[]) =>
 										(buildTypeArguments as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
 									},
@@ -10030,7 +10024,10 @@ function withBoundedType(node: object, setter: string, args: readonly unknown[])
 									optional: false,
 									make: (...items: never[]) =>
 										(buildBoundedTypeElements as unknown as (...items: never[]) => never)(...placeEach(items, place60)),
-									element: { keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait }
+									element: {
+										keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+										make: buildFunctionTypeTrait
+									}
 								},
 								(value: Admit<NonNullable<T.BoundedTypeElements>>) => _buildBoundedType$patch(node, value)
 							)
@@ -10282,7 +10279,7 @@ function withTypeArguments(node: object, setter: string, args: readonly unknown[
 											...placeEach(items, place56)
 										),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
 									}
@@ -10483,7 +10480,7 @@ function withTypeBinding(node: object, setter: string, args: readonly unknown[])
 									make: (...items: never[]) =>
 										(buildTypeArguments as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
 									},
@@ -10760,7 +10757,10 @@ function withAbstractType(node: object, setter: string, args: readonly unknown[]
 										(buildAbstractTypeElements as unknown as (...items: never[]) => never)(
 											...placeEach(items, place60)
 										),
-									element: { keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait }
+									element: {
+										keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+										make: buildFunctionTypeTrait
+									}
 								},
 								(value: Admit<NonNullable<T.AbstractTypeElements>>) => _buildAbstractType$patch(node, value)
 							)
@@ -10899,7 +10899,10 @@ function withDynamicType(node: object, setter: string, args: readonly unknown[])
 									optional: false,
 									make: (...items: never[]) =>
 										(buildDynamicTypeElements as unknown as (...items: never[]) => never)(...placeEach(items, place60)),
-									element: { keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait }
+									element: {
+										keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+										make: buildFunctionTypeTrait
+									}
 								},
 								(value: Admit<NonNullable<T.DynamicTypeElements>>) => _buildDynamicType$patch(node, value)
 							)
@@ -11849,7 +11852,7 @@ function withCallExpression(node: object, setter: string, args: readonly unknown
 									make: (...items: never[]) =>
 										(buildArguments as unknown as (...items: never[]) => never)(...placeEach(items, place57)),
 									element: {
-										keys: ['attributeItems', 'expression'],
+										keys: (key) => key === 'attributeItems' || key === 'expression',
 										make: buildArgument,
 										wrapper: { kind: TSKindId.Argument, content: 'expression' }
 									},
@@ -11984,7 +11987,7 @@ function withArguments(node: object, setter: string, args: readonly unknown[]): 
 									make: (...items: never[]) =>
 										(buildArgumentsElements as unknown as (...items: never[]) => never)(...placeEach(items, place57)),
 									element: {
-										keys: ['attributeItems', 'expression'],
+										keys: (key) => key === 'attributeItems' || key === 'expression',
 										make: buildArgument,
 										wrapper: { kind: TSKindId.Argument, content: 'expression' }
 									}
@@ -13658,16 +13661,7 @@ function withLastMatchArm(node: object, setter: string, args: readonly unknown[]
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'pattern',
+						{ slot: 'match', key: 'pattern', field: 'pattern', make: buildMatchPattern },
 						args,
 						(value: Admit<T.MatchPattern>) => buildLastMatchArm$set(node, 'match', { match: place45(value) }),
 						() => readGroup_match.call(node)
@@ -13678,16 +13672,7 @@ function withLastMatchArm(node: object, setter: string, args: readonly unknown[]
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'condition',
+						{ slot: 'match', key: 'condition', field: 'condition', missing: 'pattern', make: buildMatchPattern },
 						args,
 						(value: Admit<T.MatchPattern>) => buildLastMatchArm$set(node, 'match', { match: place45(value) }),
 						() => readGroup_match.call(node)
@@ -15394,7 +15379,7 @@ function withGenericPattern(node: object, setter: string, args: readonly unknown
 									make: (...items: never[]) =>
 										(buildTypeArguments as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
 									element: {
-										keys: ['content', 'traitBounds'],
+										keys: (key) => key === 'content' || key === 'traitBounds',
 										make: buildTypeArgument,
 										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
 									},
@@ -16702,13 +16687,7 @@ function withRawStringLiteral(node: object, setter: string, args: readonly unkno
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'rawStringLiteralStart',
-							stored: '_raw_string_literal_start',
-							make: buildRawStringLiteralStart,
-							keys: [{ name: 'prefix', rest: false, required: true }]
-						},
-						'prefix',
+						{ slot: 'rawStringLiteralStart', key: 'prefix', field: 'prefix', make: buildRawStringLiteralStart },
 						args,
 						(value: Admit<T.RawStringLiteralStart>) =>
 							buildRawStringLiteral$set(node, 'rawStringLiteralStart', { rawStringLiteralStart: value }),
@@ -17000,7 +16979,7 @@ export function buildMacroRules(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -17111,7 +17090,7 @@ function withMacroRules(node: object, setter: string, args: readonly unknown[]):
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildMacroRules$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -17149,7 +17128,7 @@ export function buildEnumVariantListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -17286,7 +17265,7 @@ function withEnumVariantListElements(node: object, setter: string, args: readonl
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItems', 'enumVariant'],
+							keys: (key) => key === 'attributeItems' || key === 'enumVariant',
 							make: buildAttributedEnumVariant,
 							wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: place66 }
 						},
@@ -17295,7 +17274,7 @@ function withEnumVariantListElements(node: object, setter: string, args: readonl
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildEnumVariantListElements$set(
 											node,
@@ -17340,7 +17319,7 @@ export function buildFieldDeclarationListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -17479,7 +17458,7 @@ function withFieldDeclarationListElements(node: object, setter: string, args: re
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItems', 'fieldDeclaration'],
+							keys: (key) => key === 'attributeItems' || key === 'fieldDeclaration',
 							make: buildAttributedFieldDeclaration,
 							wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 						},
@@ -17488,7 +17467,7 @@ function withFieldDeclarationListElements(node: object, setter: string, args: re
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildFieldDeclarationListElements$set(
 											node,
@@ -17533,7 +17512,7 @@ export function buildOrderedFieldDeclarationListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -17670,7 +17649,7 @@ function withOrderedFieldDeclarationListElements(node: object, setter: string, a
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItems', 'visibilityModifier', 'type'],
+							keys: (key) => key === 'attributeItems' || key === 'visibilityModifier' || key === 'type',
 							make: buildAttributedOrderedField,
 							wrapper: { kind: TSKindId.AttributedOrderedField, content: 'type', place: placeType }
 						},
@@ -17679,7 +17658,7 @@ function withOrderedFieldDeclarationListElements(node: object, setter: string, a
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildOrderedFieldDeclarationListElements$set(
 											node,
@@ -17720,7 +17699,7 @@ export function buildWherePredicates(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -17831,7 +17810,7 @@ function withWherePredicates(node: object, setter: string, args: readonly unknow
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildWherePredicates$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -17875,7 +17854,7 @@ export function buildTypeParametersElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18019,7 +17998,7 @@ function withTypeParametersElements(node: object, setter: string, args: readonly
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItems', 'content'],
+							keys: (key) => key === 'attributeItems' || key === 'content',
 							make: buildAttributedTypeParameter,
 							wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 						},
@@ -18032,7 +18011,7 @@ function withTypeParametersElements(node: object, setter: string, args: readonly
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildTypeParametersElements$set(
 											node,
@@ -18129,7 +18108,7 @@ export function buildUseClauses(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18323,7 +18302,7 @@ function withUseClauses(node: object, setter: string, args: readonly unknown[]):
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									_buildUseClauses$set(
 										node,
@@ -18375,7 +18354,7 @@ export function buildParametersElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18523,7 +18502,7 @@ function withParametersElements(node: object, setter: string, args: readonly unk
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItem', 'content'],
+							keys: (key) => key === 'attributeItem' || key === 'content',
 							make: buildAttributedParameter,
 							wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
 						},
@@ -18536,7 +18515,7 @@ function withParametersElements(node: object, setter: string, args: readonly unk
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildParametersElements$set(
 											node,
@@ -18577,7 +18556,7 @@ export function buildUseBoundsElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18692,7 +18671,7 @@ function withUseBoundsElements(node: object, setter: string, args: readonly unkn
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildUseBoundsElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -18732,7 +18711,7 @@ export function buildTypeArgumentsElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18873,7 +18852,7 @@ function withTypeArgumentsElements(node: object, setter: string, args: readonly 
 						args,
 						{
 							slot: 'items',
-							keys: ['content', 'traitBounds'],
+							keys: (key) => key === 'content' || key === 'traitBounds',
 							make: buildTypeArgument,
 							wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
 						},
@@ -18882,7 +18861,7 @@ function withTypeArgumentsElements(node: object, setter: string, args: readonly 
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildTypeArgumentsElements$set(
 											node,
@@ -18923,7 +18902,7 @@ export function buildArgumentsElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -19054,7 +19033,7 @@ function withArgumentsElements(node: object, setter: string, args: readonly unkn
 						args,
 						{
 							slot: 'items',
-							keys: ['attributeItems', 'expression'],
+							keys: (key) => key === 'attributeItems' || key === 'expression',
 							make: buildArgument,
 							wrapper: { kind: TSKindId.Argument, content: 'expression' }
 						},
@@ -19063,7 +19042,7 @@ function withArgumentsElements(node: object, setter: string, args: readonly unkn
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										_buildArgumentsElements$set(
 											node,
@@ -19108,7 +19087,7 @@ export function buildFieldInitializerListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -19241,7 +19220,7 @@ function withFieldInitializerListElements(node: object, setter: string, args: re
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									_buildFieldInitializerListElements$set(
 										node,
@@ -19281,7 +19260,7 @@ export function buildPatterns(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -19385,7 +19364,7 @@ function withPatterns(node: object, setter: string, args: readonly unknown[]): u
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildPatterns$set(
 									node,
@@ -19429,7 +19408,7 @@ export function buildStructPatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -19544,7 +19523,7 @@ function withStructPatternElements(node: object, setter: string, args: readonly 
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildStructPatternElements$set(
 									node,
@@ -19759,7 +19738,11 @@ function withDynamicTypeElements(node: object, setter: string, args: readonly un
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait },
+						{
+							slot: 'items',
+							keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+							make: buildFunctionTypeTrait
+						},
 						(
 							...vs: NonEmptyArgs<
 								Admit<
@@ -19878,7 +19861,11 @@ function withAbstractTypeElements(node: object, setter: string, args: readonly u
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait },
+						{
+							slot: 'items',
+							keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+							make: buildFunctionTypeTrait
+						},
 						(
 							...vs: NonEmptyArgs<
 								Admit<
@@ -19997,7 +19984,11 @@ function withBoundedTypeElements(node: object, setter: string, args: readonly un
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait },
+						{
+							slot: 'items',
+							keys: (key) => key === 'trait' || key === 'parameters' || key === 'returnType',
+							make: buildFunctionTypeTrait
+						},
 						(
 							...vs: NonEmptyArgs<
 								Admit<
@@ -20081,7 +20072,7 @@ export function buildTupleTypeElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -20145,7 +20136,7 @@ function withTupleTypeElements(node: object, setter: string, args: readonly unkn
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildTupleTypeElements$patch(
 									node,
@@ -20381,7 +20372,7 @@ export function buildArrayExpressionListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -20500,7 +20491,7 @@ function withArrayExpressionListElements(node: object, setter: string, args: rea
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildArrayExpressionListElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -20540,7 +20531,7 @@ export function buildTupleExpressionElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -20606,7 +20597,7 @@ function withTupleExpressionElements(node: object, setter: string, args: readonl
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildTupleExpressionElements$patch(
 									node,
@@ -23372,7 +23363,7 @@ function withFunctionTypeTrait(node: object, setter: string, args: readonly unkn
 					make: (...items: never[]) =>
 						(buildParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place55)),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
 					},
@@ -23651,7 +23642,7 @@ function withFunctionTypePointer(node: object, setter: string, args: readonly un
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -23702,7 +23693,7 @@ function withFunctionTypePointer(node: object, setter: string, args: readonly un
 					make: (...items: never[]) =>
 						(buildParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place55)),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
 					},
@@ -24081,7 +24072,7 @@ function withWherePredicateTypeBound(node: object, setter: string, args: readonl
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -24991,16 +24982,7 @@ function withMatchArmExpression(node: object, setter: string, args: readonly unk
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'pattern',
+						{ slot: 'match', key: 'pattern', field: 'pattern', make: buildMatchPattern },
 						args,
 						(value: Admit<T.MatchPattern>) => buildMatchArmExpression$set(node, 'match', { match: place45(value) }),
 						() => readGroup_match.call(node)
@@ -25011,16 +24993,7 @@ function withMatchArmExpression(node: object, setter: string, args: readonly unk
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'condition',
+						{ slot: 'match', key: 'condition', field: 'condition', missing: 'pattern', make: buildMatchPattern },
 						args,
 						(value: Admit<T.MatchPattern>) => buildMatchArmExpression$set(node, 'match', { match: place45(value) }),
 						() => readGroup_match.call(node)
@@ -25167,16 +25140,7 @@ function withMatchArmBlock(node: object, setter: string, args: readonly unknown[
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'pattern',
+						{ slot: 'match', key: 'pattern', field: 'pattern', make: buildMatchPattern },
 						args,
 						(value: Admit<T.MatchPattern>) => buildMatchArmBlock$set(node, 'match', { match: place45(value) }),
 						() => readGroup_match.call(node)
@@ -25187,16 +25151,7 @@ function withMatchArmBlock(node: object, setter: string, args: readonly unknown[
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'match',
-							stored: '_match',
-							make: buildMatchPattern,
-							keys: [
-								{ name: 'pattern', rest: false, required: true },
-								{ name: 'condition', rest: false }
-							]
-						},
-						'condition',
+						{ slot: 'match', key: 'condition', field: 'condition', missing: 'pattern', make: buildMatchPattern },
 						args,
 						(value: Admit<T.MatchPattern>) => buildMatchArmBlock$set(node, 'match', { match: place45(value) }),
 						() => readGroup_match.call(node)
@@ -26991,7 +26946,7 @@ function withStructItemNamed(node: object, setter: string, args: readonly unknow
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -27065,7 +27020,7 @@ function withStructItemNamed(node: object, setter: string, args: readonly unknow
 											...placeEach(items, place52)
 										),
 									element: {
-										keys: ['attributeItems', 'fieldDeclaration'],
+										keys: (key) => key === 'attributeItems' || key === 'fieldDeclaration',
 										make: buildAttributedFieldDeclaration,
 										wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 									},
@@ -27418,7 +27373,7 @@ function withStructItemTuple(node: object, setter: string, args: readonly unknow
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -27472,7 +27427,7 @@ function withStructItemTuple(node: object, setter: string, args: readonly unknow
 											...placeEach(items, place53)
 										),
 									element: {
-										keys: ['attributeItems', 'visibilityModifier', 'type'],
+										keys: (key) => key === 'attributeItems' || key === 'visibilityModifier' || key === 'type',
 										make: buildAttributedOrderedField,
 										wrapper: { kind: TSKindId.AttributedOrderedField, content: 'type', place: placeType }
 									},
@@ -27737,7 +27692,7 @@ function withStructItemUnit(node: object, setter: string, args: readonly unknown
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -29035,7 +28990,7 @@ export function buildTuplePatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -29099,7 +29054,7 @@ function withTuplePatternElements(node: object, setter: string, args: readonly u
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildTuplePatternElements$patch(
 									node,
@@ -30457,7 +30412,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 									...placeEach(items, place55)
 								),
 							element: {
-								keys: ['attributeItem', 'content'],
+								keys: (key) => key === 'attributeItem' || key === 'content',
 								make: buildAttributedParameter,
 								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
 							},
@@ -30477,14 +30432,11 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 					seatWith(
 						{
 							slot: 'receiver',
-							stored: '_receiver',
-							make: buildAttributedParameterReceiver,
-							keys: [
-								{ name: 'attributeItem', rest: false },
-								{ name: 'content', rest: false, required: true }
-							]
+							key: 'attributeItem',
+							field: 'attributeItem',
+							missing: 'content',
+							make: buildAttributedParameterReceiver
 						},
-						'attributeItem',
 						args,
 						(value: Admit<T.AttributedParameterReceiver>) =>
 							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place74(value) }),
@@ -30496,16 +30448,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'receiver',
-							stored: '_receiver',
-							make: buildAttributedParameterReceiver,
-							keys: [
-								{ name: 'attributeItem', rest: false },
-								{ name: 'content', rest: false, required: true }
-							]
-						},
-						'content',
+						{ slot: 'receiver', key: 'content', field: 'content', make: buildAttributedParameterReceiver },
 						args,
 						(value: Admit<T.AttributedParameterReceiver>) =>
 							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place74(value) }),
@@ -30643,7 +30586,7 @@ function withParametersElementsReceiverGroup(node: object, setter: string, args:
 									make: (...items: never[]) =>
 										(buildParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place55)),
 									element: {
-										keys: ['attributeItem', 'content'],
+										keys: (key) => key === 'attributeItem' || key === 'content',
 										make: buildAttributedParameter,
 										wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
 									}
@@ -31946,7 +31889,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -31989,7 +31932,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 					make: (...items: never[]) =>
 						(buildParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place55)),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
 					},
@@ -32498,7 +32441,7 @@ function withSignatureMethodDeclaration(node: object, setter: string, args: read
 									make: (...items: never[]) =>
 										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place54)),
 									element: {
-										keys: ['attributeItems', 'content'],
+										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
 									},
@@ -32541,7 +32484,7 @@ function withSignatureMethodDeclaration(node: object, setter: string, args: read
 					make: (...items: never[]) =>
 						(buildParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place55)),
 					element: {
-						keys: ['attributeItem', 'content'],
+						keys: (key) => key === 'attributeItem' || key === 'content',
 						make: buildAttributedParameter,
 						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
 					},

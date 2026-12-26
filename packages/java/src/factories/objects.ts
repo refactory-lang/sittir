@@ -195,8 +195,7 @@ export const _delimited_buildBlockComment: DelimitedSpec = {
 	excluded: /[\u{a}\u{d}\u{2f}]/u,
 	open: '/*',
 	close: '/',
-	host: '$r',
-	nodeKinds: []
+	host: '$r'
 };
 export const _delimited_buildStringLiteralTextBlock: DelimitedSpec = {
 	kind: 'string_literal_text_block',
@@ -205,7 +204,7 @@ export const _delimited_buildStringLiteralTextBlock: DelimitedSpec = {
 	open: '"""',
 	close: '"""',
 	host: 'class _H { Object _r = $r; }',
-	nodeKinds: [TSKindId.EscapeSequence as const, TSKindId.StringInterpolation as const]
+	nodeKinds: (kind) => kind === (TSKindId.EscapeSequence as const) || kind === (TSKindId.StringInterpolation as const)
 };
 
 export function placeEach<A extends readonly unknown[]>(items: A, place: (item: unknown) => unknown): A {
@@ -15815,7 +15814,7 @@ export function buildResources(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -15914,7 +15913,7 @@ function buildResources$with(node: Held, setter: string, args: readonly unknown[
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										buildResources(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -15979,7 +15978,7 @@ export function buildElementValues(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -16083,7 +16082,7 @@ function buildElementValues$with(node: Held, setter: string, args: readonly unkn
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									buildElementValues(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place27)),
 									vs[0] as object
@@ -16137,7 +16136,7 @@ export function buildEnumConstants(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -16241,7 +16240,7 @@ function buildEnumConstants$with(node: Held, setter: string, args: readonly unkn
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										buildEnumConstants(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place50)),
 										vs[0] as object
@@ -16498,7 +16497,7 @@ export function buildVariableInitializers(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -16590,7 +16589,7 @@ function buildVariableInitializers$with(node: Held, setter: string, args: readon
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								buildVariableInitializers(
 									options,

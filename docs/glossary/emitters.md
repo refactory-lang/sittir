@@ -7714,6 +7714,14 @@ package itself. Consumes the NodeMap directly.
  */
 ```
 
+### `packages/codegen/src/emitters/shared.ts::isOneOf`
+
+The source of a comparison of `name` with each of the given expressions, `false` for none. Generated code states such a test in place of a list it would search.
+
+### `packages/codegen/src/emitters/shared.ts::keyTest`
+
+The source of a function that tells whether a property name is one of a config's keys (`oneOfTest`), as the shared helpers take it in `keys`.
+
 ### `packages/codegen/src/emitters/shared.ts::oneOfTest`
 
 An arrow function that says whether its argument is one of `texts`, as comparisons. It stands wherever a generated call used to pass a list to search.
@@ -11269,7 +11277,7 @@ The facts each flattened group of a node needs for its node surface, one per sea
 
 ### `packages/codegen/src/emitters/factories.ts::groupSeatRuntimeSpecs`
 
-The object literal a node's builder and wrap pass to `seatWith`, one per seat: the seat's accessor (`slot`) and storage property (`stored`), the group's kind id (`kind`), the group's raw factory (`make`) and its keys (`keys`), each with its rest mark and, for a prefixed key, the group field it names. It shares `groupSeatHints` with the type-level `$flat` stamp, so the flattened members exist at runtime exactly when the interface declares them.
+The object literals a node's builder and wrap pass to `seatWith`, one per key of each seat: the seat's accessor (`slot`), the name of the key (`key`), the group field it names (`field`), its rest mark, the other keys the group requires (`missing`) and the group's raw factory (`make`). Each setter states its own key, so nothing is searched when it runs. It shares `groupSeatHints` with the type-level `$flat` stamp, so the flattened members exist at runtime exactly when the interface declares them.
 
 ### `packages/codegen/src/emitters/factories.ts::elementConfigsOf`
 

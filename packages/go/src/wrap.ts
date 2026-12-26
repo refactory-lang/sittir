@@ -155,12 +155,20 @@ function wrapSourceFile$with(node: Held, setter: string, args: readonly unknown[
 					elementsWith(
 						node,
 						args,
-						{ slot: 'elements', keys: ['statement', 'terminator'], make: RAW.buildSourceFileArm1 },
+						{
+							slot: 'elements',
+							keys: (key) => key === 'statement' || key === 'terminator',
+							make: RAW.buildSourceFileArm1
+						},
 						(...args: never[]) =>
 							elementsWith(
 								node,
 								args,
-								{ slot: 'elements', keys: ['topLevelDeclaration', 'terminator'], make: RAW.buildSourceFileArm2 },
+								{
+									slot: 'elements',
+									keys: (key) => key === 'topLevelDeclaration' || key === 'terminator',
+									make: RAW.buildSourceFileArm2
+								},
 								(...v: NonNullable<T.SourceFile['_elements']>[number][]) =>
 									wrapSourceFile(
 										{ ...$edited(data), _elements: admitSlot(handle, TSKindId.SourceFile, 'elements', restItems(v)) },
@@ -389,14 +397,10 @@ function wrapImportSpecList$with(node: Held, setter: string, args: readonly unkn
 					seatWith(
 						{
 							slot: 'importSpecListGroup',
-							stored: '_import_spec_list_group',
-							make: RAW.buildImportSpecListGroup,
-							keys: [
-								{ name: 'importSpecs', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'importSpecs',
+							field: 'importSpecs',
+							make: RAW.buildImportSpecListGroup
 						},
-						'importSpecs',
 						args,
 						(v: NonNullable<T.ImportSpecList['_import_spec_list_group']>) =>
 							wrapImportSpecList(
@@ -466,14 +470,11 @@ function wrapImportSpecList$with(node: Held, setter: string, args: readonly unkn
 					seatWith(
 						{
 							slot: 'importSpecListGroup',
-							stored: '_import_spec_list_group',
-							make: RAW.buildImportSpecListGroup,
-							keys: [
-								{ name: 'importSpecs', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'importSpecListArm',
+							field: 'importSpecListArm',
+							missing: 'importSpecs',
+							make: RAW.buildImportSpecListGroup
 						},
-						'importSpecListArm',
 						args,
 						(v: NonNullable<T.ImportSpecList['_import_spec_list_group']>) =>
 							wrapImportSpecList(
@@ -617,16 +618,7 @@ function wrapConstSpec$with(node: Held, setter: string, args: readonly unknown[]
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'constSpecGroup',
-							stored: '_const_spec_group',
-							make: RAW.buildConstSpecGroup,
-							keys: [
-								{ name: 'type', rest: false },
-								{ name: 'value', rest: false, required: true }
-							]
-						},
-						'type',
+						{ slot: 'constSpecGroup', key: 'type', field: 'type', missing: 'value', make: RAW.buildConstSpecGroup },
 						args,
 						(v: NonNullable<T.ConstSpec['_const_spec_group']>) =>
 							wrapConstSpec(
@@ -641,16 +633,7 @@ function wrapConstSpec$with(node: Held, setter: string, args: readonly unknown[]
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'constSpecGroup',
-							stored: '_const_spec_group',
-							make: RAW.buildConstSpecGroup,
-							keys: [
-								{ name: 'type', rest: false },
-								{ name: 'value', rest: false, required: true }
-							]
-						},
-						'value',
+						{ slot: 'constSpecGroup', key: 'value', field: 'value', make: RAW.buildConstSpecGroup },
 						args,
 						(v: NonNullable<T.ConstSpec['_const_spec_group']>) =>
 							wrapConstSpec(
@@ -897,7 +880,7 @@ function wrapVarSpecList$with(node: Held, setter: string, args: readonly unknown
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'separator')
+					Object.keys(v[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								wrapVarSpecList(
 									{
@@ -2789,14 +2772,10 @@ function wrapFieldDeclarationList$with(node: Held, setter: string, args: readonl
 					seatWith(
 						{
 							slot: 'fieldDeclarationListGroup',
-							stored: '_field_declaration_list_group',
-							make: RAW.buildFieldDeclarationListGroup,
-							keys: [
-								{ name: 'fieldDeclarations', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'fieldDeclarations',
+							field: 'fieldDeclarations',
+							make: RAW.buildFieldDeclarationListGroup
 						},
-						'fieldDeclarations',
 						args,
 						(v: NonNullable<T.FieldDeclarationList['_field_declaration_list_group']>) =>
 							wrapFieldDeclarationList(
@@ -2857,14 +2836,11 @@ function wrapFieldDeclarationList$with(node: Held, setter: string, args: readonl
 					seatWith(
 						{
 							slot: 'fieldDeclarationListGroup',
-							stored: '_field_declaration_list_group',
-							make: RAW.buildFieldDeclarationListGroup,
-							keys: [
-								{ name: 'fieldDeclarations', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'importSpecListArm',
+							field: 'importSpecListArm',
+							missing: 'fieldDeclarations',
+							make: RAW.buildFieldDeclarationListGroup
 						},
-						'importSpecListArm',
 						args,
 						(v: NonNullable<T.FieldDeclarationList['_field_declaration_list_group']>) =>
 							wrapFieldDeclarationList(
@@ -3085,14 +3061,10 @@ function wrapInterfaceType$with(node: Held, setter: string, args: readonly unkno
 					seatWith(
 						{
 							slot: 'interfaceTypeGroup',
-							stored: '_interface_type_group',
-							make: RAW.buildInterfaceTypeGroup,
-							keys: [
-								{ name: 'interfaceElems', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'interfaceElems',
+							field: 'interfaceElems',
+							make: RAW.buildInterfaceTypeGroup
 						},
-						'interfaceElems',
 						args,
 						(v: NonNullable<T.InterfaceType['_interface_type_group']>) =>
 							wrapInterfaceType(
@@ -3148,14 +3120,11 @@ function wrapInterfaceType$with(node: Held, setter: string, args: readonly unkno
 					seatWith(
 						{
 							slot: 'interfaceTypeGroup',
-							stored: '_interface_type_group',
-							make: RAW.buildInterfaceTypeGroup,
-							keys: [
-								{ name: 'interfaceElems', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'importSpecListArm',
+							field: 'importSpecListArm',
+							missing: 'interfaceElems',
+							make: RAW.buildInterfaceTypeGroup
 						},
-						'importSpecListArm',
 						args,
 						(v: NonNullable<T.InterfaceType['_interface_type_group']>) =>
 							wrapInterfaceType(
@@ -5805,17 +5774,7 @@ function wrapSpecialArgumentList$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'specialArgumentListGroup',
-							stored: '_special_argument_list_group',
-							make: RAW.buildSpecialArgumentListGroup,
-							keys: [
-								{ name: 'type', rest: false, required: true },
-								{ name: 'expressions', rest: true },
-								{ name: 'trailingComma', rest: false }
-							]
-						},
-						'type',
+						{ slot: 'specialArgumentListGroup', key: 'type', field: 'type', make: RAW.buildSpecialArgumentListGroup },
 						args,
 						(v: NonNullable<T.SpecialArgumentList['_special_argument_list_group']>) =>
 							wrapSpecialArgumentList(
@@ -5840,15 +5799,12 @@ function wrapSpecialArgumentList$with(node: Held, setter: string, args: readonly
 					seatWith(
 						{
 							slot: 'specialArgumentListGroup',
-							stored: '_special_argument_list_group',
-							make: RAW.buildSpecialArgumentListGroup,
-							keys: [
-								{ name: 'type', rest: false, required: true },
-								{ name: 'expressions', rest: true },
-								{ name: 'trailingComma', rest: false }
-							]
+							key: 'expressions',
+							field: 'expressions',
+							rest: true,
+							missing: 'type',
+							make: RAW.buildSpecialArgumentListGroup
 						},
-						'expressions',
 						args,
 						(v: NonNullable<T.SpecialArgumentList['_special_argument_list_group']>) =>
 							wrapSpecialArgumentList(
@@ -5876,15 +5832,11 @@ function wrapSpecialArgumentList$with(node: Held, setter: string, args: readonly
 					seatWith(
 						{
 							slot: 'specialArgumentListGroup',
-							stored: '_special_argument_list_group',
-							make: RAW.buildSpecialArgumentListGroup,
-							keys: [
-								{ name: 'type', rest: false, required: true },
-								{ name: 'expressions', rest: true },
-								{ name: 'trailingComma', rest: false }
-							]
+							key: 'trailingComma',
+							field: 'trailingComma',
+							missing: 'type',
+							make: RAW.buildSpecialArgumentListGroup
 						},
-						'trailingComma',
 						args,
 						(v: NonNullable<T.SpecialArgumentList['_special_argument_list_group']>) =>
 							wrapSpecialArgumentList(
@@ -8839,7 +8791,7 @@ function wrapImportSpecs$with(node: Held, setter: string, args: readonly unknown
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'separator')
+							Object.keys(v[0] as object).every((key) => key === 'separator')
 								? withOptions(
 										wrapImportSpecs(
 											{
@@ -8958,7 +8910,7 @@ function wrapTypeParameterDeclarations$with(node: Held, setter: string, args: re
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapTypeParameterDeclarations(
 									{
@@ -9077,7 +9029,7 @@ function wrapParameterListElements$with(node: Held, setter: string, args: readon
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapParameterListElements(
 									{
@@ -9201,7 +9153,7 @@ function wrapTypeDeclarationElements$with(node: Held, setter: string, args: read
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'separator')
+					Object.keys(v[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								wrapTypeDeclarationElements(
 									{
@@ -9309,7 +9261,7 @@ function wrapTypeElems$with(node: Held, setter: string, args: readonly unknown[]
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapTypeElems(
 									{
@@ -9425,7 +9377,7 @@ function wrapFieldDeclarations$with(node: Held, setter: string, args: readonly u
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'separator')
+					Object.keys(v[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								wrapFieldDeclarations(
 									{
@@ -9537,7 +9489,7 @@ function wrapInterfaceElems$with(node: Held, setter: string, args: readonly unkn
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'separator')
+					Object.keys(v[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								wrapInterfaceElems(
 									{
@@ -9645,7 +9597,7 @@ function wrapStatements$with(node: Held, setter: string, args: readonly unknown[
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'separator')
+					Object.keys(v[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								wrapStatements(
 									{
@@ -10022,7 +9974,7 @@ function wrapArgumentListElements$with(node: Held, setter: string, args: readonl
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapArgumentListElements(
 									{
@@ -10139,7 +10091,7 @@ function wrapTypes$with(node: Held, setter: string, args: readonly unknown[]): u
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapTypes(
 									{
@@ -10247,7 +10199,7 @@ function wrapLiteralValueElements$with(node: Held, setter: string, args: readonl
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapLiteralValueElements(
 									{
@@ -10478,7 +10430,7 @@ function wrapConstDeclarationArm$with(node: Held, setter: string, args: readonly
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'separator')
+					Object.keys(v[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								wrapConstDeclarationArm(
 									{
@@ -10863,16 +10815,7 @@ function wrapTypeDeclarationArm$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'typeDeclarationGroup',
-							stored: '_type_declaration_group',
-							make: RAW.buildTypeDeclarationGroup,
-							keys: [
-								{ name: 'elements', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
-						},
-						'elements',
+						{ slot: 'typeDeclarationGroup', key: 'elements', field: 'elements', make: RAW.buildTypeDeclarationGroup },
 						args,
 						(v: NonNullable<T.TypeDeclarationArm['_type_declaration_group']>) =>
 							wrapTypeDeclarationArm(
@@ -10935,14 +10878,11 @@ function wrapTypeDeclarationArm$with(node: Held, setter: string, args: readonly 
 					seatWith(
 						{
 							slot: 'typeDeclarationGroup',
-							stored: '_type_declaration_group',
-							make: RAW.buildTypeDeclarationGroup,
-							keys: [
-								{ name: 'elements', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'importSpecListArm',
+							field: 'importSpecListArm',
+							missing: 'elements',
+							make: RAW.buildTypeDeclarationGroup
 						},
-						'importSpecListArm',
 						args,
 						(v: NonNullable<T.TypeDeclarationArm['_type_declaration_group']>) =>
 							wrapTypeDeclarationArm(

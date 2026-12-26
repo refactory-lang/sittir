@@ -686,7 +686,7 @@ function wrapImportList$with(node: Held, setter: string, args: readonly unknown[
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapImportList(
 									{
@@ -4120,7 +4120,7 @@ function wrapExpressionList$with(node: Held, setter: string, args: readonly unkn
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapExpressionList(
 									{
@@ -5029,7 +5029,7 @@ function wrapParametersElements$with(node: Held, setter: string, args: readonly 
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapParametersElements(
 									{
@@ -5146,7 +5146,7 @@ function wrapPatterns$with(node: Held, setter: string, args: readonly unknown[])
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapPatterns(
 									{
@@ -5930,7 +5930,7 @@ function wrapComparisonOperator$with(node: Held, setter: string, args: readonly 
 						args,
 						{
 							slot: 'comparators',
-							keys: ['operators', 'primaryExpression'],
+							keys: (key) => key === 'operators' || key === 'primaryExpression',
 							make: RAW.buildComparisonOperatorComparator
 						},
 						(...v: NonEmptyArray<NonNullable<T.ComparisonOperator['_comparators']>[number]>) =>
@@ -6259,8 +6259,7 @@ function wrapSlice$with(node: Held, setter: string, args: readonly unknown[]): u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{ slot: 'step', stored: '_step', make: RAW.buildSliceGroup, keys: [{ name: 'expression', rest: false }] },
-						'expression',
+						{ slot: 'step', key: 'expression', field: 'expression', make: RAW.buildSliceGroup },
 						args,
 						(v: NonNullable<T.Slice['_step']>) =>
 							wrapSlice({ ...$edited(data), _step: admitSlot(handle, TSKindId.Slice, 'step', RAW.place37(v)) }, tree),
@@ -7927,7 +7926,7 @@ function wrapCollectionElements$with(node: Held, setter: string, args: readonly 
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapCollectionElements(
 									{
@@ -8263,13 +8262,7 @@ function wrapString$with(node: Held, setter: string, args: readonly unknown[]): 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'stringStart',
-							stored: '_string_start',
-							make: RAW.buildStringStart,
-							keys: [{ name: 'prefix', rest: false }]
-						},
-						'prefix',
+						{ slot: 'stringStart', key: 'prefix', field: 'prefix', make: RAW.buildStringStart },
 						args,
 						(v: NonNullable<T.String['_string_start']>) =>
 							wrapString(
@@ -8633,7 +8626,7 @@ function wrapSimpleStatementsElements$with(node: Held, setter: string, args: rea
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapSimpleStatementsElements(
 									{
@@ -8765,7 +8758,7 @@ function wrapWithClauseWithItems$with(node: Held, setter: string, args: readonly
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapWithClauseWithItems(
 											{
@@ -8895,7 +8888,7 @@ function wrapTypes$with(node: Held, setter: string, args: readonly unknown[]): u
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapTypes(
 											{
@@ -9012,7 +9005,7 @@ function wrapArgumentListElements$with(node: Held, setter: string, args: readonl
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapArgumentListElements(
 									{
@@ -9128,7 +9121,7 @@ function wrapListPatternCasePatterns$with(node: Held, setter: string, args: read
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapListPatternCasePatterns(
 									{
@@ -9249,7 +9242,7 @@ function wrapDictPatternElements$with(node: Held, setter: string, args: readonly
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapDictPatternElements(
 									{
@@ -9370,7 +9363,7 @@ function wrapSubscripts$with(node: Held, setter: string, args: readonly unknown[
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapSubscripts(
 									{
@@ -9483,7 +9476,7 @@ function wrapDictionaryElements$with(node: Held, setter: string, args: readonly 
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapDictionaryElements(
 									{
@@ -9774,7 +9767,7 @@ function wrapTypeParamsItems$with(node: Held, setter: string, args: readonly unk
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapTypeParamsItems(
 									{
@@ -9898,7 +9891,7 @@ function wrapTuplePatternElements$with(node: Held, setter: string, args: readonl
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapTuplePatternElements(
 									{
@@ -10032,7 +10025,7 @@ function wrapTupleElements$with(node: Held, setter: string, args: readonly unkno
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapTupleElements(
 									{
@@ -10169,7 +10162,7 @@ function wrapCaseTuplePatternElements$with(node: Held, setter: string, args: rea
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapCaseTuplePatternElements(
 									{
@@ -10308,7 +10301,7 @@ function wrapPrintArguments$with(node: Held, setter: string, args: readonly unkn
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapPrintArguments(
 									{
@@ -10424,7 +10417,7 @@ function wrapPrintChevronArguments$with(node: Held, setter: string, args: readon
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapPrintChevronArguments(
 									{
@@ -10795,7 +10788,7 @@ function wrapClassPatternArguments$with(node: Held, setter: string, args: readon
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapClassPatternArguments(
 											{
@@ -12805,7 +12798,7 @@ function wrapExpressionStatementTuple$with(node: Held, setter: string, args: rea
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapExpressionStatementTuple(
 									{
@@ -12932,7 +12925,7 @@ function wrapWithClauseBare$with(node: Held, setter: string, args: readonly unkn
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapWithClauseBare(
 											{
@@ -14181,7 +14174,7 @@ function wrapNames$with(node: Held, setter: string, args: readonly unknown[]): u
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapNames(
 									{
@@ -14887,7 +14880,7 @@ function wrapBareTuplePattern$with(node: Held, setter: string, args: readonly un
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapBareTuplePattern(
 									{

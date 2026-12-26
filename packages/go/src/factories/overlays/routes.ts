@@ -758,7 +758,7 @@ export const sourceFile$elements$SourceFileArm1 = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['statement', 'terminator']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'statement' || key === 'terminator');
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['elements'];
@@ -778,7 +778,8 @@ export const sourceFile$elements$SourceFileArm2 = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['topLevelDeclaration', 'terminator']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'topLevelDeclaration' || key === 'terminator');
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['elements'];

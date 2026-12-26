@@ -412,7 +412,7 @@ function buildTerm$with(node: Held, setter: string, args: readonly unknown[]): u
 					elementsWith(
 						node,
 						args,
-						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: buildTermGroup },
+						{ slot: 'termGroups', keys: (key) => key === 'content' || key === 'quantifier', make: buildTermGroup },
 						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm(...placeEach(restItems(vs), place1))
 					)
 				)

@@ -9920,7 +9920,7 @@ function wrapQueryExpression$with(node: Held, setter: string, args: readonly unk
 						args,
 						{
 							slot: 'queryBodyGroups',
-							keys: ['identifier', 'queryClauses', 'selectOrGroupClause'],
+							keys: (key) => key === 'identifier' || key === 'queryClauses' || key === 'selectOrGroupClause',
 							make: RAW.buildQueryBodyGroup
 						},
 						(...v: NonNullable<T.QueryExpression['_query_body_group']>[number][]) =>
@@ -12693,7 +12693,10 @@ function wrapAnonymousObjectCreationExpression$with(node: Held, setter: string, 
 									items: 'items',
 									optional: true,
 									make: RAW.buildAnonymousObjectMemberDeclarators,
-									element: { keys: ['name', 'value'], make: RAW.buildAnonymousObjectMemberDeclaratorArm }
+									element: {
+										keys: (key) => key === 'name' || key === 'value',
+										make: RAW.buildAnonymousObjectMemberDeclaratorArm
+									}
 								},
 								(v: NonNullable<T.AnonymousObjectCreationExpression['_anonymous_object_member_declarators']>) =>
 									wrapAnonymousObjectCreationExpression(
@@ -16966,7 +16969,7 @@ function wrapAttributes$with(node: Held, setter: string, args: readonly unknown[
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapAttributes(
 											{
@@ -17088,7 +17091,7 @@ function wrapEnumMemberDeclarationListElements$with(node: Held, setter: string, 
 						v[0] !== null &&
 						!Array.isArray(v[0]) &&
 						!('$type' in (v[0] as object)) &&
-						Object.keys(v[0] as object).every((k) => k === 'delimiter')
+						Object.keys(v[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									wrapEnumMemberDeclarationListElements(
 										{
@@ -17219,7 +17222,7 @@ function wrapArguments$with(node: Held, setter: string, args: readonly unknown[]
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapArguments(
 											{
@@ -17389,7 +17392,7 @@ function wrapListPatternElements$with(node: Held, setter: string, args: readonly
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapListPatternElements(
 									{
@@ -17524,7 +17527,7 @@ function wrapSubpatterns$with(node: Held, setter: string, args: readonly unknown
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapSubpatterns(
 											{
@@ -17644,7 +17647,7 @@ function wrapSwitchExpressionArms$with(node: Held, setter: string, args: readonl
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapSwitchExpressionArms(
 									{
@@ -17759,13 +17762,17 @@ function wrapAnonymousObjectMemberDeclarators$with(node: Held, setter: string, a
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', keys: ['name', 'value'], make: RAW.buildAnonymousObjectMemberDeclaratorArm },
+						{
+							slot: 'items',
+							keys: (key) => key === 'name' || key === 'value',
+							make: RAW.buildAnonymousObjectMemberDeclaratorArm
+						},
 						(...v: NonEmptyArray<NonNullable<T.AnonymousObjectMemberDeclarators['_item']>[number]>) =>
 							typeof v[0] === 'object' &&
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapAnonymousObjectMemberDeclarators(
 											{
@@ -17894,7 +17901,7 @@ function wrapCollectionElements$with(node: Held, setter: string, args: readonly 
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapCollectionElements(
 											{
@@ -18019,7 +18026,7 @@ function wrapExpressions$with(node: Held, setter: string, args: readonly unknown
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapExpressions(
 									{
@@ -18132,7 +18139,7 @@ function wrapWithInitializers$with(node: Held, setter: string, args: readonly un
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapWithInitializers(
 									{

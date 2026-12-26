@@ -255,12 +255,16 @@ function withSourceFile(node: object, setter: string, args: readonly unknown[]):
 					elementsWith(
 						node,
 						args,
-						{ slot: 'elements', keys: ['statement', 'terminator'], make: buildSourceFileArm1 },
+						{ slot: 'elements', keys: (key) => key === 'statement' || key === 'terminator', make: buildSourceFileArm1 },
 						(...args: never[]) =>
 							elementsWith(
 								node,
 								args,
-								{ slot: 'elements', keys: ['topLevelDeclaration', 'terminator'], make: buildSourceFileArm2 },
+								{
+									slot: 'elements',
+									keys: (key) => key === 'topLevelDeclaration' || key === 'terminator',
+									make: buildSourceFileArm2
+								},
 								(...values: Admit<(T.SourceFileArm1 | T.SourceFileArm2)[]>) =>
 									buildSourceFile$set(node, 'elements', { elements: restItems(values) })
 							)
@@ -542,16 +546,7 @@ function withImportSpecList(node: object, setter: string, args: readonly unknown
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'importSpecListGroup',
-							stored: '_import_spec_list_group',
-							make: buildImportSpecListGroup,
-							keys: [
-								{ name: 'importSpecs', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
-						},
-						'importSpecs',
+						{ slot: 'importSpecListGroup', key: 'importSpecs', field: 'importSpecs', make: buildImportSpecListGroup },
 						args,
 						(value?: Admit<T.ImportSpecListGroup>) => buildImportSpecList$patch(node, place3(value)),
 						() => readGroup_importSpecListGroup.call(node),
@@ -607,14 +602,11 @@ function withImportSpecList(node: object, setter: string, args: readonly unknown
 					seatWith(
 						{
 							slot: 'importSpecListGroup',
-							stored: '_import_spec_list_group',
-							make: buildImportSpecListGroup,
-							keys: [
-								{ name: 'importSpecs', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'importSpecListArm',
+							field: 'importSpecListArm',
+							missing: 'importSpecs',
+							make: buildImportSpecListGroup
 						},
-						'importSpecListArm',
 						args,
 						(value?: Admit<T.ImportSpecListGroup>) => buildImportSpecList$patch(node, place3(value)),
 						() => readGroup_importSpecListGroup.call(node)
@@ -778,16 +770,7 @@ function withConstSpec(node: object, setter: string, args: readonly unknown[]): 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'constSpecGroup',
-							stored: '_const_spec_group',
-							make: buildConstSpecGroup,
-							keys: [
-								{ name: 'type', rest: false },
-								{ name: 'value', rest: false, required: true }
-							]
-						},
-						'type',
+						{ slot: 'constSpecGroup', key: 'type', field: 'type', missing: 'value', make: buildConstSpecGroup },
 						args,
 						(value?: Admit<T.ConstSpecGroup>) => buildConstSpec$set(node, 'constSpecGroup', { constSpecGroup: value }),
 						() => readGroup_constSpecGroup.call(node)
@@ -798,16 +781,7 @@ function withConstSpec(node: object, setter: string, args: readonly unknown[]): 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'constSpecGroup',
-							stored: '_const_spec_group',
-							make: buildConstSpecGroup,
-							keys: [
-								{ name: 'type', rest: false },
-								{ name: 'value', rest: false, required: true }
-							]
-						},
-						'value',
+						{ slot: 'constSpecGroup', key: 'value', field: 'value', make: buildConstSpecGroup },
 						args,
 						(value?: Admit<T.ConstSpecGroup>) => buildConstSpec$set(node, 'constSpecGroup', { constSpecGroup: value }),
 						() => readGroup_constSpecGroup.call(node),
@@ -1019,7 +993,7 @@ export function buildVarSpecList(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'separator');
+		Object.keys(args[0] as object).every((key) => key === 'separator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
@@ -1130,7 +1104,7 @@ function withVarSpecList(node: object, setter: string, args: readonly unknown[])
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'separator')
+					Object.keys(vs[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								_buildVarSpecList$set(node, 'varSpecs', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -3715,14 +3689,10 @@ function withFieldDeclarationList(node: object, setter: string, args: readonly u
 					seatWith(
 						{
 							slot: 'fieldDeclarationListGroup',
-							stored: '_field_declaration_list_group',
-							make: buildFieldDeclarationListGroup,
-							keys: [
-								{ name: 'fieldDeclarations', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'fieldDeclarations',
+							field: 'fieldDeclarations',
+							make: buildFieldDeclarationListGroup
 						},
-						'fieldDeclarations',
 						args,
 						(value?: Admit<T.FieldDeclarationListGroup>) => buildFieldDeclarationList$patch(node, place16(value)),
 						() => readGroup_fieldDeclarationListGroup.call(node),
@@ -3771,14 +3741,11 @@ function withFieldDeclarationList(node: object, setter: string, args: readonly u
 					seatWith(
 						{
 							slot: 'fieldDeclarationListGroup',
-							stored: '_field_declaration_list_group',
-							make: buildFieldDeclarationListGroup,
-							keys: [
-								{ name: 'fieldDeclarations', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'importSpecListArm',
+							field: 'importSpecListArm',
+							missing: 'fieldDeclarations',
+							make: buildFieldDeclarationListGroup
 						},
-						'importSpecListArm',
 						args,
 						(value?: Admit<T.FieldDeclarationListGroup>) => buildFieldDeclarationList$patch(node, place16(value)),
 						() => readGroup_fieldDeclarationListGroup.call(node)
@@ -4010,14 +3977,10 @@ function withInterfaceType(node: object, setter: string, args: readonly unknown[
 					seatWith(
 						{
 							slot: 'interfaceTypeGroup',
-							stored: '_interface_type_group',
-							make: buildInterfaceTypeGroup,
-							keys: [
-								{ name: 'interfaceElems', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'interfaceElems',
+							field: 'interfaceElems',
+							make: buildInterfaceTypeGroup
 						},
-						'interfaceElems',
 						args,
 						(value?: Admit<T.InterfaceTypeGroup>) => buildInterfaceType$patch(node, place18(value)),
 						() => readGroup_interfaceTypeGroup.call(node),
@@ -4066,14 +4029,11 @@ function withInterfaceType(node: object, setter: string, args: readonly unknown[
 					seatWith(
 						{
 							slot: 'interfaceTypeGroup',
-							stored: '_interface_type_group',
-							make: buildInterfaceTypeGroup,
-							keys: [
-								{ name: 'interfaceElems', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'importSpecListArm',
+							field: 'importSpecListArm',
+							missing: 'interfaceElems',
+							make: buildInterfaceTypeGroup
 						},
-						'importSpecListArm',
 						args,
 						(value?: Admit<T.InterfaceTypeGroup>) => buildInterfaceType$patch(node, place18(value)),
 						() => readGroup_interfaceTypeGroup.call(node)
@@ -7627,17 +7587,7 @@ function withSpecialArgumentList(node: object, setter: string, args: readonly un
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'specialArgumentListGroup',
-							stored: '_special_argument_list_group',
-							make: buildSpecialArgumentListGroup,
-							keys: [
-								{ name: 'type', rest: false, required: true },
-								{ name: 'expressions', rest: true },
-								{ name: 'trailingComma', rest: false }
-							]
-						},
-						'type',
+						{ slot: 'specialArgumentListGroup', key: 'type', field: 'type', make: buildSpecialArgumentListGroup },
 						args,
 						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList$patch(node, place28(value)),
 						() => readGroup_specialArgumentListGroup.call(node)
@@ -7650,15 +7600,12 @@ function withSpecialArgumentList(node: object, setter: string, args: readonly un
 					seatWith(
 						{
 							slot: 'specialArgumentListGroup',
-							stored: '_special_argument_list_group',
-							make: buildSpecialArgumentListGroup,
-							keys: [
-								{ name: 'type', rest: false, required: true },
-								{ name: 'expressions', rest: true },
-								{ name: 'trailingComma', rest: false }
-							]
+							key: 'expressions',
+							field: 'expressions',
+							rest: true,
+							missing: 'type',
+							make: buildSpecialArgumentListGroup
 						},
-						'expressions',
 						args,
 						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList$patch(node, place28(value)),
 						() => readGroup_specialArgumentListGroup.call(node),
@@ -7674,15 +7621,11 @@ function withSpecialArgumentList(node: object, setter: string, args: readonly un
 					seatWith(
 						{
 							slot: 'specialArgumentListGroup',
-							stored: '_special_argument_list_group',
-							make: buildSpecialArgumentListGroup,
-							keys: [
-								{ name: 'type', rest: false, required: true },
-								{ name: 'expressions', rest: true },
-								{ name: 'trailingComma', rest: false }
-							]
+							key: 'trailingComma',
+							field: 'trailingComma',
+							missing: 'type',
+							make: buildSpecialArgumentListGroup
 						},
-						'trailingComma',
 						args,
 						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList$patch(node, place28(value)),
 						() => readGroup_specialArgumentListGroup.call(node)
@@ -12288,7 +12231,7 @@ export function buildImportSpecs(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'separator');
+		Object.keys(args[0] as object).every((key) => key === 'separator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
@@ -12426,7 +12369,7 @@ function withImportSpecs(node: object, setter: string, args: readonly unknown[])
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => k === 'separator')
+							Object.keys(vs[0] as object).every((key) => key === 'separator')
 								? withOptions(
 										_buildImportSpecs$set(
 											node,
@@ -12467,7 +12410,7 @@ export function buildTypeParameterDeclarations(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -12582,7 +12525,7 @@ function withTypeParameterDeclarations(node: object, setter: string, args: reado
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildTypeParameterDeclarations$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -12622,7 +12565,7 @@ export function buildParameterListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -12751,7 +12694,7 @@ function withParameterListElements(node: object, setter: string, args: readonly 
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildParameterListElements$set(
 									node,
@@ -12791,7 +12734,7 @@ export function buildTypeDeclarationElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'separator');
+		Object.keys(args[0] as object).every((key) => key === 'separator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
@@ -12903,7 +12846,7 @@ function withTypeDeclarationElements(node: object, setter: string, args: readonl
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'separator')
+					Object.keys(vs[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								_buildTypeDeclarationElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -12939,7 +12882,7 @@ export function buildTypeElems(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -13050,7 +12993,7 @@ function withTypeElems(node: object, setter: string, args: readonly unknown[]): 
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildTypeElems$set(node, 'items', placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place37)),
 								vs[0] as object
@@ -13086,7 +13029,7 @@ export function buildFieldDeclarations(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'separator');
+		Object.keys(args[0] as object).every((key) => key === 'separator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
@@ -13197,7 +13140,7 @@ function withFieldDeclarations(node: object, setter: string, args: readonly unkn
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'separator')
+					Object.keys(vs[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								_buildFieldDeclarations$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -13233,7 +13176,7 @@ export function buildInterfaceElems(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'separator');
+		Object.keys(args[0] as object).every((key) => key === 'separator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
@@ -13344,7 +13287,7 @@ function withInterfaceElems(node: object, setter: string, args: readonly unknown
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'separator')
+					Object.keys(vs[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								_buildInterfaceElems$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -13380,7 +13323,7 @@ export function buildStatements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'separator');
+		Object.keys(args[0] as object).every((key) => key === 'separator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
@@ -13491,7 +13434,7 @@ function withStatements(node: object, setter: string, args: readonly unknown[]):
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'separator')
+					Object.keys(vs[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								_buildStatements$set(
 									node,
@@ -13956,7 +13899,7 @@ export function buildArgumentListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -14071,7 +14014,7 @@ function withArgumentListElements(node: object, setter: string, args: readonly u
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildArgumentListElements$set(
 									node,
@@ -14111,7 +14054,7 @@ export function buildTypes(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -14215,7 +14158,7 @@ function withTypes(node: object, setter: string, args: readonly unknown[]): unkn
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildTypes$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -14251,7 +14194,7 @@ export function buildLiteralValueElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'delimiter');
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -14366,7 +14309,7 @@ function withLiteralValueElements(node: object, setter: string, args: readonly u
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'delimiter')
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								_buildLiteralValueElements$set(
 									node,
@@ -14607,7 +14550,7 @@ export function buildConstDeclarationArm(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => k === 'separator');
+		Object.keys(args[0] as object).every((key) => key === 'separator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
@@ -14718,7 +14661,7 @@ function withConstDeclarationArm(node: object, setter: string, args: readonly un
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => k === 'separator')
+					Object.keys(vs[0] as object).every((key) => key === 'separator')
 						? withOptions(
 								_buildConstDeclarationArm$set(node, 'constSpecs', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -15229,16 +15172,7 @@ function withTypeDeclarationArm(node: object, setter: string, args: readonly unk
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'typeDeclarationGroup',
-							stored: '_type_declaration_group',
-							make: buildTypeDeclarationGroup,
-							keys: [
-								{ name: 'elements', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
-						},
-						'elements',
+						{ slot: 'typeDeclarationGroup', key: 'elements', field: 'elements', make: buildTypeDeclarationGroup },
 						args,
 						(value?: Admit<T.TypeDeclarationGroup>) => buildTypeDeclarationArm$patch(node, place44(value)),
 						() => readGroup_typeDeclarationGroup.call(node),
@@ -15287,14 +15221,11 @@ function withTypeDeclarationArm(node: object, setter: string, args: readonly unk
 					seatWith(
 						{
 							slot: 'typeDeclarationGroup',
-							stored: '_type_declaration_group',
-							make: buildTypeDeclarationGroup,
-							keys: [
-								{ name: 'elements', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
+							key: 'importSpecListArm',
+							field: 'importSpecListArm',
+							missing: 'elements',
+							make: buildTypeDeclarationGroup
 						},
-						'importSpecListArm',
 						args,
 						(value?: Admit<T.TypeDeclarationGroup>) => buildTypeDeclarationArm$patch(node, place44(value)),
 						() => readGroup_typeDeclarationGroup.call(node)

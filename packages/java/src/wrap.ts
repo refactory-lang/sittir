@@ -11078,7 +11078,7 @@ function wrapResources$with(node: Held, setter: string, args: readonly unknown[]
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapResources(
 											{
@@ -11201,7 +11201,7 @@ function wrapElementValues$with(node: Held, setter: string, args: readonly unkno
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapElementValues(
 									{
@@ -11331,7 +11331,7 @@ function wrapEnumConstants$with(node: Held, setter: string, args: readonly unkno
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => k === 'delimiter')
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapEnumConstants(
 											{
@@ -11633,7 +11633,7 @@ function wrapVariableInitializers$with(node: Held, setter: string, args: readonl
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => k === 'delimiter')
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapVariableInitializers(
 									{

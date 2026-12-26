@@ -55,7 +55,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import type { BuilderSurface } from './overlays/module.ts';
-import { oneOfTest, storedIdsOf, arrayTypeOf, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
+import { keyTest, oneOfTest, storedIdsOf, arrayTypeOf, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import { parenthesizeUnion } from './type-expression.ts';
 import type { TypeParameter } from './inputs/types.ts';
@@ -206,7 +206,7 @@ function buildDelimitedConsts(
 			...(open.text === undefined ? [] : [`open: ${asciiJson(open.text)}`]),
 			...(close.text === undefined ? [] : [`close: ${asciiJson(close.text)}`]),
 			`host: ${asciiJson(delimitedHost(kind, nodeMap, hosts, triviaKinds))}`,
-			`nodeKinds: [${nodeKinds.map((name) => factoryTypeDiscriminant(name, nodeMap, kindEntries)).join(', ')}]`
+			...(nodeKinds.length === 0 ? [] : [`nodeKinds: ${oneOfTest('kind', nodeKinds.map((name) => factoryTypeDiscriminant(name, nodeMap, kindEntries)))}`])
 		];
 		lines.push(`export const ${constName}: DelimitedSpec = { ${fields.join(', ')} };`);
 	}
@@ -2998,16 +2998,13 @@ function groupSeatRuntimeSpecs(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	factoryScope = ''
-): readonly string[] {
-	return groupSeatHints(node, nodeMap, kindEntries).map((hint) => {
-		const keys = hint.keys.map(({ name, field, rest, required }) => ({
-			name,
-			...(name === field ? {} : { field }),
-			rest,
-			...(required ? { required } : {})
-		}));
-		return `{ slot: ${asciiJson(hint.slot)}, stored: ${asciiJson(hint.stored)}, make: ${factoryScope}${hint.factory}, keys: ${asciiJson(keys)} }`;
-	});
+): readonly (readonly string[])[] {
+	return groupSeatHints(node, nodeMap, kindEntries).map((hint) =>
+		hint.keys.map((key) => {
+			const missing = hint.keys.filter((other) => other !== key && other.required).map((other) => other.name);
+			return `{ slot: ${asciiJson(hint.slot)}, key: ${asciiJson(key.name)}, field: ${asciiJson(key.field)},${key.rest ? ' rest: true,' : ''}${missing.length === 0 ? '' : ` missing: ${asciiJson(missing.join(', '))},`} make: ${factoryScope}${hint.factory} }`;
+		})
+	);
 }
 
 export interface ElementConfigFact {
@@ -3029,7 +3026,7 @@ export function elementConfigsOf(node: AssembledNode, nodeMap: NodeMap): readonl
 }
 
 function elementConfigFields(fact: ElementConfigFact, factoryScope: string): string {
-	return `keys: ${asciiJson(fact.keys)}, make: ${factoryScope}${fact.factory}`;
+	return `keys: ${keyTest(fact.keys)}, make: ${factoryScope}${fact.factory}`;
 }
 
 interface ListElementFacts {
@@ -3052,7 +3049,7 @@ function listElementFacts(list: AssembledList | AssembledAlias<AssembledList>, n
 
 function listElementFields(facts: ListElementFacts, factoryScope: string, configs: boolean): string {
 	return [
-		...(configs && facts.keys !== undefined ? [`keys: ${asciiJson(facts.keys)}`] : []),
+		...(configs && facts.keys !== undefined ? [`keys: ${keyTest(facts.keys)}`] : []),
 		`make: ${factoryScope}${facts.factory}`,
 		...(facts.wrapper === undefined ? [] : [`wrapper: { kind: ${facts.wrapper.kindId}, content: ${asciiJson(facts.wrapper.content)}${configs && facts.wrapper.placer !== undefined ? `, place: ${factoryScope}${facts.wrapper.placer}` : ''} }`])
 	].join(', ');
@@ -3353,7 +3350,7 @@ function listSlotSpecs(
 export interface SeatPlan {
 	readonly viewPlan: ListViewPlan | undefined;
 	readonly slots: readonly { readonly slot: string; readonly spec: string; readonly wrap?: string }[];
-	readonly groups: readonly { readonly hint: GroupSeatHint; readonly spec: string; readonly given: readonly (string | undefined)[] }[];
+	readonly groups: readonly { readonly hint: GroupSeatHint; readonly specs: readonly string[]; readonly given: readonly (string | undefined)[] }[];
 	readonly elements: readonly { readonly slot: string; readonly spec: string }[];
 }
 
@@ -3368,7 +3365,7 @@ export function seatPlanOf(
 	return {
 		viewPlan: listViewPlanOf(node, nodeMap, kindEntries),
 		slots: listSlotSpecs(node, ctx, kindEntries, factoryScope),
-		groups: groupSeatHints(node, nodeMap, kindEntries).map((hint, index) => ({ hint, spec: specs[index]!, given: hint.keys.map((key) => absentGroupValue(hint, key, ctx, kindEntries, factoryScope)) })),
+		groups: groupSeatHints(node, nodeMap, kindEntries).map((hint, index) => ({ hint, specs: specs[index]!, given: hint.keys.map((key) => absentGroupValue(hint, key, ctx, kindEntries, factoryScope)) })),
 		elements: elementSeatSpecs(node, nodeMap, kindEntries, factoryScope)
 	};
 }
@@ -3594,7 +3591,7 @@ export function withLeadingOptions(optionsType: string, params: readonly Paramet
 function leadingOptionsTest(head: string, keys: readonly string[]): string {
 	return (
 		`typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !('$type' in (${head} as object)) && ` +
-		`Object.keys(${head} as object).every(${oneOfTest('k', keys.map((key) => asciiJson(key)))})`
+		`Object.keys(${head} as object).every(${keyTest(keys)})`
 	);
 }
 

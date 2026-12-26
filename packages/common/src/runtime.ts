@@ -86,22 +86,6 @@ export function memberStorage<T = unknown>(value: unknown, where: string): T {
 	return kindIdStorage<T>(value);
 }
 
-export function coerceMixedEnumStorage<T = unknown>(
-	value: unknown,
-	byText: readonly (readonly [string, number])[] = []
-): T {
-	if (value === undefined || value === null) return undefined as T;
-	if (typeof value === 'number') return value as T;
-	if (typeof value === 'string') {
-		const mapped = byText.find(([candidate]) => candidate === value);
-		return (mapped ? mapped[1] : value) as T;
-	}
-	if (isRecord(value) && typeof value.$type === 'number' && byText.some(([, id]) => id === value.$type)) {
-		return value.$type as T;
-	}
-	return value as T;
-}
-
 export function strictBooleanStorage(value: unknown): boolean | string | bigint {
 	return typeof value === 'string' || typeof value === 'bigint' ? value : coerceBooleanKeywordStorage(value);
 }
