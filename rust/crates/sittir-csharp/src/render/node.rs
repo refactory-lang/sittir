@@ -18,7 +18,6 @@ use ::sittir_core::types::KindId;
 use ::sittir_core::layout::Layout as _;
 use super::options;
 use super::{field_ids as field, kind_ids as kind};
-use ::sittir_core::VerbatimNode;
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AnyNodeRecord)]
@@ -2782,6 +2781,8 @@ impl ::sittir_core::trivia::TriviaSeam for TriviaNode {
 }
 
 pub type NodeLayout = ::sittir_core::layout::NodeLayout<TriviaNode>;
+
+pub type VerbatimNode = ::sittir_core::VerbatimNode<TriviaNode>;
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = EnumDeclarationNodeRecord)]
@@ -61466,9 +61467,9 @@ const _: () = assert!(::core::mem::size_of::<YieldStatementNode>() <= 256, "Yiel
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AccessorDeclarationNameNodeSlot>() == 40, "AccessorDeclarationNameNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AccessorDeclarationNameNodeSlot>() == 32, "AccessorDeclarationNameNodeSlot is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AccessorDeclarationNode>() == 368, "AccessorDeclarationNode is not the 368 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AccessorDeclarationNode>() == 360, "AccessorDeclarationNode is not the 360 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AccessorListNode>() == 40, "AccessorListNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -61598,7 +61599,7 @@ const _: () = assert!(::core::mem::size_of::<ByKeywordNode>() == 0, "ByKeywordNo
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ByteKeywordNode>() == 0, "ByteKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<CallingConventionArmElementNodeSlot>() == 40, "CallingConventionArmElementNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<CallingConventionArmElementNodeSlot>() == 32, "CallingConventionArmElementNodeSlot is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<CallingConventionArmNode>() == 48, "CallingConventionArmNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -61954,11 +61955,11 @@ const _: () = assert!(::core::mem::size_of::<InterfaceKeywordNode>() == 0, "Inte
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<InternalKeywordNode>() == 0, "InternalKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<InterpolatedStringExpressionInterpolatedRawStringContentsNodeSlot>() == 40, "InterpolatedStringExpressionInterpolatedRawStringContentsNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<InterpolatedStringExpressionInterpolatedRawStringContentsNodeSlot>() == 32, "InterpolatedStringExpressionInterpolatedRawStringContentsNodeSlot is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<InterpolatedStringExpressionInterpolatedStringContentsNodeSlot>() == 40, "InterpolatedStringExpressionInterpolatedStringContentsNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<InterpolatedStringExpressionInterpolatedVerbatimStringContentsNodeSlot>() == 40, "InterpolatedStringExpressionInterpolatedVerbatimStringContentsNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<InterpolatedStringExpressionInterpolatedVerbatimStringContentsNodeSlot>() == 32, "InterpolatedStringExpressionInterpolatedVerbatimStringContentsNodeSlot is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<InterpolatedStringExpressionNode>() == 288, "InterpolatedStringExpressionNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

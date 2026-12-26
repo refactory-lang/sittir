@@ -2346,7 +2346,8 @@ function renderTriviaNodeSupport(
 			}),
 			depths: depthVariants.map(({ variant, delta }) => ({ variant, delta }))
 		},
-		{ kind: 'alias', name: 'NodeLayout', type: { path: ['sittir_core', 'layout'], name: 'NodeLayout', args: [rustType(TRIVIA_NODE)] } }
+		{ kind: 'alias', name: 'NodeLayout', type: { path: ['sittir_core', 'layout'], name: 'NodeLayout', args: [rustType(TRIVIA_NODE)] } },
+		{ kind: 'alias', name: 'VerbatimNode', type: { path: ['sittir_core'], name: 'VerbatimNode', args: [rustType(TRIVIA_NODE)] } }
 	];
 	return { declaration, support: () => support };
 }

@@ -31,5 +31,19 @@ describe('an ERROR root', () => {
 				expect(rs.render((root as unknown as Snapshotted).$snapshot() as never).toString(), source).toBe(source);
 			}
 		});
+
+		it(`${nodeStorage}: takes comments beside it by $update, and prints them around its text`, async () => {
+			using rs = await createEngine(rust, { nodeStorage });
+			const source = 'impl Foo {\n  const default fn bar() -> i32 {\n    x';
+			const root = rs.parse(source) as any;
+			root.$update((draft: any) => draft.$trivia.with({ leading: ['// a'], trailing: ['/* b */'] }));
+			expect(isErrorNode(root)).toBe(true);
+			expect(root.$text()).toBe(source);
+			expect(String(rs.render(root))).toBe(`// a\n${source} /* b */`);
+			root.$update((draft: any) => draft.$trivia.with({ trailing: [...draft.$trivia.trailing(), '/* c */'] }));
+			expect(String(rs.render(root))).toBe(`// a\n${source} /* b */ /* c */`);
+			root.$update((draft: any) => draft.$trivia.with({ leading: [], trailing: [] }));
+			expect(String(rs.render(root))).toBe(source);
+		});
 	}
 });

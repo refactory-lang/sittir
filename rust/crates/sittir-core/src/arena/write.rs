@@ -252,10 +252,13 @@ impl<T: Clone + HeapBytes, C: WriteCell<T>, const ADJACENT: bool> WriteCell<T> f
 }
 
 /// Bare text is a captured string's cell, a `TextRef` of the blank kind. An
-/// `ERROR` node keeps its kind, as a built leaf.
-impl<T: Clone + HeapBytes> WriteCell<T> for VerbatimNode {
+/// `ERROR` node keeps its kind and its sides, as a built leaf (`leaf_cell`).
+impl<T: Clone + HeapBytes> WriteCell<T> for VerbatimNode<T> {
     fn write_cell(&self, sink: &mut RecordSink<'_, T>) -> Result<CellWord, ArenaError> {
-        CellWord::of(sink.writer.text_ref(self.kind, &self.text)?, ChangedEdges::default())
+        match self {
+            Self::Text(text) => CellWord::of(sink.writer.text_ref(KindId::BLANK, text)?, ChangedEdges::default()),
+            Self::Error(error) => leaf_cell(sink, KindId::ERROR, &error.text, error.layout.as_deref()),
+        }
     }
 }
 
@@ -920,8 +923,8 @@ mod tests {
         let mut link = unlinked;
         let (bare, error) = {
             let mut sink = RecordSink::built(&mut chunks, &store, &mut link);
-            let bare = VerbatimNode { text: "a b".to_owned(), kind: KindId::BLANK }.write_cell(&mut sink).expect("written");
-            (bare, VerbatimNode { text: "@@".to_owned(), kind: KindId::ERROR }.write_cell(&mut sink).expect("written"))
+            let bare = VerbatimNode::Text("a b".to_owned()).write_cell(&mut sink).expect("written");
+            (bare, VerbatimNode::Error(Box::new(crate::ErrorNode { text: "@@".to_owned(), layout: None })).write_cell(&mut sink).expect("written"))
         };
         let Cell::Text { text } = decode(&chunks, bare) else { panic!("captured text") };
         assert_eq!(chunks.resolve_text(text), Ok("a b".as_bytes()));
@@ -995,7 +998,7 @@ mod tests {
         let mut items: Vec<SlotValue<Name>> = (0..limit).map(|_| name("a", None)).collect();
         let list = write_list(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), &items, "_items").expect("its last item is named");
         assert_eq!(ListCell::of_word(list, &chunks).expect("a list").cells(&chunks).expect("its run").count(), limit as usize);
-        let text: Vec<VerbatimNode> = (0..=limit).map(|_| VerbatimNode { text: "a".to_owned(), kind: KindId::BLANK }).collect();
+        let text: Vec<VerbatimNode<TriviaText>> = (0..=limit).map(|_| VerbatimNode::Text("a".to_owned())).collect();
         assert!(write_list(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), &text, "_items").is_ok(), "text has no node name");
         items.push(name("a", None));
         assert_eq!(write_list(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), &items, "_items"), Err(ArenaError::LeafItemPastNames { item: limit }));

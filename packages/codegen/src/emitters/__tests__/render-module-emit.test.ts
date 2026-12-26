@@ -601,7 +601,7 @@ describe('the typed sink replaces the mark-based Display path', () => {
 
 	it('admits verbatim text only where a slot admits a pattern kind', async () => {
 		const nodeRs = await getRustTemplatesRs();
-		expect(nodeRs).toContain('use ::sittir_core::VerbatimNode;');
+		expect(nodeRs).toContain('pub type VerbatimNode = ::sittir_core::VerbatimNode<TriviaNode>;');
 		// MacroInvocation.function admits identifier, a pattern-modeled kind.
 		expect(nodeRs).toMatch(/pub enum MacroInvocationCalleeNodeSlot \{[^}]*Verbatim\(VerbatimNode\),/s);
 		// EnumVariant.body admits two field lists and no pattern kind.
@@ -1051,7 +1051,7 @@ describe('the wire codec facts', () => {
 		for (const gone of ['napi(object)', 'FromNapiValue', 'ToNapiValue', 'debug-node', 'decodes as none of its members', 'pub struct VerbatimNode']) {
 			expect(src).not.toContain(gone);
 		}
-		expect(src).toContain('use ::sittir_core::VerbatimNode;');
+		expect(src).toContain('pub type VerbatimNode = ::sittir_core::VerbatimNode<TriviaNode>;');
 		const item = extractStructBody(src, 'FunctionItemNode');
 		expect(item).toMatch(/    #\[wire\(key = "\$_layout"\)\]\n    #\[layout\]\n    pub layout: Option<Box<NodeLayout>>,/);
 		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(number = 6, field = field::NAME, word = 5\)\]\n    pub name: /);

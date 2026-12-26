@@ -18,7 +18,6 @@ use ::sittir_core::types::KindId;
 use ::sittir_core::layout::Layout as _;
 use super::options;
 use super::{field_ids as field, kind_ids as kind};
-use ::sittir_core::VerbatimNode;
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AnyNodeRecord)]
@@ -2316,6 +2315,8 @@ impl ::sittir_core::trivia::TriviaSeam for TriviaNode {
 }
 
 pub type NodeLayout = ::sittir_core::layout::NodeLayout<TriviaNode>;
+
+pub type VerbatimNode = ::sittir_core::VerbatimNode<TriviaNode>;
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ExportStatementNodeRecord)]
@@ -56337,7 +56338,7 @@ const _: () = assert!(::core::mem::size_of::<AssertKeywordNode>() == 0, "AssertK
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AssertsAnnotationNode>() == 56, "AssertsAnnotationNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AssertsContentNodeSlot>() == 104, "AssertsContentNodeSlot is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AssertsContentNodeSlot>() == 96, "AssertsContentNodeSlot is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AssertsKeywordNode>() == 0, "AssertsKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57251,9 +57252,9 @@ const _: () = assert!(::core::mem::size_of::<TypeParametersNode>() == 64, "TypeP
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypePredicateAnnotationNode>() == 56, "TypePredicateAnnotationNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypePredicateNode>() == 104, "TypePredicateNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypePredicateNode>() == 96, "TypePredicateNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypePredicateParameterNodeSlot>() == 40, "TypePredicateParameterNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypePredicateParameterNodeSlot>() == 32, "TypePredicateParameterNodeSlot is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeQueryExpressionNodeSlot>() == 208, "TypeQueryExpressionNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

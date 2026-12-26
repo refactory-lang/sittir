@@ -47,9 +47,9 @@ describe('the payload byte rule', () => {
 		expect([...boxedPayloadsOf(wider, new Set(['Holder']))]).toEqual(['Holder']);
 	});
 
-	it('sizes a verbatim payload as its text and the kind it is shown as', () => {
+	it('sizes a verbatim payload as its text, an ERROR beside it as a pointer', () => {
 		const declarations = [choice('Choice', [rustType('VerbatimNode'), 'Blank']), struct('Holder', [rustType('VerbatimNode'), bool])];
-		expect(nodeSizesOf(declarations)).toEqual(new Map([['Choice', 32], ['Holder', 40]]));
+		expect(nodeSizesOf(declarations)).toEqual(new Map([['Choice', 24], ['Holder', 32]]));
 	});
 
 	it('counts a field the struct keeps private', () => {

@@ -108,6 +108,20 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 		expect(String(rust.render(whole))).toBe('impl A {\n  const default fn b() {\n    // c\n/* d */');
 	});
 
+	it.fails('starts a new line after an ERROR that ends in a line comment and that an edit carries on', async () => {
+		const engine = await open('python', '\n');
+		const source = '( x try:\n  a\nelse:\n  b # c';
+		expect(String(engine.render(engine.parse(source).$trivia.with({ trailing: ['# d'] }))).trimEnd()).toBe(`${source}\n# d`);
+	});
+
+	(nodeStorage === 'object' ? it.fails : it)('starts a new line after a root that is one such ERROR, for a comment $update puts there', async () => {
+		const engine = await open('rust', '\n');
+		const source = 'impl A {\n  const default fn b() {\n    // c';
+		const root = engine.parse(source);
+		root.$update((draft: any) => draft.$trivia.with({ trailing: ['/* d */'] }));
+		expect(String(engine.render(root))).toBe(`${source}\n/* d */`);
+	});
+
 	it('moves the lines between the tokens an ERROR holds with the node around it, and none inside a token', async () => {
 		const engine = await open('rust', '\n');
 		const root = engine.parse(['fn f() {', '    a(1, @ [', '        "p', 'q",', '    ] b);', '}', ''].join('\n'));

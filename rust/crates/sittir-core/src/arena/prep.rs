@@ -159,7 +159,7 @@ impl<T, N: PrepareRecord<T>> PrepareRecord<T> for Box<N> {
 
 /// Text a record holds as a slot's content or an `ERROR` node, which
 /// prepare leaves as it is and no kind test asks.
-impl<T> PrepareRecord<T> for crate::verbatim::VerbatimNode {
+impl<T, S> PrepareRecord<T> for crate::verbatim::VerbatimNode<S> {
     fn claims(kind: KindId) -> bool {
         <super::VerbatimRecord<'_> as RecordView<'_, T>>::claims(kind)
     }

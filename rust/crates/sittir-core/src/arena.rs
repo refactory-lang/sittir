@@ -94,8 +94,11 @@ impl<N: HasRecord + ?Sized> HasRecord for Box<N> {
         Self: 'a;
 }
 
-impl HasRecord for crate::verbatim::VerbatimNode {
-    type Record<'a> = VerbatimRecord<'a>;
+impl<T> HasRecord for crate::verbatim::VerbatimNode<T> {
+    type Record<'a>
+        = VerbatimRecord<'a>
+    where
+        Self: 'a;
 }
 
 /// The entry of `entries` for the slot at `word`, by each entry's own word,

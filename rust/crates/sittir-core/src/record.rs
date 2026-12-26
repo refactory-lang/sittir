@@ -84,7 +84,7 @@ impl<T: Stored + ?Sized> Stored for Box<T> {
 }
 
 /// An `ERROR` node is trivia of its tree, never a parsed record's value.
-impl Stored for crate::verbatim::VerbatimNode {
+impl<T> Stored for crate::verbatim::VerbatimNode<T> {
     const BLANK: bool = false;
 }
 

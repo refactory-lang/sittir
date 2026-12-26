@@ -165,7 +165,7 @@ impl<N: RecordCells + ?Sized> RecordCells for Box<N> {
 }
 
 /// An `ERROR` node a built record holds is a leaf with a header-only record.
-impl RecordCells for crate::verbatim::VerbatimNode {
+impl<T> RecordCells for crate::verbatim::VerbatimNode<T> {
     fn shape(kind: KindId) -> Option<RecordShape> {
         (kind == KindId::ERROR).then_some(RecordShape { words: HEADER_WORDS, cells: &[], ..RecordShape::BARE })
     }

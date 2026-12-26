@@ -80,8 +80,7 @@ export const renderEntriesOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) =
 			t.useDeclaration({ argument: inCore('types', 'KindId') }),
 			t.useDeclaration({ argument: t.useAsClause({ path: inCore('layout', 'Layout'), name: '_' }) }).$trivia.leading('\n\n'),
 			t.useDeclaration({ argument: t.qualifiedIdentifier({ qualifier: kinds.Super, name: 'options' }) }),
-			t.useDeclaration({ argument: t.scopedUseList({ path: kinds.Super, list: t.useList(t.useAsClause({ path: 'field_ids', name: 'field' }), t.useAsClause({ path: 'kind_ids', name: 'kind' })) }) }),
-			t.useDeclaration({ argument: inRoot('VerbatimNode') })
+			t.useDeclaration({ argument: t.scopedUseList({ path: kinds.Super, list: t.useList(t.useAsClause({ path: 'field_ids', name: 'field' }), t.useAsClause({ path: 'kind_ids', name: 'kind' })) }) })
 		];
 	};
 
