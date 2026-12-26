@@ -189,9 +189,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly rangePatternUpperBounded: Overlay.Routes<Builders>['rangePatternUpperBounded'];
 	readonly rangePatternBounded: Overlay.Routes<Builders>['rangePatternBounded'];
 	readonly rangePatternLowerBounded: Builders['buildRangePatternLowerBounded'];
-	readonly structItemNamed: Builders['buildStructItemNamed'];
-	readonly structItemTuple: Builders['buildStructItemTuple'];
-	readonly structItemUnit: Builders['buildStructItemUnit'];
 	readonly parenthesizedTraitBound: Builders['buildParenthesizedTraitBound'];
 	readonly parenthesizedPattern: Builders['buildParenthesizedPattern'];
 	readonly orPatternList: Builders['buildOrPatternList'];
@@ -199,6 +196,9 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
 	readonly arrayExpressionRepeat: Builders['buildArrayExpressionRepeat'];
 	readonly arrayExpressionList: Builders['buildArrayExpressionList'];
+	readonly structItemNamed: Builders['buildStructItemNamed'];
+	readonly structItemTuple: Builders['buildStructItemTuple'];
+	readonly structItemUnit: Builders['buildStructItemUnit'];
 	readonly floatLiteral: Builders['buildFloatLiteral'];
 	readonly traitInterfaceDeclarationBody: Builders['buildTraitInterfaceDeclarationBody'];
 	readonly extensionDeclarationBody: Builders['buildExtensionDeclarationBody'];
@@ -1199,9 +1199,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		rangePatternUpperBounded: rangePatternUpperBounded,
 		rangePatternBounded: rangePatternBounded,
 		rangePatternLowerBounded: $at('buildRangePatternLowerBounded'),
-		structItemNamed: $at('buildStructItemNamed'),
-		structItemTuple: $at('buildStructItemTuple'),
-		structItemUnit: $at('buildStructItemUnit'),
 		parenthesizedTraitBound: $at('buildParenthesizedTraitBound'),
 		parenthesizedPattern: $at('buildParenthesizedPattern'),
 		orPatternList: $at('buildOrPatternList'),
@@ -1209,6 +1206,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		tuplePatternElements: $at('buildTuplePatternElements'),
 		arrayExpressionRepeat: $at('buildArrayExpressionRepeat'),
 		arrayExpressionList: $at('buildArrayExpressionList'),
+		structItemNamed: $at('buildStructItemNamed'),
+		structItemTuple: $at('buildStructItemTuple'),
+		structItemUnit: $at('buildStructItemUnit'),
 		floatLiteral: $at('buildFloatLiteral'),
 		traitInterfaceDeclarationBody: $at('buildTraitInterfaceDeclarationBody'),
 		extensionDeclarationBody: $at('buildExtensionDeclarationBody'),

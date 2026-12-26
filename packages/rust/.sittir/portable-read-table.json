@@ -2,7 +2,7 @@
 	"paths": {
 		"argument": {
 			"ids": [
-				433
+				430
 			]
 		},
 		"attribute": {
@@ -149,8 +149,8 @@
 			"ids": [
 				215,
 				193,
-				434,
-				432,
+				431,
+				429,
 				489,
 				206,
 				220,
@@ -176,9 +176,9 @@
 				231,
 				497,
 				207,
-				427,
-				428,
-				429,
+				446,
+				447,
+				448,
 				214,
 				208,
 				221,
@@ -361,7 +361,7 @@
 			"ids": [
 				215,
 				193,
-				434,
+				431,
 				206,
 				201,
 				203,
@@ -488,37 +488,37 @@
 		},
 		"declaration.member.field": {
 			"ids": [
-				434,
+				431,
 				203
 			]
 		},
 		"declaration.member.field.private": {
 			"ids": [
-				434,
+				431,
 				203
 			]
 		},
 		"declaration.member.field.public": {
 			"ids": [
-				434,
+				431,
 				203
 			]
 		},
 		"declaration.member.field.public.internal": {
 			"ids": [
-				434,
+				431,
 				203
 			]
 		},
 		"declaration.member.field.public.parent": {
 			"ids": [
-				434,
+				431,
 				203
 			]
 		},
 		"declaration.member.field.public.restricted": {
 			"ids": [
-				434,
+				431,
 				203
 			]
 		},
@@ -717,7 +717,7 @@
 		},
 		"declaration.parameter": {
 			"ids": [
-				432,
+				429,
 				489,
 				233,
 				452,
@@ -741,9 +741,9 @@
 			"ids": [
 				215,
 				199,
-				427,
-				428,
-				429,
+				446,
+				447,
+				448,
 				214,
 				208,
 				198
@@ -817,104 +817,104 @@
 		},
 		"declaration.type.struct": {
 			"ids": [
-				427,
-				428,
-				429
+				446,
+				447,
+				448
 			]
 		},
 		"declaration.type.struct.private": {
 			"ids": [
-				427,
-				428,
-				429
+				446,
+				447,
+				448
 			]
 		},
 		"declaration.type.struct.public": {
 			"ids": [
-				427,
-				428,
-				429
+				446,
+				447,
+				448
 			]
 		},
 		"declaration.type.struct.public.internal": {
 			"ids": [
-				427,
-				428,
-				429
+				446,
+				447,
+				448
 			]
 		},
 		"declaration.type.struct.public.parent": {
 			"ids": [
-				427,
-				428,
-				429
+				446,
+				447,
+				448
 			]
 		},
 		"declaration.type.struct.public.restricted": {
 			"ids": [
-				427,
-				428,
-				429
+				446,
+				447,
+				448
 			]
 		},
 		"declaration.type.struct.tuple": {
 			"ids": [
-				428
+				447
 			]
 		},
 		"declaration.type.struct.tuple.private": {
 			"ids": [
-				428
+				447
 			]
 		},
 		"declaration.type.struct.tuple.public": {
 			"ids": [
-				428
+				447
 			]
 		},
 		"declaration.type.struct.tuple.public.internal": {
 			"ids": [
-				428
+				447
 			]
 		},
 		"declaration.type.struct.tuple.public.parent": {
 			"ids": [
-				428
+				447
 			]
 		},
 		"declaration.type.struct.tuple.public.restricted": {
 			"ids": [
-				428
+				447
 			]
 		},
 		"declaration.type.struct.unit": {
 			"ids": [
-				429
+				448
 			]
 		},
 		"declaration.type.struct.unit.private": {
 			"ids": [
-				429
+				448
 			]
 		},
 		"declaration.type.struct.unit.public": {
 			"ids": [
-				429
+				448
 			]
 		},
 		"declaration.type.struct.unit.public.internal": {
 			"ids": [
-				429
+				448
 			]
 		},
 		"declaration.type.struct.unit.public.parent": {
 			"ids": [
-				429
+				448
 			]
 		},
 		"declaration.type.struct.unit.public.restricted": {
 			"ids": [
-				429
+				448
 			]
 		},
 		"declaration.type.type_alias": {
@@ -1037,7 +1037,7 @@
 				284,
 				283,
 				282,
-				435,
+				432,
 				249,
 				390,
 				391
@@ -1079,7 +1079,7 @@
 		},
 		"element.type_argument": {
 			"ids": [
-				435
+				432
 			]
 		},
 		"element.type_binding": {
@@ -1089,8 +1089,8 @@
 		},
 		"expression": {
 			"ids": [
-				448,
-				447,
+				445,
+				444,
 				269,
 				308,
 				305,
@@ -1423,8 +1423,8 @@
 		},
 		"expression.collection": {
 			"ids": [
-				448,
-				447,
+				445,
+				444,
 				280,
 				278
 			],
@@ -1432,13 +1432,13 @@
 		},
 		"expression.collection.list": {
 			"ids": [
-				448,
-				447
+				445,
+				444
 			]
 		},
 		"expression.collection.list.repeat": {
 			"ids": [
-				447
+				444
 			]
 		},
 		"expression.collection.struct": {
@@ -2102,8 +2102,8 @@
 				493,
 				320,
 				328,
-				444,
 				441,
+				438,
 				425,
 				426,
 				424,
@@ -2125,7 +2125,7 @@
 				118,
 				314,
 				316,
-				440
+				437
 			],
 			"targets": [
 				"identifier",
@@ -2178,8 +2178,8 @@
 			"ids": [
 				313,
 				493,
-				444,
 				441,
+				438,
 				425,
 				426,
 				424,
@@ -2193,19 +2193,19 @@
 		},
 		"pattern.expression.binary": {
 			"ids": [
-				444
+				441
 			],
 			"namespace": true
 		},
 		"pattern.expression.binary.logical": {
 			"ids": [
-				444
+				441
 			],
 			"namespace": true
 		},
 		"pattern.expression.binary.logical.or": {
 			"ids": [
-				444
+				441
 			]
 		},
 		"pattern.expression.call": {
@@ -2251,7 +2251,7 @@
 		},
 		"pattern.expression.parenthesized": {
 			"ids": [
-				441
+				438
 			]
 		},
 		"pattern.expression.range": {
@@ -2334,7 +2334,7 @@
 		},
 		"pattern.or": {
 			"ids": [
-				444
+				441
 			],
 			"namespace": true,
 			"targets": [
@@ -2360,19 +2360,19 @@
 		},
 		"pattern.wildcard": {
 			"ids": [
-				440
+				437
 			]
 		},
 		"statement": {
 			"ids": [
-				448,
-				447,
+				445,
+				444,
 				269,
 				215,
 				308,
 				193,
-				434,
-				432,
+				431,
+				429,
 				305,
 				268,
 				311,
@@ -2458,9 +2458,9 @@
 				158,
 				330,
 				280,
-				427,
-				428,
-				429,
+				446,
+				447,
+				448,
 				129,
 				214,
 				118,
@@ -2556,8 +2556,8 @@
 			"ids": [
 				215,
 				193,
-				434,
-				432,
+				431,
+				429,
 				489,
 				206,
 				220,
@@ -2583,9 +2583,9 @@
 				231,
 				497,
 				207,
-				427,
-				428,
-				429,
+				446,
+				447,
+				448,
 				214,
 				208,
 				221,
@@ -2609,8 +2609,8 @@
 		},
 		"statement.expression": {
 			"ids": [
-				448,
-				447,
+				445,
+				444,
 				269,
 				308,
 				305,
@@ -2805,7 +2805,7 @@
 				494,
 				328,
 				252,
-				437,
+				434,
 				363,
 				394,
 				395,
@@ -2861,7 +2861,7 @@
 				244,
 				245,
 				494,
-				437,
+				434,
 				363,
 				394,
 				395,
@@ -2925,7 +2925,7 @@
 		},
 		"type.expression.parenthesized": {
 			"ids": [
-				437,
+				434,
 				363
 			]
 		},
@@ -13998,9 +13998,69 @@
 				"test": []
 			}
 		],
-		"427": [
+		"429": [
 			{
-				"path": "declaration.type.struct.private",
+				"path": "declaration.parameter",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "not",
+							"of": {
+								"op": "is",
+								"types": [
+									233,
+									232,
+									231
+								],
+								"slots": {
+									"429": 1
+								}
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								191
+							],
+							"slots": {
+								"429": 0
+							}
+						}
+					}
+				]
+			}
+		],
+		"430": [
+			{
+				"path": "argument",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								191
+							],
+							"slots": {
+								"430": 0
+							}
+						}
+					}
+				]
+			}
+		],
+		"431": [
+			{
+				"path": "declaration.member.field.private",
 				"within": [],
 				"test": [
 					{
@@ -14012,7 +14072,7 @@
 								235
 							],
 							"slots": {
-								"427": 0
+								"431": 1
 							}
 						}
 					},
@@ -14021,7 +14081,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"431": 1
 								}
 							}
 						],
@@ -14040,7 +14100,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"431": 1
 								}
 							},
 							{
@@ -14064,7 +14124,533 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"431": 1
+								}
+							},
+							{
+								"slots": {
+									"235": 0
+								}
+							},
+							{
+								"slots": {
+									"387": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								496
+							],
+							"slots": {
+								"386": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.field"
+				]
+			},
+			{
+				"path": "declaration.member.field.public.internal",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								235
+							],
+							"slots": {
+								"431": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"431": 1
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								387
+							],
+							"slots": {
+								"235": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"431": 1
+								}
+							},
+							{
+								"slots": {
+									"235": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								386
+							],
+							"slots": {
+								"387": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"431": 1
+								}
+							},
+							{
+								"slots": {
+									"235": 0
+								}
+							},
+							{
+								"slots": {
+									"387": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								130
+							],
+							"slots": {
+								"386": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.field.public",
+					"declaration.member.field"
+				]
+			},
+			{
+				"path": "declaration.member.field.public.parent",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								235
+							],
+							"slots": {
+								"431": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"431": 1
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								387
+							],
+							"slots": {
+								"235": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"431": 1
+								}
+							},
+							{
+								"slots": {
+									"235": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								386
+							],
+							"slots": {
+								"387": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"431": 1
+								}
+							},
+							{
+								"slots": {
+									"235": 0
+								}
+							},
+							{
+								"slots": {
+									"387": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								129
+							],
+							"slots": {
+								"386": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.field.public",
+					"declaration.member.field"
+				]
+			},
+			{
+				"path": "declaration.member.field.public.restricted",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								235
+							],
+							"slots": {
+								"431": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"431": 1
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								387
+							],
+							"slots": {
+								"235": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"431": 1
+								}
+							},
+							{
+								"slots": {
+									"235": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								386
+							],
+							"slots": {
+								"387": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"431": 1
+								}
+							},
+							{
+								"slots": {
+									"235": 0
+								}
+							},
+							{
+								"slots": {
+									"387": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								385
+							],
+							"slots": {
+								"386": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.field.public",
+					"declaration.member.field"
+				]
+			},
+			{
+				"path": "declaration.member.field.public",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								235
+							],
+							"slots": {
+								"431": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"431": 1
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								387
+							],
+							"slots": {
+								"235": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.field"
+				]
+			},
+			{
+				"path": "declaration.member.field.public.internal",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								235
+							],
+							"slots": {
+								"431": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"431": 1
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								491
+							],
+							"slots": {
+								"235": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.field.public",
+					"declaration.member.field"
+				]
+			},
+			{
+				"path": "declaration.member.field",
+				"within": [],
+				"test": []
+			}
+		],
+		"432": [
+			{
+				"path": "element.type_argument",
+				"within": [],
+				"test": []
+			}
+		],
+		"434": [
+			{
+				"path": "type.expression.parenthesized",
+				"within": [],
+				"test": []
+			}
+		],
+		"437": [
+			{
+				"path": "pattern.wildcard",
+				"within": [],
+				"test": []
+			}
+		],
+		"438": [
+			{
+				"path": "pattern.expression.parenthesized",
+				"within": [],
+				"test": []
+			}
+		],
+		"441": [
+			{
+				"path": "pattern.expression.binary.logical.or",
+				"within": [],
+				"test": []
+			}
+		],
+		"444": [
+			{
+				"path": "expression.collection.list.repeat",
+				"within": [],
+				"test": [],
+				"refines": [
+					"expression.collection.list"
+				]
+			},
+			{
+				"path": "expression.collection.list",
+				"within": [],
+				"test": []
+			}
+		],
+		"445": [
+			{
+				"path": "expression.collection.list",
+				"within": [],
+				"test": []
+			}
+		],
+		"446": [
+			{
+				"path": "declaration.type.struct.private",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								235
+							],
+							"slots": {
+								"446": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"446": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								387
+							],
+							"slots": {
+								"235": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"446": 0
+								}
+							},
+							{
+								"slots": {
+									"235": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								386
+							],
+							"slots": {
+								"387": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"446": 0
 								}
 							},
 							{
@@ -14106,7 +14692,7 @@
 								235
 							],
 							"slots": {
-								"427": 0
+								"446": 0
 							}
 						}
 					},
@@ -14115,7 +14701,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"446": 0
 								}
 							}
 						],
@@ -14134,7 +14720,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"446": 0
 								}
 							},
 							{
@@ -14158,7 +14744,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"446": 0
 								}
 							},
 							{
@@ -14201,7 +14787,7 @@
 								235
 							],
 							"slots": {
-								"427": 0
+								"446": 0
 							}
 						}
 					},
@@ -14210,7 +14796,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"446": 0
 								}
 							}
 						],
@@ -14229,7 +14815,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"446": 0
 								}
 							},
 							{
@@ -14253,7 +14839,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"446": 0
 								}
 							},
 							{
@@ -14296,7 +14882,7 @@
 								235
 							],
 							"slots": {
-								"427": 0
+								"446": 0
 							}
 						}
 					},
@@ -14305,7 +14891,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"446": 0
 								}
 							}
 						],
@@ -14324,7 +14910,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"446": 0
 								}
 							},
 							{
@@ -14348,7 +14934,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"446": 0
 								}
 							},
 							{
@@ -14391,7 +14977,7 @@
 								235
 							],
 							"slots": {
-								"427": 0
+								"446": 0
 							}
 						}
 					},
@@ -14400,7 +14986,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"446": 0
 								}
 							}
 						],
@@ -14432,7 +15018,7 @@
 								235
 							],
 							"slots": {
-								"427": 0
+								"446": 0
 							}
 						}
 					},
@@ -14441,7 +15027,7 @@
 						"via": [
 							{
 								"slots": {
-									"427": 0
+									"446": 0
 								}
 							}
 						],
@@ -14467,7 +15053,7 @@
 				"test": []
 			}
 		],
-		"428": [
+		"447": [
 			{
 				"path": "declaration.type.struct.tuple.private",
 				"within": [],
@@ -14481,7 +15067,7 @@
 								235
 							],
 							"slots": {
-								"428": 0
+								"447": 0
 							}
 						}
 					},
@@ -14490,7 +15076,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							}
 						],
@@ -14509,7 +15095,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							},
 							{
@@ -14533,7 +15119,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							},
 							{
@@ -14576,7 +15162,7 @@
 								235
 							],
 							"slots": {
-								"428": 0
+								"447": 0
 							}
 						}
 					},
@@ -14585,7 +15171,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							}
 						],
@@ -14604,7 +15190,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							},
 							{
@@ -14628,7 +15214,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							},
 							{
@@ -14672,7 +15258,7 @@
 								235
 							],
 							"slots": {
-								"428": 0
+								"447": 0
 							}
 						}
 					},
@@ -14681,7 +15267,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							}
 						],
@@ -14700,7 +15286,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							},
 							{
@@ -14724,7 +15310,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							},
 							{
@@ -14768,7 +15354,7 @@
 								235
 							],
 							"slots": {
-								"428": 0
+								"447": 0
 							}
 						}
 					},
@@ -14777,7 +15363,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							}
 						],
@@ -14796,7 +15382,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							},
 							{
@@ -14820,7 +15406,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							},
 							{
@@ -14864,7 +15450,7 @@
 								235
 							],
 							"slots": {
-								"428": 0
+								"447": 0
 							}
 						}
 					},
@@ -14873,7 +15459,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							}
 						],
@@ -14906,7 +15492,7 @@
 								235
 							],
 							"slots": {
-								"428": 0
+								"447": 0
 							}
 						}
 					},
@@ -14915,7 +15501,7 @@
 						"via": [
 							{
 								"slots": {
-									"428": 0
+									"447": 0
 								}
 							}
 						],
@@ -14950,7 +15536,7 @@
 				"test": []
 			}
 		],
-		"429": [
+		"448": [
 			{
 				"path": "declaration.type.struct.unit.private",
 				"within": [],
@@ -14964,7 +15550,7 @@
 								235
 							],
 							"slots": {
-								"429": 0
+								"448": 0
 							}
 						}
 					},
@@ -14973,7 +15559,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							}
 						],
@@ -14992,7 +15578,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							},
 							{
@@ -15016,7 +15602,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							},
 							{
@@ -15059,7 +15645,7 @@
 								235
 							],
 							"slots": {
-								"429": 0
+								"448": 0
 							}
 						}
 					},
@@ -15068,7 +15654,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							}
 						],
@@ -15087,7 +15673,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							},
 							{
@@ -15111,7 +15697,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							},
 							{
@@ -15155,7 +15741,7 @@
 								235
 							],
 							"slots": {
-								"429": 0
+								"448": 0
 							}
 						}
 					},
@@ -15164,7 +15750,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							}
 						],
@@ -15183,7 +15769,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							},
 							{
@@ -15207,7 +15793,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							},
 							{
@@ -15251,7 +15837,7 @@
 								235
 							],
 							"slots": {
-								"429": 0
+								"448": 0
 							}
 						}
 					},
@@ -15260,7 +15846,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							}
 						],
@@ -15279,7 +15865,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							},
 							{
@@ -15303,7 +15889,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							},
 							{
@@ -15347,7 +15933,7 @@
 								235
 							],
 							"slots": {
-								"429": 0
+								"448": 0
 							}
 						}
 					},
@@ -15356,7 +15942,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							}
 						],
@@ -15389,7 +15975,7 @@
 								235
 							],
 							"slots": {
-								"429": 0
+								"448": 0
 							}
 						}
 					},
@@ -15398,7 +15984,7 @@
 						"via": [
 							{
 								"slots": {
-									"429": 0
+									"448": 0
 								}
 							}
 						],
@@ -15429,592 +16015,6 @@
 			},
 			{
 				"path": "declaration.type.struct",
-				"within": [],
-				"test": []
-			}
-		],
-		"432": [
-			{
-				"path": "declaration.parameter",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "not",
-							"of": {
-								"op": "is",
-								"types": [
-									233,
-									232,
-									231
-								],
-								"slots": {
-									"432": 1
-								}
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								191
-							],
-							"slots": {
-								"432": 0
-							}
-						}
-					}
-				]
-			}
-		],
-		"433": [
-			{
-				"path": "argument",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								191
-							],
-							"slots": {
-								"433": 0
-							}
-						}
-					}
-				]
-			}
-		],
-		"434": [
-			{
-				"path": "declaration.member.field.private",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								235
-							],
-							"slots": {
-								"434": 1
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								387
-							],
-							"slots": {
-								"235": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							},
-							{
-								"slots": {
-									"235": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								386
-							],
-							"slots": {
-								"387": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							},
-							{
-								"slots": {
-									"235": 0
-								}
-							},
-							{
-								"slots": {
-									"387": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								496
-							],
-							"slots": {
-								"386": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.field"
-				]
-			},
-			{
-				"path": "declaration.member.field.public.internal",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								235
-							],
-							"slots": {
-								"434": 1
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								387
-							],
-							"slots": {
-								"235": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							},
-							{
-								"slots": {
-									"235": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								386
-							],
-							"slots": {
-								"387": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							},
-							{
-								"slots": {
-									"235": 0
-								}
-							},
-							{
-								"slots": {
-									"387": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								130
-							],
-							"slots": {
-								"386": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.field.public",
-					"declaration.member.field"
-				]
-			},
-			{
-				"path": "declaration.member.field.public.parent",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								235
-							],
-							"slots": {
-								"434": 1
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								387
-							],
-							"slots": {
-								"235": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							},
-							{
-								"slots": {
-									"235": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								386
-							],
-							"slots": {
-								"387": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							},
-							{
-								"slots": {
-									"235": 0
-								}
-							},
-							{
-								"slots": {
-									"387": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								129
-							],
-							"slots": {
-								"386": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.field.public",
-					"declaration.member.field"
-				]
-			},
-			{
-				"path": "declaration.member.field.public.restricted",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								235
-							],
-							"slots": {
-								"434": 1
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								387
-							],
-							"slots": {
-								"235": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							},
-							{
-								"slots": {
-									"235": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								386
-							],
-							"slots": {
-								"387": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							},
-							{
-								"slots": {
-									"235": 0
-								}
-							},
-							{
-								"slots": {
-									"387": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								385
-							],
-							"slots": {
-								"386": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.field.public",
-					"declaration.member.field"
-				]
-			},
-			{
-				"path": "declaration.member.field.public",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								235
-							],
-							"slots": {
-								"434": 1
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								387
-							],
-							"slots": {
-								"235": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.field"
-				]
-			},
-			{
-				"path": "declaration.member.field.public.internal",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								235
-							],
-							"slots": {
-								"434": 1
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"434": 1
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								491
-							],
-							"slots": {
-								"235": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.field.public",
-					"declaration.member.field"
-				]
-			},
-			{
-				"path": "declaration.member.field",
-				"within": [],
-				"test": []
-			}
-		],
-		"435": [
-			{
-				"path": "element.type_argument",
-				"within": [],
-				"test": []
-			}
-		],
-		"437": [
-			{
-				"path": "type.expression.parenthesized",
-				"within": [],
-				"test": []
-			}
-		],
-		"440": [
-			{
-				"path": "pattern.wildcard",
-				"within": [],
-				"test": []
-			}
-		],
-		"441": [
-			{
-				"path": "pattern.expression.parenthesized",
-				"within": [],
-				"test": []
-			}
-		],
-		"444": [
-			{
-				"path": "pattern.expression.binary.logical.or",
-				"within": [],
-				"test": []
-			}
-		],
-		"447": [
-			{
-				"path": "expression.collection.list.repeat",
-				"within": [],
-				"test": [],
-				"refines": [
-					"expression.collection.list"
-				]
-			},
-			{
-				"path": "expression.collection.list",
-				"within": [],
-				"test": []
-			}
-		],
-		"448": [
-			{
-				"path": "expression.collection.list",
 				"within": [],
 				"test": []
 			}
@@ -18502,7 +18502,7 @@
 		"337": "/",
 		"374": "unsafe",
 		"396": "..",
-		"440": "_",
+		"437": "_",
 		"491": "crate",
 		"496": "self"
 	},
@@ -23419,7 +23419,7 @@
 				}
 			}
 		},
-		"432": {
+		"429": {
 			"content": {
 				"exclusive": {
 					"types": [],
@@ -23459,7 +23459,7 @@
 				}
 			}
 		},
-		"433": {
+		"430": {
 			"expression": {
 				"async": {
 					"types": [],
@@ -23515,7 +23515,7 @@
 				}
 			}
 		},
-		"434": {
+		"431": {
 			"type": {
 				"exclusive": {
 					"types": [],
@@ -23548,7 +23548,7 @@
 				}
 			}
 		},
-		"435": {
+		"432": {
 			"content": {
 				"byte": {
 					"types": [],
@@ -23591,7 +23591,7 @@
 				}
 			}
 		},
-		"441": {
+		"438": {
 			"pattern": {
 				"byReference": {
 					"types": [
@@ -23624,7 +23624,7 @@
 				}
 			}
 		},
-		"445": {
+		"442": {
 			"pattern": {
 				"byReference": {
 					"types": [
@@ -23657,7 +23657,7 @@
 				}
 			}
 		},
-		"446": {
+		"443": {
 			"items": {
 				"byReference": {
 					"types": [
@@ -23690,7 +23690,7 @@
 				}
 			}
 		},
-		"447": {
+		"444": {
 			"element": {
 				"async": {
 					"types": [],

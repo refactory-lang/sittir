@@ -3742,81 +3742,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('struct_item_named', () => {
-		it('factory produces correct type', () => {
-			const node = ir.structItemNamed({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: [
-					{
-						$type: TSKindId.AttributedFieldDeclaration,
-						attributeItems: [],
-						fieldDeclaration: {
-							$type: TSKindId.FieldDeclaration,
-							name: { $type: TSKindId.Identifier, text: 'test' } as never,
-							type: TSKindId.UnitType as never
-						} as never
-					} as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.StructItemNamed);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.structItemNamed({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: [
-					{
-						$type: TSKindId.AttributedFieldDeclaration,
-						attributeItems: [],
-						fieldDeclaration: {
-							$type: TSKindId.FieldDeclaration,
-							name: { $type: TSKindId.Identifier, text: 'test' } as never,
-							type: TSKindId.UnitType as never
-						} as never
-					} as never
-				]
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('struct_item_tuple', () => {
-		it('factory produces correct type', () => {
-			const node = ir.structItemTuple({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: [
-					{ $type: TSKindId.AttributedOrderedField, attributeItems: [], type: TSKindId.UnitType as never } as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.StructItemTuple);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.structItemTuple({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: [
-					{ $type: TSKindId.AttributedOrderedField, attributeItems: [], type: TSKindId.UnitType as never } as never
-				]
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('struct_item_unit', () => {
-		it('factory produces correct type', () => {
-			const node = ir.structItemUnit({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
-			expect(node.$type).toBe(TSKindId.StructItemUnit);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.structItemUnit({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('parenthesized_trait_bound', () => {
 		it('factory produces correct type', () => {
 			const node = ir.parenthesizedTraitBound({ $type: TSKindId.Identifier, text: 'test' } as never);
@@ -3931,6 +3856,81 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render does not throw on minimal config', () => {
 			const node = ir.arrayExpressionList();
 			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('struct_item_named', () => {
+		it('factory produces correct type', () => {
+			const node = ir.structItemNamed({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				body: [
+					{
+						$type: TSKindId.AttributedFieldDeclaration,
+						attributeItems: [],
+						fieldDeclaration: {
+							$type: TSKindId.FieldDeclaration,
+							name: { $type: TSKindId.Identifier, text: 'test' } as never,
+							type: TSKindId.UnitType as never
+						} as never
+					} as never
+				]
+			});
+			expect(node.$type).toBe(TSKindId.StructItemNamed);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.structItemNamed({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				body: [
+					{
+						$type: TSKindId.AttributedFieldDeclaration,
+						attributeItems: [],
+						fieldDeclaration: {
+							$type: TSKindId.FieldDeclaration,
+							name: { $type: TSKindId.Identifier, text: 'test' } as never,
+							type: TSKindId.UnitType as never
+						} as never
+					} as never
+				]
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('struct_item_tuple', () => {
+		it('factory produces correct type', () => {
+			const node = ir.structItemTuple({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				body: [
+					{ $type: TSKindId.AttributedOrderedField, attributeItems: [], type: TSKindId.UnitType as never } as never
+				]
+			});
+			expect(node.$type).toBe(TSKindId.StructItemTuple);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.structItemTuple({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				body: [
+					{ $type: TSKindId.AttributedOrderedField, attributeItems: [], type: TSKindId.UnitType as never } as never
+				]
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('struct_item_unit', () => {
+		it('factory produces correct type', () => {
+			const node = ir.structItemUnit({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			expect(node.$type).toBe(TSKindId.StructItemUnit);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.structItemUnit({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 

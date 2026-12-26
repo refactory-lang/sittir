@@ -422,6 +422,11 @@ const CLOSURE_BODY_BAR_MISREAD = [
 	{ text: 'fn f(b: u8) { let _ = |a: u8, | b | 0; }\n', form: [{ symbol: 'identifier' }, '|', { symbol: 'integer_literal' }], kind: 'binary_expression', read: 'or_pattern' }
 ] as const;
 
+const UNIT_STRUCT_WHERE_WITNESSES = [
+	{ text: 'struct S<T> where T: Copy;\n', form: ['struct', { symbol: '_type_identifier' }, { symbol: 'type_parameters' }, { symbol: 'where_clause' }, ';'], kind: 'struct_item' },
+	{ text: 'struct S where u8: Copy;\n', form: ['struct', { symbol: '_type_identifier' }, { symbol: 'where_clause' }, ';'], kind: 'struct_item' }
+] as const;
+
 const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe', 'safe')));
 
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
@@ -958,8 +963,6 @@ export default grammar(enrich(base), wire({
 		range_pattern_bounded: { '.': refine({ exclusive: { 1: '..' }, inclusive: { 1: '..=' }, legacy: { 1: '...' } }, { default: 'exclusive' }) },
 		range_pattern_upper_bounded: { '.': refine({ exclusive: { 0: '..' }, inclusive: { 0: '..=' } }, { default: 'exclusive' }) },
 
-		struct_item: { '4/0': variant('named'), '4/1': variant('tuple'), '4/2': variant('unit') },
-
 		// `self` at a path's root names the current module; everywhere else
 		// it is the receiver. The alias gives the module reading its own kind.
 		_path: [{ '0': alias('self_module') }, { '.': orKeyword('safe') }],
@@ -1386,6 +1389,9 @@ export default grammar(enrich(base), wire({
 			($, original) => seq(original.members[0], ...functionQualifiers($, itemSafety()), $._function_signature, ';')
 		),
 		static_item: reauthored('rejects-valid-syntax', STATIC_SAFETY_WITNESSES, ($, original) => seq(original.members[0], itemSafety(), ...original.members.slice(1))),
+		struct_item: reauthored('rejects-valid-syntax', UNIT_STRUCT_WHERE_WITNESSES, ($, original) =>
+			edit(original, { '4/2': ($$) => seq(optional($$.where_clause), ';') }, { '4/0': variant('named'), '4/1': variant('tuple'), '4/2': variant('unit') })
+		),
 		type_parameters: reauthored('accepts-invalid-syntax', TYPE_PARAMETER_METAVARIABLE_WITNESSES, ($, original) =>
 			edit(original, { 'elements:/item:': narrow.except(match('attributed_type_parameter', [match('metavariable')])) })
 		),

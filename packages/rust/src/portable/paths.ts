@@ -300,7 +300,7 @@ export const fixedText = (kind: number): any => {
 			return 'unsafe';
 		case 396:
 			return '..';
-		case 440:
+		case 437:
 			return '_';
 		case 491:
 			return 'crate';
@@ -1051,7 +1051,43 @@ export const pathOf425 = (node: any): any => {
 	return 'pattern.expression.range';
 };
 
-export const pathOf427 = (node: any): any => {
+export const pathOf429 = (node: any): any => {
+	const node_attributeItem = storedSlotRead(node, 'attributeItem', '_attribute_item');
+	const node_attributeItem_items = presentItems(node_attributeItem);
+	const node_content = node.content();
+	const held0 =
+		holds15(node_attributeItem_items) && !presentItems(node_content).some((item0: any) => kinds1(valueKind(item0)));
+	if (held0) return 'declaration.parameter';
+	return undefined;
+};
+
+export const pathOf430 = (node: any): any => {
+	const node_attributeItems = storedSlotRead(node, 'attributeItems', '_attribute_item');
+	const node_attributeItems_items = presentItems(node_attributeItems);
+	const held0 = holds15(node_attributeItems_items);
+	if (held0) return 'argument';
+	return undefined;
+};
+
+export const pathOf431 = (node: any): any => {
+	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
+	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
+	const held0 = holds3(node_visibilityModifier_items);
+	if (held0) return 'declaration.member.field.private';
+	const held1 = holds4(node_visibilityModifier_items);
+	if (held1) return 'declaration.member.field.public.internal';
+	const held2 = holds5(node_visibilityModifier_items);
+	if (held2) return 'declaration.member.field.public.parent';
+	const held3 = holds6(node_visibilityModifier_items);
+	if (held3) return 'declaration.member.field.public.restricted';
+	const held4 = holds7(node_visibilityModifier_items);
+	const held5 = holds8(node_visibilityModifier_items);
+	if (held4 && !held5) return 'declaration.member.field.public';
+	if (held5) return 'declaration.member.field.public.internal';
+	return 'declaration.member.field';
+};
+
+export const pathOf446 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -1069,7 +1105,7 @@ export const pathOf427 = (node: any): any => {
 	return 'declaration.type.struct';
 };
 
-export const pathOf428 = (node: any): any => {
+export const pathOf447 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -1087,7 +1123,7 @@ export const pathOf428 = (node: any): any => {
 	return 'declaration.type.struct.tuple';
 };
 
-export const pathOf429 = (node: any): any => {
+export const pathOf448 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
@@ -1103,42 +1139,6 @@ export const pathOf429 = (node: any): any => {
 	if (held4 && !held5) return 'declaration.type.struct.unit.public';
 	if (held5) return 'declaration.type.struct.unit.public.internal';
 	return 'declaration.type.struct.unit';
-};
-
-export const pathOf432 = (node: any): any => {
-	const node_attributeItem = storedSlotRead(node, 'attributeItem', '_attribute_item');
-	const node_attributeItem_items = presentItems(node_attributeItem);
-	const node_content = node.content();
-	const held0 =
-		holds15(node_attributeItem_items) && !presentItems(node_content).some((item0: any) => kinds1(valueKind(item0)));
-	if (held0) return 'declaration.parameter';
-	return undefined;
-};
-
-export const pathOf433 = (node: any): any => {
-	const node_attributeItems = storedSlotRead(node, 'attributeItems', '_attribute_item');
-	const node_attributeItems_items = presentItems(node_attributeItems);
-	const held0 = holds15(node_attributeItems_items);
-	if (held0) return 'argument';
-	return undefined;
-};
-
-export const pathOf434 = (node: any): any => {
-	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
-	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
-	const held0 = holds3(node_visibilityModifier_items);
-	if (held0) return 'declaration.member.field.private';
-	const held1 = holds4(node_visibilityModifier_items);
-	if (held1) return 'declaration.member.field.public.internal';
-	const held2 = holds5(node_visibilityModifier_items);
-	if (held2) return 'declaration.member.field.public.parent';
-	const held3 = holds6(node_visibilityModifier_items);
-	if (held3) return 'declaration.member.field.public.restricted';
-	const held4 = holds7(node_visibilityModifier_items);
-	const held5 = holds8(node_visibilityModifier_items);
-	if (held4 && !held5) return 'declaration.member.field.public';
-	if (held5) return 'declaration.member.field.public.internal';
-	return 'declaration.member.field';
 };
 
 export const pathOf495 = (node: any): any => {

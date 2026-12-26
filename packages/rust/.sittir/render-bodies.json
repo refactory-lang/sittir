@@ -7873,6 +7873,20 @@
 			]
 		},
 		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "where_clause",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "where_clause"
+						}
+					]
+				}
+			]
+		},
+		{
 			"kind": "seam",
 			"field": "semi_before"
 		},

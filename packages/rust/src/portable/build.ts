@@ -2288,7 +2288,7 @@ type _I20 =
 	  >
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>,
-			declaration_parameter$432$Slots
+			declaration_parameter$429$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.parameter', 'parameter', 'attributed_parameter' | 'parameter'>,
@@ -2296,7 +2296,7 @@ type _I20 =
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.parameter', 'parameter', 'attributed_parameter' | 'parameter'>,
-			declaration_parameter$432$Slots
+			declaration_parameter$429$Slots
 	  >
 	| RustMap['nodes']['declaration.parameter']
 	| ArmInput<BuildInput<RustMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
@@ -3291,56 +3291,56 @@ type _I25 =
 type _I26 =
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field', 'attributed_ordered_field'>,
-			declaration_member_field$434$Slots
+			declaration_member_field$431$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field', 'field', 'attributed_ordered_field'>,
-			declaration_member_field$434$Slots
+			declaration_member_field$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field']
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.private', 'attributed_ordered_field'>,
-			declaration_member_field_private$434$Slots
+			declaration_member_field_private$431$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.private', 'private', 'attributed_ordered_field'>,
-			declaration_member_field_private$434$Slots
+			declaration_member_field_private$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.private']
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public', 'attributed_ordered_field'>,
-			declaration_member_field_public$434$Slots
+			declaration_member_field_public$431$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public', 'public', 'attributed_ordered_field'>,
-			declaration_member_field_public$434$Slots
+			declaration_member_field_public$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public']
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.internal', 'attributed_ordered_field'>,
-			declaration_member_field_public_internal$434$Slots
+			declaration_member_field_public_internal$431$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal', 'attributed_ordered_field'>,
-			declaration_member_field_public_internal$434$Slots
+			declaration_member_field_public_internal$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.internal']
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.parent', 'attributed_ordered_field'>,
-			declaration_member_field_public_parent$434$Slots
+			declaration_member_field_public_parent$431$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public.parent', 'parent', 'attributed_ordered_field'>,
-			declaration_member_field_public_parent$434$Slots
+			declaration_member_field_public_parent$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.parent']
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.restricted', 'attributed_ordered_field'>,
-			declaration_member_field_public_restricted$434$Slots
+			declaration_member_field_public_restricted$431$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted', 'attributed_ordered_field'>,
-			declaration_member_field_public_restricted$434$Slots
+			declaration_member_field_public_restricted$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.restricted'];
 type _I27 =
@@ -5037,14 +5037,14 @@ type _I34 =
 	| RustMap['nodes']['statement.block'];
 type _I35 =
 	| ArmInput<BuildInput<RustMap, 'declaration.member.field', 'field_declaration'>, declaration_member_field$203$Slots>
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field', 'field_declaration'>, declaration_member_field$434$Slots>
+	| ArmInput<BuildInput<RustMap, 'declaration.member.field', 'field_declaration'>, declaration_member_field$431$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field', 'field', 'field_declaration'>,
 			declaration_member_field$203$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field', 'field', 'field_declaration'>,
-			declaration_member_field$434$Slots
+			declaration_member_field$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field']
 	| ArmInput<
@@ -5053,7 +5053,7 @@ type _I35 =
 	  >
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.private', 'field_declaration'>,
-			declaration_member_field_private$434$Slots
+			declaration_member_field_private$431$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.private', 'private', 'field_declaration'>,
@@ -5061,7 +5061,7 @@ type _I35 =
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.private', 'private', 'field_declaration'>,
-			declaration_member_field_private$434$Slots
+			declaration_member_field_private$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.private']
 	| ArmInput<
@@ -5070,7 +5070,7 @@ type _I35 =
 	  >
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public', 'field_declaration'>,
-			declaration_member_field_public$434$Slots
+			declaration_member_field_public$431$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public', 'public', 'field_declaration'>,
@@ -5078,7 +5078,7 @@ type _I35 =
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public', 'public', 'field_declaration'>,
-			declaration_member_field_public$434$Slots
+			declaration_member_field_public$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public']
 	| ArmInput<
@@ -5087,7 +5087,7 @@ type _I35 =
 	  >
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>,
-			declaration_member_field_public_internal$434$Slots
+			declaration_member_field_public_internal$431$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal', 'field_declaration'>,
@@ -5095,7 +5095,7 @@ type _I35 =
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal', 'field_declaration'>,
-			declaration_member_field_public_internal$434$Slots
+			declaration_member_field_public_internal$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.internal']
 	| ArmInput<
@@ -5104,7 +5104,7 @@ type _I35 =
 	  >
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>,
-			declaration_member_field_public_parent$434$Slots
+			declaration_member_field_public_parent$431$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public.parent', 'parent', 'field_declaration'>,
@@ -5112,7 +5112,7 @@ type _I35 =
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public.parent', 'parent', 'field_declaration'>,
-			declaration_member_field_public_parent$434$Slots
+			declaration_member_field_public_parent$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.parent']
 	| ArmInput<
@@ -5121,7 +5121,7 @@ type _I35 =
 	  >
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>,
-			declaration_member_field_public_restricted$434$Slots
+			declaration_member_field_public_restricted$431$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted', 'field_declaration'>,
@@ -5129,7 +5129,7 @@ type _I35 =
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted', 'field_declaration'>,
-			declaration_member_field_public_restricted$434$Slots
+			declaration_member_field_public_restricted$431$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.restricted'];
 type _I36 =
@@ -7753,11 +7753,11 @@ type _I73 =
 	| RustMap['nodes']['type.expression.instantiation']
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>,
-			type_expression_parenthesized$437$Slots
+			type_expression_parenthesized$434$Slots
 	  >
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_trait_bound'>,
-			type_expression_parenthesized$437$Slots
+			type_expression_parenthesized$434$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized'];
 type _I74 =
@@ -7823,8 +7823,8 @@ type _I75 =
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation'];
 type argument$Slots = {
-	readonly attributes: argument$433_attributes$Item;
-	readonly value: argument$433_value$Item;
+	readonly attributes: argument$430_attributes$Item;
+	readonly value: argument$430_value$Item;
 };
 type attribute$Slots = {
 	readonly path: attribute$193_path$Item;
@@ -8165,94 +8165,94 @@ type declaration_member_field$203$Slots = {
 	readonly attributes: declaration_member_field$203_attributes$Item;
 	readonly type: declaration_member_field$203_type$Item;
 };
-type declaration_member_field$203_434$Slots = {
-	readonly attributes: declaration_member_field$203_attributes$Item | declaration_member_field$434_attributes$Item;
-	readonly type: declaration_member_field$203_type$Item | declaration_member_field$434_type$Item;
+type declaration_member_field$203_431$Slots = {
+	readonly attributes: declaration_member_field$203_attributes$Item | declaration_member_field$431_attributes$Item;
+	readonly type: declaration_member_field$203_type$Item | declaration_member_field$431_type$Item;
 };
-type declaration_member_field$434$Slots = {
-	readonly attributes: declaration_member_field$434_attributes$Item;
-	readonly type: declaration_member_field$434_type$Item;
+type declaration_member_field$431$Slots = {
+	readonly attributes: declaration_member_field$431_attributes$Item;
+	readonly type: declaration_member_field$431_type$Item;
 };
 type declaration_member_field_private$203$Slots = {
 	readonly attributes: declaration_member_field_private$203_attributes$Item;
 	readonly type: declaration_member_field_private$203_type$Item;
 };
-type declaration_member_field_private$203_434$Slots = {
+type declaration_member_field_private$203_431$Slots = {
 	readonly attributes:
 		| declaration_member_field_private$203_attributes$Item
-		| declaration_member_field_private$434_attributes$Item;
-	readonly type: declaration_member_field_private$203_type$Item | declaration_member_field_private$434_type$Item;
+		| declaration_member_field_private$431_attributes$Item;
+	readonly type: declaration_member_field_private$203_type$Item | declaration_member_field_private$431_type$Item;
 };
-type declaration_member_field_private$434$Slots = {
-	readonly attributes: declaration_member_field_private$434_attributes$Item;
-	readonly type: declaration_member_field_private$434_type$Item;
+type declaration_member_field_private$431$Slots = {
+	readonly attributes: declaration_member_field_private$431_attributes$Item;
+	readonly type: declaration_member_field_private$431_type$Item;
 };
 type declaration_member_field_public$203$Slots = {
 	readonly attributes: declaration_member_field_public$203_attributes$Item;
 	readonly type: declaration_member_field_public$203_type$Item;
 };
-type declaration_member_field_public$203_434$Slots = {
+type declaration_member_field_public$203_431$Slots = {
 	readonly attributes:
 		| declaration_member_field_public$203_attributes$Item
-		| declaration_member_field_public$434_attributes$Item;
-	readonly type: declaration_member_field_public$203_type$Item | declaration_member_field_public$434_type$Item;
+		| declaration_member_field_public$431_attributes$Item;
+	readonly type: declaration_member_field_public$203_type$Item | declaration_member_field_public$431_type$Item;
 };
-type declaration_member_field_public$434$Slots = {
-	readonly attributes: declaration_member_field_public$434_attributes$Item;
-	readonly type: declaration_member_field_public$434_type$Item;
+type declaration_member_field_public$431$Slots = {
+	readonly attributes: declaration_member_field_public$431_attributes$Item;
+	readonly type: declaration_member_field_public$431_type$Item;
 };
 type declaration_member_field_public_internal$203$Slots = {
 	readonly attributes: declaration_member_field_public_internal$203_attributes$Item;
 	readonly type: declaration_member_field_public_internal$203_type$Item;
 };
-type declaration_member_field_public_internal$203_434$Slots = {
+type declaration_member_field_public_internal$203_431$Slots = {
 	readonly attributes:
 		| declaration_member_field_public_internal$203_attributes$Item
-		| declaration_member_field_public_internal$434_attributes$Item;
+		| declaration_member_field_public_internal$431_attributes$Item;
 	readonly type:
 		| declaration_member_field_public_internal$203_type$Item
-		| declaration_member_field_public_internal$434_type$Item;
+		| declaration_member_field_public_internal$431_type$Item;
 };
-type declaration_member_field_public_internal$434$Slots = {
-	readonly attributes: declaration_member_field_public_internal$434_attributes$Item;
-	readonly type: declaration_member_field_public_internal$434_type$Item;
+type declaration_member_field_public_internal$431$Slots = {
+	readonly attributes: declaration_member_field_public_internal$431_attributes$Item;
+	readonly type: declaration_member_field_public_internal$431_type$Item;
 };
 type declaration_member_field_public_parent$203$Slots = {
 	readonly attributes: declaration_member_field_public_parent$203_attributes$Item;
 	readonly type: declaration_member_field_public_parent$203_type$Item;
 };
-type declaration_member_field_public_parent$203_434$Slots = {
+type declaration_member_field_public_parent$203_431$Slots = {
 	readonly attributes:
 		| declaration_member_field_public_parent$203_attributes$Item
-		| declaration_member_field_public_parent$434_attributes$Item;
+		| declaration_member_field_public_parent$431_attributes$Item;
 	readonly type:
 		| declaration_member_field_public_parent$203_type$Item
-		| declaration_member_field_public_parent$434_type$Item;
+		| declaration_member_field_public_parent$431_type$Item;
 };
-type declaration_member_field_public_parent$434$Slots = {
-	readonly attributes: declaration_member_field_public_parent$434_attributes$Item;
-	readonly type: declaration_member_field_public_parent$434_type$Item;
+type declaration_member_field_public_parent$431$Slots = {
+	readonly attributes: declaration_member_field_public_parent$431_attributes$Item;
+	readonly type: declaration_member_field_public_parent$431_type$Item;
 };
 type declaration_member_field_public_restricted$203$Slots = {
 	readonly attributes: declaration_member_field_public_restricted$203_attributes$Item;
 	readonly path: declaration_member_field_public_restricted$203_path$Item;
 	readonly type: declaration_member_field_public_restricted$203_type$Item;
 };
-type declaration_member_field_public_restricted$203_434$Slots = {
+type declaration_member_field_public_restricted$203_431$Slots = {
 	readonly attributes:
 		| declaration_member_field_public_restricted$203_attributes$Item
-		| declaration_member_field_public_restricted$434_attributes$Item;
+		| declaration_member_field_public_restricted$431_attributes$Item;
 	readonly path:
 		| declaration_member_field_public_restricted$203_path$Item
-		| declaration_member_field_public_restricted$434_path$Item;
+		| declaration_member_field_public_restricted$431_path$Item;
 	readonly type:
 		| declaration_member_field_public_restricted$203_type$Item
-		| declaration_member_field_public_restricted$434_type$Item;
+		| declaration_member_field_public_restricted$431_type$Item;
 };
-type declaration_member_field_public_restricted$434$Slots = {
-	readonly attributes: declaration_member_field_public_restricted$434_attributes$Item;
-	readonly path: declaration_member_field_public_restricted$434_path$Item;
-	readonly type: declaration_member_field_public_restricted$434_type$Item;
+type declaration_member_field_public_restricted$431$Slots = {
+	readonly attributes: declaration_member_field_public_restricted$431_attributes$Item;
+	readonly path: declaration_member_field_public_restricted$431_path$Item;
+	readonly type: declaration_member_field_public_restricted$431_type$Item;
 };
 type declaration_member_method$Slots = {
 	readonly bounds: declaration_member_method$495_bounds$Item;
@@ -8549,20 +8549,20 @@ type declaration_parameter$233$Slots = {
 	readonly name: declaration_parameter$233_name$Item;
 	readonly type: declaration_parameter$233_type$Item;
 };
-type declaration_parameter$432$Slots = {
-	readonly attributes: declaration_parameter$432_attributes$Item;
+type declaration_parameter$429$Slots = {
+	readonly attributes: declaration_parameter$429_attributes$Item;
 	readonly name: never;
-	readonly type: declaration_parameter$432_type$Item;
+	readonly type: declaration_parameter$429_type$Item;
 };
 type declaration_parameter$489$Slots = {
 	readonly attributes: never;
 	readonly name: declaration_parameter$489_name$Item;
 	readonly type: never;
 };
-type declaration_parameter$489_233_432$Slots = {
-	readonly attributes: declaration_parameter$233_attributes$Item | declaration_parameter$432_attributes$Item;
+type declaration_parameter$489_233_429$Slots = {
+	readonly attributes: declaration_parameter$233_attributes$Item | declaration_parameter$429_attributes$Item;
 	readonly name: declaration_parameter$233_name$Item | declaration_parameter$489_name$Item;
-	readonly type: declaration_parameter$233_type$Item | declaration_parameter$432_type$Item;
+	readonly type: declaration_parameter$233_type$Item | declaration_parameter$429_type$Item;
 };
 type declaration_parameter_receiver$Slots = {
 	readonly attributes:
@@ -8657,92 +8657,101 @@ type declaration_type_parameter_value$Slots = {
 	readonly type: declaration_type_parameter_value$220_type$Item;
 };
 type declaration_type_struct$Slots = {
-	readonly bounds: declaration_type_struct$427_bounds$Item | declaration_type_struct$428_bounds$Item;
+	readonly bounds:
+		| declaration_type_struct$446_bounds$Item
+		| declaration_type_struct$447_bounds$Item
+		| declaration_type_struct$448_bounds$Item;
 	readonly fields:
-		| declaration_type_struct$427_fields$item$Item
-		| declaration_type_struct$427_fields$kind$Item
-		| declaration_type_struct$428_fields$item$Item
-		| declaration_type_struct$428_fields$kind$Item;
+		| declaration_type_struct$446_fields$item$Item
+		| declaration_type_struct$446_fields$kind$Item
+		| declaration_type_struct$447_fields$item$Item
+		| declaration_type_struct$447_fields$kind$Item;
 	readonly typeParameters:
-		| declaration_type_struct$427_typeParameters$item$Item
-		| declaration_type_struct$428_typeParameters$item$Item
-		| declaration_type_struct$429_typeParameters$item$Item;
+		| declaration_type_struct$446_typeParameters$item$Item
+		| declaration_type_struct$447_typeParameters$item$Item
+		| declaration_type_struct$448_typeParameters$item$Item;
 };
 type declaration_type_struct_private$Slots = {
-	readonly bounds: declaration_type_struct_private$427_bounds$Item;
-	readonly fields: declaration_type_struct_private$427_fields$item$Item;
-	readonly typeParameters: declaration_type_struct_private$427_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_private$446_bounds$Item;
+	readonly fields: declaration_type_struct_private$446_fields$item$Item;
+	readonly typeParameters: declaration_type_struct_private$446_typeParameters$item$Item;
 };
 type declaration_type_struct_public$Slots = {
-	readonly bounds: declaration_type_struct_public$427_bounds$Item;
-	readonly fields: declaration_type_struct_public$427_fields$item$Item;
-	readonly typeParameters: declaration_type_struct_public$427_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_public$446_bounds$Item;
+	readonly fields: declaration_type_struct_public$446_fields$item$Item;
+	readonly typeParameters: declaration_type_struct_public$446_typeParameters$item$Item;
 };
 type declaration_type_struct_public_internal$Slots = {
-	readonly bounds: declaration_type_struct_public_internal$427_bounds$Item;
-	readonly fields: declaration_type_struct_public_internal$427_fields$item$Item;
-	readonly typeParameters: declaration_type_struct_public_internal$427_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_public_internal$446_bounds$Item;
+	readonly fields: declaration_type_struct_public_internal$446_fields$item$Item;
+	readonly typeParameters: declaration_type_struct_public_internal$446_typeParameters$item$Item;
 };
 type declaration_type_struct_public_parent$Slots = {
-	readonly bounds: declaration_type_struct_public_parent$427_bounds$Item;
-	readonly fields: declaration_type_struct_public_parent$427_fields$item$Item;
-	readonly typeParameters: declaration_type_struct_public_parent$427_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_public_parent$446_bounds$Item;
+	readonly fields: declaration_type_struct_public_parent$446_fields$item$Item;
+	readonly typeParameters: declaration_type_struct_public_parent$446_typeParameters$item$Item;
 };
 type declaration_type_struct_public_restricted$Slots = {
-	readonly bounds: declaration_type_struct_public_restricted$427_bounds$Item;
-	readonly fields: declaration_type_struct_public_restricted$427_fields$item$Item;
-	readonly path: declaration_type_struct_public_restricted$427_path$Item;
-	readonly typeParameters: declaration_type_struct_public_restricted$427_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_public_restricted$446_bounds$Item;
+	readonly fields: declaration_type_struct_public_restricted$446_fields$item$Item;
+	readonly path: declaration_type_struct_public_restricted$446_path$Item;
+	readonly typeParameters: declaration_type_struct_public_restricted$446_typeParameters$item$Item;
 };
 type declaration_type_struct_tuple$Slots = {
-	readonly bounds: declaration_type_struct_tuple$428_bounds$Item;
-	readonly fields: declaration_type_struct_tuple$428_fields$item$Item;
-	readonly typeParameters: declaration_type_struct_tuple$428_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_tuple$447_bounds$Item;
+	readonly fields: declaration_type_struct_tuple$447_fields$item$Item;
+	readonly typeParameters: declaration_type_struct_tuple$447_typeParameters$item$Item;
 };
 type declaration_type_struct_tuple_private$Slots = {
-	readonly bounds: declaration_type_struct_tuple_private$428_bounds$Item;
-	readonly fields: declaration_type_struct_tuple_private$428_fields$item$Item;
-	readonly typeParameters: declaration_type_struct_tuple_private$428_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_tuple_private$447_bounds$Item;
+	readonly fields: declaration_type_struct_tuple_private$447_fields$item$Item;
+	readonly typeParameters: declaration_type_struct_tuple_private$447_typeParameters$item$Item;
 };
 type declaration_type_struct_tuple_public$Slots = {
-	readonly bounds: declaration_type_struct_tuple_public$428_bounds$Item;
-	readonly fields: declaration_type_struct_tuple_public$428_fields$item$Item;
-	readonly typeParameters: declaration_type_struct_tuple_public$428_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_tuple_public$447_bounds$Item;
+	readonly fields: declaration_type_struct_tuple_public$447_fields$item$Item;
+	readonly typeParameters: declaration_type_struct_tuple_public$447_typeParameters$item$Item;
 };
 type declaration_type_struct_tuple_public_internal$Slots = {
-	readonly bounds: declaration_type_struct_tuple_public_internal$428_bounds$Item;
-	readonly fields: declaration_type_struct_tuple_public_internal$428_fields$item$Item;
-	readonly typeParameters: declaration_type_struct_tuple_public_internal$428_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_tuple_public_internal$447_bounds$Item;
+	readonly fields: declaration_type_struct_tuple_public_internal$447_fields$item$Item;
+	readonly typeParameters: declaration_type_struct_tuple_public_internal$447_typeParameters$item$Item;
 };
 type declaration_type_struct_tuple_public_parent$Slots = {
-	readonly bounds: declaration_type_struct_tuple_public_parent$428_bounds$Item;
-	readonly fields: declaration_type_struct_tuple_public_parent$428_fields$item$Item;
-	readonly typeParameters: declaration_type_struct_tuple_public_parent$428_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_tuple_public_parent$447_bounds$Item;
+	readonly fields: declaration_type_struct_tuple_public_parent$447_fields$item$Item;
+	readonly typeParameters: declaration_type_struct_tuple_public_parent$447_typeParameters$item$Item;
 };
 type declaration_type_struct_tuple_public_restricted$Slots = {
-	readonly bounds: declaration_type_struct_tuple_public_restricted$428_bounds$Item;
-	readonly fields: declaration_type_struct_tuple_public_restricted$428_fields$item$Item;
-	readonly path: declaration_type_struct_tuple_public_restricted$428_path$Item;
-	readonly typeParameters: declaration_type_struct_tuple_public_restricted$428_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_tuple_public_restricted$447_bounds$Item;
+	readonly fields: declaration_type_struct_tuple_public_restricted$447_fields$item$Item;
+	readonly path: declaration_type_struct_tuple_public_restricted$447_path$Item;
+	readonly typeParameters: declaration_type_struct_tuple_public_restricted$447_typeParameters$item$Item;
 };
 type declaration_type_struct_unit$Slots = {
-	readonly typeParameters: declaration_type_struct_unit$429_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_unit$448_bounds$Item;
+	readonly typeParameters: declaration_type_struct_unit$448_typeParameters$item$Item;
 };
 type declaration_type_struct_unit_private$Slots = {
-	readonly typeParameters: declaration_type_struct_unit_private$429_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_unit_private$448_bounds$Item;
+	readonly typeParameters: declaration_type_struct_unit_private$448_typeParameters$item$Item;
 };
 type declaration_type_struct_unit_public$Slots = {
-	readonly typeParameters: declaration_type_struct_unit_public$429_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_unit_public$448_bounds$Item;
+	readonly typeParameters: declaration_type_struct_unit_public$448_typeParameters$item$Item;
 };
 type declaration_type_struct_unit_public_internal$Slots = {
-	readonly typeParameters: declaration_type_struct_unit_public_internal$429_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_unit_public_internal$448_bounds$Item;
+	readonly typeParameters: declaration_type_struct_unit_public_internal$448_typeParameters$item$Item;
 };
 type declaration_type_struct_unit_public_parent$Slots = {
-	readonly typeParameters: declaration_type_struct_unit_public_parent$429_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_unit_public_parent$448_bounds$Item;
+	readonly typeParameters: declaration_type_struct_unit_public_parent$448_typeParameters$item$Item;
 };
 type declaration_type_struct_unit_public_restricted$Slots = {
-	readonly path: declaration_type_struct_unit_public_restricted$429_path$Item;
-	readonly typeParameters: declaration_type_struct_unit_public_restricted$429_typeParameters$item$Item;
+	readonly bounds: declaration_type_struct_unit_public_restricted$448_bounds$Item;
+	readonly path: declaration_type_struct_unit_public_restricted$448_path$Item;
+	readonly typeParameters: declaration_type_struct_unit_public_restricted$448_typeParameters$item$Item;
 };
 type declaration_type_type_alias$Slots = {
 	readonly bounds: declaration_type_type_alias$208_bounds$Item | declaration_type_type_alias$208_bounds$1$Item;
@@ -8869,8 +8878,8 @@ type element_struct_field$Slots = {
 	readonly value: element_struct_field$283_value$Item;
 };
 type element_type_argument$Slots = {
-	readonly argument: element_type_argument$435_argument$Item;
-	readonly bounds: element_type_argument$435_bounds$Item;
+	readonly argument: element_type_argument$432_argument$Item;
+	readonly bounds: element_type_argument$432_bounds$Item;
 };
 type element_type_binding$Slots = {
 	readonly type: element_type_binding$249_type$Item;
@@ -9018,11 +9027,11 @@ type expression_cast_conversion$Slots = {
 	readonly type: expression_cast_conversion$271_type$Item;
 };
 type expression_collection_list$Slots = {
-	readonly elements: expression_collection_list$448_elements$item$Item;
+	readonly elements: expression_collection_list$445_elements$item$Item;
 };
 type expression_collection_list_repeat$Slots = {
-	readonly element: expression_collection_list_repeat$447_element$Item;
-	readonly length: expression_collection_list_repeat$447_length$Item;
+	readonly element: expression_collection_list_repeat$444_element$Item;
+	readonly length: expression_collection_list_repeat$444_length$Item;
 };
 type expression_collection_struct$Slots = {
 	readonly fields: expression_collection_struct$280_fields$item$Item;
@@ -9145,7 +9154,7 @@ type pattern_element_struct_field$Slots = {
 	readonly pattern: pattern_element_struct_field$420_pattern$Item;
 };
 type pattern_expression_binary_logical_or$Slots = {
-	readonly patterns: pattern_expression_binary_logical_or$444_patterns$Item;
+	readonly patterns: pattern_expression_binary_logical_or$441_patterns$Item;
 };
 type pattern_expression_call_construct$Slots = {
 	readonly arguments: pattern_expression_call_construct$316_arguments$item$Item;
@@ -9166,7 +9175,7 @@ type pattern_expression_instantiation$Slots = {
 	readonly typeArguments: pattern_expression_instantiation$313_typeArguments$item$Item;
 };
 type pattern_expression_parenthesized$Slots = {
-	readonly pattern: pattern_expression_parenthesized$441_pattern$Item;
+	readonly pattern: pattern_expression_parenthesized$438_pattern$Item;
 };
 type pattern_expression_range$Slots = {
 	readonly start: pattern_expression_range$426_start$Item;
@@ -9303,8 +9312,8 @@ type type_expression_instantiation_turbofish$Slots = {
 type type_expression_parenthesized$363$Slots = {
 	readonly type: type_expression_parenthesized$363_type$Item;
 };
-type type_expression_parenthesized$437$Slots = {
-	readonly type: type_expression_parenthesized$437_type$Item;
+type type_expression_parenthesized$434$Slots = {
+	readonly type: type_expression_parenthesized$434_type$Item;
 };
 type type_expression_reference$Slots = {
 	readonly type: type_expression_reference$250_type$Item;
@@ -9316,8 +9325,8 @@ type type_qualified$Slots = {
 	readonly trait: type_qualified$237_trait$Item;
 	readonly type: type_qualified$237_type$Item;
 };
-type argument$433_attributes$Item = _I0;
-const argument$433_attributes = (value: argument$Slots['attributes']) => {
+type argument$430_attributes$Item = _I0;
+const argument$430_attributes = (value: argument$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('argument.attributes', value);
 	}
@@ -9338,8 +9347,8 @@ const argument$433_attributes = (value: argument$Slots['attributes']) => {
 			return unbuilt('argument.attributes', value);
 	}
 };
-type argument$433_value$Item = _I1 | RustMap['narrowings']['argument']['value']['identifier.qualified'];
-const argument$433_value = (value: argument$Slots['value']) => {
+type argument$430_value$Item = _I1 | RustMap['narrowings']['argument']['value']['identifier.qualified'];
+const argument$430_value = (value: argument$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -9370,7 +9379,7 @@ const argument$433_value = (value: argument$Slots['value']) => {
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -9486,10 +9495,10 @@ const argument$433_value = (value: argument$Slots['value']) => {
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -9813,7 +9822,7 @@ const attribute$193_value = (value: attribute$Slots['value']) => {
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -9929,10 +9938,10 @@ const attribute$193_value = (value: attribute$Slots['value']) => {
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -10429,7 +10438,7 @@ const clause_case_match$293_body = (value: clause_case_match$403_402_293$Slots['
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -10545,10 +10554,10 @@ const clause_case_match$293_body = (value: clause_case_match$403_402_293$Slots['
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -10795,7 +10804,7 @@ const clause_case_match$293_guard = (value: clause_case_match$403_402_293$Slots[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 286, 287, 290, 295, 296, 297, 298, 299,
 					302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381,
-					382, 397, 398, 399, 400, 447, 448
+					382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -10917,10 +10926,10 @@ const clause_case_match$293_guard = (value: clause_case_match$403_402_293$Slots[
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -11142,7 +11151,7 @@ const clause_case_match$293_pattern = (value: clause_case_match$403_402_293$Slot
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'MatchPattern.pattern'));
@@ -11167,7 +11176,7 @@ const clause_case_match$293_pattern = (value: clause_case_match$403_402_293$Slot
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 312, 313, 314, 315, 316, 317, 319,
-					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 444, 490,
+					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 441, 490,
 					493
 				]
 			)
@@ -11271,7 +11280,7 @@ const clause_case_match$293_pattern = (value: clause_case_match$403_402_293$Slot
 			return pattern_declaration_variable$323(value);
 		case 'or':
 		case 'pattern.expression.binary.logical.or':
-			return pattern_expression_binary_logical_or$444(value);
+			return pattern_expression_binary_logical_or$441(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -11293,7 +11302,7 @@ const clause_case_match$293_pattern = (value: clause_case_match$403_402_293$Slot
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -11374,7 +11383,7 @@ const clause_case_match$402_body = (value: clause_case_match$403_402_293$Slots['
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -11490,10 +11499,10 @@ const clause_case_match$402_body = (value: clause_case_match$403_402_293$Slots['
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -11740,7 +11749,7 @@ const clause_case_match$402_guard = (value: clause_case_match$403_402_293$Slots[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 286, 287, 290, 295, 296, 297, 298, 299,
 					302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381,
-					382, 397, 398, 399, 400, 447, 448
+					382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -11862,10 +11871,10 @@ const clause_case_match$402_guard = (value: clause_case_match$403_402_293$Slots[
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -12087,7 +12096,7 @@ const clause_case_match$402_pattern = (value: clause_case_match$403_402_293$Slot
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'MatchPattern.pattern'));
@@ -12112,7 +12121,7 @@ const clause_case_match$402_pattern = (value: clause_case_match$403_402_293$Slot
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 312, 313, 314, 315, 316, 317, 319,
-					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 444, 490,
+					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 441, 490,
 					493
 				]
 			)
@@ -12216,7 +12225,7 @@ const clause_case_match$402_pattern = (value: clause_case_match$403_402_293$Slot
 			return pattern_declaration_variable$323(value);
 		case 'or':
 		case 'pattern.expression.binary.logical.or':
-			return pattern_expression_binary_logical_or$444(value);
+			return pattern_expression_binary_logical_or$441(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -12238,7 +12247,7 @@ const clause_case_match$402_pattern = (value: clause_case_match$403_402_293$Slot
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -12426,7 +12435,7 @@ const clause_case_match$403_guard = (value: clause_case_match$403_402_293$Slots[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 286, 287, 290, 295, 296, 297, 298, 299,
 					302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381,
-					382, 397, 398, 399, 400, 447, 448
+					382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -12548,10 +12557,10 @@ const clause_case_match$403_guard = (value: clause_case_match$403_402_293$Slots[
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -12773,7 +12782,7 @@ const clause_case_match$403_pattern = (value: clause_case_match$403_402_293$Slot
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'MatchPattern.pattern'));
@@ -12798,7 +12807,7 @@ const clause_case_match$403_pattern = (value: clause_case_match$403_402_293$Slot
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 312, 313, 314, 315, 316, 317, 319,
-					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 444, 490,
+					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 441, 490,
 					493
 				]
 			)
@@ -12902,7 +12911,7 @@ const clause_case_match$403_pattern = (value: clause_case_match$403_402_293$Slot
 			return pattern_declaration_variable$323(value);
 		case 'or':
 		case 'pattern.expression.binary.logical.or':
-			return pattern_expression_binary_logical_or$444(value);
+			return pattern_expression_binary_logical_or$441(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -12924,7 +12933,7 @@ const clause_case_match$403_pattern = (value: clause_case_match$403_402_293$Slot
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -13148,7 +13157,7 @@ const clause_let$286_pattern = (value: clause_let$Slots['pattern']) => {
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'LetCondition.pattern'));
@@ -13173,7 +13182,7 @@ const clause_let$286_pattern = (value: clause_let$Slots['pattern']) => {
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 312, 313, 314, 315, 316, 317, 319,
-					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 444, 490,
+					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 441, 490,
 					493
 				]
 			)
@@ -13277,7 +13286,7 @@ const clause_let$286_pattern = (value: clause_let$Slots['pattern']) => {
 			return pattern_declaration_variable$323(value);
 		case 'or':
 		case 'pattern.expression.binary.logical.or':
-			return pattern_expression_binary_logical_or$444(value);
+			return pattern_expression_binary_logical_or$441(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -13299,7 +13308,7 @@ const clause_let$286_pattern = (value: clause_let$Slots['pattern']) => {
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -13354,7 +13363,7 @@ const clause_let$286_value = (value: clause_let$Slots['value']) => {
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -13470,10 +13479,10 @@ const clause_let$286_value = (value: clause_let$Slots['value']) => {
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -13718,7 +13727,7 @@ const clause_let_chain$287_left = (value: clause_let_chain$Slots['left']) => {
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 286, 287, 290, 295, 296, 297, 298, 299,
 					302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381,
-					382, 397, 398, 399, 400, 447, 448
+					382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -13840,10 +13849,10 @@ const clause_let_chain$287_left = (value: clause_let_chain$Slots['left']) => {
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -14090,7 +14099,7 @@ const clause_let_chain$287_rights = (value: clause_let_chain$Slots['rights']) =>
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 286, 290, 295, 296, 297, 298, 299, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382,
-					397, 398, 399, 400, 447, 448
+					397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -14209,10 +14218,10 @@ const clause_let_chain$287_rights = (value: clause_let_chain$Slots['rights']) =>
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -14598,7 +14607,7 @@ const declaration_constant$206_value = (value: declaration_constant$Slots['value
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -14714,10 +14723,10 @@ const declaration_constant$206_value = (value: declaration_constant$Slots['value
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -15103,7 +15112,7 @@ const declaration_constant_private$206_value = (value: declaration_constant_priv
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -15219,10 +15228,10 @@ const declaration_constant_private$206_value = (value: declaration_constant_priv
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -15608,7 +15617,7 @@ const declaration_constant_public$206_value = (value: declaration_constant_publi
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -15724,10 +15733,10 @@ const declaration_constant_public$206_value = (value: declaration_constant_publi
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -16113,7 +16122,7 @@ const declaration_constant_public_internal$206_value = (value: declaration_const
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -16229,10 +16238,10 @@ const declaration_constant_public_internal$206_value = (value: declaration_const
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -16618,7 +16627,7 @@ const declaration_constant_public_parent$206_value = (value: declaration_constan
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -16734,10 +16743,10 @@ const declaration_constant_public_parent$206_value = (value: declaration_constan
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -17185,7 +17194,7 @@ const declaration_constant_public_restricted$206_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -17302,10 +17311,10 @@ const declaration_constant_public_restricted$206_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -17621,7 +17630,7 @@ const declaration_extension$213_members$item = (value: declaration_extension$Slo
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 210, 213, 214, 215, 223, 224, 257, 392, 393, 421, 422,
-					423, 427, 428, 429, 495
+					423, 446, 447, 448, 495
 				]
 			)
 		)
@@ -17816,74 +17825,73 @@ const declaration_extension$213_members$item = (value: declaration_extension$Slo
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.extension.members', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -18269,7 +18277,7 @@ const declaration_function$209_parameters = (value: declaration_function$Slots['
 		return unnumbered('declaration.function.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -18303,7 +18311,7 @@ const declaration_function$209_parameters = (value: declaration_function$Slots['
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -18428,7 +18436,7 @@ const declaration_function$209_parameters$1 = (value: declaration_function$Slots
 		return unnumbered('declaration.function.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -18462,7 +18470,7 @@ const declaration_function$209_parameters$1 = (value: declaration_function$Slots
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -18732,7 +18740,7 @@ const declaration_function$209_statements = (value: declaration_function$Slots['
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -18744,7 +18752,7 @@ const declaration_function$209_statements = (value: declaration_function$Slots['
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -18921,74 +18929,73 @@ const declaration_function$209_statements = (value: declaration_function$Slots['
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.function.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -19164,10 +19171,10 @@ const declaration_function$209_statements = (value: declaration_function$Slots['
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -19437,7 +19444,7 @@ const declaration_function$209_trailingExpression = (value: declaration_function
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -19553,10 +19560,10 @@ const declaration_function$209_trailingExpression = (value: declaration_function
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -20012,7 +20019,7 @@ const declaration_function_private$209_parameters = (value: declaration_function
 		return unnumbered('declaration.function.private.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -20046,7 +20053,7 @@ const declaration_function_private$209_parameters = (value: declaration_function
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -20171,7 +20178,7 @@ const declaration_function_private$209_parameters$1 = (value: declaration_functi
 		return unnumbered('declaration.function.private.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -20205,7 +20212,7 @@ const declaration_function_private$209_parameters$1 = (value: declaration_functi
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -20475,7 +20482,7 @@ const declaration_function_private$209_statements = (value: declaration_function
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -20487,7 +20494,7 @@ const declaration_function_private$209_statements = (value: declaration_function
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -20664,74 +20671,73 @@ const declaration_function_private$209_statements = (value: declaration_function
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.function.private.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -20907,10 +20913,10 @@ const declaration_function_private$209_statements = (value: declaration_function
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -21182,7 +21188,7 @@ const declaration_function_private$209_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -21299,10 +21305,10 @@ const declaration_function_private$209_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -21762,7 +21768,7 @@ const declaration_function_public$209_parameters = (value: declaration_function_
 		return unnumbered('declaration.function.public.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -21796,7 +21802,7 @@ const declaration_function_public$209_parameters = (value: declaration_function_
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -21921,7 +21927,7 @@ const declaration_function_public$209_parameters$1 = (value: declaration_functio
 		return unnumbered('declaration.function.public.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -21955,7 +21961,7 @@ const declaration_function_public$209_parameters$1 = (value: declaration_functio
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -22225,7 +22231,7 @@ const declaration_function_public$209_statements = (value: declaration_function_
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -22237,7 +22243,7 @@ const declaration_function_public$209_statements = (value: declaration_function_
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -22414,74 +22420,73 @@ const declaration_function_public$209_statements = (value: declaration_function_
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.function.public.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -22657,10 +22662,10 @@ const declaration_function_public$209_statements = (value: declaration_function_
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -22932,7 +22937,7 @@ const declaration_function_public$209_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -23049,10 +23054,10 @@ const declaration_function_public$209_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -23519,7 +23524,7 @@ const declaration_function_public_internal$209_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -23554,7 +23559,7 @@ const declaration_function_public_internal$209_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -23684,7 +23689,7 @@ const declaration_function_public_internal$209_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -23719,7 +23724,7 @@ const declaration_function_public_internal$209_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -24003,7 +24008,7 @@ const declaration_function_public_internal$209_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -24015,7 +24020,7 @@ const declaration_function_public_internal$209_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -24193,74 +24198,73 @@ const declaration_function_public_internal$209_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.function.public.internal.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -24436,10 +24440,10 @@ const declaration_function_public_internal$209_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -24711,7 +24715,7 @@ const declaration_function_public_internal$209_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -24828,10 +24832,10 @@ const declaration_function_public_internal$209_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -25304,7 +25308,7 @@ const declaration_function_public_parent$209_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -25339,7 +25343,7 @@ const declaration_function_public_parent$209_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -25469,7 +25473,7 @@ const declaration_function_public_parent$209_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -25504,7 +25508,7 @@ const declaration_function_public_parent$209_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -25784,7 +25788,7 @@ const declaration_function_public_parent$209_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -25796,7 +25800,7 @@ const declaration_function_public_parent$209_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -25974,74 +25978,73 @@ const declaration_function_public_parent$209_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.function.public.parent.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -26217,10 +26220,10 @@ const declaration_function_public_parent$209_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -26492,7 +26495,7 @@ const declaration_function_public_parent$209_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -26609,10 +26612,10 @@ const declaration_function_public_parent$209_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -27099,7 +27102,7 @@ const declaration_function_public_restricted$209_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -27134,7 +27137,7 @@ const declaration_function_public_restricted$209_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -27264,7 +27267,7 @@ const declaration_function_public_restricted$209_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -27299,7 +27302,7 @@ const declaration_function_public_restricted$209_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -27639,7 +27642,7 @@ const declaration_function_public_restricted$209_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -27651,7 +27654,7 @@ const declaration_function_public_restricted$209_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -27829,74 +27832,73 @@ const declaration_function_public_restricted$209_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.function.public.restricted.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -28072,10 +28074,10 @@ const declaration_function_public_restricted$209_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -28347,7 +28349,7 @@ const declaration_function_public_restricted$209_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -28464,10 +28466,10 @@ const declaration_function_public_restricted$209_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -28935,7 +28937,7 @@ const declaration_function_signature$210_parameters = (value: declaration_functi
 		return unnumbered('declaration.function.signature.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -28969,7 +28971,7 @@ const declaration_function_signature$210_parameters = (value: declaration_functi
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -29094,7 +29096,7 @@ const declaration_function_signature$210_parameters$1 = (value: declaration_func
 		return unnumbered('declaration.function.signature.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -29128,7 +29130,7 @@ const declaration_function_signature$210_parameters$1 = (value: declaration_func
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -29556,7 +29558,7 @@ const declaration_function_signature_private$210_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -29591,7 +29593,7 @@ const declaration_function_signature_private$210_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -29721,7 +29723,7 @@ const declaration_function_signature_private$210_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -29756,7 +29758,7 @@ const declaration_function_signature_private$210_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -30194,7 +30196,7 @@ const declaration_function_signature_public$210_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -30229,7 +30231,7 @@ const declaration_function_signature_public$210_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -30359,7 +30361,7 @@ const declaration_function_signature_public$210_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -30394,7 +30396,7 @@ const declaration_function_signature_public$210_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -30838,7 +30840,7 @@ const declaration_function_signature_public_internal$210_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -30873,7 +30875,7 @@ const declaration_function_signature_public_internal$210_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -31003,7 +31005,7 @@ const declaration_function_signature_public_internal$210_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -31038,7 +31040,7 @@ const declaration_function_signature_public_internal$210_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -31482,7 +31484,7 @@ const declaration_function_signature_public_parent$210_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -31517,7 +31519,7 @@ const declaration_function_signature_public_parent$210_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -31647,7 +31649,7 @@ const declaration_function_signature_public_parent$210_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -31682,7 +31684,7 @@ const declaration_function_signature_public_parent$210_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -32126,7 +32128,7 @@ const declaration_function_signature_public_restricted$210_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -32161,7 +32163,7 @@ const declaration_function_signature_public_restricted$210_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -32291,7 +32293,7 @@ const declaration_function_signature_public_restricted$210_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -32326,7 +32328,7 @@ const declaration_function_signature_public_restricted$210_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.function.signature.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -33518,7 +33520,7 @@ const declaration_member_enum_member$201_value = (value: declaration_member_enum
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -33634,10 +33636,10 @@ const declaration_member_enum_member$201_value = (value: declaration_member_enum
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -33938,7 +33940,7 @@ const declaration_member_enum_member_private$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -34055,10 +34057,10 @@ const declaration_member_enum_member_private$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -34357,7 +34359,7 @@ const declaration_member_enum_member_public$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -34473,10 +34475,10 @@ const declaration_member_enum_member_public$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -34781,7 +34783,7 @@ const declaration_member_enum_member_public_internal$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -34898,10 +34900,10 @@ const declaration_member_enum_member_public_internal$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -35206,7 +35208,7 @@ const declaration_member_enum_member_public_parent$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -35323,10 +35325,10 @@ const declaration_member_enum_member_public_parent$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -35691,7 +35693,7 @@ const declaration_member_enum_member_public_restricted$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -35808,10 +35810,10 @@ const declaration_member_enum_member_public_restricted$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -36066,7 +36068,7 @@ const declaration_member_enum_member_struct$201_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.member.enum_member.struct.fields', value);
 	}
@@ -36201,7 +36203,7 @@ const declaration_member_enum_member_struct$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -36317,10 +36319,10 @@ const declaration_member_enum_member_struct$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -36575,7 +36577,7 @@ const declaration_member_enum_member_struct_private$201_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.member.enum_member.struct.private.fields', value);
 	}
@@ -36716,7 +36718,7 @@ const declaration_member_enum_member_struct_private$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -36833,10 +36835,10 @@ const declaration_member_enum_member_struct_private$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -37091,7 +37093,7 @@ const declaration_member_enum_member_struct_public$201_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.member.enum_member.struct.public.fields', value);
 	}
@@ -37232,7 +37234,7 @@ const declaration_member_enum_member_struct_public$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -37349,10 +37351,10 @@ const declaration_member_enum_member_struct_public$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -37608,7 +37610,7 @@ const declaration_member_enum_member_struct_public_internal$201_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.member.enum_member.struct.public.internal.fields', value);
 	}
@@ -37749,7 +37751,7 @@ const declaration_member_enum_member_struct_public_internal$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -37866,10 +37868,10 @@ const declaration_member_enum_member_struct_public_internal$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -38124,7 +38126,7 @@ const declaration_member_enum_member_struct_public_parent$201_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.member.enum_member.struct.public.parent.fields', value);
 	}
@@ -38265,7 +38267,7 @@ const declaration_member_enum_member_struct_public_parent$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -38382,10 +38384,10 @@ const declaration_member_enum_member_struct_public_parent$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -38641,7 +38643,7 @@ const declaration_member_enum_member_struct_public_restricted$201_fields$item = 
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.member.enum_member.struct.public.restricted.fields', value);
 	}
@@ -38842,7 +38844,7 @@ const declaration_member_enum_member_struct_public_restricted$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -38959,10 +38961,10 @@ const declaration_member_enum_member_struct_public_restricted$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -39214,29 +39216,29 @@ const declaration_member_enum_member_tuple$201_fields$item = (
 		return unnumbered('declaration.member.enum_member.tuple.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.member.enum_member.tuple.fields', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.tuple.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.member.enum_member.tuple.fields', value);
 	}
@@ -39297,7 +39299,7 @@ const declaration_member_enum_member_tuple$201_value = (value: declaration_membe
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -39413,10 +39415,10 @@ const declaration_member_enum_member_tuple$201_value = (value: declaration_membe
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -39671,7 +39673,7 @@ const declaration_member_enum_member_tuple_private$201_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.member.enum_member.tuple.private.fields', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -39679,22 +39681,22 @@ const declaration_member_enum_member_tuple_private$201_fields$item = (
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.member.enum_member.tuple.private.fields', value);
 	}
@@ -39763,7 +39765,7 @@ const declaration_member_enum_member_tuple_private$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -39880,10 +39882,10 @@ const declaration_member_enum_member_tuple_private$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -40138,7 +40140,7 @@ const declaration_member_enum_member_tuple_public$201_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.fields', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -40146,22 +40148,22 @@ const declaration_member_enum_member_tuple_public$201_fields$item = (
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.member.enum_member.tuple.public.fields', value);
 	}
@@ -40230,7 +40232,7 @@ const declaration_member_enum_member_tuple_public$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -40347,10 +40349,10 @@ const declaration_member_enum_member_tuple_public$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -40606,7 +40608,7 @@ const declaration_member_enum_member_tuple_public_internal$201_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.internal.fields', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -40614,22 +40616,22 @@ const declaration_member_enum_member_tuple_public_internal$201_fields$item = (
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.member.enum_member.tuple.public.internal.fields', value);
 	}
@@ -40698,7 +40700,7 @@ const declaration_member_enum_member_tuple_public_internal$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -40815,10 +40817,10 @@ const declaration_member_enum_member_tuple_public_internal$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -41073,7 +41075,7 @@ const declaration_member_enum_member_tuple_public_parent$201_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.parent.fields', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -41081,22 +41083,22 @@ const declaration_member_enum_member_tuple_public_parent$201_fields$item = (
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.member.enum_member.tuple.public.parent.fields', value);
 	}
@@ -41165,7 +41167,7 @@ const declaration_member_enum_member_tuple_public_parent$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -41282,10 +41284,10 @@ const declaration_member_enum_member_tuple_public_parent$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -41541,7 +41543,7 @@ const declaration_member_enum_member_tuple_public_restricted$201_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.restricted.fields', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -41549,22 +41551,22 @@ const declaration_member_enum_member_tuple_public_restricted$201_fields$item = (
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.member.enum_member.tuple.public.restricted.fields', value);
 	}
@@ -41693,7 +41695,7 @@ const declaration_member_enum_member_tuple_public_restricted$201_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -41810,10 +41812,10 @@ const declaration_member_enum_member_tuple_public_restricted$201_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -42027,7 +42029,7 @@ const declaration_member_enum_member_tuple_public_restricted$201_value = (
 	}
 };
 type declaration_member_field$203_attributes$Item = _I0;
-const declaration_member_field$203_attributes = (value: declaration_member_field$203_434$Slots['attributes']) => {
+const declaration_member_field$203_attributes = (value: declaration_member_field$203_431$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.attributes', value);
 	}
@@ -42073,7 +42075,7 @@ const declaration_member_field$203_name = (value: declaration_member_field$203_n
 type declaration_member_field$203_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field']['type']['identifier.qualified'];
-const declaration_member_field$203_type = (value: declaration_member_field$203_434$Slots['type']) => {
+const declaration_member_field$203_type = (value: declaration_member_field$203_431$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -42187,8 +42189,8 @@ const declaration_member_field$203_type = (value: declaration_member_field$203_4
 			return unbuilt('declaration.member.field.type', value);
 	}
 };
-type declaration_member_field$434_attributes$Item = _I0;
-const declaration_member_field$434_attributes = (value: declaration_member_field$203_434$Slots['attributes']) => {
+type declaration_member_field$431_attributes$Item = _I0;
+const declaration_member_field$431_attributes = (value: declaration_member_field$203_431$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.attributes', value);
 	}
@@ -42209,10 +42211,10 @@ const declaration_member_field$434_attributes = (value: declaration_member_field
 			return unbuilt('declaration.member.field.attributes', value);
 	}
 };
-type declaration_member_field$434_type$Item =
+type declaration_member_field$431_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field']['type']['identifier.qualified'];
-const declaration_member_field$434_type = (value: declaration_member_field$203_434$Slots['type']) => {
+const declaration_member_field$431_type = (value: declaration_member_field$203_431$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -42328,7 +42330,7 @@ const declaration_member_field$434_type = (value: declaration_member_field$203_4
 };
 type declaration_member_field_private$203_attributes$Item = _I0;
 const declaration_member_field_private$203_attributes = (
-	value: declaration_member_field_private$203_434$Slots['attributes']
+	value: declaration_member_field_private$203_431$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.private.attributes', value);
@@ -42375,7 +42377,7 @@ const declaration_member_field_private$203_name = (value: declaration_member_fie
 type declaration_member_field_private$203_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field.private']['type']['identifier.qualified'];
-const declaration_member_field_private$203_type = (value: declaration_member_field_private$203_434$Slots['type']) => {
+const declaration_member_field_private$203_type = (value: declaration_member_field_private$203_431$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -42489,9 +42491,9 @@ const declaration_member_field_private$203_type = (value: declaration_member_fie
 			return unbuilt('declaration.member.field.private.type', value);
 	}
 };
-type declaration_member_field_private$434_attributes$Item = _I0;
-const declaration_member_field_private$434_attributes = (
-	value: declaration_member_field_private$203_434$Slots['attributes']
+type declaration_member_field_private$431_attributes$Item = _I0;
+const declaration_member_field_private$431_attributes = (
+	value: declaration_member_field_private$203_431$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.private.attributes', value);
@@ -42513,10 +42515,10 @@ const declaration_member_field_private$434_attributes = (
 			return unbuilt('declaration.member.field.private.attributes', value);
 	}
 };
-type declaration_member_field_private$434_type$Item =
+type declaration_member_field_private$431_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field.private']['type']['identifier.qualified'];
-const declaration_member_field_private$434_type = (value: declaration_member_field_private$203_434$Slots['type']) => {
+const declaration_member_field_private$431_type = (value: declaration_member_field_private$203_431$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -42632,7 +42634,7 @@ const declaration_member_field_private$434_type = (value: declaration_member_fie
 };
 type declaration_member_field_public$203_attributes$Item = _I0;
 const declaration_member_field_public$203_attributes = (
-	value: declaration_member_field_public$203_434$Slots['attributes']
+	value: declaration_member_field_public$203_431$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.public.attributes', value);
@@ -42679,7 +42681,7 @@ const declaration_member_field_public$203_name = (value: declaration_member_fiel
 type declaration_member_field_public$203_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field.public']['type']['identifier.qualified'];
-const declaration_member_field_public$203_type = (value: declaration_member_field_public$203_434$Slots['type']) => {
+const declaration_member_field_public$203_type = (value: declaration_member_field_public$203_431$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -42793,9 +42795,9 @@ const declaration_member_field_public$203_type = (value: declaration_member_fiel
 			return unbuilt('declaration.member.field.public.type', value);
 	}
 };
-type declaration_member_field_public$434_attributes$Item = _I0;
-const declaration_member_field_public$434_attributes = (
-	value: declaration_member_field_public$203_434$Slots['attributes']
+type declaration_member_field_public$431_attributes$Item = _I0;
+const declaration_member_field_public$431_attributes = (
+	value: declaration_member_field_public$203_431$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.public.attributes', value);
@@ -42817,10 +42819,10 @@ const declaration_member_field_public$434_attributes = (
 			return unbuilt('declaration.member.field.public.attributes', value);
 	}
 };
-type declaration_member_field_public$434_type$Item =
+type declaration_member_field_public$431_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field.public']['type']['identifier.qualified'];
-const declaration_member_field_public$434_type = (value: declaration_member_field_public$203_434$Slots['type']) => {
+const declaration_member_field_public$431_type = (value: declaration_member_field_public$203_431$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -42936,7 +42938,7 @@ const declaration_member_field_public$434_type = (value: declaration_member_fiel
 };
 type declaration_member_field_public_internal$203_attributes$Item = _I0;
 const declaration_member_field_public_internal$203_attributes = (
-	value: declaration_member_field_public_internal$203_434$Slots['attributes']
+	value: declaration_member_field_public_internal$203_431$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.public.internal.attributes', value);
@@ -42994,7 +42996,7 @@ type declaration_member_field_public_internal$203_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field.public.internal']['type']['identifier.qualified'];
 const declaration_member_field_public_internal$203_type = (
-	value: declaration_member_field_public_internal$203_434$Slots['type']
+	value: declaration_member_field_public_internal$203_431$Slots['type']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -43113,9 +43115,9 @@ const declaration_member_field_public_internal$203_type = (
 			return unbuilt('declaration.member.field.public.internal.type', value);
 	}
 };
-type declaration_member_field_public_internal$434_attributes$Item = _I0;
-const declaration_member_field_public_internal$434_attributes = (
-	value: declaration_member_field_public_internal$203_434$Slots['attributes']
+type declaration_member_field_public_internal$431_attributes$Item = _I0;
+const declaration_member_field_public_internal$431_attributes = (
+	value: declaration_member_field_public_internal$203_431$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.public.internal.attributes', value);
@@ -43141,11 +43143,11 @@ const declaration_member_field_public_internal$434_attributes = (
 			return unbuilt('declaration.member.field.public.internal.attributes', value);
 	}
 };
-type declaration_member_field_public_internal$434_type$Item =
+type declaration_member_field_public_internal$431_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field.public.internal']['type']['identifier.qualified'];
-const declaration_member_field_public_internal$434_type = (
-	value: declaration_member_field_public_internal$203_434$Slots['type']
+const declaration_member_field_public_internal$431_type = (
+	value: declaration_member_field_public_internal$203_431$Slots['type']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -43266,7 +43268,7 @@ const declaration_member_field_public_internal$434_type = (
 };
 type declaration_member_field_public_parent$203_attributes$Item = _I0;
 const declaration_member_field_public_parent$203_attributes = (
-	value: declaration_member_field_public_parent$203_434$Slots['attributes']
+	value: declaration_member_field_public_parent$203_431$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.public.parent.attributes', value);
@@ -43320,7 +43322,7 @@ type declaration_member_field_public_parent$203_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field.public.parent']['type']['identifier.qualified'];
 const declaration_member_field_public_parent$203_type = (
-	value: declaration_member_field_public_parent$203_434$Slots['type']
+	value: declaration_member_field_public_parent$203_431$Slots['type']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -43435,9 +43437,9 @@ const declaration_member_field_public_parent$203_type = (
 			return unbuilt('declaration.member.field.public.parent.type', value);
 	}
 };
-type declaration_member_field_public_parent$434_attributes$Item = _I0;
-const declaration_member_field_public_parent$434_attributes = (
-	value: declaration_member_field_public_parent$203_434$Slots['attributes']
+type declaration_member_field_public_parent$431_attributes$Item = _I0;
+const declaration_member_field_public_parent$431_attributes = (
+	value: declaration_member_field_public_parent$203_431$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.public.parent.attributes', value);
@@ -43463,11 +43465,11 @@ const declaration_member_field_public_parent$434_attributes = (
 			return unbuilt('declaration.member.field.public.parent.attributes', value);
 	}
 };
-type declaration_member_field_public_parent$434_type$Item =
+type declaration_member_field_public_parent$431_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field.public.parent']['type']['identifier.qualified'];
-const declaration_member_field_public_parent$434_type = (
-	value: declaration_member_field_public_parent$203_434$Slots['type']
+const declaration_member_field_public_parent$431_type = (
+	value: declaration_member_field_public_parent$203_431$Slots['type']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -43584,7 +43586,7 @@ const declaration_member_field_public_parent$434_type = (
 };
 type declaration_member_field_public_restricted$203_attributes$Item = _I0;
 const declaration_member_field_public_restricted$203_attributes = (
-	value: declaration_member_field_public_restricted$203_434$Slots['attributes']
+	value: declaration_member_field_public_restricted$203_431$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.public.restricted.attributes', value);
@@ -43642,7 +43644,7 @@ type declaration_member_field_public_restricted$203_path$Item =
 	| _I2
 	| RustMap['narrowings']['declaration.member.field.public.restricted']['path']['identifier.qualified'];
 const declaration_member_field_public_restricted$203_path = (
-	value: declaration_member_field_public_restricted$203_434$Slots['path']
+	value: declaration_member_field_public_restricted$203_431$Slots['path']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -43702,7 +43704,7 @@ type declaration_member_field_public_restricted$203_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field.public.restricted']['type']['identifier.qualified'];
 const declaration_member_field_public_restricted$203_type = (
-	value: declaration_member_field_public_restricted$203_434$Slots['type']
+	value: declaration_member_field_public_restricted$203_431$Slots['type']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -43821,9 +43823,9 @@ const declaration_member_field_public_restricted$203_type = (
 			return unbuilt('declaration.member.field.public.restricted.type', value);
 	}
 };
-type declaration_member_field_public_restricted$434_attributes$Item = _I0;
-const declaration_member_field_public_restricted$434_attributes = (
-	value: declaration_member_field_public_restricted$203_434$Slots['attributes']
+type declaration_member_field_public_restricted$431_attributes$Item = _I0;
+const declaration_member_field_public_restricted$431_attributes = (
+	value: declaration_member_field_public_restricted$203_431$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.public.restricted.attributes', value);
@@ -43849,11 +43851,11 @@ const declaration_member_field_public_restricted$434_attributes = (
 			return unbuilt('declaration.member.field.public.restricted.attributes', value);
 	}
 };
-type declaration_member_field_public_restricted$434_path$Item =
+type declaration_member_field_public_restricted$431_path$Item =
 	| _I2
 	| RustMap['narrowings']['declaration.member.field.public.restricted']['path']['identifier.qualified'];
-const declaration_member_field_public_restricted$434_path = (
-	value: declaration_member_field_public_restricted$203_434$Slots['path']
+const declaration_member_field_public_restricted$431_path = (
+	value: declaration_member_field_public_restricted$203_431$Slots['path']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -43909,11 +43911,11 @@ const declaration_member_field_public_restricted$434_path = (
 			return unbuilt('declaration.member.field.public.restricted.path', value);
 	}
 };
-type declaration_member_field_public_restricted$434_type$Item =
+type declaration_member_field_public_restricted$431_type$Item =
 	| _I15
 	| RustMap['narrowings']['declaration.member.field.public.restricted']['type']['identifier.qualified'];
-const declaration_member_field_public_restricted$434_type = (
-	value: declaration_member_field_public_restricted$203_434$Slots['type']
+const declaration_member_field_public_restricted$431_type = (
+	value: declaration_member_field_public_restricted$203_431$Slots['type']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -44159,7 +44161,7 @@ const declaration_member_method$495_parameters = (value: declaration_member_meth
 		return unnumbered('declaration.member.method.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -44193,7 +44195,7 @@ const declaration_member_method$495_parameters = (value: declaration_member_meth
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -44463,7 +44465,7 @@ const declaration_member_method$495_statements = (value: declaration_member_meth
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -44475,7 +44477,7 @@ const declaration_member_method$495_statements = (value: declaration_member_meth
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -44652,74 +44654,73 @@ const declaration_member_method$495_statements = (value: declaration_member_meth
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -44895,10 +44896,10 @@ const declaration_member_method$495_statements = (value: declaration_member_meth
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -45170,7 +45171,7 @@ const declaration_member_method$495_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -45287,10 +45288,10 @@ const declaration_member_method$495_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -45753,7 +45754,7 @@ const declaration_member_method_private$495_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -45788,7 +45789,7 @@ const declaration_member_method_private$495_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -45918,7 +45919,7 @@ const declaration_member_method_private$495_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -45953,7 +45954,7 @@ const declaration_member_method_private$495_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -46231,7 +46232,7 @@ const declaration_member_method_private$495_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -46243,7 +46244,7 @@ const declaration_member_method_private$495_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -46421,74 +46422,73 @@ const declaration_member_method_private$495_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.private.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -46664,10 +46664,10 @@ const declaration_member_method_private$495_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -46939,7 +46939,7 @@ const declaration_member_method_private$495_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -47056,10 +47056,10 @@ const declaration_member_method_private$495_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -47529,7 +47529,7 @@ const declaration_member_method_public$495_parameters = (
 		return unnumbered('declaration.member.method.public.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -47563,7 +47563,7 @@ const declaration_member_method_public$495_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -47690,7 +47690,7 @@ const declaration_member_method_public$495_parameters$1 = (
 		return unnumbered('declaration.member.method.public.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -47724,7 +47724,7 @@ const declaration_member_method_public$495_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -47998,7 +47998,7 @@ const declaration_member_method_public$495_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -48010,7 +48010,7 @@ const declaration_member_method_public$495_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -48187,74 +48187,73 @@ const declaration_member_method_public$495_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.public.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -48430,10 +48429,10 @@ const declaration_member_method_public$495_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -48705,7 +48704,7 @@ const declaration_member_method_public$495_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -48822,10 +48821,10 @@ const declaration_member_method_public$495_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -49316,7 +49315,7 @@ const declaration_member_method_public_internal$495_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -49351,7 +49350,7 @@ const declaration_member_method_public_internal$495_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -49481,7 +49480,7 @@ const declaration_member_method_public_internal$495_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -49516,7 +49515,7 @@ const declaration_member_method_public_internal$495_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -49800,7 +49799,7 @@ const declaration_member_method_public_internal$495_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -49812,7 +49811,7 @@ const declaration_member_method_public_internal$495_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -49990,74 +49989,73 @@ const declaration_member_method_public_internal$495_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.public.internal.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -50233,10 +50231,10 @@ const declaration_member_method_public_internal$495_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -50508,7 +50506,7 @@ const declaration_member_method_public_internal$495_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -50625,10 +50623,10 @@ const declaration_member_method_public_internal$495_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -51119,7 +51117,7 @@ const declaration_member_method_public_parent$495_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -51154,7 +51152,7 @@ const declaration_member_method_public_parent$495_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -51284,7 +51282,7 @@ const declaration_member_method_public_parent$495_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -51319,7 +51317,7 @@ const declaration_member_method_public_parent$495_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -51603,7 +51601,7 @@ const declaration_member_method_public_parent$495_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -51615,7 +51613,7 @@ const declaration_member_method_public_parent$495_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -51793,74 +51791,73 @@ const declaration_member_method_public_parent$495_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.public.parent.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -52036,10 +52033,10 @@ const declaration_member_method_public_parent$495_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -52311,7 +52308,7 @@ const declaration_member_method_public_parent$495_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -52428,10 +52425,10 @@ const declaration_member_method_public_parent$495_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -52922,7 +52919,7 @@ const declaration_member_method_public_restricted$495_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -52957,7 +52954,7 @@ const declaration_member_method_public_restricted$495_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -53087,7 +53084,7 @@ const declaration_member_method_public_restricted$495_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -53122,7 +53119,7 @@ const declaration_member_method_public_restricted$495_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -53466,7 +53463,7 @@ const declaration_member_method_public_restricted$495_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -53478,7 +53475,7 @@ const declaration_member_method_public_restricted$495_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -53656,74 +53653,73 @@ const declaration_member_method_public_restricted$495_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.public.restricted.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -53899,10 +53895,10 @@ const declaration_member_method_public_restricted$495_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -54174,7 +54170,7 @@ const declaration_member_method_public_restricted$495_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -54291,10 +54287,10 @@ const declaration_member_method_public_restricted$495_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -54767,7 +54763,7 @@ const declaration_member_method_signature$497_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -54802,7 +54798,7 @@ const declaration_member_method_signature$497_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -54932,7 +54928,7 @@ const declaration_member_method_signature$497_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -54967,7 +54963,7 @@ const declaration_member_method_signature$497_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -55411,7 +55407,7 @@ const declaration_member_method_signature_private$497_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -55446,7 +55442,7 @@ const declaration_member_method_signature_private$497_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -55576,7 +55572,7 @@ const declaration_member_method_signature_private$497_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -55611,7 +55607,7 @@ const declaration_member_method_signature_private$497_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -56055,7 +56051,7 @@ const declaration_member_method_signature_public$497_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -56090,7 +56086,7 @@ const declaration_member_method_signature_public$497_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -56220,7 +56216,7 @@ const declaration_member_method_signature_public$497_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -56255,7 +56251,7 @@ const declaration_member_method_signature_public$497_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -56699,7 +56695,7 @@ const declaration_member_method_signature_public_internal$497_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -56734,7 +56730,7 @@ const declaration_member_method_signature_public_internal$497_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -56864,7 +56860,7 @@ const declaration_member_method_signature_public_internal$497_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -56899,7 +56895,7 @@ const declaration_member_method_signature_public_internal$497_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -57343,7 +57339,7 @@ const declaration_member_method_signature_public_parent$497_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -57378,7 +57374,7 @@ const declaration_member_method_signature_public_parent$497_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -57508,7 +57504,7 @@ const declaration_member_method_signature_public_parent$497_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -57543,7 +57539,7 @@ const declaration_member_method_signature_public_parent$497_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -57987,7 +57983,7 @@ const declaration_member_method_signature_public_restricted$497_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -58022,7 +58018,7 @@ const declaration_member_method_signature_public_restricted$497_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -58152,7 +58148,7 @@ const declaration_member_method_signature_public_restricted$497_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -58187,7 +58183,7 @@ const declaration_member_method_signature_public_restricted$497_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -58691,7 +58687,7 @@ const declaration_member_method_signature_static$497_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -58726,7 +58722,7 @@ const declaration_member_method_signature_static$497_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -58856,7 +58852,7 @@ const declaration_member_method_signature_static$497_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -58891,7 +58887,7 @@ const declaration_member_method_signature_static$497_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -59335,7 +59331,7 @@ const declaration_member_method_signature_static_private$497_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -59370,7 +59366,7 @@ const declaration_member_method_signature_static_private$497_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -59500,7 +59496,7 @@ const declaration_member_method_signature_static_private$497_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -59535,7 +59531,7 @@ const declaration_member_method_signature_static_private$497_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -59979,7 +59975,7 @@ const declaration_member_method_signature_static_public$497_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -60014,7 +60010,7 @@ const declaration_member_method_signature_static_public$497_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -60144,7 +60140,7 @@ const declaration_member_method_signature_static_public$497_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -60179,7 +60175,7 @@ const declaration_member_method_signature_static_public$497_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -60624,7 +60620,7 @@ const declaration_member_method_signature_static_public_internal$497_parameters 
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -60659,7 +60655,7 @@ const declaration_member_method_signature_static_public_internal$497_parameters 
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -60789,7 +60785,7 @@ const declaration_member_method_signature_static_public_internal$497_parameters$
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -60824,7 +60820,7 @@ const declaration_member_method_signature_static_public_internal$497_parameters$
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -61270,7 +61266,7 @@ const declaration_member_method_signature_static_public_parent$497_parameters = 
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -61305,7 +61301,7 @@ const declaration_member_method_signature_static_public_parent$497_parameters = 
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -61435,7 +61431,7 @@ const declaration_member_method_signature_static_public_parent$497_parameters$1 
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -61470,7 +61466,7 @@ const declaration_member_method_signature_static_public_parent$497_parameters$1 
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -61916,7 +61912,7 @@ const declaration_member_method_signature_static_public_restricted$497_parameter
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -61951,7 +61947,7 @@ const declaration_member_method_signature_static_public_restricted$497_parameter
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -62081,7 +62077,7 @@ const declaration_member_method_signature_static_public_restricted$497_parameter
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -62116,7 +62112,7 @@ const declaration_member_method_signature_static_public_restricted$497_parameter
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.signature.static.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -62601,7 +62597,7 @@ const declaration_member_method_static$495_parameters = (
 		return unnumbered('declaration.member.method.static.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -62635,7 +62631,7 @@ const declaration_member_method_static$495_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -62762,7 +62758,7 @@ const declaration_member_method_static$495_parameters$1 = (
 		return unnumbered('declaration.member.method.static.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -62796,7 +62792,7 @@ const declaration_member_method_static$495_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -63070,7 +63066,7 @@ const declaration_member_method_static$495_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -63082,7 +63078,7 @@ const declaration_member_method_static$495_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -63259,74 +63255,73 @@ const declaration_member_method_static$495_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.static.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -63502,10 +63497,10 @@ const declaration_member_method_static$495_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -63777,7 +63772,7 @@ const declaration_member_method_static$495_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -63894,10 +63889,10 @@ const declaration_member_method_static$495_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -64388,7 +64383,7 @@ const declaration_member_method_static_private$495_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -64423,7 +64418,7 @@ const declaration_member_method_static_private$495_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -64553,7 +64548,7 @@ const declaration_member_method_static_private$495_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -64588,7 +64583,7 @@ const declaration_member_method_static_private$495_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.private.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -64872,7 +64867,7 @@ const declaration_member_method_static_private$495_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -64884,7 +64879,7 @@ const declaration_member_method_static_private$495_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -65062,74 +65057,73 @@ const declaration_member_method_static_private$495_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.static.private.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -65305,10 +65299,10 @@ const declaration_member_method_static_private$495_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -65580,7 +65574,7 @@ const declaration_member_method_static_private$495_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -65697,10 +65691,10 @@ const declaration_member_method_static_private$495_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -66191,7 +66185,7 @@ const declaration_member_method_static_public$495_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -66226,7 +66220,7 @@ const declaration_member_method_static_public$495_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -66356,7 +66350,7 @@ const declaration_member_method_static_public$495_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -66391,7 +66385,7 @@ const declaration_member_method_static_public$495_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.public.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -66675,7 +66669,7 @@ const declaration_member_method_static_public$495_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -66687,7 +66681,7 @@ const declaration_member_method_static_public$495_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -66865,74 +66859,73 @@ const declaration_member_method_static_public$495_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.static.public.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -67108,10 +67101,10 @@ const declaration_member_method_static_public$495_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -67383,7 +67376,7 @@ const declaration_member_method_static_public$495_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -67500,10 +67493,10 @@ const declaration_member_method_static_public$495_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -67994,7 +67987,7 @@ const declaration_member_method_static_public_internal$495_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -68029,7 +68022,7 @@ const declaration_member_method_static_public_internal$495_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -68159,7 +68152,7 @@ const declaration_member_method_static_public_internal$495_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -68194,7 +68187,7 @@ const declaration_member_method_static_public_internal$495_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.public.internal.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -68478,7 +68471,7 @@ const declaration_member_method_static_public_internal$495_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -68490,7 +68483,7 @@ const declaration_member_method_static_public_internal$495_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -68668,74 +68661,73 @@ const declaration_member_method_static_public_internal$495_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.static.public.internal.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -68911,10 +68903,10 @@ const declaration_member_method_static_public_internal$495_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -69186,7 +69178,7 @@ const declaration_member_method_static_public_internal$495_trailingExpression = 
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -69303,10 +69295,10 @@ const declaration_member_method_static_public_internal$495_trailingExpression = 
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -69797,7 +69789,7 @@ const declaration_member_method_static_public_parent$495_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -69832,7 +69824,7 @@ const declaration_member_method_static_public_parent$495_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -69962,7 +69954,7 @@ const declaration_member_method_static_public_parent$495_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -69997,7 +69989,7 @@ const declaration_member_method_static_public_parent$495_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.public.parent.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -70281,7 +70273,7 @@ const declaration_member_method_static_public_parent$495_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -70293,7 +70285,7 @@ const declaration_member_method_static_public_parent$495_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -70471,74 +70463,73 @@ const declaration_member_method_static_public_parent$495_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.static.public.parent.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -70714,10 +70705,10 @@ const declaration_member_method_static_public_parent$495_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -70989,7 +70980,7 @@ const declaration_member_method_static_public_parent$495_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -71106,10 +71097,10 @@ const declaration_member_method_static_public_parent$495_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -71600,7 +71591,7 @@ const declaration_member_method_static_public_restricted$495_parameters = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -71635,7 +71626,7 @@ const declaration_member_method_static_public_restricted$495_parameters = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -71765,7 +71756,7 @@ const declaration_member_method_static_public_restricted$495_parameters$1 = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -71800,7 +71791,7 @@ const declaration_member_method_static_public_restricted$495_parameters$1 = (
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('declaration.member.method.static.public.restricted.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -72144,7 +72135,7 @@ const declaration_member_method_static_public_restricted$495_statements = (
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -72156,7 +72147,7 @@ const declaration_member_method_static_public_restricted$495_statements = (
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -72334,74 +72325,73 @@ const declaration_member_method_static_public_restricted$495_statements = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.member.method.static.public.restricted.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -72577,10 +72567,10 @@ const declaration_member_method_static_public_restricted$495_statements = (
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -72852,7 +72842,7 @@ const declaration_member_method_static_public_restricted$495_trailingExpression 
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -72969,10 +72959,10 @@ const declaration_member_method_static_public_restricted$495_trailingExpression 
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -73376,7 +73366,7 @@ const declaration_module$393_statements$item = (value: declaration_module$Slots[
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393, 421,
-					422, 423, 427, 428, 429
+					422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -73553,74 +73543,73 @@ const declaration_module$393_statements$item = (value: declaration_module$Slots[
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.module.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -73751,7 +73740,7 @@ const declaration_module_foreign$195_statements$item = (value: declaration_modul
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393, 421,
-					422, 423, 427, 428, 429
+					422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -73928,74 +73917,73 @@ const declaration_module_foreign$195_statements$item = (value: declaration_modul
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.module.foreign.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -74148,7 +74136,7 @@ const declaration_module_private$393_statements$item = (value: declaration_modul
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393, 421,
-					422, 423, 427, 428, 429
+					422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -74325,74 +74313,73 @@ const declaration_module_private$393_statements$item = (value: declaration_modul
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.module.private.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -74545,7 +74532,7 @@ const declaration_module_public$393_statements$item = (value: declaration_module
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393, 421,
-					422, 423, 427, 428, 429
+					422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -74722,74 +74709,73 @@ const declaration_module_public$393_statements$item = (value: declaration_module
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.module.public.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -74947,7 +74933,7 @@ const declaration_module_public_internal$393_statements$item = (
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393, 421,
-					422, 423, 427, 428, 429
+					422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -75125,74 +75111,73 @@ const declaration_module_public_internal$393_statements$item = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.module.public.internal.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -75347,7 +75332,7 @@ const declaration_module_public_parent$393_statements$item = (
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393, 421,
-					422, 423, 427, 428, 429
+					422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -75524,74 +75509,73 @@ const declaration_module_public_parent$393_statements$item = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.module.public.parent.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -75857,7 +75841,7 @@ const declaration_module_public_restricted$393_statements$item = (
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393, 421,
-					422, 423, 427, 428, 429
+					422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -76035,74 +76019,73 @@ const declaration_module_public_restricted$393_statements$item = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.module.public.restricted.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -76193,7 +76176,7 @@ const declaration_module_public_restricted$393_statements$item = (
 	}
 };
 type declaration_parameter$233_attributes$Item = _I0;
-const declaration_parameter$233_attributes = (value: declaration_parameter$489_233_432$Slots['attributes']) => {
+const declaration_parameter$233_attributes = (value: declaration_parameter$489_233_429$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.attributes', value);
 	}
@@ -76217,13 +76200,13 @@ const declaration_parameter$233_attributes = (value: declaration_parameter$489_2
 type declaration_parameter$233_name$Item =
 	| _I28
 	| RustMap['narrowings']['declaration.parameter']['name']['identifier.qualified'];
-const declaration_parameter$233_name = (value: declaration_parameter$489_233_432$Slots['name']) => {
+const declaration_parameter$233_name = (value: declaration_parameter$489_233_429$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'Parameter.name'));
@@ -76246,7 +76229,7 @@ const declaration_parameter$233_name = (value: declaration_parameter$489_233_432
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 313, 314, 315, 316, 317, 319, 320,
-					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 490, 493
+					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 490, 493
 				]
 			)
 		)
@@ -76368,7 +76351,7 @@ const declaration_parameter$233_name = (value: declaration_parameter$489_233_432
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -76394,7 +76377,7 @@ const declaration_parameter$233_name = (value: declaration_parameter$489_233_432
 type declaration_parameter$233_type$Item =
 	| _I29
 	| RustMap['narrowings']['declaration.parameter']['type']['identifier.qualified'];
-const declaration_parameter$233_type = (value: declaration_parameter$489_233_432$Slots['type']) => {
+const declaration_parameter$233_type = (value: declaration_parameter$489_233_429$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -76508,8 +76491,8 @@ const declaration_parameter$233_type = (value: declaration_parameter$489_233_432
 			return unbuilt('declaration.parameter.type', value);
 	}
 };
-type declaration_parameter$432_attributes$Item = _I0;
-const declaration_parameter$432_attributes = (value: declaration_parameter$489_233_432$Slots['attributes']) => {
+type declaration_parameter$429_attributes$Item = _I0;
+const declaration_parameter$429_attributes = (value: declaration_parameter$489_233_429$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.attributes', value);
 	}
@@ -76530,21 +76513,21 @@ const declaration_parameter$432_attributes = (value: declaration_parameter$489_2
 			return unbuilt('declaration.parameter.attributes', value);
 	}
 };
-const declaration_parameter$432_attributes$only = (
+const declaration_parameter$429_attributes$only = (
 	value: ArmInput<
 		PathInput<RustMap, 'declaration.parameter', 'parameter'>,
-		declaration_parameter$489_233_432$Slots
+		declaration_parameter$489_233_429$Slots
 	>['attributes']
 ) => {
 	if (!listed(value) || value.length !== 1) return undefined;
 	const item = value[0];
 	if (item === undefined) return undefined;
-	return declaration_parameter$432_attributes(item);
+	return declaration_parameter$429_attributes(item);
 };
-type declaration_parameter$432_type$Item =
+type declaration_parameter$429_type$Item =
 	| _I29
 	| RustMap['narrowings']['declaration.parameter']['type']['identifier.qualified'];
-const declaration_parameter$432_type = (value: declaration_parameter$489_233_432$Slots['type']) => {
+const declaration_parameter$429_type = (value: declaration_parameter$489_233_429$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -76668,13 +76651,13 @@ const declaration_parameter$432_type = (value: declaration_parameter$489_233_432
 type declaration_parameter$489_name$Item =
 	| _I28
 	| RustMap['narrowings']['declaration.parameter']['name']['identifier.qualified'];
-const declaration_parameter$489_name = (value: declaration_parameter$489_233_432$Slots['name']) => {
+const declaration_parameter$489_name = (value: declaration_parameter$489_233_429$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'ClosureParameter.content'));
@@ -76697,7 +76680,7 @@ const declaration_parameter$489_name = (value: declaration_parameter$489_233_432
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 313, 314, 315, 316, 317, 319, 320,
-					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 490, 493
+					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 490, 493
 				]
 			)
 		)
@@ -76819,7 +76802,7 @@ const declaration_parameter$489_name = (value: declaration_parameter$489_233_432
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -77056,7 +77039,7 @@ const declaration_parameter_variadic$232_pattern = (value: declaration_parameter
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'VariadicParameter.pattern'));
@@ -77079,7 +77062,7 @@ const declaration_parameter_variadic$232_pattern = (value: declaration_parameter
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 313, 314, 315, 316, 317, 319, 320,
-					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 490, 493
+					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 490, 493
 				]
 			)
 		)
@@ -77201,7 +77184,7 @@ const declaration_parameter_variadic$232_pattern = (value: declaration_parameter
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -77257,7 +77240,7 @@ const declaration_type_enum$199_members$item = (value: declaration_type_enum$Slo
 		return unnumbered('declaration.type.enum.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [431])) return value;
+		if (seated(value, [428])) return value;
 		if (seated(value, [201])) return value;
 		return unseated('declaration.type.enum.members', value);
 	}
@@ -77572,7 +77555,7 @@ const declaration_type_enum_private$199_members$item = (value: declaration_type_
 		return unnumbered('declaration.type.enum.private.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [431])) return value;
+		if (seated(value, [428])) return value;
 		if (seated(value, [201])) return value;
 		return unseated('declaration.type.enum.private.members', value);
 	}
@@ -77893,7 +77876,7 @@ const declaration_type_enum_public$199_members$item = (value: declaration_type_e
 		return unnumbered('declaration.type.enum.public.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [431])) return value;
+		if (seated(value, [428])) return value;
 		if (seated(value, [201])) return value;
 		return unseated('declaration.type.enum.public.members', value);
 	}
@@ -78221,7 +78204,7 @@ const declaration_type_enum_public_internal$199_members$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [431])) return value;
+		if (seated(value, [428])) return value;
 		if (seated(value, [201])) return value;
 		return unseated('declaration.type.enum.public.internal.members', value);
 	}
@@ -78545,7 +78528,7 @@ const declaration_type_enum_public_parent$199_members$item = (
 		return unnumbered('declaration.type.enum.public.parent.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [431])) return value;
+		if (seated(value, [428])) return value;
 		if (seated(value, [201])) return value;
 		return unseated('declaration.type.enum.public.parent.members', value);
 	}
@@ -78877,7 +78860,7 @@ const declaration_type_enum_public_restricted$199_members$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [431])) return value;
+		if (seated(value, [428])) return value;
 		if (seated(value, [201])) return value;
 		return unseated('declaration.type.enum.public.restricted.members', value);
 	}
@@ -79400,7 +79383,7 @@ const declaration_type_interface_trait$214_members$item = (
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 213, 214, 215, 223, 224, 257, 392, 393, 421, 422, 423,
-					427, 428, 429, 495, 497
+					446, 447, 448, 495, 497
 				]
 			)
 		)
@@ -79613,74 +79596,73 @@ const declaration_type_interface_trait$214_members$item = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.type.interface.trait.members', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -80031,7 +80013,7 @@ const declaration_type_interface_trait_private$214_members$item = (
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 213, 214, 215, 223, 224, 257, 392, 393, 421, 422, 423,
-					427, 428, 429, 495, 497
+					446, 447, 448, 495, 497
 				]
 			)
 		)
@@ -80245,74 +80227,73 @@ const declaration_type_interface_trait_private$214_members$item = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.type.interface.trait.private.members', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -80669,7 +80650,7 @@ const declaration_type_interface_trait_public$214_members$item = (
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 213, 214, 215, 223, 224, 257, 392, 393, 421, 422, 423,
-					427, 428, 429, 495, 497
+					446, 447, 448, 495, 497
 				]
 			)
 		)
@@ -80883,74 +80864,73 @@ const declaration_type_interface_trait_public$214_members$item = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.type.interface.trait.public.members', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -81307,7 +81287,7 @@ const declaration_type_interface_trait_public_internal$214_members$item = (
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 213, 214, 215, 223, 224, 257, 392, 393, 421, 422, 423,
-					427, 428, 429, 495, 497
+					446, 447, 448, 495, 497
 				]
 			)
 		)
@@ -81521,74 +81501,73 @@ const declaration_type_interface_trait_public_internal$214_members$item = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.type.interface.trait.public.internal.members', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -81945,7 +81924,7 @@ const declaration_type_interface_trait_public_parent$214_members$item = (
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 213, 214, 215, 223, 224, 257, 392, 393, 421, 422, 423,
-					427, 428, 429, 495, 497
+					446, 447, 448, 495, 497
 				]
 			)
 		)
@@ -82159,74 +82138,73 @@ const declaration_type_interface_trait_public_parent$214_members$item = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.type.interface.trait.public.parent.members', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -82583,7 +82561,7 @@ const declaration_type_interface_trait_public_restricted$214_members$item = (
 				value,
 				[
 					179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 213, 214, 215, 223, 224, 257, 392, 393, 421, 422, 423,
-					427, 428, 429, 495, 497
+					446, 447, 448, 495, 497
 				]
 			)
 		)
@@ -82797,74 +82775,73 @@ const declaration_type_interface_trait_public_restricted$214_members$item = (
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('declaration.type.interface.trait.public.restricted.members', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -83835,8 +83812,8 @@ const declaration_type_parameter_value$220_type = (value: declaration_type_param
 			return unbuilt('declaration.type_parameter.value.type', value);
 	}
 };
-type declaration_type_struct$427_bounds$Item = _I16;
-const declaration_type_struct$427_bounds = (value: declaration_type_struct$Slots['bounds']) => {
+type declaration_type_struct$446_bounds$Item = _I16;
+const declaration_type_struct$446_bounds = (value: declaration_type_struct$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.bounds', value);
 	}
@@ -83859,8 +83836,8 @@ const declaration_type_struct$427_bounds = (value: declaration_type_struct$Slots
 			return unbuilt('declaration.type.struct.bounds', value);
 	}
 };
-type declaration_type_struct$427_fields$item$Item = _I35;
-const declaration_type_struct$427_fields$item = (value: declaration_type_struct$Slots['fields']) => {
+type declaration_type_struct$446_fields$item$Item = _I35;
+const declaration_type_struct$446_fields$item = (value: declaration_type_struct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.fields', value);
 	}
@@ -83868,7 +83845,7 @@ const declaration_type_struct$427_fields$item = (value: declaration_type_struct$
 		return unnumbered('declaration.type.struct.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.struct.fields', value);
 	}
@@ -83944,8 +83921,8 @@ const declaration_type_struct$427_fields$item = (value: declaration_type_struct$
 			return unbuilt('declaration.type.struct.fields', value);
 	}
 };
-type declaration_type_struct$427_fields$kind$Item = _I35;
-const declaration_type_struct$427_fields$kind = (
+type declaration_type_struct$446_fields$kind$Item = _I35;
+const declaration_type_struct$446_fields$kind = (
 	value: declaration_type_struct$Slots['fields']
 ): number | undefined => {
 	if (typeof value === 'number') {
@@ -83976,8 +83953,8 @@ const declaration_type_struct$427_fields$kind = (
 			return undefined;
 	}
 };
-type declaration_type_struct$427_name$Item = _I14;
-const declaration_type_struct$427_name = (value: declaration_type_struct$427_name$Item) => {
+type declaration_type_struct$446_name$Item = _I14;
+const declaration_type_struct$446_name = (value: declaration_type_struct$446_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemNamed.name'));
@@ -83998,8 +83975,8 @@ const declaration_type_struct$427_name = (value: declaration_type_struct$427_nam
 			return unbuilt('declaration.type.struct.name', value);
 	}
 };
-type declaration_type_struct$427_typeParameters$item$Item = _I5;
-const declaration_type_struct$427_typeParameters$item = (value: declaration_type_struct$Slots['typeParameters']) => {
+type declaration_type_struct$446_typeParameters$item$Item = _I5;
+const declaration_type_struct$446_typeParameters$item = (value: declaration_type_struct$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.typeParameters', value);
 	}
@@ -84050,8 +84027,8 @@ const declaration_type_struct$427_typeParameters$item = (value: declaration_type
 			return unbuilt('declaration.type.struct.typeParameters', value);
 	}
 };
-type declaration_type_struct$428_bounds$Item = _I16;
-const declaration_type_struct$428_bounds = (value: declaration_type_struct$Slots['bounds']) => {
+type declaration_type_struct$447_bounds$Item = _I16;
+const declaration_type_struct$447_bounds = (value: declaration_type_struct$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.bounds', value);
 	}
@@ -84074,8 +84051,8 @@ const declaration_type_struct$428_bounds = (value: declaration_type_struct$Slots
 			return unbuilt('declaration.type.struct.bounds', value);
 	}
 };
-type declaration_type_struct$428_fields$item$Item = _I35;
-const declaration_type_struct$428_fields$item = (value: declaration_type_struct$Slots['fields']) => {
+type declaration_type_struct$447_fields$item$Item = _I35;
+const declaration_type_struct$447_fields$item = (value: declaration_type_struct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.fields', value);
 	}
@@ -84083,35 +84060,35 @@ const declaration_type_struct$428_fields$item = (value: declaration_type_struct$
 		return unnumbered('declaration.type.struct.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.type.struct.fields', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.type.struct.fields', value);
 	}
 };
-type declaration_type_struct$428_fields$kind$Item = _I35;
-const declaration_type_struct$428_fields$kind = (
+type declaration_type_struct$447_fields$kind$Item = _I35;
+const declaration_type_struct$447_fields$kind = (
 	value: declaration_type_struct$Slots['fields']
 ): number | undefined => {
 	if (typeof value === 'number') {
@@ -84122,28 +84099,28 @@ const declaration_type_struct$428_fields$kind = (
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return 434;
+			return 431;
 		case 'private':
 		case 'declaration.member.field.private':
-			return 434;
+			return 431;
 		case 'public':
 		case 'declaration.member.field.public':
-			return 434;
+			return 431;
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return 434;
+			return 431;
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return 434;
+			return 431;
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return 434;
+			return 431;
 		default:
 			return undefined;
 	}
 };
-type declaration_type_struct$428_name$Item = _I14;
-const declaration_type_struct$428_name = (value: declaration_type_struct$428_name$Item) => {
+type declaration_type_struct$447_name$Item = _I14;
+const declaration_type_struct$447_name = (value: declaration_type_struct$447_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemTuple.name'));
@@ -84164,8 +84141,8 @@ const declaration_type_struct$428_name = (value: declaration_type_struct$428_nam
 			return unbuilt('declaration.type.struct.name', value);
 	}
 };
-type declaration_type_struct$428_typeParameters$item$Item = _I5;
-const declaration_type_struct$428_typeParameters$item = (value: declaration_type_struct$Slots['typeParameters']) => {
+type declaration_type_struct$447_typeParameters$item$Item = _I5;
+const declaration_type_struct$447_typeParameters$item = (value: declaration_type_struct$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.typeParameters', value);
 	}
@@ -84216,8 +84193,32 @@ const declaration_type_struct$428_typeParameters$item = (value: declaration_type
 			return unbuilt('declaration.type.struct.typeParameters', value);
 	}
 };
-type declaration_type_struct$429_name$Item = _I14;
-const declaration_type_struct$429_name = (value: declaration_type_struct$429_name$Item) => {
+type declaration_type_struct$448_bounds$Item = _I16;
+const declaration_type_struct$448_bounds = (value: declaration_type_struct$Slots['bounds']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.struct.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.struct.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [212, 390, 391])) return value;
+		return unseated('declaration.type.struct.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$391(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$390(value);
+		default:
+			return unbuilt('declaration.type.struct.bounds', value);
+	}
+};
+type declaration_type_struct$448_name$Item = _I14;
+const declaration_type_struct$448_name = (value: declaration_type_struct$448_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemUnit.name'));
@@ -84238,8 +84239,8 @@ const declaration_type_struct$429_name = (value: declaration_type_struct$429_nam
 			return unbuilt('declaration.type.struct.name', value);
 	}
 };
-type declaration_type_struct$429_typeParameters$item$Item = _I5;
-const declaration_type_struct$429_typeParameters$item = (value: declaration_type_struct$Slots['typeParameters']) => {
+type declaration_type_struct$448_typeParameters$item$Item = _I5;
+const declaration_type_struct$448_typeParameters$item = (value: declaration_type_struct$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.typeParameters', value);
 	}
@@ -84290,8 +84291,8 @@ const declaration_type_struct$429_typeParameters$item = (value: declaration_type
 			return unbuilt('declaration.type.struct.typeParameters', value);
 	}
 };
-type declaration_type_struct_private$427_bounds$Item = _I16;
-const declaration_type_struct_private$427_bounds = (value: declaration_type_struct_private$Slots['bounds']) => {
+type declaration_type_struct_private$446_bounds$Item = _I16;
+const declaration_type_struct_private$446_bounds = (value: declaration_type_struct_private$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.private.bounds', value);
 	}
@@ -84314,8 +84315,8 @@ const declaration_type_struct_private$427_bounds = (value: declaration_type_stru
 			return unbuilt('declaration.type.struct.private.bounds', value);
 	}
 };
-type declaration_type_struct_private$427_fields$item$Item = _I25;
-const declaration_type_struct_private$427_fields$item = (value: declaration_type_struct_private$Slots['fields']) => {
+type declaration_type_struct_private$446_fields$item$Item = _I25;
+const declaration_type_struct_private$446_fields$item = (value: declaration_type_struct_private$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.private.fields', value);
 	}
@@ -84323,7 +84324,7 @@ const declaration_type_struct_private$427_fields$item = (value: declaration_type
 		return unnumbered('declaration.type.struct.private.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.struct.private.fields', value);
 	}
@@ -84399,8 +84400,8 @@ const declaration_type_struct_private$427_fields$item = (value: declaration_type
 			return unbuilt('declaration.type.struct.private.fields', value);
 	}
 };
-type declaration_type_struct_private$427_name$Item = _I14;
-const declaration_type_struct_private$427_name = (value: declaration_type_struct_private$427_name$Item) => {
+type declaration_type_struct_private$446_name$Item = _I14;
+const declaration_type_struct_private$446_name = (value: declaration_type_struct_private$446_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemNamed.name'));
@@ -84421,8 +84422,8 @@ const declaration_type_struct_private$427_name = (value: declaration_type_struct
 			return unbuilt('declaration.type.struct.private.name', value);
 	}
 };
-type declaration_type_struct_private$427_typeParameters$item$Item = _I5;
-const declaration_type_struct_private$427_typeParameters$item = (
+type declaration_type_struct_private$446_typeParameters$item$Item = _I5;
+const declaration_type_struct_private$446_typeParameters$item = (
 	value: declaration_type_struct_private$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -84479,8 +84480,8 @@ const declaration_type_struct_private$427_typeParameters$item = (
 			return unbuilt('declaration.type.struct.private.typeParameters', value);
 	}
 };
-type declaration_type_struct_public$427_bounds$Item = _I16;
-const declaration_type_struct_public$427_bounds = (value: declaration_type_struct_public$Slots['bounds']) => {
+type declaration_type_struct_public$446_bounds$Item = _I16;
+const declaration_type_struct_public$446_bounds = (value: declaration_type_struct_public$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.public.bounds', value);
 	}
@@ -84503,8 +84504,8 @@ const declaration_type_struct_public$427_bounds = (value: declaration_type_struc
 			return unbuilt('declaration.type.struct.public.bounds', value);
 	}
 };
-type declaration_type_struct_public$427_fields$item$Item = _I25;
-const declaration_type_struct_public$427_fields$item = (value: declaration_type_struct_public$Slots['fields']) => {
+type declaration_type_struct_public$446_fields$item$Item = _I25;
+const declaration_type_struct_public$446_fields$item = (value: declaration_type_struct_public$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.public.fields', value);
 	}
@@ -84512,7 +84513,7 @@ const declaration_type_struct_public$427_fields$item = (value: declaration_type_
 		return unnumbered('declaration.type.struct.public.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.struct.public.fields', value);
 	}
@@ -84588,8 +84589,8 @@ const declaration_type_struct_public$427_fields$item = (value: declaration_type_
 			return unbuilt('declaration.type.struct.public.fields', value);
 	}
 };
-type declaration_type_struct_public$427_name$Item = _I14;
-const declaration_type_struct_public$427_name = (value: declaration_type_struct_public$427_name$Item) => {
+type declaration_type_struct_public$446_name$Item = _I14;
+const declaration_type_struct_public$446_name = (value: declaration_type_struct_public$446_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemNamed.name'));
@@ -84610,8 +84611,8 @@ const declaration_type_struct_public$427_name = (value: declaration_type_struct_
 			return unbuilt('declaration.type.struct.public.name', value);
 	}
 };
-type declaration_type_struct_public$427_typeParameters$item$Item = _I5;
-const declaration_type_struct_public$427_typeParameters$item = (
+type declaration_type_struct_public$446_typeParameters$item$Item = _I5;
+const declaration_type_struct_public$446_typeParameters$item = (
 	value: declaration_type_struct_public$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -84668,8 +84669,8 @@ const declaration_type_struct_public$427_typeParameters$item = (
 			return unbuilt('declaration.type.struct.public.typeParameters', value);
 	}
 };
-type declaration_type_struct_public_internal$427_bounds$Item = _I16;
-const declaration_type_struct_public_internal$427_bounds = (
+type declaration_type_struct_public_internal$446_bounds$Item = _I16;
+const declaration_type_struct_public_internal$446_bounds = (
 	value: declaration_type_struct_public_internal$Slots['bounds']
 ) => {
 	if (typeof value === 'string') {
@@ -84698,8 +84699,8 @@ const declaration_type_struct_public_internal$427_bounds = (
 			return unbuilt('declaration.type.struct.public.internal.bounds', value);
 	}
 };
-type declaration_type_struct_public_internal$427_fields$item$Item = _I25;
-const declaration_type_struct_public_internal$427_fields$item = (
+type declaration_type_struct_public_internal$446_fields$item$Item = _I25;
+const declaration_type_struct_public_internal$446_fields$item = (
 	value: declaration_type_struct_public_internal$Slots['fields']
 ) => {
 	if (typeof value === 'string') {
@@ -84712,7 +84713,7 @@ const declaration_type_struct_public_internal$427_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.struct.public.internal.fields', value);
 	}
@@ -84789,9 +84790,9 @@ const declaration_type_struct_public_internal$427_fields$item = (
 			return unbuilt('declaration.type.struct.public.internal.fields', value);
 	}
 };
-type declaration_type_struct_public_internal$427_name$Item = _I14;
-const declaration_type_struct_public_internal$427_name = (
-	value: declaration_type_struct_public_internal$427_name$Item
+type declaration_type_struct_public_internal$446_name$Item = _I14;
+const declaration_type_struct_public_internal$446_name = (
+	value: declaration_type_struct_public_internal$446_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -84817,8 +84818,8 @@ const declaration_type_struct_public_internal$427_name = (
 			return unbuilt('declaration.type.struct.public.internal.name', value);
 	}
 };
-type declaration_type_struct_public_internal$427_typeParameters$item$Item = _I5;
-const declaration_type_struct_public_internal$427_typeParameters$item = (
+type declaration_type_struct_public_internal$446_typeParameters$item$Item = _I5;
+const declaration_type_struct_public_internal$446_typeParameters$item = (
 	value: declaration_type_struct_public_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -84875,8 +84876,8 @@ const declaration_type_struct_public_internal$427_typeParameters$item = (
 			return unbuilt('declaration.type.struct.public.internal.typeParameters', value);
 	}
 };
-type declaration_type_struct_public_parent$427_bounds$Item = _I16;
-const declaration_type_struct_public_parent$427_bounds = (
+type declaration_type_struct_public_parent$446_bounds$Item = _I16;
+const declaration_type_struct_public_parent$446_bounds = (
 	value: declaration_type_struct_public_parent$Slots['bounds']
 ) => {
 	if (typeof value === 'string') {
@@ -84905,8 +84906,8 @@ const declaration_type_struct_public_parent$427_bounds = (
 			return unbuilt('declaration.type.struct.public.parent.bounds', value);
 	}
 };
-type declaration_type_struct_public_parent$427_fields$item$Item = _I25;
-const declaration_type_struct_public_parent$427_fields$item = (
+type declaration_type_struct_public_parent$446_fields$item$Item = _I25;
+const declaration_type_struct_public_parent$446_fields$item = (
 	value: declaration_type_struct_public_parent$Slots['fields']
 ) => {
 	if (typeof value === 'string') {
@@ -84919,7 +84920,7 @@ const declaration_type_struct_public_parent$427_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.struct.public.parent.fields', value);
 	}
@@ -84996,8 +84997,8 @@ const declaration_type_struct_public_parent$427_fields$item = (
 			return unbuilt('declaration.type.struct.public.parent.fields', value);
 	}
 };
-type declaration_type_struct_public_parent$427_name$Item = _I14;
-const declaration_type_struct_public_parent$427_name = (value: declaration_type_struct_public_parent$427_name$Item) => {
+type declaration_type_struct_public_parent$446_name$Item = _I14;
+const declaration_type_struct_public_parent$446_name = (value: declaration_type_struct_public_parent$446_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemNamed.name'));
@@ -85018,8 +85019,8 @@ const declaration_type_struct_public_parent$427_name = (value: declaration_type_
 			return unbuilt('declaration.type.struct.public.parent.name', value);
 	}
 };
-type declaration_type_struct_public_parent$427_typeParameters$item$Item = _I5;
-const declaration_type_struct_public_parent$427_typeParameters$item = (
+type declaration_type_struct_public_parent$446_typeParameters$item$Item = _I5;
+const declaration_type_struct_public_parent$446_typeParameters$item = (
 	value: declaration_type_struct_public_parent$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -85076,8 +85077,8 @@ const declaration_type_struct_public_parent$427_typeParameters$item = (
 			return unbuilt('declaration.type.struct.public.parent.typeParameters', value);
 	}
 };
-type declaration_type_struct_public_restricted$427_bounds$Item = _I16;
-const declaration_type_struct_public_restricted$427_bounds = (
+type declaration_type_struct_public_restricted$446_bounds$Item = _I16;
+const declaration_type_struct_public_restricted$446_bounds = (
 	value: declaration_type_struct_public_restricted$Slots['bounds']
 ) => {
 	if (typeof value === 'string') {
@@ -85106,8 +85107,8 @@ const declaration_type_struct_public_restricted$427_bounds = (
 			return unbuilt('declaration.type.struct.public.restricted.bounds', value);
 	}
 };
-type declaration_type_struct_public_restricted$427_fields$item$Item = _I25;
-const declaration_type_struct_public_restricted$427_fields$item = (
+type declaration_type_struct_public_restricted$446_fields$item$Item = _I25;
+const declaration_type_struct_public_restricted$446_fields$item = (
 	value: declaration_type_struct_public_restricted$Slots['fields']
 ) => {
 	if (typeof value === 'string') {
@@ -85120,7 +85121,7 @@ const declaration_type_struct_public_restricted$427_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.struct.public.restricted.fields', value);
 	}
@@ -85197,9 +85198,9 @@ const declaration_type_struct_public_restricted$427_fields$item = (
 			return unbuilt('declaration.type.struct.public.restricted.fields', value);
 	}
 };
-type declaration_type_struct_public_restricted$427_name$Item = _I14;
-const declaration_type_struct_public_restricted$427_name = (
-	value: declaration_type_struct_public_restricted$427_name$Item
+type declaration_type_struct_public_restricted$446_name$Item = _I14;
+const declaration_type_struct_public_restricted$446_name = (
+	value: declaration_type_struct_public_restricted$446_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -85225,10 +85226,10 @@ const declaration_type_struct_public_restricted$427_name = (
 			return unbuilt('declaration.type.struct.public.restricted.name', value);
 	}
 };
-type declaration_type_struct_public_restricted$427_path$Item =
+type declaration_type_struct_public_restricted$446_path$Item =
 	| _I2
 	| RustMap['narrowings']['declaration.type.struct.public.restricted']['path']['identifier.qualified'];
-const declaration_type_struct_public_restricted$427_path = (
+const declaration_type_struct_public_restricted$446_path = (
 	value: declaration_type_struct_public_restricted$Slots['path']
 ) => {
 	if (typeof value === 'string') {
@@ -85285,8 +85286,8 @@ const declaration_type_struct_public_restricted$427_path = (
 			return unbuilt('declaration.type.struct.public.restricted.path', value);
 	}
 };
-type declaration_type_struct_public_restricted$427_typeParameters$item$Item = _I5;
-const declaration_type_struct_public_restricted$427_typeParameters$item = (
+type declaration_type_struct_public_restricted$446_typeParameters$item$Item = _I5;
+const declaration_type_struct_public_restricted$446_typeParameters$item = (
 	value: declaration_type_struct_public_restricted$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -85343,8 +85344,8 @@ const declaration_type_struct_public_restricted$427_typeParameters$item = (
 			return unbuilt('declaration.type.struct.public.restricted.typeParameters', value);
 	}
 };
-type declaration_type_struct_tuple$428_bounds$Item = _I16;
-const declaration_type_struct_tuple$428_bounds = (value: declaration_type_struct_tuple$Slots['bounds']) => {
+type declaration_type_struct_tuple$447_bounds$Item = _I16;
+const declaration_type_struct_tuple$447_bounds = (value: declaration_type_struct_tuple$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.tuple.bounds', value);
 	}
@@ -85367,8 +85368,8 @@ const declaration_type_struct_tuple$428_bounds = (value: declaration_type_struct
 			return unbuilt('declaration.type.struct.tuple.bounds', value);
 	}
 };
-type declaration_type_struct_tuple$428_fields$item$Item = _I26;
-const declaration_type_struct_tuple$428_fields$item = (value: declaration_type_struct_tuple$Slots['fields']) => {
+type declaration_type_struct_tuple$447_fields$item$Item = _I26;
+const declaration_type_struct_tuple$447_fields$item = (value: declaration_type_struct_tuple$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.tuple.fields', value);
 	}
@@ -85376,35 +85377,35 @@ const declaration_type_struct_tuple$428_fields$item = (value: declaration_type_s
 		return unnumbered('declaration.type.struct.tuple.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.type.struct.tuple.fields', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.type.struct.tuple.fields', value);
 	}
 };
-type declaration_type_struct_tuple$428_name$Item = _I14;
-const declaration_type_struct_tuple$428_name = (value: declaration_type_struct_tuple$428_name$Item) => {
+type declaration_type_struct_tuple$447_name$Item = _I14;
+const declaration_type_struct_tuple$447_name = (value: declaration_type_struct_tuple$447_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemTuple.name'));
@@ -85425,8 +85426,8 @@ const declaration_type_struct_tuple$428_name = (value: declaration_type_struct_t
 			return unbuilt('declaration.type.struct.tuple.name', value);
 	}
 };
-type declaration_type_struct_tuple$428_typeParameters$item$Item = _I5;
-const declaration_type_struct_tuple$428_typeParameters$item = (
+type declaration_type_struct_tuple$447_typeParameters$item$Item = _I5;
+const declaration_type_struct_tuple$447_typeParameters$item = (
 	value: declaration_type_struct_tuple$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -85483,8 +85484,8 @@ const declaration_type_struct_tuple$428_typeParameters$item = (
 			return unbuilt('declaration.type.struct.tuple.typeParameters', value);
 	}
 };
-type declaration_type_struct_tuple_private$428_bounds$Item = _I16;
-const declaration_type_struct_tuple_private$428_bounds = (
+type declaration_type_struct_tuple_private$447_bounds$Item = _I16;
+const declaration_type_struct_tuple_private$447_bounds = (
 	value: declaration_type_struct_tuple_private$Slots['bounds']
 ) => {
 	if (typeof value === 'string') {
@@ -85513,8 +85514,8 @@ const declaration_type_struct_tuple_private$428_bounds = (
 			return unbuilt('declaration.type.struct.tuple.private.bounds', value);
 	}
 };
-type declaration_type_struct_tuple_private$428_fields$item$Item = _I26;
-const declaration_type_struct_tuple_private$428_fields$item = (
+type declaration_type_struct_tuple_private$447_fields$item$Item = _I26;
+const declaration_type_struct_tuple_private$447_fields$item = (
 	value: declaration_type_struct_tuple_private$Slots['fields']
 ) => {
 	if (typeof value === 'string') {
@@ -85527,7 +85528,7 @@ const declaration_type_struct_tuple_private$428_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.type.struct.tuple.private.fields', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -85535,28 +85536,28 @@ const declaration_type_struct_tuple_private$428_fields$item = (
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.type.struct.tuple.private.fields', value);
 	}
 };
-type declaration_type_struct_tuple_private$428_name$Item = _I14;
-const declaration_type_struct_tuple_private$428_name = (value: declaration_type_struct_tuple_private$428_name$Item) => {
+type declaration_type_struct_tuple_private$447_name$Item = _I14;
+const declaration_type_struct_tuple_private$447_name = (value: declaration_type_struct_tuple_private$447_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemTuple.name'));
@@ -85577,8 +85578,8 @@ const declaration_type_struct_tuple_private$428_name = (value: declaration_type_
 			return unbuilt('declaration.type.struct.tuple.private.name', value);
 	}
 };
-type declaration_type_struct_tuple_private$428_typeParameters$item$Item = _I5;
-const declaration_type_struct_tuple_private$428_typeParameters$item = (
+type declaration_type_struct_tuple_private$447_typeParameters$item$Item = _I5;
+const declaration_type_struct_tuple_private$447_typeParameters$item = (
 	value: declaration_type_struct_tuple_private$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -85635,8 +85636,8 @@ const declaration_type_struct_tuple_private$428_typeParameters$item = (
 			return unbuilt('declaration.type.struct.tuple.private.typeParameters', value);
 	}
 };
-type declaration_type_struct_tuple_public$428_bounds$Item = _I16;
-const declaration_type_struct_tuple_public$428_bounds = (
+type declaration_type_struct_tuple_public$447_bounds$Item = _I16;
+const declaration_type_struct_tuple_public$447_bounds = (
 	value: declaration_type_struct_tuple_public$Slots['bounds']
 ) => {
 	if (typeof value === 'string') {
@@ -85661,8 +85662,8 @@ const declaration_type_struct_tuple_public$428_bounds = (
 			return unbuilt('declaration.type.struct.tuple.public.bounds', value);
 	}
 };
-type declaration_type_struct_tuple_public$428_fields$item$Item = _I26;
-const declaration_type_struct_tuple_public$428_fields$item = (
+type declaration_type_struct_tuple_public$447_fields$item$Item = _I26;
+const declaration_type_struct_tuple_public$447_fields$item = (
 	value: declaration_type_struct_tuple_public$Slots['fields']
 ) => {
 	if (typeof value === 'string') {
@@ -85672,35 +85673,35 @@ const declaration_type_struct_tuple_public$428_fields$item = (
 		return unnumbered('declaration.type.struct.tuple.public.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.type.struct.tuple.public.fields', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.public.fields', value);
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.type.struct.tuple.public.fields', value);
 	}
 };
-type declaration_type_struct_tuple_public$428_name$Item = _I14;
-const declaration_type_struct_tuple_public$428_name = (value: declaration_type_struct_tuple_public$428_name$Item) => {
+type declaration_type_struct_tuple_public$447_name$Item = _I14;
+const declaration_type_struct_tuple_public$447_name = (value: declaration_type_struct_tuple_public$447_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemTuple.name'));
@@ -85721,8 +85722,8 @@ const declaration_type_struct_tuple_public$428_name = (value: declaration_type_s
 			return unbuilt('declaration.type.struct.tuple.public.name', value);
 	}
 };
-type declaration_type_struct_tuple_public$428_typeParameters$item$Item = _I5;
-const declaration_type_struct_tuple_public$428_typeParameters$item = (
+type declaration_type_struct_tuple_public$447_typeParameters$item$Item = _I5;
+const declaration_type_struct_tuple_public$447_typeParameters$item = (
 	value: declaration_type_struct_tuple_public$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -85779,8 +85780,8 @@ const declaration_type_struct_tuple_public$428_typeParameters$item = (
 			return unbuilt('declaration.type.struct.tuple.public.typeParameters', value);
 	}
 };
-type declaration_type_struct_tuple_public_internal$428_bounds$Item = _I16;
-const declaration_type_struct_tuple_public_internal$428_bounds = (
+type declaration_type_struct_tuple_public_internal$447_bounds$Item = _I16;
+const declaration_type_struct_tuple_public_internal$447_bounds = (
 	value: declaration_type_struct_tuple_public_internal$Slots['bounds']
 ) => {
 	if (typeof value === 'string') {
@@ -85809,8 +85810,8 @@ const declaration_type_struct_tuple_public_internal$428_bounds = (
 			return unbuilt('declaration.type.struct.tuple.public.internal.bounds', value);
 	}
 };
-type declaration_type_struct_tuple_public_internal$428_fields$item$Item = _I26;
-const declaration_type_struct_tuple_public_internal$428_fields$item = (
+type declaration_type_struct_tuple_public_internal$447_fields$item$Item = _I26;
+const declaration_type_struct_tuple_public_internal$447_fields$item = (
 	value: declaration_type_struct_tuple_public_internal$Slots['fields']
 ) => {
 	if (typeof value === 'string') {
@@ -85823,7 +85824,7 @@ const declaration_type_struct_tuple_public_internal$428_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.type.struct.tuple.public.internal.fields', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -85831,29 +85832,29 @@ const declaration_type_struct_tuple_public_internal$428_fields$item = (
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.type.struct.tuple.public.internal.fields', value);
 	}
 };
-type declaration_type_struct_tuple_public_internal$428_name$Item = _I14;
-const declaration_type_struct_tuple_public_internal$428_name = (
-	value: declaration_type_struct_tuple_public_internal$428_name$Item
+type declaration_type_struct_tuple_public_internal$447_name$Item = _I14;
+const declaration_type_struct_tuple_public_internal$447_name = (
+	value: declaration_type_struct_tuple_public_internal$447_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -85879,8 +85880,8 @@ const declaration_type_struct_tuple_public_internal$428_name = (
 			return unbuilt('declaration.type.struct.tuple.public.internal.name', value);
 	}
 };
-type declaration_type_struct_tuple_public_internal$428_typeParameters$item$Item = _I5;
-const declaration_type_struct_tuple_public_internal$428_typeParameters$item = (
+type declaration_type_struct_tuple_public_internal$447_typeParameters$item$Item = _I5;
+const declaration_type_struct_tuple_public_internal$447_typeParameters$item = (
 	value: declaration_type_struct_tuple_public_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -85937,8 +85938,8 @@ const declaration_type_struct_tuple_public_internal$428_typeParameters$item = (
 			return unbuilt('declaration.type.struct.tuple.public.internal.typeParameters', value);
 	}
 };
-type declaration_type_struct_tuple_public_parent$428_bounds$Item = _I16;
-const declaration_type_struct_tuple_public_parent$428_bounds = (
+type declaration_type_struct_tuple_public_parent$447_bounds$Item = _I16;
+const declaration_type_struct_tuple_public_parent$447_bounds = (
 	value: declaration_type_struct_tuple_public_parent$Slots['bounds']
 ) => {
 	if (typeof value === 'string') {
@@ -85967,8 +85968,8 @@ const declaration_type_struct_tuple_public_parent$428_bounds = (
 			return unbuilt('declaration.type.struct.tuple.public.parent.bounds', value);
 	}
 };
-type declaration_type_struct_tuple_public_parent$428_fields$item$Item = _I26;
-const declaration_type_struct_tuple_public_parent$428_fields$item = (
+type declaration_type_struct_tuple_public_parent$447_fields$item$Item = _I26;
+const declaration_type_struct_tuple_public_parent$447_fields$item = (
 	value: declaration_type_struct_tuple_public_parent$Slots['fields']
 ) => {
 	if (typeof value === 'string') {
@@ -85981,7 +85982,7 @@ const declaration_type_struct_tuple_public_parent$428_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.type.struct.tuple.public.parent.fields', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -85989,29 +85990,29 @@ const declaration_type_struct_tuple_public_parent$428_fields$item = (
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.type.struct.tuple.public.parent.fields', value);
 	}
 };
-type declaration_type_struct_tuple_public_parent$428_name$Item = _I14;
-const declaration_type_struct_tuple_public_parent$428_name = (
-	value: declaration_type_struct_tuple_public_parent$428_name$Item
+type declaration_type_struct_tuple_public_parent$447_name$Item = _I14;
+const declaration_type_struct_tuple_public_parent$447_name = (
+	value: declaration_type_struct_tuple_public_parent$447_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -86037,8 +86038,8 @@ const declaration_type_struct_tuple_public_parent$428_name = (
 			return unbuilt('declaration.type.struct.tuple.public.parent.name', value);
 	}
 };
-type declaration_type_struct_tuple_public_parent$428_typeParameters$item$Item = _I5;
-const declaration_type_struct_tuple_public_parent$428_typeParameters$item = (
+type declaration_type_struct_tuple_public_parent$447_typeParameters$item$Item = _I5;
+const declaration_type_struct_tuple_public_parent$447_typeParameters$item = (
 	value: declaration_type_struct_tuple_public_parent$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -86095,8 +86096,8 @@ const declaration_type_struct_tuple_public_parent$428_typeParameters$item = (
 			return unbuilt('declaration.type.struct.tuple.public.parent.typeParameters', value);
 	}
 };
-type declaration_type_struct_tuple_public_restricted$428_bounds$Item = _I16;
-const declaration_type_struct_tuple_public_restricted$428_bounds = (
+type declaration_type_struct_tuple_public_restricted$447_bounds$Item = _I16;
+const declaration_type_struct_tuple_public_restricted$447_bounds = (
 	value: declaration_type_struct_tuple_public_restricted$Slots['bounds']
 ) => {
 	if (typeof value === 'string') {
@@ -86125,8 +86126,8 @@ const declaration_type_struct_tuple_public_restricted$428_bounds = (
 			return unbuilt('declaration.type.struct.tuple.public.restricted.bounds', value);
 	}
 };
-type declaration_type_struct_tuple_public_restricted$428_fields$item$Item = _I26;
-const declaration_type_struct_tuple_public_restricted$428_fields$item = (
+type declaration_type_struct_tuple_public_restricted$447_fields$item$Item = _I26;
+const declaration_type_struct_tuple_public_restricted$447_fields$item = (
 	value: declaration_type_struct_tuple_public_restricted$Slots['fields']
 ) => {
 	if (typeof value === 'string') {
@@ -86139,7 +86140,7 @@ const declaration_type_struct_tuple_public_restricted$428_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [434])) return value;
+		if (seated(value, [431])) return value;
 		return unseated('declaration.type.struct.tuple.public.restricted.fields', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -86147,29 +86148,29 @@ const declaration_type_struct_tuple_public_restricted$428_fields$item = (
 	switch (value.$path) {
 		case 'field':
 		case 'declaration.member.field':
-			return declaration_member_field$434(value);
+			return declaration_member_field$431(value);
 		case 'private':
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$434(value);
+			return declaration_member_field_private$431(value);
 		case 'public':
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$434(value);
+			return declaration_member_field_public$431(value);
 		case 'internal':
 		case 'declaration.member.field.public.internal':
-			return declaration_member_field_public_internal$434(value);
+			return declaration_member_field_public_internal$431(value);
 		case 'parent':
 		case 'declaration.member.field.public.parent':
-			return declaration_member_field_public_parent$434(value);
+			return declaration_member_field_public_parent$431(value);
 		case 'restricted':
 		case 'declaration.member.field.public.restricted':
-			return declaration_member_field_public_restricted$434(value);
+			return declaration_member_field_public_restricted$431(value);
 		default:
 			return unbuilt('declaration.type.struct.tuple.public.restricted.fields', value);
 	}
 };
-type declaration_type_struct_tuple_public_restricted$428_name$Item = _I14;
-const declaration_type_struct_tuple_public_restricted$428_name = (
-	value: declaration_type_struct_tuple_public_restricted$428_name$Item
+type declaration_type_struct_tuple_public_restricted$447_name$Item = _I14;
+const declaration_type_struct_tuple_public_restricted$447_name = (
+	value: declaration_type_struct_tuple_public_restricted$447_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -86195,10 +86196,10 @@ const declaration_type_struct_tuple_public_restricted$428_name = (
 			return unbuilt('declaration.type.struct.tuple.public.restricted.name', value);
 	}
 };
-type declaration_type_struct_tuple_public_restricted$428_path$Item =
+type declaration_type_struct_tuple_public_restricted$447_path$Item =
 	| _I2
 	| RustMap['narrowings']['declaration.type.struct.tuple.public.restricted']['path']['identifier.qualified'];
-const declaration_type_struct_tuple_public_restricted$428_path = (
+const declaration_type_struct_tuple_public_restricted$447_path = (
 	value: declaration_type_struct_tuple_public_restricted$Slots['path']
 ) => {
 	if (typeof value === 'string') {
@@ -86255,8 +86256,8 @@ const declaration_type_struct_tuple_public_restricted$428_path = (
 			return unbuilt('declaration.type.struct.tuple.public.restricted.path', value);
 	}
 };
-type declaration_type_struct_tuple_public_restricted$428_typeParameters$item$Item = _I5;
-const declaration_type_struct_tuple_public_restricted$428_typeParameters$item = (
+type declaration_type_struct_tuple_public_restricted$447_typeParameters$item$Item = _I5;
+const declaration_type_struct_tuple_public_restricted$447_typeParameters$item = (
 	value: declaration_type_struct_tuple_public_restricted$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -86313,8 +86314,32 @@ const declaration_type_struct_tuple_public_restricted$428_typeParameters$item = 
 			return unbuilt('declaration.type.struct.tuple.public.restricted.typeParameters', value);
 	}
 };
-type declaration_type_struct_unit$429_name$Item = _I14;
-const declaration_type_struct_unit$429_name = (value: declaration_type_struct_unit$429_name$Item) => {
+type declaration_type_struct_unit$448_bounds$Item = _I16;
+const declaration_type_struct_unit$448_bounds = (value: declaration_type_struct_unit$Slots['bounds']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.struct.unit.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.struct.unit.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [212, 390, 391])) return value;
+		return unseated('declaration.type.struct.unit.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.unit.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$391(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$390(value);
+		default:
+			return unbuilt('declaration.type.struct.unit.bounds', value);
+	}
+};
+type declaration_type_struct_unit$448_name$Item = _I14;
+const declaration_type_struct_unit$448_name = (value: declaration_type_struct_unit$448_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemUnit.name'));
@@ -86335,8 +86360,8 @@ const declaration_type_struct_unit$429_name = (value: declaration_type_struct_un
 			return unbuilt('declaration.type.struct.unit.name', value);
 	}
 };
-type declaration_type_struct_unit$429_typeParameters$item$Item = _I5;
-const declaration_type_struct_unit$429_typeParameters$item = (
+type declaration_type_struct_unit$448_typeParameters$item$Item = _I5;
+const declaration_type_struct_unit$448_typeParameters$item = (
 	value: declaration_type_struct_unit$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -86389,8 +86414,34 @@ const declaration_type_struct_unit$429_typeParameters$item = (
 			return unbuilt('declaration.type.struct.unit.typeParameters', value);
 	}
 };
-type declaration_type_struct_unit_private$429_name$Item = _I14;
-const declaration_type_struct_unit_private$429_name = (value: declaration_type_struct_unit_private$429_name$Item) => {
+type declaration_type_struct_unit_private$448_bounds$Item = _I16;
+const declaration_type_struct_unit_private$448_bounds = (
+	value: declaration_type_struct_unit_private$Slots['bounds']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.struct.unit.private.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.struct.unit.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [212, 390, 391])) return value;
+		return unseated('declaration.type.struct.unit.private.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.unit.private.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$391(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$390(value);
+		default:
+			return unbuilt('declaration.type.struct.unit.private.bounds', value);
+	}
+};
+type declaration_type_struct_unit_private$448_name$Item = _I14;
+const declaration_type_struct_unit_private$448_name = (value: declaration_type_struct_unit_private$448_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemUnit.name'));
@@ -86411,8 +86462,8 @@ const declaration_type_struct_unit_private$429_name = (value: declaration_type_s
 			return unbuilt('declaration.type.struct.unit.private.name', value);
 	}
 };
-type declaration_type_struct_unit_private$429_typeParameters$item$Item = _I5;
-const declaration_type_struct_unit_private$429_typeParameters$item = (
+type declaration_type_struct_unit_private$448_typeParameters$item$Item = _I5;
+const declaration_type_struct_unit_private$448_typeParameters$item = (
 	value: declaration_type_struct_unit_private$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -86469,8 +86520,32 @@ const declaration_type_struct_unit_private$429_typeParameters$item = (
 			return unbuilt('declaration.type.struct.unit.private.typeParameters', value);
 	}
 };
-type declaration_type_struct_unit_public$429_name$Item = _I14;
-const declaration_type_struct_unit_public$429_name = (value: declaration_type_struct_unit_public$429_name$Item) => {
+type declaration_type_struct_unit_public$448_bounds$Item = _I16;
+const declaration_type_struct_unit_public$448_bounds = (value: declaration_type_struct_unit_public$Slots['bounds']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.struct.unit.public.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.struct.unit.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [212, 390, 391])) return value;
+		return unseated('declaration.type.struct.unit.public.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.unit.public.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$391(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$390(value);
+		default:
+			return unbuilt('declaration.type.struct.unit.public.bounds', value);
+	}
+};
+type declaration_type_struct_unit_public$448_name$Item = _I14;
+const declaration_type_struct_unit_public$448_name = (value: declaration_type_struct_unit_public$448_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'StructItemUnit.name'));
@@ -86491,8 +86566,8 @@ const declaration_type_struct_unit_public$429_name = (value: declaration_type_st
 			return unbuilt('declaration.type.struct.unit.public.name', value);
 	}
 };
-type declaration_type_struct_unit_public$429_typeParameters$item$Item = _I5;
-const declaration_type_struct_unit_public$429_typeParameters$item = (
+type declaration_type_struct_unit_public$448_typeParameters$item$Item = _I5;
+const declaration_type_struct_unit_public$448_typeParameters$item = (
 	value: declaration_type_struct_unit_public$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -86549,9 +86624,39 @@ const declaration_type_struct_unit_public$429_typeParameters$item = (
 			return unbuilt('declaration.type.struct.unit.public.typeParameters', value);
 	}
 };
-type declaration_type_struct_unit_public_internal$429_name$Item = _I14;
-const declaration_type_struct_unit_public_internal$429_name = (
-	value: declaration_type_struct_unit_public_internal$429_name$Item
+type declaration_type_struct_unit_public_internal$448_bounds$Item = _I16;
+const declaration_type_struct_unit_public_internal$448_bounds = (
+	value: declaration_type_struct_unit_public_internal$Slots['bounds']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.struct.unit.public.internal.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.struct.unit.public.internal.bounds',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [212, 390, 391])) return value;
+		return unseated('declaration.type.struct.unit.public.internal.bounds', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.unit.public.internal.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$391(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$390(value);
+		default:
+			return unbuilt('declaration.type.struct.unit.public.internal.bounds', value);
+	}
+};
+type declaration_type_struct_unit_public_internal$448_name$Item = _I14;
+const declaration_type_struct_unit_public_internal$448_name = (
+	value: declaration_type_struct_unit_public_internal$448_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -86577,8 +86682,8 @@ const declaration_type_struct_unit_public_internal$429_name = (
 			return unbuilt('declaration.type.struct.unit.public.internal.name', value);
 	}
 };
-type declaration_type_struct_unit_public_internal$429_typeParameters$item$Item = _I5;
-const declaration_type_struct_unit_public_internal$429_typeParameters$item = (
+type declaration_type_struct_unit_public_internal$448_typeParameters$item$Item = _I5;
+const declaration_type_struct_unit_public_internal$448_typeParameters$item = (
 	value: declaration_type_struct_unit_public_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -86635,9 +86740,39 @@ const declaration_type_struct_unit_public_internal$429_typeParameters$item = (
 			return unbuilt('declaration.type.struct.unit.public.internal.typeParameters', value);
 	}
 };
-type declaration_type_struct_unit_public_parent$429_name$Item = _I14;
-const declaration_type_struct_unit_public_parent$429_name = (
-	value: declaration_type_struct_unit_public_parent$429_name$Item
+type declaration_type_struct_unit_public_parent$448_bounds$Item = _I16;
+const declaration_type_struct_unit_public_parent$448_bounds = (
+	value: declaration_type_struct_unit_public_parent$Slots['bounds']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.struct.unit.public.parent.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.struct.unit.public.parent.bounds',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [212, 390, 391])) return value;
+		return unseated('declaration.type.struct.unit.public.parent.bounds', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.unit.public.parent.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$391(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$390(value);
+		default:
+			return unbuilt('declaration.type.struct.unit.public.parent.bounds', value);
+	}
+};
+type declaration_type_struct_unit_public_parent$448_name$Item = _I14;
+const declaration_type_struct_unit_public_parent$448_name = (
+	value: declaration_type_struct_unit_public_parent$448_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -86663,8 +86798,8 @@ const declaration_type_struct_unit_public_parent$429_name = (
 			return unbuilt('declaration.type.struct.unit.public.parent.name', value);
 	}
 };
-type declaration_type_struct_unit_public_parent$429_typeParameters$item$Item = _I5;
-const declaration_type_struct_unit_public_parent$429_typeParameters$item = (
+type declaration_type_struct_unit_public_parent$448_typeParameters$item$Item = _I5;
+const declaration_type_struct_unit_public_parent$448_typeParameters$item = (
 	value: declaration_type_struct_unit_public_parent$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -86721,9 +86856,39 @@ const declaration_type_struct_unit_public_parent$429_typeParameters$item = (
 			return unbuilt('declaration.type.struct.unit.public.parent.typeParameters', value);
 	}
 };
-type declaration_type_struct_unit_public_restricted$429_name$Item = _I14;
-const declaration_type_struct_unit_public_restricted$429_name = (
-	value: declaration_type_struct_unit_public_restricted$429_name$Item
+type declaration_type_struct_unit_public_restricted$448_bounds$Item = _I16;
+const declaration_type_struct_unit_public_restricted$448_bounds = (
+	value: declaration_type_struct_unit_public_restricted$Slots['bounds']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.struct.unit.public.restricted.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.struct.unit.public.restricted.bounds',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [212, 390, 391])) return value;
+		return unseated('declaration.type.struct.unit.public.restricted.bounds', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.struct.unit.public.restricted.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$391(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$390(value);
+		default:
+			return unbuilt('declaration.type.struct.unit.public.restricted.bounds', value);
+	}
+};
+type declaration_type_struct_unit_public_restricted$448_name$Item = _I14;
+const declaration_type_struct_unit_public_restricted$448_name = (
+	value: declaration_type_struct_unit_public_restricted$448_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -86749,10 +86914,10 @@ const declaration_type_struct_unit_public_restricted$429_name = (
 			return unbuilt('declaration.type.struct.unit.public.restricted.name', value);
 	}
 };
-type declaration_type_struct_unit_public_restricted$429_path$Item =
+type declaration_type_struct_unit_public_restricted$448_path$Item =
 	| _I2
 	| RustMap['narrowings']['declaration.type.struct.unit.public.restricted']['path']['identifier.qualified'];
-const declaration_type_struct_unit_public_restricted$429_path = (
+const declaration_type_struct_unit_public_restricted$448_path = (
 	value: declaration_type_struct_unit_public_restricted$Slots['path']
 ) => {
 	if (typeof value === 'string') {
@@ -86809,8 +86974,8 @@ const declaration_type_struct_unit_public_restricted$429_path = (
 			return unbuilt('declaration.type.struct.unit.public.restricted.path', value);
 	}
 };
-type declaration_type_struct_unit_public_restricted$429_typeParameters$item$Item = _I5;
-const declaration_type_struct_unit_public_restricted$429_typeParameters$item = (
+type declaration_type_struct_unit_public_restricted$448_typeParameters$item$Item = _I5;
+const declaration_type_struct_unit_public_restricted$448_typeParameters$item = (
 	value: declaration_type_struct_unit_public_restricted$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -88792,7 +88957,7 @@ const declaration_type_union$198_fields$item = (value: declaration_type_union$Sl
 		return unnumbered('declaration.type.union.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.union.fields', value);
 	}
@@ -88975,7 +89140,7 @@ const declaration_type_union_private$198_fields$item = (value: declaration_type_
 		return unnumbered('declaration.type.union.private.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.union.private.fields', value);
 	}
@@ -89164,7 +89329,7 @@ const declaration_type_union_public$198_fields$item = (value: declaration_type_u
 		return unnumbered('declaration.type.union.public.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.union.public.fields', value);
 	}
@@ -89364,7 +89529,7 @@ const declaration_type_union_public_internal$198_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.union.public.internal.fields', value);
 	}
@@ -89560,7 +89725,7 @@ const declaration_type_union_public_parent$198_fields$item = (
 		return unnumbered('declaration.type.union.public.parent.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.union.public.parent.fields', value);
 	}
@@ -89760,7 +89925,7 @@ const declaration_type_union_public_restricted$198_fields$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [427])) return value;
 		if (seated(value, [203])) return value;
 		return unseated('declaration.type.union.public.restricted.fields', value);
 	}
@@ -90159,7 +90324,7 @@ const declaration_variable$207_value = (value: declaration_variable$Slots['value
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -90275,10 +90440,10 @@ const declaration_variable$207_value = (value: declaration_variable$Slots['value
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -90522,7 +90687,7 @@ const declaration_variable$223_name = (value: declaration_variable$Slots['name']
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'LetDeclaration.name'));
@@ -90547,7 +90712,7 @@ const declaration_variable$223_name = (value: declaration_variable$Slots['name']
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 312, 313, 314, 315, 316, 317, 319,
-					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 444, 490,
+					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 441, 490,
 					493
 				]
 			)
@@ -90651,7 +90816,7 @@ const declaration_variable$223_name = (value: declaration_variable$Slots['name']
 			return pattern_declaration_variable$323(value);
 		case 'or':
 		case 'pattern.expression.binary.logical.or':
-			return pattern_expression_binary_logical_or$444(value);
+			return pattern_expression_binary_logical_or$441(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -90673,7 +90838,7 @@ const declaration_variable$223_name = (value: declaration_variable$Slots['name']
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -90847,7 +91012,7 @@ const declaration_variable$223_value = (value: declaration_variable$Slots['value
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -90963,10 +91128,10 @@ const declaration_variable$223_value = (value: declaration_variable$Slots['value
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -91352,7 +91517,7 @@ const declaration_variable_private$207_value = (value: declaration_variable_priv
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -91468,10 +91633,10 @@ const declaration_variable_private$207_value = (value: declaration_variable_priv
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -91857,7 +92022,7 @@ const declaration_variable_public$207_value = (value: declaration_variable_publi
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -91973,10 +92138,10 @@ const declaration_variable_public$207_value = (value: declaration_variable_publi
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -92362,7 +92527,7 @@ const declaration_variable_public_internal$207_value = (value: declaration_varia
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -92478,10 +92643,10 @@ const declaration_variable_public_internal$207_value = (value: declaration_varia
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -92867,7 +93032,7 @@ const declaration_variable_public_parent$207_value = (value: declaration_variabl
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -92983,10 +93148,10 @@ const declaration_variable_public_parent$207_value = (value: declaration_variabl
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -93434,7 +93599,7 @@ const declaration_variable_public_restricted$207_value = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -93551,10 +93716,10 @@ const declaration_variable_public_restricted$207_value = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -93823,7 +93988,7 @@ const element_attributed$371_value = (value: element_attributed$Slots['value']) 
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -93939,10 +94104,10 @@ const element_attributed$371_value = (value: element_attributed$Slots['value']) 
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -94622,7 +94787,7 @@ const element_struct_base$284_value = (value: element_struct_base$Slots['value']
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -94738,10 +94903,10 @@ const element_struct_base$284_value = (value: element_struct_base$Slots['value']
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -95103,7 +95268,7 @@ const element_struct_field$283_value = (value: element_struct_field$Slots['value
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -95219,10 +95384,10 @@ const element_struct_field$283_value = (value: element_struct_field$Slots['value
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -95435,10 +95600,10 @@ const element_struct_field$283_value = (value: element_struct_field$Slots['value
 			return unbuilt('element.struct.field.value', value);
 	}
 };
-type element_type_argument$435_argument$Item =
+type element_type_argument$432_argument$Item =
 	| _I40
 	| RustMap['narrowings']['element.type_argument']['argument']['identifier.qualified'];
-const element_type_argument$435_argument = (value: element_type_argument$Slots['argument']) => {
+const element_type_argument$432_argument = (value: element_type_argument$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -95642,10 +95807,10 @@ const element_type_argument$435_argument = (value: element_type_argument$Slots['
 			return unbuilt('element.type_argument.argument', value);
 	}
 };
-type element_type_argument$435_bounds$Item =
+type element_type_argument$432_bounds$Item =
 	| _I32
 	| RustMap['narrowings']['element.type_argument']['bounds']['identifier.qualified'];
-const element_type_argument$435_bounds = (value: element_type_argument$Slots['bounds']) => {
+const element_type_argument$432_bounds = (value: element_type_argument$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -95911,7 +96076,7 @@ const element_type_binding$249_typeArguments$item = (value: element_type_binding
 		return unnumbered('element.type_binding.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [435])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('element.type_binding.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('element.type_binding.typeArguments', value);
@@ -95919,7 +96084,7 @@ const element_type_binding$249_typeArguments$item = (value: element_type_binding
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('element.type_binding.typeArguments', value);
 		case 'element.type_argument':
-			return element_type_argument$435(value);
+			return element_type_argument$432(value);
 		default:
 			return unbuilt('element.type_binding.typeArguments', value);
 	}
@@ -95958,7 +96123,7 @@ const expression_assignment$269_left = (value: expression_assignment$Slots['left
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -96074,10 +96239,10 @@ const expression_assignment$269_left = (value: expression_assignment$Slots['left
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -96324,7 +96489,7 @@ const expression_assignment$269_right = (value: expression_assignment$Slots['rig
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -96440,10 +96605,10 @@ const expression_assignment$269_right = (value: expression_assignment$Slots['rig
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -96690,7 +96855,7 @@ const expression_assignment_compound_add$270_left = (value: expression_assignmen
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -96806,10 +96971,10 @@ const expression_assignment_compound_add$270_left = (value: expression_assignmen
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -97056,7 +97221,7 @@ const expression_assignment_compound_add$270_right = (value: expression_assignme
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -97172,10 +97337,10 @@ const expression_assignment_compound_add$270_right = (value: expression_assignme
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -97424,7 +97589,7 @@ const expression_assignment_compound_bitwise_and$270_left = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -97541,10 +97706,10 @@ const expression_assignment_compound_bitwise_and$270_left = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -97793,7 +97958,7 @@ const expression_assignment_compound_bitwise_and$270_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -97910,10 +98075,10 @@ const expression_assignment_compound_bitwise_and$270_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -98162,7 +98327,7 @@ const expression_assignment_compound_bitwise_or$270_left = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -98279,10 +98444,10 @@ const expression_assignment_compound_bitwise_or$270_left = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -98531,7 +98696,7 @@ const expression_assignment_compound_bitwise_or$270_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -98648,10 +98813,10 @@ const expression_assignment_compound_bitwise_or$270_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -98900,7 +99065,7 @@ const expression_assignment_compound_bitwise_xor$270_left = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -99017,10 +99182,10 @@ const expression_assignment_compound_bitwise_xor$270_left = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -99269,7 +99434,7 @@ const expression_assignment_compound_bitwise_xor$270_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -99386,10 +99551,10 @@ const expression_assignment_compound_bitwise_xor$270_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -99636,7 +99801,7 @@ const expression_assignment_compound_divide$270_left = (value: expression_assign
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -99752,10 +99917,10 @@ const expression_assignment_compound_divide$270_left = (value: expression_assign
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -100004,7 +100169,7 @@ const expression_assignment_compound_divide$270_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -100120,10 +100285,10 @@ const expression_assignment_compound_divide$270_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -100370,7 +100535,7 @@ const expression_assignment_compound_modulo$270_left = (value: expression_assign
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -100486,10 +100651,10 @@ const expression_assignment_compound_modulo$270_left = (value: expression_assign
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -100738,7 +100903,7 @@ const expression_assignment_compound_modulo$270_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -100854,10 +101019,10 @@ const expression_assignment_compound_modulo$270_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -101106,7 +101271,7 @@ const expression_assignment_compound_multiply$270_left = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -101223,10 +101388,10 @@ const expression_assignment_compound_multiply$270_left = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -101475,7 +101640,7 @@ const expression_assignment_compound_multiply$270_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -101592,10 +101757,10 @@ const expression_assignment_compound_multiply$270_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -101844,7 +102009,7 @@ const expression_assignment_compound_shift_left$270_left = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -101961,10 +102126,10 @@ const expression_assignment_compound_shift_left$270_left = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -102213,7 +102378,7 @@ const expression_assignment_compound_shift_left$270_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -102330,10 +102495,10 @@ const expression_assignment_compound_shift_left$270_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -102582,7 +102747,7 @@ const expression_assignment_compound_shift_right$270_left = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -102699,10 +102864,10 @@ const expression_assignment_compound_shift_right$270_left = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -102951,7 +103116,7 @@ const expression_assignment_compound_shift_right$270_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -103068,10 +103233,10 @@ const expression_assignment_compound_shift_right$270_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -103320,7 +103485,7 @@ const expression_assignment_compound_subtract$270_left = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -103437,10 +103602,10 @@ const expression_assignment_compound_subtract$270_left = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -103689,7 +103854,7 @@ const expression_assignment_compound_subtract$270_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -103806,10 +103971,10 @@ const expression_assignment_compound_subtract$270_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -104056,7 +104221,7 @@ const expression_await$305_expression = (value: expression_await$Slots['expressi
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -104172,10 +104337,10 @@ const expression_await$305_expression = (value: expression_await$Slots['expressi
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -104422,7 +104587,7 @@ const expression_binary_arithmetic_add$268_left = (value: expression_binary_arit
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -104538,10 +104703,10 @@ const expression_binary_arithmetic_add$268_left = (value: expression_binary_arit
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -104788,7 +104953,7 @@ const expression_binary_arithmetic_add$268_right = (value: expression_binary_ari
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -104904,10 +105069,10 @@ const expression_binary_arithmetic_add$268_right = (value: expression_binary_ari
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -105154,7 +105319,7 @@ const expression_binary_arithmetic_divide$268_left = (value: expression_binary_a
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -105270,10 +105435,10 @@ const expression_binary_arithmetic_divide$268_left = (value: expression_binary_a
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -105520,7 +105685,7 @@ const expression_binary_arithmetic_divide$268_right = (value: expression_binary_
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -105636,10 +105801,10 @@ const expression_binary_arithmetic_divide$268_right = (value: expression_binary_
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -105886,7 +106051,7 @@ const expression_binary_arithmetic_modulo$268_left = (value: expression_binary_a
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -106002,10 +106167,10 @@ const expression_binary_arithmetic_modulo$268_left = (value: expression_binary_a
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -106252,7 +106417,7 @@ const expression_binary_arithmetic_modulo$268_right = (value: expression_binary_
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -106368,10 +106533,10 @@ const expression_binary_arithmetic_modulo$268_right = (value: expression_binary_
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -106618,7 +106783,7 @@ const expression_binary_arithmetic_multiply$268_left = (value: expression_binary
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -106734,10 +106899,10 @@ const expression_binary_arithmetic_multiply$268_left = (value: expression_binary
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -106986,7 +107151,7 @@ const expression_binary_arithmetic_multiply$268_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -107102,10 +107267,10 @@ const expression_binary_arithmetic_multiply$268_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -107352,7 +107517,7 @@ const expression_binary_arithmetic_subtract$268_left = (value: expression_binary
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -107468,10 +107633,10 @@ const expression_binary_arithmetic_subtract$268_left = (value: expression_binary
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -107720,7 +107885,7 @@ const expression_binary_arithmetic_subtract$268_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -107836,10 +108001,10 @@ const expression_binary_arithmetic_subtract$268_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -108086,7 +108251,7 @@ const expression_binary_bitwise_and$268_left = (value: expression_binary_bitwise
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -108202,10 +108367,10 @@ const expression_binary_bitwise_and$268_left = (value: expression_binary_bitwise
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -108452,7 +108617,7 @@ const expression_binary_bitwise_and$268_right = (value: expression_binary_bitwis
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -108568,10 +108733,10 @@ const expression_binary_bitwise_and$268_right = (value: expression_binary_bitwis
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -108818,7 +108983,7 @@ const expression_binary_bitwise_or$268_left = (value: expression_binary_bitwise_
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -108934,10 +109099,10 @@ const expression_binary_bitwise_or$268_left = (value: expression_binary_bitwise_
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -109184,7 +109349,7 @@ const expression_binary_bitwise_or$268_right = (value: expression_binary_bitwise
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -109300,10 +109465,10 @@ const expression_binary_bitwise_or$268_right = (value: expression_binary_bitwise
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -109550,7 +109715,7 @@ const expression_binary_bitwise_xor$268_left = (value: expression_binary_bitwise
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -109666,10 +109831,10 @@ const expression_binary_bitwise_xor$268_left = (value: expression_binary_bitwise
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -109916,7 +110081,7 @@ const expression_binary_bitwise_xor$268_right = (value: expression_binary_bitwis
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -110032,10 +110197,10 @@ const expression_binary_bitwise_xor$268_right = (value: expression_binary_bitwis
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -110282,7 +110447,7 @@ const expression_binary_comparison_equal$268_left = (value: expression_binary_co
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -110398,10 +110563,10 @@ const expression_binary_comparison_equal$268_left = (value: expression_binary_co
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -110648,7 +110813,7 @@ const expression_binary_comparison_equal$268_right = (value: expression_binary_c
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -110764,10 +110929,10 @@ const expression_binary_comparison_equal$268_right = (value: expression_binary_c
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -111014,7 +111179,7 @@ const expression_binary_comparison_greater$268_left = (value: expression_binary_
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -111130,10 +111295,10 @@ const expression_binary_comparison_greater$268_left = (value: expression_binary_
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -111380,7 +111545,7 @@ const expression_binary_comparison_greater$268_right = (value: expression_binary
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -111496,10 +111661,10 @@ const expression_binary_comparison_greater$268_right = (value: expression_binary
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -111748,7 +111913,7 @@ const expression_binary_comparison_greater_equal$268_left = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -111865,10 +112030,10 @@ const expression_binary_comparison_greater_equal$268_left = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -112117,7 +112282,7 @@ const expression_binary_comparison_greater_equal$268_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -112234,10 +112399,10 @@ const expression_binary_comparison_greater_equal$268_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -112484,7 +112649,7 @@ const expression_binary_comparison_less$268_left = (value: expression_binary_com
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -112600,10 +112765,10 @@ const expression_binary_comparison_less$268_left = (value: expression_binary_com
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -112850,7 +113015,7 @@ const expression_binary_comparison_less$268_right = (value: expression_binary_co
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -112966,10 +113131,10 @@ const expression_binary_comparison_less$268_right = (value: expression_binary_co
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -113218,7 +113383,7 @@ const expression_binary_comparison_less_equal$268_left = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -113335,10 +113500,10 @@ const expression_binary_comparison_less_equal$268_left = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -113587,7 +113752,7 @@ const expression_binary_comparison_less_equal$268_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -113704,10 +113869,10 @@ const expression_binary_comparison_less_equal$268_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -113956,7 +114121,7 @@ const expression_binary_comparison_not_equal$268_left = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -114072,10 +114237,10 @@ const expression_binary_comparison_not_equal$268_left = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -114324,7 +114489,7 @@ const expression_binary_comparison_not_equal$268_right = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -114441,10 +114606,10 @@ const expression_binary_comparison_not_equal$268_right = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -114691,7 +114856,7 @@ const expression_binary_logical_and$268_left = (value: expression_binary_logical
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -114807,10 +114972,10 @@ const expression_binary_logical_and$268_left = (value: expression_binary_logical
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -115057,7 +115222,7 @@ const expression_binary_logical_and$268_right = (value: expression_binary_logica
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -115173,10 +115338,10 @@ const expression_binary_logical_and$268_right = (value: expression_binary_logica
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -115423,7 +115588,7 @@ const expression_binary_logical_or$268_left = (value: expression_binary_logical_
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -115539,10 +115704,10 @@ const expression_binary_logical_or$268_left = (value: expression_binary_logical_
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -115789,7 +115954,7 @@ const expression_binary_logical_or$268_right = (value: expression_binary_logical
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -115905,10 +116070,10 @@ const expression_binary_logical_or$268_right = (value: expression_binary_logical
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -116155,7 +116320,7 @@ const expression_binary_shift_left$268_count = (value: expression_binary_shift_l
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -116271,10 +116436,10 @@ const expression_binary_shift_left$268_count = (value: expression_binary_shift_l
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -116521,7 +116686,7 @@ const expression_binary_shift_left$268_operand = (value: expression_binary_shift
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -116637,10 +116802,10 @@ const expression_binary_shift_left$268_operand = (value: expression_binary_shift
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -116887,7 +117052,7 @@ const expression_binary_shift_right$268_count = (value: expression_binary_shift_
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -117003,10 +117168,10 @@ const expression_binary_shift_right$268_count = (value: expression_binary_shift_
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -117253,7 +117418,7 @@ const expression_binary_shift_right$268_operand = (value: expression_binary_shif
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -117369,10 +117534,10 @@ const expression_binary_shift_right$268_operand = (value: expression_binary_shif
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -117624,7 +117789,7 @@ const expression_call$274_arguments = (value: expression_call$Slots['arguments']
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [433])) return b.arguments(b.argumentsElements(value));
+		if (seated(value, [430])) return b.arguments(b.argumentsElements(value));
 		if (
 			seated(
 				value,
@@ -117632,7 +117797,7 @@ const expression_call$274_arguments = (value: expression_call$Slots['arguments']
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -117642,7 +117807,7 @@ const expression_call$274_arguments = (value: expression_call$Slots['arguments']
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.arguments', value);
 	switch (value.$path) {
 		case 'argument':
-			return b.arguments(b.argumentsElements(argument$433(value)));
+			return b.arguments(b.argumentsElements(argument$430(value)));
 		case 'assignment':
 		case 'expression.assignment':
 			return b.arguments(b.argumentsElements(expression_assignment$269(value)));
@@ -117750,10 +117915,10 @@ const expression_call$274_arguments = (value: expression_call$Slots['arguments']
 			return b.arguments(b.argumentsElements(expression_cast_conversion$271(value)));
 		case 'list':
 		case 'expression.collection.list':
-			return b.arguments(b.argumentsElements(expression_collection_list$448(value)));
+			return b.arguments(b.argumentsElements(expression_collection_list$445(value)));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.arguments(b.argumentsElements(expression_collection_list_repeat$447(value)));
+			return b.arguments(b.argumentsElements(expression_collection_list_repeat$444(value)));
 		case 'struct':
 		case 'expression.collection.struct':
 			return b.arguments(b.argumentsElements(expression_collection_struct$280(value)));
@@ -117998,7 +118163,7 @@ const expression_call$274_arguments$item = (value: expression_call$Slots['argume
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
-		if (seated(value, [433])) return value;
+		if (seated(value, [430])) return value;
 		if (
 			seated(
 				value,
@@ -118006,7 +118171,7 @@ const expression_call$274_arguments$item = (value: expression_call$Slots['argume
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -118016,7 +118181,7 @@ const expression_call$274_arguments$item = (value: expression_call$Slots['argume
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.arguments', value);
 	switch (value.$path) {
 		case 'argument':
-			return argument$433(value);
+			return argument$430(value);
 		case 'assignment':
 		case 'expression.assignment':
 			return expression_assignment$269(value);
@@ -118124,10 +118289,10 @@ const expression_call$274_arguments$item = (value: expression_call$Slots['argume
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -118374,7 +118539,7 @@ const expression_call$274_callee = (value: expression_call$Slots['callee']) => {
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 257, 265, 266, 268, 269, 270, 271,
 					272, 273, 274, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 302, 303, 304, 305, 307, 308, 309, 310, 311,
-					330, 331, 377, 378, 379, 380, 381, 382, 447, 448
+					330, 331, 377, 378, 379, 380, 381, 382, 444, 445
 				]
 			)
 		)
@@ -118490,10 +118655,10 @@ const expression_call$274_callee = (value: expression_call$Slots['callee']) => {
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -118951,7 +119116,7 @@ const expression_call$274_typeArguments$item = (value: expression_call$Slots['ty
 		return unnumbered('expression.call.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [435])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('expression.call.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.typeArguments', value);
@@ -118959,7 +119124,7 @@ const expression_call$274_typeArguments$item = (value: expression_call$Slots['ty
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('expression.call.typeArguments', value);
 		case 'element.type_argument':
-			return element_type_argument$435(value);
+			return element_type_argument$432(value);
 		default:
 			return unbuilt('expression.call.typeArguments', value);
 	}
@@ -119059,7 +119224,7 @@ const expression_call_member$274_arguments = (value: expression_call_member$Slot
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [433])) return b.arguments(b.argumentsElements(value));
+		if (seated(value, [430])) return b.arguments(b.argumentsElements(value));
 		if (
 			seated(
 				value,
@@ -119067,7 +119232,7 @@ const expression_call_member$274_arguments = (value: expression_call_member$Slot
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -119077,7 +119242,7 @@ const expression_call_member$274_arguments = (value: expression_call_member$Slot
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.arguments', value);
 	switch (value.$path) {
 		case 'argument':
-			return b.arguments(b.argumentsElements(argument$433(value)));
+			return b.arguments(b.argumentsElements(argument$430(value)));
 		case 'assignment':
 		case 'expression.assignment':
 			return b.arguments(b.argumentsElements(expression_assignment$269(value)));
@@ -119185,10 +119350,10 @@ const expression_call_member$274_arguments = (value: expression_call_member$Slot
 			return b.arguments(b.argumentsElements(expression_cast_conversion$271(value)));
 		case 'list':
 		case 'expression.collection.list':
-			return b.arguments(b.argumentsElements(expression_collection_list$448(value)));
+			return b.arguments(b.argumentsElements(expression_collection_list$445(value)));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.arguments(b.argumentsElements(expression_collection_list_repeat$447(value)));
+			return b.arguments(b.argumentsElements(expression_collection_list_repeat$444(value)));
 		case 'struct':
 		case 'expression.collection.struct':
 			return b.arguments(b.argumentsElements(expression_collection_struct$280(value)));
@@ -119433,7 +119598,7 @@ const expression_call_member$274_arguments$item = (value: expression_call_member
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
-		if (seated(value, [433])) return value;
+		if (seated(value, [430])) return value;
 		if (
 			seated(
 				value,
@@ -119441,7 +119606,7 @@ const expression_call_member$274_arguments$item = (value: expression_call_member
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -119451,7 +119616,7 @@ const expression_call_member$274_arguments$item = (value: expression_call_member
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.arguments', value);
 	switch (value.$path) {
 		case 'argument':
-			return argument$433(value);
+			return argument$430(value);
 		case 'assignment':
 		case 'expression.assignment':
 			return expression_assignment$269(value);
@@ -119559,10 +119724,10 @@ const expression_call_member$274_arguments$item = (value: expression_call_member
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -119828,7 +119993,7 @@ const expression_call_member$274_typeArguments$item = (value: expression_call_me
 		return unnumbered('expression.call.member.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [435])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('expression.call.member.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.typeArguments', value);
@@ -119836,7 +120001,7 @@ const expression_call_member$274_typeArguments$item = (value: expression_call_me
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('expression.call.member.typeArguments', value);
 		case 'element.type_argument':
-			return element_type_argument$435(value);
+			return element_type_argument$432(value);
 		default:
 			return unbuilt('expression.call.member.typeArguments', value);
 	}
@@ -119868,7 +120033,7 @@ const expression_call_qualified$274_arguments$item = (value: expression_call_qua
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
-		if (seated(value, [433])) return value;
+		if (seated(value, [430])) return value;
 		if (
 			seated(
 				value,
@@ -119876,7 +120041,7 @@ const expression_call_qualified$274_arguments$item = (value: expression_call_qua
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -119886,7 +120051,7 @@ const expression_call_qualified$274_arguments$item = (value: expression_call_qua
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.qualified.arguments', value);
 	switch (value.$path) {
 		case 'argument':
-			return argument$433(value);
+			return argument$430(value);
 		case 'assignment':
 		case 'expression.assignment':
 			return expression_assignment$269(value);
@@ -119994,10 +120159,10 @@ const expression_call_qualified$274_arguments$item = (value: expression_call_qua
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -120267,7 +120432,7 @@ const expression_call_qualified$274_typeArguments$item = (value: expression_call
 		return unnumbered('expression.call.qualified.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [435])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('expression.call.qualified.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.qualified.typeArguments', value);
@@ -120275,7 +120440,7 @@ const expression_call_qualified$274_typeArguments$item = (value: expression_call
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('expression.call.qualified.typeArguments', value);
 		case 'element.type_argument':
-			return element_type_argument$435(value);
+			return element_type_argument$432(value);
 		default:
 			return unbuilt('expression.call.qualified.typeArguments', value);
 	}
@@ -120314,7 +120479,7 @@ const expression_cast_conversion$271_expression = (value: expression_cast_conver
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -120430,10 +120595,10 @@ const expression_cast_conversion$271_expression = (value: expression_cast_conver
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -120763,10 +120928,10 @@ const expression_cast_conversion$271_type = (value: expression_cast_conversion$S
 			return unbuilt('expression.cast.conversion.type', value);
 	}
 };
-type expression_collection_list$448_elements$item$Item =
+type expression_collection_list$445_elements$item$Item =
 	| _I46
 	| RustMap['narrowings']['expression.collection.list']['elements']['identifier.qualified'];
-const expression_collection_list$448_elements$item = (value: expression_collection_list$Slots['elements']) => {
+const expression_collection_list$445_elements$item = (value: expression_collection_list$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -120797,7 +120962,7 @@ const expression_collection_list$448_elements$item = (value: expression_collecti
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 371, 375, 377, 378, 379, 380, 381, 382,
-					397, 398, 399, 400, 447, 448
+					397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -120916,10 +121081,10 @@ const expression_collection_list$448_elements$item = (value: expression_collecti
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -121132,10 +121297,10 @@ const expression_collection_list$448_elements$item = (value: expression_collecti
 			return unbuilt('expression.collection.list.elements', value);
 	}
 };
-type expression_collection_list_repeat$447_element$Item =
+type expression_collection_list_repeat$444_element$Item =
 	| _I1
 	| RustMap['narrowings']['expression.collection.list.repeat']['element']['identifier.qualified'];
-const expression_collection_list_repeat$447_element = (value: expression_collection_list_repeat$Slots['element']) => {
+const expression_collection_list_repeat$444_element = (value: expression_collection_list_repeat$Slots['element']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -121166,7 +121331,7 @@ const expression_collection_list_repeat$447_element = (value: expression_collect
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -121282,10 +121447,10 @@ const expression_collection_list_repeat$447_element = (value: expression_collect
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -121498,10 +121663,10 @@ const expression_collection_list_repeat$447_element = (value: expression_collect
 			return unbuilt('expression.collection.list.repeat.element', value);
 	}
 };
-type expression_collection_list_repeat$447_length$Item =
+type expression_collection_list_repeat$444_length$Item =
 	| _I1
 	| RustMap['narrowings']['expression.collection.list.repeat']['length']['identifier.qualified'];
-const expression_collection_list_repeat$447_length = (value: expression_collection_list_repeat$Slots['length']) => {
+const expression_collection_list_repeat$444_length = (value: expression_collection_list_repeat$Slots['length']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -121532,7 +121697,7 @@ const expression_collection_list_repeat$447_length = (value: expression_collecti
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -121648,10 +121813,10 @@ const expression_collection_list_repeat$447_length = (value: expression_collecti
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -121953,7 +122118,7 @@ const expression_collection_tuple$278_elements$item = (value: expression_collect
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 371, 375, 377, 378, 379, 380, 381, 382,
-					397, 398, 399, 400, 447, 448
+					397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -122072,10 +122237,10 @@ const expression_collection_tuple$278_elements$item = (value: expression_collect
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -122327,7 +122492,7 @@ const expression_instantiation$243_typeArguments$item = (value: expression_insta
 		return unnumbered('expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [435])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('expression.instantiation.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.typeArguments', value);
@@ -122335,7 +122500,7 @@ const expression_instantiation$243_typeArguments$item = (value: expression_insta
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('expression.instantiation.typeArguments', value);
 		case 'element.type_argument':
-			return element_type_argument$435(value);
+			return element_type_argument$432(value);
 		default:
 			return unbuilt('expression.instantiation.typeArguments', value);
 	}
@@ -122568,7 +122733,7 @@ const expression_lambda$377_statements = (value: expression_lambda$Slots['statem
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -122580,7 +122745,7 @@ const expression_lambda$377_statements = (value: expression_lambda$Slots['statem
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -122757,74 +122922,73 @@ const expression_lambda$377_statements = (value: expression_lambda$Slots['statem
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('expression.lambda.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -123000,10 +123164,10 @@ const expression_lambda$377_statements = (value: expression_lambda$Slots['statem
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -123273,7 +123437,7 @@ const expression_lambda$377_trailingExpression = (value: expression_lambda$Slots
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -123389,10 +123553,10 @@ const expression_lambda$377_trailingExpression = (value: expression_lambda$Slots
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -123643,7 +123807,7 @@ const expression_lambda$378_body = (value: expression_lambda$Slots['body']) => {
 				[
 					1, 118, 119, 128, 136, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 257, 261, 265, 266, 268,
 					269, 270, 271, 272, 273, 274, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 302, 303, 304, 305, 306, 307,
-					308, 309, 310, 330, 331, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					308, 309, 310, 330, 331, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -123759,10 +123923,10 @@ const expression_lambda$378_body = (value: expression_lambda$Slots['body']) => {
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -124085,7 +124249,7 @@ const expression_lambda$378_statements = (value: expression_lambda$Slots['statem
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -124097,7 +124261,7 @@ const expression_lambda$378_statements = (value: expression_lambda$Slots['statem
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -124274,74 +124438,73 @@ const expression_lambda$378_statements = (value: expression_lambda$Slots['statem
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('expression.lambda.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -124517,10 +124680,10 @@ const expression_lambda$378_statements = (value: expression_lambda$Slots['statem
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -124790,7 +124953,7 @@ const expression_lambda$378_trailingExpression = (value: expression_lambda$Slots
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -124906,10 +125069,10 @@ const expression_lambda$378_trailingExpression = (value: expression_lambda$Slots
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -125156,7 +125319,7 @@ const expression_member$306_object = (value: expression_member$Slots['object']) 
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -125272,10 +125435,10 @@ const expression_member$306_object = (value: expression_member$Slots['object']) 
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -125559,7 +125722,7 @@ const expression_parenthesized$277_expression = (value: expression_parenthesized
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -125675,10 +125838,10 @@ const expression_parenthesized$277_expression = (value: expression_parenthesized
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -125925,7 +126088,7 @@ const expression_propagate$266_argument = (value: expression_propagate$Slots['ar
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -126041,10 +126204,10 @@ const expression_propagate$266_argument = (value: expression_propagate$Slots['ar
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -126289,7 +126452,7 @@ const expression_range$398_start = (value: expression_range$Slots['start']) => {
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -126405,10 +126568,10 @@ const expression_range$398_start = (value: expression_range$Slots['start']) => {
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -126653,7 +126816,7 @@ const expression_range$399_end = (value: expression_range$Slots['end']) => {
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -126769,10 +126932,10 @@ const expression_range$399_end = (value: expression_range$Slots['end']) => {
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -127019,7 +127182,7 @@ const expression_range_exclusive$397_end = (value: expression_range_exclusive$Sl
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -127135,10 +127298,10 @@ const expression_range_exclusive$397_end = (value: expression_range_exclusive$Sl
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -127385,7 +127548,7 @@ const expression_range_exclusive$397_start = (value: expression_range_exclusive$
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -127501,10 +127664,10 @@ const expression_range_exclusive$397_start = (value: expression_range_exclusive$
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -127751,7 +127914,7 @@ const expression_range_exclusive$398_start = (value: expression_range_exclusive$
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -127867,10 +128030,10 @@ const expression_range_exclusive$398_start = (value: expression_range_exclusive$
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -128117,7 +128280,7 @@ const expression_range_exclusive$399_end = (value: expression_range_exclusive$Sl
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -128233,10 +128396,10 @@ const expression_range_exclusive$399_end = (value: expression_range_exclusive$Sl
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -128483,7 +128646,7 @@ const expression_range_inclusive$397_end = (value: expression_range_inclusive$Sl
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -128599,10 +128762,10 @@ const expression_range_inclusive$397_end = (value: expression_range_inclusive$Sl
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -128849,7 +129012,7 @@ const expression_range_inclusive$397_start = (value: expression_range_inclusive$
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -128965,10 +129128,10 @@ const expression_range_inclusive$397_start = (value: expression_range_inclusive$
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -129215,7 +129378,7 @@ const expression_range_inclusive_legacy$397_end = (value: expression_range_inclu
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -129331,10 +129494,10 @@ const expression_range_inclusive_legacy$397_end = (value: expression_range_inclu
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -129581,7 +129744,7 @@ const expression_range_inclusive_legacy$397_start = (value: expression_range_inc
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -129697,10 +129860,10 @@ const expression_range_inclusive_legacy$397_start = (value: expression_range_inc
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -129947,7 +130110,7 @@ const expression_reference$379_argument = (value: expression_reference$Slots['ar
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -130063,10 +130226,10 @@ const expression_reference$379_argument = (value: expression_reference$Slots['ar
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -130313,7 +130476,7 @@ const expression_reference$380_argument = (value: expression_reference$Slots['ar
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -130429,10 +130592,10 @@ const expression_reference$380_argument = (value: expression_reference$Slots['ar
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -130679,7 +130842,7 @@ const expression_reference$381_argument = (value: expression_reference$Slots['ar
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -130795,10 +130958,10 @@ const expression_reference$381_argument = (value: expression_reference$Slots['ar
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -131045,7 +131208,7 @@ const expression_reference$382_argument = (value: expression_reference$Slots['ar
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -131161,10 +131324,10 @@ const expression_reference$382_argument = (value: expression_reference$Slots['ar
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -131411,7 +131574,7 @@ const expression_subscript$304_index = (value: expression_subscript$Slots['index
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -131527,10 +131690,10 @@ const expression_subscript$304_index = (value: expression_subscript$Slots['index
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -131777,7 +131940,7 @@ const expression_subscript$304_object = (value: expression_subscript$Slots['obje
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -131893,10 +132056,10 @@ const expression_subscript$304_object = (value: expression_subscript$Slots['obje
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -132143,7 +132306,7 @@ const expression_unary_deref$265_argument = (value: expression_unary_deref$Slots
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -132259,10 +132422,10 @@ const expression_unary_deref$265_argument = (value: expression_unary_deref$Slots
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -132509,7 +132672,7 @@ const expression_unary_negation$265_argument = (value: expression_unary_negation
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -132625,10 +132788,10 @@ const expression_unary_negation$265_argument = (value: expression_unary_negation
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -132875,7 +133038,7 @@ const expression_unary_not$265_argument = (value: expression_unary_not$Slots['ar
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -132991,10 +133154,10 @@ const expression_unary_not$265_argument = (value: expression_unary_not$Slots['ar
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -133241,7 +133404,7 @@ const expression_yield$273_expression = (value: expression_yield$Slots['expressi
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -133357,10 +133520,10 @@ const expression_yield$273_expression = (value: expression_yield$Slots['expressi
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -133631,7 +133794,7 @@ const file$177_statements = (value: file$Slots['statements']) => {
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -133643,7 +133806,7 @@ const file$177_statements = (value: file$Slots['statements']) => {
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -133820,74 +133983,73 @@ const file$177_statements = (value: file$Slots['statements']) => {
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('file.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -134063,10 +134225,10 @@ const file$177_statements = (value: file$Slots['statements']) => {
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -143520,7 +143682,7 @@ const pattern_declaration_variable$320_pattern = (value: pattern_declaration_var
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'MutPattern.pattern'));
@@ -143543,7 +143705,7 @@ const pattern_declaration_variable$320_pattern = (value: pattern_declaration_var
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 313, 314, 315, 316, 317, 319, 320,
-					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 490, 493
+					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 490, 493
 				]
 			)
 		)
@@ -143665,7 +143827,7 @@ const pattern_declaration_variable$320_pattern = (value: pattern_declaration_var
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -143719,7 +143881,7 @@ const pattern_declaration_variable$322_pattern = (value: pattern_declaration_var
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'RefPattern.pattern'));
@@ -143742,7 +143904,7 @@ const pattern_declaration_variable$322_pattern = (value: pattern_declaration_var
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 313, 314, 315, 316, 317, 319, 320,
-					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 490, 493
+					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 490, 493
 				]
 			)
 		)
@@ -143864,7 +144026,7 @@ const pattern_declaration_variable$322_pattern = (value: pattern_declaration_var
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -143918,7 +144080,7 @@ const pattern_declaration_variable$323_pattern = (value: pattern_declaration_var
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'CapturedPattern.pattern'));
@@ -143941,7 +144103,7 @@ const pattern_declaration_variable$323_pattern = (value: pattern_declaration_var
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 313, 314, 315, 316, 317, 319, 320,
-					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 490, 493
+					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 490, 493
 				]
 			)
 		)
@@ -144063,7 +144225,7 @@ const pattern_declaration_variable$323_pattern = (value: pattern_declaration_var
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -144139,7 +144301,7 @@ const pattern_element_struct_field$420_pattern = (value: pattern_element_struct_
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'FieldPatternNamed.pattern'));
@@ -144164,7 +144326,7 @@ const pattern_element_struct_field$420_pattern = (value: pattern_element_struct_
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 312, 313, 314, 315, 316, 317, 319,
-					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 444, 490,
+					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 441, 490,
 					493
 				]
 			)
@@ -144268,7 +144430,7 @@ const pattern_element_struct_field$420_pattern = (value: pattern_element_struct_
 			return pattern_declaration_variable$323(value);
 		case 'or':
 		case 'pattern.expression.binary.logical.or':
-			return pattern_expression_binary_logical_or$444(value);
+			return pattern_expression_binary_logical_or$441(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -144290,7 +144452,7 @@ const pattern_element_struct_field$420_pattern = (value: pattern_element_struct_
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -144313,10 +144475,10 @@ const pattern_element_struct_field$420_pattern = (value: pattern_element_struct_
 			return unbuilt('pattern.element.struct.field.pattern', value);
 	}
 };
-type pattern_expression_binary_logical_or$444_patterns$Item =
+type pattern_expression_binary_logical_or$441_patterns$Item =
 	| _I28
 	| RustMap['narrowings']['pattern.expression.binary.logical.or']['patterns']['identifier.qualified'];
-const pattern_expression_binary_logical_or$444_patterns = (
+const pattern_expression_binary_logical_or$441_patterns = (
 	value: pattern_expression_binary_logical_or$Slots['patterns']
 ) => {
 	if (typeof value === 'string') {
@@ -144324,7 +144486,7 @@ const pattern_expression_binary_logical_or$444_patterns = (
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'OrPatternElements.items'));
@@ -144347,7 +144509,7 @@ const pattern_expression_binary_logical_or$444_patterns = (
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 313, 314, 315, 316, 317, 319, 320,
-					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 490, 493
+					321, 322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 490, 493
 				]
 			)
 		)
@@ -144470,7 +144632,7 @@ const pattern_expression_binary_logical_or$444_patterns = (
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -144504,7 +144666,7 @@ const pattern_expression_call_construct$316_arguments$item = (
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'Patterns.items'));
@@ -144529,7 +144691,7 @@ const pattern_expression_call_construct$316_arguments$item = (
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 312, 313, 314, 315, 316, 317, 319,
-					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 444, 490,
+					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 441, 490,
 					493
 				]
 			)
@@ -144633,7 +144795,7 @@ const pattern_expression_call_construct$316_arguments$item = (
 			return pattern_declaration_variable$323(value);
 		case 'or':
 		case 'pattern.expression.binary.logical.or':
-			return pattern_expression_binary_logical_or$444(value);
+			return pattern_expression_binary_logical_or$441(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -144655,7 +144817,7 @@ const pattern_expression_call_construct$316_arguments$item = (
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -144834,7 +144996,7 @@ const pattern_expression_collection_list$315_elements$item = (
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'Patterns.items'));
@@ -144859,7 +145021,7 @@ const pattern_expression_collection_list$315_elements$item = (
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 312, 313, 314, 315, 316, 317, 319,
-					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 444, 490,
+					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 441, 490,
 					493
 				]
 			)
@@ -144963,7 +145125,7 @@ const pattern_expression_collection_list$315_elements$item = (
 			return pattern_declaration_variable$323(value);
 		case 'or':
 		case 'pattern.expression.binary.logical.or':
-			return pattern_expression_binary_logical_or$444(value);
+			return pattern_expression_binary_logical_or$441(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -144985,7 +145147,7 @@ const pattern_expression_collection_list$315_elements$item = (
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -145019,7 +145181,7 @@ const pattern_expression_collection_tuple$314_elements$item = (
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'TuplePatternElements.items'));
@@ -145044,7 +145206,7 @@ const pattern_expression_collection_tuple$314_elements$item = (
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 312, 313, 314, 315, 316, 317, 319,
-					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 444, 490,
+					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 441, 490,
 					493
 				]
 			)
@@ -145149,7 +145311,7 @@ const pattern_expression_collection_tuple$314_elements$item = (
 			return pattern_declaration_variable$323(value);
 		case 'or':
 		case 'pattern.expression.binary.logical.or':
-			return pattern_expression_binary_logical_or$444(value);
+			return pattern_expression_binary_logical_or$441(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -145171,7 +145333,7 @@ const pattern_expression_collection_tuple$314_elements$item = (
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -145237,7 +145399,7 @@ const pattern_expression_instantiation$313_typeArguments$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [435])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('pattern.expression.instantiation.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -145246,19 +145408,19 @@ const pattern_expression_instantiation$313_typeArguments$item = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('pattern.expression.instantiation.typeArguments', value);
 		case 'element.type_argument':
-			return element_type_argument$435(value);
+			return element_type_argument$432(value);
 		default:
 			return unbuilt('pattern.expression.instantiation.typeArguments', value);
 	}
 };
-type pattern_expression_parenthesized$441_pattern$Item =
+type pattern_expression_parenthesized$438_pattern$Item =
 	| _I9
 	| RustMap['narrowings']['pattern.expression.parenthesized']['pattern']['identifier.qualified'];
-const pattern_expression_parenthesized$441_pattern = (value: pattern_expression_parenthesized$Slots['pattern']) => {
+const pattern_expression_parenthesized$438_pattern = (value: pattern_expression_parenthesized$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '_':
-				return 440;
+				return 437;
 			case '..':
 				return b.orPatternPrefix(319);
 			default:
@@ -145285,7 +145447,7 @@ const pattern_expression_parenthesized$441_pattern = (value: pattern_expression_
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 313, 314, 315, 316, 317, 320, 321,
-					322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 375, 424, 425, 426, 440, 441, 444, 490, 493
+					322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 375, 424, 425, 426, 437, 438, 441, 490, 493
 				]
 			)
 		)
@@ -145389,7 +145551,7 @@ const pattern_expression_parenthesized$441_pattern = (value: pattern_expression_
 			return pattern_declaration_variable$323(value);
 		case 'or':
 		case 'pattern.expression.binary.logical.or':
-			return pattern_expression_binary_logical_or$444(value);
+			return pattern_expression_binary_logical_or$441(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -145411,7 +145573,7 @@ const pattern_expression_parenthesized$441_pattern = (value: pattern_expression_
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -146889,7 +147051,7 @@ const pattern_expression_reference$324_pattern = (value: pattern_expression_refe
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'ReferencePattern.pattern'));
@@ -146912,7 +147074,7 @@ const pattern_expression_reference$324_pattern = (value: pattern_expression_refe
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 313, 314, 315, 316, 317, 319, 320,
-					322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 375, 440, 441, 490, 493
+					322, 323, 324, 327, 328, 329, 330, 331, 332, 334, 375, 437, 438, 490, 493
 				]
 			)
 		)
@@ -147034,7 +147196,7 @@ const pattern_expression_reference$324_pattern = (value: pattern_expression_refe
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'reference':
 		case 'pattern.expression.reference':
 			return pattern_expression_reference$324(value);
@@ -147091,7 +147253,7 @@ const pattern_statement_block_const$490_statements = (value: pattern_statement_b
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -147103,7 +147265,7 @@ const pattern_statement_block_const$490_statements = (value: pattern_statement_b
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -147280,74 +147442,73 @@ const pattern_statement_block_const$490_statements = (value: pattern_statement_b
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('pattern.statement.block.const.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -147523,10 +147684,10 @@ const pattern_statement_block_const$490_statements = (value: pattern_statement_b
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -147798,7 +147959,7 @@ const pattern_statement_block_const$490_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -147915,10 +148076,10 @@ const pattern_statement_block_const$490_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -148199,7 +148360,7 @@ const statement_block$311_statements = (value: statement_block$Slots['statements
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -148211,7 +148372,7 @@ const statement_block$311_statements = (value: statement_block$Slots['statements
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -148388,74 +148549,73 @@ const statement_block$311_statements = (value: statement_block$Slots['statements
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('statement.block.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -148631,10 +148791,10 @@ const statement_block$311_statements = (value: statement_block$Slots['statements
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -148904,7 +149064,7 @@ const statement_block$311_trailingExpression = (value: statement_block$Slots['tr
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -149020,10 +149180,10 @@ const statement_block$311_trailingExpression = (value: statement_block$Slots['tr
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -149282,7 +149442,7 @@ const statement_block_async$308_statements = (value: statement_block_async$Slots
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -149294,7 +149454,7 @@ const statement_block_async$308_statements = (value: statement_block_async$Slots
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -149471,74 +149631,73 @@ const statement_block_async$308_statements = (value: statement_block_async$Slots
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('statement.block.async.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -149714,10 +149873,10 @@ const statement_block_async$308_statements = (value: statement_block_async$Slots
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -149987,7 +150146,7 @@ const statement_block_async$308_trailingExpression = (value: statement_block_asy
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -150103,10 +150262,10 @@ const statement_block_async$308_trailingExpression = (value: statement_block_asy
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -150365,7 +150524,7 @@ const statement_block_const$298_statements = (value: statement_block_const$Slots
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -150377,7 +150536,7 @@ const statement_block_const$298_statements = (value: statement_block_const$Slots
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -150554,74 +150713,73 @@ const statement_block_const$298_statements = (value: statement_block_const$Slots
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('statement.block.const.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -150797,10 +150955,10 @@ const statement_block_const$298_statements = (value: statement_block_const$Slots
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -151070,7 +151228,7 @@ const statement_block_const$298_trailingExpression = (value: statement_block_con
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -151186,10 +151344,10 @@ const statement_block_const$298_trailingExpression = (value: statement_block_con
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -151448,7 +151606,7 @@ const statement_block_generator$309_statements = (value: statement_block_generat
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -151460,7 +151618,7 @@ const statement_block_generator$309_statements = (value: statement_block_generat
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -151637,74 +151795,73 @@ const statement_block_generator$309_statements = (value: statement_block_generat
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('statement.block.generator.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -151880,10 +152037,10 @@ const statement_block_generator$309_statements = (value: statement_block_generat
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -152155,7 +152312,7 @@ const statement_block_generator$309_trailingExpression = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -152272,10 +152429,10 @@ const statement_block_generator$309_trailingExpression = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -152534,7 +152691,7 @@ const statement_block_try$310_statements = (value: statement_block_try$Slots['st
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -152546,7 +152703,7 @@ const statement_block_try$310_statements = (value: statement_block_try$Slots['st
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -152723,74 +152880,73 @@ const statement_block_try$310_statements = (value: statement_block_try$Slots['st
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('statement.block.try.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -152966,10 +153122,10 @@ const statement_block_try$310_statements = (value: statement_block_try$Slots['st
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -153239,7 +153395,7 @@ const statement_block_try$310_trailingExpression = (value: statement_block_try$S
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -153355,10 +153511,10 @@ const statement_block_try$310_trailingExpression = (value: statement_block_try$S
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -153617,7 +153773,7 @@ const statement_block_unsafe$307_statements = (value: statement_block_unsafe$Slo
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -153629,7 +153785,7 @@ const statement_block_unsafe$307_statements = (value: statement_block_unsafe$Slo
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -153806,74 +153962,73 @@ const statement_block_unsafe$307_statements = (value: statement_block_unsafe$Slo
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('statement.block.unsafe.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -154049,10 +154204,10 @@ const statement_block_unsafe$307_statements = (value: statement_block_unsafe$Slo
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -154322,7 +154477,7 @@ const statement_block_unsafe$307_trailingExpression = (value: statement_block_un
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -154438,10 +154593,10 @@ const statement_block_unsafe$307_trailingExpression = (value: statement_block_un
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -154688,7 +154843,7 @@ const statement_break$302_expression = (value: statement_break$Slots['expression
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -154804,10 +154959,10 @@ const statement_break$302_expression = (value: statement_break$Slots['expression
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -155128,7 +155283,7 @@ const statement_if$285_condition = (value: statement_if$Slots['condition']) => {
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 286, 287, 290, 295, 296, 297, 298, 299,
 					302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381,
-					382, 397, 398, 399, 400, 447, 448
+					382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -155250,10 +155405,10 @@ const statement_if$285_condition = (value: statement_if$Slots['condition']) => {
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -155512,7 +155667,7 @@ const statement_if$285_statements = (value: statement_if$Slots['statements']) =>
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -155524,7 +155679,7 @@ const statement_if$285_statements = (value: statement_if$Slots['statements']) =>
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -155701,74 +155856,73 @@ const statement_if$285_statements = (value: statement_if$Slots['statements']) =>
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('statement.if.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -155944,10 +156098,10 @@ const statement_if$285_statements = (value: statement_if$Slots['statements']) =>
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -156217,7 +156371,7 @@ const statement_if$285_trailingExpression = (value: statement_if$Slots['trailing
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -156333,10 +156487,10 @@ const statement_if$285_trailingExpression = (value: statement_if$Slots['trailing
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -157057,7 +157211,7 @@ const statement_loop$296_statements = (value: statement_loop$Slots['statements']
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -157069,7 +157223,7 @@ const statement_loop$296_statements = (value: statement_loop$Slots['statements']
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -157246,74 +157400,73 @@ const statement_loop$296_statements = (value: statement_loop$Slots['statements']
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('statement.loop.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -157489,10 +157642,10 @@ const statement_loop$296_statements = (value: statement_loop$Slots['statements']
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -157762,7 +157915,7 @@ const statement_loop$296_trailingExpression = (value: statement_loop$Slots['trai
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -157878,10 +158031,10 @@ const statement_loop$296_trailingExpression = (value: statement_loop$Slots['trai
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -158128,7 +158281,7 @@ const statement_loop_for_each$297_iterable = (value: statement_loop_for_each$Slo
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -158244,10 +158397,10 @@ const statement_loop_for_each$297_iterable = (value: statement_loop_for_each$Slo
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -158528,7 +158681,7 @@ const statement_loop_for_each$297_statements = (value: statement_loop_for_each$S
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -158540,7 +158693,7 @@ const statement_loop_for_each$297_statements = (value: statement_loop_for_each$S
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -158717,74 +158870,73 @@ const statement_loop_for_each$297_statements = (value: statement_loop_for_each$S
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -158960,10 +159112,10 @@ const statement_loop_for_each$297_statements = (value: statement_loop_for_each$S
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -159208,7 +159360,7 @@ const statement_loop_for_each$297_target = (value: statement_loop_for_each$Slots
 			case '..':
 				return 319;
 			case '_':
-				return 440;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.identifier(admittedWord(value, refusedWords0, 'ForExpression.target'));
@@ -159233,7 +159385,7 @@ const statement_loop_for_each$297_target = (value: statement_loop_for_each$Slots
 				value,
 				[
 					1, 118, 119, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 261, 312, 313, 314, 315, 316, 317, 319,
-					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 440, 441, 444, 490,
+					320, 321, 322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 334, 356, 375, 424, 425, 426, 437, 438, 441, 490,
 					493
 				]
 			)
@@ -159337,7 +159489,7 @@ const statement_loop_for_each$297_target = (value: statement_loop_for_each$Slots
 			return pattern_declaration_variable$323(value);
 		case 'or':
 		case 'pattern.expression.binary.logical.or':
-			return pattern_expression_binary_logical_or$444(value);
+			return pattern_expression_binary_logical_or$441(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -159359,7 +159511,7 @@ const statement_loop_for_each$297_target = (value: statement_loop_for_each$Slots
 			return pattern_expression_instantiation$313(value);
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$441(value);
+			return pattern_expression_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.expression.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$426(value);
@@ -159416,7 +159568,7 @@ const statement_loop_for_each$297_trailingExpression = (value: statement_loop_fo
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -159532,10 +159684,10 @@ const statement_loop_for_each$297_trailingExpression = (value: statement_loop_fo
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -159782,7 +159934,7 @@ const statement_loop_while$295_condition = (value: statement_loop_while$Slots['c
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 286, 287, 290, 295, 296, 297, 298, 299,
 					302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381,
-					382, 397, 398, 399, 400, 447, 448
+					382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -159904,10 +160056,10 @@ const statement_loop_while$295_condition = (value: statement_loop_while$Slots['c
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -160188,7 +160340,7 @@ const statement_loop_while$295_statements = (value: statement_loop_while$Slots['
 				value,
 				[
 					178, 179, 181, 194, 195, 197, 198, 199, 205, 206, 207, 208, 209, 210, 213, 214, 215, 223, 224, 257, 392, 393,
-					421, 422, 423, 427, 428, 429
+					421, 422, 423, 446, 447, 448
 				]
 			)
 		)
@@ -160200,7 +160352,7 @@ const statement_loop_while$295_statements = (value: statement_loop_while$Slots['
 				[
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 261, 264, 265, 266, 267,
 					268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 299, 302, 303, 304, 305, 306, 326, 329, 330, 331,
-					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 447, 448
+					332, 334, 375, 377, 378, 379, 380, 381, 382, 397, 398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -160377,74 +160529,73 @@ const statement_loop_while$295_statements = (value: statement_loop_while$Slots['
 			return declaration_type_interface_trait_public_restricted$214(value);
 		case 'type.struct':
 		case 'declaration.type.struct':
-			if (value.name !== undefined && value.bounds === undefined && value.fields === undefined)
-				return declaration_type_struct$429(value);
+			if (value.name !== undefined && value.fields === undefined) return declaration_type_struct$448(value);
 			if (
 				(value.fields ?? []).every((item) =>
-					[203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)
+					[203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)
 				) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$427(value);
+				return declaration_type_struct$446(value);
 			if (
-				(value.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+				(value.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 				value.fields !== undefined &&
 				value.name !== undefined
 			)
-				return declaration_type_struct$428(value);
+				return declaration_type_struct$447(value);
 			return unbuilt('statement.loop.while.statements', value);
 		case 'struct.private':
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$427(value);
+			return declaration_type_struct_private$446(value);
 		case 'struct.public':
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$427(value);
+			return declaration_type_struct_public$446(value);
 		case 'struct.public.internal':
 		case 'declaration.type.struct.public.internal':
-			return declaration_type_struct_public_internal$427(value);
+			return declaration_type_struct_public_internal$446(value);
 		case 'struct.public.parent':
 		case 'declaration.type.struct.public.parent':
-			return declaration_type_struct_public_parent$427(value);
+			return declaration_type_struct_public_parent$446(value);
 		case 'struct.public.restricted':
 		case 'declaration.type.struct.public.restricted':
-			return declaration_type_struct_public_restricted$427(value);
+			return declaration_type_struct_public_restricted$446(value);
 		case 'struct.tuple':
 		case 'declaration.type.struct.tuple':
-			return declaration_type_struct_tuple$428(value);
+			return declaration_type_struct_tuple$447(value);
 		case 'tuple.private':
 		case 'declaration.type.struct.tuple.private':
-			return declaration_type_struct_tuple_private$428(value);
+			return declaration_type_struct_tuple_private$447(value);
 		case 'tuple.public':
 		case 'declaration.type.struct.tuple.public':
-			return declaration_type_struct_tuple_public$428(value);
+			return declaration_type_struct_tuple_public$447(value);
 		case 'tuple.public.internal':
 		case 'declaration.type.struct.tuple.public.internal':
-			return declaration_type_struct_tuple_public_internal$428(value);
+			return declaration_type_struct_tuple_public_internal$447(value);
 		case 'tuple.public.parent':
 		case 'declaration.type.struct.tuple.public.parent':
-			return declaration_type_struct_tuple_public_parent$428(value);
+			return declaration_type_struct_tuple_public_parent$447(value);
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
-			return declaration_type_struct_tuple_public_restricted$428(value);
+			return declaration_type_struct_tuple_public_restricted$447(value);
 		case 'unit':
 		case 'declaration.type.struct.unit':
-			return declaration_type_struct_unit$429(value);
+			return declaration_type_struct_unit$448(value);
 		case 'unit.private':
 		case 'declaration.type.struct.unit.private':
-			return declaration_type_struct_unit_private$429(value);
+			return declaration_type_struct_unit_private$448(value);
 		case 'unit.public':
 		case 'declaration.type.struct.unit.public':
-			return declaration_type_struct_unit_public$429(value);
+			return declaration_type_struct_unit_public$448(value);
 		case 'unit.public.internal':
 		case 'declaration.type.struct.unit.public.internal':
-			return declaration_type_struct_unit_public_internal$429(value);
+			return declaration_type_struct_unit_public_internal$448(value);
 		case 'unit.public.parent':
 		case 'declaration.type.struct.unit.public.parent':
-			return declaration_type_struct_unit_public_parent$429(value);
+			return declaration_type_struct_unit_public_parent$448(value);
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
-			return declaration_type_struct_unit_public_restricted$429(value);
+			return declaration_type_struct_unit_public_restricted$448(value);
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$208(value);
@@ -160620,10 +160771,10 @@ const statement_loop_while$295_statements = (value: statement_loop_while$Slots['
 			return b.expressionStatement.terminated(expression_cast_conversion$271(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.terminated(expression_collection_list$448(value));
+			return b.expressionStatement.terminated(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.terminated(expression_collection_list_repeat$447(value));
+			return b.expressionStatement.terminated(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.terminated(expression_collection_struct$280(value));
@@ -160893,7 +161044,7 @@ const statement_loop_while$295_trailingExpression = (value: statement_loop_while
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -161009,10 +161160,10 @@ const statement_loop_while$295_trailingExpression = (value: statement_loop_while
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -161312,7 +161463,7 @@ const statement_match$290_subject = (value: statement_match$Slots['subject']) =>
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -161428,10 +161579,10 @@ const statement_match$290_subject = (value: statement_match$Slots['subject']) =>
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -161678,7 +161829,7 @@ const statement_return$272_expression = (value: statement_return$Slots['expressi
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -161794,10 +161945,10 @@ const statement_return$272_expression = (value: statement_return$Slots['expressi
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -162021,7 +162172,7 @@ const type_abstract$253_bounds = (value: type_abstract$Slots['bounds']) => {
 		return unnumbered('type.abstract.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 217, 218, 238, 244, 247, 263, 388, 437])) return value;
+		if (seated(value, [1, 217, 218, 238, 244, 247, 263, 388, 434])) return value;
 		return unseated('type.abstract.bounds', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.abstract.bounds', value);
@@ -162051,7 +162202,7 @@ const type_abstract$253_bounds = (value: type_abstract$Slots['bounds']) => {
 			return type_expression_instantiation$244(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$437(value);
+			return type_expression_parenthesized$434(value);
 		default:
 			return unbuilt('type.abstract.bounds', value);
 	}
@@ -162067,7 +162218,7 @@ const type_dynamic$254_bounds = (value: type_dynamic$Slots['bounds']) => {
 		return unnumbered('type.dynamic.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 217, 218, 238, 244, 247, 263, 388, 437])) return value;
+		if (seated(value, [1, 217, 218, 238, 244, 247, 263, 388, 434])) return value;
 		return unseated('type.dynamic.bounds', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.dynamic.bounds', value);
@@ -162097,7 +162248,7 @@ const type_dynamic$254_bounds = (value: type_dynamic$Slots['bounds']) => {
 			return type_expression_instantiation$244(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$437(value);
+			return type_expression_parenthesized$434(value);
 		default:
 			return unbuilt('type.dynamic.bounds', value);
 	}
@@ -162115,7 +162266,7 @@ const type_dynamic_bare$246_bounds = (value: type_dynamic_bare$Slots['bounds']) 
 		return unnumbered('type.dynamic.bare.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 217, 218, 238, 244, 247, 263, 388, 437])) return value;
+		if (seated(value, [1, 217, 218, 238, 244, 247, 263, 388, 434])) return value;
 		return unseated('type.dynamic.bare.bounds', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.dynamic.bare.bounds', value);
@@ -162145,7 +162296,7 @@ const type_dynamic_bare$246_bounds = (value: type_dynamic_bare$Slots['bounds']) 
 			return type_expression_instantiation$244(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$437(value);
+			return type_expression_parenthesized$434(value);
 		default:
 			return unbuilt('type.dynamic.bare.bounds', value);
 	}
@@ -162482,7 +162633,7 @@ const type_expression_collection_list_sized$239_length = (
 					1, 118, 119, 128, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 163, 243, 256, 257, 261, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 274, 276, 277, 278, 279, 280, 285, 290, 295, 296, 297, 298, 299, 302, 303,
 					304, 305, 306, 307, 308, 309, 310, 311, 326, 329, 330, 331, 332, 334, 375, 377, 378, 379, 380, 381, 382, 397,
-					398, 399, 400, 447, 448
+					398, 399, 400, 444, 445
 				]
 			)
 		)
@@ -162599,10 +162750,10 @@ const type_expression_collection_list_sized$239_length = (
 			return expression_cast_conversion$271(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$448(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$447(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$280(value);
@@ -162991,7 +163142,7 @@ const type_expression_function$388_parameters = (value: type_expression_function
 		return unnumbered('type.expression.function.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -163025,7 +163176,7 @@ const type_expression_function$388_parameters = (value: type_expression_function
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('type.expression.function.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -163318,7 +163469,7 @@ const type_expression_function$389_parameters = (value: type_expression_function
 		return unnumbered('type.expression.function.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [432])) return value;
+		if (seated(value, [429])) return value;
 		if (
 			seated(
 				value,
@@ -163352,7 +163503,7 @@ const type_expression_function$389_parameters = (value: type_expression_function
 										)
 						};
 			if (value.attributes !== undefined && value.type !== undefined && value.name === undefined)
-				return declaration_parameter$432(value);
+				return declaration_parameter$429(value);
 			return unbuilt('type.expression.function.parameters', value);
 		case 'variadic':
 		case 'declaration.parameter.variadic':
@@ -163627,7 +163778,7 @@ const type_expression_instantiation$244_typeArguments$item = (
 		return unnumbered('type.expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [435])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('type.expression.instantiation.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.typeArguments', value);
@@ -163635,7 +163786,7 @@ const type_expression_instantiation$244_typeArguments$item = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'element.type_argument':
-			return element_type_argument$435(value);
+			return element_type_argument$432(value);
 		default:
 			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
@@ -163689,7 +163840,7 @@ const type_expression_instantiation_turbofish$245_typeArguments$item = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [435])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('type.expression.instantiation.turbofish.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -163698,7 +163849,7 @@ const type_expression_instantiation_turbofish$245_typeArguments$item = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.turbofish.typeArguments', value);
 		case 'element.type_argument':
-			return element_type_argument$435(value);
+			return element_type_argument$432(value);
 		default:
 			return unbuilt('type.expression.instantiation.turbofish.typeArguments', value);
 	}
@@ -163820,10 +163971,10 @@ const type_expression_parenthesized$363_type = (value: type_expression_parenthes
 			return unbuilt('type.expression.parenthesized.type', value);
 	}
 };
-type type_expression_parenthesized$437_type$Item =
+type type_expression_parenthesized$434_type$Item =
 	| _I75
 	| RustMap['narrowings']['type.expression.parenthesized']['type']['identifier.qualified'];
-const type_expression_parenthesized$437_type = (value: type_expression_parenthesized$437$Slots['type']) => {
+const type_expression_parenthesized$434_type = (value: type_expression_parenthesized$434$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'ParenthesizedTraitBound.type'));
@@ -164454,12 +164605,12 @@ const type_qualified$237_type = (value: type_qualified$Slots['type']) => {
 			return unbuilt('type.qualified.type', value);
 	}
 };
-const argument$433 = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$Slots>) => {
+const argument$430 = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$Slots>) => {
 	refuseUnheld('argument', input, ['attributes', 'value']);
 	if (input.attributes === undefined) return missing('argument.attributes');
 	return {
-		attributeItems: (input.attributes ?? []).map(argument$433_attributes),
-		expression: argument$433_value(input.value)
+		attributeItems: (input.attributes ?? []).map(argument$430_attributes),
+		expression: argument$430_value(input.value)
 	};
 };
 const attribute$193 = (
@@ -167138,7 +167289,7 @@ const declaration_member_enum_member_tuple_public_restricted$201 = (
 	});
 };
 const declaration_member_field$203 = (
-	input: ArmInput<PathInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$203_434$Slots>
+	input: ArmInput<PathInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$203_431$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld('declaration.member.field', input, ['attributes', 'name', 'type']);
 	return b.fieldDeclaration({
@@ -167152,22 +167303,22 @@ const declaration_member_field$203 = (
 				: declaration_member_field$203_type(input.type)
 	});
 };
-const declaration_member_field$434 = (
-	input: ArmInput<PathInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$203_434$Slots>
+const declaration_member_field$431 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$203_431$Slots>
 ) => {
 	refuseUnheld('declaration.member.field', input, ['attributes', 'type']);
 	return {
-		attributeItems: (input.attributes ?? []).map(declaration_member_field$434_attributes),
+		attributeItems: (input.attributes ?? []).map(declaration_member_field$431_attributes),
 		type:
 			input.type === undefined
 				? missing('declaration.member.field.type')
-				: declaration_member_field$434_type(input.type)
+				: declaration_member_field$431_type(input.type)
 	};
 };
 const declaration_member_field_private$203 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.private', 'private'>,
-		declaration_member_field_private$203_434$Slots
+		declaration_member_field_private$203_431$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld('declaration.member.field.private', input, ['attributes', 'name', 'type']);
@@ -167183,26 +167334,26 @@ const declaration_member_field_private$203 = (
 		visibilityModifier: b.visibilityModifier.public.scope(496)
 	});
 };
-const declaration_member_field_private$434 = (
+const declaration_member_field_private$431 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.private', 'private'>,
-		declaration_member_field_private$203_434$Slots
+		declaration_member_field_private$203_431$Slots
 	>
 ) => {
 	refuseUnheld('declaration.member.field.private', input, ['attributes', 'type']);
 	return {
-		attributeItems: (input.attributes ?? []).map(declaration_member_field_private$434_attributes),
+		attributeItems: (input.attributes ?? []).map(declaration_member_field_private$431_attributes),
 		type:
 			input.type === undefined
 				? missing('declaration.member.field.private.type')
-				: declaration_member_field_private$434_type(input.type),
+				: declaration_member_field_private$431_type(input.type),
 		visibilityModifier: b.visibilityModifier.public.scope(496)
 	};
 };
 const declaration_member_field_public$203 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public', 'public'>,
-		declaration_member_field_public$203_434$Slots
+		declaration_member_field_public$203_431$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld('declaration.member.field.public', input, ['attributes', 'name', 'type']);
@@ -167218,26 +167369,26 @@ const declaration_member_field_public$203 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_member_field_public$434 = (
+const declaration_member_field_public$431 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public', 'public'>,
-		declaration_member_field_public$203_434$Slots
+		declaration_member_field_public$203_431$Slots
 	>
 ) => {
 	refuseUnheld('declaration.member.field.public', input, ['attributes', 'type']);
 	return {
-		attributeItems: (input.attributes ?? []).map(declaration_member_field_public$434_attributes),
+		attributeItems: (input.attributes ?? []).map(declaration_member_field_public$431_attributes),
 		type:
 			input.type === undefined
 				? missing('declaration.member.field.public.type')
-				: declaration_member_field_public$434_type(input.type),
+				: declaration_member_field_public$431_type(input.type),
 		visibilityModifier: b.visibilityModifier.public()
 	};
 };
 const declaration_member_field_public_internal$203 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public.internal', 'internal'>,
-		declaration_member_field_public_internal$203_434$Slots
+		declaration_member_field_public_internal$203_431$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld('declaration.member.field.public.internal', input, ['attributes', 'name', 'type']);
@@ -167253,26 +167404,26 @@ const declaration_member_field_public_internal$203 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_member_field_public_internal$434 = (
+const declaration_member_field_public_internal$431 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public.internal', 'internal'>,
-		declaration_member_field_public_internal$203_434$Slots
+		declaration_member_field_public_internal$203_431$Slots
 	>
 ) => {
 	refuseUnheld('declaration.member.field.public.internal', input, ['attributes', 'type']);
 	return {
-		attributeItems: (input.attributes ?? []).map(declaration_member_field_public_internal$434_attributes),
+		attributeItems: (input.attributes ?? []).map(declaration_member_field_public_internal$431_attributes),
 		type:
 			input.type === undefined
 				? missing('declaration.member.field.public.internal.type')
-				: declaration_member_field_public_internal$434_type(input.type),
+				: declaration_member_field_public_internal$431_type(input.type),
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	};
 };
 const declaration_member_field_public_parent$203 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public.parent', 'parent'>,
-		declaration_member_field_public_parent$203_434$Slots
+		declaration_member_field_public_parent$203_431$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld('declaration.member.field.public.parent', input, ['attributes', 'name', 'type']);
@@ -167288,26 +167439,26 @@ const declaration_member_field_public_parent$203 = (
 		visibilityModifier: b.visibilityModifier.public.scope(129)
 	});
 };
-const declaration_member_field_public_parent$434 = (
+const declaration_member_field_public_parent$431 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public.parent', 'parent'>,
-		declaration_member_field_public_parent$203_434$Slots
+		declaration_member_field_public_parent$203_431$Slots
 	>
 ) => {
 	refuseUnheld('declaration.member.field.public.parent', input, ['attributes', 'type']);
 	return {
-		attributeItems: (input.attributes ?? []).map(declaration_member_field_public_parent$434_attributes),
+		attributeItems: (input.attributes ?? []).map(declaration_member_field_public_parent$431_attributes),
 		type:
 			input.type === undefined
 				? missing('declaration.member.field.public.parent.type')
-				: declaration_member_field_public_parent$434_type(input.type),
+				: declaration_member_field_public_parent$431_type(input.type),
 		visibilityModifier: b.visibilityModifier.public.scope(129)
 	};
 };
 const declaration_member_field_public_restricted$203 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public.restricted', 'restricted'>,
-		declaration_member_field_public_restricted$203_434$Slots
+		declaration_member_field_public_restricted$203_431$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld('declaration.member.field.public.restricted', input, ['attributes', 'name', 'path', 'type']);
@@ -167325,21 +167476,21 @@ const declaration_member_field_public_restricted$203 = (
 		)
 	});
 };
-const declaration_member_field_public_restricted$434 = (
+const declaration_member_field_public_restricted$431 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public.restricted', 'restricted'>,
-		declaration_member_field_public_restricted$203_434$Slots
+		declaration_member_field_public_restricted$203_431$Slots
 	>
 ) => {
 	refuseUnheld('declaration.member.field.public.restricted', input, ['attributes', 'path', 'type']);
 	return {
-		attributeItems: (input.attributes ?? []).map(declaration_member_field_public_restricted$434_attributes),
+		attributeItems: (input.attributes ?? []).map(declaration_member_field_public_restricted$431_attributes),
 		type:
 			input.type === undefined
 				? missing('declaration.member.field.public.restricted.type')
-				: declaration_member_field_public_restricted$434_type(input.type),
+				: declaration_member_field_public_restricted$431_type(input.type),
 		visibilityModifier: b.visibilityModifier.public.scope.path(
-			declaration_member_field_public_restricted$434_path(input.path)
+			declaration_member_field_public_restricted$431_path(input.path)
 		)
 	};
 };
@@ -171149,7 +171300,7 @@ const declaration_module_public_restricted$393 = (
 	});
 };
 const declaration_parameter$233 = (
-	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$489_233_432$Slots>
+	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$489_233_429$Slots>
 ): ReturnType<typeof b.parameter> => {
 	refuseUnheld('declaration.parameter', input, ['attributes', 'name', 'type'], ['mutable']);
 	return b.parameter({
@@ -171158,24 +171309,24 @@ const declaration_parameter$233 = (
 		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
-const declaration_parameter$432 = (
-	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$489_233_432$Slots>
+const declaration_parameter$429 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$489_233_429$Slots>
 ) => {
 	refuseUnheld('declaration.parameter', input, ['attributes', 'type']);
 	if (input.attributes === undefined) return missing('declaration.parameter.attributes');
-	const attributes$only = declaration_parameter$432_attributes$only(input.attributes);
+	const attributes$only = declaration_parameter$429_attributes$only(input.attributes);
 	if (attributes$only !== undefined)
 		return {
 			attributeItem: attributes$only,
 			content:
-				input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$432_type(input.type)
+				input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$429_type(input.type)
 		};
 	if ((input.attributes ?? []).length > 1)
 		throw new Error('declaration.parameter.attributes holds one value, not ' + (input.attributes ?? []).length);
 	throw noFormBuildsError('rust', 'declaration.parameter', input, []);
 };
 const declaration_parameter$489 = (
-	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$489_233_432$Slots>
+	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$489_233_429$Slots>
 ) => {
 	refuseUnheld('declaration.parameter', input, ['name']);
 	return input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$489_name(input.name);
@@ -171904,7 +172055,7 @@ const declaration_type_parameter_value$220 = (
 		default: input.default === undefined ? undefined : declaration_type_parameter_value$220_default(input.default)
 	});
 };
-const declaration_type_struct$427 = (
+const declaration_type_struct$446 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct', 'struct' | 'type.struct'>,
 		declaration_type_struct$Slots
@@ -171919,7 +172070,7 @@ const declaration_type_struct$427 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemNamed({
-		name: declaration_type_struct$427_name(input.name),
+		name: declaration_type_struct$446_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.typeParameters',
 			typeParameters$first,
@@ -171928,29 +172079,29 @@ const declaration_type_struct$427 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct$427_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct$427_typeParameters$item)
+						declaration_type_struct$446_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct$446_typeParameters$item)
 					)
 				),
 		body: b.fieldDeclarationList(
 			holdsNone('declaration.type.struct.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.fieldDeclarationListElements(
-						declaration_type_struct$427_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct$427_fields$item)
+						declaration_type_struct$446_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct$446_fields$item)
 					)
 		),
 		whereClause: holdsNone('declaration.type.struct.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct$427_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct$427_bounds)
+						declaration_type_struct$446_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct$446_bounds)
 					)
 				)
 	});
 };
-const declaration_type_struct$428 = (
+const declaration_type_struct$447 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct', 'struct' | 'type.struct'>,
 		declaration_type_struct$Slots
@@ -171965,7 +172116,7 @@ const declaration_type_struct$428 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemTuple({
-		name: declaration_type_struct$428_name(input.name),
+		name: declaration_type_struct$447_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.typeParameters',
 			typeParameters$first,
@@ -171974,39 +172125,41 @@ const declaration_type_struct$428 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct$428_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct$428_typeParameters$item)
+						declaration_type_struct$447_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct$447_typeParameters$item)
 					)
 				),
 		body: b.orderedFieldDeclarationList(
 			holdsNone('declaration.type.struct.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.orderedFieldDeclarationListElements(
-						declaration_type_struct$428_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct$428_fields$item)
+						declaration_type_struct$447_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct$447_fields$item)
 					)
 		),
 		whereClause: holdsNone('declaration.type.struct.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct$428_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct$428_bounds)
+						declaration_type_struct$447_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct$447_bounds)
 					)
 				)
 	});
 };
-const declaration_type_struct$429 = (
+const declaration_type_struct$448 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct', 'struct' | 'type.struct'>,
 		declaration_type_struct$Slots
 	>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseUnheld('declaration.type.struct', input, ['name', 'typeParameters']);
+	refuseUnheld('declaration.type.struct', input, ['bounds', 'name', 'typeParameters']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$first = (input.bounds ?? [])[0];
+	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemUnit({
-		name: declaration_type_struct$429_name(input.name),
+		name: declaration_type_struct$448_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.typeParameters',
 			typeParameters$first,
@@ -172015,13 +172168,21 @@ const declaration_type_struct$429 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct$429_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct$429_typeParameters$item)
+						declaration_type_struct$448_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct$448_typeParameters$item)
+					)
+				),
+		whereClause: holdsNone('declaration.type.struct.bounds', bounds$first, input.bounds ?? [])
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_struct$448_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct$448_bounds)
 					)
 				)
 	});
 };
-const declaration_type_struct_private$427 = (
+const declaration_type_struct_private$446 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.private', 'struct.private'>,
 		declaration_type_struct_private$Slots
@@ -172036,7 +172197,7 @@ const declaration_type_struct_private$427 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemNamed({
-		name: declaration_type_struct_private$427_name(input.name),
+		name: declaration_type_struct_private$446_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.private.typeParameters',
 			typeParameters$first,
@@ -172045,30 +172206,30 @@ const declaration_type_struct_private$427 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_private$427_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_private$427_typeParameters$item)
+						declaration_type_struct_private$446_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_private$446_typeParameters$item)
 					)
 				),
 		body: b.fieldDeclarationList(
 			holdsNone('declaration.type.struct.private.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.fieldDeclarationListElements(
-						declaration_type_struct_private$427_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct_private$427_fields$item)
+						declaration_type_struct_private$446_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct_private$446_fields$item)
 					)
 		),
 		whereClause: holdsNone('declaration.type.struct.private.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct_private$427_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct_private$427_bounds)
+						declaration_type_struct_private$446_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_private$446_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public.scope(496)
 	});
 };
-const declaration_type_struct_public$427 = (
+const declaration_type_struct_public$446 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.public', 'struct.public'>,
 		declaration_type_struct_public$Slots
@@ -172083,7 +172244,7 @@ const declaration_type_struct_public$427 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemNamed({
-		name: declaration_type_struct_public$427_name(input.name),
+		name: declaration_type_struct_public$446_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.public.typeParameters',
 			typeParameters$first,
@@ -172092,30 +172253,30 @@ const declaration_type_struct_public$427 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_public$427_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_public$427_typeParameters$item)
+						declaration_type_struct_public$446_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_public$446_typeParameters$item)
 					)
 				),
 		body: b.fieldDeclarationList(
 			holdsNone('declaration.type.struct.public.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.fieldDeclarationListElements(
-						declaration_type_struct_public$427_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct_public$427_fields$item)
+						declaration_type_struct_public$446_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct_public$446_fields$item)
 					)
 		),
 		whereClause: holdsNone('declaration.type.struct.public.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct_public$427_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct_public$427_bounds)
+						declaration_type_struct_public$446_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_public$446_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_type_struct_public_internal$427 = (
+const declaration_type_struct_public_internal$446 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.public.internal', 'struct.public.internal'>,
 		declaration_type_struct_public_internal$Slots
@@ -172130,7 +172291,7 @@ const declaration_type_struct_public_internal$427 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemNamed({
-		name: declaration_type_struct_public_internal$427_name(input.name),
+		name: declaration_type_struct_public_internal$446_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.public.internal.typeParameters',
 			typeParameters$first,
@@ -172139,30 +172300,30 @@ const declaration_type_struct_public_internal$427 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_public_internal$427_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_public_internal$427_typeParameters$item)
+						declaration_type_struct_public_internal$446_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_public_internal$446_typeParameters$item)
 					)
 				),
 		body: b.fieldDeclarationList(
 			holdsNone('declaration.type.struct.public.internal.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.fieldDeclarationListElements(
-						declaration_type_struct_public_internal$427_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct_public_internal$427_fields$item)
+						declaration_type_struct_public_internal$446_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct_public_internal$446_fields$item)
 					)
 		),
 		whereClause: holdsNone('declaration.type.struct.public.internal.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct_public_internal$427_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct_public_internal$427_bounds)
+						declaration_type_struct_public_internal$446_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_public_internal$446_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_type_struct_public_parent$427 = (
+const declaration_type_struct_public_parent$446 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.public.parent', 'struct.public.parent'>,
 		declaration_type_struct_public_parent$Slots
@@ -172177,7 +172338,7 @@ const declaration_type_struct_public_parent$427 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemNamed({
-		name: declaration_type_struct_public_parent$427_name(input.name),
+		name: declaration_type_struct_public_parent$446_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.public.parent.typeParameters',
 			typeParameters$first,
@@ -172186,30 +172347,30 @@ const declaration_type_struct_public_parent$427 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_public_parent$427_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_public_parent$427_typeParameters$item)
+						declaration_type_struct_public_parent$446_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_public_parent$446_typeParameters$item)
 					)
 				),
 		body: b.fieldDeclarationList(
 			holdsNone('declaration.type.struct.public.parent.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.fieldDeclarationListElements(
-						declaration_type_struct_public_parent$427_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct_public_parent$427_fields$item)
+						declaration_type_struct_public_parent$446_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct_public_parent$446_fields$item)
 					)
 		),
 		whereClause: holdsNone('declaration.type.struct.public.parent.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct_public_parent$427_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct_public_parent$427_bounds)
+						declaration_type_struct_public_parent$446_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_public_parent$446_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public.scope(129)
 	});
 };
-const declaration_type_struct_public_restricted$427 = (
+const declaration_type_struct_public_restricted$446 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.public.restricted', 'struct.public.restricted'>,
 		declaration_type_struct_public_restricted$Slots
@@ -172230,7 +172391,7 @@ const declaration_type_struct_public_restricted$427 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemNamed({
-		name: declaration_type_struct_public_restricted$427_name(input.name),
+		name: declaration_type_struct_public_restricted$446_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.public.restricted.typeParameters',
 			typeParameters$first,
@@ -172239,32 +172400,32 @@ const declaration_type_struct_public_restricted$427 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_public_restricted$427_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_public_restricted$427_typeParameters$item)
+						declaration_type_struct_public_restricted$446_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_public_restricted$446_typeParameters$item)
 					)
 				),
 		body: b.fieldDeclarationList(
 			holdsNone('declaration.type.struct.public.restricted.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.fieldDeclarationListElements(
-						declaration_type_struct_public_restricted$427_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct_public_restricted$427_fields$item)
+						declaration_type_struct_public_restricted$446_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct_public_restricted$446_fields$item)
 					)
 		),
 		visibilityModifier: b.visibilityModifier.public.scope.path(
-			declaration_type_struct_public_restricted$427_path(input.path)
+			declaration_type_struct_public_restricted$446_path(input.path)
 		),
 		whereClause: holdsNone('declaration.type.struct.public.restricted.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct_public_restricted$427_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct_public_restricted$427_bounds)
+						declaration_type_struct_public_restricted$446_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_public_restricted$446_bounds)
 					)
 				)
 	});
 };
-const declaration_type_struct_tuple$428 = (
+const declaration_type_struct_tuple$447 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple', 'struct.tuple' | 'tuple'>,
 		declaration_type_struct_tuple$Slots
@@ -172279,7 +172440,7 @@ const declaration_type_struct_tuple$428 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemTuple({
-		name: declaration_type_struct_tuple$428_name(input.name),
+		name: declaration_type_struct_tuple$447_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.tuple.typeParameters',
 			typeParameters$first,
@@ -172288,29 +172449,29 @@ const declaration_type_struct_tuple$428 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_tuple$428_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_tuple$428_typeParameters$item)
+						declaration_type_struct_tuple$447_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_tuple$447_typeParameters$item)
 					)
 				),
 		body: b.orderedFieldDeclarationList(
 			holdsNone('declaration.type.struct.tuple.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.orderedFieldDeclarationListElements(
-						declaration_type_struct_tuple$428_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct_tuple$428_fields$item)
+						declaration_type_struct_tuple$447_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct_tuple$447_fields$item)
 					)
 		),
 		whereClause: holdsNone('declaration.type.struct.tuple.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct_tuple$428_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct_tuple$428_bounds)
+						declaration_type_struct_tuple$447_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_tuple$447_bounds)
 					)
 				)
 	});
 };
-const declaration_type_struct_tuple_private$428 = (
+const declaration_type_struct_tuple_private$447 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.private', 'tuple.private'>,
 		declaration_type_struct_tuple_private$Slots
@@ -172325,7 +172486,7 @@ const declaration_type_struct_tuple_private$428 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemTuple({
-		name: declaration_type_struct_tuple_private$428_name(input.name),
+		name: declaration_type_struct_tuple_private$447_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.tuple.private.typeParameters',
 			typeParameters$first,
@@ -172334,30 +172495,30 @@ const declaration_type_struct_tuple_private$428 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_tuple_private$428_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_tuple_private$428_typeParameters$item)
+						declaration_type_struct_tuple_private$447_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_tuple_private$447_typeParameters$item)
 					)
 				),
 		body: b.orderedFieldDeclarationList(
 			holdsNone('declaration.type.struct.tuple.private.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.orderedFieldDeclarationListElements(
-						declaration_type_struct_tuple_private$428_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct_tuple_private$428_fields$item)
+						declaration_type_struct_tuple_private$447_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct_tuple_private$447_fields$item)
 					)
 		),
 		whereClause: holdsNone('declaration.type.struct.tuple.private.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct_tuple_private$428_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct_tuple_private$428_bounds)
+						declaration_type_struct_tuple_private$447_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_tuple_private$447_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public.scope(496)
 	});
 };
-const declaration_type_struct_tuple_public$428 = (
+const declaration_type_struct_tuple_public$447 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.public', 'tuple.public'>,
 		declaration_type_struct_tuple_public$Slots
@@ -172372,7 +172533,7 @@ const declaration_type_struct_tuple_public$428 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemTuple({
-		name: declaration_type_struct_tuple_public$428_name(input.name),
+		name: declaration_type_struct_tuple_public$447_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.tuple.public.typeParameters',
 			typeParameters$first,
@@ -172381,30 +172542,30 @@ const declaration_type_struct_tuple_public$428 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_tuple_public$428_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_tuple_public$428_typeParameters$item)
+						declaration_type_struct_tuple_public$447_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_tuple_public$447_typeParameters$item)
 					)
 				),
 		body: b.orderedFieldDeclarationList(
 			holdsNone('declaration.type.struct.tuple.public.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.orderedFieldDeclarationListElements(
-						declaration_type_struct_tuple_public$428_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct_tuple_public$428_fields$item)
+						declaration_type_struct_tuple_public$447_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct_tuple_public$447_fields$item)
 					)
 		),
 		whereClause: holdsNone('declaration.type.struct.tuple.public.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct_tuple_public$428_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct_tuple_public$428_bounds)
+						declaration_type_struct_tuple_public$447_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_tuple_public$447_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_type_struct_tuple_public_internal$428 = (
+const declaration_type_struct_tuple_public_internal$447 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.public.internal', 'tuple.public.internal'>,
 		declaration_type_struct_tuple_public_internal$Slots
@@ -172419,7 +172580,7 @@ const declaration_type_struct_tuple_public_internal$428 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemTuple({
-		name: declaration_type_struct_tuple_public_internal$428_name(input.name),
+		name: declaration_type_struct_tuple_public_internal$447_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.tuple.public.internal.typeParameters',
 			typeParameters$first,
@@ -172428,30 +172589,30 @@ const declaration_type_struct_tuple_public_internal$428 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_tuple_public_internal$428_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_tuple_public_internal$428_typeParameters$item)
+						declaration_type_struct_tuple_public_internal$447_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_tuple_public_internal$447_typeParameters$item)
 					)
 				),
 		body: b.orderedFieldDeclarationList(
 			holdsNone('declaration.type.struct.tuple.public.internal.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.orderedFieldDeclarationListElements(
-						declaration_type_struct_tuple_public_internal$428_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct_tuple_public_internal$428_fields$item)
+						declaration_type_struct_tuple_public_internal$447_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct_tuple_public_internal$447_fields$item)
 					)
 		),
 		whereClause: holdsNone('declaration.type.struct.tuple.public.internal.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct_tuple_public_internal$428_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct_tuple_public_internal$428_bounds)
+						declaration_type_struct_tuple_public_internal$447_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_tuple_public_internal$447_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_type_struct_tuple_public_parent$428 = (
+const declaration_type_struct_tuple_public_parent$447 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.public.parent', 'tuple.public.parent'>,
 		declaration_type_struct_tuple_public_parent$Slots
@@ -172466,7 +172627,7 @@ const declaration_type_struct_tuple_public_parent$428 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemTuple({
-		name: declaration_type_struct_tuple_public_parent$428_name(input.name),
+		name: declaration_type_struct_tuple_public_parent$447_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.tuple.public.parent.typeParameters',
 			typeParameters$first,
@@ -172475,30 +172636,30 @@ const declaration_type_struct_tuple_public_parent$428 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_tuple_public_parent$428_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_tuple_public_parent$428_typeParameters$item)
+						declaration_type_struct_tuple_public_parent$447_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_tuple_public_parent$447_typeParameters$item)
 					)
 				),
 		body: b.orderedFieldDeclarationList(
 			holdsNone('declaration.type.struct.tuple.public.parent.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.orderedFieldDeclarationListElements(
-						declaration_type_struct_tuple_public_parent$428_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct_tuple_public_parent$428_fields$item)
+						declaration_type_struct_tuple_public_parent$447_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct_tuple_public_parent$447_fields$item)
 					)
 		),
 		whereClause: holdsNone('declaration.type.struct.tuple.public.parent.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct_tuple_public_parent$428_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct_tuple_public_parent$428_bounds)
+						declaration_type_struct_tuple_public_parent$447_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_tuple_public_parent$447_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public.scope(129)
 	});
 };
-const declaration_type_struct_tuple_public_restricted$428 = (
+const declaration_type_struct_tuple_public_restricted$447 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.public.restricted', 'tuple.public.restricted'>,
 		declaration_type_struct_tuple_public_restricted$Slots
@@ -172519,7 +172680,7 @@ const declaration_type_struct_tuple_public_restricted$428 = (
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemTuple({
-		name: declaration_type_struct_tuple_public_restricted$428_name(input.name),
+		name: declaration_type_struct_tuple_public_restricted$447_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.tuple.public.restricted.typeParameters',
 			typeParameters$first,
@@ -172528,39 +172689,41 @@ const declaration_type_struct_tuple_public_restricted$428 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_tuple_public_restricted$428_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_tuple_public_restricted$428_typeParameters$item)
+						declaration_type_struct_tuple_public_restricted$447_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_tuple_public_restricted$447_typeParameters$item)
 					)
 				),
 		body: b.orderedFieldDeclarationList(
 			holdsNone('declaration.type.struct.tuple.public.restricted.fields', fields$first, input.fields ?? [])
 				? undefined
 				: b.orderedFieldDeclarationListElements(
-						declaration_type_struct_tuple_public_restricted$428_fields$item(fields$first),
-						...fields$rest.map(declaration_type_struct_tuple_public_restricted$428_fields$item)
+						declaration_type_struct_tuple_public_restricted$447_fields$item(fields$first),
+						...fields$rest.map(declaration_type_struct_tuple_public_restricted$447_fields$item)
 					)
 		),
 		visibilityModifier: b.visibilityModifier.public.scope.path(
-			declaration_type_struct_tuple_public_restricted$428_path(input.path)
+			declaration_type_struct_tuple_public_restricted$447_path(input.path)
 		),
 		whereClause: holdsNone('declaration.type.struct.tuple.public.restricted.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.whereClause(
 					b.wherePredicates(
-						declaration_type_struct_tuple_public_restricted$428_bounds(bounds$first),
-						...bounds$rest.map(declaration_type_struct_tuple_public_restricted$428_bounds)
+						declaration_type_struct_tuple_public_restricted$447_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_tuple_public_restricted$447_bounds)
 					)
 				)
 	});
 };
-const declaration_type_struct_unit$429 = (
+const declaration_type_struct_unit$448 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.unit', 'unit'>, declaration_type_struct_unit$Slots>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseUnheld('declaration.type.struct.unit', input, ['name', 'typeParameters']);
+	refuseUnheld('declaration.type.struct.unit', input, ['bounds', 'name', 'typeParameters']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$first = (input.bounds ?? [])[0];
+	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemUnit({
-		name: declaration_type_struct_unit$429_name(input.name),
+		name: declaration_type_struct_unit$448_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.unit.typeParameters',
 			typeParameters$first,
@@ -172569,23 +172732,33 @@ const declaration_type_struct_unit$429 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_unit$429_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_unit$429_typeParameters$item)
+						declaration_type_struct_unit$448_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_unit$448_typeParameters$item)
+					)
+				),
+		whereClause: holdsNone('declaration.type.struct.unit.bounds', bounds$first, input.bounds ?? [])
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_struct_unit$448_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_unit$448_bounds)
 					)
 				)
 	});
 };
-const declaration_type_struct_unit_private$429 = (
+const declaration_type_struct_unit_private$448 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.private', 'unit.private'>,
 		declaration_type_struct_unit_private$Slots
 	>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseUnheld('declaration.type.struct.unit.private', input, ['name', 'typeParameters']);
+	refuseUnheld('declaration.type.struct.unit.private', input, ['bounds', 'name', 'typeParameters']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$first = (input.bounds ?? [])[0];
+	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemUnit({
-		name: declaration_type_struct_unit_private$429_name(input.name),
+		name: declaration_type_struct_unit_private$448_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.unit.private.typeParameters',
 			typeParameters$first,
@@ -172594,24 +172767,34 @@ const declaration_type_struct_unit_private$429 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_unit_private$429_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_unit_private$429_typeParameters$item)
+						declaration_type_struct_unit_private$448_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_unit_private$448_typeParameters$item)
+					)
+				),
+		whereClause: holdsNone('declaration.type.struct.unit.private.bounds', bounds$first, input.bounds ?? [])
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_struct_unit_private$448_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_unit_private$448_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public.scope(496)
 	});
 };
-const declaration_type_struct_unit_public$429 = (
+const declaration_type_struct_unit_public$448 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.public', 'unit.public'>,
 		declaration_type_struct_unit_public$Slots
 	>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseUnheld('declaration.type.struct.unit.public', input, ['name', 'typeParameters']);
+	refuseUnheld('declaration.type.struct.unit.public', input, ['bounds', 'name', 'typeParameters']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$first = (input.bounds ?? [])[0];
+	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemUnit({
-		name: declaration_type_struct_unit_public$429_name(input.name),
+		name: declaration_type_struct_unit_public$448_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.unit.public.typeParameters',
 			typeParameters$first,
@@ -172620,24 +172803,34 @@ const declaration_type_struct_unit_public$429 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_unit_public$429_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_unit_public$429_typeParameters$item)
+						declaration_type_struct_unit_public$448_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_unit_public$448_typeParameters$item)
+					)
+				),
+		whereClause: holdsNone('declaration.type.struct.unit.public.bounds', bounds$first, input.bounds ?? [])
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_struct_unit_public$448_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_unit_public$448_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_type_struct_unit_public_internal$429 = (
+const declaration_type_struct_unit_public_internal$448 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.public.internal', 'unit.public.internal'>,
 		declaration_type_struct_unit_public_internal$Slots
 	>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseUnheld('declaration.type.struct.unit.public.internal', input, ['name', 'typeParameters']);
+	refuseUnheld('declaration.type.struct.unit.public.internal', input, ['bounds', 'name', 'typeParameters']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$first = (input.bounds ?? [])[0];
+	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemUnit({
-		name: declaration_type_struct_unit_public_internal$429_name(input.name),
+		name: declaration_type_struct_unit_public_internal$448_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.unit.public.internal.typeParameters',
 			typeParameters$first,
@@ -172646,24 +172839,34 @@ const declaration_type_struct_unit_public_internal$429 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_unit_public_internal$429_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_unit_public_internal$429_typeParameters$item)
+						declaration_type_struct_unit_public_internal$448_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_unit_public_internal$448_typeParameters$item)
+					)
+				),
+		whereClause: holdsNone('declaration.type.struct.unit.public.internal.bounds', bounds$first, input.bounds ?? [])
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_struct_unit_public_internal$448_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_unit_public_internal$448_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_type_struct_unit_public_parent$429 = (
+const declaration_type_struct_unit_public_parent$448 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.public.parent', 'unit.public.parent'>,
 		declaration_type_struct_unit_public_parent$Slots
 	>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseUnheld('declaration.type.struct.unit.public.parent', input, ['name', 'typeParameters']);
+	refuseUnheld('declaration.type.struct.unit.public.parent', input, ['bounds', 'name', 'typeParameters']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$first = (input.bounds ?? [])[0];
+	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemUnit({
-		name: declaration_type_struct_unit_public_parent$429_name(input.name),
+		name: declaration_type_struct_unit_public_parent$448_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.unit.public.parent.typeParameters',
 			typeParameters$first,
@@ -172672,24 +172875,34 @@ const declaration_type_struct_unit_public_parent$429 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_unit_public_parent$429_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_unit_public_parent$429_typeParameters$item)
+						declaration_type_struct_unit_public_parent$448_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_unit_public_parent$448_typeParameters$item)
+					)
+				),
+		whereClause: holdsNone('declaration.type.struct.unit.public.parent.bounds', bounds$first, input.bounds ?? [])
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_struct_unit_public_parent$448_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_unit_public_parent$448_bounds)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public.scope(129)
 	});
 };
-const declaration_type_struct_unit_public_restricted$429 = (
+const declaration_type_struct_unit_public_restricted$448 = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.public.restricted', 'unit.public.restricted'>,
 		declaration_type_struct_unit_public_restricted$Slots
 	>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseUnheld('declaration.type.struct.unit.public.restricted', input, ['name', 'path', 'typeParameters']);
+	refuseUnheld('declaration.type.struct.unit.public.restricted', input, ['bounds', 'name', 'path', 'typeParameters']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$first = (input.bounds ?? [])[0];
+	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.structItemUnit({
-		name: declaration_type_struct_unit_public_restricted$429_name(input.name),
+		name: declaration_type_struct_unit_public_restricted$448_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.type.struct.unit.public.restricted.typeParameters',
 			typeParameters$first,
@@ -172698,13 +172911,21 @@ const declaration_type_struct_unit_public_restricted$429 = (
 			? undefined
 			: b.typeParameters(
 					b.typeParametersElements(
-						declaration_type_struct_unit_public_restricted$429_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_struct_unit_public_restricted$429_typeParameters$item)
+						declaration_type_struct_unit_public_restricted$448_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_struct_unit_public_restricted$448_typeParameters$item)
 					)
 				),
 		visibilityModifier: b.visibilityModifier.public.scope.path(
-			declaration_type_struct_unit_public_restricted$429_path(input.path)
-		)
+			declaration_type_struct_unit_public_restricted$448_path(input.path)
+		),
+		whereClause: holdsNone('declaration.type.struct.unit.public.restricted.bounds', bounds$first, input.bounds ?? [])
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_struct_unit_public_restricted$448_bounds(bounds$first),
+						...bounds$rest.map(declaration_type_struct_unit_public_restricted$448_bounds)
+					)
+				)
 	});
 };
 const declaration_type_type_alias$208 = (
@@ -173709,19 +173930,19 @@ const element_struct_field$283 = (
 			input.value === undefined ? missing('element.struct.field.value') : element_struct_field$283_value(input.value)
 	});
 };
-const element_type_argument$435 = (
+const element_type_argument$432 = (
 	input: ArmInput<PathInput<RustMap, 'element.type_argument'>, element_type_argument$Slots>
 ) => {
 	refuseUnheld('element.type_argument', input, ['argument', 'bounds']);
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return {
-		content: element_type_argument$435_argument(input.argument),
+		content: element_type_argument$432_argument(input.argument),
 		traitBounds: holdsNone('element.type_argument.bounds', bounds$first, input.bounds ?? [])
 			? undefined
 			: b.traitBounds(
-					element_type_argument$435_bounds(bounds$first),
-					...bounds$rest.map(element_type_argument$435_bounds)
+					element_type_argument$432_bounds(bounds$first),
+					...bounds$rest.map(element_type_argument$432_bounds)
 				)
 	};
 };
@@ -174413,7 +174634,7 @@ const expression_cast_conversion$271 = (
 		type: expression_cast_conversion$271_type(input.type)
 	});
 };
-const expression_collection_list$448 = (
+const expression_collection_list$445 = (
 	input: ArmInput<PathInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.arrayExpressionList> => {
 	refuseUnheld('expression.collection.list', input, ['elements']);
@@ -174423,12 +174644,12 @@ const expression_collection_list$448 = (
 		holdsNone('expression.collection.list.elements', elements$first, input.elements ?? [])
 			? undefined
 			: b.arrayExpressionListElements(
-					expression_collection_list$448_elements$item(elements$first),
-					...elements$rest.map(expression_collection_list$448_elements$item)
+					expression_collection_list$445_elements$item(elements$first),
+					...elements$rest.map(expression_collection_list$445_elements$item)
 				)
 	);
 };
-const expression_collection_list_repeat$447 = (
+const expression_collection_list_repeat$444 = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.collection.list.repeat', 'repeat'>,
 		expression_collection_list_repeat$Slots
@@ -174436,8 +174657,8 @@ const expression_collection_list_repeat$447 = (
 ): ReturnType<typeof b.arrayExpressionRepeat> => {
 	refuseUnheld('expression.collection.list.repeat', input, ['element', 'length']);
 	return b.arrayExpressionRepeat({
-		element: expression_collection_list_repeat$447_element(input.element),
-		length: expression_collection_list_repeat$447_length(input.length)
+		element: expression_collection_list_repeat$444_element(input.element),
+		length: expression_collection_list_repeat$444_length(input.length)
 	});
 };
 const expression_collection_struct$280 = (
@@ -175420,7 +175641,7 @@ const pattern_element_struct_field$420 = (
 		byReference: (input.$modifiers ?? []).includes('byReference')
 	});
 };
-const pattern_expression_binary_logical_or$444 = (
+const pattern_expression_binary_logical_or$441 = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>,
 		pattern_expression_binary_logical_or$Slots
@@ -175433,7 +175654,7 @@ const pattern_expression_binary_logical_or$444 = (
 			...atLeast(
 				'pattern.expression.binary.logical.or.patterns',
 				2,
-				(input.patterns ?? []).map(pattern_expression_binary_logical_or$444_patterns)
+				(input.patterns ?? []).map(pattern_expression_binary_logical_or$441_patterns)
 			)
 		)
 	);
@@ -175550,14 +175771,14 @@ const pattern_expression_instantiation$313 = (
 		)
 	});
 };
-const pattern_expression_parenthesized$441 = (
+const pattern_expression_parenthesized$438 = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 		pattern_expression_parenthesized$Slots
 	>
 ): ReturnType<typeof b.parenthesizedPattern> => {
 	refuseUnheld('pattern.expression.parenthesized', input, ['pattern']);
-	return b.parenthesizedPattern(pattern_expression_parenthesized$441_pattern(input.pattern));
+	return b.parenthesizedPattern(pattern_expression_parenthesized$438_pattern(input.pattern));
 };
 const pattern_expression_range$426 = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.range'>, pattern_expression_range$Slots>
@@ -175699,9 +175920,9 @@ const pattern_statement_block_const$490 = (
 		})
 	);
 };
-const pattern_wildcard$440 = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
+const pattern_wildcard$437 = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
 	refuseUnheld('pattern.wildcard', input);
-	return 440;
+	return 437;
 };
 const statement_block$311 = (
 	input: ArmInput<PathInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
@@ -176238,14 +176459,14 @@ const type_expression_parenthesized$363 = (
 	refuseUnheld('type.expression.parenthesized', input, ['type']);
 	return b.parenthesizedType(type_expression_parenthesized$363_type(input.type));
 };
-const type_expression_parenthesized$437 = (
+const type_expression_parenthesized$434 = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
-		type_expression_parenthesized$437$Slots
+		type_expression_parenthesized$434$Slots
 	>
 ): ReturnType<typeof b.parenthesizedTraitBound> => {
 	refuseUnheld('type.expression.parenthesized', input, ['type']);
-	return b.parenthesizedTraitBound(type_expression_parenthesized$437_type(input.type));
+	return b.parenthesizedTraitBound(type_expression_parenthesized$434_type(input.type));
 };
 const type_expression_reference$250 = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
@@ -177331,26 +177552,25 @@ const declaration_type_struct = (
 	| ReturnType<typeof b.structItemNamed>
 	| ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct', input);
-	if (input.name !== undefined && input.bounds === undefined && input.fields === undefined)
-		return declaration_type_struct$429(input);
+	if (input.name !== undefined && input.fields === undefined) return declaration_type_struct$448(input);
 	if (
-		(input.fields ?? []).every((item) => [203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1)) &&
+		(input.fields ?? []).every((item) => [203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1)) &&
 		input.fields !== undefined &&
 		input.name !== undefined
 	)
-		return declaration_type_struct$427(input);
+		return declaration_type_struct$446(input);
 	if (
-		(input.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1)) &&
+		(input.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1)) &&
 		input.fields !== undefined &&
 		input.name !== undefined
 	)
-		return declaration_type_struct$428(input);
+		return declaration_type_struct$447(input);
 	throw noFormBuildsError('rust', 'declaration.type.struct', input, [
-		{ absent: ['bounds', 'fields'], required: ['name'] },
-		...((input.fields ?? []).every((item) => [203, 430].includes(declaration_type_struct$427_fields$kind(item) ?? -1))
+		{ absent: ['fields'], required: ['name'] },
+		...((input.fields ?? []).every((item) => [203, 427].includes(declaration_type_struct$446_fields$kind(item) ?? -1))
 			? [{ absent: [], required: ['fields', 'name'] }]
 			: []),
-		...((input.fields ?? []).every((item) => [434].includes(declaration_type_struct$428_fields$kind(item) ?? -1))
+		...((input.fields ?? []).every((item) => [431].includes(declaration_type_struct$447_fields$kind(item) ?? -1))
 			? [{ absent: [], required: ['fields', 'name'] }]
 			: [])
 	]);
@@ -177359,13 +177579,13 @@ const declaration_type_struct_private = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.private'>, declaration_type_struct_private$Slots>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseOtherPath('declaration.type.struct.private', input);
-	return declaration_type_struct_private$427(input);
+	return declaration_type_struct_private$446(input);
 };
 const declaration_type_struct_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.public'>, declaration_type_struct_public$Slots>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseOtherPath('declaration.type.struct.public', input);
-	return declaration_type_struct_public$427(input);
+	return declaration_type_struct_public$446(input);
 };
 const declaration_type_struct_public_internal = (
 	input: ArmInput<
@@ -177374,7 +177594,7 @@ const declaration_type_struct_public_internal = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseOtherPath('declaration.type.struct.public.internal', input);
-	return declaration_type_struct_public_internal$427(input);
+	return declaration_type_struct_public_internal$446(input);
 };
 const declaration_type_struct_public_parent = (
 	input: ArmInput<
@@ -177383,7 +177603,7 @@ const declaration_type_struct_public_parent = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseOtherPath('declaration.type.struct.public.parent', input);
-	return declaration_type_struct_public_parent$427(input);
+	return declaration_type_struct_public_parent$446(input);
 };
 const declaration_type_struct_public_restricted = (
 	input: ArmInput<
@@ -177392,13 +177612,13 @@ const declaration_type_struct_public_restricted = (
 	>
 ): ReturnType<typeof b.structItemNamed> => {
 	refuseOtherPath('declaration.type.struct.public.restricted', input);
-	return declaration_type_struct_public_restricted$427(input);
+	return declaration_type_struct_public_restricted$446(input);
 };
 const declaration_type_struct_tuple = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.tuple'>, declaration_type_struct_tuple$Slots>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct.tuple', input);
-	return declaration_type_struct_tuple$428(input);
+	return declaration_type_struct_tuple$447(input);
 };
 const declaration_type_struct_tuple_private = (
 	input: ArmInput<
@@ -177407,7 +177627,7 @@ const declaration_type_struct_tuple_private = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct.tuple.private', input);
-	return declaration_type_struct_tuple_private$428(input);
+	return declaration_type_struct_tuple_private$447(input);
 };
 const declaration_type_struct_tuple_public = (
 	input: ArmInput<
@@ -177416,7 +177636,7 @@ const declaration_type_struct_tuple_public = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct.tuple.public', input);
-	return declaration_type_struct_tuple_public$428(input);
+	return declaration_type_struct_tuple_public$447(input);
 };
 const declaration_type_struct_tuple_public_internal = (
 	input: ArmInput<
@@ -177425,7 +177645,7 @@ const declaration_type_struct_tuple_public_internal = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct.tuple.public.internal', input);
-	return declaration_type_struct_tuple_public_internal$428(input);
+	return declaration_type_struct_tuple_public_internal$447(input);
 };
 const declaration_type_struct_tuple_public_parent = (
 	input: ArmInput<
@@ -177434,7 +177654,7 @@ const declaration_type_struct_tuple_public_parent = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct.tuple.public.parent', input);
-	return declaration_type_struct_tuple_public_parent$428(input);
+	return declaration_type_struct_tuple_public_parent$447(input);
 };
 const declaration_type_struct_tuple_public_restricted = (
 	input: ArmInput<
@@ -177443,13 +177663,13 @@ const declaration_type_struct_tuple_public_restricted = (
 	>
 ): ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct.tuple.public.restricted', input);
-	return declaration_type_struct_tuple_public_restricted$428(input);
+	return declaration_type_struct_tuple_public_restricted$447(input);
 };
 const declaration_type_struct_unit = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.unit'>, declaration_type_struct_unit$Slots>
 ): ReturnType<typeof b.structItemUnit> => {
 	refuseOtherPath('declaration.type.struct.unit', input);
-	return declaration_type_struct_unit$429(input);
+	return declaration_type_struct_unit$448(input);
 };
 const declaration_type_struct_unit_private = (
 	input: ArmInput<
@@ -177458,13 +177678,13 @@ const declaration_type_struct_unit_private = (
 	>
 ): ReturnType<typeof b.structItemUnit> => {
 	refuseOtherPath('declaration.type.struct.unit.private', input);
-	return declaration_type_struct_unit_private$429(input);
+	return declaration_type_struct_unit_private$448(input);
 };
 const declaration_type_struct_unit_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.unit.public'>, declaration_type_struct_unit_public$Slots>
 ): ReturnType<typeof b.structItemUnit> => {
 	refuseOtherPath('declaration.type.struct.unit.public', input);
-	return declaration_type_struct_unit_public$429(input);
+	return declaration_type_struct_unit_public$448(input);
 };
 const declaration_type_struct_unit_public_internal = (
 	input: ArmInput<
@@ -177473,7 +177693,7 @@ const declaration_type_struct_unit_public_internal = (
 	>
 ): ReturnType<typeof b.structItemUnit> => {
 	refuseOtherPath('declaration.type.struct.unit.public.internal', input);
-	return declaration_type_struct_unit_public_internal$429(input);
+	return declaration_type_struct_unit_public_internal$448(input);
 };
 const declaration_type_struct_unit_public_parent = (
 	input: ArmInput<
@@ -177482,7 +177702,7 @@ const declaration_type_struct_unit_public_parent = (
 	>
 ): ReturnType<typeof b.structItemUnit> => {
 	refuseOtherPath('declaration.type.struct.unit.public.parent', input);
-	return declaration_type_struct_unit_public_parent$429(input);
+	return declaration_type_struct_unit_public_parent$448(input);
 };
 const declaration_type_struct_unit_public_restricted = (
 	input: ArmInput<
@@ -177491,7 +177711,7 @@ const declaration_type_struct_unit_public_restricted = (
 	>
 ): ReturnType<typeof b.structItemUnit> => {
 	refuseOtherPath('declaration.type.struct.unit.public.restricted', input);
-	return declaration_type_struct_unit_public_restricted$429(input);
+	return declaration_type_struct_unit_public_restricted$448(input);
 };
 const declaration_type_type_alias = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
@@ -177961,13 +178181,13 @@ const expression_collection_list = (
 	input: ArmInput<PathInput<RustMap, 'expression.collection.list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.arrayExpressionList> => {
 	refuseOtherPath('expression.collection.list', input);
-	return expression_collection_list$448(input);
+	return expression_collection_list$445(input);
 };
 const expression_collection_list_repeat = (
 	input: ArmInput<PathInput<RustMap, 'expression.collection.list.repeat'>, expression_collection_list_repeat$Slots>
 ): ReturnType<typeof b.arrayExpressionRepeat> => {
 	refuseOtherPath('expression.collection.list.repeat', input);
-	return expression_collection_list_repeat$447(input);
+	return expression_collection_list_repeat$444(input);
 };
 const expression_collection_struct = (
 	input: ArmInput<PathInput<RustMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
@@ -178670,7 +178890,7 @@ const pattern_expression_binary_logical_or = (
 	>
 ): ReturnType<typeof b.orPatternList> => {
 	refuseOtherPath('pattern.expression.binary.logical.or', input);
-	return pattern_expression_binary_logical_or$444(input);
+	return pattern_expression_binary_logical_or$441(input);
 };
 const pattern_expression_call_construct = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
@@ -178713,7 +178933,7 @@ const pattern_expression_parenthesized = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedPattern> => {
 	refuseOtherPath('pattern.expression.parenthesized', input);
-	return pattern_expression_parenthesized$441(input);
+	return pattern_expression_parenthesized$438(input);
 };
 const pattern_expression_range = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.range'>, pattern_expression_range$Slots>
@@ -178762,7 +178982,7 @@ const pattern_statement_block_const = (
 };
 const pattern_wildcard = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
 	refuseOtherPath('pattern.wildcard', input, ['_']);
-	return pattern_wildcard$440(input);
+	return pattern_wildcard$437(input);
 };
 const statement_block = (
 	input: ArmInput<PathInput<RustMap, 'statement.block'>, statement_block$Slots>

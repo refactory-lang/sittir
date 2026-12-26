@@ -370,23 +370,6 @@ export const records = {
 	RangePatternUpperBoundedNode: { words: 4, operator: { word: 2 }, end: { word: 3 } },
 	RangePatternBoundedNode: { words: 5, start: { word: 2 }, operator: { word: 3 }, end: { word: 4 } },
 	RangePatternLowerBoundedNode: { words: 3, start: { word: 2 } },
-	StructItemNamedNode: {
-		words: 7,
-		visibility_modifier: { word: 2 },
-		name: { word: 3 },
-		type_parameters: { word: 4 },
-		where_clause: { word: 5 },
-		body: { word: 6 }
-	},
-	StructItemTupleNode: {
-		words: 7,
-		visibility_modifier: { word: 2 },
-		name: { word: 3 },
-		type_parameters: { word: 4 },
-		body: { word: 5 },
-		where_clause: { word: 6 }
-	},
-	StructItemUnitNode: { words: 5, visibility_modifier: { word: 2 }, name: { word: 3 }, type_parameters: { word: 4 } },
 	AttributedFieldDeclarationNode: { words: 4, attribute_item: { word: 2, run: true }, field_declaration: { word: 3 } },
 	AttributedEnumVariantNode: { words: 4, attribute_item: { word: 2, run: true }, enum_variant: { word: 3 } },
 	AttributedParameterNode: { words: 4, attribute_item: { word: 2 }, content: { word: 3 } },
@@ -406,6 +389,29 @@ export const records = {
 	TuplePatternElementsNode: { words: 3, item: { word: 2, run: true } },
 	ArrayExpressionRepeatNode: { words: 4, element: { word: 2 }, length: { word: 3 } },
 	ArrayExpressionListNode: { words: 3, elements: { word: 2 } },
+	StructItemNamedNode: {
+		words: 7,
+		visibility_modifier: { word: 2 },
+		name: { word: 3 },
+		type_parameters: { word: 4 },
+		where_clause: { word: 5 },
+		body: { word: 6 }
+	},
+	StructItemTupleNode: {
+		words: 7,
+		visibility_modifier: { word: 2 },
+		name: { word: 3 },
+		type_parameters: { word: 4 },
+		body: { word: 5 },
+		where_clause: { word: 6 }
+	},
+	StructItemUnitNode: {
+		words: 6,
+		visibility_modifier: { word: 2 },
+		name: { word: 3 },
+		type_parameters: { word: 4 },
+		where_clause: { word: 5 }
+	},
 	AttributedTypeParameterNode: { words: 4, attribute_item: { word: 2, run: true }, content: { word: 3 } },
 	FloatLiteralNode: { words: 5, content: { word: 2 }, suffix: { word: 3 }, verbatim: { word: 4 } },
 	StringContentNode: { words: 2 },

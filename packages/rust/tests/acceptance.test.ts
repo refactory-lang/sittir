@@ -57,3 +57,19 @@ describe('the parameters of a closure', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 });
+
+describe('the where clause of a struct', () => {
+	it.each([
+		['unit struct with a bound', 'struct S<T> where T: Copy;\n'],
+		['unit struct without parameters', 'struct S where u8: Copy;\n'],
+		['unit struct with an empty clause', 'struct S where;\n'],
+		['tuple struct', 'struct S<T>(T) where T: Copy;\n'],
+		['struct with named fields', 'struct S<T> where T: Copy { a: T }\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([['union without a body', 'union U where u8: Copy;\n']])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

@@ -362,3 +362,77 @@ fn f() { let g = |(1 | 2 | _)| 0; }
                       (integer_literal_decimal)
                       (wildcard_pattern)))))))
           (integer_literal_decimal))))))
+
+================================================================================
+Unit structs with a where clause
+================================================================================
+
+struct S<T> where T: Copy;
+struct S where u8: Copy;
+struct S where;
+struct S<T>(T) where T: Copy;
+struct S<T> where T: Copy { a: T }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_item_unit
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (attributed_type_parameter
+          (type_parameter
+            (identifier)))))
+    (where_clause
+      (where_predicates
+        (where_predicate_type_bound
+          (identifier)
+          (trait_bounds
+            (identifier))))))
+  (struct_item_unit
+    (identifier)
+    (where_clause
+      (where_predicates
+        (where_predicate_type_bound
+          (primitive_type)
+          (trait_bounds
+            (identifier))))))
+  (struct_item_unit
+    (identifier)
+    (where_clause))
+  (struct_item_tuple
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (attributed_type_parameter
+          (type_parameter
+            (identifier)))))
+    (ordered_field_declaration_list
+      (ordered_field_declaration_list_elements
+        (attributed_ordered_field
+          (identifier))))
+    (where_clause
+      (where_predicates
+        (where_predicate_type_bound
+          (identifier)
+          (trait_bounds
+            (identifier))))))
+  (struct_item_named
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (attributed_type_parameter
+          (type_parameter
+            (identifier)))))
+    (where_clause
+      (where_predicates
+        (where_predicate_type_bound
+          (identifier)
+          (trait_bounds
+            (identifier)))))
+    (field_declaration_list
+      (field_declaration_list_elements
+        (attributed_field_declaration
+          (field_declaration
+            (identifier)
+            (identifier)))))))

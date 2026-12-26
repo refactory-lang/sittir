@@ -16848,7 +16848,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
 				| V.Read<RustMap, 'declaration.type_parameter.value'>;
 			readonly $forms:
-				| V.Form<'name', 'bounds' | 'fields'>
+				| V.Form<'name', 'fields'>
 				| V.Form<
 						'name',
 						never,
@@ -17056,7 +17056,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'fields' | 'name' | 'path'>;
 		};
 		readonly 'declaration.type.struct.unit': {
-			readonly bounds: never;
+			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields: never;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
@@ -17066,7 +17066,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.struct.unit.private': {
-			readonly bounds: never;
+			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields: never;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
@@ -17076,7 +17076,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.struct.unit.public': {
-			readonly bounds: never;
+			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields: never;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
@@ -17086,7 +17086,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.struct.unit.public.internal': {
-			readonly bounds: never;
+			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields: never;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
@@ -17096,7 +17096,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.struct.unit.public.parent': {
-			readonly bounds: never;
+			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields: never;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
@@ -17106,7 +17106,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.struct.unit.public.restricted': {
-			readonly bounds: never;
+			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields: never;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly path:
@@ -53600,6 +53600,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.struct.unit': {
+			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -53607,6 +53608,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.struct.unit.private': {
+			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -53614,6 +53616,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.struct.unit.public': {
+			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -53621,6 +53624,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.struct.unit.public.internal': {
+			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -53628,6 +53632,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.struct.unit.public.parent': {
+			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -53635,6 +53640,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.struct.unit.public.restricted': {
+			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';

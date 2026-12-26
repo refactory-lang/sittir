@@ -528,15 +528,6 @@ export const buildRangePatternBounded = /* @__PURE__ */ dispatched(
 export const buildRangePatternLowerBounded = /* @__PURE__ */ dispatched(
 	() => records()?.buildRangePatternLowerBounded ?? O.buildRangePatternLowerBounded
 );
-export const buildStructItemNamed = /* @__PURE__ */ dispatched(
-	() => records()?.buildStructItemNamed ?? O.buildStructItemNamed
-);
-export const buildStructItemTuple = /* @__PURE__ */ dispatched(
-	() => records()?.buildStructItemTuple ?? O.buildStructItemTuple
-);
-export const buildStructItemUnit = /* @__PURE__ */ dispatched(
-	() => records()?.buildStructItemUnit ?? O.buildStructItemUnit
-);
 export const buildAttributedFieldDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedFieldDeclaration ?? O.buildAttributedFieldDeclaration
 );
@@ -575,6 +566,15 @@ export const buildArrayExpressionRepeat = /* @__PURE__ */ dispatched(
 );
 export const buildArrayExpressionList = /* @__PURE__ */ dispatched(
 	() => records()?.buildArrayExpressionList ?? O.buildArrayExpressionList
+);
+export const buildStructItemNamed = /* @__PURE__ */ dispatched(
+	() => records()?.buildStructItemNamed ?? O.buildStructItemNamed
+);
+export const buildStructItemTuple = /* @__PURE__ */ dispatched(
+	() => records()?.buildStructItemTuple ?? O.buildStructItemTuple
+);
+export const buildStructItemUnit = /* @__PURE__ */ dispatched(
+	() => records()?.buildStructItemUnit ?? O.buildStructItemUnit
 );
 export const buildAttributedTypeParameter = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedTypeParameter ?? O.buildAttributedTypeParameter
@@ -874,9 +874,6 @@ export const _factoryMap = {
 	range_pattern_upper_bounded: buildRangePatternUpperBounded,
 	range_pattern_bounded: buildRangePatternBounded,
 	range_pattern_lower_bounded: buildRangePatternLowerBounded,
-	struct_item_named: buildStructItemNamed,
-	struct_item_tuple: buildStructItemTuple,
-	struct_item_unit: buildStructItemUnit,
 	attributed_field_declaration: buildAttributedFieldDeclaration,
 	attributed_enum_variant: buildAttributedEnumVariant,
 	attributed_parameter: buildAttributedParameter,
@@ -892,6 +889,9 @@ export const _factoryMap = {
 	tuple_pattern_elements: buildTuplePatternElements,
 	array_expression_repeat: buildArrayExpressionRepeat,
 	array_expression_list: buildArrayExpressionList,
+	struct_item_named: buildStructItemNamed,
+	struct_item_tuple: buildStructItemTuple,
+	struct_item_unit: buildStructItemUnit,
 	attributed_type_parameter: buildAttributedTypeParameter,
 	float_literal: buildFloatLiteral,
 	string_content: buildStringContent,

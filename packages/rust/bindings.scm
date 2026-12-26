@@ -290,6 +290,7 @@
 (signature_method_declaration (where_clause (where_predicates item: (_) @bounds)))
 (struct_item_named (where_clause (where_predicates item: (_) @bounds)))
 (struct_item_tuple (where_clause (where_predicates item: (_) @bounds)))
+(struct_item_unit (where_clause (where_predicates item: (_) @bounds)))
 (enum_item (where_clause (where_predicates item: (_) @bounds)))
 (union_item (where_clause (where_predicates item: (_) @bounds)))
 (trait_item (where_clause (where_predicates item: (_) @bounds)))
