@@ -1367,7 +1367,7 @@ Fails generation when a kind's builder may omit a required slot that has no empt
 
 ### `packages/codegen/src/emitters/from.ts::emitBranchFrom`
 
-Emits a branch's `from()` resolver. A kind whose children take the container calling convention (`fromEmitsChildrenCoercer`) gets `emitChildrenFrom`. Otherwise it emits the coercer, which puts each config slot through that slot's function (`SlotFunctions.slot`). Its signature is generic over the input and refuses undeclared keys (`I & RefuseUndeclared`). A spelled delimiter gives the `<const I, const O>` form, and sibling leads add their refusal. A kind with no spelled delimiter, no sibling refusal, no numeric refusal and no options parameter is declared by its seat (`seatFunction` over `refusingParam`); any other kind is its own overload set. Either way `emptyOverloads` puts the empty form in front. A kind with a list spread target adds an `(...args)` prelude that hands several arguments to the target's coercer. The body is either a direct factory call on the sole slot (when `fromBareInput` answers `value`), where a node of the kind passes through unchanged unless the kind holds its own kind, and a spelled delimiter is read by the kind's spelling pattern or by `spelledInterior`, or an object literal with each config slot put through its function.
+Emits a branch's `from()` resolver. A kind whose children take the container calling convention (`fromEmitsChildrenCoercer`) gets `emitChildrenFrom`. Otherwise it emits the coercer, with each config slot written by `slotFromInput`. Its signature is generic over the input and refuses undeclared keys (`I & RefuseUndeclared`). A spelled delimiter gives the `<const I, const O>` form, and sibling leads add their refusal. A kind with no spelled delimiter, no sibling refusal, no numeric refusal and no options parameter is declared by its seat (`seatFunction` over `refusingParam`); any other kind is its own overload set. Either way `emptyOverloads` puts the empty form in front. A kind with a list spread target adds an `(...args)` prelude that hands several arguments to the target's coercer. The body is either a direct factory call on the sole slot (when `fromBareInput` answers `value`), where a node of the kind passes through unchanged unless the kind holds its own kind, and a spelled delimiter is read by the kind's spelling pattern or by `spelledInterior`, or an object literal with each config slot put through its function.
 
 ```text
 /**
@@ -8813,6 +8813,10 @@ The arity of a keyword leaf's pair: its coercer takes one optional `<Kind>.Loose
 // Emitter protocol — init / dispatchNode / finalize
 // ---------------------------------------------------------------------------
 ```
+
+### `packages/codegen/src/emitters/from.ts::slotFromInput`
+
+The code that turns an input expression into what one config slot stores: the slot's function, the hoisted list an array stands for, the text of a number, and the slot's empty form where nothing is given. A builder calls it with a config's property. Any other code in the module that takes a slot's value gets the builder's meaning by calling it with an expression of its own. The expression is written more than once, so it has to be a name or a plain property access.
 
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions`
 

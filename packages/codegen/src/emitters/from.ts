@@ -324,20 +324,6 @@ function emitBranchFrom(
 	const soleField = resolveSingleFieldFactorySlot(node, nodeMap);
 	const canDirectFactoryCall = soleField && fromBareInput(node, nodeMap) === 'value';
 	const { inputType, inputOptional } = buildBranchSignatureParts(node, factory, opt);
-	const fieldValue = (f: AssembledNonterminal, value: string): string => {
-		const body = slotValue(value, f, typeName, functions);
-		if (wrapperChainOfSlot(nodeMap, f) !== undefined) {
-			const listed = hoistedListKind(node, f, nodeMap);
-			if (listed === undefined) return body;
-			const list = listed.kind.fromFunctionName;
-			const givenWhole = nestsInArray(listed.kind, nodeMap) && !holdsOwnKind(listed.kind, nodeMap);
-			const given = givenWhole ? `${value} as unknown as Parameters<typeof ${list}>[0]` : `...(${value} as unknown as Parameters<typeof ${list}>)`;
-			const items = listed.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${list}(${given})`);
-			return `(Array.isArray(${value}) && ${value}.length > 0 ? ${items} : ${body})`;
-		}
-		const shape = needsNonEmptyHoist(f, nodeMap) ? undefined : numericSlotShape(f);
-		return shape === undefined ? body : `(${numberInputTest(shape, value)} ? numberText(${numberTextArgs(shape)}, ${value}) : ${body})`;
-	};
 	const fullForm = canDirectFactoryCall ? nodeStorage.fullForm : undefined;
 	const spelled = fullForm === undefined ? [] : spelledOptionSlots(node, fullForm);
 	const siblings = fullForm === undefined ? [] : siblingLeads(nodeMap, node);
@@ -538,9 +524,7 @@ function emitBranchFrom(
 			const pinnedByDefault = new Set(defaultForm === undefined ? [] : pinnedPropertiesOf(defaultForm));
 			const entryOf = (f: AssembledNonterminal): string => {
 				const access = `${cfg}${inputOptional ? '?' : ''}.${f.propertyName}`;
-				const call = fieldValue(f, access);
-				const emptyDefault = hoistedSlotDefault(f, nodeMap, kindEntries);
-				return `${f.propertyName}: ${emptyDefault ? `${call} ?? ${emptyDefault}` : call}`;
+				return `${f.propertyName}: ${slotFromInput(node, f, access, kindEntries, functions)}`;
 			};
 			if (pinnedByDefault.size === 0) {
 				body.push(`  return ${factory}({`);
@@ -934,6 +918,24 @@ function slotValue(value: string, slot: AssembledNonterminal, owner: string, fun
 	if (!many) return `${name}(${value}, ${where})`;
 	const each = `_each(${value}, ${name}, ${where})`;
 	return absent === 'undefined' ? `listStorage<any>(${each})` : each;
+}
+
+export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChildForFrom>, slot: AssembledNonterminal, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions): string {
+	const { nodeMap } = functions;
+	const body = slotValue(value, slot, owner.typeName, functions);
+	const emptyDefault = hoistedSlotDefault(slot, nodeMap, kindEntries);
+	const orDefault = (built: string): string => (emptyDefault ? `${built} ?? ${emptyDefault}` : built);
+	if (wrapperChainOfSlot(nodeMap, slot) !== undefined) {
+		const listed = hoistedListKind(owner, slot, nodeMap);
+		if (listed === undefined) return orDefault(body);
+		const list = listed.kind.fromFunctionName;
+		const givenWhole = nestsInArray(listed.kind, nodeMap) && !holdsOwnKind(listed.kind, nodeMap);
+		const given = givenWhole ? `${value} as unknown as Parameters<typeof ${list}>[0]` : `...(${value} as unknown as Parameters<typeof ${list}>)`;
+		const items = listed.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${list}(${given})`);
+		return orDefault(`(Array.isArray(${value}) && ${value}.length > 0 ? ${items} : ${body})`);
+	}
+	const shape = needsNonEmptyHoist(slot, nodeMap) ? undefined : numericSlotShape(slot);
+	return orDefault(shape === undefined ? body : `(${numberInputTest(shape, value)} ? numberText(${numberTextArgs(shape)}, ${value}) : ${body})`);
 }
 
 function requireOptionsForm(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): void {
