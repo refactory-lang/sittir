@@ -597,32 +597,6 @@ impl<'t> RunNodes<'t> {
         self.answering(|walk| walk.depth_move(index, kinds))
     }
 
-    /// The offsets under the node at `index` where a line starts inside a
-    /// token: past a line break within a token's span, and at the end of a
-    /// token whose text goes on after its line break
-    /// (`NodeFacts::abuts_next`, which a leaf no row describes takes from the
-    /// source and the grammar's `table`, and any other token from its
-    /// holder's `SideRecord::starts`), when that end lies inside the node.
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError` for a record or run that does not read.
-    pub fn line_starts(&mut self, index: NodeIndex, source: &[u8], table: &crate::render::WhitespaceTable) -> Result<Vec<u32>, ArenaError> {
-        self.answering(|walk| walk.token_lines(index, source, table, None))
-    }
-
-    /// The line breaks of `source` that are bytes of a token under the node
-    /// at `index`, each by its last byte's offset, sorted and once
-    /// (`engine::token_breaks`): the breaks a slice of the node keeps as
-    /// they are. `layout` names the kinds whose text ends in layout.
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError` for a record or run that does not read.
-    pub(crate) fn token_breaks(&mut self, index: NodeIndex, source: &[u8], table: &crate::render::WhitespaceTable, layout: &dyn Fn(KindId) -> bool) -> Result<Vec<u32>, ArenaError> {
-        self.answering(|walk| walk.token_lines(index, source, table, Some(layout)))
-    }
-
     /// The entry of the source the record at `at` was read from: the one
     /// its span names.
     ///
@@ -800,11 +774,9 @@ impl<'a> Walk<'a> {
 
     /// The facts of a leaf a cell names that no row describes: its
     /// `TextRef`'s kind, its slot's field, named, no extra, `MISSING` or
-    /// error, since a record that holds those keeps its rows; and no
-    /// `abuts_next`, which only `line_starts` reads, from the source
-    /// (`NodeFacts::abuts_next_in`).
+    /// error, since a record that holds those keeps its rows.
     fn leaf_facts(kind: KindId, field: Option<FieldId>) -> NodeFacts {
-        NodeFacts { kind, field, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false }
+        NodeFacts { kind, field, alias: None, named: true, extra: false, missing: false, holds_error: false }
     }
 
     /// Where the table keeps the side record of the record at `at`, its
@@ -954,7 +926,7 @@ impl<'a> Walk<'a> {
                 }
                 (None, Parent::Root | Parent::Unknown) => (None, false),
             };
-            (NodeFacts { kind, field, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false }, listed)
+            (NodeFacts { kind, field, alias: None, named: true, extra: false, missing: false, holds_error: false }, listed)
         };
         let index = self.meet(NodeSite::Record(at), facts, span, UNCOUNTED, parent);
         let met = &mut self.table.met[index.0 as usize];
@@ -1257,7 +1229,7 @@ impl<'a> Walk<'a> {
             Listed::Row { holder, word, facts, span, inner } => self.meet(NodeSite::Row { holder, word }, facts, span, row_count(inner), Parent::Node(parent)),
             Listed::Leaf { site, kind, span, field } => self.meet(NodeSite::Leaf(site), Self::leaf_facts(kind, field), span, CHILDLESS, Parent::Node(parent)),
             Listed::Unit { site, kind, alias, field, listed } => {
-                let facts = NodeFacts { kind, field, alias, named: listed || named(alias.unwrap_or(kind)), extra: false, missing: false, holds_error: false, abuts_next: false };
+                let facts = NodeFacts { kind, field, alias, named: listed || named(alias.unwrap_or(kind)), extra: false, missing: false, holds_error: false };
                 self.meet(site, facts, Span { start: at, end: at }, CHILDLESS, Parent::Node(parent))
             }
         };
@@ -1513,148 +1485,6 @@ impl<'a> Walk<'a> {
                 Ok(None)
             }
         }
-    }
-
-    /// What the tokens under the node at `index` hold of `source`'s lines:
-    /// with no `layout`, the line starts inside them (`line_starts`), an
-    /// extra and an `ERROR` a token each; with one, their line breaks
-    /// (`token_breaks`), an `ERROR` holding tokens as any node does and
-    /// nothing read under a node whose bytes hold no break.
-    fn token_lines(&mut self, index: NodeIndex, source: &[u8], table: &crate::render::WhitespaceTable, layout: Option<&dyn Fn(KindId) -> bool>) -> Result<Vec<u32>, ArenaError> {
-        let (shape_of, _) = self.shape;
-        let arena = self.arena;
-        let met = &self.table.met[index.0 as usize];
-        let (site, root) = (met.site, met.kid);
-        let end = root.end;
-        let own_text = |at: Address| -> Result<bool, ArenaError> { Ok(shape_of(arena.header_kind(at)?).is_some_and(|shape| shape.own_text)) };
-        let whole = |extra: bool, error: bool| if error { layout.is_none() } else { extra };
-        let passed = |span: Span| layout.is_some() && !source.get(span.range()).is_some_and(crate::line_endings::holds_break);
-        let mut found = Vec::new();
-        let lines = |kind: KindId, extra: bool, span: Span, found: &mut Vec<u32>| {
-            if table.is_line_break(source, span, kind) {
-                return;
-            }
-            if let Some(layout) = layout {
-                crate::line_endings::breaks_within(source, span, !crate::nodes::shown_as_error(kind) && (extra || layout(kind)), found);
-                return;
-            }
-            let mut from = span.start;
-            while let Some(at) = source.get(Span { start: from, end: span.end }.range()).and_then(|text| text.iter().position(|&byte| byte == b'\n')) {
-                let line = from + crate::types::narrow(at) + 1;
-                if line >= span.end {
-                    break;
-                }
-                found.push(line);
-                from = line;
-            }
-        };
-        let goes_on = |abuts: bool, span: Span, found: &mut Vec<u32>| {
-            if layout.is_none() && abuts && span.end < end {
-                found.push(span.end);
-            }
-        };
-        let mut frames: Vec<(RunEntries<'a>, u32)> = Vec::new();
-        let mut records: Vec<Address> = Vec::new();
-        let own_children = |at: Address, run: &RunEntries<'a>, own: Option<CellSite>, records: &mut Vec<Address>, found: &mut Vec<u32>| -> Result<(), ArenaError> {
-            if layout.is_none() {
-                found.extend(SideRecord::starts_at(arena, super::side_of(arena, at)?)?.unwrap_or_default().iter().filter(|&&start| start < end));
-            }
-            let Some(shape) = shape_of(arena.header_kind(at)?) else { return Ok(()) };
-            let mut described = Vec::new();
-            for entry in run.clone() {
-                if let RunEntry::Row { site: Some(site), .. } = entry? {
-                    described.push(site);
-                }
-            }
-            described.sort_unstable();
-            super::cell::parsed_cell_walk(arena, at, shape, |cell, item, walked| {
-                match walked {
-                    Cell::Child { at: child, .. } => records.push(child),
-                    Cell::Leaf { kind, text, .. } => {
-                        let site = CellSite { word: cell.word, item };
-                        if own != Some(site) && described.binary_search(&site).is_err() {
-                            let span = Self::leaf_span(arena, text)?;
-                            goes_on(layout.is_none() && NodeFacts::abuts_next_in(source, span, kind, table), span, found);
-                            lines(kind, false, span, found);
-                        }
-                    }
-                    _ => {}
-                }
-                Ok(())
-            })
-        };
-        match site {
-            NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => {}
-            NodeSite::Leaf(_) => lines(root.display, root.extra, root.span(), &mut found),
-            NodeSite::Record(at) => {
-                let run = self.run_of(at)?;
-                if whole(root.extra, root.error()) || (root.error() && run.clone().next().is_none()) || own_text(at)? {
-                    lines(root.display, root.extra, root.span(), &mut found);
-                } else {
-                    let own = self.side(at)?.at_site;
-                    own_children(at, &run, own, &mut records, &mut found)?;
-                    frames.push((run, u32::MAX));
-                }
-            }
-            NodeSite::Row { holder, word } => {
-                let (_, _, inner, entries) = self.row_at(holder, word, "run row")?;
-                if whole(root.extra, root.error()) || inner == 0 {
-                    lines(root.display, root.extra, root.span(), &mut found);
-                } else {
-                    let end = entries.word() + inner;
-                    frames.push((entries, end));
-                }
-            }
-        }
-        loop {
-            let Some((entries, end_word)) = frames.last_mut() else {
-                let Some(at) = records.pop() else { break };
-                let side = SideFacts::read(arena, super::side_of(arena, at)?)?;
-                let run = side.run;
-                let (abuts, extra, error) = side.node.map_or((false, false, false), |facts| (facts.abuts_next, facts.extra, crate::nodes::shown_as_error(facts.stamped_kind())));
-                let span = side.at.and_then(super::text_span).ok_or(malformed("parsed record span", at))?;
-                if passed(span) {
-                    continue;
-                }
-                goes_on(abuts, span, &mut found);
-                if whole(extra, error) || (error && run.is_none()) || own_text(at)? {
-                    lines(arena.header_kind(at)?, extra, span, &mut found);
-                } else {
-                    let entries = run.map_or(Ok(RunEntries::default()), |run| run.in_place(arena))?;
-                    own_children(at, &entries, side.at_site, &mut records, &mut found)?;
-                    if run.is_some() {
-                        frames.push((entries, u32::MAX));
-                    }
-                }
-                continue;
-            };
-            if entries.word() >= *end_word {
-                frames.pop();
-                continue;
-            }
-            let Some(entry) = entries.next().transpose()? else {
-                frames.pop();
-                continue;
-            };
-            match entry {
-                RunEntry::Record { at } => records.push(at),
-                RunEntry::Row { facts, span, inner, .. } => {
-                    goes_on(facts.abuts_next, span, &mut found);
-                    let passed = passed(span);
-                    if passed || whole(facts.extra, crate::nodes::shown_as_error(facts.stamped_kind())) || inner == 0 {
-                        if !passed {
-                            lines(facts.stamped_kind(), facts.extra, span, &mut found);
-                        }
-                        if !entries.pass_words(inner) {
-                            return Err(malformed("run row entries", holder_of(site)));
-                        }
-                    }
-                }
-            }
-        }
-        found.sort_unstable();
-        found.dedup();
-        Ok(found)
     }
 
     fn depth_move(&mut self, index: NodeIndex, kinds: crate::trivia_table::SurfaceKinds) -> Result<i32, ArenaError> {

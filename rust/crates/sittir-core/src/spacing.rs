@@ -595,6 +595,10 @@ impl crate::render::SourceTable for MeasuringTable<'_> {
         self.sources.same_source(one, other)
     }
 
+    fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
+        self.sources.byte_facts(at)
+    }
+
     fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
         self.sources.breaks_spelled(at)
     }
@@ -605,14 +609,6 @@ impl crate::render::SourceTable for MeasuringTable<'_> {
 
     fn for_each_descendant(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(crate::types::KindId, &[u8]) -> bool) {
         self.sources.for_each_descendant(coord, visit);
-    }
-
-    fn line_starts_inside_tokens(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
-        self.sources.line_starts_inside_tokens(coord)
-    }
-
-    fn token_breaks(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, layout: &dyn Fn(crate::types::KindId) -> bool) -> Vec<u32> {
-        self.sources.token_breaks(coord, layout)
     }
 
     fn for_each_edge_level(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side, f: &mut dyn FnMut(crate::render::EdgeLevel)) {
@@ -1017,16 +1013,15 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// writer gives the line the slice starts on, so the slice keeps its
     /// inner layout wherever it lands. Leading whitespace between tokens is
     /// layout, not content; a line that starts inside a token
-    /// (`SourceTable::line_starts_inside_tokens`) keeps its bytes, as does a
-    /// blank line. `range` is the slice's bytes in `source`, where the node
-    /// stands at `span`.
+    /// (`ByteFacts::lines`) keeps its bytes, as does a blank line. `range` is
+    /// the slice's bytes in `source`, where the node stands at `span`.
     fn reindented<'t>(&mut self, coord: crate::slot::NodeIdOrCoordinate<'_>, (source, span): (&'t [u8], crate::types::Span), range: std::ops::Range<usize>, sources: &dyn crate::render::SourceTable) -> std::borrow::Cow<'t, [u8]> {
         let text = &source[range.clone()];
         if !text.contains(&b'\n') {
             return std::borrow::Cow::Borrowed(text);
         }
         let Some(shift) = self.shift_of(source, span) else { return std::borrow::Cow::Borrowed(text) };
-        std::borrow::Cow::Owned(shift.moved(source, span, range, &sources.line_starts_inside_tokens(coord)))
+        std::borrow::Cow::Owned(shift.moved(source, span, range, &Self::kept_lines(coord, span, Some(&shift), sources)))
     }
 
     /// The bytes of `source` a slice of the node `coord` names, at `span`,
@@ -1039,8 +1034,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// (`options::KindFlags::SWALLOWS_CR`): after any other the next token
     /// holds the `\n`, as in a string whose escape takes the `\r` of a line's
     /// end. The break a node starts inside of is layout where it is no byte
-    /// of one of the node's tokens (`token_breaks`), as behind the zero-width
-    /// token that opens a block.
+    /// of a token (`token_breaks`), as behind the zero-width token that opens
+    /// a block.
     fn at_whole_breaks(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, (source, span): (&[u8], crate::types::Span), sources: &dyn crate::render::SourceTable) -> std::ops::Range<usize> {
         let std::ops::Range { start, end } = span.range();
         if start == end {
@@ -1048,19 +1043,19 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
         let (from, to) = (crate::line_endings::break_start(source, start), crate::line_endings::break_start(source, end));
         let swallows = |kind: Option<crate::types::KindId>| kind.is_some_and(|kind| crate::render::RenderSink::kind_has(self, kind, crate::options::KindFlags::SWALLOWS_CR));
-        let starts = if from < start && !self.token_breaks(coord, sources).contains(&crate::types::narrow(start)) { from } else { start };
+        let first = crate::types::Span { start: span.start, end: span.start + 1 };
+        let starts = if from < start && Self::token_breaks(coord, first, sources).is_empty() { from } else { start };
         let ends = if to < end && (swallows(crate::render::RenderSink::kind_of(self, coord)) || swallows(sources.spelled_end_kind(coord))) { to } else { end };
         starts..ends
     }
 
-    /// Whether a slice of `text`, the bytes of the node `coord` names, holds
-    /// a line break outside its tokens spelled otherwise than the render's
-    /// newline, as the stamp of its source tells (`SourceTable::breaks_spelled`):
-    /// the source's spelling does not agree with the newline, and `text`
+    /// Whether `text`, bytes of a source that spells its line breaks outside
+    /// tokens `spelling`, holds one spelled otherwise than the render's
+    /// newline: the spelling does not agree with the newline, and `text`
     /// holds a byte that may begin a break so spelled.
-    fn splits(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, text: &[u8], sources: &dyn crate::render::SourceTable) -> bool {
+    fn splits(&self, spelling: crate::line_endings::BreakSpelling, text: &[u8]) -> bool {
         use crate::line_endings::BreakSpelling;
-        match sources.breaks_spelled(coord) {
+        match spelling {
             spelling if spelling.agrees(self.newline) => false,
             BreakSpelling::Lf => text.contains(&b'\n'),
             BreakSpelling::Crlf => text.contains(&b'\r'),
@@ -1068,19 +1063,17 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
     }
 
-    /// The line breaks under `coord` that are a token's bytes
-    /// (`SourceTable::token_breaks`), the kinds whose text ends in layout
-    /// read from the options (`options::KindFlags::LAYOUT_BREAKS`).
-    fn token_breaks(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, sources: &dyn crate::render::SourceTable) -> Vec<u32> {
-        let options = self.options;
-        sources.token_breaks(coord, &|kind| options.is_some_and(|options| options.kind_has(kind, crate::options::KindFlags::LAYOUT_BREAKS)))
+    /// The line breaks at `span` of `coord`'s source that are a token's bytes
+    /// (`ByteFacts::breaks`).
+    fn token_breaks(coord: crate::slot::NodeIdOrCoordinate<'_>, span: crate::types::Span, sources: &dyn crate::render::SourceTable) -> Vec<u32> {
+        sources.byte_facts(coord).map_or_else(Vec::new, |facts| facts.breaks(span))
     }
 
-    /// The line starts inside the tokens under `coord`, which a slice moved
-    /// by `shift` leaves where they are (`SourceTable::line_starts_inside_tokens`);
-    /// none asked for a slice that stays where it is.
-    fn kept_lines(coord: crate::slot::NodeIdOrCoordinate<'_>, shift: Option<&Shift>, sources: &dyn crate::render::SourceTable) -> Vec<u32> {
-        shift.map_or_else(Vec::new, |_| sources.line_starts_inside_tokens(coord))
+    /// The lines at `span` of `coord`'s source that begin inside a token,
+    /// which a slice moved by `shift` leaves where they are
+    /// (`ByteFacts::lines`); none asked for a slice that stays where it is.
+    fn kept_lines(coord: crate::slot::NodeIdOrCoordinate<'_>, span: crate::types::Span, shift: Option<&Shift>, sources: &dyn crate::render::SourceTable) -> Vec<u32> {
+        shift.and_then(|_| sources.byte_facts(coord)).map_or_else(Vec::new, |facts| facts.lines(span))
     }
 
     /// A slice's bytes as the writer writes them, those of the node `coord`
@@ -1093,12 +1086,12 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     fn copied<'t>(&mut self, coord: crate::slot::NodeIdOrCoordinate<'_>, (source, span): (&'t [u8], crate::types::Span), sources: &dyn crate::render::SourceTable) -> crate::line_endings::Taken<'t> {
         let range = self.at_whole_breaks(coord, (source, span), sources);
         let text = &source[range.clone()];
-        if !self.splits(coord, text, sources) {
+        if !self.splits(sources.breaks_spelled(coord), text) {
             return (self.reindented(coord, (source, span), range, sources), None);
         }
-        let breaks = self.token_breaks(coord, sources);
+        let breaks = Self::token_breaks(coord, span, sources);
         let shift = if text.contains(&b'\n') { self.shift_of(source, span) } else { None };
-        let inside = Self::kept_lines(coord, shift.as_ref(), sources);
+        let inside = Self::kept_lines(coord, span, shift.as_ref(), sources);
         let mut out = Vec::with_capacity(text.len());
         let mut exact = Vec::new();
         split_into(source, span, range, shift.as_ref(), (&inside, &breaks), &mut out, &mut exact);
@@ -1134,9 +1127,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let (source, span) = coord.located(sources)?;
         let std::ops::Range { start, end } = self.at_whole_breaks(coord, (source, span), sources);
         let shift = self.shift_of(source, span);
-        let split = self.splits(coord, &source[start..end], sources);
-        let inside = Self::kept_lines(coord, shift.as_ref(), sources);
-        let breaks = if split { self.token_breaks(coord, sources) } else { Vec::new() };
+        let split = self.splits(sources.breaks_spelled(coord), &source[start..end]);
+        let inside = Self::kept_lines(coord, span, shift.as_ref(), sources);
+        let breaks = if split { Self::token_breaks(coord, span, sources) } else { Vec::new() };
         let edge = |at: u32| crate::line_endings::break_start(source, at as usize);
         let run = |range: std::ops::Range<usize>| -> (Vec<u8>, Vec<std::ops::Range<usize>>) {
             let mut out = Vec::with_capacity(range.len());
@@ -2036,6 +2029,17 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
 
     fn layout_text_bytes(&mut self, s: &[u8]) -> crate::render::RenderResult {
         self.layout_bytes(if self.swallow_cr { crate::line_endings::without_swallowed_cr(s) } else { s });
+        Ok(())
+    }
+
+    fn error_text_bytes(&mut self, s: &[u8], facts: &crate::byte_facts::ByteFacts) -> crate::render::RenderResult {
+        if !self.splits(facts.spelling(), s) {
+            return crate::render::RenderSink::text_bytes(self, s);
+        }
+        self.probe_text(s);
+        let (mut out, mut exact) = (Vec::with_capacity(s.len()), Vec::new());
+        crate::line_endings::layout_spelled_lf(s, 0, &facts.breaks(crate::types::Span::whole(s)), &mut out, &mut exact);
+        self.leaf_text(&out, Write::Spans(&exact, 0));
         Ok(())
     }
 
@@ -3790,14 +3794,10 @@ mod sink_tests {
         }
     }
 
-    /// One node over the whole of `source`, which spells its line breaks
-    /// outside tokens `breaks` and holds within a token those whose last
-    /// byte lies at `inside`, counting the token walks a render asks for.
+    /// One node over the whole of `source`, and the facts of its bytes.
     struct Tokens {
         source: &'static str,
-        breaks: crate::line_endings::BreakSpelling,
-        inside: Vec<u32>,
-        walks: std::cell::Cell<u32>,
+        facts: crate::byte_facts::ByteFacts,
     }
 
     impl crate::render::SourceTable for Tokens {
@@ -3805,23 +3805,22 @@ mod sink_tests {
             Some(self.source.as_bytes())
         }
 
-        fn breaks_spelled(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
-            self.breaks
-        }
-
-        fn token_breaks(&self, _: crate::slot::NodeIdOrCoordinate<'_>, _: &dyn Fn(KindId) -> bool) -> Vec<u32> {
-            self.walks.set(self.walks.get() + 1);
-            self.inside.clone()
+        fn byte_facts(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
+            Some(&self.facts)
         }
     }
 
-    /// A slice of the whole of `source` (`Tokens`) written with `newline`
-    /// and `width` (`written_in`), and the token walks it asked for.
-    fn sliced(source: &'static str, breaks: crate::line_endings::BreakSpelling, inside: &[u32], newline: &str, width: Option<u32>) -> (String, u32) {
-        let tokens = Tokens { source, breaks, inside: inside.to_vec(), walks: std::cell::Cell::new(0) };
+    /// A slice of the whole of `source`, which spells its line breaks
+    /// outside tokens `breaks` and holds within a token those whose last
+    /// byte lies at `inside`, written with `newline` and `width`
+    /// (`written_in`), and the scans to respell it took.
+    fn sliced(source: &'static str, breaks: crate::line_endings::BreakSpelling, inside: &[u32], newline: &str, width: Option<u32>) -> (String, usize) {
+        let scans = || crate::line_endings::SCANS.with(std::cell::Cell::get);
+        let tokens = Tokens { source, facts: crate::byte_facts::ByteFacts::holding(breaks, inside) };
         let coord = crate::slot::NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex::ROOT, crate::types::NodeIndex(1), crate::types::Span { start: 0, end: crate::types::narrow(source.len()) });
+        let before = scans();
         let out = written_in(newline, width, Some(&tokens), &mut |w| w.slice((&coord).into()).unwrap());
-        (out, tokens.walks.get())
+        (out, scans() - before)
     }
 
     #[test]
@@ -3841,10 +3840,12 @@ mod sink_tests {
     }
 
     /// A node of `ab\r\nc`, a source that spells its line breaks `\r\n`: its
-    /// own kind, and the kind of the last node with bytes under it.
+    /// own kind, the kind of the last node with bytes under it, and the facts
+    /// of the source's bytes.
     struct Beside {
         kind: KindId,
         last: Option<KindId>,
+        facts: crate::byte_facts::ByteFacts,
     }
 
     impl crate::render::SourceTable for Beside {
@@ -3860,12 +3861,8 @@ mod sink_tests {
             self.last
         }
 
-        fn breaks_spelled(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
-            crate::line_endings::BreakSpelling::Crlf
-        }
-
-        fn token_breaks(&self, _: crate::slot::NodeIdOrCoordinate<'_>, layout: &dyn Fn(KindId) -> bool) -> Vec<u32> {
-            if layout(self.kind) || self.kind == BLOCK { vec![2] } else { vec![2, 3] }
+        fn byte_facts(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
+            Some(&self.facts)
         }
     }
 
@@ -3877,13 +3874,17 @@ mod sink_tests {
     const BLOCK: KindId = KindId(3);
 
     /// A slice of the bytes `start..end` of `ab\r\nc` (`Beside`), a node of
-    /// `kind` that ends in one of `last`, written with `newline`.
+    /// `kind` that ends in one of `last`, written with `newline`. The `\r` is
+    /// a byte of the token before the break, and the `\n` one of the token
+    /// after it, but where that starts with layout.
     fn beside(kind: KindId, last: Option<KindId>, (start, end): (u32, u32), newline: &str) -> String {
         use crate::options::KindFlags;
         const FLAGS: &[KindFlags] = &[KindFlags::NONE, KindFlags::SWALLOWS_CR, KindFlags::LAYOUT_BREAKS, KindFlags::NONE];
         let options = crate::options::ResolvedOptions { newline: newline.to_owned(), kind_flags: FLAGS, ..crate::options::ResolvedOptions::default() };
         let coord = crate::slot::NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex::ROOT, crate::types::NodeIndex(1), crate::types::Span { start, end });
-        written_as(None, Some(&Beside { kind, last }), &options, &mut |w| w.slice((&coord).into()).unwrap())
+        let kept: &[u32] = if [LINE_BREAK, BLOCK].contains(&kind) { &[2] } else { &[2, 3] };
+        let facts = crate::byte_facts::ByteFacts::holding(crate::line_endings::BreakSpelling::Crlf, kept);
+        written_as(None, Some(&Beside { kind, last, facts }), &options, &mut |w| w.slice((&coord).into()).unwrap())
     }
 
     #[test]

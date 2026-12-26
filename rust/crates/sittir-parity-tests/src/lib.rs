@@ -750,6 +750,24 @@ macro_rules! each_grammar_read {
     };
 }
 
+/// `each_grammar_read!`, and the three grammars it leaves out.
+#[macro_export]
+macro_rules! every_grammar_read {
+    ($check:ident) => {{
+        let [python, regex, rust, scm, typescript] = $crate::each_grammar_read!($check);
+        [
+            python,
+            regex,
+            rust,
+            scm,
+            typescript,
+            ("csharp", $check::<_, ::sittir_csharp::render::AnyNode>("csharp", ::sittir_csharp::CsharpGrammar, ::sittir_csharp::render::options::defaults)),
+            ("go", $check::<_, ::sittir_go::render::AnyNode>("go", ::sittir_go::GoGrammar, ::sittir_go::render::options::defaults)),
+            ("java", $check::<_, ::sittir_java::render::AnyNode>("java", ::sittir_java::JavaGrammar, ::sittir_java::render::options::defaults)),
+        ]
+    }};
+}
+
 /// `tree` read whole into plain data that names no tree: each node with its
 /// span measured from the source's start, and each side's extras and
 /// `ERROR`s as their text.

@@ -51,7 +51,6 @@ interface SideForm extends RowsForm {
 	readonly spans?: readonly Words[];
 	readonly starts?: Words;
 	readonly spansAndStarts?: number;
-	readonly breaksLf?: boolean;
 	readonly words: Words;
 }
 
@@ -126,7 +125,7 @@ function sideOf(form: SideForm): BuiltSide {
 }
 
 /** Whether `form` is one of a read's own side records, which no record's side record is written from. */
-const isOfRead = ({ source, spans, starts, spansAndStarts, breaksLf }: SideForm): boolean => [source, spans, starts, spansAndStarts, breaksLf].some((field) => field !== undefined);
+const isOfRead = ({ source, spans, starts, spansAndStarts }: SideForm): boolean => [source, spans, starts, spansAndStarts].some((field) => field !== undefined);
 
 /** What a read of the rows of `form` answers: its own, or those of the side record it links to. */
 function rowsRead(form: SideForm): SideRows | undefined {

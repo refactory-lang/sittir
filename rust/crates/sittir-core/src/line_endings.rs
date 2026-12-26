@@ -28,28 +28,30 @@ pub(crate) fn breaks(text: &[u8]) -> impl Iterator<Item = (usize, usize)> + '_ {
     })
 }
 
-/// How a source spells its line breaks outside tokens, stamped once, when it
-/// is parsed (`engine::break_spelling`): each `\n`, each `\r\n`, or anything else
-/// (a lone `\r`, or more than one spelling). A break inside a token never
+/// How a source spells its line breaks outside tokens
+/// (`BreakSpelling::outside`): each `\n`, each `\r\n`, or anything else (a
+/// lone `\r`, or more than one spelling). A break inside a token never
 /// counts, save the last ones of a text that ends in layout
 /// (`ends_in_layout`); a `\r` a token swallows before a `\n` outside it
 /// begins a break outside it. A source with no break outside its tokens
 /// spells them `\n`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BreakSpelling {
     Lf,
     Crlf,
-    #[default]
     Other,
 }
 
 impl BreakSpelling {
     /// The spelling of the breaks of `text` whose last byte lies at no
-    /// offset `inside` holds (sorted: `SourceTable::token_breaks`).
-    pub(crate) fn of_breaks(text: &[u8], inside: &[u32]) -> Self {
+    /// offset of `inside`, which come sorted: those of its tokens
+    /// (`byte_facts::ByteFacts::breaks`).
+    pub(crate) fn outside(text: &[u8], inside: impl Iterator<Item = usize>) -> Self {
+        let mut inside = inside.peekable();
         let (mut lf, mut crlf) = (false, false);
         for (at, len) in breaks(text) {
-            if inside.binary_search(&crate::types::narrow(at + len - 1)).is_ok() {
+            while inside.next_if(|&token| token < at + len - 1).is_some() {}
+            if inside.peek() == Some(&(at + len - 1)) {
                 continue;
             }
             match (len, text[at]) {
@@ -91,17 +93,6 @@ pub(crate) fn break_start(source: &[u8], at: usize) -> usize {
     }
 }
 
-/// Pushes to `inside` the offset of the last byte of each line break of the
-/// token of `source` at `span`, save the run of breaks that ends one that
-/// `ends_in_layout`. A `\r\n` split at the span's edge is a break of the
-/// token that holds its `\n`; the `\r` that ends the token before it is
-/// pushed as a break too, which only a slice that ends there asks for.
-pub(crate) fn breaks_within(source: &[u8], span: crate::types::Span, ends_in_layout: bool, inside: &mut Vec<u32>) {
-    let Some(text) = source.get(span.range()) else { return };
-    let text = if ends_in_layout { before_last_breaks(text) } else { text };
-    inside.extend(breaks(text).map(|(at, len)| crate::types::narrow(span.start as usize + at + len - 1)));
-}
-
 /// A text as the writer takes it: its bytes, and the ranges of the line
 /// breaks in them that keep their bytes and hold a `\n`, any other `\n`
 /// layout; none for a text that goes out as it is.
@@ -120,8 +111,8 @@ pub(crate) fn ends_in_layout(text: &[u8]) -> Taken<'_> {
     if !text.contains(&b'\r') && !kept.contains(&b'\n') {
         return (Cow::Borrowed(text), Some(Vec::new()));
     }
-    let (mut inside, mut out, mut exact) = (Vec::new(), Vec::with_capacity(text.len()), Vec::new());
-    breaks_within(text, crate::types::Span::whole(text), true, &mut inside);
+    let inside: Vec<u32> = breaks(kept).map(|(at, len)| crate::types::narrow(at + len - 1)).collect();
+    let (mut out, mut exact) = (Vec::with_capacity(text.len()), Vec::new());
     layout_spelled_lf(text, 0, &inside, &mut out, &mut exact);
     (Cow::Owned(out), Some(exact))
 }
@@ -280,13 +271,13 @@ mod tests {
 
     #[test]
     fn a_source_s_spelling_is_that_of_its_breaks_outside_tokens() {
-        assert_eq!(BreakSpelling::of_breaks(b"a\nb\n", &[]), BreakSpelling::Lf);
-        assert_eq!(BreakSpelling::of_breaks(b"a\r\nb\r\n", &[]), BreakSpelling::Crlf);
-        assert_eq!(BreakSpelling::of_breaks(b"a\r\nb\n", &[]), BreakSpelling::Other);
-        assert_eq!(BreakSpelling::of_breaks(b"a\rb", &[]), BreakSpelling::Other);
-        assert_eq!(BreakSpelling::of_breaks(b"ab", &[]), BreakSpelling::Lf, "no break outside tokens");
-        assert_eq!(BreakSpelling::of_breaks(b"a\n'\r\n'\n", &[4]), BreakSpelling::Lf, "a CRLF inside a token never counts");
-        assert_eq!(BreakSpelling::of_breaks(b"a\r\n'\n\r'\r\n", &[4, 5]), BreakSpelling::Crlf);
+        assert_eq!(BreakSpelling::outside(b"a\nb\n", std::iter::empty()), BreakSpelling::Lf);
+        assert_eq!(BreakSpelling::outside(b"a\r\nb\r\n", std::iter::empty()), BreakSpelling::Crlf);
+        assert_eq!(BreakSpelling::outside(b"a\r\nb\n", std::iter::empty()), BreakSpelling::Other);
+        assert_eq!(BreakSpelling::outside(b"a\rb", std::iter::empty()), BreakSpelling::Other);
+        assert_eq!(BreakSpelling::outside(b"ab", std::iter::empty()), BreakSpelling::Lf, "no break outside tokens");
+        assert_eq!(BreakSpelling::outside(b"a\n'\r\n'\n", [4].into_iter()), BreakSpelling::Lf, "a CRLF inside a token never counts");
+        assert_eq!(BreakSpelling::outside(b"a\r\n'\n\r'\r\n", [4, 5].into_iter()), BreakSpelling::Crlf);
         assert!(BreakSpelling::Lf.agrees("\n") && BreakSpelling::Crlf.agrees("\r\n"));
         assert!(!BreakSpelling::Lf.agrees("\r\n") && !BreakSpelling::Crlf.agrees("\n") && !BreakSpelling::Other.agrees("\n") && !BreakSpelling::Other.agrees("\r\n"));
     }
@@ -303,22 +294,8 @@ mod tests {
     }
 
     #[test]
-    fn a_break_lies_inside_the_span_that_holds_its_last_byte() {
-        let mut inside = Vec::new();
-        breaks_within(b"'a\r\nb\rc\n'\n", crate::types::Span { start: 0, end: 9 }, false, &mut inside);
-        assert_eq!(inside, [3, 5, 7]);
-        inside.clear();
-        let escaped = b"\"a\\\r\n b\"";
-        breaks_within(escaped, crate::types::Span { start: 4, end: 7 }, false, &mut inside);
-        assert_eq!(inside, [4], "a `\\r\\n` split between two tokens lies in the one that holds its `\\n`");
-        inside.clear();
-        breaks_within(escaped, crate::types::Span { start: 2, end: 4 }, false, &mut inside);
-        assert_eq!(inside, [3], "and the `\\r` that ends the other is a break of its own for a slice that ends there");
-        inside.clear();
-        breaks_within(b"x #if a \\\r\n b\r\n\r\ny", crate::types::Span { start: 2, end: 17 }, true, &mut inside);
-        assert_eq!(inside, [10], "the breaks that end a text that ends in layout are its line's");
-        let breaks: Vec<_> = breaks(b"a\r\nb\rc\n").collect();
-        assert_eq!(breaks, [(1, 2), (4, 1), (6, 1)]);
+    fn a_crlf_is_one_break_and_a_lone_cr_another() {
+        assert_eq!(breaks(b"a\r\nb\rc\n").collect::<Vec<_>>(), [(1, 2), (4, 1), (6, 1)]);
     }
 
     #[test]

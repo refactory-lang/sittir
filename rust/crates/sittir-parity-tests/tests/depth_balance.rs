@@ -41,7 +41,7 @@ fn rendered(source: &str, depth: Depth, write: Write) -> String {
         Write::Nothing | Write::EveryNode => {}
         Write::Comment(kind, nth) => {
             let (_, index) = nodes_of(&tree, &[kind]).into_iter().nth(nth).expect("the node the write names");
-            let comment = sittir_core::trivia::TriviaText { kind: kind_ids::COMMENT, text: "# written".to_owned(), span: None, before: None, after: None };
+            let comment = sittir_core::trivia::TriviaText { kind: kind_ids::COMMENT, text: "# written".to_owned(), span: None, before: None, after: None, facts: None };
             let entries = [TriviaNode::Text(comment), TriviaNode::Newline].into_iter().map(|entry| sittir_core::trivia::TriviaEntry::new(sittir_core::SlotValue::Node(entry))).collect();
             tree.write_trivia_side(index, sittir_core::trivia_table::TriviaSide::Leading, entries).expect("a side write");
         }

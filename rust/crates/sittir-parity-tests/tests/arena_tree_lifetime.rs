@@ -6,7 +6,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::engine::Backing as _;
-use sittir_core::arena::{read_breaks, source, HydrateNode, RunNodes, RunTable};
+use sittir_core::arena::{source, HydrateNode, RunNodes, RunTable};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::nodes::{Nodes, Step, Visit};
 use sittir_core::options::ResolvedOptions;
@@ -22,12 +22,12 @@ fn nodes_left<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, engine: &mut 
     let built = engine.written().built();
     let text = source::text(&*built, parse.source).unwrap_or_else(|refusal| panic!("{name} {source:?}: its source entry: {refusal}"));
     assert_eq!(text, source.as_bytes(), "{name}: the source reads back from its entry");
-    let breaks = read_breaks(&*built, parse.read);
+    let breaks = built.byte_facts(parse.source).spelling();
     if !source.contains('\r') {
-        assert_eq!(breaks, Ok(sittir_core::line_endings::BreakSpelling::Lf), "{name} {source:?}");
+        assert_eq!(breaks, sittir_core::line_endings::BreakSpelling::Lf, "{name} {source:?}");
     }
     if let Some(tree) = beside {
-        assert_eq!(breaks, Ok(tree.breaks()), "{name} {source:?}: both storages stamp the source alike");
+        assert_eq!(breaks, tree.breaks(), "{name} {source:?}: both storages find the source's breaks alike");
     }
     let Some(root) = parse.root else { return 0 };
     let table = RunTable::default();

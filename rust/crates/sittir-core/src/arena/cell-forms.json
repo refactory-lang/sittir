@@ -56,7 +56,7 @@
 			"read": 49161,
 			"words": [131201, 5, 12, 3, 49161, 2]
 		},
-		{ "span": null, "delimiter": null, "source": 3, "read": null, "breaksLf": true, "words": [184553472, 0, 3, 0] },
+		{ "span": null, "delimiter": null, "source": 3, "read": null, "words": [50335744, 0, 3, 0] },
 		{
 			"span": { "entry": 12, "start": 3, "endByte": 8 },
 			"delimiter": null,

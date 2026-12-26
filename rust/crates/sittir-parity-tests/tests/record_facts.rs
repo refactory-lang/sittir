@@ -1,7 +1,6 @@
 //! A parsed record's side record keeps its node facts only where its slot
 //! cannot state them: a record that is aliased, an extra, holds an error or
-//! a missing node, abuts the next token, or lies under an extra or an
-//! `ERROR`; one whose header's kind is not its facts' kind, whose field is
+//! a missing node, or lies under an extra or an `ERROR`; one whose header's kind is not its facts' kind, whose field is
 //! not its slot's, or that is not named; and one no slot holds, as the root.
 //! Every other record's kind is its header's, its field its slot's, and it
 //! is named whatever its slot shows its kind as: a record or leaf a slot
@@ -60,7 +59,7 @@ fn facts_against_slots<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S:
                     let side = side_of(arena, at);
                     let Some(facts) = side.node else { continue };
                     let kind = kind_of(arena, at);
-                    let stated = facts.alias.is_none() && !(facts.extra || facts.missing || facts.holds_error || facts.abuts_next) && facts.kind == kind && facts.field == cell.field && facts.named;
+                    let stated = facts.alias.is_none() && !(facts.extra || facts.missing || facts.holds_error) && facts.kind == kind && facts.field == cell.field && facts.named;
                     if stated && !within(arena, at) {
                         found.push(format!("{name}: a record of {} in the {} of a {} keeps node facts its slot and its kind state, in {:?}", G::kind_name(kind), cell.key, G::kind_name(holder_kind), source.chars().take(60).collect::<String>()));
                     }

@@ -656,7 +656,7 @@ macro_rules! napi_engine {
 
         /// The byte offsets of the lines under the node at `index` of the
         /// live tree `treeId` (its root when absent) that begin inside a
-        /// token (`engine::line_starts_inside_tokens`): what anything that
+        /// token (`byte_facts::ByteFacts::lines`): what anything that
         /// re-indents the tree's text leaves where it is. Refuses a tree
         /// that is not live and an index naming no node of it.
         #[::napi_derive::napi]
@@ -2325,6 +2325,10 @@ where
         std::ptr::addr_eq(self.table(one), self.table(other)) && self.table(one).same_source(one, other)
     }
 
+    fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
+        self.table(at).byte_facts(at)
+    }
+
     fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
         self.table(at).breaks_spelled(at)
     }
@@ -2335,14 +2339,6 @@ where
 
     fn for_each_descendant(&self, at: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(crate::types::KindId, &[u8]) -> bool) {
         self.table(at).for_each_descendant(at, visit);
-    }
-
-    fn line_starts_inside_tokens(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
-        self.table(at).line_starts_inside_tokens(at)
-    }
-
-    fn token_breaks(&self, at: crate::slot::NodeIdOrCoordinate<'_>, layout: &dyn Fn(crate::types::KindId) -> bool) -> Vec<u32> {
-        self.table(at).token_breaks(at, layout)
     }
 
     fn for_each_edge_level(&self, at: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side, f: &mut dyn FnMut(crate::render::EdgeLevel)) {

@@ -1,13 +1,15 @@
 // The line breaks of a source that doesn't parse. Those between the tokens an
 // ERROR holds are layout and take the render's line ending, as those between
-// any other tokens do, and a token in it keeps the breaks inside it. A string
+// any other tokens do, and a token in it keeps the breaks inside it. Where the
+// node around it moves to another column, the lines between its tokens move
+// too, and those inside a token stay. A string
 // that is never closed takes the carriage return of the CRLF its line ends
 // with; that byte belongs to the line break after the string, which is written
 // once and whole, and the blank line after it stays.
 //
-// An ERROR that an edit carries, or that a template writes, is its text and
-// nothing else: which of its breaks lie in a token isn't known there, and all
-// of them keep their bytes.
+// The same holds for an ERROR that an edit carries, or that a template writes:
+// it is its text and nothing else, but the source it was read from still says
+// which of its breaks lie in a token.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { languageByName } from '../src/languages.ts';
@@ -59,20 +61,24 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 		});
 	});
 
+	it('moves the lines between the tokens an ERROR holds with the node around it, and none inside a token', async () => {
+		const engine = await open('rust', '\n');
+		const root = engine.parse(['fn f() {', '    a(1, @ [', '        "p', 'q",', '    ] b);', '}', ''].join('\n'));
+		expect(root.$errors.map(({ span }: { span: { start: number; end: number } }) => span.end - span.start)).toEqual(['@ [\n        "p\nq",\n    ]'.length]);
+		const [moved] = root.statements();
+		const written = String(engine.render(engine.build.block({ statements: [moved.$with.name(engine.build.identifier('g'))] })));
+		expect(written).toBe(['{', '    fn g() {', '        a(1, @ [', '            "p', 'q",', '        ] b);', '    }', '}'].join('\n'));
+	});
+
 	describe('an ERROR that holds tokens, carried by an edit and through the templates', () => {
 		const write = async (own: string, newline: (typeof NEWLINES)[number]) => {
 			const engine = await open('python', newline);
 			const root = engine.parse(HOLDING_TOKENS.python(own, own));
 			return [String(engine.render(root.$with.statements(...root.statements()))), engine.diagnostics.renderTemplates(root)];
 		};
-		const written = (own: string, newline: string) => [HOLDING_TOKENS.python(newline, own), HOLDING_TOKENS.python(newline, own)];
 
-		it.each(NEWLINES)("stands as its source spells it where that is the render's line ending, %j", async (newline) => {
-			expect(await write(newline, newline)).toEqual(written(newline, newline));
-		});
-
-		it.fails.each(SPELLINGS.filter(([own, newline]) => own !== newline))('has its tokens parted by the line ending, read with %j and written with %j', async (own, newline) => {
-			expect(await write(own, newline)).toEqual(written(own, newline));
+		it.each(SPELLINGS)('has its tokens parted by the line ending, read with %j and written with %j', async (own, newline) => {
+			expect(await write(own, newline)).toEqual([HOLDING_TOKENS.python(newline, own), HOLDING_TOKENS.python(newline, own)]);
 		});
 	});
 

@@ -464,7 +464,7 @@ export declare function layoutWork(treeId: TreeId): LayoutWork
 /**
  * The byte offsets of the lines under the node at `index` of the
  * live tree `treeId` (its root when absent) that begin inside a
- * token (`engine::line_starts_inside_tokens`): what anything that
+ * token (`byte_facts::ByteFacts::lines`): what anything that
  * re-indents the tree's text leaves where it is. Refuses a tree
  * that is not live and an index naming no node of it.
  */

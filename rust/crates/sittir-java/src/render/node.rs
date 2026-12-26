@@ -39142,7 +39142,7 @@ const _: () = assert!(::core::mem::size_of::<TransientKeywordNode>() == 0, "Tran
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TransitiveKeywordNode>() == 0, "TransitiveKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TriviaNode>() == 96, "TriviaNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TriviaNode>() == 104, "TriviaNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TrueNode>() == 8, "TrueNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

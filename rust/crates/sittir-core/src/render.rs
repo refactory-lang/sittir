@@ -177,14 +177,21 @@ pub trait SourceTable {
         }
     }
 
-    /// How the source of `at` spells its line breaks outside tokens, stamped
-    /// when it was parsed (`engine::break_spelling`): a slice of it whose
-    /// spelling agrees with the render's newline goes out as it is. A table
-    /// that does not know says `Other`, and the writer splits the slice
-    /// (`token_breaks`).
-    fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
+    /// What the writer asks of the bytes of `at`'s source, whichever slice of
+    /// them it writes (`byte_facts`). A table that does not know answers
+    /// none: no line is known to begin inside a token, and no break to be a
+    /// token's.
+    fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
         let _ = at;
-        crate::line_endings::BreakSpelling::Other
+        None
+    }
+
+    /// How the source of `at` spells its line breaks outside tokens
+    /// (`ByteFacts::spelling`): a slice of it whose spelling agrees with the
+    /// render's newline goes out as it is. A table that does not know says
+    /// `Other`, and the writer splits the slice.
+    fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
+        self.byte_facts(at).map_or(crate::line_endings::BreakSpelling::Other, crate::byte_facts::ByteFacts::spelling)
     }
 
     /// The kind of the node a coordinate names, when the table still holds
@@ -200,25 +207,6 @@ pub trait SourceTable {
     /// visits none.
     fn for_each_descendant(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &[u8]) -> bool) {
         let _ = (coord, visit);
-    }
-
-    /// The byte offsets of the lines under the node a coordinate names that
-    /// begin inside a token (`engine::line_starts_inside_tokens`): a slice
-    /// re-indented to its new column leaves these lines as they are. A table
-    /// of bare sources knows no tokens and answers none.
-    fn line_starts_inside_tokens(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
-        let _ = coord;
-        Vec::new()
-    }
-
-    /// The line breaks that are bytes of a token under the node a coordinate
-    /// names, each by its last byte's offset, sorted (`engine::token_breaks`):
-    /// the breaks a slice keeps as they are when it respells the rest.
-    /// `layout` names the kinds whose text ends in layout. A table of bare
-    /// sources knows no tokens and answers none.
-    fn token_breaks(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, layout: &dyn Fn(KindId) -> bool) -> Vec<u32> {
-        let _ = (coord, layout);
-        Vec::new()
     }
 
     /// Visits the node a coordinate names, then each first (`Side::Before`)
@@ -428,6 +416,10 @@ impl SourceTable for ThroughTemplates<'_> {
         self.0.same_source(one, other)
     }
 
+    fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
+        self.0.byte_facts(at)
+    }
+
     fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
         self.0.breaks_spelled(at)
     }
@@ -438,14 +430,6 @@ impl SourceTable for ThroughTemplates<'_> {
 
     fn for_each_descendant(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &[u8]) -> bool) {
         self.0.for_each_descendant(coord, visit);
-    }
-
-    fn line_starts_inside_tokens(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
-        self.0.line_starts_inside_tokens(coord)
-    }
-
-    fn token_breaks(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, layout: &dyn Fn(KindId) -> bool) -> Vec<u32> {
-        self.0.token_breaks(coord, layout)
     }
 
     fn for_each_edge_level(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side, f: &mut dyn FnMut(EdgeLevel)) {
@@ -652,6 +636,18 @@ pub trait RenderSink {
     ///
     /// What writing the text refuses.
     fn layout_text_bytes(&mut self, text: &[u8]) -> RenderResult {
+        self.text_bytes(text)
+    }
+    /// Writes `text`, an `ERROR`'s, `facts` those of its bytes: the line
+    /// breaks between the tokens it holds take the render's newline, as a
+    /// gap's do, and each token keeps its own. A sink that keeps no line
+    /// break apart from another writes it as `text_bytes` does.
+    ///
+    /// # Errors
+    ///
+    /// What writing the text refuses.
+    fn error_text_bytes(&mut self, text: &[u8], facts: &crate::byte_facts::ByteFacts) -> RenderResult {
+        let _ = facts;
         self.text_bytes(text)
     }
     /// Arms the join test of the next write (`JoinArm`). Arms given before one

@@ -5829,6 +5829,7 @@
     "expectedOutput": "\ntry {}\ncatch (e: unknown) {}\nfinally {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -6124,6 +6125,7 @@
     "expectedOutput": "\ndeclare interface IFoo {\n  bar(): number,\n  baz(): IBaz,\n}\n\ndeclare class Foo {\n  bar(): number,\n  baz(): Baz,\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -7298,6 +7300,7 @@
     "expectedOutput": "\nexport default function point(x: number, y: number) {\n    return { x, y };\n}\n\n// a comment\n\nexport default class A {}\n\nexport async function readFile(filename: string): Promise<Buffer>\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -8910,6 +8913,7 @@
     "expectedOutput": "\ndeclare class Linter {\n    static findConfiguration: typeof findConfiguration;\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -9288,6 +9292,7 @@
     "expectedOutput": "\nexport = Linter;\nexport = {};\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -9399,6 +9404,7 @@
     "expectedOutput": "\nimport r = X.N;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -9508,6 +9514,7 @@
     "expectedOutput": "\nmodule C {\n  import r = X.N;\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -9723,6 +9730,7 @@
     "expectedOutput": "\nmodule M {\n    export module N {}\n    export import X = N;\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -10062,6 +10070,7 @@
     "expectedOutput": "\nexport interface IAppState {\n  public readonly users: ReadonlyArray<User>\n}\n\nexport class CloningRepository {\n  public readonly id = CloningRepositoryID++\n}\n\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -10978,6 +10987,7 @@
     "expectedOutput": "\ndeclare type IndexableType = string | number | Date | Array<string | number | Date>;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -11454,6 +11464,7 @@
     "expectedOutput": "\nmodule Promise {\n    var on: {}\n    export function resolve<R>(value?: Thenable<R>): Promise<R>;\n}\n\ndeclare module \"example\"\n\ndeclare module \"example\" {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -13190,6 +13201,7 @@
     "expectedOutput": "\nx = { name, description, private: private_ }\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -13530,6 +13542,7 @@
     "expectedOutput": "\nfoo as any as Array<number>\nbar satisfies number[]\n\"foobar\" as const\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -14023,6 +14036,7 @@
     "expectedOutput": "\nexport interface Foo {\n  export function OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>;\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -15942,6 +15956,7 @@
     "expectedOutput": "\ndeclare namespace moment {\n  type formatFunction = () => string;\n\n  export var x: string;\n  export class foo {}\n  export function utc(): Moment;\n  export const enum Blah {\n    Blaz,\n    Bloz,\n    Bleez\n  }\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -17295,6 +17310,7 @@
     "expectedOutput": "\ndeclare namespace Foo {\n  export interface Bar {}\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -17575,6 +17591,7 @@
     "expectedOutput": "\nnamespace Foo {}\n\nnamespace Bar {\n  var x;\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -17834,6 +17851,7 @@
     "expectedOutput": "\nclass Foo {\n  private async() {};\n  get(): Result {};\n  private set(plugin) {};\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -18840,6 +18858,7 @@
     "expectedOutput": "\nclass Foo {\n  public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;\n\n  public readonly async bar?<T>();\n  private static bar();\n  private static async bar(): T;\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -23047,6 +23066,7 @@
     "expectedOutput": "\nclass Foo {\n  static 2: string;\n  public static 2: string = 'string';\n  public static readonly 'hello'?: int = 'string';\n  static readonly 'hello'?: int = 'string';\n  readonly 'hello'?: int = 'string';\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -24458,6 +24478,7 @@
     "expectedOutput": "\nclass Foo {\n  @bar<T>()\n  method() {}\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -25060,6 +25081,7 @@
     "expectedOutput": "\n@baz\n@bam\nclass Foo {\n  @foo\n  static 2: string;\n  @bar.buzz(grue)\n  public static 2: string = 'string';\n  @readonly\n  readonly 'hello'?: int = 'string';\n  @readonly\n  fooBar(@required param: any, @optional param2?: any) {}\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -27263,6 +27285,7 @@
     "expectedOutput": "\nclass Foo<Bar> extends Baz {\n  bar = 5;\n  static one(a) {\n    return a;\n  };\n  two(b) {\n    return b;\n  }\n  three(c) {\n    return c;\n  }\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -29331,6 +29354,7 @@
     "expectedOutput": "\nclass Foo {\n  static {\n    this.#bar = '';\n  }\n  static {\n    this.baz();\n  }\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -30103,6 +30127,7 @@
     "expectedOutput": "\ndeclare global {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -30216,6 +30241,7 @@
     "expectedOutput": "\nabstract class Foo {}\n\nabstract class Animal {\n    abstract readonly prop: string;\n    requiredProp!: string;\n    abstract makeSound(): void;\n    abstract get readonlyProp(): string;\n    protected abstract readonlyProp?(): string;\n    move(): void {\n        console.log(\"roaming the earth...\");\n    }\n}\n\n@bar\nabstract class Foo {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -31950,6 +31976,7 @@
     "expectedOutput": "\nclass C {\n    @(super.decorate)\n    method2() {}\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -32402,6 +32429,7 @@
     "expectedOutput": "\nexport type Extracted = keyof Pick<Base, \"id\">\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -32863,6 +32891,7 @@
     "expectedOutput": "\nvar a!: b;\nlet a!: b;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -33119,6 +33148,7 @@
     "expectedOutput": "\nexport default abstract class C {}\n\nexport default class C {}\n\nexport class C {}\n\nexport default interface I {}\n\nexport interface I {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -33779,6 +33809,7 @@
     "expectedOutput": "\nclass A<B, C,> {}\n\nclass D extends A<X, Y,> {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -34492,6 +34523,7 @@
     "expectedOutput": "\nclass A extends B<C>(D) implements C {}\n\nexport class A extends B<C>(D) implements C {}\n\nclass A extends B<C>(D)<E> implements C {}\n\nexport class A extends B<C>(D)<E> implements C {}\n\nexport class A extends B<C, D> implements C {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -38020,6 +38052,7 @@
     "expectedOutput": "\nclass Foo {\n  public bar() {}\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -38323,6 +38356,7 @@
     "expectedOutput": "\nabstract class Foo {\n  abstract baz(): void;\n}\n\nclass Bar extends Foo {\n  override baz() {}\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -39035,6 +39069,7 @@
     "expectedOutput": "\nh as `hello`\nT as {} & {\n  [t: T]: T\n}\nT as {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -40375,6 +40410,7 @@
     "expectedOutput": "\nh satisfies `hello`\nT satisfies {} & {\n  [t: T]: T\n}\nT satisfies {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -41715,6 +41751,7 @@
     "expectedOutput": "\ntypeof class {} === \"function\";\n\ntypeof module === \"object\" && typeof module.exports === \"object\"\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -42406,6 +42443,7 @@
     "expectedOutput": "\n[, a,, b,,,, s,,,]\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -42549,6 +42587,7 @@
     "expectedOutput": "\nvar module;\nmodule;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -42676,6 +42715,7 @@
     "expectedOutput": "\nvar a = b, c = d, e = f\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -42883,6 +42923,7 @@
     "expectedOutput": "\ni < foo.length;\ni < type.length;\ni < string.length;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -43309,6 +43350,7 @@
     "expectedOutput": "\nif (foo) {\n\tset[1].apply()\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -43709,6 +43751,7 @@
     "expectedOutput": "\n{ public: true, private: true, readonly: true };\n\n{ readonly: 1, abstract: 1, static: 1 };\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -44347,6 +44390,7 @@
     "expectedOutput": "\nfoo! = bar;\nfoo! += bar;\n(foo)! = bar;\n(foo)! += bar;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -44972,6 +45016,7 @@
     "expectedOutput": "\nf<T>(x)\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -45228,6 +45273,7 @@
     "expectedOutput": "\nconst makeHammerBox = makeBox<Hammer>;\nconst makeStringBox = makeBox<string>;\nconst ErrorMap = Map<string, Error>;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -45978,6 +46024,7 @@
     "expectedOutput": "\n<A>b;\n<C<D>>e.f;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -46373,6 +46420,7 @@
     "expectedOutput": "\na ? function () {\n  return true\n} : b;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -46637,6 +46685,7 @@
     "expectedOutput": "\nfunction greeter(person: string) {\n  return \"Hello, \" + person;\n}\n\nfunction foo<T>(x: T): T {}\n\nfunction foo<T, U>(a: T[], f: (x: T) => U): U[] {}\n\nfunction foo<T, U>(this: T[]): U[] {\n  return []\n}\n\nfunction foo<const T, const U extends string>(x: T, y: U) {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -50256,6 +50305,7 @@
     "expectedOutput": "\nconst lines = new Array<DiffLine>()\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -50564,6 +50614,7 @@
     "expectedOutput": "\na.b<[C]>();\na<C.D[]>();\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -51302,6 +51353,7 @@
     "expectedOutput": "\nA ?.<B>();\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -51538,6 +51590,7 @@
     "expectedOutput": "\n<A>(amount, interestRate, duration): number => 2\n\nfunction* foo<A>(amount, interestRate, duration): number {\n\tyield amount * interestRate * duration / 12\n}\n\n(module: any): number => 2\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -53790,6 +53843,7 @@
     "expectedOutput": "\nconst x = async => async;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -53988,6 +54042,7 @@
     "expectedOutput": "\nclass A extends B {\n    constructor(x: number, y: number) {\n        super(x);\n    }\n    public toString() {\n        return super.toString() + \" y=\" + this.y;\n    }\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -55880,6 +55935,7 @@
     "expectedOutput": "\nexport default function foo(): bar\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -56097,6 +56153,7 @@
     "expectedOutput": "\nfunction foo() {}\n\nfunction foo(bar)\nfunction foo(bar): baz;\nfunction foo(bar)\n\nfunction foo(): () => {\n  [key: foo]: bar\n}\nfunction foo(): () => {\n  [key: foo]: bar\n} {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -57866,6 +57923,7 @@
     "expectedOutput": "\nfunction foo()\n// above is a signature\nfoo();\n\nfunction bar() // above is a function declaration\n{}\n\nfunction foo(): number;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -58281,6 +58339,7 @@
     "expectedOutput": "\nvar x: string = 'hi';\nvar y: number;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -58565,6 +58624,7 @@
     "expectedOutput": "\nvar x: (string);\nvar x: ({\n  a: any\n});\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -59147,6 +59207,7 @@
     "expectedOutput": "\nlet person: {\n  name: string,\n  age: number\n};\nlet thing: {\n  [type: string]: string\n};\ntype T = {\n  [K in keyof T]-?: any\n}\ntype T = {\n  [K in keyof T]?: any\n}\ntype T = {\n  -readonly [K in keyof T]: any\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -60749,6 +60810,7 @@
     "expectedOutput": "\nlet MyFunction: {\n  (string): string,\n  length: number\n};\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -61573,6 +61635,7 @@
     "expectedOutput": "\ntype Foo = {\n  [b: string]: any;\n  readonly [c: number]: string;\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -61928,6 +61991,7 @@
     "expectedOutput": "\ntype Something = {\n  length: number\n  (string): string\n  [index: string]: number\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -62656,6 +62720,7 @@
     "expectedOutput": "\nfunction f(): any {\n 'a';\n 'b';\n}\n\nfunction f(): any {\n 'a'\n 'b'\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -63333,6 +63398,7 @@
     "expectedOutput": "\nlet x: X[];\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -63511,6 +63577,7 @@
     "expectedOutput": "\nlet x: (result: string) => any;\nconst foo: (this: Readable, size?: number) => any;\n\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -64729,6 +64796,7 @@
     "expectedOutput": "\nlet foo: ({ a }: Foo) => number\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -65410,6 +65478,7 @@
     "expectedOutput": "\nlet x: new <T1, T2>(p1, p2) => R;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -66285,6 +66354,7 @@
     "expectedOutput": "\nconst symFoo: unique symbol = Symbol(\"foo\");\nconst symBar: symbol = Symbol.for(\"bar\");\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -66903,6 +66973,7 @@
     "expectedOutput": "\nexport type { UserType }\nexport type { UserType } from \"./User.js\";\nexport type { A, B, C as D } from 'mymodule';\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -67833,6 +67904,7 @@
     "expectedOutput": "\nexport type UserType = {};\n\nexport interface UserInterface {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -68066,6 +68138,7 @@
     "expectedOutput": "\ntype FileMergeData = {\n  document: Doc,\n  headDocument: Doc,\n  baseDocument: Doc,\n  conflicts: ConflictInfo[]\n}\n\ntype ConflictInfo = {\n  start?: LineHandle,\n  middle?: LineHandle,\n  end?: LineHandle\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -69361,6 +69434,7 @@
     "expectedOutput": "\nenum Test {\n    A,\n    'B',\n    'C' = Math.floor(Math.random() * 1000),\n    D = 10,\n    E\n}\n\nenum Style {\n    None = 0,\n    Bold = 1,\n    Italic = 2,\n    Underline = 4,\n    Emphasis = Bold | Italic,\n    Hyperlink = Bold | Underline\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -71103,6 +71177,7 @@
     "expectedOutput": "\ninterface A {\n  a: string;\n}\n\ninterface B extends A {\n  b: string;\n}\n\ninterface Friend {\n  name: string;\n  favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n  x: T;\n  y: U;\n}\n\ninterface X {\n  hook: {}\n  get(key: Key): Promise<T>\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -73834,6 +73909,7 @@
     "expectedOutput": "\nclass A<B, C,> {}\n\nclass D extends A<X, Y,> {}\n\nclass E extends funThatEvalsToClass()<X, Y,> {}\n\nclass F extends G, H<T> {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -75520,6 +75596,7 @@
     "expectedOutput": "\ntype U = number | string;\ntype Z = | \"foo\" | \"bar\";\ntype Z = | \"foo\";\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -76066,6 +76143,7 @@
     "expectedOutput": "\ntype BrowserStats$ResourceTiming = number & string;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -76175,6 +76253,7 @@
     "expectedOutput": "\ntype BrowserStats = {|\n  url: string,\n  ms: number\n|}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -76574,6 +76653,7 @@
     "expectedOutput": "\ntype HandlerFunction<T: Element> = void\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -76839,6 +76919,7 @@
     "expectedOutput": "\ninterface X {\n  x(): Promise<Array<Foo>>;\n}\n\nvar y: Map<number, Promise<Map<bool, Map<Foo, Bar>>>>\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -78973,6 +79054,7 @@
     "expectedOutput": "\nlet score: (string: string, query: string) => number\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -79655,6 +79737,7 @@
     "expectedOutput": "\ntype T = keyof Person;\ntype T = keyof Person.P;\ntype T = keyof Person<P>;\ntype T = keyof (Person);\n\ntype T = typeof Person;\ntype T = typeof Person.P;\ntype T = typeof import('person');\n\ntype T = keyof typeof Person;\n\ntype T = keyof U[number];\ntype T = keyof U & V;\n\ntype T = typeof array[number];\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -81065,6 +81148,7 @@
     "expectedOutput": "\ntype K1 = Foo[bar]\ntype K1 = Foo['bar' | 'baz']\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -81511,6 +81595,7 @@
     "expectedOutput": "\nexport type NoInfer<T> = T & {\n  [K in keyof T]: T[K]\n};\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -82128,6 +82213,7 @@
     "expectedOutput": "\nfunction f(x: any): asserts x {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -82525,6 +82611,7 @@
     "expectedOutput": "\nfunction f(x: any): asserts x is number {}\n\nclass Foo<T> {\n  test(): this is T {}\n}\n\nfunction isT(t: T): t is T {\n  return true\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -83949,6 +84036,7 @@
     "expectedOutput": "\ndeclare const f: (x: any) => asserts x;\ndeclare const g: (x: any) => asserts x is number;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -85211,6 +85299,7 @@
     "expectedOutput": "\nfunction isFish(pet: Fish): pet is Fish {}\n\nfunction isFish(object: Fish): object is Fish {}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -86044,6 +86133,7 @@
     "expectedOutput": "\ntype t = a[]\ntype t = readonly a[]\ntype t = readonly a[][]\ntype t = (readonly a[])[]\ntype t = readonly (readonly a[])[]\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -86803,6 +86893,7 @@
     "expectedOutput": "\ntype t = []\ntype t = [A,]\ntype t = [A | B, C]\ntype t = readonly [A[], B.C]\n\n// special optional and rest type syntax\ntype t = [string?, ...B]\n\n// labeled elements\ntype t = [a: A, b?: B, ...c: C[]]\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -88324,6 +88415,7 @@
     "expectedOutput": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C ? C extends string ? `${C}${\"\" extends C ? \"\" : \".\"}${B}` : never : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R> : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -91987,6 +92079,7 @@
     "expectedOutput": "\ntype A<B> = {\n  [B in keyof C & string as `get${Capitalize<P>}`]: () => A[B]\n};\ntype A<B> = {\n  [B in keyof C & string as `${P}1` | `${P}2`]: A[B]\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -93659,6 +93752,7 @@
     "expectedOutput": "\ntype T = Foo<Bar<typeof bar>>\ntype T = Foo<Bar<typeof bar.baz>>\ntype T = Foo<Bar<typeof bar[\"baz\"]>>\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -95310,6 +95404,7 @@
     "expectedOutput": "\ntype T = Foo<any, unknown, number, string, void, true, false, null, undefined, 0, \"foo\">\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -95870,6 +95965,7 @@
     "expectedOutput": "\ntype Foo<T extends abstract new (...args: any) => any> = T;\ntype Foo<T extends new (...args: any) => any> = T;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -97198,6 +97294,7 @@
     "expectedOutput": "\ntype Foo<T> = abstract new () => T;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -97467,6 +97564,7 @@
     "expectedOutput": "\n// These should generate the same AST aside from the parenthesized_type node\ntype X1 = typeof Y[keyof typeof Z];\ntype X2 = (typeof Y)[keyof typeof Z];\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -97918,6 +98016,7 @@
     "expectedOutput": "\n// This is a special construct, different from both \"typeof (f<T>)\" and\n// \"(typeof f)<T>\" (which are both invalid)\ntype T = typeof f<T>;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -98192,6 +98291,7 @@
     "expectedOutput": "\nclass A {\n  colors: [{\n    color: \"green\",\n    code: \"#E5F8F2\"\n  }]\n  color: (typeof this.colors)[number] = this.colors[0]\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -100127,6 +100227,7 @@
     "expectedOutput": "\ntype Foo = import('node:fs').ReadStream & {\n  bar();\n};\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -100575,6 +100676,7 @@
     "expectedOutput": "\nimport something from 'foo.css' assert { type: 'css' }\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -101000,6 +101102,7 @@
     "expectedOutput": "\nenum T {\n  A,\n  B,\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -101245,6 +101348,7 @@
     "expectedOutput": "\nconst x = \"a\\nb\\tc\";\nconst y = 'It\\'s\\ttabbed';\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -101735,6 +101839,7 @@
     "expectedOutput": "\nconst z = `pre${x}mid\\n${y}post`;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -108272,6 +108377,7 @@
     "expectedOutput": "\nlet x: 2\nlet x: 2 | -3 | -4\nlet x: \"string\"\nlet x: false\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -109225,6 +109331,7 @@
     "expectedOutput": "\nexport type * from './x.ts';\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -109358,6 +109465,7 @@
     "expectedOutput": "\nexport type * as ns from './y.ts';\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -109537,6 +109645,7 @@
     "expectedOutput": "\nexport type { A } from './z.ts';\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -109829,6 +109938,7 @@
     "expectedOutput": "\ntype A = B | C<D, E>;\ntype F = | G & H | readonly I[];\ntype J = & K & L;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -110494,6 +110604,7 @@
     "expectedOutput": "\ntype A = `${() => B}`;\ntype C = `x${readonly D[] | E}`;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -110999,6 +111110,7 @@
     "expectedOutput": "\ndeclare const exports: {\n  foo: string;\n}\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -111454,6 +111566,7 @@
     "expectedOutput": "\nconst editor: CodeEditor\nconst miscArray: T[]\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -111749,6 +111862,7 @@
     "expectedOutput": "\nimport type { UserID, User } from \"./User.js\";\nimport { type UserID, type User } from \"./User.js\";\nimport type { jimiguitar as GuitarT } from \"./User.js\";\nimport type UserID, { addUser, removeUser } from './User.js';\n\nimport type from './User.js';\nimport type, { addUser } from './User.js';\nimport { type } from './User.js';\nimport { addUser as type } from './User.js';\nimport { type as addUser } from './User.js';\nimport { type, addUser } from './User.js';\nimport { addUser, type } from './User.js';\nimport type, { addUser, type User } from './User.js';\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -116417,6 +116531,7 @@
     "expectedOutput": "\nlet x: Array<any>\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -116719,6 +116834,7 @@
     "expectedOutput": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends {\n  x: infer X\n} ? X : never;\ntype T<X> = T extends {\n  x: infer X extends number\n} ? X : never;\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -121633,6 +121749,7 @@
     "expectedOutput": "\nexport import x = require(\"m\");\n\nexport import type y = require(\"m\");\n\nimport type z = require(\"m\");\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -122002,6 +122119,7 @@
     "expectedOutput": "\nconst repository = (foo++)!\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [
@@ -122226,6 +122344,7 @@
     "expectedOutput": "\nconst range = (document as any).selection.createRange()\n",
     "grammar": "typescript",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 188,
       "_statements": [

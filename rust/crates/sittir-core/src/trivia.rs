@@ -258,12 +258,16 @@ pub struct TriviaText {
     /// itself, in place of any seam. A read writes none.
     pub before: Option<String>,
     pub after: Option<String>,
+    /// Those of the text's bytes, for an `ERROR` a live read seats: which of
+    /// its line breaks are a token's. An entry without them keeps each as it
+    /// is spelled.
+    pub facts: Option<Box<crate::byte_facts::ByteFacts>>,
 }
 
 impl HeapBytes for TriviaText {
     fn heap_bytes(&self) -> usize {
-        let Self { kind: _, text, span, before, after } = self;
-        text.heap_bytes() + span.heap_bytes() + before.heap_bytes() + after.heap_bytes()
+        let Self { kind: _, text, span, before, after, facts } = self;
+        text.heap_bytes() + span.heap_bytes() + before.heap_bytes() + after.heap_bytes() + facts.heap_bytes()
     }
 }
 
@@ -272,14 +276,14 @@ impl TriviaText {
     /// snapshot and no adjacency.
     #[must_use]
     pub fn of(kind: KindId, text: &str) -> Self {
-        Self { kind, text: text.to_owned(), span: None, before: None, after: None }
+        Self { kind, text: text.to_owned(), span: None, before: None, after: None, facts: None }
     }
 
     /// The entry of `kind` with the text `text` holds, each bad sequence
     /// replaced (`utf8::string`), and nothing else.
     #[must_use]
     pub fn of_bytes(kind: KindId, text: &[u8]) -> Self {
-        Self { kind, text: crate::utf8::string(text), span: None, before: None, after: None }
+        Self { kind, text: crate::utf8::string(text), span: None, before: None, after: None, facts: None }
     }
 
     /// Whether the entry writes itself verbatim with the whitespace a caller
@@ -290,11 +294,17 @@ impl TriviaText {
     }
 
     /// The entry of `kind` spanning `span` of `source`, with no adjacency,
-    /// and `at` where a snapshot places it; an entry no snapshot places is a
-    /// live read's, and keeps the bytes it spans.
+    /// `at` where a snapshot places it.
     #[must_use]
-    pub fn of_source(kind: KindId, source: crate::utf8::Text<'_>, span: crate::types::Span, at: Option<crate::points::PointSpan>) -> Self {
-        Self { kind, text: source.slice(span.range()).owned(), span: at, before: None, after: None }
+    pub fn of_snapshot(kind: KindId, source: crate::utf8::Text<'_>, span: crate::types::Span, at: crate::points::PointSpan) -> Self {
+        Self { span: Some(at), ..Self::of(kind, &source.slice(span.range()).owned()) }
+    }
+
+    /// The `ERROR` spanning `span` of `source`, whose bytes' facts are
+    /// `facts`, as a live read seats it.
+    #[must_use]
+    pub fn of_error(source: crate::utf8::Text<'_>, span: crate::types::Span, facts: &crate::byte_facts::ByteFacts) -> Self {
+        Self { facts: Some(Box::new(facts.of_part(span))), ..Self::of(KindId::ERROR, &source.slice(span.range()).owned()) }
     }
 }
 
@@ -304,16 +314,21 @@ impl TriviaText {
     /// write beside it, its last token joining what follows; any other
     /// between its kind's edges, holding the line end its kind leaves. Such
     /// an entry's text ends its line, so the line breaks that end it are
-    /// layout (`RenderSink::layout_text_bytes`), and an `ERROR`'s are its own.
+    /// layout (`RenderSink::layout_text_bytes`); an `ERROR`'s are layout
+    /// between the tokens it holds, by the `facts` of its bytes
+    /// (`RenderSink::error_text_bytes`), and without those its own.
     /// A `\r` that ends the text of either belongs to the break after it
     /// (`line_endings::without_swallowed_cr`).
-    pub(crate) fn write(kind: KindId, text: &[u8], w: &mut dyn RenderSink) -> RenderResult {
+    pub(crate) fn write(kind: KindId, text: &[u8], facts: Option<&crate::byte_facts::ByteFacts>, w: &mut dyn RenderSink) -> RenderResult {
         let text = crate::line_endings::without_swallowed_cr(text);
         if kind == KindId::ERROR {
             if !text.is_empty() {
                 w.join_arm(crate::render::JoinArm::NEXT);
             }
-            return w.text(text);
+            return match facts {
+                Some(facts) => w.error_text_bytes(text, facts),
+                None => w.text(text),
+            };
         }
         w.edge(kind, Side::Before, None);
         w.layout_text(text)?;
@@ -329,7 +344,7 @@ impl Render for TriviaText {
             let text = crate::line_endings::without_swallowed_cr(self.text.as_bytes());
             return w.with_swallow_cr(self.kind != KindId::ERROR, |w| w.verbatim(self.before.as_deref().map(str::as_bytes), text, self.after.as_deref().map(str::as_bytes)));
         }
-        Self::write(self.kind, self.text.as_bytes(), w)
+        Self::write(self.kind, self.text.as_bytes(), self.facts.as_deref(), w)
     }
 }
 
@@ -907,6 +922,7 @@ impl ::napi::bindgen_prelude::FromNapiValue for TriviaText {
             before: unsafe { crate::boundary::property(env, obj, c"$before")? },
             // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
             after: unsafe { crate::boundary::property(env, obj, c"$after")? },
+            facts: None,
         })
     }
 }

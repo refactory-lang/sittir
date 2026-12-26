@@ -2,10 +2,8 @@
 // scanner passed over on its way to a token, lies in no slot and on no side of
 // a node. It is a token of the source all the same: the line break inside it
 // keeps the source's spelling, while the breaks between the tokens take the
-// render's line ending.
-//
-// Arena storage has no trace of such a comment in its records, so its render
-// takes the comment's break for layout.
+// render's line ending; and where the node moves to another column, the
+// comment's own lines stay where they are.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { languageByName } from '../src/languages.ts';
@@ -33,11 +31,22 @@ const CASES = [
 	['typescript', 'on its own line before `?`', (n: string, t: string) => `a${n}/* a${t}b */ ? c : d;${n}`]
 ] as const;
 
+/** Each source, a changed copy of its first item put a level deeper, and how that prints. */
+const MOVED = [
+	['rust', 'fn f() {\n    let x = (/* a\n  b */);\n    g();\n}\n', (engine: any, item: any) => engine.build.block({ statements: [item.$with.name(engine.build.identifier('h'))] }), '{\n    fn h() {\n        let x = (/* a\n  b */);\n        g();\n    }\n}'],
+	[
+		'csharp',
+		'class A {\n  void F() {\n    while (x) { break /* a\n  b */; }\n  }\n}\n',
+		(engine: any, item: any) => engine.build.namespaceDeclaration({ name: engine.build.identifier('N'), body: engine.build.declarationList([item.$with.name(engine.build.identifier('B'))]) }),
+		'namespace N\n{\n    class B {\n      void F() {\n        while (x) { break /* a\n  b */; }\n      }\n    }\n}'
+	],
+	['typescript', 'class A {\n  get a(/* a\n b */) {\n    return 1;\n  }\n}\n', (engine: any, item: any) => engine.build.statementBlock({ statements: [item.$with.name(engine.build.identifier('B'))] }), '{\n  class B {\n    get a(/* a\n b */) {\n      return 1;\n    }\n  }\n}']
+] as const;
+
 describe.each(['object', 'arena'] as const)('a comment no node holds, in %s storage', (nodeStorage) => {
 	const cases = CASES.flatMap(([grammar, label, source]) => SPELLINGS.map(([own, newline]) => [grammar, label, own, newline, source] as const));
-	const check = nodeStorage === 'arena' ? it.fails : it;
 
-	check.each(cases)('%s, %s: keeps its line break, read with %j and written with %j', async (grammar, _, own, newline, source) => {
+	it.each(cases)('%s, %s: keeps its line break, read with %j and written with %j', async (grammar, _, own, newline, source) => {
 		const engine = await createEngine(await languageByName(grammar), { nodeStorage, render: { layout: { newline } } });
 		const root = engine.parse(source(own, own)) as any;
 		expect(root.$errors).toEqual([]);
@@ -49,5 +58,12 @@ describe.each(['object', 'arena'] as const)('a comment no node holds, in %s stor
 			const engine = await createEngine(await languageByName(grammar), { nodeStorage, render: { layout: { newline } } });
 			expect(String(engine.render(engine.parse(source(newline, newline)) as never))).toBe(source(newline, newline));
 		}
+	});
+
+	it.each(MOVED)("%s: its lines stay where they are in a changed copy at another column", async (grammar, source, place, expected) => {
+		const engine = (await createEngine(await languageByName(grammar), { nodeStorage })) as any;
+		const root = engine.parse(source);
+		const [item] = [...(root.statements?.() ?? root.topLevelItems())];
+		expect(String(engine.render(place(engine, item)))).toBe(expected);
 	});
 });

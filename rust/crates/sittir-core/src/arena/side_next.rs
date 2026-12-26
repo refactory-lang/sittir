@@ -4,7 +4,7 @@
 //! `edges`, `span`, the replacement table's address, `source`, `delimiter`,
 //! `separator_kind`, `flanks`, `slots`, `depth`, `at_site`, then a read's
 //! `spans`, its `starts` and the side record that holds both. `changed`, the
-//! trailing choice, an opaque token's mark and `breaks_lf` are bits of the
+//! trailing choice and an opaque token's mark are bits of the
 //! mask.
 //! The rows of the record's sides and of its unit and leaf sites lie in the
 //! block itself, or in a side record of rows alone, which its one link names
@@ -24,17 +24,17 @@ use crate::types::{Delimiter, KindId};
 /// The version of the record codec these words are of. JavaScript compares it
 /// with its own before it reads a word: the words of one version can read as
 /// other fields of another without an error, so no mask tells them apart.
-pub const RECORD_CODEC_VERSION: u32 = 2;
+pub const RECORD_CODEC_VERSION: u32 = 3;
 
 pub(crate) mod mask {
-    pub use super::super::side::mask::{AT, AT_SITE, BREAKS_LF, CHANGED_LEADING, CHANGED_TRAILING, DELIMITER, DEPTH, EDGES, FLANKS, INNER, LEADING, NEXT, SEPARATOR_KIND, SITES, SLOTS, SOURCE, SPAN, SPANS, SPANS_AND_STARTS, STARTS, TRAILING, TRAILING_CHOICE, TRAILING_CHOICE_VALUE};
+    pub use super::super::side::mask::{AT, AT_SITE, CHANGED_LEADING, CHANGED_TRAILING, DELIMITER, DEPTH, EDGES, FLANKS, INNER, LEADING, NEXT, SEPARATOR_KIND, SITES, SLOTS, SOURCE, SPAN, SPANS, SPANS_AND_STARTS, STARTS, TRAILING, TRAILING_CHOICE, TRAILING_CHOICE_VALUE};
     pub const TABLE: u32 = 1 << 3;
     pub const OPAQUE_TOKEN: u32 = 1 << 30;
     /// The rows a side record holds itself: all that one a link names may
     /// hold.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES;
-    /// Every bit that names a field: bits 10, 11, 14, 17, 18, 24 and 31 name
-    /// none.
+    /// Every bit that names a field: bits 10, 11, 14, 17, 18, 24, 27 and 31
+    /// name none.
     pub const ALL: u32 = AT
         | EDGES
         | SPAN
@@ -53,7 +53,6 @@ pub(crate) mod mask {
         | NEXT
         | TRAILING_CHOICE
         | SPANS_AND_STARTS
-        | BREAKS_LF
         | AT_SITE
         | TRAILING_CHOICE_VALUE
         | OPAQUE_TOKEN;
@@ -421,9 +420,6 @@ pub struct SideRecord {
     /// and starts, which the read's end writes; `Address::NONE` until then
     /// (`SideRecord::fill_spans_and_starts`).
     pub spans_and_starts: Option<Address>,
-    /// A read's own side record: whether its source spells every line
-    /// break `\n`.
-    pub breaks_lf: bool,
 }
 
 impl SideRecord {
@@ -522,7 +518,6 @@ impl SideRecord {
             (self.opaque_token, mask::OPAQUE_TOKEN),
             (self.trailing_choice.is_some(), mask::TRAILING_CHOICE),
             (self.trailing_choice == Some(true), mask::TRAILING_CHOICE_VALUE),
-            (self.breaks_lf, mask::BREAKS_LF),
         ];
         flags = bits.into_iter().filter(|&(set, _)| set).fold(flags, |flags, (_, bit)| flags | bit);
         if let Some(delimiter) = self.delimiter {
@@ -628,11 +623,11 @@ impl SideRecord {
     }
 
     /// A read's own side record as the read opens: its source's entry
-    /// `source`, whether the source spells every line break `\n`, and the
-    /// word its end fills with the side record of its spans and starts.
+    /// `source`, and the word its end fills with the side record of its spans
+    /// and starts.
     #[must_use]
-    pub fn of_read(source: Address, breaks_lf: bool) -> SideRecord {
-        SideRecord { source: Some(source.0), spans_and_starts: Some(Address::NONE), breaks_lf, ..SideRecord::default() }
+    pub fn of_read(source: Address) -> SideRecord {
+        SideRecord { source: Some(source.0), spans_and_starts: Some(Address::NONE), ..SideRecord::default() }
     }
 
     /// Fills the read's own side record at `read` (`SideRecord::of_read`)
@@ -644,7 +639,7 @@ impl SideRecord {
     /// and what reaching its words refuses.
     pub fn fill_spans_and_starts(arena: &mut dyn RecordSpace, read: Address, at: Address) -> Result<(), ArenaError> {
         let words = arena.words_mut(read, READ_SIDE_WORDS)?;
-        if words[0] & !mask::BREAKS_LF != READ_SIDE_MASK || words[READ_SIDE_WORDS as usize - 1] != Address::NONE.0 {
+        if words[0] != READ_SIDE_MASK || words[READ_SIDE_WORDS as usize - 1] != Address::NONE.0 {
             return Err(malformed("read side record", words[0]));
         }
         words[READ_SIDE_WORDS as usize - 1] = at.0;
@@ -693,7 +688,6 @@ impl SideRecord {
         record.changed = ChangedEdges { leading: has(mask::CHANGED_LEADING), trailing: has(mask::CHANGED_TRAILING) };
         record.opaque_token = has(mask::OPAQUE_TOKEN);
         record.trailing_choice = trailing_choice(flags);
-        record.breaks_lf = has(mask::BREAKS_LF);
         each_field(&mut fields, at, flags, #[inline(always)] |field| {
             match field {
                 Field::At(words) => record.at = Some(read_span(words)?),
@@ -985,16 +979,6 @@ pub fn read_source(arena: &dyn ArenaRead, read: Address) -> Result<Address, Aren
     SideFacts::source_at(arena, read)?.map(Address).ok_or(malformed("read side record source", read.0))
 }
 
-/// Whether the source of the read whose own side record is at `read`
-/// spells every line break `\n`: a bit of the side record's mask.
-///
-/// # Errors
-///
-/// What `read_mask` refuses.
-pub fn read_breaks_lf(arena: &dyn ArenaRead, read: Address) -> Result<bool, ArenaError> {
-    Ok(read_mask(&mut Fields::of(arena, read))? & mask::BREAKS_LF != 0)
-}
-
 /// The entry starts of the read whose own side record is at `read`: the
 /// side record of its spans and starts holds them
 /// (`SideRecord::spans_and_starts`, `SideRecord::starts`); none for a read
@@ -1176,7 +1160,6 @@ mod tests {
             starts: words("starts"),
             rows: rows_of(case),
             spans_and_starts: word("spansAndStarts").map(Address),
-            breaks_lf: flag(&case["breaksLf"]),
         }
     }
 
@@ -1230,7 +1213,7 @@ mod tests {
     }
 
     /// Each read of the side record at `at`, by what it reads.
-    fn every_read(arena: &dyn ArenaRead, at: Address) -> [(&'static str, Result<(), ArenaError>); 13] {
+    fn every_read(arena: &dyn ArenaRead, at: Address) -> [(&'static str, Result<(), ArenaError>); 12] {
         [
             ("the whole", SideRecord::read(arena, at).map(drop)),
             ("its facts", SideFacts::read(arena, at).map(drop)),
@@ -1241,7 +1224,6 @@ mod tests {
             ("an address in its spans", SideRecord::spans_hold(arena, at, Address(1)).map(drop)),
             ("its starts", SideRecord::starts_at(arena, at).map(drop)),
             ("a read's spans and starts", SideRecord::spans_and_starts_of(arena, at).map(drop)),
-            ("a read's line breaks", read_breaks_lf(arena, at).map(drop)),
             ("its rows", RowFields::read(arena, at).map(drop)),
             ("a site's rows", RowFields::read_site(arena, at, 2, 0).map(drop)),
             ("what it owns", owned_by_side(arena, at, &mut |_| Ok(()))),
@@ -1297,8 +1279,8 @@ mod tests {
         ];
         let constants: serde_json::Map<String, Value> = constants.into_iter().map(|(name, value)| (name.to_owned(), Value::from(value))).collect();
         assert_eq!(forms()["constants"], Value::Object(constants));
-        assert_eq!(mask::ALL.count_ones(), 25, "the bits that name a field");
-        assert_eq!(mask::ALL & (1 << 10 | 1 << 11 | 1 << 14 | 1 << 17 | 1 << 18 | 1 << 24 | 1 << 31), 0, "the bits that name none");
+        assert_eq!(mask::ALL.count_ones(), 24, "the bits that name a field");
+        assert_eq!(mask::ALL & (1 << 10 | 1 << 11 | 1 << 14 | 1 << 17 | 1 << 18 | 1 << 24 | 1 << 27 | 1 << 31), 0, "the bits that name none");
     }
 
     #[test]
@@ -1536,7 +1518,6 @@ mod tests {
             SideRecord { changed: ChangedEdges { leading: false, trailing: true }, ..SideRecord::default() },
             SideRecord { starts: Some(Vec::new()), ..SideRecord::default() },
             SideRecord { depth: i32::MIN, ..SideRecord::default() },
-            SideRecord { breaks_lf: true, ..SideRecord::default() },
         ] {
             let mut arena = Arena::new();
             let at = record.write_in(&mut arena).expect("written");
@@ -1855,7 +1836,7 @@ mod tests {
     #[test]
     fn a_read_s_own_side_record_takes_its_spans_and_starts_once_at_its_end() {
         let mut arena = Arena::new();
-        let read = SideRecord::of_read(ENTRY, true).write_in(&mut arena).expect("written");
+        let read = SideRecord::of_read(ENTRY).write_in(&mut arena).expect("written");
         assert_eq!(arena.words(read, READ_SIDE_WORDS).expect("its words").len(), 3);
         assert_eq!(SideRecord::spans_and_starts_of(&arena, read), Ok(Address::NONE));
         assert_eq!((read_spans(&arena, read), read_entry_starts(&arena, read)), (Ok(Vec::new()), Ok(None)), "none before the read's end");
@@ -1867,16 +1848,13 @@ mod tests {
         assert_eq!(read_spans(&arena, read), Ok(spans));
         assert_eq!([3, 4, 8, 9, 19, 20, 23, 24].map(|at| read_holds(&arena, read, Address(at))), [false, true, true, false, false, true, true, false].map(Ok), "a span holds its start and not its end");
         assert_eq!(read_entry_starts(&arena, read), Ok(Some(&[3][..])));
-        assert_eq!((read_source(&arena, read), read_breaks_lf(&arena, read)), (Ok(ENTRY), Ok(true)));
-        let other_breaks = SideRecord::of_read(ENTRY, false).write_in(&mut arena).expect("written");
-        assert_eq!(read_breaks_lf(&arena, other_breaks), Ok(false), "a source with another line break");
+        assert_eq!(read_source(&arena, read), Ok(ENTRY));
         assert_eq!(owned(&arena, read), [Owned::Text(ENTRY), Owned::Side(written)]);
         assert!(SideRecord::fill_spans_and_starts(&mut arena, read, written).is_err(), "a read's end fills it once");
         let other = SideRecord { edges: Some(Edges::NONE), ..SideRecord::default() }.write_in(&mut arena).expect("written");
         assert_eq!(arena.words(other, READ_SIDE_WORDS).map(|words| words[2]), Ok(0), "as many words, the last one 0");
         assert!(SideRecord::fill_spans_and_starts(&mut arena, other, written).is_err(), "only a read's own side record takes them");
         assert!(read_source(&arena, written).is_err(), "a side record that names no source");
-        assert_eq!(read_breaks_lf(&arena, other), Ok(false));
     }
 
     #[test]

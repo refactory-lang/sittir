@@ -445,12 +445,13 @@ Two leaves using a pooled `x` with no other users own two descriptors over one e
 
 Keep allocation liveness and occupancy separate from reference counts. Retire an entry on its last use even if neighboring entries survive. Reuse its storage only after invalidating lookup keys. Free native-only allocations at retirement. Only the registered buffer finalizer frees an exported allocation. Apply overflow handling only to backing counts. In object storage use private descriptor values and let JS manage the lifetime of ordinary strings. Do not add a second counter for a JS view of an arena entry.
 
-**Facts of the bytes.** A slice can outlive the tree that was parsed from its bytes, so what the writer asks of the bytes themselves is kept with the backing entry, in native memory, and goes with its last hold. There are two such facts, stamped when a source is parsed and when the writer has made an output:
+**Facts of the bytes.** A slice can outlive the tree that was parsed from its bytes, so what the writer asks of the bytes themselves is kept with the backing entry, in native memory, and goes with its last hold. There are three such facts, stamped when a source is parsed and when the writer has made an output:
 
 - The offsets of the lines that begin inside a token, sorted. A slice placed at another depth gets new indentation on each of its lines but these. The list has the line after a token whose own break is text, as java's `"""` opener. It doesn't have the line after a comment, a directive or go's terminator.
+- The offsets of the line breaks that are bytes of a token, sorted, each by its last byte. A slice keeps these as they are where it respells the rest.
 - How the breaks **outside** tokens are spelled: all LF, all CRLF, or anything else. A CRLF inside a token's bytes never sets this and is never spelled anew.
 
-Both are read from the tree itself, not from its records. A comment between two fixed tokens of a node, such as C#'s `break /* a */;`, or one that a scanner passed over on its way to a token, has no record, and is a token all the same.
+All three are read from the tree itself, token by token as it is parsed, not from its records. A comment between two fixed tokens of a node, such as C#'s `break /* a */;`, or one that a scanner passed over on its way to a token, has no record, and is a token all the same. An entry whose facts are those of most sources, no line break inside a token and each other one a `\n`, keeps none. The text of an `ERROR` that a side holds as its read placed it, or that a template writes, is split by the same facts; one that a caller gives to a side is a text of its own and keeps every byte. Object storage has the facts with its parsed source and finds them once, for the first slice that asks.
 
 What holds for the tree comes from the tree: the levels at a slice's two ends from its first and last cells in print order, the kind at its end from the trailing side along that chain, and the levels it opens from `DEPTH`.
 
@@ -819,7 +820,7 @@ The earlier accounting model started with 10,299 roots and 606 additional target
 
 Reviewed the proposed rules against `ef805f1` on 2026-12-16 and audited the following mutation paths on 2026-12-17.
 
-- **What holds:** cells already name TextRefs in one word. `RecordSlot` knows its cell when it renders. Reserving works today. A leaf's bytes survive reindenting, since lines inside tokens are left alone (`line_starts_inside_tokens`). Side records already carry `at`, and already hold trivia for parsed and built records.
+- **What holds:** cells already name TextRefs in one word. `RecordSlot` knows its cell when it renders. Reserving works today. A leaf's bytes survive reindenting, since lines inside tokens are left alone (`ByteFacts::lines`). Side records already carry `at`, and already hold trivia for parsed and built records.
 - **Shared placement baseline.** On the experimental base a trivia mutation reaches all uses of a shared holder. This test describes the old API. For `$withEdits`, verify the change occurs only in the result. For `$update`, verify only the selected occurrence changes in the owner.
 - **Leaf placement.** In `packages/common/src/built-arena.ts`, `Arena.leafTextRef` on `e1e0c7d` carries the same-kind read leaf's existing TextRef. The experimental base `ef805f1` deliberately interns the spelling on placement to avoid keeping the read alive. Preserve that isolation for independent placements. Only a compatible rebuild retains the old slice in this design.
 - **Built roots.** A fast repeat render can trade memory for speed. Count the retained output and any independently live pooled spellings in the paired measurement.

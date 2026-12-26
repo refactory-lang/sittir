@@ -221,7 +221,7 @@ export interface RecordListCell {
 	readonly len: number;
 }
 
-const RECORD_CODEC_VERSION = 5;
+const RECORD_CODEC_VERSION = 6;
 
 const CODEC_KEYS = [
 	'RECORD_CODEC_VERSION',

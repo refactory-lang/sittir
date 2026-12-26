@@ -307,7 +307,7 @@ mod tests {
         let content = image.text_ref(&TextRef::Slice { kind: HOLDER, entry: source, offset: 0, len: 4 });
         let name = image.text_ref(&TextRef::Slice { kind: KindId(12), entry: source, offset: 2, len: 1 });
         let (own, named) = (CellSite { word: 2, item: 0 }, CellSite { word: 3, item: 0 });
-        let facts = NodeFacts { kind: KindId(12), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
+        let facts = NodeFacts { kind: KindId(12), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false };
         let side = SideRecord {
             at: Some(TextRef::Slice { kind: KindId::BLANK, entry: source, offset: 0, len: 4 }),
             at_site: Some(own),
@@ -371,7 +371,7 @@ mod tests {
     /// list cell at word 3 and starting four words after the one before.
     fn six_rows(image: &mut BuiltImage) -> (Address, Vec<CellSite>) {
         let source = image.entry("f(a,b,c,d,e)");
-        let facts = NodeFacts { kind: KindId(12), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
+        let facts = NodeFacts { kind: KindId(12), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false };
         let sites: Vec<CellSite> = (0..6).map(|item| CellSite { word: 3, item }).collect();
         let side = SideRecord {
             at: Some(TextRef::Slice { kind: KindId::BLANK, entry: source, offset: 0, len: 12 }),
@@ -412,7 +412,7 @@ mod tests {
         let missing = image.text_ref(&TextRef::Slice { kind: KindId(12), entry: source, offset: 2, len: 0 });
         let empty = image.text_ref(&TextRef::Slice { kind: KindId(13), entry: source, offset: 2, len: 0 });
         let (first, second) = (CellSite { word: 2, item: 0 }, CellSite { word: 3, item: 0 });
-        let facts = |kind, missing| NodeFacts { kind: KindId(kind), field: None, alias: None, named: true, extra: false, missing, holds_error: missing, abuts_next: false };
+        let facts = |kind, missing| NodeFacts { kind: KindId(kind), field: None, alias: None, named: true, extra: false, missing, holds_error: missing };
         let span = Span { start: 2, end: 2 };
         let side = SideRecord {
             at: Some(TextRef::Slice { kind: KindId::BLANK, entry: source, offset: 0, len: 3 }),

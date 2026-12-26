@@ -3,6 +3,7 @@
     "expectedOutput": "\npackage main\n\nconst zero = 0\nconst one, two = 1, 2\nconst three, four, five = 3, 4, 5\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -854,6 +855,7 @@
     "expectedOutput": "\npackage main\n\nconst zero int = 0\nconst one, two uint64 = 1, 2\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -1447,6 +1449,7 @@
     "expectedOutput": "\npackage main\n\nconst (\n  zero = 0\n  one = 1\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -1978,6 +1981,7 @@
     "expectedOutput": "\npackage main\n\nconst (\n  zero = iota\n  one\n  two\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -2455,6 +2459,7 @@
     "expectedOutput": "\npackage main\n\nvar zero = 0\nvar one, two = 1, 2\nvar three, four, five = 3, 4, 5\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -3171,6 +3176,7 @@
     "expectedOutput": "\npackage main\n\nvar zero int = 0\nvar one, two uint64 = 1, 2\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -3764,6 +3770,7 @@
     "expectedOutput": "\npackage main\n\nvar zero int\nvar one, two uint64\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -4207,6 +4214,7 @@
     "expectedOutput": "\npackage main\n\nvar (zero = 0\none = 1\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -9889,6 +9897,7 @@
     "expectedOutput": "\npackage main\n\nfunc f1() {\n\ta()\n}\nfunc f2() {\n\ta(); b()\n}\nfunc f3() {\n\ta(); b()\n; }\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -12729,6 +12738,7 @@
     "expectedOutput": "\npackage main\n\ntype a b\ntype (a b\nc d\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -13325,6 +13335,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -15279,6 +15290,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  a(b(c(d)))\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -16985,6 +16997,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  a[b](c)\n  a[b, c](d)\n  a[b[c], d](e[f])\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -19793,6 +19806,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  make(chan<- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan<- int, (new - old), make.stuff)\n\n  make(chan<- int, 5, 10)\n  new(map[string]string)\n}\n\nfunc fake_new(new func() int) int {\n  return new()\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -23404,6 +23418,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  a.b.c()\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -24225,6 +24240,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  _ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -26775,6 +26791,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  _ = a.(p.Person)\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -27604,6 +27621,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -32304,6 +32322,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  _ = !<-a\n  _ = *foo()\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -33550,6 +33569,7 @@
     "expectedOutput": "\npackage main\n\nconst (\n  i1 = 42\n  i2 = 4_2\n  i3 = 0600\n  i4 = 0_600\n  i5 = 0o600\n  i6 = 0O600\n  i7 = 0xBadFace\n  i8 = 0xBad_Face\n  i9 = 0x_67_7a_2f_cc_40_c6\n  i10 = 170141183460469231731687303715884105727\n  i11 = 170_141183_460469_231731_687303_715884_105727\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -35722,6 +35742,7 @@
     "expectedOutput": "\npackage main\n\nconst (\n  f1 = 0.\nf2 = 72.40\n  f3 = 072.40\n  f4 = 2.71828\n  f5 = 1.e+0\n  f6 = 6.67428e-11\n  f7 = 1E6\n  f8 = .25\n  f9 = .12345E+5\n  f10 = 1_5.\nf11 = 0.15e+0_2\n  f12 = 0x1p-2\n  f13 = 0x2.p10\n  f14 = 0x1.Fp+0\n  f15 = 0X.8p-0\n  f16 = 0X_1FFFP-16\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -39228,6 +39249,7 @@
     "expectedOutput": "\npackage main\n\nconst (\n  a = '0'\n  b = '\\''\n  c = '\\\\'\n  c = '\\n'\n  c = '\\u0000'\n  c = '\\U01234567'\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -40632,6 +40654,7 @@
     "expectedOutput": "\npackage main\n\nconst (\n  a = 0i\n  b = 0123i\n  c = 0o123i\n  d = 0xabci\n  e = 0.i\n  f = 2.71828i\n  g = 1.e+0i\n  h = 6.67428e-11i\n  i = 1E6i\n  j = .25i\n  k = .12345E+5i\n  l = 0x1p-2i\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -43248,6 +43271,7 @@
     "expectedOutput": "\npackage main\n\nconst s1 = []string{}\n\nconst s2 = []string{\"hi\"}\n\nconst s3 = []string{\"hi\", \"hello\",}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -45083,6 +45107,7 @@
     "expectedOutput": "\npackage main\n\nconst a1 = [...] int{1, 2, 3}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -45890,6 +45915,7 @@
     "expectedOutput": "\npackage main\n\nconst s = map[string]string{\"hi\": \"hello\", \"bye\": \"goodbye\",}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -50093,6 +50119,7 @@
     "expectedOutput": "\npackage main\n\nconst s1 = func(s string) (int, int) {\n  return 1, 2\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -51566,6 +51593,7 @@
     "expectedOutput": "\npackage main\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -51661,6 +51689,7 @@
     "expectedOutput": "\npackage a\n\nimport \"net/http\"\nimport . \"some/dsl\"\nimport _ \"os\"\nimport alias \"some/package\"\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -52388,6 +52417,7 @@
     "expectedOutput": "\npackage a\n\nimport ()\nimport (\n  \"fmt\"\n)\nimport (\n  \"net/http\"\n  . \"some/dsl\"\n  _ \"os\"\n  alias \"some/package\"\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -53483,6 +53513,7 @@
     "expectedOutput": "\n/*\n * This is a great package\n */\npackage a\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -53589,6 +53620,7 @@
     "expectedOutput": "\npackage main\n\n/* a */\nconst a\n\n/* b **/\nconst b\n\n/* c ***/\nconst c\n\n/* d\n\n***/\nconst d\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -54180,6 +54212,7 @@
     "expectedOutput": "\npackage main\n\nconst (\n  α\n  Α\n  µs // micro sign (not mu)\n  δ1\n  ΔΔΔ\n  ω_omega\n  Ω_OMEGA\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -54853,6 +54886,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  var x = y\n  const x = 5\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -55798,6 +55832,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  foo(5)\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -56588,6 +56623,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  foo <- 5\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -57084,6 +57120,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  i++\n  j--\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -57622,6 +57659,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -61308,6 +61346,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  a, b := 1, 2\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -62010,6 +62049,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -67664,6 +67704,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  for {\n    a()\n    goto loop\n  }\n\n  loop:\n  for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\n  loop2:\n  for; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -73561,6 +73602,7 @@
     "expectedOutput": "\nfunc main() {\n  switch e {\n  case 1, 2:\n    a()\n    fallthrough\n  case 3:\n    d()\n  default:\n    c()\n    break\n  }\n\n  switch {\n  case true:\n    return\n  }\n\n  switch f := y(); f {\n  }\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -77213,6 +77255,7 @@
     "expectedOutput": "\nfunc main() {\n\tswitch e.(type) {\n\tcase []Person:\n\t\ta()\n\tcase *Dog:\n\t\tbreak\n\t}\n\tswitch i := x.(type) {\n\tcase nil:\n\t\tprintString(\"x is nil\")\n\tcase int:\n\t\tprintInt(i)\n\tcase float64:\n\t\tprintFloat64(i)\n\tcase func(int) float64:\n\t\tprintFunction(i)\n\tcase bool, string:\n\t\tprintString(\"type is bool or string\")\n\tdefault:\n\t\tprintString(\"don't know the type\")\n\t}\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -85041,6 +85084,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  select {\n  case x := <-c:\n    println(x)\n  case y <- c:\n    println(5)\n  case <-time.After(1):\n    println(6)\n  default:\n    return\n  }\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -89513,6 +89557,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  defer x.y()\n  go x.y()\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -90553,6 +90598,7 @@
     "expectedOutput": "\nfunc main() {\n  {\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -92674,6 +92720,7 @@
     "expectedOutput": "\nfunc main() {\n  { end_of_block: }\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -93168,6 +93215,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n\t;\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -93565,6 +93613,7 @@
     "expectedOutput": "\npackage main\n\nfunc main() {\n  for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -98062,6 +98111,7 @@
     "expectedOutput": "\nfoo(5)\nx := T{a: b}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -98898,6 +98948,7 @@
     "expectedOutput": "\ntype a b.c\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -99100,6 +99151,7 @@
     "expectedOutput": "\ntype a [2 + 2]c\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -99372,6 +99424,7 @@
     "expectedOutput": "\npackage main\n\ntype a []c\ntype b [][]d\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -103819,6 +103872,7 @@
     "expectedOutput": "\npackage main\n\ntype i1 interface {}\n\ntype i1 interface {\n  io.Reader\n}\n\ntype i2 interface {\n  i1\n  io.Reader\n  SomeMethod(s string) error\n  OtherMethod(int, ...bool) bool\n}\n\ntype SignedInteger interface {\n  int | int8 | ~uint | ~uint8\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -106171,6 +106225,7 @@
     "expectedOutput": "\npackage main\n\ntype NewEmbeddings interface {\n        struct {\n                f int\n        }\n        ~struct {\n                f int\n        }\n        *struct {\n                f int\n        }\n        struct {\n                f int\n        } | ~struct {\n                f int\n        }\n        struct {\n                f int\n        } | string\n}\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -107134,6 +107189,7 @@
     "expectedOutput": "\npackage main\n\ntype m1 map[string]error\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -107407,6 +107463,7 @@
     "expectedOutput": "\npackage main\n\ntype (p1 *string\np2 **p1\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -108023,6 +108080,7 @@
     "expectedOutput": "\npackage main\n\ntype (c1 chan <- chan int\nc2 chan<- chan<- struct {}\nc3 chan<- <- chan int\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -108941,6 +108999,7 @@
     "expectedOutput": "\npackage main\n\ntype (a func(int) int\nb func(int, *string) (bool, error)\nc func(int, ...*string) bool\n)\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [
@@ -111076,6 +111135,7 @@
     "expectedOutput": "\npackage main\n\ntype H1 = G1\ntype _ = G2\ntype _ = struct {}\ntype (A0 = T0\nA1 = int\nA2 = struct {}\nA3 = reflect.Value\nA4 = Value\nA5 = Value\n)\ntype G3[T any, C Constraint] = G4[T, string, C]\n",
     "grammar": "go",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 133,
       "_elements": [

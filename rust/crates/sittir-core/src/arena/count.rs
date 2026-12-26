@@ -1582,10 +1582,16 @@ pub(super) mod tests {
     /// of its source, the root's one count its handle's: its source's entry,
     /// its root and its `TextRef`s.
     fn parsed_with_text_refs(arena: &mut ArenaChunks, text: &str, refs: u32) -> (Address, Address, Vec<Address>) {
+        parsed_with_facts(arena, text, refs, crate::byte_facts::PLAIN.clone())
+    }
+
+    /// `parsed_with_text_refs`, `facts` those of the source's bytes.
+    fn parsed_with_facts(arena: &mut ArenaChunks, text: &str, refs: u32, facts: crate::byte_facts::ByteFacts) -> (Address, Address, Vec<Address>) {
         use crate::arena::{ParsedWriter, RecordSpace, SideRecord};
         let source = arena.intern(text).expect("a source");
         let mut writer = ParsedWriter::new(arena);
-        let read = writer.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("its side record");
+        let read = writer.open_read(source).expect("its side record");
+        writer.keep_facts(facts);
         let len = u32::try_from(text.len()).expect("a length");
         let written: Vec<Address> = (0..refs).map(|n| writer.text_ref(&slice(source, n % len)).expect("a TextRef")).collect();
         let items: Vec<u32> = std::iter::once(refs).chain(written.iter().map(|at| at.0 << 2)).collect();
@@ -1619,6 +1625,32 @@ pub(super) mod tests {
             let again: Vec<u32> = (0..2).map(|_| arena.alloc_words(16).expect("a chunk").chunk).collect();
             assert!(again.contains(&texts) && again.contains(&strings), "{order:?}: each freed number given out again: {again:?}");
         }
+    }
+
+    #[test]
+    fn the_facts_of_a_source_s_bytes_stay_until_its_entry_s_last_hold_goes_and_a_refused_read_leaves_none() {
+        use crate::arena::ParsedWriter;
+        let facts = crate::byte_facts::ByteFacts::holding(crate::line_endings::BreakSpelling::Lf, &[2]);
+        for order in [[0, 1], [1, 0]] {
+            let mut arena = ArenaChunks::new(shape);
+            let (plain, beside, _) = parsed_with_text_refs(&mut arena, "beta", 1);
+            assert!(arena.byte_facts(plain).is_plain() && arena.facts.is_empty(), "a source with plain facts takes no room");
+            let trees = [0, 1].map(|_| parsed_with_facts(&mut arena, "al\npha", 1, facts.clone()));
+            let source = trees[0].0;
+            assert_eq!((trees[1].0, arena.byte_facts(source), arena.facts.len()), (source, &facts, 1), "one text, one entry, its facts kept once");
+            arena.release(Held::Record(trees[order[0]].1), true).expect("one tree's release");
+            assert_eq!(arena.byte_facts(source), &facts, "{order:?}: the other tree still holds the entry");
+            arena.release(Held::Record(trees[order[1]].1), true).expect("the other tree's release");
+            assert!(arena.facts.is_empty(), "{order:?}: they went with the entry");
+            arena.release(Held::Record(beside), true).expect("the release of a tree with plain facts");
+        }
+        let mut arena = ArenaChunks::new(shape);
+        let source = arena.intern("al\npha").expect("a source");
+        let mut writer = ParsedWriter::new(&mut arena);
+        writer.open_read(source).expect("its side record");
+        writer.keep_facts(facts);
+        writer.abandon(source).expect("abandoned");
+        assert!(arena.facts.is_empty(), "a refused read");
     }
 
     #[test]
@@ -1657,7 +1689,7 @@ pub(super) mod tests {
         let source = arena.intern(&long).expect("a source");
         let short = arena.intern("alpha").expect("another text, its count its caller's");
         let mut writer = ParsedWriter::new(&mut arena);
-        let read = writer.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("its side record");
+        let read = writer.open_read(source).expect("its side record");
         let refs = [
             TextRef::Whole { kind: LEAF, entry: short },
             TextRef::Slice { kind: LEAF, entry: short, offset: 1, len: 2 },
@@ -1762,7 +1794,7 @@ pub(super) mod tests {
         let mut arena = ArenaChunks::new(shape);
         let source = arena.intern("alpha").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
-        writer.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("its side record");
+        writer.open_read(source).expect("its side record");
         let written = writer.text_ref(&slice(source, 0)).expect("a TextRef");
         writer.abandon(source).expect("abandoned");
         assert_eq!((arena.text_live(written.chunk()), arena.freed(source.chunk())), (Some(0), true), "its TextRef freed in the chunk native writers append to, which stays open, and its source given back");
@@ -1783,7 +1815,7 @@ pub(super) mod tests {
         let mut arena = ArenaChunks::new(shape);
         let source = arena.intern("alpha").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
-        let read = writer.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("its side record");
+        let read = writer.open_read(source).expect("its side record");
         let written = writer.text_ref(&slice(source, 0)).expect("a TextRef");
         let comment = writer.push(&[header(LEAF, 0), 0]).expect("a placed comment's record");
         writer.push(&[1, comment.0 << 2]).expect("the row that names it");
@@ -1802,7 +1834,7 @@ pub(super) mod tests {
         let source = arena.intern("alpha").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
         assert_eq!(writer.text_ref(&slice(source, 0)), Err(ArenaError::Unwritable("a TextRef outside a parsed tree")), "no source is open");
-        writer.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("its side record");
+        writer.open_read(source).expect("its side record");
         writer.chunks_mut().chunks.resize_with(MAX_BUILT_CHUNKS as usize, || None);
         assert_eq!(writer.text_ref(&slice(source, 0)), Err(ArenaError::Full), "no chunk number is left for a TextRef chunk");
     }

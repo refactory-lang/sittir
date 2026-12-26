@@ -123,19 +123,14 @@ pub(crate) mod mask {
     pub const REPLACED: u32 = 1 << 24;
     pub const SPANS_AND_STARTS: u32 = 1 << 25;
     pub const TRAILING_CHOICE: u32 = 1 << 26;
-    pub const BREAKS_LF: u32 = 1 << 27;
     pub const AT_SITE: u32 = 1 << 28;
     /// Set only beside `TRAILING_CHOICE` (`super::read_mask`).
     pub const TRAILING_CHOICE_VALUE: u32 = 1 << 29;
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    /// Every field a side record holds; bit 3 names none.
-    pub const ALL: u32 = ((1 << 30) - 1) & !(1 << 3);
-    /// A source side record (`super::READ_SIDE_MASK`) whose source spells
-    /// each line break outside its tokens `\r\n`; refused in any other side
-    /// record and beside `BREAKS_LF` (`super::read_mask`).
-    pub const BREAKS_CRLF: u32 = 1 << 31;
+    /// Every field a side record holds; bits 3 and 27 name none.
+    pub const ALL: u32 = ((1 << 30) - 1) & !(1 << 3 | 1 << 27);
 }
 
 /// A side record of rows: the side record it was written over, which holds
@@ -522,7 +517,6 @@ mod packed {
     pub const KIND_MASK: u32 = (1 << crate::types::KindId::BITS) - 1;
     pub const FIELD_SHIFT: u32 = crate::types::KindId::BITS;
     pub const FIELD_MASK: u32 = (1 << super::FIELD_BITS) - 1;
-    pub const ABUTS_NEXT: u32 = 1 << 25;
     pub const NAMED: u32 = 1 << 26;
     pub const EXTRA: u32 = 1 << 27;
     pub const MISSING: u32 = 1 << 28;
@@ -544,32 +538,19 @@ pub struct NodeFacts {
     pub extra: bool,
     pub missing: bool,
     pub holds_error: bool,
-    /// A token whose text goes on after the line break it ends in
-    /// (`Kid::breaks_inside_text`), with the next token starting at its end.
-    pub abuts_next: bool,
 }
 
 impl NodeFacts {
     /// The facts of `kid`, `missing` and `holds_error` as its tree answers.
     #[must_use]
     pub fn of(kid: &crate::nodes::Kid, missing: bool, holds_error: bool) -> Self {
-        Self { kind: kid.grammar, field: kid.field, alias: (kid.display != kid.grammar).then_some(kid.display), named: kid.named, extra: kid.extra, missing, holds_error, abuts_next: false }
+        Self { kind: kid.grammar, field: kid.field, alias: (kid.display != kid.grammar).then_some(kid.display), named: kid.named, extra: kid.extra, missing, holds_error }
     }
 
     /// The kind the read stamps the node as: the kind its row holds.
     #[must_use]
     pub fn stamped_kind(self) -> KindId {
         self.alias.unwrap_or(self.kind)
-    }
-
-    /// `abuts_next` of the leaf of `kind` spanning `span` of `text`, as the
-    /// text and the grammar's `table` alone tell it: the leaf ends in a line
-    /// break and is not one itself (`WhitespaceTable::is_line_break`), and
-    /// the byte after it is no whitespace, a byte only the next token starts
-    /// at.
-    #[must_use]
-    pub fn abuts_next_in(text: &[u8], span: Span, kind: KindId, table: &crate::render::WhitespaceTable) -> bool {
-        span.ends_line(text) && text.get(span.end as usize).is_some_and(|byte| !byte.is_ascii_whitespace()) && !table.is_line_break(text, span, kind)
     }
 
     fn put(self, put: &mut dyn FnMut(u32)) -> Result<(), ArenaError> {
@@ -586,7 +567,7 @@ impl NodeFacts {
         if field > packed::FIELD_MASK {
             return Err(malformed("node field id", field));
         }
-        let flags = [(self.named, packed::NAMED), (self.extra, packed::EXTRA), (self.missing, packed::MISSING), (self.holds_error, packed::HOLDS_ERROR), (self.abuts_next, packed::ABUTS_NEXT), (self.alias.is_some(), packed::ALIASED)];
+        let flags = [(self.named, packed::NAMED), (self.extra, packed::EXTRA), (self.missing, packed::MISSING), (self.holds_error, packed::HOLDS_ERROR), (self.alias.is_some(), packed::ALIASED)];
         Ok(flags.into_iter().filter(|&(set, _)| set).fold(kind | field << packed::FIELD_SHIFT, |word, (_, bit)| word | bit))
     }
 
@@ -600,7 +581,6 @@ impl NodeFacts {
             extra: word & packed::EXTRA != 0,
             missing: word & packed::MISSING != 0,
             holds_error: word & packed::HOLDS_ERROR != 0,
-            abuts_next: word & packed::ABUTS_NEXT != 0,
         }
     }
 }
@@ -911,11 +891,8 @@ pub struct SideRecord {
     pub spans: Vec<std::ops::Range<Address>>,
     /// A read's own side record: the byte offsets, sorted, at which its parse placed a
     /// side or kept a header gap, each within the node that side is the
-    /// side of; none for a read that does not keep them. A parsed node's
-    /// record: where each token of its own that no row describes ends whose
-    /// text goes on right there after its line break
-    /// (`NodeFacts::abuts_next`), sorted; none for a record with no such
-    /// token. Only `SideRecord::starts_at` reads either back.
+    /// side of; none for a read that does not keep them. Only
+    /// `SideRecord::starts_at` reads them back.
     pub starts: Option<Vec<u32>>,
     /// The record's rows, from the side record of rows its word 1 names,
     /// whose `next` is the side record that holds the fields above. A
@@ -934,10 +911,6 @@ pub struct SideRecord {
     /// A parsed node's record: the site of its cell that names the record's
     /// own node, when one does.
     pub at_site: Option<CellSite>,
-    /// A source side record: how its source spells its line breaks outside
-    /// tokens (`engine::break_spelling`), the mask's `BREAKS_LF` or
-    /// `BREAKS_CRLF` or neither (`breaks_of`).
-    pub breaks: crate::line_endings::BreakSpelling,
 }
 
 /// The words of one slot entry: word, before, after, separator and the two
@@ -1120,11 +1093,6 @@ impl SideRecord {
         if self.held_by_error {
             flags |= mask::HELD_BY_ERROR;
         }
-        flags |= match self.breaks {
-            crate::line_endings::BreakSpelling::Lf => mask::BREAKS_LF,
-            crate::line_endings::BreakSpelling::Crlf => mask::BREAKS_CRLF,
-            crate::line_endings::BreakSpelling::Other => 0,
-        };
         if let Some(delimiter) = self.delimiter {
             flags |= mask::DELIMITER;
             words(&[u32::from(delimiter.0)]);
@@ -1199,9 +1167,6 @@ impl SideRecord {
             flags |= mask::SPANS_AND_STARTS;
             words(&[at.0]);
         }
-        if flags & mask::BREAKS_CRLF != 0 && flags & !mask::BREAKS_CRLF != READ_SIDE_MASK {
-            return Err(ArenaError::Unwritable("line breaks spelled `\\r\\n` on a side record that is no source side record"));
-        }
         Ok(flags)
     }
 
@@ -1261,13 +1226,12 @@ impl SideRecord {
         }
     }
 
-    /// A source side record as it opens: its source's entry `source`, how the
-    /// source spells its line breaks outside tokens, its empty list of
-    /// replaced ranges, and the word its end fills with the side record of its
-    /// spans and starts.
+    /// A source side record as it opens: its source's entry `source`, its
+    /// empty list of replaced ranges, and the word its end fills with the
+    /// side record of its spans and starts.
     #[must_use]
-    pub fn of_read(source: Address, breaks: crate::line_endings::BreakSpelling) -> SideRecord {
-        SideRecord { replaced: Some(CellWord(0)), source: Some(source.0), spans_and_starts: Some(Address::NONE), breaks, ..SideRecord::default() }
+    pub fn of_read(source: Address) -> SideRecord {
+        SideRecord { replaced: Some(CellWord(0)), source: Some(source.0), spans_and_starts: Some(Address::NONE), ..SideRecord::default() }
     }
 
     /// Fills the read's own side record at `read` (`SideRecord::of_read`)
@@ -1279,7 +1243,7 @@ impl SideRecord {
     /// and what reaching its words refuses.
     pub fn fill_spans_and_starts(arena: &mut dyn RecordSpace, read: Address, at: Address) -> Result<(), ArenaError> {
         let words = arena.words_mut(read, READ_SIDE_WORDS)?;
-        if words[0] & !(mask::BREAKS_LF | mask::BREAKS_CRLF) != READ_SIDE_MASK || words[READ_SIDE_WORDS as usize - 1] != Address::NONE.0 {
+        if words[0] != READ_SIDE_MASK || words[READ_SIDE_WORDS as usize - 1] != Address::NONE.0 {
             return Err(malformed("read side record", words[0]));
         }
         words[READ_SIDE_WORDS as usize - 1] = at.0;
@@ -1337,7 +1301,6 @@ impl SideRecord {
         let has = |bit: u32| flags & bit != 0;
         record.changed = ChangedEdges { leading: has(mask::CHANGED_LEADING), trailing: has(mask::CHANGED_TRAILING) };
         record.held_by_error = has(mask::HELD_BY_ERROR);
-        record.breaks = breaks_of(flags);
         record.trailing_choice = has(mask::TRAILING_CHOICE).then_some(has(mask::TRAILING_CHOICE_VALUE));
         let mut found = ListsAt::default();
         each_field(&mut fields, at, flags, #[inline(always)] |field| {
@@ -1667,30 +1630,15 @@ impl<'a> HolderRows<'a> {
 }
 
 /// A side record's mask, its first word, refused when it names no field or
-/// a bit past the fields, save `mask::BREAKS_CRLF` on a source side record
-/// that does not hold `mask::BREAKS_LF` too, and when it holds a trailing
-/// choice's value without the choice.
+/// a bit that names none, and when it holds a trailing choice's value
+/// without the choice.
 fn read_mask(fields: &mut Fields<'_>) -> Result<u32, ArenaError> {
     let [flags] = fields.array()?;
-    let named = flags & !mask::BREAKS_CRLF;
     let value_alone = flags & mask::TRAILING_CHOICE_VALUE != 0 && flags & mask::TRAILING_CHOICE == 0;
-    if named & !mask::ALL != 0 || named == 0 || value_alone || (flags & mask::BREAKS_CRLF != 0 && named != READ_SIDE_MASK) {
+    if flags & !mask::ALL != 0 || flags == 0 || value_alone {
         return Err(malformed("side record mask", flags));
     }
     Ok(flags)
-}
-
-/// How a source spells its line breaks outside tokens, as the mask `flags`
-/// of its source side record stamps it (`SideRecord::breaks`): the one place
-/// a mask is read for it.
-fn breaks_of(flags: u32) -> crate::line_endings::BreakSpelling {
-    if flags & mask::BREAKS_LF != 0 {
-        crate::line_endings::BreakSpelling::Lf
-    } else if flags & mask::BREAKS_CRLF != 0 {
-        crate::line_endings::BreakSpelling::Crlf
-    } else {
-        crate::line_endings::BreakSpelling::Other
-    }
 }
 
 /// The words a field before a side record's slots takes: a fixed number,
@@ -1963,16 +1911,6 @@ pub fn read_source(arena: &dyn ArenaRead, read: Address) -> Result<Address, Aren
     SideFacts::source_at(arena, read)?.map(Address).ok_or(malformed("read side record source", read.0))
 }
 
-/// How the source whose source side record is at `read` spells its line
-/// breaks outside tokens: bits of the side record's mask (`breaks_of`).
-///
-/// # Errors
-///
-/// What reading the side record's mask refuses.
-pub fn read_breaks(arena: &dyn ArenaRead, read: Address) -> Result<crate::line_endings::BreakSpelling, ArenaError> {
-    Ok(breaks_of(read_mask(&mut Fields::of(arena, read))?))
-}
-
 /// The entry starts of the read whose own side record is at `read`: the
 /// side record of its spans and starts holds them
 /// (`SideRecord::spans_and_starts`, `SideRecord::starts`); none for a read
@@ -2115,7 +2053,7 @@ mod tests {
     }
 
     fn plain(kind: u16) -> NodeFacts {
-        NodeFacts { kind: KindId(kind), field: None, alias: None, named: false, extra: false, missing: false, holds_error: false, abuts_next: false }
+        NodeFacts { kind: KindId(kind), field: None, alias: None, named: false, extra: false, missing: false, holds_error: false }
     }
 
     fn full() -> SideRecord {
@@ -2145,19 +2083,18 @@ mod tests {
             ],
             parent: Some(Address(77)),
             held_by_error: true,
-            node: Some(NodeFacts { kind: KindId(39), field: Some(FieldId(9)), alias: Some(KindId(40)), named: true, extra: false, missing: false, holds_error: true, abuts_next: false }),
+            node: Some(NodeFacts { kind: KindId(39), field: Some(FieldId(9)), alias: Some(KindId(40)), named: true, extra: false, missing: false, holds_error: true }),
             source: Some(3),
             read: Some(Address(55)),
             depth: -2,
             run: vec![
                 RunEntry::Row { facts: plain(5), span: Span { start: 3, end: 4 }, inner: 0, site: Some(CellSite { word: 2, item: 0 }) },
                 RunEntry::Record { at: Address(90) },
-                RunEntry::Row { facts: NodeFacts { kind: KindId(6), field: Some(FieldId(1)), alias: Some(KindId(8)), named: true, extra: true, missing: true, holds_error: true, abuts_next: false }, span: Span { start: 6, end: 6 }, inner: 1, site: Some(CellSite { word: 3, item: 1 }) },
+                RunEntry::Row { facts: NodeFacts { kind: KindId(6), field: Some(FieldId(1)), alias: Some(KindId(8)), named: true, extra: true, missing: true, holds_error: true }, span: Span { start: 6, end: 6 }, inner: 1, site: Some(CellSite { word: 3, item: 1 }) },
                 RunEntry::Row { facts: NodeFacts { named: true, ..plain(7) }, span: Span { start: 6, end: 6 }, inner: 0, site: None },
                 RunEntry::Record { at: Address(96) },
             ],
             at_site: Some(CellSite { word: 4, item: 0 }),
-            breaks: crate::line_endings::BreakSpelling::Lf,
             spans: vec![Address(5)..Address(40), Address(3 << crate::arena::CHUNK_SHIFT)..Address(5 << crate::arena::CHUNK_SHIFT)],
             starts: Some(vec![0, 4, 11]),
             rows: RowFields::default(),
@@ -2219,30 +2156,9 @@ mod tests {
     }
 
     #[test]
-    fn a_source_side_record_alone_stamps_a_source_whose_breaks_are_each_a_crlf() {
-        use crate::line_endings::BreakSpelling;
-        let mut arena = Arena::new();
-        for breaks in [BreakSpelling::Lf, BreakSpelling::Crlf, BreakSpelling::Other] {
-            let read = SideRecord::of_read(Address(12), breaks).write_in(&mut arena).expect("written");
-            assert_eq!(read_breaks(&arena, read), Ok(breaks));
-            let written = SideRecord { spans: vec![Address(4)..Address(9)], ..SideRecord::default() }.write_in(&mut arena).expect("written");
-            SideRecord::fill_spans_and_starts(&mut arena, read, written).expect("filled");
-            assert_eq!((read_breaks(&arena, read), read_source(&arena, read)), (Ok(breaks), Ok(Address(12))), "{breaks:?}, its spans and starts filled in");
-        }
-        let elsewhere = SideRecord { source: Some(12), breaks: BreakSpelling::Crlf, ..SideRecord::default() };
-        assert!(matches!(elsewhere.write_in(&mut arena), Err(ArenaError::Unwritable(_))), "no other side record takes the bit");
-        let read_mask = mask::REPLACED | mask::SOURCE | mask::SPANS_AND_STARTS;
-        for words in [vec![mask::SOURCE | mask::BREAKS_CRLF, 12], vec![read_mask | mask::BREAKS_LF | mask::BREAKS_CRLF, 0, 12, Address::NONE.0]] {
-            let at = arena.push(&words).expect("room");
-            assert!(matches!(SideRecord::read(&arena, at), Err(ArenaError::Malformed { .. })), "{words:?}");
-            assert!(read_breaks(&arena, at).is_err(), "{words:?}");
-        }
-    }
-
-    #[test]
     fn a_read_s_own_side_record_takes_its_spans_and_starts_once_at_its_end() {
         let mut arena = Arena::new();
-        let read = SideRecord::of_read(Address(12), crate::line_endings::BreakSpelling::Lf).write_in(&mut arena).expect("written");
+        let read = SideRecord::of_read(Address(12)).write_in(&mut arena).expect("written");
         assert_eq!(SideRecord::spans_and_starts_of(&arena, read), Ok(Address::NONE));
         assert_eq!((read_spans(&arena, read), read_entry_starts(&arena, read)), (Ok(Vec::new()), Ok(None)), "none before the read's end");
         assert_eq!(read_holds(&arena, read, Address(4)), Ok(false), "nothing before the read's end");
@@ -2447,9 +2363,7 @@ mod tests {
             SideRecord { starts: whole.starts, ..SideRecord::default() },
             SideRecord { starts: Some(Vec::new()), ..SideRecord::default() },
             SideRecord { spans_and_starts: whole.spans_and_starts, ..SideRecord::default() },
-            SideRecord::of_read(Address(12), crate::line_endings::BreakSpelling::Lf),
-            SideRecord::of_read(Address(12), crate::line_endings::BreakSpelling::Crlf),
-            SideRecord::of_read(Address(12), crate::line_endings::BreakSpelling::Other),
+            SideRecord::of_read(Address(12)),
         ];
         let mut arena = Arena::new();
         for record in alone {
@@ -2494,7 +2408,7 @@ mod tests {
         let run = vec![kept(3, 5, 0, Some(CellSite { word: 2, item: 0 })), kept(5, 8, 1, Some(CellSite { word: 3, item: 1 })), kept(6, 7, 0, None)];
         let sited = SideRecord { at: span, run, at_site: Some(CellSite { word: 4, item: 0 }), ..SideRecord::default() };
         let extended = SideRecord { at: Some(TextRef::Slice { kind: KindId::BLANK, entry: Address(12), offset: 0, len: 70_000 }), read: Some(Address::new(3, 9).expect("an address")), ..SideRecord::default() };
-        for (n, record) in [every, SideRecord { delimiter: Some(Delimiter::NONE), ..SideRecord::default() }, SideRecord { at: span, ..SideRecord::default() }, parsed, SideRecord::of_read(Address(3), crate::line_endings::BreakSpelling::Lf), sited, extended].into_iter().enumerate() {
+        for (n, record) in [every, SideRecord { delimiter: Some(Delimiter::NONE), ..SideRecord::default() }, SideRecord { at: span, ..SideRecord::default() }, parsed, SideRecord::of_read(Address(3)), sited, extended].into_iter().enumerate() {
             let mut arena = Arena::new();
             let at = record.write(&mut |words| arena.push(words)).expect("room");
             let expected = words_of(n);
@@ -2502,7 +2416,6 @@ mod tests {
             assert_eq!(arena.words(at, len).expect("its words"), expected.as_slice(), "side {n}");
             assert_eq!(SideRecord::read(&arena, at), Ok(record), "side {n}");
             let side = &fixture["sides"][n];
-            assert_eq!(read_breaks(&arena, at).map(|breaks| breaks == crate::line_endings::BreakSpelling::Lf), Ok(side["breaksLf"].as_bool().unwrap_or(false)), "side {n}");
             let facts = SideFacts::read(&arena, at).expect("its facts");
             for site in side["sites"].as_array().into_iter().flatten() {
                 let number = |key: &str| u32::try_from(site[key].as_u64().expect("a number")).expect("a number");

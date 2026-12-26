@@ -2,7 +2,7 @@ import { BLANK_KIND_ID } from './blank-arm.ts';
 import { packedSite, rowFieldWords, sideFieldWords, sideRowsIn, sideRowsOf, siteRowIn, unpackedSite, wordOf, wordsFrom, type CellFormat, type CellSite, type RecordCodecConstants, type SideField, type SideRows, type SideRowsHead, type SideSpan, type SideSpanField } from './record-cell.ts';
 import { decodeTextRef, isWord, writeTextRef } from './text-ref.ts';
 
-export const CODEC_VERSION = 2;
+export const CODEC_VERSION = 3;
 
 export interface SideConstants
 	extends Pick<

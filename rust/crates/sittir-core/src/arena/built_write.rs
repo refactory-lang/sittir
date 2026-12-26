@@ -38,6 +38,9 @@ pub struct ParsedWriter<'a> {
     unwritten: Vec<Address>,
     /// The source's entry starts, which `finish` writes (`keep_starts`).
     starts: Option<Vec<u32>>,
+    /// The facts of the source's bytes, which `finish` keeps with its entry
+    /// (`keep_facts`).
+    facts: Option<crate::byte_facts::ByteFacts>,
     /// The addresses of the `TextRef`s this writer wrote, one range for each
     /// run of them it wrote in turn.
     text_ref_spans: Vec<std::ops::Range<Address>>,
@@ -59,7 +62,7 @@ enum Taken {
 impl<'a> ParsedWriter<'a> {
     /// A writer appending to the chunk `chunks` has open for reads.
     pub fn new(chunks: &'a mut ArenaChunks) -> Self {
-        Self { chunks, spans: Vec::new(), open: None, naming: 0, read: None, unwritten: Vec::new(), starts: None, text_ref_spans: Vec::new(), holds: Vec::new(), source: None }
+        Self { chunks, spans: Vec::new(), open: None, naming: 0, read: None, unwritten: Vec::new(), starts: None, facts: None, text_ref_spans: Vec::new(), holds: Vec::new(), source: None }
     }
 
     /// The addresses the writer's records lie in, one range for each run of
@@ -75,16 +78,15 @@ impl<'a> ParsedWriter<'a> {
         self.naming += 1;
     }
 
-    /// Writes the source side record, naming the source's entry `source` and
-    /// how it spells its line breaks outside tokens, before any record parsed
-    /// from it (`SideRecord::of_read`), and answers its address. It takes the
-    /// count `ArenaChunks::intern` took of the entry.
+    /// Writes the source side record, naming the source's entry `source`,
+    /// before any record parsed from it (`SideRecord::of_read`), and answers
+    /// its address. It takes the count `ArenaChunks::intern` took of the entry.
     ///
     /// # Errors
     ///
     /// What the arena refuses the side record's words for.
-    pub fn open_read(&mut self, source: Address, breaks: crate::line_endings::BreakSpelling) -> Result<Address, ArenaError> {
-        let read = super::SideRecord::of_read(source, breaks).write_in(self)?;
+    pub fn open_read(&mut self, source: Address) -> Result<Address, ArenaError> {
+        let read = super::SideRecord::of_read(source).write_in(self)?;
         self.read = Some(read);
         self.source = Some(source);
         Ok(read)
@@ -203,6 +205,9 @@ impl<'a> ParsedWriter<'a> {
         if let Err(refusal) = self.end(root) {
             return self.abandon(source).and(Err(refusal));
         }
+        if let Some(facts) = self.facts.take() {
+            self.chunks.keep_facts(source, facts);
+        }
         for (entry, held) in std::mem::take(&mut self.holds) {
             self.chunks.hold_text_more(entry, held)?;
         }
@@ -250,6 +255,12 @@ impl<'a> ParsedWriter<'a> {
             self.chunks.retire_placed_text_refs(span)?;
         }
         self.chunks.release(super::count::Held::Text(source), false)
+    }
+
+    /// The facts of the source's bytes, kept with its entry as the tree ends
+    /// (`ParsedWriter::finish`).
+    pub(crate) fn keep_facts(&mut self, facts: crate::byte_facts::ByteFacts) {
+        self.facts = Some(facts);
     }
 
     /// The record at `at` is named by no run, and is released once the

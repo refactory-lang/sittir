@@ -186,110 +186,6 @@ fn placed_records<'t, G: EngineGrammar, B: Backing<G>>(tree: &'t B, nodes: &mut 
     placed.into_iter().map(|at| nodes.kid(at).span()).collect()
 }
 
-/// The byte offsets in `source` of the lines under the node at `index` that
-/// begin inside a token spanning lines (a multi-line string or comment), or
-/// right after a token whose text goes on after the line break it ends in
-/// (`Kid::breaks_inside_text`, `table` the grammar's), with the next token
-/// starting at that very offset (a string's content continuing past an
-/// interpolation): shifting such a line changes the text, so anything that
-/// re-indents text leaves it where it is. The tokens are the token walk's
-/// (`trivia_table::walk`) and its entries, each an extra or an `ERROR` taken
-/// whole. In source order, each offset once.
-#[must_use]
-pub fn line_starts_inside_tokens(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8], table: &crate::render::WhitespaceTable) -> Vec<u32> {
-    starts_inside(&crate::trivia_table::walk(nodes, index, source, table), source)
-}
-
-/// The line breaks of `source` that are bytes of a token under the node at
-/// `index`, each by its last byte's offset, in source order: the breaks a
-/// slice of the node keeps as they are. A token is a node with no children,
-/// an extra, whole, or the text between two nodes that no node covers, as a
-/// comment a scanner passed over. The nodes an `ERROR` holds are tokens as
-/// anywhere else, but the rest of its text is none's. The run of breaks
-/// that ends a text that ends in layout (`Kid::ends_in_layout`, `layout` the
-/// kinds whose text does) is layout. Nothing under a node whose bytes hold
-/// no break is visited.
-pub(crate) fn token_breaks(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8], table: &crate::render::WhitespaceTable, layout: &dyn Fn(KindId) -> bool) -> Vec<u32> {
-    let mut breaks = Vec::new();
-    let mut entered: Vec<(Kid, u32)> = Vec::new();
-    let uncovered = |holder: &Kid, from: u32, to: u32, breaks: &mut Vec<u32>| {
-        let Some(text) = source.get(from as usize..to as usize).filter(|text| !holder.error() && !text.iter().all(u8::is_ascii_whitespace)) else { return };
-        let start = from + crate::types::narrow(text.len() - crate::utf8::trim_start(text).len());
-        let end = start + crate::types::narrow(crate::utf8::trim(text).len());
-        crate::line_endings::breaks_within(source, Span { start, end }, false, breaks);
-    };
-    nodes.walk(index, &mut |step, kid| {
-        if step == Step::Leave {
-            if let Some((holder, at)) = entered.pop() {
-                uncovered(&holder, at, holder.end, &mut breaks);
-            }
-        } else {
-            if let Some((holder, at)) = entered.last() {
-                uncovered(holder, *at, kid.start, &mut breaks);
-            }
-            if source.get(kid.span().range()).is_some_and(crate::line_endings::holds_break) {
-                if kid.count > 1 && (kid.error() || !kid.extra) {
-                    entered.push((*kid, kid.start));
-                    return Visit::Enter;
-                }
-                if !kid.is_line_break(source, table) {
-                    crate::line_endings::breaks_within(source, kid.span(), kid.ends_in_layout(layout), &mut breaks);
-                }
-            }
-        }
-        if let Some((_, at)) = entered.last_mut() {
-            *at = kid.end;
-        }
-        Visit::Pass
-    });
-    breaks
-}
-
-/// How `source`, parsed as `tree`, spells its line breaks outside tokens
-/// (`line_endings::BreakSpelling`): with no `\r`, each `\n`; with each break
-/// a `\r\n`, each `\r\n`, wherever its breaks lie; otherwise as the breaks
-/// that are no token's bytes spell them (`token_breaks`, `layout` the kinds
-/// whose text ends in layout). Each storage stamps it once, as it parses.
-pub(crate) fn break_spelling(tree: &tree_sitter::Tree, source: &[u8], table: &crate::render::WhitespaceTable, layout: &dyn Fn(KindId) -> bool) -> crate::line_endings::BreakSpelling {
-    use crate::line_endings::BreakSpelling;
-    if !source.contains(&b'\r') {
-        return BreakSpelling::Lf;
-    }
-    if crate::line_endings::breaks(source).all(|(_, len)| len == 2) {
-        return BreakSpelling::Crlf;
-    }
-    let work = crate::layout::LayoutWorkCounter::default();
-    let inside = token_breaks(&mut TreeNodes::new(tree, source, &work), NodeIndex::ROOT, source, table, layout);
-    BreakSpelling::of_breaks(source, &inside)
-}
-
-/// The line starts `walk` finds inside its tokens and entries
-/// (`line_starts_inside_tokens`).
-fn starts_inside(walk: &crate::trivia_table::Walk, source: &[u8]) -> Vec<u32> {
-    let mut spans: Vec<(u32, u32)> = walk.tokens.iter().map(|token| (token.start, token.end)).collect();
-    spans.extend(walk.entries.iter().map(|&entry| walk.span(entry)));
-    spans.sort_unstable();
-    let mut starts = Vec::new();
-    let mut broken = walk.broken.iter().copied().peekable();
-    for (start, end) in spans {
-        while broken.next_if(|&at| at < start).is_some() {}
-        if broken.peek() == Some(&start) {
-            starts.push(start);
-        }
-        let mut at = start;
-        while let Some(found) = source.get(Span { start: at, end }.range()).and_then(|text| text.iter().position(|&byte| byte == b'\n')) {
-            let line = at + crate::types::narrow(found) + 1;
-            if line >= end {
-                break;
-            }
-            starts.push(line);
-            at = line;
-        }
-    }
-    starts.dedup();
-    starts
-}
-
 /// What kind of region of a source did not parse: an ERROR node error
 /// recovery wrapped source in, or a MISSING node it inserted, with the node it
 /// was inserted into.
@@ -404,9 +300,11 @@ struct ParsedSource<G: EngineGrammar> {
     grammar: G,
     tree: tree_sitter::Tree,
     source: Box<str>,
-    /// How the source spells its line breaks outside tokens
-    /// (`break_spelling`, `SourceTable::breaks_spelled`).
-    breaks: crate::line_endings::BreakSpelling,
+    /// Whether the source holds a `\r`: without one, each break is a `\n`.
+    holds_cr: bool,
+    /// The facts of the source's bytes (`byte_facts`), found on the first
+    /// slice whose line breaks are respelled or whose lines are moved.
+    facts: std::sync::OnceLock<crate::byte_facts::ByteFacts>,
     /// How many nodes the tree holds, stamped when it is made: the descendant
     /// indexes that name one (`names`).
     nodes: u32,
@@ -452,7 +350,8 @@ impl<G: EngineGrammar> HeapBytes for ParsedSource<G> {
             grammar: _,
             tree: _,
             source,
-            breaks: _,
+            holds_cr: _,
+            facts,
             nodes: _,
             caches: ReadCaches { lines, slots, items },
             trivia,
@@ -467,6 +366,7 @@ impl<G: EngineGrammar> HeapBytes for ParsedSource<G> {
             + lines.get().map_or(0, HeapBytes::heap_bytes)
             + trivia.heap_bytes()
             + depth_members.get().map_or(0, HeapBytes::heap_bytes)
+            + facts.get().map_or(0, HeapBytes::heap_bytes)
             + options.heap_bytes()
             + locked(slots).allocation()
             + locked(items).allocation()
@@ -526,9 +426,15 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// (`utf8::Text`): a parsed tree's `str`, or a source entry's bytes.
     fn source(&self) -> crate::utf8::Text<'_>;
 
-    /// How the source spells its line breaks outside tokens, stamped when it
-    /// was parsed (`break_spelling`, `SourceTable::breaks_spelled`).
-    fn breaks(&self) -> crate::line_endings::BreakSpelling;
+    /// The facts of the source's bytes, which the writer asks of any slice of
+    /// them (`byte_facts`).
+    fn byte_facts(&self) -> &crate::byte_facts::ByteFacts;
+
+    /// How the source spells its line breaks outside tokens
+    /// (`ByteFacts::spelling`).
+    fn breaks(&self) -> crate::line_endings::BreakSpelling {
+        self.byte_facts().spelling()
+    }
 
     /// The id a read of this backer stamps into the handles it mints; none
     /// for a backer over records, whose nodes are named by their ids.
@@ -1018,10 +924,11 @@ pub trait Backing<G: EngineGrammar>: Sized {
     }
 
     /// The lines under the node at `index` that begin inside a token
-    /// (`line_starts_inside_tokens`); `None` past the tree's last node.
+    /// (`ByteFacts::lines`); `None` past the tree's last node.
     #[must_use]
     fn line_starts_inside_tokens(&self, index: NodeIndex) -> Option<Vec<u32>> {
-        lookups(self).line_starts(index)
+        let kid = node(&mut self.nodes(), index)?;
+        Some(self.byte_facts().lines(kid.span()))
     }
 
     /// Every ERROR and MISSING region of the parse (`error_regions`).
@@ -1191,8 +1098,15 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
         crate::utf8::Text::Str(&self.parsed.source)
     }
 
+    fn byte_facts(&self) -> &crate::byte_facts::ByteFacts {
+        self.parsed.facts.get_or_init(|| {
+            self.grew();
+            crate::byte_facts::ByteFacts::of(&self.parsed.tree, self.parsed.source.as_bytes(), G::WHITESPACE, &self.parsed.options)
+        })
+    }
+
     fn breaks(&self) -> crate::line_endings::BreakSpelling {
-        self.parsed.breaks
+        if self.parsed.holds_cr { self.byte_facts().spelling() } else { crate::line_endings::BreakSpelling::Lf }
     }
 
     fn handle_tree(&self) -> Option<TreeId> {
@@ -1362,7 +1276,8 @@ pub struct Records<'a, G: EngineGrammar> {
     /// names.
     read: crate::arena::Address,
     text: &'a [u8],
-    breaks: crate::line_endings::BreakSpelling,
+    /// The facts of the source's bytes, kept with its entry.
+    facts: &'a crate::byte_facts::ByteFacts,
     caches: ReadCaches,
     options: &'a ResolvedOptions,
     store: TriviaStore<G::Trivia>,
@@ -1436,8 +1351,8 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
         crate::utf8::Text::Bytes(self.text)
     }
 
-    fn breaks(&self) -> crate::line_endings::BreakSpelling {
-        self.breaks
+    fn byte_facts(&self) -> &crate::byte_facts::ByteFacts {
+        self.facts
     }
 
     fn handle_tree(&self) -> Option<TreeId> {
@@ -1700,8 +1615,8 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     ///
     /// What reading the read's side record and its source's entry refuses.
     pub fn of_read(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, read: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
-        let text = crate::arena::source::text(built, crate::arena::read_source(built, read)?)?;
-        let breaks = crate::arena::read_breaks(built, read)?;
+        let source = crate::arena::read_source(built, read)?;
+        let text = crate::arena::source::text(built, source)?;
         Ok(Self {
             grammar: engine.grammar,
             built,
@@ -1712,7 +1627,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             entry_starts: PerCall::default(),
             read,
             text,
-            breaks,
+            facts: built.byte_facts(source),
             caches: ReadCaches::default(),
             options: &engine.options,
             store: engine.written.clone(),
@@ -2459,7 +2374,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         };
         let (kind, span) = (self.tree.read_ctx().stamped_kind(kid.grammar, kid.display), kid.span());
         if kind == KindId::ERROR {
-            let text = TriviaText::of_source(KindId::ERROR, self.tree.source(), span, None);
+            let text = TriviaText::of_error(self.tree.source(), span, self.tree.byte_facts());
             return Some(SideEntry::Source { kind, span, entry: TriviaEntry::new(SlotValue::Node(G::Trivia::from_text(text))) });
         }
         let TriviaEntry::Record(mut record) = entry else { return None };
@@ -2567,7 +2482,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
                 let (before, after) = crate::trivia_table::line_breaks_beside(tree.source().as_bytes(), kid.span(), kid.grammar);
                 let breaks = (before, crate::trivia_table::beyond_own_break(after, tree.options().ends_line(kid.grammar)));
                 if let crate::trivia_table::Assigned::Error(_) = assigned {
-                    let text = TriviaText::of_source(kid.grammar, tree.source(), kid.span(), None);
+                    let text = TriviaText::of_error(tree.source(), kid.span(), tree.byte_facts());
                     return Some((SideEntry::Source { kind: kid.grammar, span: kid.span(), entry: entry(SlotValue::Node(G::Trivia::from_text(text))) }, breaks));
                 }
                 let coord = ctx.coordinate_of(&self.nodes.counted(kid));
@@ -2865,29 +2780,6 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         });
     }
 
-    /// The lines under the node at `index` that begin inside a token
-    /// (`line_starts_inside_tokens`); `None` past the tree's last node.
-    fn line_starts(&mut self, index: NodeIndex) -> Option<Vec<u32>> {
-        self.kid(index)?;
-        #[cfg(feature = "arena")]
-        if let Navigation::Runs(runs) = &mut self.nodes {
-            return runs.line_starts(index, self.tree.source().as_bytes(), G::WHITESPACE).ok();
-        }
-        Some(line_starts_inside_tokens(&mut self.nodes, index, self.tree.source().as_bytes(), G::WHITESPACE))
-    }
-
-    /// The line breaks that are bytes of a token under the node at `index`,
-    /// `layout` naming the kinds whose text ends in layout (`token_breaks`);
-    /// `None` past the tree's last node.
-    fn token_breaks(&mut self, index: NodeIndex, layout: &dyn Fn(KindId) -> bool) -> Option<Vec<u32>> {
-        self.kid(index)?;
-        #[cfg(feature = "arena")]
-        if let Navigation::Runs(runs) = &mut self.nodes {
-            return runs.token_breaks(index, self.tree.source().as_bytes(), G::WHITESPACE, layout).ok();
-        }
-        Some(token_breaks(&mut self.nodes, index, self.tree.source().as_bytes(), G::WHITESPACE, layout))
-    }
-
     /// The trailing choice of the node at `index` (`NodeLayout::trailing`):
     /// whether the delimiters its read stamps on it hold `TRAILING`; none
     /// for a node that is no list with an optional flank.
@@ -3076,13 +2968,14 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for Seating<'_, G, B> {
         tree.holds(at).then_some(tree.source().as_bytes())
     }
 
+    fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
+        let tree = self.tree();
+        tree.holds(at).then(|| tree.byte_facts())
+    }
+
     fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
         let tree = self.tree();
-        if tree.holds(at) {
-            tree.breaks()
-        } else {
-            crate::line_endings::BreakSpelling::Other
-        }
+        if tree.holds(at) { tree.breaks() } else { crate::line_endings::BreakSpelling::Other }
     }
 
     fn kind_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<KindId> {
@@ -3094,14 +2987,6 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for Seating<'_, G, B> {
         if let Some((mut lookups, named)) = self.own(at) {
             lookups.for_each_descendant(named.index, visit);
         }
-    }
-
-    fn line_starts_inside_tokens(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
-        self.own(at).and_then(|(mut lookups, named)| lookups.line_starts(named.index)).unwrap_or_default()
-    }
-
-    fn token_breaks(&self, at: crate::slot::NodeIdOrCoordinate<'_>, layout: &dyn Fn(KindId) -> bool) -> Vec<u32> {
-        self.own(at).and_then(|(mut lookups, named)| lookups.token_breaks(named.index, layout)).unwrap_or_default()
     }
 
     fn slot_layouts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<crate::layout::SlotLayout> {
@@ -3278,29 +3163,21 @@ impl<G: EngineGrammar> Engine<G> {
             format!("parse failed (source: {snippet:?})")
         })?;
         let nodes = crate::read::descendant_count(&tree.root_node());
-        let breaks = self.break_spelling(&tree, source);
-        Ok(self.tree_of(tree, Box::from(source), breaks, nodes, tree_id))
-    }
-
-    /// How `source`, parsed as `tree`, spells its line breaks outside tokens
-    /// (`break_spelling`), the kinds whose text ends in layout read from
-    /// the engine's options (`options::KindFlags::LAYOUT_BREAKS`).
-    fn break_spelling(&self, tree: &tree_sitter::Tree, source: &str) -> crate::line_endings::BreakSpelling {
-        let options = &self.options;
-        break_spelling(tree, source.as_bytes(), G::WHITESPACE, &|kind| options.kind_has(kind, crate::options::KindFlags::LAYOUT_BREAKS))
+        Ok(self.tree_of(tree, Box::from(source), nodes, tree_id))
     }
 
     /// A tree of this engine over `tree` and its `source`, read under the
     /// engine's options.
-    fn tree_of(&self, tree: tree_sitter::Tree, source: Box<str>, breaks: crate::line_endings::BreakSpelling, nodes: u32, tree_id: TreeId) -> ParsedTree<G> {
+    fn tree_of(&self, tree: tree_sitter::Tree, source: Box<str>, nodes: u32, tree_id: TreeId) -> ParsedTree<G> {
         let work = crate::layout::LayoutWorkCounter::default();
         let entries = self.grammar.surface_kinds().named_extras || TreeNodes::new(&tree, source.as_bytes(), &work).holds_error(NodeIndex::ROOT);
         let parsed = ParsedSource {
             grammar: self.grammar,
             nodes,
             tree,
+            holds_cr: source.as_bytes().contains(&b'\r'),
+            facts: std::sync::OnceLock::new(),
             source,
-            breaks,
             caches: ReadCaches::default(),
             trivia: Placement::new(self.grammar.surface_kinds()),
             depth_members: std::sync::OnceLock::new(),
@@ -3398,9 +3275,8 @@ impl<G: EngineGrammar> Engine<G> {
         let grammar = self.grammar;
         let mut built = self.written.built_mut();
         let entry = built.intern(source).map_err(|refusal| refusal.to_string())?;
-        let breaks = self.break_spelling(&tree, source);
         let mut writer = crate::arena::ParsedWriter::new(&mut built);
-        let read = match writer.open_read(entry, breaks) {
+        let read = match writer.open_read(entry) {
             Ok(read) => read,
             Err(refusal) => return Err(Self::given_back(refusal.to_string(), writer.abandon(entry))),
         };
@@ -3661,12 +3537,13 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
     fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         use crate::arena::ArenaRead;
         if self.built.read_record(record.at) && G::shape(record.kind).is_none() {
-            let unread = || -> Result<&[u8], crate::arena::ArenaError> {
-                let span = crate::arena::SideRecord::read_slots(self.built, crate::arena::side_of(self.built, record.at)?)?.at.ok_or(crate::arena::ArenaError::Malformed { what: "parsed record span", word: record.at.0 })?;
-                self.built.text_of(span)
+            let bytes = || -> Result<_, crate::arena::ArenaError> {
+                let at = crate::arena::SideRecord::read_slots(self.built, crate::arena::side_of(self.built, record.at)?)?.at;
+                let (at, span) = at.and_then(|at| Some((at, crate::arena::text_span(at)?))).ok_or(crate::arena::ArenaError::Malformed { what: "parsed record span", word: record.at.0 })?;
+                Ok((self.built.text_of(at)?, self.built.byte_facts(at.entry()).of_part(span)))
             };
-            let text = unread().map_err(crate::render::RenderError::Record)?;
-            return crate::trivia::TriviaText::write(record.kind, text, w);
+            let (text, facts) = bytes().map_err(crate::render::RenderError::Record)?;
+            return crate::trivia::TriviaText::write(record.kind, text, Some(&facts), w);
         }
         (self.admit)(record.kind).map_err(crate::render::RenderError::Record)?;
         let store = held
@@ -3818,6 +3695,10 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
         Some(self.holding(at)?.source().as_bytes())
     }
 
+    fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
+        self.holding(at).map(B::byte_facts)
+    }
+
     fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
         self.holding(at).map_or(crate::line_endings::BreakSpelling::Other, B::breaks)
     }
@@ -3830,14 +3711,6 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
         if let Some(seating) = self.seating(at) {
             seating.for_each_descendant(at, visit);
         }
-    }
-
-    fn line_starts_inside_tokens(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
-        self.seating(at).map_or_else(Vec::new, |seating| seating.line_starts_inside_tokens(at))
-    }
-
-    fn token_breaks(&self, at: crate::slot::NodeIdOrCoordinate<'_>, layout: &dyn Fn(KindId) -> bool) -> Vec<u32> {
-        self.seating(at).map_or_else(Vec::new, |seating| seating.token_breaks(at, layout))
     }
 
     fn sides(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<Box<dyn crate::trivia::FramedTrivia>> {
@@ -4123,40 +3996,46 @@ mod tests {
         parser.parse(source, None).unwrap()
     }
 
+    /// The facts of `source`'s bytes, by `options`' kinds.
+    fn facts(source: &str, options: &ResolvedOptions) -> crate::byte_facts::ByteFacts {
+        crate::byte_facts::ByteFacts::of(&rust_tree(source), source.as_bytes(), &TEST_WHITESPACE, options)
+    }
+
+    /// `ResolvedOptions` by which a line comment's text ends in layout.
+    fn line_comments_end_in_layout() -> ResolvedOptions {
+        let comment = kind_id("line_comment").index();
+        let mut kind_flags = vec![crate::options::KindFlags::NONE; comment + 1];
+        kind_flags[comment] = crate::options::KindFlags::LAYOUT_BREAKS;
+        ResolvedOptions { kind_flags: Box::leak(kind_flags.into_boxed_slice()), ..ResolvedOptions::default() }
+    }
+
     #[test]
     fn a_line_inside_a_string_or_block_comment_starts_inside_a_token() {
         let source = "fn f() {\n    let s = \"a\n  b\";\n    /* x\n  y\n*/\n    g();\n}\n";
-        let tree = rust_tree(source);
         let b = source.find("  b").unwrap();
         let y = source.find("  y").unwrap();
         let close = source.find("*/").unwrap();
-        let work = crate::layout::LayoutWorkCounter::default();
-        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes(), &TEST_WHITESPACE), vec![crate::types::narrow(b), crate::types::narrow(y), crate::types::narrow(close)]);
+        assert_eq!(facts(source, &ResolvedOptions::default()).lines(Span::whole(source.as_bytes())), [b, y, close].map(crate::types::narrow));
     }
 
     #[test]
     fn a_line_break_is_a_token_s_byte_inside_a_token_alone_and_no_break_between_the_tokens_of_an_error_is_one() {
-        let comment = |kind: KindId| kind == kind_id("line_comment");
-        let breaks = |source: &str| {
-            let tree = rust_tree(source);
-            let work = crate::layout::LayoutWorkCounter::default();
-            let mut nodes = TreeNodes::new(&tree, source.as_bytes(), &work);
-            token_breaks(&mut nodes, NodeIndex::ROOT, source.as_bytes(), &TEST_WHITESPACE, &comment)
-        };
+        let breaks = |source: &str| facts(source, &line_comments_end_in_layout()).breaks(Span::whole(source.as_bytes()));
         let at = |source: &str, line: &str| crate::types::narrow(source.find(line).expect("the line")) - 1;
         let source = "fn f() {\r\n    let s = \"a\r\n  b\"; // c\r\n    /* x\n  y\r\n*/\r\n    g();\r\n}\r\n";
         assert_eq!(breaks(source), [at(source, "  b"), at(source, "  y"), at(source, "*/")]);
         let broken = "fn a() {}\r\nfn f() {\r\n    b(;\r\n    c(\"a\r\n  b\");\r\nfn g() {}\r\n";
         assert!(rust_tree(broken).root_node().has_error());
         assert_eq!(breaks(broken), [at(broken, "  b\"")]);
+        let escaped = "const S: &str = \"a\\\r\n b\";\n";
+        let line = at(escaped, " b\"");
+        assert_eq!(breaks(escaped), [line - 1, line], "a `\\r\\n` split between two tokens lies in the one that holds its `\\n`, and the `\\r` that ends the other is a break of its own for a slice that ends there");
     }
 
     #[test]
     fn lines_between_tokens_start_outside_every_token() {
         let source = "fn f() {\n    g();\n    // c\n    h();\n}\n// d\nfn i() {}\n";
-        let tree = rust_tree(source);
-        let work = crate::layout::LayoutWorkCounter::default();
-        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes(), &TEST_WHITESPACE), Vec::<u32>::new());
+        assert!(facts(source, &ResolvedOptions::default()).is_plain());
     }
 
     const FNS: &str = "fn a() {}\nmod m { fn b() -> u8 { 0 } fn _c() {} }\nfn _d() { fn e() {} }\n";
@@ -4476,14 +4355,14 @@ mod tests {
     }
 
     #[test]
-    fn an_error_in_a_side_reads_as_its_kind_and_source_text_alone() {
+    fn an_error_in_a_side_reads_as_its_source_text_and_the_facts_of_its_bytes() {
         let (tree, _) = parsed("fn f() {} @@ fn g() {}");
         let sides = (0..crate::read::descendant_count(&tree.tree().root_node()))
             .map(NodeIndex::new)
             .flat_map(|at| [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner].map(|side| tree.trivia_side(at, side)))
             .flatten()
             .collect::<Vec<_>>();
-        let text = TriviaText { kind: KindId(u16::MAX), text: "@@".to_owned(), span: None, before: None, after: None };
+        let text = TriviaText { facts: Some(Box::new(crate::byte_facts::PLAIN.clone())), ..TriviaText::of(KindId::ERROR, "@@") };
         assert_eq!(sides, [TriviaEntry::new(SlotValue::Node(TestTrivia::Text(text)))]);
     }
 
@@ -4493,7 +4372,7 @@ mod tests {
         let f = index_of_kind(&tree, "function_item", 0);
         let g = index_of_kind(&tree, "function_item", 1);
         let a = index_of_kind(&tree, "expression_statement", 0);
-        let written = vec![TriviaEntry::new(SlotValue::Node(TestTrivia::Text(TriviaText { kind: KindId(1), text: "// w".to_owned(), span: None, before: None, after: None })))];
+        let written = vec![TriviaEntry::new(SlotValue::Node(TestTrivia::Text(TriviaText { kind: KindId(1), text: "// w".to_owned(), span: None, before: None, after: None, facts: None })))];
         tree.write_trivia_side(a, TriviaSide::Leading, written.clone()).expect("a side write");
         assert_eq!(tree.trivia_side(a, TriviaSide::Leading), written);
         let mut lookups = lookups(&tree);
@@ -4781,10 +4660,7 @@ mod tests {
     #[test]
     fn the_line_breaks_that_end_a_line_terminated_kind_s_token_are_layout_and_any_other_is_its_own() {
         use crate::line_endings::BreakSpelling;
-        let comment = kind_id("line_comment").index();
-        let mut kind_flags = vec![crate::options::KindFlags::NONE; comment + 1];
-        kind_flags[comment] = crate::options::KindFlags::LAYOUT_BREAKS;
-        let options = ResolvedOptions { kind_flags: Box::leak(kind_flags.into_boxed_slice()), ..ResolvedOptions::default() };
+        let options = line_comments_end_in_layout();
         let doc = "fn f() {}\n/// a\r\nfn g() {}\n";
         assert_eq!(parsed_with(doc, options.clone()).0.breaks(), BreakSpelling::Other, "the `\\r\\n` a doc comment's token ends with is its line's break");
         assert_eq!(root_rendered_with(doc, Some(&options)).0, "fn f() {}\n/// a\nfn g() {}\n");

@@ -214,11 +214,9 @@ fn root_descents<G: EngineGrammar + Copy>(name: &str, grammar: G, options: fn() 
 }
 
 /// The lines under the root of `source` that begin inside a token, as its
-/// tree's source table gives them.
+/// tree gives them.
 fn line_starts<G: EngineGrammar>(grammar: G, options: ResolvedOptions, source: &str) -> Vec<u32> {
-    let parsed = parsed(grammar, options, source);
-    let root = parsed.row_coordinate(NodeIndex::ROOT).expect("the root's coordinate");
-    let starts = sittir_core::render::SourceTable::line_starts_inside_tokens(&parsed.seating(), (&root).into());
+    let starts = parsed(grammar, options, source).byte_facts().lines(sittir_core::types::Span::whole(source));
     assert!(starts.iter().all(|&at| source.is_char_boundary(at as usize) && source.as_bytes()[at as usize - 1] == b'\n'), "{source:?}: {starts:?}");
     starts
 }

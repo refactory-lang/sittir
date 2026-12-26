@@ -505,9 +505,6 @@ impl HeapBytes for DepthMembers {
 pub struct Walk {
     pub tokens: Vec<Span>,
     pub entries: Vec<NodeIndex>,
-    /// Where each token and entry ends whose text goes on after the line
-    /// break it ends in (`Kid::breaks_inside_text`), in source order.
-    pub(crate) broken: Vec<u32>,
     /// The bounds the walk folded into the nodes it was inside (`Bounds`):
     /// one for each token it pushed inside a node and one for each node it
     /// left inside another.
@@ -576,7 +573,6 @@ pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8], table: &
     let mut spans = Spans { base: index, spans: vec![(0, 0); nodes.kid(index).count as usize] };
     let mut tokens: Vec<Span> = Vec::new();
     let mut entries: Vec<NodeIndex> = Vec::new();
-    let mut broken: Vec<u32> = Vec::new();
     let mut frames: Vec<Frame> = Vec::new();
     let mut folds = 0;
     let hidden = |from: u32, to: u32| {
@@ -642,13 +638,10 @@ pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8], table: &
         if let Some(frame) = frames.last_mut() {
             frame.at = end;
         }
-        if kid.breaks_inside_text(source, table) {
-            broken.push(end);
-        }
         Visit::Pass
     });
     tokens.sort_by_key(|token| (token.start, token.end));
-    Walk { tokens, entries, broken, folds, spans }
+    Walk { tokens, entries, folds, spans }
 }
 
 /// Where the assignment puts an entry of a gap.

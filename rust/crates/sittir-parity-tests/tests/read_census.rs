@@ -404,7 +404,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
                 starts: sittir_core::arena::read_entry_starts(arena, read).expect("the read's starts").map(<[u32]>::to_vec),
                 ..SideRecord::default()
             };
-            let own = encoded(&SideRecord::of_read(parsed.source, sittir_core::arena::read_breaks(arena, parsed.read).expect("the source's line breaks"))).len() as u64;
+            let own = encoded(&SideRecord::of_read(parsed.source)).len() as u64;
             let spans = encoded(&spans_and_starts).len() as u64;
             tally.read_sides.add(own + spans);
             allocated(&mut tally, read, own);
@@ -667,7 +667,6 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
                     ("aliased", facts.alias.is_some()),
                     ("field", facts.field.is_some()),
                     ("named", facts.named),
-                    ("abuts_next", facts.abuts_next),
                     ("inner", inner > 0),
                     ("zero_width", span.start == span.end),
                     ("error_kind", facts.kind == KindId::ERROR),
@@ -1070,7 +1069,7 @@ fn cell_holds_row_kind(cell: KindId, row: sittir_core::arena::side::NodeFacts) -
 
 #[test]
 fn a_cell_holding_the_grammar_kind_of_a_row_stamped_as_another_does_not_match() {
-    let row = sittir_core::arena::side::NodeFacts { kind: KindId(1), field: None, alias: Some(KindId(2)), named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
+    let row = sittir_core::arena::side::NodeFacts { kind: KindId(1), field: None, alias: Some(KindId(2)), named: true, extra: false, missing: false, holds_error: false };
     assert!(cell_holds_row_kind(KindId(2), row));
     assert!(!cell_holds_row_kind(KindId(1), row));
     assert!(cell_holds_row_kind(KindId(1), sittir_core::arena::side::NodeFacts { alias: None, ..row }));

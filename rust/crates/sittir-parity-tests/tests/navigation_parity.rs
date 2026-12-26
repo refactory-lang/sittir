@@ -135,7 +135,7 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
             }
             let _ = writeln!(edges, "{at} spelled end {:?}", seating.spelled_end_kind(place).map(kind_text::<G>));
             let _ = writeln!(depths, "{at} {}", seating.depth_move(place));
-            let _ = writeln!(lines, "{at} {:?}", seating.line_starts_inside_tokens(place));
+            let _ = writeln!(lines, "{at} {:?}", seating.byte_facts(place).map_or_else(Vec::new, |facts| facts.lines(kid.span())));
         }
         let layouts: Vec<String> = records
             .slot_layouts(kid.index)

@@ -11,6 +11,7 @@
 
 pub mod boundary;
 pub mod break_output;
+pub mod byte_facts;
 pub mod classify;
 pub mod codec;
 pub mod delimiters;

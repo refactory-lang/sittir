@@ -155,10 +155,9 @@ pub struct Hydration<'a> {
     /// Where the walk keeps the read's root's starts (`SideRecord::starts`),
     /// in the order it placed each side and set each item apart.
     starts: Option<Vec<u32>>,
-    /// The grammar's whitespace table (`EngineGrammar::WHITESPACE`), by which
-    /// a token's text goes on after the line break it ends in
-    /// (`Kid::breaks_inside_text`).
-    whitespace: &'static crate::render::WhitespaceTable,
+    /// The source's tokens as the walk meets them, which its end reads the
+    /// facts of the source's bytes from.
+    tokens: Option<crate::byte_facts::Tokens<'a>>,
     /// The slot of the cell the child a walk is about to hydrate goes to,
     /// with that child's descendant index (`hydrate_value`): the record that
     /// child opens takes it (`OpenRun::cell`).
@@ -208,9 +207,8 @@ struct Beside {
     /// Whether it is at the top of its holder's run: met with no row open.
     top: bool,
     /// Whether a leaf cell of its holder states every fact its row holds:
-    /// its `TextRef` the row's kind, its slot the row's field, the source
-    /// whether it abuts the next token (`NodeFacts::abuts_next_in`), and the
-    /// row named, as every leaf a slot holds is, and no alias.
+    /// its `TextRef` the row's kind, its slot the row's field, and the row
+    /// named, as every leaf a slot holds is, and no alias.
     stated: bool,
     /// Whether a cell of its holder states it in its place, so the written
     /// run holds no entry of it: the record the cell names, or the row of a
@@ -236,6 +234,10 @@ pub trait HydrateInto: RecordSpace {
 
     /// The read's entry starts, which its end writes beside its spans.
     fn keep_starts(&mut self, starts: Option<Vec<u32>>);
+
+    /// The facts of the source's bytes, which its end keeps with the
+    /// source's entry.
+    fn keep_facts(&mut self, facts: crate::byte_facts::ByteFacts);
 
     /// The record at `at`, which lay inside a unit, is named by no run.
     fn leaves_unwritten(&mut self, at: Address);
@@ -272,6 +274,10 @@ impl HydrateInto for super::ParsedWriter<'_> {
 
     fn keep_starts(&mut self, starts: Option<Vec<u32>>) {
         super::ParsedWriter::keep_starts(self, starts);
+    }
+
+    fn keep_facts(&mut self, facts: crate::byte_facts::ByteFacts) {
+        super::ParsedWriter::keep_facts(self, facts);
     }
 
     fn leaves_unwritten(&mut self, at: Address) {
@@ -428,14 +434,14 @@ impl OpenRun {
     /// Whether the record's slot and its kind state every fact of its node,
     /// `facts`, so its side record keeps none: a record its walk was handed
     /// the slot of (`cell`), under no extra or `ERROR`, of the kind its
-    /// facts name, `kind`, with no alias, no extra, `MISSING` or abutting
-    /// token and holding no error, its field its slot's, and named, as every
-    /// record a slot holds is.
+    /// facts name, `kind`, with no alias, no extra or `MISSING` and holding
+    /// no error, its field its slot's, and named, as every record a slot
+    /// holds is.
     fn states(&self, facts: NodeFacts, kind: KindId, held_by_error: bool) -> bool {
         self.cell.is_some_and(|cell| {
             !(self.within || held_by_error)
                 && facts.alias.is_none()
-                && !(facts.extra || facts.missing || facts.holds_error || facts.abuts_next)
+                && !(facts.extra || facts.missing || facts.holds_error)
                 && facts.kind == kind
                 && facts.field == cell.field
                 && facts.named
@@ -949,8 +955,8 @@ fn extra_walk<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>
 impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
-    pub(crate) fn new(tree: &'a mut dyn HydrateInto, whitespace: &'static crate::render::WhitespaceTable) -> Self {
-        Self { tree, whitespace, extras: None, runs: Vec::new(), open: 0, opened: 0, met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, starts: None, slot: None }
+    pub(crate) fn new(tree: &'a mut dyn HydrateInto) -> Self {
+        Self { tree, extras: None, runs: Vec::new(), open: 0, opened: 0, met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, starts: None, tokens: None, slot: None }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
@@ -961,7 +967,7 @@ impl<'a> Hydration<'a> {
 
     /// What navigation reads of `node`, `kid` its facts.
     fn facts_of(&self, kid: &crate::nodes::Kid, node: &crate::tree_sitter::Node<'_>) -> NodeFacts {
-        let facts = NodeFacts { abuts_next: abuts_next(self.text, self.whitespace, kid, node), ..NodeFacts::of(kid, node.is_missing(), node.has_error() || node.is_missing() || kid.error()) };
+        let facts = NodeFacts::of(kid, node.is_missing(), node.has_error() || node.is_missing() || kid.error());
         match self.stamp {
             Some(decided) => NodeFacts { alias: Some(decided(kid.grammar, kid.display)).filter(|kind| *kind != kid.grammar), ..facts },
             None => NodeFacts { alias: None, ..facts },
@@ -1085,7 +1091,6 @@ impl<'a> Hydration<'a> {
     /// and its slot's shape, whether the cell states that row
     /// (`Beside::stated`).
     fn describe(&mut self, draft: Draft, row: NodeIndex, site: CellSite, leaf: Option<(KindId, CellShape)>) -> Result<(), ArenaError> {
-        let (text, whitespace) = (self.text, self.whitespace);
         let outside = ArenaError::Malformed { what: "cell row outside its holder's run", word: row.0 };
         let open = self.runs[..self.open].iter_mut().rfind(|open| open.at == draft.at).ok_or(outside.clone())?;
         if open.index == Some(row) {
@@ -1093,10 +1098,10 @@ impl<'a> Hydration<'a> {
             return Ok(());
         }
         let entry = open.entry_of(row).ok_or(outside)?;
-        if let RunEntry::Row { site: described, facts, span, .. } = &mut open.entries[entry] {
+        if let RunEntry::Row { site: described, facts, .. } = &mut open.entries[entry] {
             *described = Some(site);
             if let Some((kind, cell)) = leaf {
-                let stated = facts.alias.is_none() && facts.kind == kind && facts.field == cell.field && facts.named && facts.abuts_next == NodeFacts::abuts_next_in(text, *span, kind, whitespace);
+                let stated = facts.alias.is_none() && facts.kind == kind && facts.field == cell.field && facts.named;
                 open.beside[entry].stated = stated;
                 open.stated |= stated;
             }
@@ -1247,6 +1252,9 @@ impl<'a> Hydration<'a> {
         let node = cursor.node();
         let kid = crate::nodes::Kid::of(&node, crate::read::index_of(cursor), crate::read::field_id(cursor));
         self.leave_errors(kid.index.get())?;
+        if let Some(tokens) = &mut self.tokens {
+            tokens.meet(&kid, &node);
+        }
         let facts = self.facts_of(&kid, &node);
         let depth = self.depth_of(kid.grammar);
         let aside = kid.entry();
@@ -1296,6 +1304,14 @@ impl<'a> Hydration<'a> {
             self.finish(draft, span, parsed_side(None, None), KindId::ERROR)?;
         }
         Ok(())
+    }
+
+    /// Hands the facts of the source's bytes to its records' end, every
+    /// token met.
+    fn keep_facts(&mut self) {
+        if let Some(tokens) = self.tokens.take() {
+            self.tree.keep_facts(tokens.facts());
+        }
     }
 
     /// Writes the row of every node under the one `cursor` stands on, which
@@ -1419,18 +1435,16 @@ impl<'a> Hydration<'a> {
                 } else {
                     crate::layout_kinds::Flanks::default()
                 };
-                let mut starts = Vec::new();
                 for at in 0..run.entries.len() {
-                    match run.entries[at] {
-                        RunEntry::Record { at: record } if !run.writes(at) => self.tree.leaves_unwritten(record),
-                        RunEntry::Row { facts, span, .. } if facts.abuts_next && !run.writes(at) => starts.push(span.end),
-                        _ => {}
+                    if let RunEntry::Record { at: record } = run.entries[at] {
+                        if !run.writes(at) {
+                            self.tree.leaves_unwritten(record);
+                        }
                     }
                 }
-                let starts = (!starts.is_empty()).then_some(starts);
                 let entries = run.written_run();
                 let node = run.facts.filter(|&facts| !run.states(facts, kind, held_by_error));
-                let record = SideRecord { at, parent, held_by_error, node, flanks, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, starts, ..side };
+                let record = SideRecord { at, parent, held_by_error, node, flanks, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
                 at?
@@ -1453,26 +1467,6 @@ fn sorted(mut starts: Vec<u32>) -> Vec<u32> {
     starts.dedup();
     starts
 }
-
-/// Whether the text of the token `kid` goes on after the line break it ends
-/// in (`Kid::breaks_inside_text`), with the next token of the tree starting
-/// at its end.
-fn abuts_next(text: &[u8], whitespace: &crate::render::WhitespaceTable, kid: &crate::nodes::Kid, node: &crate::tree_sitter::Node<'_>) -> bool {
-    if kid.count != 1 && !kid.entry() || !kid.breaks_inside_text(text, whitespace) {
-        return false;
-    }
-    let mut at = *node;
-    loop {
-        if let Some(next) = at.next_sibling() {
-            return crate::types::Span::of(&next).start == kid.end;
-        }
-        match at.parent() {
-            Some(parent) => at = parent,
-            None => return false,
-        }
-    }
-}
-
 
 /// The list settings of a parsed record's side record: a list's
 /// delimiters, the trailing choice they make (`SideRecord::trailing_choice`),
@@ -1694,10 +1688,10 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 /// `into` in one walk, each naming the read's own side record `read` and
 /// stamped with its depth move, by the depth members of
 /// `kinds`, each run holding the slot content and trivia its cells cannot
-/// state, and where a token's text goes on after its line break by its
-/// table, `whitespace`: the root's record, `None` when it has none. Each extra and
-/// `ERROR` it places goes to `placed`, and where each list item the source
-/// sets apart is kept to `apart`.
+/// state: the root's record, `None` when it has none. The facts of the
+/// source's bytes, whose layout is `whitespace`'s, go to `into` too. Each
+/// extra and `ERROR` it places goes to `placed`, and where each list item
+/// the source sets apart is kept to `apart`.
 ///
 /// # Errors
 ///
@@ -1706,7 +1700,7 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, whitespace: &'static crate::render::WhitespaceTable, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>, room: &mut HydrationRoom) -> Result<Option<Address>, HydrateError> {
     crate::read::goto(cursor, NodeIndex::ROOT);
     let places = kinds.named_extras || cursor.node().has_error();
-    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, starts: Some(Vec::new()), runs: std::mem::take(&mut room.runs), ..Hydration::new(into, whitespace) };
+    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, starts: Some(Vec::new()), tokens: Some(crate::byte_facts::Tokens::new(ctx.source.as_bytes(), whitespace, ctx.read_options)), runs: std::mem::take(&mut room.runs), ..Hydration::new(into) };
     records.meet(cursor)?;
     ctx.begin_read();
     ctx.at = None;
@@ -1715,6 +1709,7 @@ pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut Read
     let root = root?;
     placed.append(&mut records.placed);
     apart.append(&mut records.apart);
+    records.keep_facts();
     Ok(match root {
         Hydrated::Record { at, .. } => Some(at),
         _ => None,
@@ -1732,7 +1727,7 @@ pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut Read
 ///
 /// What the hydration refuses; what it wrote before stays written.
 pub fn hydrate_error(cursor: &mut TreeCursor<'_>, ctx: &ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, whitespace: &'static crate::render::WhitespaceTable, into: &mut dyn HydrateInto) -> Result<Option<Address>, HydrateError> {
-    let records = &mut Hydration { read, kinds: Some(kinds), places: true, stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), ..Hydration::new(into, whitespace) };
+    let records = &mut Hydration { read, kinds: Some(kinds), places: true, stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), tokens: Some(crate::byte_facts::Tokens::new(ctx.source.as_bytes(), whitespace, ctx.read_options)), ..Hydration::new(into) };
     crate::read::goto(cursor, NodeIndex::ROOT);
     records.meet_whole(cursor)?;
     let root = records.errors.first_mut().map(|(draft, _, span)| {
@@ -1740,6 +1735,7 @@ pub fn hydrate_error(cursor: &mut TreeCursor<'_>, ctx: &ReadCtx<'_>, read: Optio
         draft.at
     });
     records.leave_errors(u32::MAX)?;
+    records.keep_facts();
     Ok(root)
 }
 
@@ -1823,7 +1819,7 @@ mod tests {
     #[test]
     fn every_entry_stays_where_a_named_record_lies_below_the_run_s_top() {
         let mut run = OpenRun::new(Address(1), None, 0, false);
-        let facts = NodeFacts { kind: KindId(8), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
+        let facts = NodeFacts { kind: KindId(8), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false };
         run.tops.push((0, None));
         run.entries.push(RunEntry::Row { facts, span: Span { start: 0, end: 4 }, inner: 1, site: None });
         run.beside.push(beside(0));

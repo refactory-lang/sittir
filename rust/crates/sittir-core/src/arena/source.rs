@@ -113,9 +113,29 @@ impl ArenaChunks {
         self.pool_hasher.hash_one(self.entry_text(at).unwrap_or_default())
     }
 
-    /// Forgets the pool entry at `at`, whose last hold is gone; an entry
-    /// the pool does not hold, a builder's, is left as it is.
+    /// What the writer asks of the bytes of the source whose entry is at
+    /// `at`, and of any slice of them, held as long as the entry is.
+    #[must_use]
+    pub fn byte_facts(&self, at: Address) -> &crate::byte_facts::ByteFacts {
+        self.facts.get(&at.0).unwrap_or(&crate::byte_facts::PLAIN)
+    }
+
+    /// Keeps `facts` with the source's entry at `at`, found as it was
+    /// parsed, unless they are plain. An entry another read of the same
+    /// text left holds the same ones.
+    pub(super) fn keep_facts(&mut self, at: Address, facts: crate::byte_facts::ByteFacts) {
+        if !facts.is_plain() {
+            self.facts.insert(at.0, facts);
+        }
+    }
+
+    /// Forgets the pool entry at `at`, whose last hold is gone, and the
+    /// facts of its bytes; an entry the pool does not hold, a builder's, is
+    /// left as it is.
     pub(super) fn forget_entry(&mut self, at: Address) {
+        if !self.facts.is_empty() {
+            self.facts.remove(&at.0);
+        }
         let hash = self.pool_hash(at);
         if let Ok(entry) = self.pool.find_entry(hash, |&held| held == at) {
             entry.remove();

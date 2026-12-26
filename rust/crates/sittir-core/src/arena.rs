@@ -74,7 +74,7 @@ pub use run_nodes::{slot_into, slots_into, NodeSite, RunNodes, RunTable, SlotHit
 #[cfg(any(test, feature = "read-counts"))]
 pub use run_nodes::slot_values_into;
 pub use text_ref::TextRef;
-pub use side::{read_breaks, read_entry_starts, read_source, replaced_list_of_read, read_spans, replaced_list, Replaced, RowFields, SideRecord, SideSlot};
+pub use side::{read_entry_starts, read_source, replaced_list_of_read, read_spans, replaced_list, Replaced, RowFields, SideRecord, SideSlot};
 
 /// A native node type's view over its records: a struct's is its
 /// `…Record<'a>`, a choice's an enum over its variants' views, chosen by the
@@ -113,7 +113,7 @@ fn entry_by_word<S>(entries: &mut Vec<S>, word: u32, word_of: impl Fn(&S) -> u32
 /// and what a chunk's metadata counts. It rises with each change of what one
 /// of them means, here and in `record-cell.ts`, whose engine starts on no
 /// other version.
-pub const CODEC_VERSION: u32 = 5;
+pub const CODEC_VERSION: u32 = 6;
 
 /// The bits of a packed address or string offset below its chunk.
 pub const CHUNK_SHIFT: u32 = 14;
@@ -608,6 +608,10 @@ pub struct ArenaChunks {
     /// and compared against its own bytes, so the table holds addresses
     /// alone (`intern`).
     pool: hashbrown::HashTable<Address>,
+    /// What the writer asks of the bytes of each source in the pool, by its
+    /// entry (`byte_facts`): none for one whose facts are plain, as most
+    /// are, nor for a builder's text. It goes with the entry's last hold.
+    facts: HashMap<u32, crate::byte_facts::ByteFacts, crate::heap::IndexState>,
     /// The hash the pool finds an entry by: keyed per arena, since the text
     /// is any caller's.
     pool_hasher: std::hash::RandomState,
@@ -631,7 +635,7 @@ impl ArenaChunks {
     /// An arena whose records' shapes are `shape`'s: the grammar's stamps.
     #[must_use]
     pub fn new(shape: ShapeOf) -> Self {
-        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), pool_hasher: std::hash::RandomState::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1, copying: copy::Copying::default() }
+        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), facts: HashMap::default(), pool_hasher: std::hash::RandomState::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1, copying: copy::Copying::default() }
     }
 
     /// A new shared words chunk of `len` words, zeroed, which builders
@@ -1023,6 +1027,7 @@ impl ArenaChunks {
         self.released = true;
         self.chunks.clear();
         self.overflow.clear();
+        self.facts.clear();
         std::mem::take(&mut self.bytes)
     }
 
@@ -1336,7 +1341,7 @@ mod tests {
         let mut arena = ArenaChunks::new(|_| None);
         let entry = arena.intern("x").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
-        let read = writer.open_read(entry, crate::line_endings::BreakSpelling::Lf).expect("its side record");
+        let read = writer.open_read(entry).expect("its side record");
         let text = TextRef::Slice { kind: crate::types::KindId(1), entry, offset: 0, len: 1 };
         for _ in 0..CHUNK_WORDS {
             writer.text_ref(&text).expect("a TextRef");
@@ -1374,7 +1379,7 @@ mod tests {
             let mut written = Vec::new();
             for (n, &entry) in entries.iter().enumerate() {
                 let mut writer = ParsedWriter::new(&mut arena);
-                let read = writer.open_read(entry, crate::line_endings::BreakSpelling::Lf).expect("its side record");
+                let read = writer.open_read(entry).expect("its side record");
                 for &(source, offset, len) in refs.iter().filter(|(source, ..)| *source == n) {
                     let text = if offset == u32::MAX { TextRef::Whole { kind: KIND, entry: entries[source] } } else { TextRef::Slice { kind: KIND, entry: entries[source], offset, len } };
                     written.push(writer.text_ref(&text).expect("a TextRef"));

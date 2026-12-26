@@ -8,7 +8,7 @@
 use sittir_core::engine::Backing as _;
 use std::ops::Range;
 
-use sittir_core::arena::{read_breaks, read_entry_starts, read_spans, Address, ArenaRead as _, RunNodes, MAX_CHUNKS};
+use sittir_core::arena::{read_entry_starts, read_spans, Address, ArenaRead as _, RunNodes, MAX_CHUNKS};
 use sittir_core::engine::Engine;
 use sittir_core::nodes::Nodes;
 use sittir_core::trivia_store::Place;
@@ -133,7 +133,6 @@ fn a_source_entry_is_its_length_and_its_bytes_and_names_no_read() {
     let at = parse.source.word() as usize;
     assert_eq!(chunk[at..at + 4], u32::try_from(source.len()).expect("a length").to_le_bytes());
     assert_eq!(&chunk[at + 4..at + 4 + source.len()], source.as_bytes(), "the bytes follow the length");
-    assert_eq!(read_breaks(&*built, parse.read), Ok(sittir_core::line_endings::BreakSpelling::Lf), "the source side record says the source breaks its lines with LF alone");
 }
 
 #[test]
