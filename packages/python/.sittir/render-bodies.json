@@ -2810,6 +2810,28 @@
 			"field": "import_from_statement_before"
 		},
 		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "lazy",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "lazy"
+						},
+						{
+							"kind": "seam",
+							"field": "lazy_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "from_keyword_before"
+		},
+		{
 			"kind": "text",
 			"text": "from"
 		},
@@ -2864,6 +2886,28 @@
 		{
 			"kind": "seam",
 			"field": "import_statement_before"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "lazy",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "lazy"
+						},
+						{
+							"kind": "seam",
+							"field": "lazy_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "import_keyword_before"
 		},
 		{
 			"kind": "text",

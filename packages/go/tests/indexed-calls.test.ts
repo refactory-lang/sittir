@@ -7,7 +7,7 @@ const engine = await sharedEngine(() => createEngine(go, { api: 'portable' }));
 
 type Held = { readonly statements: readonly { readonly values: readonly unknown[] }[] };
 const file = (value: string): string => `package p\n\nfunc g() {\n\tx := ${value}\n}\n`;
-const valueOf = (value: string): unknown => (engine.parse(file(value)).statements[0] as unknown as Held).statements[0]!.values[0];
+const valueOf = (value: string): unknown => (engine.parse(file(value)).statements![0]! as unknown as Held).statements[0]!.values[0];
 const rebuilt = (value: string): string => engine.render(engine.build.file(engine.parse(file(value)))).toString();
 
 describe('`x[y](…)` is a call with type arguments wherever the brackets can hold a type', () => {

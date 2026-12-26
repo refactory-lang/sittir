@@ -2933,6 +2933,16 @@
     "type": "import_from_statement",
     "named": true,
     "fields": {
+      "lazy": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "lazy",
+            "named": false
+          }
+        ]
+      },
       "module": {
         "multiple": false,
         "required": true,
@@ -2995,7 +3005,18 @@
   {
     "type": "import_statement",
     "named": true,
-    "fields": {},
+    "fields": {
+      "lazy": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "lazy",
+            "named": false
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": false,
       "required": true,
@@ -5732,6 +5753,10 @@
   },
   {
     "type": "lambda",
+    "named": false
+  },
+  {
+    "type": "lazy",
     "named": false
   },
   {

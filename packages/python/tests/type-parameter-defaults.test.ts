@@ -4,7 +4,7 @@ import { sharedEngine } from '@sittir/common/testing';
 import python from '../src/index.ts';
 
 const py = await sharedEngine(() => createEngine(python, { api: 'portable' }));
-const parametersOf = (source: string): unknown => (py.parse(source).statements[0] as unknown as { readonly typeParameters?: unknown }).typeParameters;
+const parametersOf = (source: string): unknown => (py.parse(source).statements![0]! as unknown as { readonly typeParameters?: unknown }).typeParameters;
 const rebuilt = (source: string): string => py.render(py.build.file(py.parse(source))).toString();
 
 describe('a type parameter takes a default', () => {

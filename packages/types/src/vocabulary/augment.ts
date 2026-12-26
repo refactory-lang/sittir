@@ -137,6 +137,7 @@ import type * as javascriptStatements from './features/javascript-statements/ind
 import type * as keyValuePairs from './features/key-value-pairs/index.ts';
 import type * as labeledControlFlow from './features/labeled-control-flow/index.ts';
 import type * as labeledStatements from './features/labeled-control-flow/labeled-statements/index.ts';
+import type * as lazyImports from './features/modules/lazy-imports/index.ts';
 import type * as letPatterns from './features/match-expressions/let-patterns/index.ts';
 import type * as lifetimes from './features/parametric-polymorphism/lifetimes/index.ts';
 import type * as lineDocComments from './features/line-doc-comments/index.ts';
@@ -5983,6 +5984,7 @@ declare module './statement.ts' {
 				features.JavaScriptModules,
 				javascriptModules.Statement.Import<G, K>['importClause']
 			>;
+			readonly lazy?: gate.In<G, features.LazyImports, lazyImports.Statement.Import<G, K>['lazy']>;
 			readonly module?: gate.In<G, features.NamedImports, namedImports.Statement.Import<G, K>['module']>;
 			readonly names?: gate.In<G, features.ImportLists, importLists.Statement.Import<G, K>['names']>;
 			readonly static?: gate.In<G, features.StaticImports, staticImports.Statement.Import<G, K>['static']>;
@@ -10211,34 +10213,42 @@ declare module './utils.ts' {
 		readonly 'statement.export.all': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'statement.export.default': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'statement.import': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.from': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.future': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.private': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.public': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.public.internal': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.public.parent': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.public.restricted': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};

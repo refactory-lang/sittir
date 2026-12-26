@@ -257,6 +257,7 @@ export function placeStatement<T>(value: T): T {
 		case TSKindId.NonlocalStatement:
 		case TSKindId.ExecStatement:
 		case TSKindId.TypeAliasStatement:
+		case TSKindId.DottedName:
 		case TSKindId.NotOperator:
 		case TSKindId.BooleanOperator:
 		case TSKindId.BinaryOperator:
@@ -290,8 +291,6 @@ export function placeStatement<T>(value: T): T {
 		case TSKindId.AssignmentUninitialized:
 		case TSKindId.AssignmentTyped:
 		case TSKindId.ExpressionStatementTuple:
-		case TSKindId.NamespaceImportDeclaration:
-		case TSKindId.Names:
 			return (
 				recordBuilders<{ readonly buildSimpleStatements: typeof buildSimpleStatements }>()?.buildSimpleStatements ??
 				buildSimpleStatements
@@ -344,6 +343,7 @@ export function place0<T>(value: T): T {
 		case TSKindId.NonlocalStatement:
 		case TSKindId.ExecStatement:
 		case TSKindId.TypeAliasStatement:
+		case TSKindId.DottedName:
 		case TSKindId.NotOperator:
 		case TSKindId.BooleanOperator:
 		case TSKindId.BinaryOperator:
@@ -376,8 +376,6 @@ export function place0<T>(value: T): T {
 		case TSKindId.AssignmentUninitialized:
 		case TSKindId.AssignmentTyped:
 		case TSKindId.ExpressionStatementTuple:
-		case TSKindId.NamespaceImportDeclaration:
-		case TSKindId.Names:
 			return (
 				recordBuilders<{ readonly buildSimpleStatementsElements: typeof buildSimpleStatementsElements }>()
 					?.buildSimpleStatementsElements ?? buildSimpleStatementsElements
@@ -583,6 +581,7 @@ export function placeSuite<T>(value: T): T {
 		case TSKindId.NonlocalStatement:
 		case TSKindId.ExecStatement:
 		case TSKindId.TypeAliasStatement:
+		case TSKindId.DottedName:
 		case TSKindId.NotOperator:
 		case TSKindId.BooleanOperator:
 		case TSKindId.BinaryOperator:
@@ -616,8 +615,6 @@ export function placeSuite<T>(value: T): T {
 		case TSKindId.AssignmentUninitialized:
 		case TSKindId.AssignmentTyped:
 		case TSKindId.ExpressionStatementTuple:
-		case TSKindId.NamespaceImportDeclaration:
-		case TSKindId.Names:
 			return (
 				hasLeading(value)
 					? (
@@ -707,6 +704,7 @@ export function place9<T>(value: T): T {
 		case TSKindId.ClassDefinition:
 		case TSKindId.DecoratedDefinition:
 		case TSKindId.Block:
+		case TSKindId.DottedName:
 		case TSKindId.NotOperator:
 		case TSKindId.BooleanOperator:
 		case TSKindId.BinaryOperator:
@@ -743,8 +741,6 @@ export function place9<T>(value: T): T {
 		case TSKindId.SuiteInline:
 		case TSKindId.SuiteBlock:
 		case TSKindId.SuiteEmpty:
-		case TSKindId.NamespaceImportDeclaration:
-		case TSKindId.Names:
 			return (
 				recordBuilders<{ readonly buildElseClause: typeof buildElseClause }>()?.buildElseClause ?? buildElseClause
 			)(placeSuite(value) as never) as T;
@@ -919,6 +915,7 @@ export function place13<T>(value: T): T {
 		case TSKindId.ClassDefinition:
 		case TSKindId.DecoratedDefinition:
 		case TSKindId.Block:
+		case TSKindId.DottedName:
 		case TSKindId.NotOperator:
 		case TSKindId.BooleanOperator:
 		case TSKindId.BinaryOperator:
@@ -955,8 +952,6 @@ export function place13<T>(value: T): T {
 		case TSKindId.SuiteInline:
 		case TSKindId.SuiteBlock:
 		case TSKindId.SuiteEmpty:
-		case TSKindId.NamespaceImportDeclaration:
-		case TSKindId.Names:
 			return (
 				recordBuilders<{ readonly buildElseClause: typeof buildElseClause }>()?.buildElseClause ?? buildElseClause
 			)(placeSuite(value) as never) as T;
@@ -1020,6 +1015,7 @@ export function place14<T>(value: T): T {
 		case TSKindId.ClassDefinition:
 		case TSKindId.DecoratedDefinition:
 		case TSKindId.Block:
+		case TSKindId.DottedName:
 		case TSKindId.NotOperator:
 		case TSKindId.BooleanOperator:
 		case TSKindId.BinaryOperator:
@@ -1056,8 +1052,6 @@ export function place14<T>(value: T): T {
 		case TSKindId.SuiteInline:
 		case TSKindId.SuiteBlock:
 		case TSKindId.SuiteEmpty:
-		case TSKindId.NamespaceImportDeclaration:
-		case TSKindId.Names:
 			return (
 				recordBuilders<{ readonly buildFinallyClause: typeof buildFinallyClause }>()?.buildFinallyClause ??
 				buildFinallyClause
@@ -1415,6 +1409,7 @@ export function place21<T>(value: T): T {
 		case TSKindId.NonlocalStatement:
 		case TSKindId.ExecStatement:
 		case TSKindId.TypeAliasStatement:
+		case TSKindId.DottedName:
 		case TSKindId.NotOperator:
 		case TSKindId.BooleanOperator:
 		case TSKindId.BinaryOperator:
@@ -1448,8 +1443,6 @@ export function place21<T>(value: T): T {
 		case TSKindId.AssignmentUninitialized:
 		case TSKindId.AssignmentTyped:
 		case TSKindId.ExpressionStatementTuple:
-		case TSKindId.NamespaceImportDeclaration:
-		case TSKindId.Names:
 			return (
 				hasLeading(value)
 					? (
@@ -2546,17 +2539,12 @@ export function placeSimpleStatement<T>(value: T): T {
 			return value;
 		case TSKindId.ImportList:
 		case TSKindId.AliasedImport:
+		case TSKindId.DottedName:
 		case TSKindId.ParenthesizedImportList:
 			return (
 				recordBuilders<{ readonly buildFutureImportStatement: typeof buildFutureImportStatement }>()
 					?.buildFutureImportStatement ?? buildFutureImportStatement
 			)(place3(value) as never) as T;
-		case TSKindId.NamespaceImportDeclaration:
-		case TSKindId.Names:
-			return (
-				recordBuilders<{ readonly buildImportStatement: typeof buildImportStatement }>()?.buildImportStatement ??
-				buildImportStatement
-			)(place1(value) as never) as T;
 		case TSKindId.PrintArguments:
 		case TSKindId.PrintStatementChevron:
 		case TSKindId.PrintStatementPlain:
@@ -3177,6 +3165,7 @@ export function place58<T>(value: T): T {
 		case TSKindId.TypeAliasStatement:
 		case TSKindId.ClassDefinition:
 		case TSKindId.DecoratedDefinition:
+		case TSKindId.DottedName:
 		case TSKindId.NotOperator:
 		case TSKindId.BooleanOperator:
 		case TSKindId.BinaryOperator:
@@ -3210,8 +3199,6 @@ export function place58<T>(value: T): T {
 		case TSKindId.AssignmentUninitialized:
 		case TSKindId.AssignmentTyped:
 		case TSKindId.ExpressionStatementTuple:
-		case TSKindId.NamespaceImportDeclaration:
-		case TSKindId.Names:
 			return (recordBuilders<{ readonly buildBlock: typeof buildBlock }>()?.buildBlock ?? buildBlock)(
 				placeStatement(value) as never
 			) as T;
@@ -3380,6 +3367,7 @@ export function place62<T>(value: T): T {
 		case TSKindId.NonlocalStatement:
 		case TSKindId.ExecStatement:
 		case TSKindId.TypeAliasStatement:
+		case TSKindId.DottedName:
 		case TSKindId.NotOperator:
 		case TSKindId.BooleanOperator:
 		case TSKindId.BinaryOperator:
@@ -3413,8 +3401,6 @@ export function place62<T>(value: T): T {
 		case TSKindId.AssignmentUninitialized:
 		case TSKindId.AssignmentTyped:
 		case TSKindId.ExpressionStatementTuple:
-		case TSKindId.NamespaceImportDeclaration:
-		case TSKindId.Names:
 			return (
 				recordBuilders<{ readonly buildSimpleStatements: typeof buildSimpleStatements }>()?.buildSimpleStatements ??
 				buildSimpleStatements
@@ -3475,6 +3461,7 @@ export function place63<T>(value: T): T {
 		case TSKindId.ExecStatement:
 		case TSKindId.TypeAliasStatement:
 		case TSKindId.ClassDefinition:
+		case TSKindId.DottedName:
 		case TSKindId.NotOperator:
 		case TSKindId.BooleanOperator:
 		case TSKindId.BinaryOperator:
@@ -3508,8 +3495,6 @@ export function place63<T>(value: T): T {
 		case TSKindId.AssignmentUninitialized:
 		case TSKindId.AssignmentTyped:
 		case TSKindId.ExpressionStatementTuple:
-		case TSKindId.NamespaceImportDeclaration:
-		case TSKindId.Names:
 		case TSKindId.ConstructorDeclaration:
 		case TSKindId.DecoratedDefinitionClassDeclaration:
 		case TSKindId.MethodDeclaration:
@@ -3764,115 +3749,52 @@ export function objectSimpleStatements$with$statements(this: WithMembers, ...arg
 	return callSetter(this, 'statements', args);
 }
 
-export function buildImportStatement<V extends Admit<T.Names>>(
-	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildImportStatement>;
-export function buildImportStatement<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildImportStatement>;
-export function buildImportStatement<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildImportStatement>;
-export function buildImportStatement<
-	V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>
->(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildImportStatement>;
-export function buildImportStatement<
-	V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>
->(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildImportStatement>;
-export function buildImportStatement(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildImportStatement(args[0] as Parameters<typeof _buildImportStatement>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Names as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportStatement as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('ImportStatement: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildImportStatement(args[0] as Parameters<typeof _buildImportStatement>[0])
-		: _buildImportStatement(
-				(buildNames as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildImportStatement>[0]
-			);
-}
-function _buildImportStatement(value: Admit<T.Names>): T.ImportStatement.Bound {
-	const _names = hydrateStored(value);
-	const listView = ownerView(_names, '_name');
-	if (listView.length === undefined) refuseParsedStub('_names');
+export function buildImportStatement<NamesSlot extends T.ImportStatement.Config['names']>(
+	config: RefusingConfig<T.ImportStatement.Config, { names: NamesSlot }>
+): T.ImportStatement.Bound;
+export function buildImportStatement(config: T.ImportStatement.Config): T.ImportStatement.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportStatement, [config]);
+	const _lazy = strictBooleanStorage(config.lazy);
+	const _names = wrapHoisted(
+		config.names,
+		(v: readonly never[]) => (buildNames as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.Names
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_statement', { names: _names });
+	if (handle !== undefined) admitChildren(handle, 'import_statement', { lazy: _lazy, names: _names });
 	const node = {
 		$type: TSKindId.ImportStatement as const,
+		_lazy,
 		_names,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
+		lazy: objectImportStatement$lazy,
 		names: objectImportStatement$names,
-		length: listView.length,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: listOption(listView.list, 'delimiter', undefined),
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[WITH]: buildImportStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { names: objectImportStatement$with$names, [RECEIVER]: node };
+	node.$with = { lazy: objectImportStatement$with$lazy, names: objectImportStatement$with$names, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdListItems(node, heldItems(listView.list));
 	return node as unknown as T.ImportStatement.Bound;
 }
 
 function buildImportStatement$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ImportStatement.Config;
 	switch (setter) {
+		case 'lazy':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImportStatement.Config>['lazy']>) =>
+				rebuilt(node, handle, () => buildImportStatement({ ...config, lazy: value }))
+			);
 		case 'names':
 			return hoistedWith(
 				node,
@@ -3898,7 +3820,8 @@ function buildImportStatement$with(node: Held, setter: string, args: readonly un
 									make: (...items: never[]) =>
 										(buildNames as unknown as (...items: never[]) => never)(...placeEach(items, place61))
 								},
-								(value: Admit<NonNullable<T.Names>>) => _buildImportStatement(value)
+								(value: Admit<NonNullable<T.ImportStatement.Config>['names']>) =>
+									buildImportStatement({ ...config, names: value })
 							)
 						)
 					),
@@ -3913,9 +3836,15 @@ function buildImportStatement$with(node: Held, setter: string, args: readonly un
 	}
 	throw new Error(`import_statement has no $with.${setter}`);
 }
+export function objectImportStatement$lazy(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._lazy;
+}
 const objectImportStatement$names$hops: readonly HoistHop[] = [listElementsHop(undefined, 'names')];
 export function objectImportStatement$names(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_names'), objectImportStatement$names$hops, true);
+}
+export function objectImportStatement$with$lazy(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'lazy', args);
 }
 export function objectImportStatement$with$names(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'names', args);
@@ -4086,16 +4015,20 @@ export function buildImportFromStatement<
 ): T.ImportFromStatement.Bound;
 export function buildImportFromStatement(config: T.ImportFromStatement.Config): T.ImportFromStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportFromStatement, [config]);
+	const _lazy = strictBooleanStorage(config.lazy);
 	const _module = config.module;
 	const _content = kindIdStorage<NonNullable<T.ImportFromStatement['_content']>>(config.content);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_from_statement', { module: _module, content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'import_from_statement', { lazy: _lazy, module: _module, content: _content });
 	const node = {
 		$type: TSKindId.ImportFromStatement as const,
+		_lazy,
 		_module,
 		_content,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
+		lazy: objectImportFromStatement$lazy,
 		module: objectImportFromStatement$module,
 		content: objectImportFromStatement$content,
 		$render: objectRender,
@@ -4111,6 +4044,7 @@ export function buildImportFromStatement(config: T.ImportFromStatement.Config): 
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
+		lazy: objectImportFromStatement$with$lazy,
 		module: objectImportFromStatement$with$module,
 		content: objectImportFromStatement$with$content,
 		[RECEIVER]: node
@@ -4123,6 +4057,10 @@ function buildImportFromStatement$with(node: Held, setter: string, args: readonl
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ImportFromStatement.Config;
 	switch (setter) {
+		case 'lazy':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImportFromStatement.Config>['lazy']>) =>
+				rebuilt(node, handle, () => buildImportFromStatement({ ...config, lazy: value }))
+			);
 		case 'module':
 			return applySetter(args, (value: Admit<T.RelativeImport | T.DottedName>) =>
 				rebuilt(node, handle, () => buildImportFromStatement({ ...config, module: place4(value) }))
@@ -4134,11 +4072,17 @@ function buildImportFromStatement$with(node: Held, setter: string, args: readonl
 	}
 	throw new Error(`import_from_statement has no $with.${setter}`);
 }
+export function objectImportFromStatement$lazy(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._lazy;
+}
 export function objectImportFromStatement$module(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_module');
 }
 export function objectImportFromStatement$content(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_content');
+}
+export function objectImportFromStatement$with$lazy(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'lazy', args);
 }
 export function objectImportFromStatement$with$module(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'module', args);
@@ -10134,8 +10078,8 @@ export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
+				218, 212, 213, 219, 262, 214, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70,
+				71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 251, 149
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -20631,6 +20575,139 @@ export function objectCaseParenthesizedPattern$with$pattern(this: WithMembers, .
 	return callSetter(this, 'pattern', args);
 }
 
+export function buildNames<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildNames>;
+export function buildNames<V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildNames>;
+export function buildNames<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildNames>;
+export function buildNames<V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildNames>;
+export function buildNames(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>;
+	return _buildNames(elements, options);
+}
+function _buildNames(
+	elements: NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.Names.Bound {
+	currentHandle()?.admit?.(TSKindId.Names, elements);
+	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / NamespaceImportDeclaration');
+	const _delimiter = options.delimiter;
+	const listedLength = storedElements(_name).length;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
+	const node = {
+		$type: TSKindId.Names as const,
+		_name,
+		_delimiter,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		names: objectNames$names,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: _delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: elements,
+		[OPTIONS]: options,
+		[WITH]: buildNames$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { names: objectNames$with$names, delimiter: objectNames$with$delimiter, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdBuiltItems(node, '_name');
+	return node as unknown as T.Names.Bound;
+}
+
+function buildNames$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>;
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
+	switch (setter) {
+		case 'names':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>) =>
+				rebuilt(node, handle, () =>
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+						? withOptions(
+								buildNames(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place61)),
+								vs[0] as object
+							)
+						: buildNames(options, ...placeEach(restItems(vs), place61))
+				)
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
+				rebuilt(node, handle, () => buildNames({ ...options, delimiter: v }, ...elements))
+			);
+	}
+	throw new Error(`names has no $with.${setter}`);
+}
+export function objectNames$names(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_name');
+}
+export function objectNames$with$names(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'names', args);
+}
+export function objectNames$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'delimiter', args);
+}
+
 export function buildTypeParamTypeVar<
 	NameSlot extends T.TypeParamTypeVar.Config['name'],
 	BoundsSlot extends T.TypeParamTypeVar.Config['bounds'],
@@ -20976,139 +21053,6 @@ export function objectParenthesizedPattern$pattern(this: Held & Readonly<Record<
 }
 export function objectParenthesizedPattern$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'pattern', args);
-}
-
-export function buildNames<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildNames>;
-export function buildNames<V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>>(
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildNames>;
-export function buildNames<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildNames>;
-export function buildNames<V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildNames>;
-export function buildNames(...args: unknown[]) {
-	const _optsFirst =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		!Array.isArray(args[0]) &&
-		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	};
-	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>;
-	return _buildNames(elements, options);
-}
-function _buildNames(
-	elements: NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-): T.Names.Bound {
-	currentHandle()?.admit?.(TSKindId.Names, elements);
-	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / NamespaceImportDeclaration');
-	const _delimiter = options.delimiter;
-	const listedLength = storedElements(_name).length;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
-	const node = {
-		$type: TSKindId.Names as const,
-		_name,
-		_delimiter,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		names: objectNames$names,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: _delimiter ?? undefined,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: elements,
-		[OPTIONS]: options,
-		[WITH]: buildNames$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { names: objectNames$with$names, delimiter: objectNames$with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_name');
-	return node as unknown as T.Names.Bound;
-}
-
-function buildNames$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
-	switch (setter) {
-		case 'names':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>) =>
-				rebuilt(node, handle, () =>
-					typeof vs[0] === 'object' &&
-					vs[0] !== null &&
-					!Array.isArray(vs[0]) &&
-					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildNames(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place61)),
-								vs[0] as object
-							)
-						: buildNames(options, ...placeEach(restItems(vs), place61))
-				)
-			);
-		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
-				rebuilt(node, handle, () => buildNames({ ...options, delimiter: v }, ...elements))
-			);
-	}
-	throw new Error(`names has no $with.${setter}`);
-}
-export function objectNames$names(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_name');
-}
-export function objectNames$with$names(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'names', args);
-}
-export function objectNames$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'delimiter', args);
 }
 
 export function buildStringStart<V extends Admit<'r' | 'b' | 'f' | 't' | 'u' | 'rb' | 'rf' | 'rt'>>(
@@ -23029,11 +22973,11 @@ export type FluentKindMap = {
 	case_list_pattern: T.CaseListPattern.Bound;
 	case_tuple_pattern: T.CaseTuplePattern.Bound;
 	case_parenthesized_pattern: T.CaseParenthesizedPattern.Bound;
+	names: T.Names.Bound;
 	type_param_type_var: T.TypeParamTypeVar.Bound;
 	type_param_type_var_tuple: T.TypeParamTypeVarTuple.Bound;
 	type_param_param_spec: T.TypeParamParamSpec.Bound;
 	parenthesized_pattern: T.ParenthesizedPattern.Bound;
-	names: T.Names.Bound;
 	string_start: T.StringStart.Bound;
 	string_fragment: T.StringFragment;
 	escape_interpolation: T.EscapeInterpolation;
@@ -23242,11 +23186,11 @@ export const _factoryMap = {
 	case_list_pattern: buildCaseListPattern,
 	case_tuple_pattern: buildCaseTuplePattern,
 	case_parenthesized_pattern: buildCaseParenthesizedPattern,
+	names: buildNames,
 	type_param_type_var: buildTypeParamTypeVar,
 	type_param_type_var_tuple: buildTypeParamTypeVarTuple,
 	type_param_param_spec: buildTypeParamParamSpec,
 	parenthesized_pattern: buildParenthesizedPattern,
-	names: buildNames,
 	string_start: buildStringStart,
 	string_fragment: buildStringFragment,
 	escape_interpolation: buildEscapeInterpolation,

@@ -3414,6 +3414,10 @@ The specifier's `path` under import trees: the item a qualified path reaches, se
 
 The import statement's slots under javascript modules: `importClause`, the names it declares, and `attributes`, the import attributes after its module.
 
+### `packages/types/src/vocabulary/features/modules/lazy-imports/statement.ts::Statement::Import`
+
+The `lazy` mark on python's `lazy import json` and `lazy from json import dumps`: the module is loaded when one of the names is first used. Python's compiler takes it at the top level of a module only, and not before `import *`; its parser, and so our grammar, takes it at every import.
+
 ### `packages/types/src/vocabulary/features/modules/type-only-imports/declaration.ts::Declaration::Import::Alias`
 
 The `typeOnly` mark on typescript's `import type x = require('m')`. tsc refuses it on `import type x = A.B` (TS1392), and so does the grammar.

@@ -343,86 +343,100 @@ function withSimpleStatements(node: object, setter: string, args: readonly unkno
 	throw new Error(`_simple_statements has no $with.${setter}`);
 }
 
-export function buildImportStatement<V extends Admit<T.Names>>(
-	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildImportStatement>;
-export function buildImportStatement<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildImportStatement>;
-export function buildImportStatement<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildImportStatement>;
-export function buildImportStatement<
-	V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>
->(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildImportStatement>;
-export function buildImportStatement<
-	V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>
->(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildImportStatement>;
-export function buildImportStatement(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildImportStatement(args[0] as Parameters<typeof _buildImportStatement>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Names as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportStatement as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('ImportStatement: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildImportStatement(args[0] as Parameters<typeof _buildImportStatement>[0])
-		: _buildImportStatement(
-				(buildNames as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildImportStatement>[0]
-			);
-}
-function _buildImportStatement(value: Admit<T.Names>): T.ImportStatement.Bound {
-	const _names = hydrateStored(value);
-	const listView = ownerView(_names, '_name');
-	if (listView.length === undefined) refuseParsedStub('_names');
+export function buildImportStatement<NamesSlot extends T.ImportStatement.Config['names']>(
+	config: RefusingConfig<T.ImportStatement.Config, { names: NamesSlot }>
+): T.ImportStatement.Bound;
+export function buildImportStatement(config: T.ImportStatement.Config): T.ImportStatement.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportStatement, [config]);
+	const _lazy = strictBooleanStorage(config.lazy);
+	const _names = wrapHoisted(
+		config.names,
+		(v: readonly never[]) => (buildNames as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.Names
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_statement', { names: _names });
+	if (handle !== undefined) admitChildren(handle, 'import_statement', { lazy: _lazy, names: _names });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportStatement as const, { _names });
+	handle?.verifyStored?.(TSKindId.ImportStatement as const, { _lazy, _names });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportStatement as const);
-		storeCell(arena, record, 2, _names);
-		const node = arena.view(record, 2, _names);
+		if (_lazy) storeFlag(record.data, record.base + 2, 1);
+		storeCell(arena, record, 3, _names);
+		const node = arena.view(record);
 		return node as unknown as T.ImportStatement.Bound;
 	});
 }
 
-function _buildImportStatement$patch(source: object, value: Admit<T.Names>): T.ImportStatement.Bound {
-	const _names = hydrateStored(value);
-	const listView = ownerView(_names, '_name');
-	if (listView.length === undefined) refuseParsedStub('_names');
+function buildImportStatement$patch(source: object, config: T.ImportStatement.Config): T.ImportStatement.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportStatement, [config]);
+	const _lazy = strictBooleanStorage(config.lazy);
+	const _names = wrapHoisted(
+		config.names,
+		(v: readonly never[]) => (buildNames as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.Names
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_statement', { names: _names });
+	if (handle !== undefined) admitChildren(handle, 'import_statement', { lazy: _lazy, names: _names });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportStatement as const, { _names });
+	handle?.verifyStored?.(TSKindId.ImportStatement as const, { _lazy, _names });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportStatement as const);
-		const carried = carriedSlot(source, 'names', _names);
-		patchCell(arena, record, 2, carried);
-		const node = arena.view(record, 2, carried);
+		patchFlag(record, 2, 1, _lazy);
+		patchCell(arena, record, 3, carriedSlot(source, 'names', _names));
+		const node = arena.view(record);
 		return node as unknown as T.ImportStatement.Bound;
 	});
+}
+function buildImportStatement$set(
+	source: object,
+	...[slot, input]: ['lazy', Partial<T.ImportStatement.Config>] | ['names', Partial<T.ImportStatement.Config>]
+): T.ImportStatement.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'lazy':
+			case 'names':
+				return buildImportStatement$patch(source, { ...(inputs.config as T.ImportStatement.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'lazy': {
+			const config = input;
+			const _lazy = strictBooleanStorage(config.lazy);
+			return setSlot(
+				source,
+				TSKindId.ImportStatement as const,
+				'import_statement',
+				0,
+				'lazy',
+				_lazy
+			) as unknown as T.ImportStatement.Bound;
+		}
+		case 'names': {
+			const config = input;
+			const _names = wrapHoisted(
+				config.names,
+				(v: readonly never[]) => (buildNames as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.Names
+			);
+			return setSlot(
+				source,
+				TSKindId.ImportStatement as const,
+				'import_statement',
+				1,
+				'names',
+				_names
+			) as unknown as T.ImportStatement.Bound;
+		}
+	}
 }
 function withImportStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
+		case 'lazy':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImportStatement.Config>['lazy']>) =>
+				rebuilt(node, handle, () => buildImportStatement$set(node, 'lazy', { lazy: value }))
+			);
 		case 'names':
 			return hoistedWith(
 				node,
@@ -448,7 +462,8 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 									make: (...items: never[]) =>
 										(buildNames as unknown as (...items: never[]) => never)(...placeEach(items, place61))
 								},
-								(value: Admit<NonNullable<T.Names>>) => _buildImportStatement$patch(node, value)
+								(value: Admit<NonNullable<T.ImportStatement.Config>['names']>) =>
+									buildImportStatement$set(node, 'names', { names: value })
 							)
 						)
 					),
@@ -675,16 +690,19 @@ export function buildImportFromStatement<
 ): T.ImportFromStatement.Bound;
 export function buildImportFromStatement(config: T.ImportFromStatement.Config): T.ImportFromStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportFromStatement, [config]);
+	const _lazy = strictBooleanStorage(config.lazy);
 	const _module = config.module;
 	const _content = kindIdStorage<NonNullable<T.ImportFromStatement['_content']>>(config.content);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_from_statement', { module: _module, content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'import_from_statement', { lazy: _lazy, module: _module, content: _content });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportFromStatement as const, { _module, _content });
+	handle?.verifyStored?.(TSKindId.ImportFromStatement as const, { _lazy, _module, _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportFromStatement as const);
-		storeCell(arena, record, 2, _module);
-		storeCell(arena, record, 3, _content);
+		if (_lazy) storeFlag(record.data, record.base + 2, 1);
+		storeCell(arena, record, 3, _module);
+		storeCell(arena, record, 4, _content);
 		const node = arena.view(record);
 		return node as unknown as T.ImportFromStatement.Bound;
 	});
@@ -695,16 +713,19 @@ function buildImportFromStatement$patch(
 	config: T.ImportFromStatement.Config
 ): T.ImportFromStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportFromStatement, [config]);
+	const _lazy = strictBooleanStorage(config.lazy);
 	const _module = config.module;
 	const _content = kindIdStorage<NonNullable<T.ImportFromStatement['_content']>>(config.content);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_from_statement', { module: _module, content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'import_from_statement', { lazy: _lazy, module: _module, content: _content });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportFromStatement as const, { _module, _content });
+	handle?.verifyStored?.(TSKindId.ImportFromStatement as const, { _lazy, _module, _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportFromStatement as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'module', _module));
-		patchCell(arena, record, 3, carriedSlot(source, 'content', _content));
+		patchFlag(record, 2, 1, _lazy);
+		patchCell(arena, record, 3, carriedSlot(source, 'module', _module));
+		patchCell(arena, record, 4, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.ImportFromStatement.Bound;
 	});
@@ -712,18 +733,32 @@ function buildImportFromStatement$patch(
 function buildImportFromStatement$set(
 	source: object,
 	...[slot, input]:
+		| ['lazy', Partial<T.ImportFromStatement.Config>]
 		| ['module', Partial<T.ImportFromStatement.Config>]
 		| ['content', Partial<T.ImportFromStatement.Config>]
 ): T.ImportFromStatement.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
+			case 'lazy':
 			case 'module':
 			case 'content':
 				return buildImportFromStatement$patch(source, { ...(inputs.config as T.ImportFromStatement.Config), ...input });
 		}
 	}
 	switch (slot) {
+		case 'lazy': {
+			const config = input;
+			const _lazy = strictBooleanStorage(config.lazy);
+			return setSlot(
+				source,
+				TSKindId.ImportFromStatement as const,
+				'import_from_statement',
+				0,
+				'lazy',
+				_lazy
+			) as unknown as T.ImportFromStatement.Bound;
+		}
 		case 'module': {
 			const config = input;
 			const _module = config.module;
@@ -731,7 +766,7 @@ function buildImportFromStatement$set(
 				source,
 				TSKindId.ImportFromStatement as const,
 				'import_from_statement',
-				0,
+				1,
 				'module',
 				_module
 			) as unknown as T.ImportFromStatement.Bound;
@@ -743,7 +778,7 @@ function buildImportFromStatement$set(
 				source,
 				TSKindId.ImportFromStatement as const,
 				'import_from_statement',
-				1,
+				2,
 				'content',
 				_content
 			) as unknown as T.ImportFromStatement.Bound;
@@ -753,6 +788,10 @@ function buildImportFromStatement$set(
 function withImportFromStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
+		case 'lazy':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImportFromStatement.Config>['lazy']>) =>
+				rebuilt(node, handle, () => buildImportFromStatement$set(node, 'lazy', { lazy: value }))
+			);
 		case 'module':
 			return applySetter(args, (value: Admit<T.RelativeImport | T.DottedName>) =>
 				rebuilt(node, handle, () => buildImportFromStatement$set(node, 'module', { module: place4(value) }))
@@ -7617,8 +7656,8 @@ export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
+				218, 212, 213, 219, 262, 214, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70,
+				71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 251, 149
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -7642,8 +7681,8 @@ function buildAsPattern$patch(source: object, config: T.AsPattern.Config): T.AsP
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
+				218, 212, 213, 219, 262, 214, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70,
+				71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 251, 149
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -7690,8 +7729,8 @@ function buildAsPattern$set(
 			const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 				[
 					[
-						217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68,
-						69, 70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
+						218, 212, 213, 219, 262, 214, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69,
+						70, 71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 251, 149
 					],
 					(v: unknown) => buildAsPatternTarget(v as never)
 				]
@@ -19740,6 +19779,150 @@ function withCaseParenthesizedPattern(node: object, setter: string, args: readon
 	throw new Error(`case_parenthesized_pattern has no $with.${setter}`);
 }
 
+export function buildNames<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildNames>;
+export function buildNames<V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildNames>;
+export function buildNames<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildNames>;
+export function buildNames<V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildNames>;
+export function buildNames(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>;
+	return _buildNames(elements, options);
+}
+function _buildNames(
+	elements: NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.Names.Bound {
+	currentHandle()?.admit?.(TSKindId.Names, elements);
+	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / NamespaceImportDeclaration');
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.Names as const, { _name });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.Names as const);
+		storeList(arena, record, 2, _name);
+		storeListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.Names.Bound;
+	});
+}
+
+function _buildNames$patch(
+	source: object,
+	elements: NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.Names.Bound {
+	currentHandle()?.admit?.(TSKindId.Names, elements);
+	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / NamespaceImportDeclaration');
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.Names as const, { _name });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.Names as const);
+		patchList(arena, record, 2, _name);
+		patchListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.Names.Bound;
+	});
+}
+function _buildNames$set(
+	source: object,
+	...[slot, input]:
+		| ['names', NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
+): T.Names.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'names':
+				return _buildNames$patch(
+					source,
+					input,
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+				);
+			case 'delimiter':
+				return _buildNames$patch(
+					source,
+					inputs.elements as NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>,
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
+				);
+		}
+	}
+	switch (slot) {
+		case 'names': {
+			const elements = input;
+			const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / NamespaceImportDeclaration');
+			return setSlot(source, TSKindId.Names as const, 'names', 0, 'names', _name) as unknown as T.Names.Bound;
+		}
+		case 'delimiter': {
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
+			const _delimiter = options.delimiter;
+			const handle = currentHandle();
+			const arena = engineArenaOf(handle);
+			return arena.scope(() => {
+				const record = arena.copy(source, TSKindId.Names as const, 1);
+				patchListOptions(arena, record, _delimiter, undefined);
+				arena.carry(source, record, 1);
+				const node = arena.view(record);
+				return node as unknown as T.Names.Bound;
+			});
+		}
+	}
+}
+function withNames(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'names':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>) =>
+				rebuilt(node, handle, () =>
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+						? withOptions(
+								_buildNames$set(node, 'names', placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place61)),
+								vs[0] as object
+							)
+						: _buildNames$set(node, 'names', placeEach(restItems(vs), place61))
+				)
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
+				rebuilt(node, handle, () => _buildNames$set(node, 'delimiter', { delimiter: v }))
+			);
+	}
+	throw new Error(`names has no $with.${setter}`);
+}
+
 export function buildTypeParamTypeVar<
 	NameSlot extends T.TypeParamTypeVar.Config['name'],
 	BoundsSlot extends T.TypeParamTypeVar.Config['bounds'],
@@ -20173,150 +20356,6 @@ function withParenthesizedPattern(node: object, setter: string, args: readonly u
 			);
 	}
 	throw new Error(`parenthesized_pattern has no $with.${setter}`);
-}
-
-export function buildNames<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildNames>;
-export function buildNames<V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>>(
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildNames>;
-export function buildNames<A extends NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildNames>;
-export function buildNames<V extends ListItems<NonEmptyArgs<Admit<T.DottedName | T.NamespaceImportDeclaration>>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildNames>;
-export function buildNames(...args: unknown[]) {
-	const _optsFirst =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		!Array.isArray(args[0]) &&
-		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	};
-	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>;
-	return _buildNames(elements, options);
-}
-function _buildNames(
-	elements: NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-): T.Names.Bound {
-	currentHandle()?.admit?.(TSKindId.Names, elements);
-	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / NamespaceImportDeclaration');
-	const _delimiter = options.delimiter;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Names as const, { _name });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.Names as const);
-		storeList(arena, record, 2, _name);
-		storeListOptions(arena, record, _delimiter, undefined);
-		const node = arena.view(record);
-		return node as unknown as T.Names.Bound;
-	});
-}
-
-function _buildNames$patch(
-	source: object,
-	elements: NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-): T.Names.Bound {
-	currentHandle()?.admit?.(TSKindId.Names, elements);
-	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / NamespaceImportDeclaration');
-	const _delimiter = options.delimiter;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Names as const, { _name });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.Names as const);
-		patchList(arena, record, 2, _name);
-		patchListOptions(arena, record, _delimiter, undefined);
-		const node = arena.view(record);
-		return node as unknown as T.Names.Bound;
-	});
-}
-function _buildNames$set(
-	source: object,
-	...[slot, input]:
-		| ['names', NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
-): T.Names.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'names':
-				return _buildNames$patch(
-					source,
-					input,
-					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-				);
-			case 'delimiter':
-				return _buildNames$patch(
-					source,
-					inputs.elements as NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>,
-					{
-						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
-						...input
-					}
-				);
-		}
-	}
-	switch (slot) {
-		case 'names': {
-			const elements = input;
-			const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / NamespaceImportDeclaration');
-			return setSlot(source, TSKindId.Names as const, 'names', 0, 'names', _name) as unknown as T.Names.Bound;
-		}
-		case 'delimiter': {
-			const options = {
-				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
-				...input
-			};
-			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.Names as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.Names.Bound;
-			});
-		}
-	}
-}
-function withNames(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'names':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>) =>
-				rebuilt(node, handle, () =>
-					typeof vs[0] === 'object' &&
-					vs[0] !== null &&
-					!Array.isArray(vs[0]) &&
-					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildNames$set(node, 'names', placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place61)),
-								vs[0] as object
-							)
-						: _buildNames$set(node, 'names', placeEach(restItems(vs), place61))
-				)
-			);
-		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
-				rebuilt(node, handle, () => _buildNames$set(node, 'delimiter', { delimiter: v }))
-			);
-	}
-	throw new Error(`names has no $with.${setter}`);
 }
 
 export function buildStringStart<V extends Admit<'r' | 'b' | 'f' | 't' | 'u' | 'rb' | 'rf' | 'rt'>>(
@@ -22654,11 +22693,11 @@ export type FluentKindMap = {
 	case_list_pattern: T.CaseListPattern.Bound;
 	case_tuple_pattern: T.CaseTuplePattern.Bound;
 	case_parenthesized_pattern: T.CaseParenthesizedPattern.Bound;
+	names: T.Names.Bound;
 	type_param_type_var: T.TypeParamTypeVar.Bound;
 	type_param_type_var_tuple: T.TypeParamTypeVarTuple.Bound;
 	type_param_param_spec: T.TypeParamParamSpec.Bound;
 	parenthesized_pattern: T.ParenthesizedPattern.Bound;
-	names: T.Names.Bound;
 	string_start: T.StringStart.Bound;
 	string_fragment: T.StringFragment;
 	escape_interpolation: T.EscapeInterpolation;
@@ -22867,11 +22906,11 @@ export const _factoryMap = {
 	case_list_pattern: buildCaseListPattern,
 	case_tuple_pattern: buildCaseTuplePattern,
 	case_parenthesized_pattern: buildCaseParenthesizedPattern,
+	names: buildNames,
 	type_param_type_var: buildTypeParamTypeVar,
 	type_param_type_var_tuple: buildTypeParamTypeVarTuple,
 	type_param_param_spec: buildTypeParamParamSpec,
 	parenthesized_pattern: buildParenthesizedPattern,
-	names: buildNames,
 	string_start: buildStringStart,
 	string_fragment: buildStringFragment,
 	escape_interpolation: buildEscapeInterpolation,
@@ -22900,323 +22939,322 @@ export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
 	withs: Object.freeze({
-		72: withComment,
-		90: withIntegerHexLong,
-		91: withIntegerHexPlain,
-		92: withIntegerOctalLong,
-		93: withIntegerOctalPlain,
-		94: withIntegerBinaryLong,
-		95: withIntegerBinaryPlain,
-		96: withIntegerLegacyOctalLong,
-		97: withIntegerLegacyOctalPlain,
-		98: withIntegerDecimalLong,
-		99: withIntegerDecimalImaginary,
-		101: withFloatPoint,
-		102: withFloatLeadingPoint,
-		103: withFloatScientific,
-		104: withEscapeSequenceUnicodeFixed,
-		105: withEscapeSequenceUnicodeWide,
-		106: withEscapeSequenceHex,
-		107: withEscapeSequenceOctal,
-		108: withEscapeSequenceLineBreak,
-		109: withEscapeSequenceSimple,
-		110: withEscapeSequenceNamed,
-		124: withStringStart,
-		127: withStringEnd,
-		133: withModule,
-		135: withSimpleStatements,
-		136: withImportStatement,
-		137: withImportPrefix,
-		138: withRelativeImport,
-		139: withFutureImportStatement,
-		140: withImportFromStatement,
-		141: withImportList,
-		142: withAliasedImport,
-		144: withPrintStatement,
-		145: withChevron,
-		146: withAssertStatement,
-		147: withExpressionStatement,
-		148: withNamedExpression,
-		149: withNamedExpressionLhs,
-		150: withReturnStatement,
-		151: withDeleteStatement,
-		152: withRaiseStatement,
-		156: withIfStatement,
-		157: withElifClause,
-		158: withElseClause,
-		159: withMatchStatement,
-		160: withMatchBlock,
-		161: withCaseClause,
-		162: withForStatement,
-		163: withWhileStatement,
-		164: withTryStatement,
-		165: withExceptClause,
-		166: withFinallyClause,
-		167: withWithStatement,
-		169: withWithItem,
-		170: withFunctionDefinition,
-		171: withParameters,
-		172: withLambdaParameters,
-		173: withListSplat,
-		174: withDictionarySplat,
-		175: withGlobalStatement,
-		176: withNonlocalStatement,
-		177: withExecStatement,
-		178: withTypeAliasStatement,
-		179: withClassDefinition,
-		180: withTypeParameter,
-		181: withParenthesizedListSplat,
-		182: withArgumentList,
-		183: withDecoratedDefinition,
-		184: withDecorator,
-		185: withBlock,
-		186: withExpressionList,
-		187: withDottedName,
-		188: withCasePattern,
-		189: withSimplePattern,
-		190: withCaseAsPattern,
-		191: withUnionPattern,
-		192: withDictPattern,
-		193: withKeyValuePattern,
-		194: withKeywordPattern,
-		195: withClassPattern,
-		196: withComplexPattern,
-		197: withParametersElements,
-		198: withPatterns,
-		201: withTuplePattern,
-		202: withListPattern,
-		203: withDefaultParameter,
-		204: withTypedDefaultParameter,
-		205: withSpreadPattern,
-		206: withMapSpreadPattern,
-		207: withAsPattern,
-		211: withNotOperator,
-		212: withBooleanOperator,
-		213: withBinaryOperator,
-		214: withUnaryOperator,
-		217: withComparisonOperator,
-		218: withLambdaExpression,
-		221: withAugmentedAssignment,
-		222: withBareTuplePattern,
-		224: withYield,
-		225: withAttribute,
-		226: withSubscript,
-		227: withSlice,
-		228: withCall,
-		229: withTypedParameter,
-		230: withType,
-		231: withSplatType,
-		232: withGenericType,
-		233: withUnionType,
-		234: withConstrainedType,
-		235: withMemberType,
-		236: withKeywordArgument,
-		237: withList,
-		238: withSet,
-		239: withTuple,
-		240: withDictionary,
-		241: withPair,
-		242: withListComprehension,
-		243: withDictionaryComprehension,
-		244: withSetComprehension,
-		245: withGeneratorExpression,
-		246: withParenthesizedExpression,
-		247: withCollectionElements,
-		248: withForInClause,
-		249: withIfClause,
-		250: withConditionalExpression,
-		251: withConcatenatedString,
-		252: withString,
-		253: withStringContent,
-		254: withInterpolation,
-		258: withFormatSpecifier,
-		261: withAwait,
-		264: withSimpleStatementsElements,
-		265: withWithClauseWithItems,
-		266: withTypes,
-		267: withArgumentListElements,
-		268: withListPatternCasePatterns,
-		269: withDictPatternElements,
-		270: withSubscripts,
-		271: withDictionaryElements,
-		272: withSliceGroup,
-		278: withTypeParams,
-		279: withTypeParamsItems,
-		280: withTuplePatternElements,
-		282: withTupleElements,
-		283: withCaseTuplePatternElements,
-		284: withPrintArguments,
-		285: withPrintChevronArguments,
-		286: withPrintStatementChevron,
-		287: withPrintStatementPlain,
-		289: withClassPatternArguments,
-		290: withComprehensionClauses,
-		296: withSimplePatternNegative,
-		297: withExceptClauseExceptionNamed,
-		298: withExceptClauseExceptionList,
-		299: withExceptClauseException,
-		300: withParenthesizedImportList,
-		303: withAssignmentUntyped,
-		304: withAssignmentUninitialized,
-		305: withAssignmentTyped,
-		306: withExpressionStatementTuple,
-		307: withWithClauseBare,
-		308: withWithClauseParenthesized,
-		309: withSuiteInline,
-		310: withSuiteBlock,
-		311: withSuiteEmpty,
-		312: withNamespaceImportDeclaration,
-		313: withComparisonOperatorComparator,
-		314: withYieldFromClause,
-		316: withCaseListPattern,
-		317: withCaseTuplePattern,
-		318: withCaseParenthesizedPattern,
-		322: withTypeParamTypeVar,
-		323: withTypeParamTypeVarTuple,
-		324: withTypeParamParamSpec,
-		326: withParenthesizedPattern,
-		327: withNames,
-		328: withConstructorDeclaration,
-		330: withBlockClassDeclaration,
-		331: withSuiteBlockClassDeclaration,
-		332: withDecoratedDefinitionClassDeclaration,
-		372: withAsPatternTarget,
-		373: withFormatExpression,
-		374: withMethodDeclaration
+		73: withComment,
+		91: withIntegerHexLong,
+		92: withIntegerHexPlain,
+		93: withIntegerOctalLong,
+		94: withIntegerOctalPlain,
+		95: withIntegerBinaryLong,
+		96: withIntegerBinaryPlain,
+		97: withIntegerLegacyOctalLong,
+		98: withIntegerLegacyOctalPlain,
+		99: withIntegerDecimalLong,
+		100: withIntegerDecimalImaginary,
+		102: withFloatPoint,
+		103: withFloatLeadingPoint,
+		104: withFloatScientific,
+		105: withEscapeSequenceUnicodeFixed,
+		106: withEscapeSequenceUnicodeWide,
+		107: withEscapeSequenceHex,
+		108: withEscapeSequenceOctal,
+		109: withEscapeSequenceLineBreak,
+		110: withEscapeSequenceSimple,
+		111: withEscapeSequenceNamed,
+		125: withStringStart,
+		128: withStringEnd,
+		134: withModule,
+		136: withSimpleStatements,
+		137: withImportStatement,
+		138: withImportPrefix,
+		139: withRelativeImport,
+		140: withFutureImportStatement,
+		141: withImportFromStatement,
+		142: withImportList,
+		143: withAliasedImport,
+		145: withPrintStatement,
+		146: withChevron,
+		147: withAssertStatement,
+		148: withExpressionStatement,
+		149: withNamedExpression,
+		150: withNamedExpressionLhs,
+		151: withReturnStatement,
+		152: withDeleteStatement,
+		153: withRaiseStatement,
+		157: withIfStatement,
+		158: withElifClause,
+		159: withElseClause,
+		160: withMatchStatement,
+		161: withMatchBlock,
+		162: withCaseClause,
+		163: withForStatement,
+		164: withWhileStatement,
+		165: withTryStatement,
+		166: withExceptClause,
+		167: withFinallyClause,
+		168: withWithStatement,
+		170: withWithItem,
+		171: withFunctionDefinition,
+		172: withParameters,
+		173: withLambdaParameters,
+		174: withListSplat,
+		175: withDictionarySplat,
+		176: withGlobalStatement,
+		177: withNonlocalStatement,
+		178: withExecStatement,
+		179: withTypeAliasStatement,
+		180: withClassDefinition,
+		181: withTypeParameter,
+		182: withParenthesizedListSplat,
+		183: withArgumentList,
+		184: withDecoratedDefinition,
+		185: withDecorator,
+		186: withBlock,
+		187: withExpressionList,
+		188: withDottedName,
+		189: withCasePattern,
+		190: withSimplePattern,
+		191: withCaseAsPattern,
+		192: withUnionPattern,
+		193: withDictPattern,
+		194: withKeyValuePattern,
+		195: withKeywordPattern,
+		196: withClassPattern,
+		197: withComplexPattern,
+		198: withParametersElements,
+		199: withPatterns,
+		202: withTuplePattern,
+		203: withListPattern,
+		204: withDefaultParameter,
+		205: withTypedDefaultParameter,
+		206: withSpreadPattern,
+		207: withMapSpreadPattern,
+		208: withAsPattern,
+		212: withNotOperator,
+		213: withBooleanOperator,
+		214: withBinaryOperator,
+		215: withUnaryOperator,
+		218: withComparisonOperator,
+		219: withLambdaExpression,
+		222: withAugmentedAssignment,
+		223: withBareTuplePattern,
+		225: withYield,
+		226: withAttribute,
+		227: withSubscript,
+		228: withSlice,
+		229: withCall,
+		230: withTypedParameter,
+		231: withType,
+		232: withSplatType,
+		233: withGenericType,
+		234: withUnionType,
+		235: withConstrainedType,
+		236: withMemberType,
+		237: withKeywordArgument,
+		238: withList,
+		239: withSet,
+		240: withTuple,
+		241: withDictionary,
+		242: withPair,
+		243: withListComprehension,
+		244: withDictionaryComprehension,
+		245: withSetComprehension,
+		246: withGeneratorExpression,
+		247: withParenthesizedExpression,
+		248: withCollectionElements,
+		249: withForInClause,
+		250: withIfClause,
+		251: withConditionalExpression,
+		252: withConcatenatedString,
+		253: withString,
+		254: withStringContent,
+		255: withInterpolation,
+		259: withFormatSpecifier,
+		262: withAwait,
+		265: withSimpleStatementsElements,
+		266: withWithClauseWithItems,
+		267: withTypes,
+		268: withArgumentListElements,
+		269: withListPatternCasePatterns,
+		270: withDictPatternElements,
+		271: withSubscripts,
+		272: withDictionaryElements,
+		273: withSliceGroup,
+		279: withTypeParams,
+		280: withTypeParamsItems,
+		281: withTuplePatternElements,
+		283: withTupleElements,
+		284: withCaseTuplePatternElements,
+		285: withPrintArguments,
+		286: withPrintChevronArguments,
+		287: withPrintStatementChevron,
+		288: withPrintStatementPlain,
+		290: withClassPatternArguments,
+		291: withComprehensionClauses,
+		297: withSimplePatternNegative,
+		298: withExceptClauseExceptionNamed,
+		299: withExceptClauseExceptionList,
+		300: withExceptClauseException,
+		301: withParenthesizedImportList,
+		304: withAssignmentUntyped,
+		305: withAssignmentUninitialized,
+		306: withAssignmentTyped,
+		307: withExpressionStatementTuple,
+		308: withWithClauseBare,
+		309: withWithClauseParenthesized,
+		310: withSuiteInline,
+		311: withSuiteBlock,
+		312: withSuiteEmpty,
+		313: withNamespaceImportDeclaration,
+		314: withComparisonOperatorComparator,
+		315: withYieldFromClause,
+		317: withCaseListPattern,
+		318: withCaseTuplePattern,
+		319: withCaseParenthesizedPattern,
+		322: withNames,
+		324: withTypeParamTypeVar,
+		325: withTypeParamTypeVarTuple,
+		326: withTypeParamParamSpec,
+		328: withParenthesizedPattern,
+		329: withConstructorDeclaration,
+		331: withBlockClassDeclaration,
+		332: withSuiteBlockClassDeclaration,
+		333: withDecoratedDefinitionClassDeclaration,
+		373: withAsPatternTarget,
+		374: withFormatExpression,
+		375: withMethodDeclaration
 	}),
 	words: Object.freeze({
-		72: 4,
-		90: 6,
-		91: 5,
-		92: 6,
-		93: 5,
-		94: 6,
-		95: 5,
+		73: 4,
+		91: 6,
+		92: 5,
+		93: 6,
+		94: 5,
+		95: 6,
 		96: 5,
-		97: 4,
-		98: 5,
+		97: 5,
+		98: 4,
 		99: 5,
-		101: 9,
+		100: 5,
 		102: 9,
-		103: 8,
-		104: 4,
+		103: 9,
+		104: 8,
 		105: 4,
 		106: 4,
 		107: 4,
 		108: 4,
 		109: 4,
 		110: 4,
-		124: 5,
-		127: 5,
-		133: 3,
-		135: 3,
+		111: 4,
+		125: 5,
+		128: 5,
+		134: 3,
 		136: 3,
-		137: 3,
-		138: 4,
-		139: 3,
-		140: 4,
-		141: 3,
-		142: 4,
-		144: 3,
+		137: 4,
+		138: 3,
+		139: 4,
+		140: 3,
+		141: 5,
+		142: 3,
+		143: 4,
 		145: 3,
-		146: 4,
-		147: 3,
-		148: 4,
-		149: 3,
+		146: 3,
+		147: 4,
+		148: 3,
+		149: 4,
 		150: 3,
 		151: 3,
-		152: 4,
-		156: 5,
+		152: 3,
+		153: 4,
 		157: 5,
-		158: 3,
-		159: 4,
-		160: 3,
-		161: 5,
-		162: 7,
-		163: 5,
-		164: 6,
-		165: 5,
-		166: 3,
-		167: 5,
-		169: 3,
-		170: 8,
-		171: 3,
+		158: 5,
+		159: 3,
+		160: 4,
+		161: 3,
+		162: 5,
+		163: 7,
+		164: 5,
+		165: 6,
+		166: 5,
+		167: 3,
+		168: 5,
+		170: 3,
+		171: 8,
 		172: 3,
 		173: 3,
 		174: 3,
 		175: 3,
 		176: 3,
-		177: 5,
+		177: 3,
 		178: 5,
-		179: 6,
-		180: 3,
+		179: 5,
+		180: 6,
 		181: 3,
 		182: 3,
-		183: 4,
-		184: 3,
+		183: 3,
+		184: 4,
 		185: 3,
 		186: 3,
-		187: 4,
-		188: 3,
+		187: 3,
+		188: 4,
 		189: 3,
-		190: 4,
-		191: 3,
+		190: 3,
+		191: 4,
 		192: 3,
-		193: 4,
+		193: 3,
 		194: 4,
 		195: 4,
-		196: 6,
-		197: 3,
+		196: 4,
+		197: 6,
 		198: 3,
-		201: 3,
+		199: 3,
 		202: 3,
-		203: 4,
-		204: 5,
-		205: 3,
+		203: 3,
+		204: 4,
+		205: 5,
 		206: 3,
-		207: 4,
-		211: 3,
-		212: 5,
+		207: 3,
+		208: 4,
+		212: 3,
 		213: 5,
-		214: 4,
-		217: 4,
+		214: 5,
+		215: 4,
 		218: 4,
-		221: 5,
-		222: 3,
-		224: 3,
-		225: 4,
+		219: 4,
+		222: 5,
+		223: 3,
+		225: 3,
 		226: 4,
-		227: 5,
-		228: 4,
+		227: 4,
+		228: 5,
 		229: 4,
-		230: 3,
+		230: 4,
 		231: 3,
-		232: 4,
-		233: 3,
-		234: 4,
+		232: 3,
+		233: 4,
+		234: 3,
 		235: 4,
 		236: 4,
-		237: 3,
+		237: 4,
 		238: 3,
 		239: 3,
 		240: 3,
-		241: 4,
+		241: 3,
 		242: 4,
 		243: 4,
 		244: 4,
 		245: 4,
-		246: 3,
+		246: 4,
 		247: 3,
-		248: 6,
-		249: 3,
-		250: 5,
-		251: 3,
-		252: 5,
-		253: 3,
-		254: 6,
-		258: 3,
-		261: 3,
-		264: 3,
+		248: 3,
+		249: 6,
+		250: 3,
+		251: 5,
+		252: 3,
+		253: 5,
+		254: 3,
+		255: 6,
+		259: 3,
+		262: 3,
 		265: 3,
 		266: 3,
 		267: 3,
@@ -23225,53 +23263,53 @@ export const builtViews: BuiltViews = Object.freeze({
 		270: 3,
 		271: 3,
 		272: 3,
-		278: 3,
+		273: 3,
 		279: 3,
 		280: 3,
-		282: 3,
+		281: 3,
 		283: 3,
 		284: 3,
 		285: 3,
-		286: 4,
-		287: 3,
-		289: 3,
+		286: 3,
+		287: 4,
+		288: 3,
 		290: 3,
-		296: 3,
-		297: 4,
-		298: 3,
+		291: 3,
+		297: 3,
+		298: 4,
 		299: 3,
 		300: 3,
-		303: 4,
+		301: 3,
 		304: 4,
-		305: 5,
-		306: 3,
+		305: 4,
+		306: 5,
 		307: 3,
 		308: 3,
 		309: 3,
 		310: 3,
 		311: 3,
-		312: 4,
+		312: 3,
 		313: 4,
-		314: 3,
-		316: 3,
+		314: 4,
+		315: 3,
 		317: 3,
 		318: 3,
-		322: 5,
-		323: 4,
-		324: 4,
-		326: 3,
-		327: 3,
-		328: 7,
-		330: 3,
+		319: 3,
+		322: 3,
+		324: 5,
+		325: 4,
+		326: 4,
+		328: 3,
+		329: 7,
 		331: 3,
-		332: 4,
-		372: 3,
-		373: 6,
-		374: 8
+		332: 3,
+		333: 4,
+		373: 3,
+		374: 6,
+		375: 8
 	}),
 	cells: Object.freeze({
-		72: 2,
-		90: 2,
+		73: 2,
 		91: 2,
 		92: 2,
 		93: 2,
@@ -23281,7 +23319,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		97: 2,
 		98: 2,
 		99: 2,
-		101: 2,
+		100: 2,
 		102: 2,
 		103: 2,
 		104: 2,
@@ -23291,18 +23329,18 @@ export const builtViews: BuiltViews = Object.freeze({
 		108: 2,
 		109: 2,
 		110: 2,
-		124: 2,
-		127: 2,
-		133: 2,
-		135: 2,
+		111: 2,
+		125: 2,
+		128: 2,
+		134: 2,
 		136: 2,
 		137: 3,
-		138: 2,
+		138: 3,
 		139: 2,
 		140: 2,
-		141: 2,
+		141: 3,
 		142: 2,
-		144: 2,
+		143: 2,
 		145: 2,
 		146: 2,
 		147: 2,
@@ -23311,21 +23349,21 @@ export const builtViews: BuiltViews = Object.freeze({
 		150: 2,
 		151: 2,
 		152: 2,
-		156: 2,
+		153: 2,
 		157: 2,
 		158: 2,
 		159: 2,
 		160: 2,
 		161: 2,
-		162: 3,
-		163: 2,
+		162: 2,
+		163: 3,
 		164: 2,
-		165: 3,
-		166: 2,
-		167: 3,
-		169: 2,
-		170: 3,
-		171: 2,
+		165: 2,
+		166: 3,
+		167: 2,
+		168: 3,
+		170: 2,
+		171: 3,
 		172: 2,
 		173: 2,
 		174: 2,
@@ -23350,25 +23388,25 @@ export const builtViews: BuiltViews = Object.freeze({
 		193: 2,
 		194: 2,
 		195: 2,
-		196: 3,
-		197: 2,
+		196: 2,
+		197: 3,
 		198: 2,
-		201: 2,
+		199: 2,
 		202: 2,
 		203: 2,
 		204: 2,
 		205: 2,
 		206: 2,
 		207: 2,
-		211: 2,
+		208: 2,
 		212: 2,
 		213: 2,
 		214: 2,
-		217: 2,
+		215: 2,
 		218: 2,
-		221: 2,
+		219: 2,
 		222: 2,
-		224: 2,
+		223: 2,
 		225: 2,
 		226: 2,
 		227: 2,
@@ -23392,16 +23430,16 @@ export const builtViews: BuiltViews = Object.freeze({
 		245: 2,
 		246: 2,
 		247: 2,
-		248: 3,
-		249: 2,
+		248: 2,
+		249: 3,
 		250: 2,
 		251: 2,
 		252: 2,
 		253: 2,
-		254: 3,
-		258: 2,
-		261: 2,
-		264: 2,
+		254: 2,
+		255: 3,
+		259: 2,
+		262: 2,
 		265: 2,
 		266: 2,
 		267: 2,
@@ -23410,23 +23448,23 @@ export const builtViews: BuiltViews = Object.freeze({
 		270: 2,
 		271: 2,
 		272: 2,
-		278: 2,
+		273: 2,
 		279: 2,
 		280: 2,
-		282: 2,
+		281: 2,
 		283: 2,
 		284: 2,
 		285: 2,
 		286: 2,
 		287: 2,
-		289: 2,
+		288: 2,
 		290: 2,
-		296: 2,
+		291: 2,
 		297: 2,
 		298: 2,
 		299: 2,
 		300: 2,
-		303: 2,
+		301: 2,
 		304: 2,
 		305: 2,
 		306: 2,
@@ -23438,71 +23476,64 @@ export const builtViews: BuiltViews = Object.freeze({
 		312: 2,
 		313: 2,
 		314: 2,
-		316: 2,
+		315: 2,
 		317: 2,
 		318: 2,
+		319: 2,
 		322: 2,
-		323: 2,
 		324: 2,
+		325: 2,
 		326: 2,
-		327: 2,
-		328: 3,
-		330: 2,
+		328: 2,
+		329: 3,
 		331: 2,
 		332: 2,
-		372: 2,
-		373: 3,
-		374: 3
+		333: 2,
+		373: 2,
+		374: 3,
+		375: 3
 	}),
 	places: Object.freeze({
-		72: [[2, false, '_content']],
-		90: [
+		73: [[2, false, '_content']],
+		91: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content'],
 			[4, false, '_marker']
-		],
-		91: [
-			[2, false, '_radix_prefix'],
-			[3, false, '_content']
 		],
 		92: [
 			[2, false, '_radix_prefix'],
-			[3, false, '_content'],
-			[4, false, '_marker']
+			[3, false, '_content']
 		],
 		93: [
 			[2, false, '_radix_prefix'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '_marker']
 		],
 		94: [
+			[2, false, '_radix_prefix'],
+			[3, false, '_content']
+		],
+		95: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content'],
 			[4, false, '_marker']
 		],
-		95: [
+		96: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		96: [
+		97: [
 			[2, false, '_content'],
 			[3, false, '_marker']
 		],
-		97: [[2, false, '_content']],
-		98: [
-			[2, false, '_content'],
-			[3, false, '_marker']
-		],
+		98: [[2, false, '_content']],
 		99: [
 			[2, false, '_content'],
 			[3, false, '_marker']
 		],
-		101: [
-			[2, false, '_integer'],
-			[3, false, '_fraction'],
-			[4, false, '_marker'],
-			[5, false, '_exponent_sign'],
-			[6, false, '_exponent'],
-			[7, false, '_imaginary']
+		100: [
+			[2, false, '_content'],
+			[3, false, '_marker']
 		],
 		102: [
 			[2, false, '_integer'],
@@ -23514,117 +23545,129 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		103: [
 			[2, false, '_integer'],
+			[3, false, '_fraction'],
+			[4, false, '_marker'],
+			[5, false, '_exponent_sign'],
+			[6, false, '_exponent'],
+			[7, false, '_imaginary']
+		],
+		104: [
+			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent'],
 			[6, false, '_imaginary']
 		],
-		104: [[2, false, '_content']],
 		105: [[2, false, '_content']],
 		106: [[2, false, '_content']],
 		107: [[2, false, '_content']],
 		108: [[2, false, '_content']],
 		109: [[2, false, '_content']],
 		110: [[2, false, '_content']],
-		124: [
+		111: [[2, false, '_content']],
+		125: [
 			[2, false, '_prefix'],
 			[3, false, '_quote']
 		],
-		127: [
+		128: [
 			[2, false, '_content'],
 			[3, false, '_quote']
 		],
-		133: [[2, true, '_statements']],
-		135: [[2, false, '_statements']],
-		136: [[2, false, '_names']],
-		137: [[2]],
-		138: [
+		134: [[2, true, '_statements']],
+		136: [[2, false, '_statements']],
+		137: [
+			[2, 0, '_lazy'],
+			[3, false, '_names']
+		],
+		138: [[2]],
+		139: [
 			[2, false, '_level'],
 			[3, false, '_module']
 		],
-		139: [[2, false, '_content']],
-		140: [
-			[2, false, '_module'],
-			[3, false, '_content']
-		],
+		140: [[2, false, '_content']],
 		141: [
+			[2, 0, '_lazy'],
+			[3, false, '_module'],
+			[4, false, '_content']
+		],
+		142: [
 			[2, true, '_name'],
 			['side', true, false]
 		],
-		142: [
+		143: [
 			[2, false, '_export'],
 			[3, false, '_name']
 		],
-		144: [[2, false, '_content']],
-		145: [[2, false, '_expression']],
-		146: [
+		145: [[2, false, '_content']],
+		146: [[2, false, '_expression']],
+		147: [
 			[2, false, '_condition'],
 			[3, false, '_message']
 		],
-		147: [[2, false, '_content']],
-		148: [
+		148: [[2, false, '_content']],
+		149: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		149: [[2, false, '_identifier']],
-		150: [[2, false, '_expressions']],
+		150: [[2, false, '_identifier']],
 		151: [[2, false, '_expressions']],
-		152: [
+		152: [[2, false, '_expressions']],
+		153: [
 			[2, false, '_expressions'],
 			[3, false, '_cause']
-		],
-		156: [
-			[2, false, '_condition'],
-			[3, false, '_consequence'],
-			[4, false, '_alternative']
 		],
 		157: [
 			[2, false, '_condition'],
 			[3, false, '_consequence'],
 			[4, false, '_alternative']
 		],
-		158: [[2, false, '_body']],
-		159: [
+		158: [
+			[2, false, '_condition'],
+			[3, false, '_consequence'],
+			[4, false, '_alternative']
+		],
+		159: [[2, false, '_body']],
+		160: [
 			[2, false, '_subject'],
 			[3, false, '_body']
 		],
-		160: [[2, true, '_alternative']],
-		161: [
+		161: [[2, true, '_alternative']],
+		162: [
 			[2, false, '_pattern'],
 			[3, false, '_guard'],
 			[4, false, '_body']
 		],
-		162: [
+		163: [
 			[2, 0, '_async'],
 			[3, false, '_target'],
 			[4, false, '_iterable'],
 			[5, false, '_body'],
 			[6, false, '_alternative']
 		],
-		163: [
+		164: [
 			[2, false, '_condition'],
 			[3, false, '_body'],
 			[4, false, '_alternative']
 		],
-		164: [
+		165: [
 			[2, false, '_body'],
 			[3, true, '_handlers'],
 			[4, false, '_else_clause'],
 			[5, false, '_finally_clause']
 		],
-		165: [
+		166: [
 			[2, 0, '_group'],
 			[3, false, '_exception'],
 			[4, false, '_body']
 		],
-		166: [[2, false, '_body']],
-		167: [
+		167: [[2, false, '_body']],
+		168: [
 			[2, 0, '_async'],
 			[3, false, '_resources'],
 			[4, false, '_body']
 		],
-		169: [[2, false, '_value']],
-		170: [
+		170: [[2, false, '_value']],
+		171: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -23632,180 +23675,176 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_return_type'],
 			[7, false, '_body']
 		],
-		171: [[2, false, '_elements']],
-		172: [[2, false, '_parameters_elements']],
-		173: [[2, false, '_expression']],
+		172: [[2, false, '_elements']],
+		173: [[2, false, '_parameters_elements']],
 		174: [[2, false, '_expression']],
-		175: [[2, true, '_names']],
+		175: [[2, false, '_expression']],
 		176: [[2, true, '_names']],
-		177: [
+		177: [[2, true, '_names']],
+		178: [
 			[2, false, '_code'],
 			[3, false, '_globals'],
 			[4, false, '_locals']
 		],
-		178: [
+		179: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_value']
 		],
-		179: [
+		180: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_bases'],
 			[5, false, '_body']
 		],
-		180: [[2, false, '_types']],
-		181: [[2, false, '_expression']],
-		182: [[2, false, '_arguments']],
-		183: [
+		181: [[2, false, '_types']],
+		182: [[2, false, '_expression']],
+		183: [[2, false, '_arguments']],
+		184: [
 			[2, true, '_decorator'],
 			[3, false, '_definition']
 		],
-		184: [[2, false, '_expression']],
-		185: [[2, true, '_statements']],
-		186: [
+		185: [[2, false, '_expression']],
+		186: [[2, true, '_statements']],
+		187: [
 			[2, true, '_elements'],
 			['side', true, false]
 		],
-		187: [
+		188: [
 			[2, false, '_qualifier'],
 			[3, false, '_name']
 		],
-		188: [[2, false, '_content']],
 		189: [[2, false, '_content']],
-		190: [
+		190: [[2, false, '_content']],
+		191: [
 			[2, false, '_case_pattern'],
 			[3, false, '_identifier']
 		],
-		191: [[2, true, '_patterns']],
-		192: [[2, false, '_elements']],
-		193: [
+		192: [[2, true, '_patterns']],
+		193: [[2, false, '_elements']],
+		194: [
 			[2, false, '_key'],
 			[3, false, '_value']
 		],
-		194: [
+		195: [
 			[2, false, '_member'],
 			[3, false, '_pattern']
 		],
-		195: [
+		196: [
 			[2, false, '_type'],
 			[3, false, '_arguments']
 		],
-		196: [
+		197: [
 			[2, 0, '_negative'],
 			[3, false, '_left'],
 			[4, false, '_operator'],
 			[5, false, '_right']
 		],
-		197: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
 		198: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		201: [[2, false, '_elements']],
+		199: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
 		202: [[2, false, '_elements']],
-		203: [
+		203: [[2, false, '_elements']],
+		204: [
 			[2, false, '_name'],
 			[3, false, '_default']
 		],
-		204: [
+		205: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_default']
 		],
-		205: [[2, false, '_pattern']],
 		206: [[2, false, '_pattern']],
-		207: [
+		207: [[2, false, '_pattern']],
+		208: [
 			[2, false, '_expression'],
 			[3, false, '_alias']
 		],
-		211: [[2, false, '_argument']],
-		212: [
-			[2, false, '_left'],
-			[3, false, '_operator'],
-			[4, false, '_right']
-		],
+		212: [[2, false, '_argument']],
 		213: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
 		214: [
-			[2, false, '_operator'],
-			[3, false, '_argument']
-		],
-		217: [
-			[2, false, '_left'],
-			[3, true, '_comparators']
-		],
-		218: [
-			[2, false, '_parameters'],
-			[3, false, '_body']
-		],
-		221: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
+		215: [
+			[2, false, '_operator'],
+			[3, false, '_argument']
+		],
+		218: [
+			[2, false, '_left'],
+			[3, true, '_comparators']
+		],
+		219: [
+			[2, false, '_parameters'],
+			[3, false, '_body']
+		],
 		222: [
+			[2, false, '_left'],
+			[3, false, '_operator'],
+			[4, false, '_right']
+		],
+		223: [
 			[2, true, '_elements'],
 			['side', true, false]
 		],
-		224: [[2, false, '_content']],
-		225: [
+		225: [[2, false, '_content']],
+		226: [
 			[2, false, '_object'],
 			[3, false, '_property']
 		],
-		226: [
+		227: [
 			[2, false, '_object'],
 			[3, false, '_index']
 		],
-		227: [
+		228: [
 			[2, false, '_start'],
 			[3, false, '_stop'],
 			[4, false, '_step']
 		],
-		228: [
+		229: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
-		229: [
+		230: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		230: [[2, false, '_content']],
-		231: [[2, false, '_type']],
-		232: [
+		231: [[2, false, '_content']],
+		232: [[2, false, '_type']],
+		233: [
 			[2, false, '_type'],
 			[3, false, '_type_parameter']
 		],
-		233: [[2, true, '_types']],
-		234: [
+		234: [[2, true, '_types']],
+		235: [
 			[2, false, '_base_type'],
 			[3, false, '_constraint']
 		],
-		235: [
+		236: [
 			[2, false, '_qualifier'],
 			[3, false, '_name']
 		],
-		236: [
+		237: [
 			[2, false, '_parameter'],
 			[3, false, '_value']
 		],
-		237: [[2, false, '_elements']],
 		238: [[2, false, '_elements']],
 		239: [[2, false, '_elements']],
 		240: [[2, false, '_elements']],
-		241: [
+		241: [[2, false, '_elements']],
+		242: [
 			[2, false, '_key'],
 			[3, false, '_value']
-		],
-		242: [
-			[2, false, '_body'],
-			[3, false, '_clauses']
 		],
 		243: [
 			[2, false, '_body'],
@@ -23819,42 +23858,42 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_body'],
 			[3, false, '_clauses']
 		],
-		246: [[2, false, '_expression']],
-		247: [
+		246: [
+			[2, false, '_body'],
+			[3, false, '_clauses']
+		],
+		247: [[2, false, '_expression']],
+		248: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		248: [
+		249: [
 			[2, 0, '_async'],
 			[3, false, '_target'],
 			[4, true, '_iterables'],
 			[5, false, '_trailing_comma']
 		],
-		249: [[2, false, '_condition']],
-		250: [
+		250: [[2, false, '_condition']],
+		251: [
 			[2, false, '_consequence'],
 			[3, false, '_condition'],
 			[4, false, '_alternative']
 		],
-		251: [[2, true, '_string']],
-		252: [
+		252: [[2, true, '_string']],
+		253: [
 			[2, false, '_string_start'],
 			[3, true, '_content'],
 			[4, false, '_string_end']
 		],
-		253: [[2, true, '_elements']],
-		254: [
+		254: [[2, true, '_elements']],
+		255: [
 			[3, false, '_expression'],
 			[2, 0, '_debug'],
 			[4, false, '_conversion'],
 			[5, false, '_format_spec']
 		],
-		258: [[2, true, '_elements']],
-		261: [[2, false, '_expression']],
-		264: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
+		259: [[2, true, '_elements']],
+		262: [[2, false, '_expression']],
 		265: [
 			[2, true, '_item'],
 			['side', true, false]
@@ -23876,24 +23915,24 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		270: [
-			[2, true, '_elements'],
+			[2, true, '_item'],
 			['side', true, false]
 		],
 		271: [
+			[2, true, '_elements'],
+			['side', true, false]
+		],
+		272: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		272: [[2, false, '_expression']],
-		278: [[2, false, '_items']],
-		279: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
+		273: [[2, false, '_expression']],
+		279: [[2, false, '_items']],
 		280: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		282: [
+		281: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
@@ -23910,99 +23949,103 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		286: [
-			[2, false, '_chevron'],
-			[3, false, '_arguments']
-		],
-		287: [[2, false, '_arguments']],
-		289: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		290: [[2, true, '_content']],
-		296: [[2, false, '_value']],
-		297: [
+		287: [
+			[2, false, '_chevron'],
+			[3, false, '_arguments']
+		],
+		288: [[2, false, '_arguments']],
+		290: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		291: [[2, true, '_content']],
+		297: [[2, false, '_value']],
+		298: [
 			[2, false, '_value'],
 			[3, false, '_alias']
 		],
-		298: [[2, true, '_value']],
-		299: [[2, false, '_content']],
-		300: [[2, false, '_import_list']],
-		303: [
+		299: [[2, true, '_value']],
+		300: [[2, false, '_content']],
+		301: [[2, false, '_import_list']],
+		304: [
 			[2, false, '_name'],
 			[3, false, '_value']
 		],
-		304: [
+		305: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		305: [
+		306: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_value']
 		],
-		306: [
+		307: [
 			[2, true, '_elements'],
 			['side', true, false]
 		],
-		307: [
+		308: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		308: [[2, false, '_with_items']],
-		309: [[2, false, '_statements']],
-		310: [[2, false, '_block']],
-		311: [[2, false, '_newline']],
-		312: [
+		309: [[2, false, '_with_items']],
+		310: [[2, false, '_statements']],
+		311: [[2, false, '_block']],
+		312: [[2, false, '_newline']],
+		313: [
 			[2, false, '_module'],
 			[3, false, '_name']
 		],
-		313: [
+		314: [
 			[2, false, '_operators'],
 			[3, false, '_primary_expression']
 		],
-		314: [[2, false, '_expression']],
-		316: [[2, false, '_elements']],
+		315: [[2, false, '_expression']],
 		317: [[2, false, '_elements']],
-		318: [[2, false, '_pattern']],
+		318: [[2, false, '_elements']],
+		319: [[2, false, '_pattern']],
 		322: [
+			[2, true, '_name'],
+			['side', true, false]
+		],
+		324: [
 			[2, false, '_name'],
 			[3, false, '_bounds'],
 			[4, false, '_default']
 		],
-		323: [
+		325: [
 			[2, false, '_name'],
 			[3, false, '_default']
 		],
-		324: [
+		326: [
 			[2, false, '_name'],
 			[3, false, '_default']
 		],
-		326: [[2, false, '_pattern']],
-		327: [
-			[2, true, '_name'],
-			['side', true, false]
-		],
-		328: [
+		328: [[2, false, '_pattern']],
+		329: [
 			[2, 0, '_async'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_return_type'],
 			[6, false, '_body']
 		],
-		330: [[2, true, '_statements']],
-		331: [[2, false, '_block_class_declaration']],
-		332: [
+		331: [[2, true, '_statements']],
+		332: [[2, false, '_block_class_declaration']],
+		333: [
 			[2, true, '_decorator'],
 			[3, false, '_definition']
 		],
-		372: [[2, false, '_content']],
-		373: [
+		373: [[2, false, '_content']],
+		374: [
 			[3, false, '_expression'],
 			[2, 0, '_debug'],
 			[4, false, '_conversion'],
 			[5, false, '_format_spec']
 		],
-		374: [
+		375: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -24015,9 +24058,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		1: leafIdentifier,
 		65: leafFormatSpecifierText,
 		66: leafTypeConversion,
-		100: leafIntegerDecimalPlain,
-		111: leafLineContinuationNewline,
-		125: leafStringFragment,
-		126: leafEscapeInterpolation
+		101: leafIntegerDecimalPlain,
+		112: leafLineContinuationNewline,
+		126: leafStringFragment,
+		127: leafEscapeInterpolation
 	})
 });

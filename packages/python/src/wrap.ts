@@ -275,49 +275,14 @@ function wrapSimpleStatements$with(node: Held, setter: string, args: readonly un
 	throw new Error(`_simple_statements has no $with.${setter}`);
 }
 
-function wrapImportStatement$listRead(this: { readonly names: () => unknown }): readonly unknown[] {
-	return listItems(ownerElements(this.names(), 'names'), undefined);
-}
 export function wrapImportStatement(data: T.ImportStatement, tree: TreeHandle): T.ImportStatement.Parsed {
 	const handle = currentHandle();
-	const listView = ownerView(data._names, '_name', (list) =>
-		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
-	);
 	const node = {
 		...data,
 		$type: TSKindId.ImportStatement as const,
 		$with: undefined as unknown as object,
+		lazy: O.objectImportStatement$lazy,
 		names: O.objectImportStatement$names,
-		length: listView.length,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: listOption(listView.list, 'delimiter', undefined),
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -326,8 +291,6 @@ export function wrapImportStatement(data: T.ImportStatement, tree: TreeHandle): 
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -336,12 +299,8 @@ export function wrapImportStatement(data: T.ImportStatement, tree: TreeHandle): 
 		[WITH]: wrapImportStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { names: O.objectImportStatement$with$names, [RECEIVER]: node };
+	node.$with = { lazy: O.objectImportStatement$with$lazy, names: O.objectImportStatement$with$names, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdReadItems(
-		node,
-		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapImportStatement$listRead)
-	);
 	return node as unknown as T.ImportStatement.Parsed;
 }
 function wrapImportStatement$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -349,6 +308,12 @@ function wrapImportStatement$with(node: Held, setter: string, args: readonly unk
 	const data = node[INPUT] as T.ImportStatement;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'lazy':
+			return applySetter(args, (v: NonNullable<T.ImportStatement['_lazy']>) =>
+				rebuilt(node, handle, () =>
+					wrapImportStatement({ ...$edited(data), _lazy: admitSlot(handle, TSKindId.ImportStatement, 'lazy', v) }, tree)
+				)
+			);
 		case 'names':
 			return hoistedWith(
 				node,
@@ -556,6 +521,7 @@ export function wrapImportFromStatement(data: T.ImportFromStatement, tree: TreeH
 		...data,
 		$type: TSKindId.ImportFromStatement as const,
 		$with: undefined as unknown as object,
+		lazy: O.objectImportFromStatement$lazy,
 		module: O.objectImportFromStatement$module,
 		content: O.objectImportFromStatement$content,
 		$render: objectRender,
@@ -575,6 +541,7 @@ export function wrapImportFromStatement(data: T.ImportFromStatement, tree: TreeH
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
+		lazy: O.objectImportFromStatement$with$lazy,
 		module: O.objectImportFromStatement$with$module,
 		content: O.objectImportFromStatement$with$content,
 		[RECEIVER]: node
@@ -587,6 +554,15 @@ function wrapImportFromStatement$with(node: Held, setter: string, args: readonly
 	const data = node[INPUT] as T.ImportFromStatement;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'lazy':
+			return applySetter(args, (v: NonNullable<T.ImportFromStatement['_lazy']>) =>
+				rebuilt(node, handle, () =>
+					wrapImportFromStatement(
+						{ ...$edited(data), _lazy: admitSlot(handle, TSKindId.ImportFromStatement, 'lazy', v) },
+						tree
+					)
+				)
+			);
 		case 'module':
 			return applySetter(args, (v: NonNullable<T.ImportFromStatement['_module']>) =>
 				rebuilt(node, handle, () =>
@@ -13900,6 +13876,118 @@ function wrapCaseParenthesizedPattern$pattern$native(this: object) {
 	return hydrateSlot<T.CasePattern>(this, '_pattern', tree);
 }
 
+function wrapNames$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'names'), undefined);
+}
+export function wrapNames(data: T.Names, tree: TreeHandle): T.Names.Parsed {
+	const handle = currentHandle();
+	const listedLength = storedElements(data._name).length;
+	const node = {
+		...data,
+		$type: TSKindId.Names as const,
+		$with: undefined as unknown as object,
+		names: O.objectNames$names,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapNames$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { names: O.objectNames$with$names, delimiter: O.objectNames$with$delimiter, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(node, wrapNames$listRead);
+	return node as unknown as T.Names.Parsed;
+}
+function wrapNames$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.Names;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'names':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Names['_name']>[number]>) =>
+				rebuilt(node, handle, () =>
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+						? withOptions(
+								wrapNames(
+									{
+										...$edited(data),
+										_name: admitSlot(
+											handle,
+											TSKindId.Names,
+											'names',
+											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place61)
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapNames(
+								{
+									...$edited(data),
+									_name: admitSlot(handle, TSKindId.Names, 'names', RAW.placeEach(restItems(v), RAW.place61))
+								},
+								tree
+							)
+				)
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapNames({ ...$edited(data), _delimiter: v }, tree))
+			);
+	}
+	throw new Error(`names has no $with.${setter}`);
+}
+
 export function wrapTypeParamTypeVar(data: T.TypeParamTypeVar, tree: TreeHandle): T.TypeParamTypeVar.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -14221,118 +14309,6 @@ function wrapParenthesizedPattern$with(node: Held, setter: string, args: readonl
 			);
 	}
 	throw new Error(`parenthesized_pattern has no $with.${setter}`);
-}
-
-function wrapNames$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'names'), undefined);
-}
-export function wrapNames(data: T.Names, tree: TreeHandle): T.Names.Parsed {
-	const handle = currentHandle();
-	const listedLength = storedElements(data._name).length;
-	const node = {
-		...data,
-		$type: TSKindId.Names as const,
-		$with: undefined as unknown as object,
-		names: O.objectNames$names,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapNames$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { names: O.objectNames$with$names, delimiter: O.objectNames$with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdReadItems(node, wrapNames$listRead);
-	return node as unknown as T.Names.Parsed;
-}
-function wrapNames$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.Names;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'names':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Names['_name']>[number]>) =>
-				rebuilt(node, handle, () =>
-					typeof v[0] === 'object' &&
-					v[0] !== null &&
-					!Array.isArray(v[0]) &&
-					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapNames(
-									{
-										...$edited(data),
-										_name: admitSlot(
-											handle,
-											TSKindId.Names,
-											'names',
-											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place61)
-										)
-									},
-									tree
-								),
-								v[0] as object
-							)
-						: wrapNames(
-								{
-									...$edited(data),
-									_name: admitSlot(handle, TSKindId.Names, 'names', RAW.placeEach(restItems(v), RAW.place61))
-								},
-								tree
-							)
-				)
-			);
-		case 'delimiter':
-			return applySetter(
-				args,
-				(
-					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
-				) => rebuilt(node, handle, () => wrapNames({ ...$edited(data), _delimiter: v }, tree))
-			);
-	}
-	throw new Error(`names has no $with.${setter}`);
 }
 
 export function wrapStringStart(data: T.StringStart, tree: TreeHandle): T.StringStart.Parsed {
@@ -15746,14 +15722,14 @@ function viewSimpleStatements(data: RecordPosition, tree: TreeHandle): T.SimpleS
 	return node as unknown as T.SimpleStatements.Parsed;
 }
 
+function viewImportStatement$lazy(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
 function viewImportStatement$names(this: RecordHandle) {
-	return hoistRead(viewSlot<T.Names>(this, 2), [listElementsHop(undefined, 'names')], true);
+	return hoistRead(viewSlot<T.Names>(this, 3), [listElementsHop(undefined, 'names')], true);
 }
 function viewImportStatement$names$native(this: RecordHandle) {
-	return viewSlot<T.Names>(this, 2);
-}
-function viewImportStatement$listRead(this: { readonly names: () => unknown }): readonly unknown[] {
-	return listItems(ownerElements(this.names(), 'names'), undefined);
+	return viewSlot<T.Names>(this, 3);
 }
 function viewImportStatement(data: RecordPosition, tree: TreeHandle): T.ImportStatement.Parsed {
 	const node = {
@@ -15761,39 +15737,10 @@ function viewImportStatement(data: RecordPosition, tree: TreeHandle): T.ImportSt
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: (data as Partial<RecordHandle>).$cache,
+		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		lazy: viewImportStatement$lazy,
 		names: viewImportStatement$names,
-		length: 0,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: undefined as unknown,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -15803,16 +15750,10 @@ function viewImportStatement(data: RecordPosition, tree: TreeHandle): T.ImportSt
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { names: $with$names, [RECEIVER]: node };
+	node.$with = { lazy: $with$lazy, names: $with$names, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_name', (list) => hydrate(list, tree));
-	node.length = listView.length ?? 0;
-	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
-	holdReadItems(node, viewImportStatement$listRead);
 	return node as unknown as T.ImportStatement.Parsed;
 }
 
@@ -15904,11 +15845,14 @@ function viewFutureImportStatement(data: RecordPosition, tree: TreeHandle): T.Fu
 	return node as unknown as T.FutureImportStatement.Parsed;
 }
 
+function viewImportFromStatement$lazy(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
 function viewImportFromStatement$module(this: RecordHandle) {
-	return viewSlot<T.RelativeImport | T.DottedName>(this, 2);
+	return viewSlot<T.RelativeImport | T.DottedName>(this, 3);
 }
 function viewImportFromStatement$content(this: RecordHandle) {
-	return viewSlot<TSKindId.WildcardImport | T.ImportList | T.ParenthesizedImportList>(this, 3);
+	return viewSlot<TSKindId.WildcardImport | T.ImportList | T.ParenthesizedImportList>(this, 4);
 }
 function viewImportFromStatement(data: RecordPosition, tree: TreeHandle): T.ImportFromStatement.Parsed {
 	const node = {
@@ -15918,6 +15862,7 @@ function viewImportFromStatement(data: RecordPosition, tree: TreeHandle): T.Impo
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		lazy: viewImportFromStatement$lazy,
 		module: viewImportFromStatement$module,
 		content: viewImportFromStatement$content,
 		$with: undefined as unknown as object,
@@ -15931,7 +15876,7 @@ function viewImportFromStatement(data: RecordPosition, tree: TreeHandle): T.Impo
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { module: $with$module, content: $with$content, [RECEIVER]: node };
+	node.$with = { lazy: $with$lazy, module: $with$module, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportFromStatement.Parsed;
 }
@@ -23073,6 +23018,72 @@ function viewCaseParenthesizedPattern(data: RecordPosition, tree: TreeHandle): T
 	return node as unknown as T.CaseParenthesizedPattern.Parsed;
 }
 
+function viewNames$names(this: RecordHandle) {
+	return viewSlots<T.DottedName | T.NamespaceImportDeclaration>(this, 2, true);
+}
+function viewNames$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'names'), undefined);
+}
+function viewNames(data: RecordPosition, tree: TreeHandle): T.Names.Parsed {
+	const node = {
+		$type: TSKindId.Names as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		names: viewNames$names,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { names: $with$names, delimiter: $with$delimiter, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewNames$listRead);
+	return node as unknown as T.Names.Parsed;
+}
+
 function viewTypeParamTypeVar$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
 }
@@ -23255,72 +23266,6 @@ function viewParenthesizedPattern(data: RecordPosition, tree: TreeHandle): T.Par
 	node.$with = { pattern: $with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedPattern.Parsed;
-}
-
-function viewNames$names(this: RecordHandle) {
-	return viewSlots<T.DottedName | T.NamespaceImportDeclaration>(this, 2, true);
-}
-function viewNames$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'names'), undefined);
-}
-function viewNames(data: RecordPosition, tree: TreeHandle): T.Names.Parsed {
-	const node = {
-		$type: TSKindId.Names as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		names: viewNames$names,
-		length: 0,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: undefined as unknown,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { names: $with$names, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.length = recordLength(node, 2, true);
-	node.delimiter = recordDelimiter(node) ?? undefined;
-	holdReadItems(node, viewNames$listRead);
-	return node as unknown as T.Names.Parsed;
 }
 
 function viewStringStart$prefix(this: RecordHandle) {
@@ -24140,6 +24085,9 @@ function $with$iterables(this: Received<RecordPosition>, ...args: unknown[]): un
 function $with$key(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.key'), _wrap, 'key', args);
 }
+function $with$lazy(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.lazy'), _wrap, 'lazy', args);
+}
 function $with$left(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.left'), _wrap, 'left', args);
 }
@@ -24389,10 +24337,10 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.Block]: (d, t) => wrapBlock(d as unknown as T.Block, t),
 	[TSKindId.ExpressionList]: (d, t) => wrapExpressionList(d as unknown as T.ExpressionList, t),
 	[TSKindId.DottedName]: (d, t) => wrapDottedName(d as unknown as T.DottedName, t),
-	[320]: (d, t) => wrapDottedName(d as unknown as T.DottedName, t),
+	[321]: (d, t) => wrapDottedName(d as unknown as T.DottedName, t),
 	[TSKindId.CasePattern]: (d, t) => wrapCasePattern(d as unknown as T.CasePattern, t),
 	[TSKindId.SimplePattern]: (d, t) => wrapSimplePattern(d as unknown as T.SimplePattern, t),
-	[319]: (d, t) => wrapSimplePattern(d as unknown as T.SimplePattern, t),
+	[320]: (d, t) => wrapSimplePattern(d as unknown as T.SimplePattern, t),
 	[TSKindId.CaseAsPattern]: (d, t) => wrapCaseAsPattern(d as unknown as T.CaseAsPattern, t),
 	[TSKindId.UnionPattern]: (d, t) => wrapUnionPattern(d as unknown as T.UnionPattern, t),
 	[TSKindId.DictPattern]: (d, t) => wrapDictPattern(d as unknown as T.DictPattern, t),
@@ -24526,11 +24474,11 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.CaseTuplePattern]: (d, t) => wrapCaseTuplePattern(d as unknown as T.CaseTuplePattern, t),
 	[TSKindId.CaseParenthesizedPattern]: (d, t) =>
 		wrapCaseParenthesizedPattern(d as unknown as T.CaseParenthesizedPattern, t),
+	[TSKindId.Names]: (d, t) => wrapNames(d as unknown as T.Names, t),
 	[TSKindId.TypeParamTypeVar]: (d, t) => wrapTypeParamTypeVar(d as unknown as T.TypeParamTypeVar, t),
 	[TSKindId.TypeParamTypeVarTuple]: (d, t) => wrapTypeParamTypeVarTuple(d as unknown as T.TypeParamTypeVarTuple, t),
 	[TSKindId.TypeParamParamSpec]: (d, t) => wrapTypeParamParamSpec(d as unknown as T.TypeParamParamSpec, t),
 	[TSKindId.ParenthesizedPattern]: (d, t) => wrapParenthesizedPattern(d as unknown as T.ParenthesizedPattern, t),
-	[TSKindId.Names]: (d, t) => wrapNames(d as unknown as T.Names, t),
 	[TSKindId.StringStart]: (d, t) => wrapStringStart(d as unknown as T.StringStart, t),
 	[TSKindId.StringEnd]: (d, t) => wrapStringEnd(d as unknown as T.StringEnd, t),
 	[TSKindId.ConstructorDeclaration]: (d, t) => wrapConstructorDeclaration(d as unknown as T.ConstructorDeclaration, t),
@@ -24611,10 +24559,10 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.Block]: viewBlock,
 	[TSKindId.ExpressionList]: viewExpressionList,
 	[TSKindId.DottedName]: viewDottedName,
-	[320]: viewDottedName,
+	[321]: viewDottedName,
 	[TSKindId.CasePattern]: viewCasePattern,
 	[TSKindId.SimplePattern]: viewSimplePattern,
-	[319]: viewSimplePattern,
+	[320]: viewSimplePattern,
 	[TSKindId.CaseAsPattern]: viewCaseAsPattern,
 	[TSKindId.UnionPattern]: viewUnionPattern,
 	[TSKindId.DictPattern]: viewDictPattern,
@@ -24729,11 +24677,11 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.CaseListPattern]: viewCaseListPattern,
 	[TSKindId.CaseTuplePattern]: viewCaseTuplePattern,
 	[TSKindId.CaseParenthesizedPattern]: viewCaseParenthesizedPattern,
+	[TSKindId.Names]: viewNames,
 	[TSKindId.TypeParamTypeVar]: viewTypeParamTypeVar,
 	[TSKindId.TypeParamTypeVarTuple]: viewTypeParamTypeVarTuple,
 	[TSKindId.TypeParamParamSpec]: viewTypeParamParamSpec,
 	[TSKindId.ParenthesizedPattern]: viewParenthesizedPattern,
-	[TSKindId.Names]: viewNames,
 	[TSKindId.StringStart]: viewStringStart,
 	[TSKindId.StringEnd]: viewStringEnd,
 	[TSKindId.ConstructorDeclaration]: viewConstructorDeclaration,

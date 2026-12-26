@@ -14,7 +14,7 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type DottedName$320 = { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
+export type DottedName$321 = { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
 
 export interface PythonMap extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
@@ -15710,7 +15710,7 @@ export interface PythonMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
-				readonly dotted_name$320: V.Form<
+				readonly dotted_name$321: V.Form<
 					'name',
 					never,
 					{ readonly qualifier: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'> }
@@ -15970,7 +15970,7 @@ export interface PythonMap extends V.GrammarMap {
 		};
 		readonly 'pattern.element.pair': {
 			readonly key:
-				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name$320'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name$321'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -21001,8 +21001,8 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'statement.exec': never;
 		readonly 'statement.global': never;
 		readonly 'statement.if': never;
-		readonly 'statement.import': never;
-		readonly 'statement.import.from': never;
+		readonly 'statement.import': 'lazy';
+		readonly 'statement.import.from': 'lazy';
 		readonly 'statement.import.future': never;
 		readonly 'statement.loop.for_each': 'async';
 		readonly 'statement.loop.while': never;
@@ -22154,9 +22154,9 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'pattern.element.pair': {
 			readonly key: {
 				readonly 'identifier.qualified':
-					| Exclude<PythonMap['nodes']['identifier.qualified'], { readonly $type: DottedName$320['$type'] }>
-					| SupertypeSurface<DottedName$320, T.BoundByKindId>
-					| SupertypeSurface<DottedName$320, T.ParsedByKindId>;
+					| Exclude<PythonMap['nodes']['identifier.qualified'], { readonly $type: DottedName$321['$type'] }>
+					| SupertypeSurface<DottedName$321, T.BoundByKindId>
+					| SupertypeSurface<DottedName$321, T.ParsedByKindId>;
 			};
 		};
 		readonly 'pattern.expression.collection.list': {

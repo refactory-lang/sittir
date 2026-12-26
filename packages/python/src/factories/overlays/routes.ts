@@ -33,10 +33,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly parenthesizedImportList: Overlay.Routes<Builders>['futureImportStatement$parenthesizedImportList'];
 	};
 	readonly importFromStatement$wildcardImport: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'>, 'module'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildImportFromStatement']>[0]>, 'content'>
 	>(
-		value: V &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'>, 'module'>>,
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildImportFromStatement']>[0]>, 'content'>>,
 		options?: OptionsArg<Builders['buildImportFromStatement']>
 	) => ReturnType<Builders['buildImportFromStatement']>;
 	readonly importFromStatement$importList: <
@@ -3495,19 +3494,9 @@ export const futureImportStatement$parenthesizedImportList =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const importFromStatement$wildcardImport =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'module', kind, pins)
-				? { ...formConfig(value, kind, pins), content: pins.content }
-				: { module: value, content: pins.content },
-			options
-		);
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), content: pins.content }, options);
 
 export const importFromStatement$importList =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

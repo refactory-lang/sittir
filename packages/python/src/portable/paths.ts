@@ -137,92 +137,94 @@ export const fixedText = (kind: number): any => {
 		case 67:
 			return 'print';
 		case 68:
-			return 'True';
+			return 'lazy';
 		case 69:
-			return 'False';
+			return 'True';
 		case 70:
-			return 'None';
+			return 'False';
 		case 71:
+			return 'None';
+		case 72:
 			return 'await';
-		case 73:
+		case 74:
 			return 'async';
-		case 75:
-			return '->';
 		case 76:
-			return '+=';
+			return '->';
 		case 77:
-			return '-=';
+			return '+=';
 		case 78:
-			return '*=';
+			return '-=';
 		case 79:
-			return '/=';
+			return '*=';
 		case 80:
-			return '@=';
+			return '/=';
 		case 81:
-			return '//=';
+			return '@=';
 		case 82:
-			return '%=';
+			return '//=';
 		case 83:
-			return '**=';
+			return '%=';
 		case 84:
-			return '>>=';
+			return '**=';
 		case 85:
-			return '<<=';
+			return '>>=';
 		case 86:
-			return '&=';
+			return '<<=';
 		case 87:
-			return '^=';
+			return '&=';
 		case 88:
-			return '|=';
+			return '^=';
 		case 89:
+			return '|=';
+		case 90:
 			return '_';
-		case 112:
-			return '\\\u0000';
 		case 113:
-			return '<';
+			return '\\\u0000';
 		case 114:
-			return '<=';
+			return '<';
 		case 115:
-			return '==';
+			return '<=';
 		case 116:
-			return '!=';
+			return '==';
 		case 117:
-			return '>=';
+			return '!=';
 		case 118:
-			return '>';
+			return '>=';
 		case 119:
-			return '<>';
+			return '>';
 		case 120:
-			return '__init__';
+			return '<>';
 		case 121:
+			return '__init__';
+		case 122:
 			return '\n';
-		case 129:
-			return ' ';
 		case 130:
-			return '\t';
+			return ' ';
 		case 131:
-			return '\n\n';
+			return '\t';
 		case 132:
+			return '\n\n';
+		case 133:
 			return '\n\n\n';
-		case 143:
+		case 144:
 			return '*';
-		case 153:
-			return 'pass';
 		case 154:
-			return 'break';
+			return 'pass';
 		case 155:
+			return 'break';
+		case 156:
 			return 'continue';
-		case 215:
-			return 'not in';
 		case 216:
+			return 'not in';
+		case 217:
 			return 'is not';
-		case 257:
+		case 258:
 			return '\\';
-		case 262:
-			return '/';
 		case 263:
+			return '/';
+		case 264:
 			return '*';
-		case 288:
+		case 289:
 			return '_';
 		default:
 			return undefined;
@@ -239,22 +241,22 @@ const holds2 = (items: any) =>
 const holds3 = (items: any) =>
 	items
 		.filter(isNode)
-		.flatMap((held: any) => (held.$type === 171 ? presentItems(storedSlotRead(held, 'elements', '_elements')) : []))
+		.flatMap((held: any) => (held.$type === 172 ? presentItems(storedSlotRead(held, 'elements', '_elements')) : []))
 		.filter(isNode)
-		.flatMap((held: any) => anchoredValues(held.$type === 197 ? presentItems(held.items()) : [], 'first'))
+		.flatMap((held: any) => anchoredValues(held.$type === 198 ? presentItems(held.items()) : [], 'first'))
 		.some((item0: any) => valueText(item0, fixedText) === 'self') &&
 	items
 		.flatMap((item: any) =>
-			isNode(item) ? (item.$type === 171 ? presentItems(storedSlotRead(item, 'elements', '_elements')) : []) : []
+			isNode(item) ? (item.$type === 172 ? presentItems(storedSlotRead(item, 'elements', '_elements')) : []) : []
 		)
-		.some((item0: any) => valueKind(item0) === 197) &&
+		.some((item0: any) => valueKind(item0) === 198) &&
 	items
 		.filter(isNode)
-		.flatMap((held: any) => (held.$type === 171 ? presentItems(storedSlotRead(held, 'elements', '_elements')) : []))
+		.flatMap((held: any) => (held.$type === 172 ? presentItems(storedSlotRead(held, 'elements', '_elements')) : []))
 		.filter(isNode)
-		.flatMap((held: any) => anchoredValues(held.$type === 197 ? presentItems(held.items()) : [], 'first'))
+		.flatMap((held: any) => anchoredValues(held.$type === 198 ? presentItems(held.items()) : [], 'first'))
 		.some((item0: any) => valueKind(item0) === 1);
-export const pathOf196 = (node: any): any => {
+export const pathOf197 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds0(node_operator_items);
@@ -264,7 +266,7 @@ export const pathOf196 = (node: any): any => {
 	return 'pattern.expression.binary.arithmetic';
 };
 
-export const pathOf212 = (node: any): any => {
+export const pathOf213 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === 'and');
@@ -274,7 +276,7 @@ export const pathOf212 = (node: any): any => {
 	return 'expression.binary.logical';
 };
 
-export const pathOf213 = (node: any): any => {
+export const pathOf214 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '<<');
@@ -306,7 +308,7 @@ export const pathOf213 = (node: any): any => {
 	return 'expression.binary';
 };
 
-export const pathOf214 = (node: any): any => {
+export const pathOf215 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds1(node_operator_items);
@@ -318,59 +320,59 @@ export const pathOf214 = (node: any): any => {
 	return 'expression.unary';
 };
 
-export const pathOf217 = (node: any): any => {
+export const pathOf218 = (node: any): any => {
 	const node_comparators = node.comparators();
 	const node_comparators_items = presentItems(node_comparators);
 	const held0 = anchoredValues(node_comparators_items, 'only')
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 313 ? presentItems(item.operators()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 314 ? presentItems(item.operators()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === '==');
 	if (held0) return 'expression.binary.comparison.equal';
 	const held1 = anchoredValues(node_comparators_items, 'only')
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 313 ? presentItems(item.operators()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 314 ? presentItems(item.operators()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === '!=');
 	const held2 = anchoredValues(node_comparators_items, 'only')
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 313 ? presentItems(item.operators()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 314 ? presentItems(item.operators()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === '<>');
 	if (held1 && !held2) return 'expression.binary.comparison.not_equal';
 	if (held2) return 'expression.binary.comparison.not_equal.legacy';
 	const held3 = anchoredValues(node_comparators_items, 'only')
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 313 ? presentItems(item.operators()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 314 ? presentItems(item.operators()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === '<');
 	if (held3) return 'expression.binary.comparison.less';
 	const held4 = anchoredValues(node_comparators_items, 'only')
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 313 ? presentItems(item.operators()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 314 ? presentItems(item.operators()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === '>');
 	if (held4) return 'expression.binary.comparison.greater';
 	const held5 = anchoredValues(node_comparators_items, 'only')
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 313 ? presentItems(item.operators()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 314 ? presentItems(item.operators()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === '<=');
 	if (held5) return 'expression.binary.comparison.less_equal';
 	const held6 = anchoredValues(node_comparators_items, 'only')
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 313 ? presentItems(item.operators()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 314 ? presentItems(item.operators()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === '>=');
 	if (held6) return 'expression.binary.comparison.greater_equal';
 	const held7 = anchoredValues(node_comparators_items, 'only')
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 313 ? presentItems(item.operators()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 314 ? presentItems(item.operators()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'in');
 	if (held7) return 'expression.binary.membership.in';
 	const held8 = anchoredValues(node_comparators_items, 'only')
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 313 ? presentItems(item.operators()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 314 ? presentItems(item.operators()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'not in');
 	if (held8) return 'expression.binary.membership.not_in';
 	const held9 = anchoredValues(node_comparators_items, 'only')
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 313 ? presentItems(item.operators()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 314 ? presentItems(item.operators()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'is');
 	if (held9) return 'expression.binary.identity.is';
 	const held10 = anchoredValues(node_comparators_items, 'only')
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 313 ? presentItems(item.operators()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 314 ? presentItems(item.operators()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'is not');
 	if (held10) return 'expression.binary.identity.is_not';
-	const held11 = !anchoredValues(node_comparators_items, 'only').some((item0: any) => valueKind(item0) === 313);
+	const held11 = !anchoredValues(node_comparators_items, 'only').some((item0: any) => valueKind(item0) === 314);
 	if (held11) return 'expression.binary.comparison.chain';
 	return 'expression.binary';
 };
 
-export const pathOf221 = (node: any): any => {
+export const pathOf222 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '+=');
@@ -402,15 +404,15 @@ export const pathOf221 = (node: any): any => {
 	return 'expression.assignment.compound';
 };
 
-export const pathOf224 = (node: any): any => {
+export const pathOf225 = (node: any): any => {
 	const node_content = node.content();
 	const node_content_items = presentItems(node_content);
-	const held0 = node_content_items.some((item0: any) => valueKind(item0) === 314);
+	const held0 = node_content_items.some((item0: any) => valueKind(item0) === 315);
 	if (held0) return 'expression.yield.delegate';
 	return 'expression.yield';
 };
 
-export const pathOf225 = (node: any): any => {
+export const pathOf226 = (node: any): any => {
 	const node_property = node.property();
 	const node_property_items = presentItems(node_property);
 	const held0 = node_property_items.some((item0: any): any => {
@@ -421,15 +423,15 @@ export const pathOf225 = (node: any): any => {
 	return 'expression.member';
 };
 
-export const pathOf228 = (node: any): any => {
+export const pathOf229 = (node: any): any => {
 	const node_callee = node.callee();
 	const node_callee_items = presentItems(node_callee);
-	const held0 = node_callee_items.some((item0: any) => valueKind(item0) === 225);
+	const held0 = node_callee_items.some((item0: any) => valueKind(item0) === 226);
 	if (held0) return 'expression.call.member';
 	return 'expression.call';
 };
 
-export const pathOf230 = (node: any): any => {
+export const pathOf231 = (node: any): any => {
 	const node_content = node.content();
 	const node_content_items = presentItems(node_content);
 	const held0 =
@@ -451,7 +453,7 @@ export const pathOf230 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf232 = (node: any): any => {
+export const pathOf233 = (node: any): any => {
 	const node_type = node.type();
 	const node_type_items = presentItems(node_type);
 	const node_typeParameter = storedSlotRead(node, 'typeParameter', '_type_parameter');
@@ -460,17 +462,17 @@ export const pathOf232 = (node: any): any => {
 		node_type_items.some((item0: any) => valueText(item0, fixedText) === 'Optional') &&
 		node_typeParameter_items
 			.filter(isNode)
-			.flatMap((held: any) => (held.$type === 180 ? presentItems(storedSlotRead(held, 'types', '_types')) : []))
+			.flatMap((held: any) => (held.$type === 181 ? presentItems(storedSlotRead(held, 'types', '_types')) : []))
 			.filter(isNode)
 			.flatMap((held: any) =>
-				anchoredValues(held.$type === 266 ? presentItems(storedSlotRead(held, 'items', '_item')) : [], 'only')
+				anchoredValues(held.$type === 267 ? presentItems(storedSlotRead(held, 'items', '_item')) : [], 'only')
 			)
-			.some((item0: any) => valueKind(item0) === 230);
+			.some((item0: any) => valueKind(item0) === 231);
 	if (held0) return 'type.expression.instantiation.nullable';
 	return 'type.expression.instantiation';
 };
 
-export const pathOf252 = (node: any): any => {
+export const pathOf253 = (node: any): any => {
 	const node_stringStart = node.stringStart();
 	const node_stringStart_items = presentItems(node_stringStart);
 	const held0 =
@@ -618,21 +620,13 @@ export const pathOf252 = (node: any): any => {
 	return 'literal.string';
 };
 
-export const pathOf270 = (node: any): any => {
+export const pathOf271 = (node: any): any => {
 	const node_elements = node.elements();
 	const held0 =
 		presentItems(node_elements).length >= 2 ||
 		[node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0));
 	if (held0) return 'expression.collection.tuple.bare';
 	return undefined;
-};
-
-export const pathOf303 = (node: any): any => {
-	const node_name = node.name();
-	const node_name_items = presentItems(node_name);
-	const held0 = holds2(node_name_items);
-	if (held0) return 'declaration.constant';
-	return 'declaration.variable';
 };
 
 export const pathOf304 = (node: any): any => {
@@ -652,6 +646,14 @@ export const pathOf305 = (node: any): any => {
 };
 
 export const pathOf306 = (node: any): any => {
+	const node_name = node.name();
+	const node_name_items = presentItems(node_name);
+	const held0 = holds2(node_name_items);
+	if (held0) return 'declaration.constant';
+	return 'declaration.variable';
+};
+
+export const pathOf307 = (node: any): any => {
 	const node_elements = node.elements();
 	const held0 =
 		presentItems(node_elements).length >= 2 ||
@@ -660,7 +662,7 @@ export const pathOf306 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf313 = (node: any): any => {
+export const pathOf314 = (node: any): any => {
 	const node_operators = node.operators();
 	const node_operators_items = presentItems(node_operators);
 	const held0 = node_operators_items.some((item0: any) => valueText(item0, fixedText) === '==');
@@ -688,7 +690,7 @@ export const pathOf313 = (node: any): any => {
 	return 'element.comparator';
 };
 
-export const pathOf328 = (node: any): any => {
+export const pathOf329 = (node: any): any => {
 	const node_parameters = storedSlotRead(node, 'parameters', '_parameters');
 	const node_parameters_items = presentItems(node_parameters);
 	const held0 = holds3(node_parameters_items);
@@ -696,7 +698,7 @@ export const pathOf328 = (node: any): any => {
 	return 'declaration.function';
 };
 
-export const pathOf374 = (node: any): any => {
+export const pathOf375 = (node: any): any => {
 	const node_parameters = storedSlotRead(node, 'parameters', '_parameters');
 	const node_parameters_items = presentItems(node_parameters);
 	const held0 = holds3(node_parameters_items);
@@ -718,9 +720,9 @@ export const pathOf374 = (node: any): any => {
 		}) &&
 		node_parameters_items
 			.filter(isNode)
-			.flatMap((held: any) => (held.$type === 171 ? presentItems(storedSlotRead(held, 'elements', '_elements')) : []))
+			.flatMap((held: any) => (held.$type === 172 ? presentItems(storedSlotRead(held, 'elements', '_elements')) : []))
 			.filter(isNode)
-			.flatMap((held: any) => anchoredValues(held.$type === 197 ? presentItems(held.items()) : [], 'first'))
+			.flatMap((held: any) => anchoredValues(held.$type === 198 ? presentItems(held.items()) : [], 'first'))
 			.some((item0: any) => valueText(item0, fixedText) === 'self');
 	if (held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.member.method';
 	if (held2) return 'declaration.member.method.special';

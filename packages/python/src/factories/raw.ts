@@ -418,6 +418,7 @@ export const buildCaseTuplePattern = /* @__PURE__ */ dispatched(
 export const buildCaseParenthesizedPattern = /* @__PURE__ */ dispatched(
 	() => records()?.buildCaseParenthesizedPattern ?? O.buildCaseParenthesizedPattern
 );
+export const buildNames = /* @__PURE__ */ dispatched(() => records()?.buildNames ?? O.buildNames);
 export const buildTypeParamTypeVar = /* @__PURE__ */ dispatched(
 	() => records()?.buildTypeParamTypeVar ?? O.buildTypeParamTypeVar
 );
@@ -430,7 +431,6 @@ export const buildTypeParamParamSpec = /* @__PURE__ */ dispatched(
 export const buildParenthesizedPattern = /* @__PURE__ */ dispatched(
 	() => records()?.buildParenthesizedPattern ?? O.buildParenthesizedPattern
 );
-export const buildNames = /* @__PURE__ */ dispatched(() => records()?.buildNames ?? O.buildNames);
 export const buildStringStart = /* @__PURE__ */ dispatched(() => records()?.buildStringStart ?? O.buildStringStart);
 export const buildStringFragment = /* @__PURE__ */ dispatched(
 	() => records()?.buildStringFragment ?? O.buildStringFragment
@@ -664,11 +664,11 @@ export const _factoryMap = {
 	case_list_pattern: buildCaseListPattern,
 	case_tuple_pattern: buildCaseTuplePattern,
 	case_parenthesized_pattern: buildCaseParenthesizedPattern,
+	names: buildNames,
 	type_param_type_var: buildTypeParamTypeVar,
 	type_param_type_var_tuple: buildTypeParamTypeVarTuple,
 	type_param_param_spec: buildTypeParamParamSpec,
 	parenthesized_pattern: buildParenthesizedPattern,
-	names: buildNames,
 	string_start: buildStringStart,
 	string_fragment: buildStringFragment,
 	escape_interpolation: buildEscapeInterpolation,

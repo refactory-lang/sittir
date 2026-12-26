@@ -153,11 +153,11 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly caseListPattern: Builders['buildCaseListPattern'];
 	readonly caseTuplePattern: Builders['buildCaseTuplePattern'];
 	readonly caseParenthesizedPattern: Builders['buildCaseParenthesizedPattern'];
+	readonly names: Builders['buildNames'];
 	readonly typeParamTypeVar: Builders['buildTypeParamTypeVar'];
 	readonly typeParamTypeVarTuple: Builders['buildTypeParamTypeVarTuple'];
 	readonly typeParamParamSpec: Builders['buildTypeParamParamSpec'];
 	readonly parenthesizedPattern: Builders['buildParenthesizedPattern'];
-	readonly names: Builders['buildNames'];
 	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
 	readonly blockClassDeclaration: Builders['buildBlockClassDeclaration'];
 	readonly suiteBlockClassDeclaration: Builders['buildSuiteBlockClassDeclaration'];
@@ -232,12 +232,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const importFromStatement$wildcardImport: Overlay.Routes<Builders>['importFromStatement$wildcardImport'] =
-		K.importFromStatement$wildcardImport(
-			$at('buildImportFromStatement'),
-			TSKindId.ImportFromStatement,
-			{ content: TSKindId.WildcardImport },
-			$loose
-		);
+		K.importFromStatement$wildcardImport($at('buildImportFromStatement'), TSKindId.ImportFromStatement, {
+			content: TSKindId.WildcardImport
+		});
 	const importFromStatement$importList: Overlay.Routes<Builders>['importFromStatement$importList'] =
 		K.importFromStatement$importList($at('buildImportFromStatement'), $at('buildImportList'));
 	const importFromStatement$parenthesizedImportList: Overlay.Routes<Builders>['importFromStatement$parenthesizedImportList'] =
@@ -2551,11 +2548,11 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		caseListPattern: $at('buildCaseListPattern'),
 		caseTuplePattern: $at('buildCaseTuplePattern'),
 		caseParenthesizedPattern: $at('buildCaseParenthesizedPattern'),
+		names: $at('buildNames'),
 		typeParamTypeVar: $at('buildTypeParamTypeVar'),
 		typeParamTypeVarTuple: $at('buildTypeParamTypeVarTuple'),
 		typeParamParamSpec: $at('buildTypeParamParamSpec'),
 		parenthesizedPattern: $at('buildParenthesizedPattern'),
-		names: $at('buildNames'),
 		constructorDeclaration: $at('buildConstructorDeclaration'),
 		blockClassDeclaration: $at('buildBlockClassDeclaration'),
 		suiteBlockClassDeclaration: $at('buildSuiteBlockClassDeclaration'),

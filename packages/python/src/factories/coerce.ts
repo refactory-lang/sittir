@@ -339,7 +339,10 @@ function _resolve_simple_statements_elements(v: unknown, where: string): any {
 
 function _resolve_names(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place1(v);
+	if (isNodeValue(v)) {
+		const placed = F.place1(v);
+		return placed === v && v.$type !== TSKindId.Names && !(Symbol.iterator in v) ? coerceToNames(v as never) : placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -3949,6 +3952,24 @@ function _resolve_case_tuple_pattern_elements(v: unknown, where: string): any {
 
 function _resolve49(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return F.place61(v);
+	switch (typeof v) {
+		case 'string':
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToDottedName({ name: v } as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged99(v, where);
+				if (tagged !== undefined) return F.place61(tagged);
+			}
+			break;
+	}
+	return _refuse(v, where, 'dotted_name, namespace_import_declaration');
+}
+
+function _resolve50(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'string':
@@ -3958,30 +3979,12 @@ function _resolve49(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged99(v, where);
+				const tagged = _tagged100(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
 	}
 	return _refuse(v, where, 'pattern');
-}
-
-function _resolve50(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place61(v);
-	switch (typeof v) {
-		case 'string':
-			if (F._leafRe_buildIdentifier.test(v)) return coerceToDottedName({ name: v } as never);
-			break;
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged100(v, where);
-				if (tagged !== undefined) return F.place61(tagged);
-			}
-			break;
-	}
-	return _refuse(v, where, 'dotted_name, namespace_import_declaration');
 }
 
 function _resolve51(v: unknown, where: string): any {
@@ -4216,7 +4219,7 @@ function _tagged0(
 	switch (v.$type) {
 		case TSKindId.SimpleStatements:
 			return coerceToSimpleStatements(v as never);
-		case 376:
+		case 377:
 			return coerceToSimpleStatements(v as never);
 		case TSKindId.IfStatement:
 			return coerceToIfStatement(v as never);
@@ -4267,7 +4270,7 @@ function _tagged2(
 		case TSKindId.Names:
 			return coerceToNames(v as never);
 		default:
-			return _tagged100(v, where);
+			return _tagged99(v, where);
 	}
 }
 
@@ -5104,7 +5107,7 @@ function _tagged40(
 	switch (v.$type) {
 		case TSKindId.SimplePattern:
 			return coerceToSimplePattern(v as never);
-		case 375:
+		case 376:
 			return coerceToSimplePattern(v as never);
 		case TSKindId.CaseAsPattern:
 			return coerceToCaseAsPattern(v as never);
@@ -5325,7 +5328,7 @@ function _tagged48(
 		case TSKindId.SpreadPattern:
 			return coerceToSpreadPattern(v as never);
 		default:
-			return _tagged99(v, where);
+			return _tagged100(v, where);
 	}
 }
 
@@ -6251,6 +6254,8 @@ function _tagged79(
 			return coerceToExecStatement(v as never);
 		case TSKindId.TypeAliasStatement:
 			return coerceToTypeAliasStatement(v as never);
+		case TSKindId.DottedName:
+			return coerceToDottedName(v as never);
 		case TSKindId.AugmentedAssignment:
 			return coerceToAugmentedAssignment(v as never);
 		case TSKindId.Yield:
@@ -6265,10 +6270,6 @@ function _tagged79(
 			return coerceToAssignmentTyped(v as never);
 		case TSKindId.ExpressionStatementTuple:
 			return coerceToExpressionStatementTuple(v as never);
-		case TSKindId.NamespaceImportDeclaration:
-			return coerceToNamespaceImportDeclaration(v as never);
-		case TSKindId.Names:
-			return coerceToNames(v as never);
 		default:
 			return _tagged10(v, where);
 	}
@@ -6855,14 +6856,10 @@ function _tagged99(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.TuplePattern:
-			return coerceToTuplePattern(v as never);
-		case TSKindId.ListPattern:
-			return coerceToListPattern(v as never);
-		case TSKindId.ParenthesizedPattern:
-			return coerceToParenthesizedPattern(v as never);
+		case TSKindId.NamespaceImportDeclaration:
+			return coerceToNamespaceImportDeclaration(v as never);
 		default:
-			return _tagged105(v, where);
+			return _tagged4(v, where);
 	}
 }
 
@@ -6874,10 +6871,14 @@ function _tagged100(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.NamespaceImportDeclaration:
-			return coerceToNamespaceImportDeclaration(v as never);
+		case TSKindId.TuplePattern:
+			return coerceToTuplePattern(v as never);
+		case TSKindId.ListPattern:
+			return coerceToListPattern(v as never);
+		case TSKindId.ParenthesizedPattern:
+			return coerceToParenthesizedPattern(v as never);
 		default:
-			return _tagged4(v, where);
+			return _tagged105(v, where);
 	}
 }
 
@@ -6891,7 +6892,7 @@ function _tagged101(
 	switch (v.$type) {
 		case TSKindId.SimpleStatements:
 			return coerceToSimpleStatements(v as never);
-		case 376:
+		case 377:
 			return coerceToSimpleStatements(v as never);
 		case TSKindId.IfStatement:
 			return coerceToIfStatement(v as never);
@@ -6958,7 +6959,7 @@ function _tagged104(
 			return coerceToCasePattern(v as never);
 		case TSKindId.SimplePattern:
 			return coerceToSimplePattern(v as never);
-		case 375:
+		case 376:
 			return coerceToSimplePattern(v as never);
 		case TSKindId.CaseAsPattern:
 			return coerceToCaseAsPattern(v as never);
@@ -7090,27 +7091,23 @@ export function coerceToSimpleStatements(...args: unknown[]): ReturnType<typeof 
 	);
 }
 
-export function coerceToImportStatement<const A extends T.Names.LooseArgs>(
-	...args: RefusingInput<A, T.Names.LooseArgs>
-): ReturnType<typeof F.buildImportStatement>;
-
 export function coerceToImportStatement<const I extends T.ImportStatement.Loose>(
 	input: RefusingInput<I, T.ImportStatement.Loose>
 ): ReturnType<typeof F.buildImportStatement>;
 
-export function coerceToImportStatement(...args: unknown[]): ReturnType<typeof F.buildImportStatement> {
-	if (args.length > 1) return F.buildImportStatement(coerceToNames(...(args as Parameters<typeof coerceToNames>)));
-	const input = args[0] as T.ImportStatement.Loose;
-	if (isNodeOfKind(input, TSKindId.ImportStatement))
+export function coerceToImportStatement(input: T.ImportStatement.Loose): ReturnType<typeof F.buildImportStatement> {
+	if (!_isLooseConfig<T.ImportStatement.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ImportStatement, input);
 		return input as unknown as ReturnType<typeof F.buildImportStatement>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'names', TSKindId.ImportStatement))
-		currentHandle()?.admit?.(TSKindId.ImportStatement, [input], undefined, true);
-	return F.buildImportStatement(
-		_resolve_names(
-			configFieldOr(input, 'names', () => input, TSKindId.ImportStatement),
-			'ImportStatement.names'
-		)
-	);
+	}
+	currentHandle()?.admit?.(TSKindId.ImportStatement, [input], undefined, true);
+	return F.buildImportStatement({
+		lazy: typeof input.lazy === 'string' ? true : input.lazy,
+		names:
+			Array.isArray(input.names) && input.names.length > 0
+				? coerceToNames(...(input.names as unknown as Parameters<typeof coerceToNames>))
+				: _resolve_names(input.names, 'ImportStatement.names')
+	});
 }
 
 export function coerceToImportPrefix<const I extends T.ImportPrefix.Loose>(
@@ -7176,6 +7173,7 @@ export function coerceToImportFromStatement(
 	}
 	currentHandle()?.admit?.(TSKindId.ImportFromStatement, [input], undefined, true);
 	return F.buildImportFromStatement({
+		lazy: typeof input.lazy === 'string' ? true : input.lazy,
 		module: _resolve1(input.module, 'ImportFromStatement.module'),
 		content: _resolve2(input.content, 'ImportFromStatement.content')
 	});
@@ -11951,6 +11949,41 @@ export function coerceToCaseParenthesizedPattern(
 	);
 }
 
+export function coerceToNames<const A extends T.Names.LooseArgs>(
+	...args: RefusingInput<A, T.Names.LooseArgs>
+): ReturnType<typeof F.buildNames>;
+
+export function coerceToNames(...input: T.Names.LooseArgs): ReturnType<typeof F.buildNames> {
+	currentHandle()?.admit?.(TSKindId.Names, input, undefined, true);
+	let options = {} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
+	let _rest: readonly unknown[] = input;
+	if (_isConfig(_rest[0]) && !('$type' in _rest[0])) {
+		const { delimiter: _0, ..._strays } = _rest[0];
+		if (Object.keys(_strays).length === 0) {
+			options = _rest[0] as typeof options;
+			_rest = _rest.slice(1);
+		}
+	}
+	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Names)) {
+		let _node = _rest[0] as { readonly $with: { delimiter(value: unknown): typeof _node } };
+		if (options.delimiter !== undefined) _node = _node.$with.delimiter(options.delimiter);
+		return _node as unknown as ReturnType<typeof F.buildNames>;
+	}
+	if (_rest.length === 1 && _isConfig(_rest[0])) {
+		const { $type: _tag = TSKindId.Names, names: _items, delimiter: _own0, ..._strays } = _rest[0];
+		if (_tag === TSKindId.Names && ('names' in _rest[0] || Object.keys(_strays).length === 0)) {
+			if (_own0 !== undefined && options.delimiter !== undefined)
+				throw new TypeError('names: delimiter given twice, in the options and in the config');
+			return (coerceToNames as (...args: readonly unknown[]) => ReturnType<typeof F.buildNames>)(
+				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
+				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
+			);
+		}
+	}
+	const _elems = restItems(_rest);
+	return F.buildNames(options, ..._each(_elems, _resolve49, 'Names.names'));
+}
+
 export function coerceToTypeParamTypeVar<const I extends T.TypeParamTypeVar.Loose>(
 	input: RefusingInput<I, T.TypeParamTypeVar.Loose>
 ): ReturnType<typeof F.buildTypeParamTypeVar>;
@@ -12014,46 +12047,11 @@ export function coerceToParenthesizedPattern(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.ParenthesizedPattern))
 		currentHandle()?.admit?.(TSKindId.ParenthesizedPattern, [input], undefined, true);
 	return F.buildParenthesizedPattern(
-		_resolve49(
+		_resolve50(
 			configFieldOr(input, 'pattern', () => input, TSKindId.ParenthesizedPattern),
 			'ParenthesizedPattern.pattern'
 		)
 	);
-}
-
-export function coerceToNames<const A extends T.Names.LooseArgs>(
-	...args: RefusingInput<A, T.Names.LooseArgs>
-): ReturnType<typeof F.buildNames>;
-
-export function coerceToNames(...input: T.Names.LooseArgs): ReturnType<typeof F.buildNames> {
-	currentHandle()?.admit?.(TSKindId.Names, input, undefined, true);
-	let options = {} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
-	let _rest: readonly unknown[] = input;
-	if (_isConfig(_rest[0]) && !('$type' in _rest[0])) {
-		const { delimiter: _0, ..._strays } = _rest[0];
-		if (Object.keys(_strays).length === 0) {
-			options = _rest[0] as typeof options;
-			_rest = _rest.slice(1);
-		}
-	}
-	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Names)) {
-		let _node = _rest[0] as { readonly $with: { delimiter(value: unknown): typeof _node } };
-		if (options.delimiter !== undefined) _node = _node.$with.delimiter(options.delimiter);
-		return _node as unknown as ReturnType<typeof F.buildNames>;
-	}
-	if (_rest.length === 1 && _isConfig(_rest[0])) {
-		const { $type: _tag = TSKindId.Names, names: _items, delimiter: _own0, ..._strays } = _rest[0];
-		if (_tag === TSKindId.Names && ('names' in _rest[0] || Object.keys(_strays).length === 0)) {
-			if (_own0 !== undefined && options.delimiter !== undefined)
-				throw new TypeError('names: delimiter given twice, in the options and in the config');
-			return (coerceToNames as (...args: readonly unknown[]) => ReturnType<typeof F.buildNames>)(
-				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
-				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
-			);
-		}
-	}
-	const _elems = restItems(_rest);
-	return F.buildNames(options, ..._each(_elems, _resolve50, 'Names.names'));
 }
 
 export function coerceToStringFragment<const I extends T.StringFragment.Loose>(

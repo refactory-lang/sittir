@@ -7,7 +7,7 @@ const engine = await sharedEngine(() => createEngine(go, { api: 'portable' }));
 
 type Statement = { readonly values?: readonly unknown[] };
 const file = (body: string): string => `package p\n\nfunc f() {\n\t${body}\n}\n`;
-const statementOf = (body: string): Statement => (engine.parse(file(body)).statements[0] as unknown as { readonly statements: readonly Statement[] }).statements[0]!;
+const statementOf = (body: string): Statement => (engine.parse(file(body)).statements![0]! as unknown as { readonly statements: readonly Statement[] }).statements[0]!;
 const rebuilt = (source: string): string => engine.render(engine.build.file(engine.parse(source))).toString();
 
 describe('new and make take what any call takes', () => {
@@ -33,7 +33,7 @@ describe('a method takes type parameters, as a function does', () => {
 	const source = 'package p\n\nfunc (r T) m[A any](a A) {}\n';
 
 	it('reads and builds them', () => {
-		expect(engine.parse(source).statements[0]).toMatchObject({ $path: 'declaration.member.method.private', typeParameters: [{ names: ['A'], bounds: ['any'] }] });
+		expect(engine.parse(source).statements![0]).toMatchObject({ $path: 'declaration.member.method.private', typeParameters: [{ names: ['A'], bounds: ['any'] }] });
 		expect(rebuilt(source)).toBe(source);
 	});
 });

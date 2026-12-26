@@ -99,7 +99,9 @@
 (try_statement body: (_) @dropped)
 (raise_statement (_)? @expression) @statement.raise
 (import_statement) @statement.import
+(import_statement lazy: _ @lazy)
 (import_from_statement) @statement.import.from
+(import_from_statement lazy: _ @lazy)
 (import_from_statement module_name: (_) @module)
 (import_from_statement [(wildcard_import) (import_list) (parenthesized_import_list)] @names)
 (match_statement subject: (_) @subject) @statement.match
@@ -385,7 +387,7 @@
 (dotted_name) @identifier.dotted
 
 ; ── modifier ───────────────────────────────────────────────────────────────────
-; none: Python's modifiers are `async` (a member) and decorators (attributes)
+; none: Python's modifiers are `async` and `lazy` (members) and decorators (attributes)
 
 ; ── attribute ──────────────────────────────────────────────────────────────────
 (decorator expression: (_) @element)

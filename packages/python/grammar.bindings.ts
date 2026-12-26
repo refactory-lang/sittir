@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '793bd8d5c5f6e54f50a83636c98f00d43ee690115b9ddb149cd852ab10046deb';
+export const hash = '7c3919598954758183da090b216dfbf0947aab323a0519f5b98f31dc13cf2cbd';
 
 export const renames = {
 	module: 'file',
@@ -137,7 +137,7 @@ export default grammar(
 			for_in_clause: { '2': field('target'), '4': field('iterables') },
 			for_statement: { '2': field('target'), '4': field('iterable') },
 			generic_type: { '0': field('type') },
-			import_from_statement: { '1': field('module') },
+			import_from_statement: { '2': field('module') },
 			interpolation: { '3/0': field('conversion'), '4/0': field('format_spec') },
 			keyword_argument: { '0': field('parameter') },
 			keyword_pattern: { '0': field('member'), '2': field('pattern') },

@@ -41,7 +41,7 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		const dotted = build.dottedName({ name: 'x' });
 		expect(String(build.caseClause({ pattern: name, body: 'pass' }))).toBe('case x: pass\n');
 		expect(structure(build.caseClause({ pattern: name, body: 'pass' }))).toEqual(structure(build.caseClause({ pattern: dotted, body: 'pass' })));
-		expect(structure(build.importStatement(name))).toEqual(structure(build.importStatement(dotted)));
+		expect(structure(build.importStatement({ names: [name] }))).toEqual(structure(build.importStatement({ names: [dotted] })));
 		expect(structure(build.caseListPattern(name))).toEqual(structure(build.caseListPattern(dotted)));
 		// @ts-expect-error the builder of a dotted name takes its config
 		void (() => build.dottedName(name));

@@ -253,6 +253,11 @@ const DECIMAL_INTEGER_WITNESSES = [
 const DECIMAL_DIGITS = /[1-9](_?[0-9])*|0(_?0)*/;
 const IMAGINARY_DIGITS = /[0-9](_?[0-9])*/;
 
+const LAZY_IMPORT_WITNESSES = {
+	import: [{ text: 'lazy import json\n', form: ['lazy', 'import', { symbol: '_import_list' }], kind: 'import_statement' }],
+	from: [{ text: 'lazy from json import dumps\n', form: ['lazy', 'from', { symbol: 'dotted_name' }, 'import', { symbol: '_import_list' }], kind: 'import_from_statement' }]
+} as const;
+
 const AS_BINDING_PRODUCTION =
 	'CPython grammar: `as` binds a target only in a with item (with_item: expression "as" star_target), an except clause (except_block: "except" expression "as" NAME), an import alias (dotted_as_name, import_from_as_name) and a case pattern (as_pattern: or_pattern "as" pattern_capture_target); no expression rule holds `as`, so CPython rejects `x = a as b` and `f(a as b)` with "invalid syntax"';
 
@@ -574,7 +579,7 @@ export default grammar(enrich(base), wire({
 		_aliased_import_import_statement: { 0: field('module'), 2: field('name') },
 		// See docs/python-grammar-sittir-glossary.md::import_from_statement
 		import_from_statement: [
-			{ '3/2': alias('parenthesized_import_list') }
+			{ '4/2': alias('parenthesized_import_list') }
 		],
 		future_import_statement: { '3/1': alias('parenthesized_import_list') },
 		// See docs/python-grammar-sittir-glossary.md::_parenthesized_import_list
@@ -681,8 +686,10 @@ export default grammar(enrich(base), wire({
 		),
 		_assert_statement_optional1: vocabulary(($) => seq(',', field('message', $.expression))),
 		keyword_identifier: reauthored('accepts-invalid-syntax', ASYNC_AWAIT_WITNESSES, ($) =>
-			choice(prec(-3, choice(alias('print', $.identifier), alias('exec', $.identifier))), alias('type', $.identifier), alias('match', $.identifier))
+			choice(prec(-3, choice(alias('print', $.identifier), alias('exec', $.identifier))), alias('type', $.identifier), alias('match', $.identifier), alias('lazy', $.identifier))
 		),
+		import_statement: reauthored('rejects-valid-syntax', LAZY_IMPORT_WITNESSES.import, ($, original) => seq(field('lazy', optional('lazy')), ...original.members)),
+		import_from_statement: reauthored('rejects-valid-syntax', LAZY_IMPORT_WITNESSES.from, ($, original) => seq(field('lazy', optional('lazy')), ...original.members)),
 		match_statement: reauthored('rejects-valid-syntax', MATCH_SUBJECT_WITNESSES, ($, original) => edit(original, { 1: field('subject', $._expressions) })),
 		with_item: reauthored('misreads-valid-syntax', WITH_TUPLE_MISREAD, ($, original) =>
 			edit(original, { 0: field('value', edit(copy('expression', { name: '_expression_without_named' }), { '.': narrow.except(match('named_expression')) })) })

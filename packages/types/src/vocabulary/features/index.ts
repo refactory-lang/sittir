@@ -139,6 +139,7 @@ export type { JavaStatements } from './java-statements/index.ts';
 export type { KeyValuePairs } from './key-value-pairs/index.ts';
 export type { LabeledControlFlow } from './labeled-control-flow/index.ts';
 export type { LabeledStatements } from './labeled-control-flow/labeled-statements/index.ts';
+export type { LazyImports } from './modules/lazy-imports/index.ts';
 export type { LeadingPointFloats } from './leading-point-floats/index.ts';
 export type { LetPatterns } from './match-expressions/let-patterns/index.ts';
 export type { Lifetimes } from './parametric-polymorphism/lifetimes/index.ts';
