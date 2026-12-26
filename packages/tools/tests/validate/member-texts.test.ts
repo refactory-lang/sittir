@@ -36,6 +36,6 @@ describe.each(GRAMMARS)('the text of an enum member given to a loose builder (%s
 		}
 		expect(taken).toEqual([]);
 		expect(overRefused).toEqual([]);
-		if (['rust', 'typescript', 'java', 'csharp'].includes(grammar)) expect(named).toBeGreaterThan(0);
+		if (['rust', 'typescript', 'java', 'csharp', 'go'].includes(grammar)) expect(named).toBeGreaterThan(0);
 	}, 240_000);
 });
