@@ -5,8 +5,11 @@ export interface PortableEmitSlot {
 	readonly string: boolean;
 	readonly scalars: readonly ('bigint' | 'number' | 'true' | 'false')[];
 	readonly optional: boolean;
+	readonly lists?: true;
 	readonly narrowed: readonly string[];
 	readonly holes?: true;
+	readonly textPath?: string;
+	readonly structured?: true;
 	readonly arms?: Readonly<Record<string, readonly string[]>>;
 }
 
@@ -25,6 +28,8 @@ export interface PortableEmitInput<Table> {
 	readonly slots: Readonly<Record<string, Readonly<Record<string, PortableEmitSlot>>>>;
 	readonly viewed: readonly string[];
 	readonly textPaths: readonly string[];
+	readonly neededLists?: Readonly<Record<string, readonly (readonly (readonly string[])[])[]>>;
+	readonly fixedTexts?: Readonly<Record<string, readonly string[]>>;
 	readonly textInputs: readonly string[];
 	readonly textValues: readonly string[];
 	readonly textKinds: readonly string[];

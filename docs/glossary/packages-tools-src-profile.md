@@ -658,6 +658,26 @@ Instructions retired and context switches, each `null` where it was not counted.
 
 The counters of `perf stat -x,` output: each event's counts summed over the PMUs that counted it, whatever its modifier, and `null` when no line holds a number.
 
+### `packages/tools/src/profile/build-instructions.ts::buildInstructions`
+
+The processor instructions two built checkouts need to build a grammar's corpus back from its portable reads. A process parses the corpus once and builds it `rounds` times, a second one builds it no times, and the difference over the rounds is one round's count, without the start, the parse and the reads. The checkouts take turns, and each is measured `pairs` times. Only sources that both build whole are used, so a checkout that builds more isn't charged for it; `undefined` where they have none in common. A count of instructions hardly moves with other work on the machine, where a time can double, so it compares two versions of the generated build in half a minute. It says nothing of cache misses or of how long the build takes.
+
+### `packages/tools/src/profile/build-instructions.ts::BuildInstructions`
+
+One grammar's result: the corpus sources used, each checkout's counts per round, and the ratio of their medians.
+
+### `packages/tools/src/profile/build-instructions.ts::BuildInstructionsOptions`
+
+The two checkouts, both with their packages and addons built, the grammars, and how often to measure and to build.
+
+### `packages/tools/src/profile/build-instructions.ts::instructionsRetired`
+
+Runs node with the given arguments and returns the instructions its process retired and what it printed: from `/usr/bin/time -l` on macOS and `perf stat` on Linux (`workerCommand`). Throws where neither counts them.
+
+### `packages/tools/src/profile/build-instructions.ts::run`
+
+The command: prints one line per grammar with the counts of both checkouts and their ratio, and returns 0. It judges nothing, since what a change may cost is the reader's decision.
+
 ### `packages/tools/src/profile/paired.ts::Diagnostic`
 
 One diagnostic run: version, kind, grammar, batch count and pinned CPUs; its counters, whether they cover the whole process (under `perf stat`) or the timed window (`process.resourceUsage()` where there is no `perf`, which gives context switches alone), what was unsupported, and its result file (none when nothing ran).

@@ -6,7 +6,7 @@ message: >
   this codebase has several DELIBERATE, DOCUMENTED uses of this pattern
   (see notes below). Before touching a match, check whether the cast is
   still needed by temporarily removing it and running
-  `pnpm exec tsc --noEmit -p packages/codegen/tsconfig.json`:
+  `pnpm exec tsrs --noEmit -p packages/codegen/tsconfig.json`:
     - if it still compiles, the cast was unnecessary — remove it (or
       narrow to a single `as Y` if a direct cast is required and a plain
       assignment isn't).

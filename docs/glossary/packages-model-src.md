@@ -2773,7 +2773,7 @@ The tests that pick the arm.
 
 ### `packages/model/src/portable-table.ts::PortableBuildArm::holders`
 
-The holders the arm builds into, by number and key.
+The holders the arm builds into, by number and key. An arm without them is the path's own at the root. Where no test tells a path's arms apart and one of them is what a list holds before its last item, that arm has none: rust's match arm on its own is built in the form that ends with its comma, which a match with more arms holds too.
 
 ### `packages/model/src/portable-table.ts::PortableBuildArm::slots`
 
@@ -3046,6 +3046,10 @@ The builder of the form of a step's grammar slot that holds nothing (every read 
 ### `packages/model/src/portable-table.ts::PortableBuildArm::carriesNode`
 
 Stamped on an arm whose slot admits a value an earlier arm of the path also takes, spelled with different fixed text. A read of that arm keeps the parsed node, because a read may normalize a value's spelling but never the value.
+
+### `packages/model/src/portable-table.ts::PortableBuildArm::fixedText`
+
+The one text of an arm whose kind is a fixed token at a path that declares a `$value`: `self` for rust's `identifier.receiver`. The build refuses any other `$value` there (`refuseOtherValue`). It is apart from `literal`, which marks the value a read gives and tells the arms of one path apart by it.
 
 ### `packages/model/src/portable-table.ts::PortableModifierStep::carriesNode`
 

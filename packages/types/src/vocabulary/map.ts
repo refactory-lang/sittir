@@ -1,4 +1,4 @@
-import type { NonEmptyArray, TwoOrMoreArray } from '../index.ts';
+import type { AtMostOneArray, NonEmptyArray, TwoOrMoreArray } from '../index.ts';
 import type { NamedModifiers } from './utils.ts';
 
 export interface GrammarMap {
@@ -11,6 +11,8 @@ export interface GrammarMap {
 	readonly decided: object;
 	readonly narrowings: object;
 	readonly tails: object;
+	readonly bareTexts: object;
+	readonly onlyTexts: object;
 }
 
 export interface Contract<F extends object> extends GrammarMap {
@@ -23,6 +25,8 @@ export interface Contract<F extends object> extends GrammarMap {
 	readonly decided: {};
 	readonly narrowings: {};
 	readonly tails: {};
+	readonly bareTexts: {};
+	readonly onlyTexts: {};
 }
 
 export interface Paths<G extends GrammarMap> {}
@@ -81,17 +85,20 @@ export type TextInput<G extends GrammarMap, P> = P extends keyof G['inputs'] ? E
 
 export type Valued<G extends GrammarMap, D> = D extends { readonly $path: infer P; readonly $value: string } ? TextInput<G, P> : never;
 
+export type OnlyText<G extends GrammarMap, P> = P extends keyof G['onlyTexts'] ? G['onlyTexts'][P] : never;
+
 export type Slot<G extends GrammarMap, P extends string, M extends string, D> =
 	OverrideAt<G, P, M> extends [infer O] ? O : NamedModifiers<G, D> | NodeArm<G, P, M, D> | Valued<G, D>;
 
 export type Text<G extends GrammarMap, P extends string> = OverrideAt<G, P, '$text'> extends [infer O] ? O : string;
 
-export interface Form<R extends PropertyKey = never, A extends PropertyKey = never, M extends object = {}, N extends PropertyKey = never, T extends PropertyKey = never> {
+export interface Form<R extends PropertyKey = never, A extends PropertyKey = never, M extends object = {}, N extends PropertyKey = never, T extends PropertyKey = never, O extends PropertyKey = never> {
 	readonly required: R;
 	readonly absent: A;
 	readonly members: M;
 	readonly nonEmpty: N;
 	readonly twoOrMore: T;
+	readonly atMostOne: O;
 }
 
 type FormsAt<G extends GrammarMap, P> = [P] extends [keyof G['overrides']]
@@ -104,19 +111,28 @@ type ArmsAt<G extends GrammarMap, P, A> = P extends keyof G['overrides'] ? (G['o
 
 type NonEmptyOf<T> = T extends readonly (infer E)[] ? NonEmptyArray<E> : T;
 
+type AtMostOneOf<T> = T extends readonly (infer E)[] ? AtMostOneArray<E> : T;
+
+type OneOf<T> = T extends readonly (infer E)[] ? readonly [E] : T;
+
 type TwoOrMoreOf<T> = T extends readonly (infer E)[] ? TwoOrMoreArray<E> : T;
 
 type MemberOf<R, Members, M> = Exclude<M extends keyof Members ? Members[M] : M extends keyof R ? R[M] : never, undefined>;
 
-type FilledMembers<R, Members, NonEmpty extends PropertyKey, TwoOrMore extends PropertyKey> = {
-	readonly [M in NonEmpty & (keyof R | keyof Members)]-?: NonEmptyOf<MemberOf<R, Members, M>>;
+type FilledMembers<R, Members, NonEmpty extends PropertyKey, TwoOrMore extends PropertyKey, AtMostOne extends PropertyKey> = {
+	readonly [M in NonEmpty & (keyof R | keyof Members)]-?: M extends AtMostOne ? OneOf<MemberOf<R, Members, M>> : NonEmptyOf<MemberOf<R, Members, M>>;
 } & { readonly [M in TwoOrMore & (keyof R | keyof Members)]-?: TwoOrMoreOf<MemberOf<R, Members, M>> };
 
+type SingleMembers<R, AtMostOne, Required> = { readonly [M in keyof R as M extends Exclude<AtMostOne, Required> ? M : never]: AtMostOneOf<R[M]> } & {
+	readonly [M in keyof R as M extends AtMostOne & Required ? M : never]-?: AtMostOneOf<Exclude<R[M], undefined>>;
+};
+
 type Applied<R, F> =
-	F extends Form<infer Required, infer Absent, infer Members, infer NonEmpty, infer TwoOrMore>
-		? Omit<R, Required | Absent | keyof Members | NonEmpty | TwoOrMore> & {
-				readonly [M in Exclude<Required, NonEmpty | TwoOrMore> & keyof R]-?: Exclude<R[M], undefined>;
-			} & { readonly [M in Absent & keyof R]?: never } & ([NonEmpty | TwoOrMore] extends [never] ? Members : Omit<Members, NonEmpty | TwoOrMore> & FilledMembers<R, Members, NonEmpty, TwoOrMore>)
+	F extends Form<infer Required, infer Absent, infer Members, infer NonEmpty, infer TwoOrMore, infer AtMostOne>
+		? Omit<R, Required | Absent | keyof Members | NonEmpty | TwoOrMore | AtMostOne> & {
+				readonly [M in Exclude<Required, NonEmpty | TwoOrMore | AtMostOne> & keyof R]-?: Exclude<R[M], undefined>;
+			} & { readonly [M in Absent & keyof R]?: never } & ([NonEmpty | TwoOrMore] extends [never] ? Members : Omit<Members, NonEmpty | TwoOrMore> & FilledMembers<R, Members, NonEmpty, TwoOrMore, AtMostOne>) &
+				([AtMostOne] extends [never] ? unknown : SingleMembers<R, Exclude<AtMostOne, NonEmpty | keyof Members>, Required>)
 		: never;
 
 export type Formed<G extends GrammarMap, R> = R extends { readonly $path: infer P }
@@ -128,6 +144,12 @@ export type Formed<G extends GrammarMap, R> = R extends { readonly $path: infer 
 export type FormsRead<G extends GrammarMap, P extends keyof Paths<G>, A extends string> = [A] extends [never] ? Formed<G, Paths<G>[P]> : Applied<Paths<G>[P], ArmsAt<G, P, A>>;
 
 /**
+ * What `Read` gives for the path `P`, without the bare text that a path made of text also reads as. The generated map writes it where a place holds
+ * no bare text: python's `case` holds the pattern `r'a'` as `{ $path: 'literal.string.raw', $value: 'a' }`, never as `'a'`.
+ */
+export type Structure<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = NamedModifiers<G, FormsRead<G, P, A>>;
+
+/**
  * What the portable reader returns for the path `P` in the language whose map is `G`: `V.Read<PythonMap, 'expression.call'>`.
  *
  * Some paths read from several kinds of node, and a place may hold only some of them. The generated map writes those kinds
@@ -135,8 +157,9 @@ export type FormsRead<G extends GrammarMap, P extends keyof Paths<G>, A extends 
  * `V.Read<PythonMap, 'expression.subscript'>['index']`.
  */
 export type Read<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> =
-	| NamedModifiers<G, FormsRead<G, P, A>>
-	| Valued<G, Paths<G>[P]>;
+	| Structure<G, P, A>
+	| Valued<G, Paths<G>[P]>
+	| OnlyText<G, P>;
 
 type Defaults<G extends GrammarMap> = Paths<Contract<G['features']>>;
 
@@ -157,7 +180,7 @@ interface Misfit<P, M> {
 }
 
 type FormMisfit<G extends GrammarMap, P extends keyof Defaults<G>, F, N extends string = '$forms'> =
-	F extends Form<PropertyKey, PropertyKey, infer Members, PropertyKey, PropertyKey>
+	F extends Form<PropertyKey, PropertyKey, infer Members, PropertyKey, PropertyKey, PropertyKey>
 		? {
 				readonly [M in keyof Members]-?: M extends keyof Defaults<G>[P]
 					? Within<

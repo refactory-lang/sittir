@@ -26,7 +26,7 @@ export type Part<E, C> = ({ readonly value: E } | { readonly items: readonly Giv
 	readonly from?: Source;
 	readonly presence?: Presence<C>;
 	readonly missing?: E;
-	readonly text?: { readonly given: C; readonly through: (builder: string) => E };
+	readonly text?: false | { readonly given: C; readonly through: (builder: string) => E };
 	readonly flat?: true;
 	readonly slot?: string;
 	readonly needs?: readonly (readonly string[])[];
@@ -231,7 +231,7 @@ const ORDER: Readonly<Record<Source, number>> = { preset: 0, modifier: 1, slot: 
 
 function throughText<E, C>(code: FrameCode<E, C>, part: Part<E, C>, textBuilders: readonly TextBuilder<C>[]): E {
 	if (!('value' in part)) return refuse('a list is filled through a builder that takes a text');
-	if (textBuilders.length === 0) return part.value;
+	if (textBuilders.length === 0 || part.text === false) return part.value;
 	if (part.text === undefined) return refuse('a builder that takes a text is given none');
 	const { given, through } = part.text;
 	return code.choose(given, textBuilders.reduceRight<E>((rest, { builder, stated }) => (stated === undefined ? through(builder) : code.choose(stated, through(builder), rest)), part.value), part.value);
