@@ -46,6 +46,7 @@ const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
 		['.. .. a', 'range_expression · range_expression', 1, 'a range takes no range as its end, so the second dots continue the first range'],
 		['* [ T ] = a', '_pointer_indirection_expression · assignment_expression', 13, UNARY_OPERAND]
 	],
+	go: [['a [ T ] ( )', 'index_expression · call_expression_call', 1, 'a name in brackets before a call can be a type, so it is a type argument of the call']],
 	java: [
 		['a instanceof T . T', 'instanceof_expression · field_access', 1, TYPE],
 		['( T ) + a', 'cast_expression · unary_expression', 4, PARENTHESIZED_NAME]

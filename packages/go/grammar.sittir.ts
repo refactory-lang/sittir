@@ -165,11 +165,11 @@ const ALLOCATION_CALL_WITNESSES = [
 	{ text: 'x := make(5)\n', form: ['make', { symbol: 'argument_list' }], kind: 'call_expression' }
 ] as const;
 
-const EMPTY_INITIALIZER_WITNESSES = {
-	if: [{ text: 'func f() { if ; x {} }\n', form: ['if', ';', { symbol: '_expression' }, { symbol: 'block' }], kind: 'if_statement' }],
-	expressionSwitch: [{ text: 'func f() { switch ; x {} }\n', form: ['switch', ';', { symbol: '_expression' }, '{', '}'], kind: 'expression_switch_statement' }],
-	typeSwitch: [{ text: 'func f() { switch ; x.(type) {} }\n', form: ['switch', ';', { symbol: '_expression' }, '.', '(', 'type', ')', '{', '}'], kind: 'type_switch_statement' }]
-} as const;
+const EMPTY_INITIALIZER_WITNESSES = [
+	{ text: 'func f() { if ; x {} }\n', form: ['if', ';', { symbol: '_expression' }, { symbol: 'block' }], kind: 'if_statement' },
+	{ text: 'func f() { switch ; x {} }\n', form: ['switch', ';', { symbol: '_expression' }, '{', '}'], kind: 'expression_switch_statement' },
+	{ text: 'func f() { switch ; x.(type) {} }\n', form: ['switch', ';', { symbol: '_expression' }, '.', '(', 'type', ')', '{', '}'], kind: 'type_switch_statement' }
+] as const;
 
 const ESCAPE_PRODUCTION =
 	'Go spec, Rune literals and String literals: escaped_char is `\\` with one of `a b f n r t v \\ "`, octal_byte_value takes exactly three octal digits and hex_byte_value exactly two hex digits; "all other sequences starting with a backslash are illegal"';
@@ -387,9 +387,7 @@ export default grammar(enrich(base), wire({
 		generic_type: reauthored('misreads-valid-syntax', GENERIC_TYPE_MISREAD, ($, original) =>
 			replace(original, '0', field('type', choice($._type_identifier, $.qualified_type)))
 		),
-		if_statement: reauthored('rejects-valid-syntax', EMPTY_INITIALIZER_WITNESSES.if, ($, original) => edit(original, { 'initializer:': optionalPart })),
-		expression_switch_statement: reauthored('rejects-valid-syntax', EMPTY_INITIALIZER_WITNESSES.expressionSwitch, ($, original) => edit(original, { 'initializer:': optionalPart })),
-		_type_switch_header: reauthored('rejects-valid-syntax', EMPTY_INITIALIZER_WITNESSES.typeSwitch, ($, original) => edit(original, { 'initializer:': optionalPart })),
+		_if_statement_optional1: reauthored('rejects-valid-syntax', EMPTY_INITIALIZER_WITNESSES, ($, original) => edit(original, { 'initializer:': optionalPart })),
 		type_conversion_expression: reauthored('misreads-valid-syntax', CONVERSION_MISREAD, ($, original) =>
 			edit(original, {
 				'type:': choice(

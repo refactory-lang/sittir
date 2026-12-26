@@ -41,7 +41,7 @@ export function rebuildKeywordOpenersPythonLoose() {
 				py.build.simpleStatements(
 					py.build.assignmentUntyped({
 						name: 'g',
-						value: py.build.lambdaExpression({ body: py.build.parenthesizedExpression('x') })
+						value: py.build.lambda({ body: py.build.parenthesizedExpression('x') })
 					})
 				),
 				py.build.simpleStatements(
@@ -69,7 +69,7 @@ export function rebuildKeywordOpenersPythonLoose() {
 						value: py.build.listComprehension({
 							body: 'i',
 							clauses: [
-								py.build.forInClause({ target: 'i', iterables: [py.build.parenthesizedExpression('a')] }),
+								py.build.forInClause({ target: 'i', iterable: py.build.parenthesizedExpression('a') }),
 								py.build.parenthesizedExpression('i')
 							]
 						})
