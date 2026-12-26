@@ -312,3 +312,25 @@ describe('variance of a type parameter', () => {
 		expect(errorsOf(source)).toEqual([]);
 	});
 });
+
+describe('global in a declared module', () => {
+	it.each([
+		['global at the top level', 'global { let x: number; }\n'],
+		['global in a namespace', 'namespace N { global { let x: number; } }\n'],
+		['global in a function', 'function f() { global { let x: number; } }\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		['global in a declared module', 'declare module "m" { global { let x: number; } }\n'],
+		[
+			'global beside an import and an export',
+			'declare module "m" {\n  import a from "b";\n  global {\n    interface A {}\n  }\n  export { a };\n}\n'
+		],
+		['members named global', 'declare module "m" { let global: number; interface A { global: number } }\n'],
+		['declare global', 'declare global { let x: number; }\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

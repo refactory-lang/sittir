@@ -164,6 +164,7 @@ export {
 	coerceToTupleTypeMembers as buildTupleTypeMembers,
 	coerceToImportClauseGroup as buildImportClauseGroup,
 	coerceToCatchClauseGroup as buildCatchClauseGroup,
+	coerceToModuleBlock as buildModuleBlock,
 	coerceToImportAttributeElements as buildImportAttributeElements,
 	coerceToImportTypeAttributes as buildImportTypeAttributes,
 	coerceToImportType as buildImportType,

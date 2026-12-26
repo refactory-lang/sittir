@@ -146,6 +146,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly types: Builders['buildTypes'];
 	readonly typeParametersElements: Builders['buildTypeParametersElements'];
 	readonly tupleTypeMembers: Builders['buildTupleTypeMembers'];
+	readonly moduleBlock: Builders['buildModuleBlock'];
 	readonly importAttributeElements: Builders['buildImportAttributeElements'];
 	readonly importTypeAttributes: Builders['buildImportTypeAttributes'];
 	readonly importType: Builders['buildImportType'];
@@ -1623,6 +1624,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		types: $at('buildTypes'),
 		typeParametersElements: $at('buildTypeParametersElements'),
 		tupleTypeMembers: $at('buildTupleTypeMembers'),
+		moduleBlock: $at('buildModuleBlock'),
 		importAttributeElements: $at('buildImportAttributeElements'),
 		importTypeAttributes: $at('buildImportTypeAttributes'),
 		importType: $at('buildImportType'),

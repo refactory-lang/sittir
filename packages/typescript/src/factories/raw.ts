@@ -376,6 +376,7 @@ export const buildCatchClauseGroup = /* @__PURE__ */ dispatched(
 export const buildGetAccessorSignature = /* @__PURE__ */ dispatched(
 	() => records()?.buildGetAccessorSignature ?? O.buildGetAccessorSignature
 );
+export const buildModuleBlock = /* @__PURE__ */ dispatched(() => records()?.buildModuleBlock ?? O.buildModuleBlock);
 export const buildImportAttributeElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildImportAttributeElements ?? O.buildImportAttributeElements
 );
@@ -808,6 +809,7 @@ export const _factoryMap = {
 	import_clause_group: buildImportClauseGroup,
 	catch_clause_group: buildCatchClauseGroup,
 	_get_accessor_signature: buildGetAccessorSignature,
+	module_block: buildModuleBlock,
 	import_attribute_elements: buildImportAttributeElements,
 	import_type_attributes: buildImportTypeAttributes,
 	import_type: buildImportType,

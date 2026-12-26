@@ -108,6 +108,7 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'formal_parameters',
 	'import_type_attributes',
 	'interface_body',
+	'module_block',
 	'named_imports',
 	'object',
 	'object_pattern',

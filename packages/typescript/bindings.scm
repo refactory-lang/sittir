@@ -179,7 +179,7 @@
 (internal_module) @declaration.module
 (internal_module body: (statement_block statements: (_) @statements))
 (module) @declaration.module.external
-(module body: (statement_block statements: (_) @statements))
+(module body: (module_block statements: (_) @statements))
 (class_static_block) @declaration.member.static_block
 (class_static_block body: (statement_block statements: (_) @statements))
 (function_signature) @declaration.function.signature

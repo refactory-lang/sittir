@@ -6330,6 +6330,59 @@
 			"field": "module_after"
 		}
 	],
+	"module_block": [
+		{
+			"kind": "seam",
+			"field": "module_block_before"
+		},
+		{
+			"kind": "text",
+			"text": "{"
+		},
+		{
+			"kind": "seam",
+			"field": "lbrace_after"
+		},
+		{
+			"kind": "slot",
+			"name": "statements",
+			"join": {
+				"previous": false,
+				"next": true,
+				"ends": "!+-/<"
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "rbrace_before"
+		},
+		{
+			"kind": "text",
+			"text": "}"
+		},
+		{
+			"kind": "seam",
+			"field": "rbrace_after"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "terminator",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "terminator"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "module_block_after"
+		}
+	],
 	"named_imports": [
 		{
 			"kind": "seam",

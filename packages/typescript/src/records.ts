@@ -321,6 +321,7 @@ export const records = {
 	ImportClauseGroupNode: { words: 3, content: { word: 2 } },
 	CatchClauseGroupNode: { words: 4, parameter: { word: 2 }, type_: { word: 3 } },
 	GetAccessorSignatureNode: { words: 3, type_: { word: 2 } },
+	ModuleBlockNode: { words: 4, statements: { word: 2, run: true }, terminator: { word: 3 } },
 	ImportAttributeElementsNode: { words: 3, item: { word: 2, run: true } },
 	ImportTypeAttributesNode: { words: 4, elements: { word: 2 }, trailing_comma: { word: 3 } },
 	ImportTypeNode: {

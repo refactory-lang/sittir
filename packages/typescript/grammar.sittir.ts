@@ -239,6 +239,10 @@ const EXPORTED_USING_WITNESSES = [
 	{ text: 'export default using d = f();\n', form: ['export', 'default', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING }
 ] as const;
 const DOUBLED_DECLARE_WITNESSES = [{ text: 'declare declare const x: number;\n', form: ['declare', { symbol: 'ambient_declaration' }], kind: 'ambient_declaration', production: DOUBLED_DECLARE }] as const;
+const GLOBAL_AUGMENTATION_WITNESSES = [
+	{ text: 'declare module "m" { global { let x: number; } }\n', form: ['module', { symbol: 'string' }, { symbol: 'module_block' }], kind: 'module' },
+	{ text: 'declare module "m" {\n  import a from "b";\n  global {\n    interface A {}\n  }\n  export { a };\n}\n', form: ['module', { symbol: 'string' }, { symbol: 'module_block' }], kind: 'module' }
+] as const;
 const DECLARE_USING = "TypeScript modifiers: a using declaration takes no `declare` (tsc TS1491)";
 const DECLARE_USING_WITNESSES = [{ text: 'declare using y = f();\n', form: ['declare', { symbol: 'using_declaration' }], kind: 'ambient_declaration', production: DECLARE_USING }] as const;
 const FLOW_MODULE_EXPORTS = "Flow's `declare module.exports: T`, a form TypeScript's grammar doesn't have (tsc TS1005)";
@@ -649,6 +653,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		statement_block: { before: preference('space'), 'terminator:': preference('blank') },
+		module_block: { before: preference('space'), 'terminator:': preference('blank') },
 		class_static_block: { 'terminator:': preference('blank') },
 		abstract_class_declaration: decoratorsOnLines(),
 		class: decoratorsOnLines(),
@@ -703,6 +708,9 @@ export default grammar(enrich(base), wire({
 			'class_body/"}"/before': 'body/after',
 			'statement_block/"{"/after': 'body/before',
 			'statement_block/"}"/before': 'body/after',
+			'module_block/"{"/after': 'body/before',
+			'module_block/"}"/before': 'body/after',
+			'module_block/statements:/separator': 'gap/separator',
 			'switch_body/"{"/after': 'body/before',
 			'switch_body/"}"/before': 'body/after',
 			'enum_body/"{"/after': 'body/before',
@@ -1140,6 +1148,8 @@ export default grammar(enrich(base), wire({
 		ambient_declaration: reauthored('accepts-invalid-syntax', [...DOUBLED_DECLARE_WITNESSES, ...DECLARE_USING_WITNESSES, ...FLOW_MODULE_EXPORTS_WITNESSES], ($, original) =>
 			edit(original, { '1/0': $._declaration_after_declare, 1: narrow.except(match('ambient_declaration_arm')) })
 		),
+		module: reauthored('rejects-valid-syntax', GLOBAL_AUGMENTATION_WITNESSES, ($, original) => edit(original, { 1: edit(copy('_module'), { 'body:/0': $.module_block }) })),
+		module_block: vocabulary(($) => prec.right(seq('{', field('statements', repeat(choice($.statement, $.ambient_declaration_global))), '}', field('terminator', optional($._automatic_semicolon))))),
 		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
 		_declaration_after_declare: vocabulary(() => edit(copy('declaration', { name: '_declaration_after_declare' }), { '.': narrow.except(match('ambient_declaration'), match('using_declaration')) })),
 		_declaration_after_default: vocabulary(() =>

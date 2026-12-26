@@ -164,6 +164,7 @@ export {
 	buildTupleTypeMembers,
 	buildImportClauseGroup,
 	buildCatchClauseGroup,
+	buildModuleBlock,
 	buildImportAttributeElements,
 	buildImportTypeAttributes,
 	buildImportType,

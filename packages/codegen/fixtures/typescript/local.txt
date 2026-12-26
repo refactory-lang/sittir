@@ -1463,3 +1463,90 @@ type M<T> = { [K in keyof T]: T[K] };
           (identifier)
           (identifier)))
       (automatic_semicolon))))
+
+================================================================================
+`global` in a declared module
+================================================================================
+
+declare module "m" { global { let x: number; } }
+declare module "m" {
+  import a from "b";
+  global {
+    interface A {}
+  }
+  export { a };
+}
+declare module "m" { let global: number; interface A { global: number } }
+declare global { let x: number; }
+
+--------------------------------------------------------------------------------
+
+(program
+  (ambient_declaration
+    (module
+      (string_double
+        (string_fragment))
+      (module_block
+        (ambient_declaration_global
+          (statement_block
+            (lexical_declaration
+              (variable_declarator_plain
+                (identifier)
+                (type_annotation
+                  (predefined_type))))
+            (automatic_semicolon)))
+        (automatic_semicolon))))
+  (ambient_declaration
+    (module
+      (string_double
+        (string_fragment))
+      (module_block
+        (import_statement
+          (import_statement_clause
+            (import_clause
+              (import_clause_default_import
+                (identifier)))
+            (string_double
+              (string_fragment))))
+        (ambient_declaration_global
+          (statement_block
+            (interface_declaration
+              (identifier)
+              (interface_body))
+            (automatic_semicolon)))
+        (export_statement_default_from
+          (export_statement_default_from_named
+            (export_clause
+              (export_specifiers
+                (export_specifier
+                  (identifier))))))
+        (automatic_semicolon))))
+  (ambient_declaration
+    (module
+      (string_double
+        (string_fragment))
+      (module_block
+        (lexical_declaration
+          (variable_declarator_plain
+            (identifier)
+            (type_annotation
+              (predefined_type))))
+        (interface_declaration
+          (identifier)
+          (interface_body
+            (object_type_content
+              (property_signature
+                (identifier)
+                (type_annotation
+                  (predefined_type)))
+              (automatic_semicolon))))
+        (automatic_semicolon))))
+  (ambient_declaration
+    (ambient_declaration_global
+      (statement_block
+        (lexical_declaration
+          (variable_declarator_plain
+            (identifier)
+            (type_annotation
+              (predefined_type))))
+        (automatic_semicolon)))))

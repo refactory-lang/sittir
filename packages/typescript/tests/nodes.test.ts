@@ -3223,6 +3223,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('module_block', () => {
+		it('factory produces correct type', () => {
+			const node = ir.moduleBlock();
+			expect(node.$type).toBe(TSKindId.ModuleBlock);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.moduleBlock();
+			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
 	describe('import_attribute_elements', () => {
 		it('factory produces correct type', () => {
 			const node = ir.importAttributeElements(

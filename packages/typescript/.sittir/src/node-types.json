@@ -6706,7 +6706,7 @@
         "required": false,
         "types": [
           {
-            "type": "statement_block",
+            "type": "module_block",
             "named": true
           }
         ]
@@ -6725,6 +6725,36 @@
           },
           {
             "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "module_block",
+    "named": true,
+    "fields": {
+      "statements": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "ambient_declaration_global",
+            "named": true
+          },
+          {
+            "type": "statement",
+            "named": true
+          }
+        ]
+      },
+      "terminator": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "automatic_semicolon",
             "named": true
           }
         ]
