@@ -151,7 +151,8 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 			[['v', unknownType], ['where', stringType]],
 			anyType,
 			when(binary(binary(v, '===', id('undefined')), '||', binary(v, '===', t.null)), ret(item.absent === 'given' ? v : id('undefined'))),
-			when(
+			...(item.nodes
+				? [when(
 				call(id('isNodeValue'), v),
 				item.lone === undefined
 					? ret(placedBy(place, v))
@@ -159,7 +160,8 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 							constant('placed', placedBy(place, v)),
 							ret(ternary(and([binary(id('placed'), '===', v), binary(dot(v, '$type'), '!==', refOf(item.lone.member) as never), t.unaryExpression({ operator: '!', argument: paren(t.binaryExpression.in({ left: dot(id('Symbol'), 'iterator') as never, right: v })) })])!, coerced({ coercer: item.lone.coercer }, v), id('placed')))
 						) as Consequence)
-			),
+			)]
+				: []),
 			...(cases.length === 0 ? [] : [chosen(t.unaryExpression({ operator: 'typeof', argument: v }), cases)]),
 			ret(call(id('_refuse' satisfies CoerceHelper), v, where, str(item.takes)))
 		);
@@ -265,7 +267,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 	const statementsOf = (item: SlotItem): readonly unknown[] => {
 		switch (item.kind) {
 			case 'slotFunction':
-				return [slotFunction(item)];
+				return [item.exported ? t.exportStatementDefaultDeclaration({ content: slotFunction(item) }) : slotFunction(item)];
 			case 'taggedFunction':
 				return [taggedFunction(item)];
 			case 'lexedFunction':

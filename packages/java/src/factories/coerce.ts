@@ -456,7 +456,6 @@ function _resolve4(v: unknown, where: string): any {
 
 function _resolve5(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -494,7 +493,6 @@ function _resolve5(v: unknown, where: string): any {
 
 function _resolve6(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -695,7 +693,6 @@ function _resolve_identifier(v: unknown, where: string): any {
 
 function _resolve10(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2491,7 +2488,6 @@ function _resolve_module_directive(v: unknown, where: string): any {
 
 function _resolve_requires_modifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3465,7 +3461,6 @@ function _resolve_resource(v: unknown, where: string): any {
 
 function _resolve45(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3810,7 +3805,6 @@ function _resolve50(v: unknown, where: string): any {
 
 function _resolve51(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;

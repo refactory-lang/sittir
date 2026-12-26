@@ -31,6 +31,7 @@ Read this when a task touches generated packages, node data or the public API. W
 | `kinds.ts`, `consts.ts`, `utils.ts`, `is.ts`, `refused-words.ts`, `reparse-hosts.ts` | kind ids, per-kind facts and guards |
 | `factories/objects.ts`, `factories/records.ts` | the strict builders, once per node storage |
 | `factories/raw.ts` | the strict builders of whichever storage the running engine has |
+| `factories/option-slots.ts` | what a builder makes of an option given as a text |
 | `factories/coerce.ts` | the loose builders: they coerce input, then call `raw.ts` |
 | `factories/strict.ts`, `factories/loose.ts`, `factories/overlays/`, `ir-strict.ts`, `ir.ts` | the namespace `engine.build`, for each of the two engines |
 | `wrap.ts`, `records.ts` | what makes a node of what the native reader returns, and each kind's record layout |

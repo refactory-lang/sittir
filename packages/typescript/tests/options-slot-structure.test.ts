@@ -10,7 +10,7 @@ describe('a runtime engine holds an options slot to what its storage takes', () 
 		const tsStrict = await createEngine(typescript, { verifyStructure: 'runtime', api: 'strict' });
 		const statement = tsStrict.build.expressionStatement(tsStrict.build.identifier('x'));
 		const misordered = tsStrict.build.classStaticBlock as (...args: unknown[]) => unknown;
-		expect(() => misordered({ terminator: ts.kinds.AutomaticSemicolon }, statement)).toThrow('ClassStaticBlock.terminator: takes a kind id of');
+		expect(() => misordered({ terminator: ts.kinds.AutomaticSemicolon }, statement)).toThrow('ClassStaticBlock.terminator: takes one of "\\n", not a function');
 		expect(tsStrict.render(tsStrict.build.classStaticBlock(tsStrict.build.statementBlock(statement))).toString().replace(/\s+/g, ' ')).toContain('static { x; }');
 	});
 });

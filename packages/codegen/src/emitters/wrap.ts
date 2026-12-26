@@ -10,7 +10,7 @@ import type { AssembledNode } from '../compiler/model/node-map.ts';
 import { storedTextKinds } from './built-from-text.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { placedAt } from './place.ts';
-import { withHoists, groupSeatMembers, groupSeatReaders, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaInnerImports, triviaPositionsOf, listReadLines, listReadPostlude, listSelfViewParts, nodeMemberParts, ownerViewParts, receivedMembers, seatedSetters, triviaSides, type HeldLocal, type SetterEntry, type TriviaPositions } from './node-members.ts';
+import { withHoists, groupSeatMembers, groupSeatReaders, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaInnerImports, triviaPositionsOf, listReadLines, listReadPostlude, hoistReader, listSelfViewParts, nodeMemberParts, ownerViewParts, receivedMembers, seatedSetters, triviaSides, type HeldLocal, type SetterEntry, type TriviaPositions } from './node-members.ts';
 import { DELIMITER_IMPORT, collectAliasTargetToSourceMap, isMultiple, finalSeatOf, slotListTypeOf, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, spelledReadExpr, spelledReadImports } from './shared.ts';
 import { isSlotBearingCompound } from '../compiler/model/shared.ts';
 import { formDefinedProperties } from '../compiler/model/refine-forms.ts';
@@ -227,7 +227,7 @@ interface Hoist {
 }
 
 function hoistedExpr(expr: string, hoist: Hoist | undefined, hop: (reader: HoistReader) => string): string {
-	return hoist === undefined ? expr : `hoistRead(${expr}, [${[...hoist.readers.slice(0, hoist.itemsAt).map(hop), ...(hoist.itemsHop === undefined ? [] : [hoist.itemsHop])].join(', ')}], ${hoist.list})`;
+	return hoist === undefined ? expr : `hoistRead(${expr}, ${hoistReader([...hoist.readers.slice(0, hoist.itemsAt).map(hop), ...(hoist.itemsHop === undefined ? [] : [hoist.itemsHop])], 'RecordHandle')}, ${hoist.list})`;
 }
 
 function slotReadExpr(slot: SlotModel, config: SlotAccessorConfig): string {
@@ -439,7 +439,7 @@ function handleAccessorBody(accessor: AccessorSlot, places: RecordPlaces, nodeMa
 	const hop = ({ accessor: reader, node }: HoistReader): string => {
 		const wrapperPlaces = recordPlacesOf(node, nodeMap);
 		if (wrapperPlaces === undefined) throw new Error(`emitWrap: the wrapper '${node.kind}' has no record places`);
-		return `function (this: RecordHandle) { return ${handleReadExpr(reader, wrapperPlaces)}; }`;
+		return handleReadExpr(reader, wrapperPlaces);
 	};
 	return `return ${hoistedExpr(handleReadExpr(accessor, places), accessor.hoist, hop)}`;
 }
@@ -897,7 +897,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		const lines: string[] = [
 			GENERATED_HEADER,
 			'',
-			`import { ${['restItems', 'fillsSlot', 'refuseLostArm', 'refuseLoneDelimiter', 'withOptions', 'admitSplicedEnvelope', 'admitSlot', 'markEdited as $edited', 'RECEIVER', 'carryParsedTree', 'indexOf', 'hydrateWith', 'hydrateSlotWith', 'hydrateSlotsWith', 'inTreeEngine', 'currentHandle', 'listSlotWith', 'hoistedWith', 'listElementsHop', 'wrapHoisted', 'isNodeOfKind', 'wholeOr', 'elementsWith', 'seatWith', 'groupField', 'LIST_METHODS', 'listIterator', 'listItems', 'holdReadItems', 'listSeparatorOf', 'listSeparator', 'storedElements', 'ownerView', 'ownerRead', 'ownerElements', 'isCoordinate', 'readNode', 'listOption', 'checkDelimited', ...(anyShapes(this.#ctx.nodeMap, this.#kindEntries) ? ['hasSlot'] : []), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'SOURCE', 'Source', 'TREE', 'treeTokenOf', 'queryOf', 'snapshotOf', 'HANDLE', 'INPUT', 'READ_TREE', 'WITH', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', ...triviaInnerImports(this.#ctx), 'objectRender', 'objectEngine', 'objectQuery', 'objectText', 'textOf', 'isRecordPosition', 'positionWords', 'recordSlot', 'recordPresent', 'recordCount', 'countStorage', 'recordFlag', 'childSlot', 'childItems', 'recordLength', 'recordDelimiter', 'rowData', 'rowOf', 'rowWith', 'handleTrivia', 'handleRender', 'handleSave', 'handleToString', 'handleEngine', 'handleDispose', 'handleQuery', 'handleSnapshot', 'hoistRead', ...blankArmImports(this.#ctx.nodeMap), ...spelledReadImports(this.#ctx.nodeMap)].join(', ')} } from '@sittir/common/utils';`,
+			`import { ${['restItems', 'fillsSlot', 'refuseLostArm', 'refuseLoneDelimiter', 'withOptions', 'admitSplicedEnvelope', 'admitSlot', 'markEdited as $edited', 'RECEIVER', 'carryParsedTree', 'indexOf', 'hydrateWith', 'hydrateSlotWith', 'hydrateSlotsWith', 'inTreeEngine', 'currentHandle', 'listSlotWith', 'hoistedWith', 'hoistThrough', 'hoistElements', 'wrapHoisted', 'isNodeOfKind', 'wholeOr', 'elementsWith', 'seatWith', 'groupField', 'LIST_METHODS', 'listIterator', 'listItems', 'holdReadItems', 'listSeparatorOf', 'listSeparator', 'storedElements', 'ownerView', 'ownerRead', 'ownerElements', 'isCoordinate', 'readNode', 'listOption', 'checkDelimited', ...(anyShapes(this.#ctx.nodeMap, this.#kindEntries) ? ['hasSlot'] : []), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'SOURCE', 'Source', 'TREE', 'treeTokenOf', 'queryOf', 'snapshotOf', 'HANDLE', 'INPUT', 'READ_TREE', 'WITH', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', ...triviaInnerImports(this.#ctx), 'objectRender', 'objectEngine', 'objectQuery', 'objectText', 'textOf', 'isRecordPosition', 'positionWords', 'recordSlot', 'recordPresent', 'recordCount', 'countStorage', 'recordFlag', 'childSlot', 'childItems', 'recordLength', 'recordDelimiter', 'rowData', 'rowOf', 'rowWith', 'handleTrivia', 'handleRender', 'handleSave', 'handleToString', 'handleEngine', 'handleDispose', 'handleQuery', 'handleSnapshot', 'hoistRead', ...blankArmImports(this.#ctx.nodeMap), ...spelledReadImports(this.#ctx.nodeMap)].join(', ')} } from '@sittir/common/utils';`,
 			"import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';",
 			"import type { ParsedRoot } from '@sittir/common/engine';",
 			"import type { Admit, AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrMoreArray } from '@sittir/types';",
@@ -987,7 +987,9 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			'admitSlot',
 			'listSlotWith',
 			'hoistedWith',
-			'listElementsHop',
+			'hoistThrough',
+			'hoistElements',
+			'ownerElements',
 			'wrapHoisted',
 			'isNodeOfKind',
 			'wholeOr',

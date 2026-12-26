@@ -4271,7 +4271,8 @@ export const queryExpression$queryBodyGroups = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['identifier', 'queryClauses', 'selectOrGroupClause']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'identifier' || key === 'queryClauses' || key === 'selectOrGroupClause');
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['queryBodyGroups'];
@@ -4533,7 +4534,7 @@ export const anonymousObjectMemberDeclarators$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['name', 'value']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'name' || key === 'value');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -4545,7 +4546,7 @@ export const anonymousObjectCreationExpression$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['name', 'value']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'name' || key === 'value');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };

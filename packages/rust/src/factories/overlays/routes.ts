@@ -786,11 +786,10 @@ export const rawStringLiteral$flatten$rawStringLiteralStart =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
-		const keys: Record<string, string> = { prefix: 'prefix' };
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
-			if (Object.hasOwn(keys, key)) inner[keys[key]!] = value;
+			if (key === 'prefix') inner[key] = value;
 			else rest[key] = value;
 		}
 		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringLiteralStart: _c(child)(inner['prefix']) }, options);
@@ -800,12 +799,10 @@ export const rawStringLiteral$flatten$rawStringLiteralEnd =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
-		const keys: Record<string, string> = {};
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
-			if (Object.hasOwn(keys, key)) inner[keys[key]!] = value;
-			else rest[key] = value;
+			rest[key] = value;
 		}
 		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringLiteralEnd: _c(child)(inner) }, options);
 	};
@@ -837,7 +834,8 @@ export const enumVariantListElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItems', 'enumVariant']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'attributeItems' || key === 'enumVariant');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -849,7 +847,8 @@ export const enumVariantList$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItems', 'enumVariant']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'attributeItems' || key === 'enumVariant');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -861,7 +860,8 @@ export const fieldDeclarationListElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItems', 'fieldDeclaration']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'attributeItems' || key === 'fieldDeclaration');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -873,7 +873,8 @@ export const fieldDeclarationList$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItems', 'fieldDeclaration']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'attributeItems' || key === 'fieldDeclaration');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -885,7 +886,8 @@ export const orderedFieldDeclarationListElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItems', 'visibilityModifier', 'type']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'attributeItems' || key === 'visibilityModifier' || key === 'type');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -897,7 +899,8 @@ export const orderedFieldDeclarationList$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItems', 'visibilityModifier', 'type']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'attributeItems' || key === 'visibilityModifier' || key === 'type');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -923,7 +926,7 @@ export const typeParametersElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItems', 'content']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'attributeItems' || key === 'content');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -935,7 +938,7 @@ export const typeParameters$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItems', 'content']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'attributeItems' || key === 'content');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1134,7 +1137,8 @@ export const boundedTypeElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'trait' || key === 'parameters' || key === 'returnType');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1143,7 +1147,8 @@ export const boundedType$items = <PF extends (...args: never[]) => unknown, CF e
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'trait' || key === 'parameters' || key === 'returnType');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1155,7 +1160,8 @@ export const abstractTypeElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'trait' || key === 'parameters' || key === 'returnType');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1164,7 +1170,8 @@ export const abstractType$items = <PF extends (...args: never[]) => unknown, CF 
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'trait' || key === 'parameters' || key === 'returnType');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1176,7 +1183,8 @@ export const dynamicTypeElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'trait' || key === 'parameters' || key === 'returnType');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1185,7 +1193,8 @@ export const dynamicType$items = <PF extends (...args: never[]) => unknown, CF e
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	const isConfig = (e: unknown): boolean =>
+		isGroupConfig(e, (key) => key === 'trait' || key === 'parameters' || key === 'returnType');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1197,7 +1206,7 @@ export const typeArgumentsElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['content', 'traitBounds']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'content' || key === 'traitBounds');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1206,7 +1215,7 @@ export const typeArguments$items = <PF extends (...args: never[]) => unknown, CF
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['content', 'traitBounds']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'content' || key === 'traitBounds');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1218,7 +1227,7 @@ export const argumentsElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItems', 'expression']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'attributeItems' || key === 'expression');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1227,7 +1236,7 @@ export const arguments_$items = <PF extends (...args: never[]) => unknown, CF ex
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItems', 'expression']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'attributeItems' || key === 'expression');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1317,7 +1326,7 @@ export const parametersElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItem', 'content']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'attributeItem' || key === 'content');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1495,7 +1504,7 @@ export const parametersElementsReceiverGroup$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItem', 'content']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'attributeItem' || key === 'content');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };

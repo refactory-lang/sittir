@@ -573,7 +573,7 @@ describe('an option route of a positional builder takes the builder\'s own argum
 
 	it('splits the options the caller leads with and merges the routed option into them', () => {
 		const { wiring, combinators } = emitBuilderNamespace(positionalOptionNodeMap(true).nodeMap);
-		expect(combinators).toContain('Object.keys(args[0] as object).every((k) => ["kind"].includes(k));');
+		expect(combinators).toContain('Object.keys(args[0] as object).every((key) => key === "kind");');
 		expect(combinators).toContain('return _s<ReturnType<PF>>(parent)(_m(options, { operator: value }), ...children);');
 		expect(combinators).not.toContain('({ operator: value }, ...children)');
 		expect(wiring).toContain("readonly decl$stop: Seat<OmitLeadingOption<ArgsOf<Builders[\"buildDecl\"]>, 'operator'>, ReturnType<Builders[\"buildDecl\"]>>;");

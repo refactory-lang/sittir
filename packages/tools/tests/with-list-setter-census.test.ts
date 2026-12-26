@@ -21,7 +21,7 @@ function listSetters(grammar: string): ListSetter[] {
 		if (withAt < 0) continue;
 		const setters = body
 			.slice(withAt)
-			.matchAll(/\((\.\.\.)?\w+: [^=]*?\) =>\s*(?:rebuilt\(node, handle, \(\) =>\s*(?:\{\s*const edited =\s*)?)?(?:typeof \w+\[0\] === 'object'.*?\.includes\(k\)\)\s*\?\s*withOptions\(\s*)?wrap\w+\(\s*\{\s*\.\.\.\$edited\(data\),\s*(_\w+):/gs);
+			.matchAll(/\((\.\.\.)?\w+: [^=]*?\) =>\s*(?:rebuilt\(node, handle, \(\) =>\s*(?:\{\s*const edited =\s*)?)?(?:typeof \w+\[0\] === 'object'.*?\.every\(\(key\) => [^)]*\)\s*\?\s*withOptions\(\s*)?wrap\w+\(\s*\{\s*\.\.\.\$edited\(data\),\s*(_\w+):/gs);
 		for (const [, rest, key] of setters) {
 			const setter = key;
 			const stored = new RegExp(`\\b${key}: storeExpanded\\(\\s*([^.]{0,200})data\\.`, 's').exec(body)?.[1] ?? '';

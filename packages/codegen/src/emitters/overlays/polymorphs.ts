@@ -7,7 +7,7 @@ import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
 import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
 import { pascalCase } from '../../compiler/model/casing.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
-import { arrayTypeOf, coercerShadow, slotMinimum, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
+import { arrayTypeOf, isOneOf, keyTest, coercerShadow, slotMinimum, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
 import { quoteKey } from '../../util/identifier-shape.ts';
 import { classifyFactoryShape, ownTextLeaf, registeredSlots, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
@@ -639,7 +639,7 @@ function shape(
 				paramFor: (p, c) => refusingConfig(merged(p, c), p, loose)
 			};
 		}
-		const keyTests = mergeKeys.map((key) => `key === ${asciiJson(key)}`).join(' || ');
+		const keyTests = isOneOf('key', mergeKeys.map((key) => asciiJson(key)));
 		return {
 			method: [
 				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
@@ -696,6 +696,10 @@ interface SeatShape {
 	readonly spread?: true;
 }
 
+function renamedField(keys: readonly FlattenKey[]): string {
+	return `${keys.filter(({ key, field }) => key !== field).map(({ key, field }) => `key === ${asciiJson(key)} ? ${asciiJson(field)} : `).join('')}key`;
+}
+
 function flattenShape(
 	k: string,
 	keys: readonly FlattenKey[],
@@ -716,7 +720,7 @@ function flattenShape(
 			typeFor
 		};
 	}
-	const keyTests = keys.map(({ key }) => `key === ${asciiJson(key)}`).join(' || ');
+	const keyTests = isOneOf('key', keys.map(({ key }) => asciiJson(key)));
 	const renames = Object.fromEntries(keys.filter(({ key, field }) => key !== field).map(({ key, field }) => [field, key]));
 	const renamed = Object.keys(renames).length > 0;
 	const outerKey = (field: string): string => renames[field] ?? field;
@@ -727,7 +731,7 @@ function flattenShape(
 				? `RenameKeys<${c}, ${asciiJson(renames)}>`
 				: c;
 	const fieldOf = renamed
-		? `(${asciiJson(Object.fromEntries(keys.map(({ key, field }) => [key, field])))} as Record<string, string>)[key]!`
+		? renamedField(keys)
 		: 'key';
 	const flattened = (p: string, c: string, config: string): string => {
 		const groupKeys = `OmitEach<NonNullable<${groupConfig(config)}>, '$type'>`;
@@ -756,7 +760,6 @@ function flattenShape(
 }
 
 function alwaysFlattenShape(k: string, keys: readonly FlattenKey[], m: string, directKey: string | undefined, optional: boolean, preferred: string | undefined): SeatShape {
-	const keyOf = Object.fromEntries(keys.map(({ key, field }) => [key, field]));
 	const groupOf = (config: string): string => (directKey === undefined ? config : `{ ${keys.find(({ field }) => field === directKey)?.key ?? directKey}${optional ? '?' : ''}: ${config} }`);
 	const childOptions = preferred === undefined ? '' : `, { ${preferred}: (options as { readonly ${preferred}?: unknown } | undefined)?.${preferred} }`;
 	const buildGroup = directKey === undefined ? `${CALL_C}(inner${childOptions})` : `${CALL_C}(inner[${asciiJson(directKey)}]${childOptions})`;
@@ -765,12 +768,12 @@ function alwaysFlattenShape(k: string, keys: readonly FlattenKey[], m: string, d
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (isNodeValue(config)) return ${CALL_PO('config')};`,
-			`		const keys: Record<string, string> = ${asciiJson(keyOf)};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,
 			`		for (const [key, value] of Object.entries(_o(config ?? {}))) {`,
-			`			if (Object.hasOwn(keys, key)) inner[keys[key]!] = value;`,
-			`			else rest[key] = value;`,
+			...(keys.length === 0
+				? [`			rest[key] = value;`]
+				: [`			if (${isOneOf('key', keys.map(({ key }) => asciiJson(key)))}) inner[${renamedField(keys)}] = value;`, `			else rest[key] = value;`]),
 			`		}`,
 			`		return ${CALL_PO(`{ ...rest, ${k}: ${buildGroup} }`)};`,
 			`	};`
@@ -785,7 +788,7 @@ function alwaysFlattenShape(k: string, keys: readonly FlattenKey[], m: string, d
 const PFS = 'PF extends (...args: never[]) => unknown';
 
 function configTest(keys: readonly string[]): string {
-	return `(e: unknown): boolean => isGroupConfig(e, ${asciiJson(keys)})`;
+	return `(e: unknown): boolean => isGroupConfig(e, ${keyTest(keys)})`;
 }
 
 function elementsShape(

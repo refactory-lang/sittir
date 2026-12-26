@@ -8,10 +8,7 @@ import {
 	admitAliasContent,
 	bindRuntime,
 	choiceBuilder,
-	coerceKindEnumStorage,
-	coerceMixedEnumStorage,
 	delegate,
-	listStorage,
 	rejectBareText
 } from '../src/utils.ts';
 
@@ -49,26 +46,10 @@ describe('grammar-free runtime helpers', () => {
 	});
 
 	it('admitAliasContent builds the alias whose storage holds the id', () => {
-		const build = (content: unknown) => ({ alias: content });
-		expect(admitAliasContent({ $type: 4 }, [[[4], build]])).toEqual({ alias: { $type: 4 } });
-		expect(admitAliasContent(4, [[[4], build]])).toEqual({ alias: 4 });
-		expect(admitAliasContent([{ $type: 5 }], [[[4], build]])).toEqual([{ $type: 5 }]);
-	});
-
-	it('coerceMixedEnumStorage maps text to ids and keeps unmapped text', () => {
-		const byText = [['+', 10] as const];
-		expect(coerceMixedEnumStorage('+', byText)).toBe(10);
-		expect(coerceMixedEnumStorage('other', byText)).toBe('other');
-		expect(coerceMixedEnumStorage({ $type: 10 }, byText)).toBe(10);
-		expect(listStorage(['+', undefined], (item) => coerceMixedEnumStorage(item, byText))).toEqual([10]);
-	});
-
-	it('coerceKindEnumStorage maps text and node text to ids and refuses unknown text', () => {
-		const byText = [['pub', 20] as const];
-		expect(coerceKindEnumStorage('pub', byText)).toBe(20);
-		expect(coerceKindEnumStorage(factoryNode({ $type: 3, $text: 'pub' }), byText)).toBe(20);
-		expect(coerceKindEnumStorage({ $type: 21 }, byText)).toBe(21);
-		expect(() => coerceKindEnumStorage('priv', byText)).toThrow('kind-enum slot: "priv" is not a valid value (expected one of: pub)');
+		const builds4 = (kind: number, content: unknown) => (kind === 4 ? { alias: content } : content);
+		expect(admitAliasContent({ $type: 4 }, builds4)).toEqual({ alias: { $type: 4 } });
+		expect(admitAliasContent(4, builds4)).toEqual({ alias: 4 });
+		expect(admitAliasContent([{ $type: 5 }], builds4)).toEqual([{ $type: 5 }]);
 	});
 
 	it('delegate forwards every argument to the shared builder it wraps, as a function of its own', () => {

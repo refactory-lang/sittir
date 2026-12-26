@@ -13,7 +13,7 @@ import type {
 	RefuseUndeclared,
 	RefusingConfig
 } from '@sittir/types';
-import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
+import type { Held, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
 	recordBuilders,
@@ -35,8 +35,8 @@ import {
 	callSetter,
 	objectSlot,
 	objectSlots,
-	objectHop,
 	applySetter,
+	storedSlotRead,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -412,7 +412,7 @@ function buildTerm$with(node: Held, setter: string, args: readonly unknown[]): u
 					elementsWith(
 						node,
 						args,
-						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: buildTermGroup },
+						{ slot: 'termGroups', keys: (key) => key === 'content' || key === 'quantifier', make: buildTermGroup },
 						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm(...placeEach(restItems(vs), place1))
 					)
 				)
@@ -548,8 +548,7 @@ function buildLookaheadAssertion$with(node: Held, setter: string, args: readonly
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`lookahead_assertion has no $with.${setter}`);
@@ -557,9 +556,14 @@ function buildLookaheadAssertion$with(node: Held, setter: string, args: readonly
 export function objectLookaheadAssertion$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._operator;
 }
-const objectLookaheadAssertion$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectLookaheadAssertion$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_pattern'), objectLookaheadAssertion$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
 export function objectLookaheadAssertion$with$operator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'operator', args);
@@ -631,8 +635,7 @@ function buildLookbehindAssertion$with(node: Held, setter: string, args: readonl
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`lookbehind_assertion has no $with.${setter}`);
@@ -640,9 +643,14 @@ function buildLookbehindAssertion$with(node: Held, setter: string, args: readonl
 export function objectLookbehindAssertion$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._operator;
 }
-const objectLookbehindAssertion$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectLookbehindAssertion$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_pattern'), objectLookbehindAssertion$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
 export function objectLookbehindAssertion$with$operator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'operator', args);
@@ -1052,15 +1060,19 @@ function buildAnonymousCapturingGroup$with(node: Held, setter: string, args: rea
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`anonymous_capturing_group has no $with.${setter}`);
 }
-const objectAnonymousCapturingGroup$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectAnonymousCapturingGroup$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_pattern'), objectAnonymousCapturingGroup$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
 export function objectAnonymousCapturingGroup$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'pattern', args);
@@ -1141,8 +1153,7 @@ function buildNamedCapturingGroup$with(node: Held, setter: string, args: readonl
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`named_capturing_group has no $with.${setter}`);
@@ -1153,9 +1164,14 @@ export function objectNamedCapturingGroup$operator(this: Held & Readonly<Record<
 export function objectNamedCapturingGroup$groupName(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_group_name');
 }
-const objectNamedCapturingGroup$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectNamedCapturingGroup$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_pattern'), objectNamedCapturingGroup$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
 export function objectNamedCapturingGroup$with$operator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'operator', args);
@@ -1245,15 +1261,19 @@ function buildNonCapturingGroup$with(node: Held, setter: string, args: readonly 
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`non_capturing_group has no $with.${setter}`);
 }
-const objectNonCapturingGroup$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectNonCapturingGroup$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_pattern'), objectNonCapturingGroup$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
 export function objectNonCapturingGroup$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'pattern', args);
@@ -2491,8 +2511,7 @@ function buildInlineFlagsGroupEnable$with(node: Held, setter: string, args: read
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`inline_flags_group_enable has no $with.${setter}`);
@@ -2500,9 +2519,14 @@ function buildInlineFlagsGroupEnable$with(node: Held, setter: string, args: read
 export function objectInlineFlagsGroupEnable$enabled(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_enabled');
 }
-const objectInlineFlagsGroupEnable$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectInlineFlagsGroupEnable$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_pattern'), objectInlineFlagsGroupEnable$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
 export function objectInlineFlagsGroupEnable$with$enabled(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'enabled', args);
@@ -2590,8 +2614,7 @@ function buildInlineFlagsGroupToggle$with(node: Held, setter: string, args: read
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`inline_flags_group_toggle has no $with.${setter}`);
@@ -2602,9 +2625,14 @@ export function objectInlineFlagsGroupToggle$enabled(this: Held & Readonly<Recor
 export function objectInlineFlagsGroupToggle$disabled(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_disabled');
 }
-const objectInlineFlagsGroupToggle$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectInlineFlagsGroupToggle$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_pattern'), objectInlineFlagsGroupToggle$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
 export function objectInlineFlagsGroupToggle$with$enabled(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'enabled', args);
@@ -2685,8 +2713,7 @@ function buildInlineFlagsGroupDisable$with(node: Held, setter: string, args: rea
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`inline_flags_group_disable has no $with.${setter}`);
@@ -2694,9 +2721,14 @@ function buildInlineFlagsGroupDisable$with(node: Held, setter: string, args: rea
 export function objectInlineFlagsGroupDisable$disabled(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_disabled');
 }
-const objectInlineFlagsGroupDisable$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectInlineFlagsGroupDisable$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_pattern'), objectInlineFlagsGroupDisable$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
 export function objectInlineFlagsGroupDisable$with$disabled(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'disabled', args);

@@ -906,7 +906,6 @@ function _resolve_expression_list(v: unknown, where: string): any {
 
 function _resolve12(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1701,7 +1700,6 @@ function _resolve_literal_element(v: unknown, where: string): any {
 
 function _resolve23(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1729,7 +1727,6 @@ function _resolve23(v: unknown, where: string): any {
 
 function _resolve24(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2424,7 +2421,6 @@ function _resolve_statement_list_group(v: unknown, where: string): any {
 
 function _resolve34(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
