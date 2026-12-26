@@ -1344,7 +1344,7 @@ Run-local rendering, parser, wrapper and AST-comparison facts shared by read, fa
 
 ### `packages/tools/src/validate/read-render-parse.ts::leadingTriviaRenderedWidth`
 
-The width a candidate's own leading trivia adds to its render, which a candidate render subtracts before it compares spans. A record view answers 0: it renders as its record, which a copy of it would not be, and the copy this measure makes would lose it.
+The width a candidate's own leading trivia adds to its render, which a candidate render subtracts before it compares spans. A record view answers 0: it renders as its record, which a copy of it would not be, and the copy this measure makes would lose it. The reparse then looks for a record's node behind the comments its text starts with.
 
 ### `packages/tools/src/validate/stored-layout.ts::withTreeOf`
 

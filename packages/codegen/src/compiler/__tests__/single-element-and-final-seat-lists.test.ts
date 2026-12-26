@@ -125,7 +125,7 @@ describe('a separated list whose last position takes a kind of its own', () => {
 	it('takes the same lists in the rows of both builders: one pair or more, or pairs before a last pair or rest', () => {
 		const { buildArgs, looseArgs } = builtTypeSurfaceOf(nodeMap.nodes.get('mapping_elements')!, nodeMap, collectKindEntries(nodeMap, generatedIdTables))!;
 		for (const row of [buildArgs, looseArgs]) {
-			const lists = [...row.matchAll(/\[\(([^()]*)\), \.\.\.\([^()]*\)\[\]\] \| \[\.\.\.\(([^()]*)\)\[\], \(([^()]*)\)\]/g)].map(([, ...elements]) => elements.map((element) => element!.match(/T\.(Pair|Rest)\b/g)));
+			const lists = [...row.matchAll(/\[\(([^()]*)\), \.\.\.\([^()]*\)\[\]\] \| \[\.\.\.\(([^()]*)\)\[\], \(([^()]*)\)\]/g)].map(([, ...elements]) => elements.map((element) => element!.match(/^(?:Admit|LooseValue)<([^,>]*)/)?.[1]!.match(/T\.(Pair|Rest)\b/g)));
 			expect(lists.length).toBe(row.match(/elements: /g)!.length);
 			for (const list of lists) expect(list.map((kinds) => [...kinds!].sort())).toEqual([['T.Pair'], ['T.Pair'], ['T.Pair', 'T.Rest']]);
 		}

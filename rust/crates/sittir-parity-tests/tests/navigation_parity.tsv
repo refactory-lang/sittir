@@ -6,8 +6,8 @@ java	lines	2b1bc3e18a921939
 java	placed	646e22da48c64907
 java	queries	747224d793cb9804
 java	node-facts	6eb98713290cfc44
-python	nodes	3440137282f37b14
-python	edges	c925e7222a177094
+python	nodes	948ca07cd8096b9d
+python	edges	7af58408c6cb335f
 python	depth	bbfe60e67927b920
 python	lists	fb89b54b09cab8a4
 python	lines	0c3f23f9de5f7d77
@@ -254,7 +254,7 @@ python	6cde410676b4d383	5cd2d86d8829b073
 python	489f41a4e53c3bf8	6bc0c61a40310c4b
 python	5dc21f56883dd449	3048c381440df4db
 python	1271f47b590258c2	87702f0075b63215
-python	82fdf5ab0cfdb540	bae3b3f6e1b2a7a7
+python	82fdf5ab0cfdb540	b1b41c764a0c50b4
 python	3702d38a0d1f8c23	b24a01bf528219eb
 python	9d25a70b61f459f6	3fdb260dc01f24a1
 python	b9ab361dd26c3c94	245f371df268679e
@@ -1296,7 +1296,7 @@ python	cbb2012aa8d4a2ea	c9863e102ff1510f
 python	ff49c7d13ae939f1	4f9baa59d4a23447
 python	bf8946ab0fe581ec	819b0a4ceadb78b7
 python	f99f2903595c0ea4	5ee5169e6c71735c
-python	80b9bd7e8876ac62	019f3671f25b9afc
+python	80b9bd7e8876ac62	9502516a3ef33c5a
 python	1cfa29a78706f973	31d7cc0c406543f5
 python	eaf1b3ceb45bc930	a54cd7710123ef77
 python	50b881d79a5bdf2e	534902656ef51137

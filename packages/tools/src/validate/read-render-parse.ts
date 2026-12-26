@@ -862,7 +862,7 @@ export function renderReparse(
 				: (findReparsedNodeAtOffset(tree2.root, targetKind, at, triviaOffsetAdjust) ??
 					(renderedKind !== targetKind ? findReparsedNodeAtOffset(tree2.root, renderedKind, at, triviaOffsetAdjust) : null));
 	const reparsed =
-		locate(wrapped) ?? (typeof data === 'function' ? locate({ text: wrapped.text, offset: pastLeadingExtras(tree2.root, wrapped.offset) }) : null);
+		locate(wrapped) ?? (typeof data === 'function' || recordOf(data) !== undefined ? locate({ text: wrapped.text, offset: pastLeadingExtras(tree2.root, wrapped.offset) }) : null);
 	const miscounted = tolerance?.ownSideExtras === undefined ? undefined : ownSideMiscount(tree2.root, wrapped.offset, tolerance.ownSideExtras);
 	if (miscounted !== undefined) return { status: 'failed', message: miscounted, rendered };
 	if (!reparsed) {

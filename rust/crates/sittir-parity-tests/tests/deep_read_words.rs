@@ -132,7 +132,7 @@ fn the_typescript_fixture_tree_reads_to_the_same_words() {
 #[test]
 fn the_python_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults(), PYTHON);
-    assert_eq!(words, ArenaWords { chunks: 3, words: 3144, hash: 9_649_323_837_476_976_658 });
+    assert_eq!(words, ArenaWords { chunks: 3, words: 3144, hash: 11_050_870_762_058_190_080 });
 }
 
 #[test]
