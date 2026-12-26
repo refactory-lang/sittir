@@ -90,9 +90,6 @@ interface Given {
 	readonly isList: boolean;
 }
 
-/** Calls whose types take a token's own kind id where the slot stores the word's kind: the setter stores the token's id, the builder refuses it. */
-const TOKEN_IDS_TAKEN: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readonly string[] } = { python: ['ImportFromStatement.content given #Star alone'] };
-
 /** Slots a node has only beside another one, which its config names too: a node's type has the setter once it says that the other slot is filled. */
 const BESIDE_ANOTHER: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readonly string[] } = { python: ['ExecStatement.locals'], typescript: ['CatchClause.type'], go: ['ConstSpec.type'] };
 
@@ -157,10 +154,9 @@ describe.each(GRAMMARS)('a node or a kind id given to a slot (%s)', (grammar) =>
 			typed.flatMap((one) => {
 				const { given: { built, set }, builder: { what }, setter } = one;
 				if (refused.has(setter)) return built === 'throws' || !settable.has(nameOf(one)) ? [] : [`${what}: the builder takes it, the setter doesn't`];
-				return built === set || TOKEN_IDS_TAKEN[grammar]?.includes(what) === true ? [] : [`${what}: the setter writes ${JSON.stringify(set)}, not ${JSON.stringify(built)}`];
+				return built === set ? [] : [`${what}: the setter writes ${JSON.stringify(set)}, not ${JSON.stringify(built)}`];
 			})
 		).toEqual([]);
-		expect(typed.flatMap(({ given: { built, set }, builder: { what } }) => (built !== set && TOKEN_IDS_TAKEN[grammar]?.includes(what) === true ? [what] : []))).toEqual(TOKEN_IDS_TAKEN[grammar] ?? []);
 		expect(asked.filter(({ given: { slot }, builder, setter }) => refused.has(builder) && !refused.has(setter) && buildable.has(slot)).map(({ builder: { what } }) => `${what}: only the setter's types take it`)).toEqual([]);
 	}, 480_000);
 });

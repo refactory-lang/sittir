@@ -2499,6 +2499,10 @@ Whether an absent slot of a path builds as the empty list: every arm of the path
 
 The flags a read can state on an arm's structure: those the arm builds (`builtFlags`), minus any whose step `carriesNode`. A node where one of those holds is kept whole, because its source text is part of its value. The read and the exact read types both take the set from here, so a kept node is always admitted at its seat.
 
+### `packages/model/src/portable-table.ts::nameRefusedWords`
+
+Names word lists. A list equal to a known one gets that one's name, a new one the next free `refusedWords<n>`. The strict builders, the loose builders and the portable table name their lists here, so a module holds each list once.
+
 ### `packages/model/src/portable-table.ts::builtSteps`
 
 The steps of a route or a preset that a build fills: every step but a `flatten` one. A flattened step's kind has no builder, so its holder takes the next step's key in its own input. The build's frames descend through these steps, and the build table's route-conflict check compares them. The generated build's emitter keeps the same one-line filter for a preset's steps, since the pinned emitter imports nothing from `@sittir/common`; the generated-build parity test holds the two equal.

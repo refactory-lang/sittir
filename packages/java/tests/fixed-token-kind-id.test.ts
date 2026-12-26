@@ -20,7 +20,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build, kinds }) 
 	});
 
 	it('a statement slot refuses a bare `;`', () => {
-		expect(() => ir.whileStatement!({ condition: 'x', body: ';' })).toThrow(/bare string/);
+		expect(() => ir.whileStatement!({ condition: 'x', body: ';' })).toThrow('WhileStatement.body: takes statement, not ";"');
 	});
 
 	it('a slot with a number taker keeps the same value as a number', () => {

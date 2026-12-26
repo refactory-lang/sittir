@@ -1,7 +1,7 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
+import { looseModule } from '../../__tests__/helpers/loose-module.ts';
 import { AssembledBranch, AssembledEnum, AssembledPattern, AssembledSupertype } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
@@ -38,7 +38,8 @@ const KIND_ENTRIES: KindEnumEntry[] = [
 	},
 	{ id: 3, kind: 'identifier', member: 'Identifier' },
 	{ id: 4, kind: 'type_annotation', member: 'TypeAnnotation' },
-	{ id: 5, kind: 'predefined_type', member: 'PredefinedType' }
+	{ id: 5, kind: 'predefined_type', member: 'PredefinedType' },
+	{ id: 6, kind: 'function', member: 'Function' }
 ];
 
 function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
@@ -74,6 +75,14 @@ function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 		)
 	);
 	nodes.set('_type', new AssembledSupertype('_type', typeRule, [{ name: 'identifier' }, { name: 'predefined_type' }], { kindEntries }));
+	const functionRule: SeqRule<'link'> = {
+		type: SEQ,
+		members: [
+			{ type: STRING, value: 'function' },
+			{ type: FIELD, name: 'return_type', content: { type: SYMBOL, name: 'type_annotation' } }
+		]
+	};
+	nodes.set('function', new AssembledBranch('function', flatten(functionRule), flatten(functionRule), { kindEntries }));
 	return makeNodeMapWith(nodes);
 }
 
@@ -88,20 +97,17 @@ describe('a wrapper over an enum-bearing slot accepts the enum members bare (rul
 		);
 	});
 
-	it('the emitted _BARE_ACCEPTS row carries the member ids', () => {
-		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
-		expect(emitted).toContain('type_annotation: new Set([1, 2, 3])');
+	const { loose, kinds } = looseModule({ grammar: 'synth', nodeMap, generatedIdTables }, { place: (value) => ({ placed: value }) });
+
+	it('a member id given at the wrapper goes into it as it is', () => {
+		expect(loose.coerceToTypeAnnotation!(kinds.StringKeyword)).toMatchObject({ builder: 'buildTypeAnnotation', args: [kinds.StringKeyword] });
 	});
 
-	it("the _ENUMS_OF_MEMBER table names each member id's enums, so a member id is admitted where one of them is", () => {
-		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
-		expect(emitted).toContain('const _ENUMS_OF_MEMBER: Record<number, readonly (string)[] | undefined> = {');
-		expect(emitted).toContain("1: ['predefined_type'], 2: ['predefined_type']");
-		expect(emitted).toContain('(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e))');
+	it('a member id given where the wrapper goes is placed in the wrapper, as a node is', () => {
+		expect(loose.coerceToFunction!({ returnType: kinds.NumberKeyword })).toMatchObject({ builder: 'buildFunction', args: [{ placed: kinds.NumberKeyword }] });
 	});
 
-	it('a number at a kind-enum slot is the discriminant only when it is a kind id the slot stores', () => {
-		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
-		expect(emitted).toContain('return typeof v === "number" && stored.includes(v) ? (v as T) : resolve();');
+	it('a number that is no member id is no member', () => {
+		expect(() => loose.coerceToTypeAnnotation!(kinds.TypeAnnotation)).toThrow(/TypeAnnotation\.type: takes/);
 	});
 });

@@ -203,8 +203,10 @@ Where the slot takes one it builds the literal, so typescript's `arguments(75)`
 is `(75)`, although 75 is also a kind id of the text `super`. There only the types
 can refuse a kind id: an enum's own, the other id of a member's text (python's
 `Underscore` beside `WildcardPattern`), or an unrelated one (`TSKindId.Plus`).
-Where the slot takes no number, the node fails when it renders, or at the
-builder call under `verifyStructure: 'runtime'`. Numbering below is kept
+A member of the caller's own enum is a number.
+Where the slot takes no number, a loose builder refuses it at the call and
+names the slot; a strict one builds the node, which fails when it renders, or
+at the call under `verifyStructure: 'runtime'`. Numbering below is kept
 stable for the open rows that cite rules 3/4/5/7 by number.
 
 The loose surface never chooses a kind by looking at a value's shape. The
@@ -223,9 +225,8 @@ time (the user, 2026-12-23: "I don't like using generated tables at run time",
 then "Close it, generate code"). Each distinct slot has one function: a
 `switch` on the kind id, the slot's own texts and patterns, and direct calls to
 the builders. No kind name is looked up or compared, and no builder is found by
-name. The portable builders follow the same rule. Today's coercer modules still
-read tables (a leaf registry, kind lists per slot, a map from kind name to
-coercer), which go in one change for every grammar.
+name. Slots with the same answer share a function. The portable builders follow
+the same rule.
 
 | # | input | becomes | condition (all slot-driven) |
 | --- | --- | --- | --- |
@@ -297,10 +298,10 @@ The printer decides each spelling from stamped facts (`node-model.json5`:
 supertypes' `subtypes`), never by re-walking the grammar.
 
 Rule 1's "matched by the leaf's own pattern" is what the runtime
-implements: each pattern leaf's anchored regex is stamped into the emitted
-`_leafRegistry`, and `_resolveLeafString` tests a bare string against it
-before resolving, so a string never lands on the first pattern kind in the
-slot's leaf order by default.
+implements: a slot's function tests a bare string against the anchored regex
+of each pattern leaf the slot takes, in the lexer's order, before it builds
+one, so a string never lands on the first pattern kind in the slot's leaf
+order by default.
 
 What the three loose rebuilds measure today (rust `dogfood-rust.rs`, typescript
 `format.ts`, python `python-4space.py`): all three render, re-parse to the

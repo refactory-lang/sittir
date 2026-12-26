@@ -42,7 +42,7 @@ export type {
 } from './portable.ts';
 export type { PortableDecimalParts, StepAnchor } from './query-plan.ts';
 import type { Admit, HoldsSource, ListItems, WithRefusedWords } from './node-surface.ts';
-import type { ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
+import type { IsKindConstant, ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
 export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
 
@@ -830,27 +830,31 @@ type PastSafeInteger<S extends string> = S extends `${string}e${string}`
 
 type NumericLiteralOf<T extends number | bigint, Integer extends boolean> = `${T}` extends `-${string}`
 	? NumericRefusal<'a numeric builder takes a non-negative value', T>
-	: T extends bigint
-		? T
-		: Integer extends true
-			? `${T}` extends `${string}.${string}` | `${string}e-${string}`
-				? NumericRefusal<'this numeric builder takes an integer', T>
-				: PastSafeInteger<`${T}`> extends true
-					? NumericRefusal<'an unsafe integer: pass a bigint', T>
-					: T
-			: T;
+	: T extends number
+		? NumberLiteralOf<T, Integer>
+		: T;
+
+type NumberLiteralOf<T extends number, Integer extends boolean> = Integer extends true
+	? `${T}` extends `${string}.${string}` | `${string}e-${string}`
+		? NumericRefusal<'this numeric builder takes an integer', T>
+		: PastSafeInteger<`${T}`> extends true
+			? NumericRefusal<'an unsafe integer: pass a bigint', T>
+			: T
+	: T;
 
 /**
- * The refusal an integer or float builder applies to a literal argument: `N & NumericLiteral<N, Integer>` is `N` for a text, for a bigint or number that is non-negative (and an integer, and a safe integer, when `Integer`), and for a non-literal `number` or `bigint`. A literal the builder refuses at runtime becomes an object type carrying the reason as its key, so the call fails to type-check and the diagnostic names it.
+ * The refusal an integer or float builder applies to a literal argument: `N & NumericLiteral<N, Integer>` is `N` for a text, for a bigint or number that is non-negative (and an integer, and a safe integer, when `Integer`), and for a non-literal `number` or `bigint`. A constant of `Ids`, the kind ids of the builder's language, is no number, though it can't be told from one at run time; a member of the caller's own enum is one. A literal the builder refuses at runtime becomes an object type carrying the reason as its key, so the call fails to type-check and the diagnostic names it.
  */
-export type NumericLiteral<N extends string | number | bigint, Integer extends boolean> = N extends string
+export type NumericLiteral<N extends string | number | bigint, Integer extends boolean, Ids extends number = never> = N extends string
 	? N
 	: N extends number | bigint
-		? number extends N
+		? 0.5 extends N
 			? N
 			: bigint extends N
 				? N
-				: NumericLiteralOf<N, Integer>
+				: [N, IsKindConstant<N & number>] extends [Ids, true]
+					? NumericRefusal<'a numeric builder takes a number, not a kind', N>
+					: NumericLiteralOf<N, Integer>
 		: never;
 
 /**
@@ -1202,12 +1206,27 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 	? never
 	:
 			| TagEachArm<T, Scalars, Strings, Depth, NsMap, Visited>
+			| WidenScalarKindId<KindsOf<T>, Scalars>
 			| (IsSingleType<T> extends true
-					? WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
-					: ExceptBagsAndArrays<WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes>>);
+					? WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes, Scalars> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
+					: ExceptBagsAndArrays<WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes, Scalars>>);
 
-/** @internal — `V` with only those nodes and tagged bags whose kind is one of `Nodes` ({@link BareNodesAt}). */
-type WithNodesOf<V, Nodes> = unknown extends Nodes ? V : V extends { readonly $type: infer K } ? (K extends Nodes ? V : never) : V;
+/** @internal — `V` with only those nodes, tagged bags and kind ids whose kind is one of `Nodes` ({@link BareNodesAt}),
+ *  and only those numbers and booleans that are the literal of one of them. */
+type WithNodesOf<V, Nodes, Scalars> = unknown extends Nodes
+	? V
+	: V extends { readonly $type: infer K }
+		? K extends Nodes
+			? V
+			: never
+		: V extends number | bigint | boolean
+			? V extends (V extends number ? (0.5 extends V ? ScalarsOfKinds<Nodes, Scalars> : Nodes) : ScalarsOfKinds<Nodes, Scalars>)
+				? V
+				: never
+			: V;
+
+/** @internal — the numbers and booleans that stand for a literal of one of the kinds `Kinds`. */
+type ScalarsOfKinds<Kinds, Scalars> = Scalars[Extract<keyof Scalars, Kinds>];
 
 /** @internal — the bare slots of the kinds in `T`, without the kinds `T` holds only in a narrower form. */
 type BareArmsHeld<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[], Nodes> = [NarrowedKindsOf<T>] extends [never]
@@ -1218,6 +1237,13 @@ type BareArmsHeld<T, Scalars, Strings, Depth extends number[], NsMap, Visited ex
  *  reads a bag by its tag alone, so one a neighbour's bare slot would take untagged never gets there; and it hands an
  *  array to the slot's default kind alone, whose arrays come with its {@link BareArray}. */
 type ExceptBagsAndArrays<V> = V extends string | number | bigint | boolean | null | undefined | { readonly $type: unknown } ? V : never;
+
+/**
+ * A number where a loose slot takes one, beside the kind ids `Ids` of its language. Any number fits, and so does a member
+ * of an enum of the caller's own. The language's kinds are named so that the types can refuse one the slot doesn't hold:
+ * at run time it can't be told from a number.
+ */
+export type NumberBeside<Ids extends number> = number & { readonly __besideKinds__?: Ids };
 
 /**
  * A bare array of the items of `T`, which its slot `Key` holds. Among the kinds of a slot it stands for the arrays the
@@ -1239,7 +1265,7 @@ type WidenBareArrays<T, Scalars, Strings, Depth extends number[], NsMap, Visited
 		: never;
 
 /** @internal — the arrays in `V`, and the nodes, tagged bags and kind ids in it whose kind is one of `Nodes` ({@link BareNodesAt}). */
-type ArrayOrItem<V, Nodes> = Extract<V, readonly unknown[]> | (unknown extends Nodes ? never : WithNodesOf<Extract<V, { readonly $type: unknown }>, Nodes> | KindIdsOf<V, Nodes>);
+type ArrayOrItem<V, Nodes> = Extract<V, readonly unknown[]> | (unknown extends Nodes ? never : WithNodesOf<Extract<V, { readonly $type: unknown }>, Nodes, {}> | KindIdsOf<V, Nodes>);
 
 /** @internal — the kind ids in `V` that are among `Nodes`. A plain number is none. */
 type KindIdsOf<V, Nodes> = V extends number ? (number extends V ? never : V extends Nodes ? V : never) : never;

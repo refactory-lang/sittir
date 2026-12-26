@@ -10,6 +10,7 @@ import type {
 	ListOptions,
 	NonEmptyArgs,
 	NonEmptyArray,
+	NumberBeside,
 	NumericConfig,
 	NumericLiteral,
 	RefuseUndeclared,
@@ -10134,13 +10135,13 @@ function withEscapeSequenceArm1(node: object, setter: string, args: readonly unk
 	throw new Error(`escape_sequence_arm1 has no $with.${setter}`);
 }
 
-export function buildEscapeSequenceArm2<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildEscapeSequenceArm2<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.EscapeSequenceArm2.Bound;
 export function buildEscapeSequenceArm2(text: `\\${string}`, affix: false): T.EscapeSequenceArm2.Bound;
 export function buildEscapeSequenceArm2(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceArm2.Bound {
 	let value = input;
@@ -10168,7 +10169,7 @@ export function buildEscapeSequenceArm2(
 
 function buildEscapeSequenceArm2$patch(
 	source: object,
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceArm2.Bound {
 	let value = input;
@@ -10197,7 +10198,7 @@ function withEscapeSequenceArm2(node: object, setter: string, args: readonly unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildEscapeSequenceArm2$patch(node, value))
 			);
 	}
@@ -10396,10 +10397,12 @@ function withEscapeSequenceArm5(node: object, setter: string, args: readonly unk
 	throw new Error(`escape_sequence_arm5 has no $with.${setter}`);
 }
 
-export function buildIntLiteralArm1<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntLiteralArm1<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntLiteralArm1.Bound['$type']>;
-export function buildIntLiteralArm1(text: string | number | bigint): LeafLiteral<T.IntLiteralArm1.Bound['$type']> {
+export function buildIntLiteralArm1(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm1.Bound['$type']> {
 	text = numberText(2, '0b', text);
 	if (typeof text !== 'string') throw new Error(`int_literal_arm1: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`int_literal_arm1: text must be non-empty`);
@@ -10440,10 +10443,12 @@ function leafIntLiteralArm1(
 
 export const buildIntLiteralArm2: TSKindId.IntLiteralArm2 = TSKindId.IntLiteralArm2;
 
-export function buildIntLiteralArm3<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntLiteralArm3<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntLiteralArm3.Bound['$type']>;
-export function buildIntLiteralArm3(text: string | number | bigint): LeafLiteral<T.IntLiteralArm3.Bound['$type']> {
+export function buildIntLiteralArm3(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm3.Bound['$type']> {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`int_literal_arm3: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`int_literal_arm3: text must be non-empty`);
@@ -10482,10 +10487,12 @@ function leafIntLiteralArm3(
 	return node;
 }
 
-export function buildIntLiteralArm4<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntLiteralArm4<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntLiteralArm4.Bound['$type']>;
-export function buildIntLiteralArm4(text: string | number | bigint): LeafLiteral<T.IntLiteralArm4.Bound['$type']> {
+export function buildIntLiteralArm4(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm4.Bound['$type']> {
 	text = numberText(8, '0o', text);
 	if (typeof text !== 'string') throw new Error(`int_literal_arm4: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`int_literal_arm4: text must be non-empty`);
@@ -10524,10 +10531,12 @@ function leafIntLiteralArm4(
 	return node;
 }
 
-export function buildIntLiteralArm5<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntLiteralArm5<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntLiteralArm5.Bound['$type']>;
-export function buildIntLiteralArm5(text: string | number | bigint): LeafLiteral<T.IntLiteralArm5.Bound['$type']> {
+export function buildIntLiteralArm5(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm5.Bound['$type']> {
 	text = numberText(16, '0x', text);
 	if (typeof text !== 'string') throw new Error(`int_literal_arm5: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`int_literal_arm5: text must be non-empty`);
@@ -10567,20 +10576,20 @@ function leafIntLiteralArm5(
 }
 
 export function buildFloatLiteralArm1<
-	const C extends WidenSlots<T.FloatLiteralArm1.Config, { content: number | bigint }>,
+	const C extends WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>,
 	ContentSlot extends T.FloatLiteralArm1.Config['content'],
 	Content2Slot extends T.FloatLiteralArm1.Config['content2']
 >(
 	config: C &
 		NumericConfig<C, { content: true }> &
-		RefuseUndeclared<C, WidenSlots<T.FloatLiteralArm1.Config, { content: number | bigint }>> &
+		RefuseUndeclared<C, WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
-			WidenSlots<T.FloatLiteralArm1.Config, { content: number | bigint }>,
+			WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>,
 			{ content: ContentSlot; content2: Content2Slot }
 		>
 ): T.FloatLiteralArm1.Bound;
 export function buildFloatLiteralArm1(
-	config: WidenSlots<T.FloatLiteralArm1.Config, { content: number | bigint }>
+	config: WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.FloatLiteralArm1.Bound {
 	currentHandle()?.admit?.(TSKindId.FloatLiteralArm1, [config]);
 	const _content = numberText(10, '', config.content);
@@ -10608,7 +10617,7 @@ export function buildFloatLiteralArm1(
 
 function buildFloatLiteralArm1$patch(
 	source: object,
-	config: WidenSlots<T.FloatLiteralArm1.Config, { content: number | bigint }>
+	config: WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.FloatLiteralArm1.Bound {
 	currentHandle()?.admit?.(TSKindId.FloatLiteralArm1, [config]);
 	const _content = numberText(10, '', config.content);
@@ -10684,7 +10693,7 @@ function withFloatLiteralArm1(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildFloatLiteralArm1$set(node, 'content', { content: value }))
 			);
 		case 'content2':
@@ -10695,10 +10704,12 @@ function withFloatLiteralArm1(node: object, setter: string, args: readonly unkno
 	throw new Error(`float_literal_arm1 has no $with.${setter}`);
 }
 
-export function buildFloatLiteralArm2<const N extends string | number>(
-	text: N & NumericLiteral<N, false>
+export function buildFloatLiteralArm2<const N extends string | NumberBeside<TSKindId>>(
+	text: N & NumericLiteral<N, false, TSKindId>
 ): LeafLiteral<T.FloatLiteralArm2.Bound['$type']>;
-export function buildFloatLiteralArm2(text: string | number): LeafLiteral<T.FloatLiteralArm2.Bound['$type']> {
+export function buildFloatLiteralArm2(
+	text: string | NumberBeside<TSKindId>
+): LeafLiteral<T.FloatLiteralArm2.Bound['$type']> {
 	text = numberText('float', 'e0', text);
 	if (typeof text !== 'string') throw new Error(`float_literal_arm2: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`float_literal_arm2: text must be non-empty`);
@@ -10737,13 +10748,13 @@ function leafFloatLiteralArm2(
 	return node;
 }
 
-export function buildFloatLiteralArm3<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildFloatLiteralArm3<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.FloatLiteralArm3.Bound;
 export function buildFloatLiteralArm3(text: `.${string}`, affix: false): T.FloatLiteralArm3.Bound;
 export function buildFloatLiteralArm3(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.FloatLiteralArm3.Bound {
 	let value = input;
@@ -10771,7 +10782,7 @@ export function buildFloatLiteralArm3(
 
 function buildFloatLiteralArm3$patch(
 	source: object,
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.FloatLiteralArm3.Bound {
 	let value = input;
@@ -10800,7 +10811,7 @@ function withFloatLiteralArm3(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildFloatLiteralArm3$patch(node, value))
 			);
 	}
@@ -11182,13 +11193,13 @@ function withFloatLiteralArm4Arm3(node: object, setter: string, args: readonly u
 	throw new Error(`float_literal_arm4_arm3 has no $with.${setter}`);
 }
 
-export function buildImaginaryLiteralArm1<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildImaginaryLiteralArm1<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm1.Bound;
 export function buildImaginaryLiteralArm1(text: `${string}i`, affix: false): T.ImaginaryLiteralArm1.Bound;
 export function buildImaginaryLiteralArm1(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm1.Bound {
 	let value = input;
@@ -11216,7 +11227,7 @@ export function buildImaginaryLiteralArm1(
 
 function buildImaginaryLiteralArm1$patch(
 	source: object,
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm1.Bound {
 	let value = input;
@@ -11245,20 +11256,20 @@ function withImaginaryLiteralArm1(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildImaginaryLiteralArm1$patch(node, value))
 			);
 	}
 	throw new Error(`imaginary_literal_arm1 has no $with.${setter}`);
 }
 
-export function buildImaginaryLiteralArm2<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildImaginaryLiteralArm2<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm2.Bound;
 export function buildImaginaryLiteralArm2(text: `${string}i`, affix: false): T.ImaginaryLiteralArm2.Bound;
 export function buildImaginaryLiteralArm2(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm2.Bound {
 	let value = input;
@@ -11286,7 +11297,7 @@ export function buildImaginaryLiteralArm2(
 
 function buildImaginaryLiteralArm2$patch(
 	source: object,
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm2.Bound {
 	let value = input;
@@ -11315,20 +11326,20 @@ function withImaginaryLiteralArm2(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildImaginaryLiteralArm2$patch(node, value))
 			);
 	}
 	throw new Error(`imaginary_literal_arm2 has no $with.${setter}`);
 }
 
-export function buildImaginaryLiteralArm3<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildImaginaryLiteralArm3<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm3.Bound;
 export function buildImaginaryLiteralArm3(text: `${string}i`, affix: false): T.ImaginaryLiteralArm3.Bound;
 export function buildImaginaryLiteralArm3(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm3.Bound {
 	let value = input;
@@ -11356,7 +11367,7 @@ export function buildImaginaryLiteralArm3(
 
 function buildImaginaryLiteralArm3$patch(
 	source: object,
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm3.Bound {
 	let value = input;
@@ -11385,20 +11396,20 @@ function withImaginaryLiteralArm3(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildImaginaryLiteralArm3$patch(node, value))
 			);
 	}
 	throw new Error(`imaginary_literal_arm3 has no $with.${setter}`);
 }
 
-export function buildImaginaryLiteralArm4<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildImaginaryLiteralArm4<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm4.Bound;
 export function buildImaginaryLiteralArm4(text: `${string}i`, affix: false): T.ImaginaryLiteralArm4.Bound;
 export function buildImaginaryLiteralArm4(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm4.Bound {
 	let value = input;
@@ -11426,7 +11437,7 @@ export function buildImaginaryLiteralArm4(
 
 function buildImaginaryLiteralArm4$patch(
 	source: object,
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm4.Bound {
 	let value = input;
@@ -11455,20 +11466,20 @@ function withImaginaryLiteralArm4(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildImaginaryLiteralArm4$patch(node, value))
 			);
 	}
 	throw new Error(`imaginary_literal_arm4 has no $with.${setter}`);
 }
 
-export function buildImaginaryLiteralArm5<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildImaginaryLiteralArm5<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm5.Bound;
 export function buildImaginaryLiteralArm5(text: `${string}i`, affix: false): T.ImaginaryLiteralArm5.Bound;
 export function buildImaginaryLiteralArm5(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm5.Bound {
 	let value = input;
@@ -11496,7 +11507,7 @@ export function buildImaginaryLiteralArm5(
 
 function buildImaginaryLiteralArm5$patch(
 	source: object,
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm5.Bound {
 	let value = input;
@@ -11525,19 +11536,22 @@ function withImaginaryLiteralArm5(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildImaginaryLiteralArm5$patch(node, value))
 			);
 	}
 	throw new Error(`imaginary_literal_arm5 has no $with.${setter}`);
 }
 
-export function buildImaginaryLiteralArm6<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
+export function buildImaginaryLiteralArm6<const N extends string | NumberBeside<TSKindId>>(
+	content: N & NumericLiteral<N, false, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm6.Bound;
 export function buildImaginaryLiteralArm6(text: `${string}i`, affix: false): T.ImaginaryLiteralArm6.Bound;
-export function buildImaginaryLiteralArm6(input: string | number, affix: boolean = true): T.ImaginaryLiteralArm6.Bound {
+export function buildImaginaryLiteralArm6(
+	input: string | NumberBeside<TSKindId>,
+	affix: boolean = true
+): T.ImaginaryLiteralArm6.Bound {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
@@ -11563,7 +11577,7 @@ export function buildImaginaryLiteralArm6(input: string | number, affix: boolean
 
 function buildImaginaryLiteralArm6$patch(
 	source: object,
-	input: string | number,
+	input: string | NumberBeside<TSKindId>,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm6.Bound {
 	let value = input;
@@ -11592,19 +11606,22 @@ function withImaginaryLiteralArm6(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId>>) =>
 				rebuilt(node, handle, () => buildImaginaryLiteralArm6$patch(node, value))
 			);
 	}
 	throw new Error(`imaginary_literal_arm6 has no $with.${setter}`);
 }
 
-export function buildImaginaryLiteralArm7<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
+export function buildImaginaryLiteralArm7<const N extends string | NumberBeside<TSKindId>>(
+	content: N & NumericLiteral<N, false, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm7.Bound;
 export function buildImaginaryLiteralArm7(text: `${string}i`, affix: false): T.ImaginaryLiteralArm7.Bound;
-export function buildImaginaryLiteralArm7(input: string | number, affix: boolean = true): T.ImaginaryLiteralArm7.Bound {
+export function buildImaginaryLiteralArm7(
+	input: string | NumberBeside<TSKindId>,
+	affix: boolean = true
+): T.ImaginaryLiteralArm7.Bound {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
@@ -11630,7 +11647,7 @@ export function buildImaginaryLiteralArm7(input: string | number, affix: boolean
 
 function buildImaginaryLiteralArm7$patch(
 	source: object,
-	input: string | number,
+	input: string | NumberBeside<TSKindId>,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm7.Bound {
 	let value = input;
@@ -11659,19 +11676,22 @@ function withImaginaryLiteralArm7(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId>>) =>
 				rebuilt(node, handle, () => buildImaginaryLiteralArm7$patch(node, value))
 			);
 	}
 	throw new Error(`imaginary_literal_arm7 has no $with.${setter}`);
 }
 
-export function buildImaginaryLiteralArm8<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
+export function buildImaginaryLiteralArm8<const N extends string | NumberBeside<TSKindId>>(
+	content: N & NumericLiteral<N, false, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm8.Bound;
 export function buildImaginaryLiteralArm8(text: `${string}i`, affix: false): T.ImaginaryLiteralArm8.Bound;
-export function buildImaginaryLiteralArm8(input: string | number, affix: boolean = true): T.ImaginaryLiteralArm8.Bound {
+export function buildImaginaryLiteralArm8(
+	input: string | NumberBeside<TSKindId>,
+	affix: boolean = true
+): T.ImaginaryLiteralArm8.Bound {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
@@ -11697,7 +11717,7 @@ export function buildImaginaryLiteralArm8(input: string | number, affix: boolean
 
 function buildImaginaryLiteralArm8$patch(
 	source: object,
-	input: string | number,
+	input: string | NumberBeside<TSKindId>,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm8.Bound {
 	let value = input;
@@ -11726,7 +11746,7 @@ function withImaginaryLiteralArm8(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId>>) =>
 				rebuilt(node, handle, () => buildImaginaryLiteralArm8$patch(node, value))
 			);
 	}
@@ -16522,8 +16542,8 @@ function withRuneLiteralEscapedHexByte(node: object, setter: string, args: reado
 	throw new Error(`rune_literal_escaped_hex_byte has no $with.${setter}`);
 }
 
-export function buildRuneLiteralEscapedOctalByte<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildRuneLiteralEscapedOctalByte<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.RuneLiteralEscapedOctalByte.Bound;
 export function buildRuneLiteralEscapedOctalByte(
@@ -16531,7 +16551,7 @@ export function buildRuneLiteralEscapedOctalByte(
 	affix: false
 ): T.RuneLiteralEscapedOctalByte.Bound;
 export function buildRuneLiteralEscapedOctalByte(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.RuneLiteralEscapedOctalByte.Bound {
 	let value = input;
@@ -16559,7 +16579,7 @@ export function buildRuneLiteralEscapedOctalByte(
 
 function buildRuneLiteralEscapedOctalByte$patch(
 	source: object,
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.RuneLiteralEscapedOctalByte.Bound {
 	let value = input;
@@ -16588,7 +16608,7 @@ function withRuneLiteralEscapedOctalByte(node: object, setter: string, args: rea
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRuneLiteralEscapedOctalByte$patch(node, value))
 			);
 	}

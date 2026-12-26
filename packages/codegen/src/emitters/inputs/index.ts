@@ -1,3 +1,4 @@
+import type { CoerceEmitInput } from './coerce.ts';
 import type { NodeRsEmitInput, RecordsEmitInput, RenderHashEmitInput } from './render-module.ts';
 import type { RenderOptionsEmitInput } from './render-options.ts';
 import type { PortableBuildTable } from '@sittir/model/portable-table';
@@ -45,7 +46,7 @@ export interface EmitInputs {
 	'src/factories/overlays/routes.ts': TypesEmitInput;
 	'src/factories/overlays/groups.ts': TypesEmitInput;
 	'src/factories/overlays/ir.ts': TypesEmitInput;
-	'src/factories/coerce.ts': TypesEmitInput;
+	'src/factories/coerce.ts': CoerceEmitInput;
 	'src/factories/loose.ts': TypesEmitInput;
 	'src/factories/strict.ts': TypesEmitInput;
 	'src/ir.ts': TypesEmitInput;

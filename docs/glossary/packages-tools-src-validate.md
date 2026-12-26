@@ -300,6 +300,14 @@ Projects a node model's text into the validators' tables; `loadNodeModel` reads 
 
 The base-to-bound kind name mapping, from the node model's `renamedFrom` through codegen's `boundNameOf`. Fixture lists and parity tables written in base names translate through it.
 
+### `packages/tools/src/validate/common.ts::LoadedNodeModel`
+
+The parts of a grammar's `node-model.json5` that the validators read.
+
+### `packages/tools/src/validate/common.ts::loadCoercers`
+
+A grammar's loose builders by kind, read from its `factories/coerce.ts` by the names the node model gives. A name the module doesn't export is an error that says which kind it belongs to.
+
 ### `packages/tools/src/validate/common.ts::readNodeModelFile`
 
 ```text

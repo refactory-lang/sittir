@@ -195,8 +195,10 @@ export function numberTextArgs(shape: NumberShape): string {
 	return `${asciiJson(shape.base)}, ${asciiJson(shape.base === 'float' ? shape.whole : shape.prefix)}`;
 }
 
+export const NUMBER_BESIDE_KINDS = genericType('NumberBeside', typeIdentifier('TSKindId'));
+
 export function numberInputTypeOf(shape: NumberShape): TypeExpression {
-	return shape.base === 'float' ? predefinedType('number') : unionType([predefinedType('number'), predefinedType('bigint')]);
+	return shape.base === 'float' ? NUMBER_BESIDE_KINDS : unionType([NUMBER_BESIDE_KINDS, predefinedType('bigint')]);
 }
 
 export function numberInputType(shape: NumberShape): string {
@@ -204,8 +206,11 @@ export function numberInputType(shape: NumberShape): string {
 }
 
 export function numericLiteralSignature(fn: string, shape: NumberShape, param: string, returns: string): string {
-	const float = shape.base === 'float';
-	return `export function ${fn}<const N extends string | ${numberInputType(shape)}>(${param}: N & NumericLiteral<N, ${float ? 'false' : 'true'}>): ${returns};`;
+	return `export function ${fn}<const N extends string | ${numberInputType(shape)}>(${param}: ${numericLiteralArgument(shape)}): ${returns};`;
+}
+
+export function numericLiteralArgument(shape: NumberShape): string {
+	return `N & NumericLiteral<N, ${shape.base === 'float' ? 'false' : 'true'}, TSKindId>`;
 }
 
 export function numericConfigSlots(node: AssembledNode): TypeExpression | undefined {
@@ -268,6 +273,6 @@ export function looseRefusal(nodeMap: NodeMap): LooseRefusal {
 	return { signed: [...numericLeafShapes(nodeMap).values()].some((shape) => shape.signed) };
 }
 
-export function numericLeafInputTypes(nodeMap: NodeMap): ReadonlyMap<string, TypeExpression> {
-	return new Map([...numericLeafShapes(nodeMap)].map(([kind, shape]) => [kind, numberInputTypeOf(shape)]));
+export function numericLeaves(nodeMap: NodeMap): ReadonlyMap<string, boolean> {
+	return new Map([...numericLeafShapes(nodeMap)].map(([kind, shape]) => [kind, shape.base !== 'float']));
 }

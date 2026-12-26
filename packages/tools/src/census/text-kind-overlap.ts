@@ -37,10 +37,10 @@ export async function textKindOverlapCensus(grammar: string): Promise<TextKindOv
 	const nodeMap = await buildNodeMap(grammar);
 	const tables = await invoke('generatedMetadata', 'loadGeneratedIdTables', grammar);
 	const { collectKindEntries } = await load('modelKindDiscriminant');
-	const { leafTextChecks } = await load('from');
+	const { rankedTextChecks } = await load('modelBareText');
 	const { slotResolverKinds } = await load('modelFrom');
 	const kindEntries = collectKindEntries(nodeMap, tables);
-	const checks = leafTextChecks(nodeMap, kindEntries);
+	const checks = rankedTextChecks(nodeMap, kindEntries);
 	const corpus = await corpusTextsByKind(grammar);
 
 	const byPair = new Map<string, { winner: string; loser: string; slots: Set<string>; shadowed: string[]; sampled: boolean }>();

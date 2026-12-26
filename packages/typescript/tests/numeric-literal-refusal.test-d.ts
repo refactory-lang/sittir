@@ -133,3 +133,26 @@ export function aLooseInputHeldInAVariableStillTakesWhatItTook(): void {
 	ir.binaryExpression(heldConstant);
 	ir.binaryExpression(Math.random() > 0.5 ? ({ left: 1, operator: '+', right: 2 } as const) : ({ left: 3, operator: '-', right: 4 } as const));
 }
+
+enum Status {
+	Ok = 200
+}
+
+export function aNumberOfTheCallersOwnEnumIsANumber(): void {
+	ir.number.decimal(Status.Ok);
+	ir.number.hex(Status.Ok);
+	ir.number.floatPoint({ integer: Status.Ok, fraction: 5 });
+	strictIr.number.decimal(Status.Ok);
+	strictIr.number.floatPoint({ integer: Status.Ok, fraction: 5 });
+
+	// @ts-expect-error a kind id is no number
+	ir.number.decimal(TSKindId.IfKeyword);
+	// @ts-expect-error nor in a radix builder
+	ir.number.hex(TSKindId.IfKeyword);
+	// @ts-expect-error nor in a config
+	ir.number.floatPoint({ integer: TSKindId.IfKeyword, fraction: 5 });
+	// @ts-expect-error nor in the strict builder
+	strictIr.number.decimal(TSKindId.IfKeyword);
+	// @ts-expect-error nor in the strict builder's config
+	strictIr.number.floatPoint({ integer: TSKindId.IfKeyword, fraction: 5 });
+}

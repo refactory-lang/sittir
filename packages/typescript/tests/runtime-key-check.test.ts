@@ -87,7 +87,7 @@ describe.each(['object', 'arena'] as const)('runtime structure check refuses unk
 	it('names the child kind when a wrapper position holds a config that is the child own', async () => {
 		const ts = await engine;
 		expect(() => (ts.build as unknown as Build)['tryStatement']!({ body: ts.build.statementBlock(), finalizer: { bogus: 1 } })).toThrow(
-			/statement_block.*bogus|bogus.*statement_block/
+			'StatementBlock.statements: takes statement, not {"bogus":1}'
 		);
 	});
 
@@ -120,13 +120,13 @@ describe.each(['object', 'arena'] as const)('runtime structure check refuses unk
 
 	it('names the unknown key when a lone bag fails to resolve', async () => {
 		const ts = await engine;
-		expect(() => (ts.build as unknown as Build)['statementBlock']!({ bogus: 1 }, [statement(ts)])).toThrow(/bogus.*neither slots nor options|neither slots nor options.*bogus/);
+		expect(() => (ts.build as unknown as Build)['statementBlock']!({ bogus: 1 }, [statement(ts)])).toThrow('StatementBlock.statements: takes statement, not {"bogus":1}');
 	});
 
 	it('reads a lone object whose keys are not all options as a loose child, and names its stray key', async () => {
 		const ts = await engine;
 		expect(() => (ts.build as unknown as Build)['statementBlock']!({ terminatr: ts.kinds.AutomaticSemicolon })).toThrow(
-			/neither slots nor options of these kinds: terminatr/
+			/^StatementBlock\.statements: takes statement, not \{"terminatr":\d+\}$/
 		);
 	});
 });
@@ -149,7 +149,7 @@ describe.each(['object', 'arena'] as const)('the default mode leaves key checkin
 	it('names the unknown key when a lone bag fails to resolve', async () => {
 		const ts = await engine;
 		const stmt = ts.build.expressionStatement(ts.build.identifier('a'));
-		expect(() => (ts.build as unknown as Build)['statementBlock']!({ bogus: 1 }, [stmt])).toThrow(/neither slots nor options of these kinds: bogus/);
+		expect(() => (ts.build as unknown as Build)['statementBlock']!({ bogus: 1 }, [stmt])).toThrow('StatementBlock.statements: takes statement, not {"bogus":1}');
 	});
 });
 

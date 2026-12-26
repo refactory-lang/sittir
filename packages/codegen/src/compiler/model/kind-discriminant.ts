@@ -44,6 +44,20 @@ export function isUncarriedCopyEntry(entry: GeneratedKindEntry, nodeMap: NodeMap
 	return isHiddenCopyEntry(entry) || isFoldedCopy(nodeMap.nodes.get(entry.kind));
 }
 
+export function aliasIdsOf(entries: readonly KindEnumEntry[]): ReadonlyMap<KindEnumEntry, number> {
+	const ownIds = new Set(entries.map((entry) => entry.id));
+	return new Map(entries.flatMap((entry) => (entry.parseId === undefined || ownIds.has(entry.parseId) ? [] : [[entry, entry.parseId] as const])));
+}
+
+export function kindNamesById(entries: readonly KindEnumEntry[]): readonly (readonly [id: number, name: string])[] {
+	const aliasIds = aliasIdsOf(entries);
+	return entries.flatMap((entry) => {
+		const name = modelKindOfEntry(entry, entries);
+		const aliasId = aliasIds.get(entry);
+		return [[entry.id, name] as const, ...(aliasId === undefined ? [] : [[aliasId, name] as const])];
+	});
+}
+
 export function findKindEntry(kindEntries: readonly KindEnumEntry[], kind: string): KindEnumEntry | undefined {
 	return findEntryForKindName(kindEntries, kind);
 }
