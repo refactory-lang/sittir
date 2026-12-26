@@ -828,9 +828,7 @@ type PastSafeInteger<S extends string> = S extends `${string}e${string}`
 type NumericLiteralOf<T extends number | bigint, Integer extends boolean> = `${T}` extends `-${string}`
 	? NumericRefusal<'a numeric builder takes a non-negative value', T>
 	: T extends number
-		? IsKindConstant<T> extends true
-			? NumericRefusal<'a numeric builder takes a number, not an enum member', T>
-			: NumberLiteralOf<T, Integer>
+		? NumberLiteralOf<T, Integer>
 		: T;
 
 type NumberLiteralOf<T extends number, Integer extends boolean> = Integer extends true
@@ -842,16 +840,18 @@ type NumberLiteralOf<T extends number, Integer extends boolean> = Integer extend
 	: T;
 
 /**
- * The refusal an integer or float builder applies to a literal argument: `N & NumericLiteral<N, Integer>` is `N` for a text, for a bigint or number that is non-negative (and an integer, and a safe integer, when `Integer`), and for a non-literal `number` or `bigint`. An enum member is no number: one of the kinds has the same value as a number, and the types can't ask here whose enum it is. A literal the builder refuses at runtime becomes an object type carrying the reason as its key, so the call fails to type-check and the diagnostic names it.
+ * The refusal an integer or float builder applies to a literal argument: `N & NumericLiteral<N, Integer>` is `N` for a text, for a bigint or number that is non-negative (and an integer, and a safe integer, when `Integer`), and for a non-literal `number` or `bigint`. A constant of `Ids`, the kind ids of the builder's language, is no number, though it can't be told from one at run time; a member of the caller's own enum is one. A literal the builder refuses at runtime becomes an object type carrying the reason as its key, so the call fails to type-check and the diagnostic names it.
  */
-export type NumericLiteral<N extends string | number | bigint, Integer extends boolean> = N extends string
+export type NumericLiteral<N extends string | number | bigint, Integer extends boolean, Ids extends number = never> = N extends string
 	? N
 	: N extends number | bigint
 		? 0.5 extends N
 			? N
 			: bigint extends N
 				? N
-				: NumericLiteralOf<N, Integer>
+				: [N, IsKindConstant<N & number>] extends [Ids, true]
+					? NumericRefusal<'a numeric builder takes a number, not a kind', N>
+					: NumericLiteralOf<N, Integer>
 		: never;
 
 /**

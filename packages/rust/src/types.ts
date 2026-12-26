@@ -10803,7 +10803,7 @@ export interface IntegerLiteralDecimal {
 		readonly _suffix: 'suffix';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly suffix: SlotHint<
 			'u8' | 'i8' | 'u16' | 'i16' | 'u32' | 'i32' | 'u64' | 'i64' | 'u128' | 'i128' | 'isize' | 'usize' | 'f32' | 'f64',
 			true
@@ -10851,7 +10851,7 @@ export interface IntegerLiteralHex {
 		readonly _suffix: 'suffix';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly suffix: SlotHint<
 			'u8' | 'i8' | 'u16' | 'i16' | 'u32' | 'i32' | 'u64' | 'i64' | 'u128' | 'i128' | 'isize' | 'usize' | 'f32' | 'f64',
 			true
@@ -10899,7 +10899,7 @@ export interface IntegerLiteralBinary {
 		readonly _suffix: 'suffix';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly suffix: SlotHint<
 			'u8' | 'i8' | 'u16' | 'i16' | 'u32' | 'i32' | 'u64' | 'i64' | 'u128' | 'i128' | 'isize' | 'usize' | 'f32' | 'f64',
 			true
@@ -10947,7 +10947,7 @@ export interface IntegerLiteralOctal {
 		readonly _suffix: 'suffix';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly suffix: SlotHint<
 			'u8' | 'i8' | 'u16' | 'i16' | 'u32' | 'i32' | 'u64' | 'i64' | 'u128' | 'i128' | 'isize' | 'usize' | 'f32' | 'f64',
 			true
@@ -32499,7 +32499,7 @@ export namespace IntegerLiteralDecimal {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.IntegerLiteralDecimal>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.IntegerLiteralDecimal, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32518,18 +32518,20 @@ export namespace IntegerLiteralDecimal {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerLiteralDecimal>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerLiteralDecimal>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [config: WidenSlots<ConfigOf<T.IntegerLiteralDecimal>, { content: number | bigint }>];
+	export type BuildArgs = [
+		config: WidenSlots<ConfigOf<T.IntegerLiteralDecimal>, { content: NumberBeside<TSKindId> | bigint }>
+	];
 	export type LooseArgs = [config: T.IntegerLiteralDecimal.Loose];
 	export type Kind = TSKindId.IntegerLiteralDecimal;
 }
@@ -32538,7 +32540,7 @@ export namespace IntegerLiteralHex {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.IntegerLiteralHex>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.IntegerLiteralHex, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32556,18 +32558,20 @@ export namespace IntegerLiteralHex {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerLiteralHex>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerLiteralHex>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [config: WidenSlots<ConfigOf<T.IntegerLiteralHex>, { content: number | bigint }>];
+	export type BuildArgs = [
+		config: WidenSlots<ConfigOf<T.IntegerLiteralHex>, { content: NumberBeside<TSKindId> | bigint }>
+	];
 	export type LooseArgs = [config: T.IntegerLiteralHex.Loose];
 	export type Kind = TSKindId.IntegerLiteralHex;
 }
@@ -32576,7 +32580,7 @@ export namespace IntegerLiteralBinary {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.IntegerLiteralBinary>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.IntegerLiteralBinary, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32595,18 +32599,20 @@ export namespace IntegerLiteralBinary {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerLiteralBinary>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerLiteralBinary>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [config: WidenSlots<ConfigOf<T.IntegerLiteralBinary>, { content: number | bigint }>];
+	export type BuildArgs = [
+		config: WidenSlots<ConfigOf<T.IntegerLiteralBinary>, { content: NumberBeside<TSKindId> | bigint }>
+	];
 	export type LooseArgs = [config: T.IntegerLiteralBinary.Loose];
 	export type Kind = TSKindId.IntegerLiteralBinary;
 }
@@ -32615,7 +32621,7 @@ export namespace IntegerLiteralOctal {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.IntegerLiteralOctal>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.IntegerLiteralOctal, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32634,18 +32640,20 @@ export namespace IntegerLiteralOctal {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerLiteralOctal>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerLiteralOctal>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [config: WidenSlots<ConfigOf<T.IntegerLiteralOctal>, { content: number | bigint }>];
+	export type BuildArgs = [
+		config: WidenSlots<ConfigOf<T.IntegerLiteralOctal>, { content: NumberBeside<TSKindId> | bigint }>
+	];
 	export type LooseArgs = [config: T.IntegerLiteralOctal.Loose];
 	export type Kind = TSKindId.IntegerLiteralOctal;
 }

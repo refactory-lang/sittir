@@ -6597,7 +6597,7 @@ export interface IntegerHexLong {
 		readonly marker?: 'L' | 'l';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly radixPrefix: SlotHint<'0x' | '0X'>;
 		readonly marker: SlotHint<'L' | 'l'>;
 	};
@@ -6618,7 +6618,7 @@ export interface IntegerHexPlain {
 		readonly radix_prefix?: '0x' | '0X';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly radixPrefix: SlotHint<'0x' | '0X'>;
 	};
 	readonly radixPrefix: () => '0x' | '0X';
@@ -6640,7 +6640,7 @@ export interface IntegerOctalLong {
 		readonly marker?: 'L' | 'l';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly radixPrefix: SlotHint<'0o' | '0O'>;
 		readonly marker: SlotHint<'L' | 'l'>;
 	};
@@ -6661,7 +6661,7 @@ export interface IntegerOctalPlain {
 		readonly radix_prefix?: '0o' | '0O';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly radixPrefix: SlotHint<'0o' | '0O'>;
 	};
 	readonly radixPrefix: () => '0o' | '0O';
@@ -6683,7 +6683,7 @@ export interface IntegerBinaryLong {
 		readonly marker?: 'L' | 'l';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly radixPrefix: SlotHint<'0b' | '0B'>;
 		readonly marker: SlotHint<'L' | 'l'>;
 	};
@@ -6704,7 +6704,7 @@ export interface IntegerBinaryPlain {
 		readonly radix_prefix?: '0b' | '0B';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly radixPrefix: SlotHint<'0b' | '0B'>;
 	};
 	readonly radixPrefix: () => '0b' | '0B';
@@ -6723,7 +6723,7 @@ export interface IntegerLegacyOctalLong {
 		readonly marker?: 'L' | 'l';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly marker: SlotHint<'L' | 'l'>;
 	};
 	readonly content: () => string;
@@ -6737,7 +6737,7 @@ export interface IntegerLegacyOctalPlain {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 	};
 	readonly content: () => string;
 }
@@ -6754,7 +6754,7 @@ export interface IntegerDecimalLong {
 		readonly marker?: 'L' | 'l';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly marker: SlotHint<'L' | 'l'>;
 	};
 	readonly content: () => string;
@@ -6773,7 +6773,7 @@ export interface IntegerDecimalImaginary {
 		readonly marker?: 'j' | 'J';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly marker: SlotHint<'j' | 'J'>;
 	};
 	readonly content: () => string;
@@ -6800,10 +6800,10 @@ export interface FloatPoint {
 		readonly marker?: 'e' | 'E';
 	};
 	readonly __slotHints__?: {
-		readonly integer: SlotHint<string | number | bigint>;
-		readonly fraction: SlotHint<string | number | bigint, true>;
+		readonly integer: SlotHint<string | NumberBeside<TSKindId> | bigint>;
+		readonly fraction: SlotHint<string | NumberBeside<TSKindId> | bigint, true>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
-		readonly exponent: SlotHint<string | number | bigint, true>;
+		readonly exponent: SlotHint<string | NumberBeside<TSKindId> | bigint, true>;
 		readonly imaginary: SlotHint<string, true>;
 		readonly marker: SlotHint<'e' | 'E', true>;
 		readonly $branch: BranchHint<'exponentSign' | 'exponent' | 'marker', 'marker' | 'exponent', 'exponent'>;
@@ -6836,10 +6836,10 @@ export interface FloatLeadingPoint {
 		readonly marker?: 'e' | 'E';
 	};
 	readonly __slotHints__?: {
-		readonly integer: SlotHint<string | number | bigint, true>;
-		readonly fraction: SlotHint<string | number | bigint>;
+		readonly integer: SlotHint<string | NumberBeside<TSKindId> | bigint, true>;
+		readonly fraction: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
-		readonly exponent: SlotHint<string | number | bigint, true>;
+		readonly exponent: SlotHint<string | NumberBeside<TSKindId> | bigint, true>;
 		readonly imaginary: SlotHint<string, true>;
 		readonly marker: SlotHint<'e' | 'E', true>;
 		readonly $branch: BranchHint<'exponentSign' | 'exponent' | 'marker', 'marker' | 'exponent', 'exponent'>;
@@ -6870,9 +6870,9 @@ export interface FloatScientific {
 		readonly marker?: 'e' | 'E';
 	};
 	readonly __slotHints__?: {
-		readonly integer: SlotHint<string | number | bigint>;
+		readonly integer: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
-		readonly exponent: SlotHint<string | number | bigint>;
+		readonly exponent: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly imaginary: SlotHint<string, true>;
 		readonly marker: SlotHint<'e' | 'E'>;
 	};
@@ -6926,7 +6926,7 @@ export interface EscapeSequenceOctal {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 	};
 	readonly content: () => string;
 }
@@ -22048,7 +22048,7 @@ export namespace IntegerHexLong {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.IntegerHexLong>, 'radixPrefix' | 'marker'>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22070,18 +22070,18 @@ export namespace IntegerHexLong {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerHexLong>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerHexLong>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerHexLong.Options];
+	export type BuildArgs = [value: Admit<string | NumberBeside<TSKindId> | bigint>, options?: T.IntegerHexLong.Options];
 	export type LooseArgs = [value: T.IntegerHexLong.Loose, options?: T.IntegerHexLong.Options];
 	export type Kind = TSKindId.IntegerHexLong;
 }
@@ -22090,7 +22090,7 @@ export namespace IntegerHexPlain {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.IntegerHexPlain>, 'radixPrefix'>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22111,18 +22111,18 @@ export namespace IntegerHexPlain {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerHexPlain>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerHexPlain>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerHexPlain.Options];
+	export type BuildArgs = [value: Admit<string | NumberBeside<TSKindId> | bigint>, options?: T.IntegerHexPlain.Options];
 	export type LooseArgs = [value: T.IntegerHexPlain.Loose, options?: T.IntegerHexPlain.Options];
 	export type Kind = TSKindId.IntegerHexPlain;
 }
@@ -22131,7 +22131,7 @@ export namespace IntegerOctalLong {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.IntegerOctalLong>, 'radixPrefix' | 'marker'>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22153,18 +22153,21 @@ export namespace IntegerOctalLong {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerOctalLong>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerOctalLong>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerOctalLong.Options];
+	export type BuildArgs = [
+		value: Admit<string | NumberBeside<TSKindId> | bigint>,
+		options?: T.IntegerOctalLong.Options
+	];
 	export type LooseArgs = [value: T.IntegerOctalLong.Loose, options?: T.IntegerOctalLong.Options];
 	export type Kind = TSKindId.IntegerOctalLong;
 }
@@ -22173,7 +22176,7 @@ export namespace IntegerOctalPlain {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.IntegerOctalPlain>, 'radixPrefix'>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22194,18 +22197,21 @@ export namespace IntegerOctalPlain {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerOctalPlain>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerOctalPlain>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerOctalPlain.Options];
+	export type BuildArgs = [
+		value: Admit<string | NumberBeside<TSKindId> | bigint>,
+		options?: T.IntegerOctalPlain.Options
+	];
 	export type LooseArgs = [value: T.IntegerOctalPlain.Loose, options?: T.IntegerOctalPlain.Options];
 	export type Kind = TSKindId.IntegerOctalPlain;
 }
@@ -22214,7 +22220,7 @@ export namespace IntegerBinaryLong {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.IntegerBinaryLong>, 'radixPrefix' | 'marker'>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22236,18 +22242,21 @@ export namespace IntegerBinaryLong {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerBinaryLong>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerBinaryLong>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerBinaryLong.Options];
+	export type BuildArgs = [
+		value: Admit<string | NumberBeside<TSKindId> | bigint>,
+		options?: T.IntegerBinaryLong.Options
+	];
 	export type LooseArgs = [value: T.IntegerBinaryLong.Loose, options?: T.IntegerBinaryLong.Options];
 	export type Kind = TSKindId.IntegerBinaryLong;
 }
@@ -22256,7 +22265,7 @@ export namespace IntegerBinaryPlain {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.IntegerBinaryPlain>, 'radixPrefix'>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22278,18 +22287,21 @@ export namespace IntegerBinaryPlain {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerBinaryPlain>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerBinaryPlain>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerBinaryPlain.Options];
+	export type BuildArgs = [
+		value: Admit<string | NumberBeside<TSKindId> | bigint>,
+		options?: T.IntegerBinaryPlain.Options
+	];
 	export type LooseArgs = [value: T.IntegerBinaryPlain.Loose, options?: T.IntegerBinaryPlain.Options];
 	export type Kind = TSKindId.IntegerBinaryPlain;
 }
@@ -22298,7 +22310,7 @@ export namespace IntegerLegacyOctalLong {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.IntegerLegacyOctalLong>, 'marker'>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22320,18 +22332,21 @@ export namespace IntegerLegacyOctalLong {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerLegacyOctalLong>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerLegacyOctalLong>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerLegacyOctalLong.Options];
+	export type BuildArgs = [
+		value: Admit<string | NumberBeside<TSKindId> | bigint>,
+		options?: T.IntegerLegacyOctalLong.Options
+	];
 	export type LooseArgs = [value: T.IntegerLegacyOctalLong.Loose, options?: T.IntegerLegacyOctalLong.Options];
 	export type Kind = TSKindId.IntegerLegacyOctalLong;
 }
@@ -22340,7 +22355,7 @@ export namespace IntegerLegacyOctalPlain {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.IntegerLegacyOctalPlain>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.IntegerLegacyOctalPlain, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -22359,19 +22374,23 @@ export namespace IntegerLegacyOctalPlain {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerLegacyOctalPlain>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerLegacyOctalPlain>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `0${string}`, affix: false];
-	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `0${string}`, affix: false];
+	export type BuildArgs =
+		| [content: string | NumberBeside<TSKindId> | bigint, affix?: true]
+		| [text: `0${string}`, affix: false];
+	export type LooseArgs =
+		| [content: string | NumberBeside<TSKindId> | bigint, affix?: true]
+		| [text: `0${string}`, affix: false];
 	export type Kind = TSKindId.IntegerLegacyOctalPlain;
 }
 
@@ -22379,7 +22398,7 @@ export namespace IntegerDecimalLong {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.IntegerDecimalLong>, 'marker'>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22401,18 +22420,21 @@ export namespace IntegerDecimalLong {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerDecimalLong>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerDecimalLong>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerDecimalLong.Options];
+	export type BuildArgs = [
+		value: Admit<string | NumberBeside<TSKindId> | bigint>,
+		options?: T.IntegerDecimalLong.Options
+	];
 	export type LooseArgs = [value: T.IntegerDecimalLong.Loose, options?: T.IntegerDecimalLong.Options];
 	export type Kind = TSKindId.IntegerDecimalLong;
 }
@@ -22421,7 +22443,7 @@ export namespace IntegerDecimalImaginary {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.IntegerDecimalImaginary>, 'marker'>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22443,18 +22465,21 @@ export namespace IntegerDecimalImaginary {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.IntegerDecimalImaginary>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerDecimalImaginary>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerDecimalImaginary.Options];
+	export type BuildArgs = [
+		value: Admit<string | NumberBeside<TSKindId> | bigint>,
+		options?: T.IntegerDecimalImaginary.Options
+	];
 	export type LooseArgs = [value: T.IntegerDecimalImaginary.Loose, options?: T.IntegerDecimalImaginary.Options];
 	export type Kind = TSKindId.IntegerDecimalImaginary;
 }
@@ -22463,9 +22488,9 @@ export namespace FloatPoint {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.FloatPoint>, 'marker'>,
 		{
-			integer: number | bigint;
-			fraction: number | bigint;
-			exponent: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22488,26 +22513,30 @@ export namespace FloatPoint {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.FloatPoint>,
 				{
-					integer: number | bigint;
-					fraction: number | bigint;
-					exponent: number | bigint;
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
 				}
 		  >
 		| string
-		| number;
+		| NumberBeside<TSKindId>;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.FloatPoint>,
 		{
-			integer: number | bigint;
-			fraction: number | bigint;
-			exponent: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type BuildArgs = CoOptionalRows<
 		[
 			config: WidenSlots<
 				OmitRegistered<ConfigOf<T.FloatPoint>, 'marker'>,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
 			>,
 			options?: T.FloatPoint.Options
 		],
@@ -22528,9 +22557,9 @@ export namespace FloatLeadingPoint {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.FloatLeadingPoint>, 'marker'>,
 		{
-			integer: number | bigint;
-			fraction: number | bigint;
-			exponent: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22553,26 +22582,30 @@ export namespace FloatLeadingPoint {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.FloatLeadingPoint>,
 				{
-					integer: number | bigint;
-					fraction: number | bigint;
-					exponent: number | bigint;
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
 				}
 		  >
 		| string
-		| number;
+		| NumberBeside<TSKindId>;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.FloatLeadingPoint>,
 		{
-			integer: number | bigint;
-			fraction: number | bigint;
-			exponent: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type BuildArgs = CoOptionalRows<
 		[
 			config: WidenSlots<
 				OmitRegistered<ConfigOf<T.FloatLeadingPoint>, 'marker'>,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
 			>,
 			options?: T.FloatLeadingPoint.Options
 		],
@@ -22593,8 +22626,8 @@ export namespace FloatScientific {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.FloatScientific>, 'marker'>,
 		{
-			integer: number | bigint;
-			exponent: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type Options = {
@@ -22615,23 +22648,23 @@ export namespace FloatScientific {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.FloatScientific>,
 				{
-					integer: number | bigint;
-					exponent: number | bigint;
+					integer: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
 				}
 		  >
 		| string
-		| number;
+		| NumberBeside<TSKindId>;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.FloatScientific>,
 		{
-			integer: number | bigint;
-			exponent: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type BuildArgs = [
 		config: WidenSlots<
 			OmitRegistered<ConfigOf<T.FloatScientific>, 'marker'>,
-			{ integer: number | bigint; exponent: number | bigint }
+			{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
 		>,
 		options?: T.FloatScientific.Options
 	];
@@ -22702,7 +22735,7 @@ export namespace EscapeSequenceOctal {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.EscapeSequenceOctal>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.EscapeSequenceOctal, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -22721,19 +22754,23 @@ export namespace EscapeSequenceOctal {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.EscapeSequenceOctal>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.EscapeSequenceOctal>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `\\${string}`, affix: false];
-	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `\\${string}`, affix: false];
+	export type BuildArgs =
+		| [content: string | NumberBeside<TSKindId> | bigint, affix?: true]
+		| [text: `\\${string}`, affix: false];
+	export type LooseArgs =
+		| [content: string | NumberBeside<TSKindId> | bigint, affix?: true]
+		| [text: `\\${string}`, affix: false];
 	export type Kind = TSKindId.EscapeSequenceOctal;
 }
 

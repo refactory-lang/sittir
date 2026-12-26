@@ -616,11 +616,9 @@ type KindRefusals<V, Declared, Path extends string> = [Shaped<Declared>] extends
 		? IsKindConstant<V> extends true
 			? V extends HeldKinds<Declared>
 				? never
-				: [KindsBesideNumbers<Declared>] extends [never]
-					? AtPath<'an enum member, where the slot takes a number', Path>
-					: V extends KindsBesideNumbers<Declared>
-						? AtPath<'a kind this slot does not hold, where it takes a number', Path>
-						: never
+				: V extends KindsBesideNumbers<Declared>
+					? AtPath<'a kind this slot does not hold, where it takes a number', Path>
+					: never
 			: never
 		: never;
 

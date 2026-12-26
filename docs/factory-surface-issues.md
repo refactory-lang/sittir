@@ -203,6 +203,7 @@ Where the slot takes one it builds the literal, so typescript's `arguments(75)`
 is `(75)`, although 75 is also a kind id of the text `super`. There only the types
 can refuse a kind id: an enum's own, the other id of a member's text (python's
 `Underscore` beside `WildcardPattern`), or an unrelated one (`TSKindId.Plus`).
+A member of the caller's own enum is a number.
 Where the slot takes no number, a loose builder refuses it at the call and
 names the slot; a strict one builds the node, which fails when it renders, or
 at the call under `verifyStructure: 'runtime'`. Numbering below is kept

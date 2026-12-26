@@ -8,6 +8,7 @@ import type {
 	AnyUntypedNode,
 	RefusedWordsAt,
 	ShadowedTextsAt,
+	NumberBeside,
 	NumericInput,
 	RefuseUndeclared,
 	RefusingInput,
@@ -12845,7 +12846,7 @@ export function coerceToNumberFloatPoint(
 			throw new TypeError('number_float_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) options = { marker: _own0 === undefined ? options?.marker : _own0 } as typeof options;
 	}
-	if (!_isLooseConfig<T.NumberFloatPoint.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.NumberFloatPoint.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.NumberFloatPoint, input);
 		return input as unknown as ReturnType<typeof F.buildNumberFloatPoint>;
 	}
@@ -12901,7 +12902,7 @@ export function coerceToNumberFloatLeadingPoint(
 			throw new TypeError('number_float_leading_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) options = { marker: _own0 === undefined ? options?.marker : _own0 } as typeof options;
 	}
-	if (!_isLooseConfig<T.NumberFloatLeadingPoint.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.NumberFloatLeadingPoint.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.NumberFloatLeadingPoint, input);
 		return input as unknown as ReturnType<typeof F.buildNumberFloatLeadingPoint>;
 	}
@@ -12953,7 +12954,7 @@ export function coerceToNumberFloatScientific(
 			throw new TypeError('number_float_scientific: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) options = { marker: _own0 === undefined ? options?.marker : _own0 } as typeof options;
 	}
-	if (!_isLooseConfig<T.NumberFloatScientific.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.NumberFloatScientific.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.NumberFloatScientific, input);
 		return input as unknown as ReturnType<typeof F.buildNumberFloatScientific>;
 	}

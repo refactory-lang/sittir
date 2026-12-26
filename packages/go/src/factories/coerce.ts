@@ -6,6 +6,7 @@ import { TSKindId } from '../kinds.js';
 import { Delimiter } from '@sittir/common/utils';
 import type {
 	AnyUntypedNode,
+	NumberBeside,
 	NumericInput,
 	RefuseUndeclared,
 	RefusingInput,
@@ -6538,7 +6539,7 @@ export function coerceToFloatLiteralArm1<const I extends T.FloatLiteralArm1.Loos
 ): ReturnType<typeof F.buildFloatLiteralArm1>;
 
 export function coerceToFloatLiteralArm1(input: T.FloatLiteralArm1.Loose): ReturnType<typeof F.buildFloatLiteralArm1> {
-	if (!_isLooseConfig<T.FloatLiteralArm1.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.FloatLiteralArm1.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.FloatLiteralArm1, input);
 		return input as unknown as ReturnType<typeof F.buildFloatLiteralArm1>;
 	}

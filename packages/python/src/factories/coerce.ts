@@ -6,6 +6,7 @@ import { TSKindId } from '../kinds.js';
 import { Delimiter } from '@sittir/common/utils';
 import type {
 	AnyUntypedNode,
+	NumberBeside,
 	NumericInput,
 	RefuseUndeclared,
 	RefusingInput,
@@ -11105,7 +11106,7 @@ export function coerceToFloatPoint(
 			throw new TypeError('float_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) options = { marker: _own0 === undefined ? options?.marker : _own0 } as typeof options;
 	}
-	if (!_isLooseConfig<T.FloatPoint.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.FloatPoint.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.FloatPoint, input);
 		return input as unknown as ReturnType<typeof F.buildFloatPoint>;
 	}
@@ -11163,7 +11164,7 @@ export function coerceToFloatLeadingPoint(
 			throw new TypeError('float_leading_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) options = { marker: _own0 === undefined ? options?.marker : _own0 } as typeof options;
 	}
-	if (!_isLooseConfig<T.FloatLeadingPoint.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.FloatLeadingPoint.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.FloatLeadingPoint, input);
 		return input as unknown as ReturnType<typeof F.buildFloatLeadingPoint>;
 	}
@@ -11220,7 +11221,7 @@ export function coerceToFloatScientific(
 			throw new TypeError('float_scientific: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) options = { marker: _own0 === undefined ? options?.marker : _own0 } as typeof options;
 	}
-	if (!_isLooseConfig<T.FloatScientific.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.FloatScientific.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.FloatScientific, input);
 		return input as unknown as ReturnType<typeof F.buildFloatScientific>;
 	}

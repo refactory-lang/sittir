@@ -16120,11 +16120,11 @@ export interface RealLiteralArm1 {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly integer: SlotHint<string | number | bigint>;
-		readonly fraction: SlotHint<string | number | bigint>;
+		readonly integer: SlotHint<string | NumberBeside<TSKindId> | bigint>;
+		readonly fraction: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly marker: SlotHint<'e' | 'E', true>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
-		readonly exponent: SlotHint<string | number | bigint, true>;
+		readonly exponent: SlotHint<string | NumberBeside<TSKindId> | bigint, true>;
 		readonly content: SlotHint<string>;
 		readonly $branch: BranchHint<'marker' | 'exponentSign' | 'exponent', 'marker' | 'exponent', 'marker' | 'exponent'>;
 	};
@@ -16151,10 +16151,10 @@ export interface RealLiteralArm2 {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly fraction: SlotHint<string | number | bigint>;
+		readonly fraction: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly marker: SlotHint<'e' | 'E', true>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
-		readonly exponent: SlotHint<string | number | bigint, true>;
+		readonly exponent: SlotHint<string | NumberBeside<TSKindId> | bigint, true>;
 		readonly content: SlotHint<string>;
 		readonly $branch: BranchHint<'marker' | 'exponentSign' | 'exponent', 'marker' | 'exponent', 'marker' | 'exponent'>;
 	};
@@ -16180,10 +16180,10 @@ export interface RealLiteralArm3 {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly integer: SlotHint<string | number | bigint>;
+		readonly integer: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly marker: SlotHint<'e' | 'E'>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
-		readonly exponent: SlotHint<string | number | bigint>;
+		readonly exponent: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly content: SlotHint<string>;
 	};
 	readonly integer: () => string;
@@ -16202,7 +16202,7 @@ export interface RealLiteralArm4 {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly integer: SlotHint<string | number | bigint>;
+		readonly integer: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly content: SlotHint<string>;
 	};
 	readonly integer: () => string;
@@ -36859,9 +36859,9 @@ export namespace RealLiteralArm1 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RealLiteralArm1>,
 		{
-			integer: number | bigint;
-			fraction: number | bigint;
-			exponent: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	interface BoundSurface extends BoundOf<T.RealLiteralArm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -36881,26 +36881,30 @@ export namespace RealLiteralArm1 {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.RealLiteralArm1>,
 				{
-					integer: number | bigint;
-					fraction: number | bigint;
-					exponent: number | bigint;
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
 				}
 		  >
 		| string
-		| number;
+		| NumberBeside<TSKindId>;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.RealLiteralArm1>,
 		{
-			integer: number | bigint;
-			fraction: number | bigint;
-			exponent: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type BuildArgs = CoOptionalRows<
 		[
 			config: WidenSlots<
 				ConfigOf<T.RealLiteralArm1>,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
 			>
 		],
 		'marker' | 'exponentSign' | 'exponent',
@@ -36920,8 +36924,8 @@ export namespace RealLiteralArm2 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RealLiteralArm2>,
 		{
-			fraction: number | bigint;
-			exponent: number | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	interface BoundSurface extends BoundOf<T.RealLiteralArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -36941,21 +36945,26 @@ export namespace RealLiteralArm2 {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.RealLiteralArm2>,
 				{
-					fraction: number | bigint;
-					exponent: number | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
 				}
 		  >
 		| string
-		| number;
+		| NumberBeside<TSKindId>;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.RealLiteralArm2>,
 		{
-			fraction: number | bigint;
-			exponent: number | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type BuildArgs = CoOptionalRows<
-		[config: WidenSlots<ConfigOf<T.RealLiteralArm2>, { fraction: number | bigint; exponent: number | bigint }>],
+		[
+			config: WidenSlots<
+				ConfigOf<T.RealLiteralArm2>,
+				{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>
+		],
 		'marker' | 'exponentSign' | 'exponent',
 		'marker' | 'exponent',
 		never
@@ -36973,8 +36982,8 @@ export namespace RealLiteralArm3 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RealLiteralArm3>,
 		{
-			integer: number | bigint;
-			exponent: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.RealLiteralArm3, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -36992,21 +37001,24 @@ export namespace RealLiteralArm3 {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.RealLiteralArm3>,
 				{
-					integer: number | bigint;
-					exponent: number | bigint;
+					integer: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
 				}
 		  >
 		| string
-		| number;
+		| NumberBeside<TSKindId>;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.RealLiteralArm3>,
 		{
-			integer: number | bigint;
-			exponent: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type BuildArgs = [
-		config: WidenSlots<ConfigOf<T.RealLiteralArm3>, { integer: number | bigint; exponent: number | bigint }>
+		config: WidenSlots<
+			ConfigOf<T.RealLiteralArm3>,
+			{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+		>
 	];
 	export type LooseArgs = [config: T.RealLiteralArm3.Loose];
 	export type Kind = TSKindId.RealLiteralArm3;
@@ -37016,7 +37028,7 @@ export namespace RealLiteralArm4 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RealLiteralArm4>,
 		{
-			integer: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.RealLiteralArm4, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -37034,17 +37046,19 @@ export namespace RealLiteralArm4 {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.RealLiteralArm4>,
 				{
-					integer: number | bigint;
+					integer: NumberBeside<TSKindId> | bigint;
 				}
 		  >
 		| string;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.RealLiteralArm4>,
 		{
-			integer: number | bigint;
+			integer: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [config: WidenSlots<ConfigOf<T.RealLiteralArm4>, { integer: number | bigint }>];
+	export type BuildArgs = [
+		config: WidenSlots<ConfigOf<T.RealLiteralArm4>, { integer: NumberBeside<TSKindId> | bigint }>
+	];
 	export type LooseArgs = [config: T.RealLiteralArm4.Loose];
 	export type Kind = TSKindId.RealLiteralArm4;
 }

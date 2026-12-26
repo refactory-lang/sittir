@@ -8,6 +8,7 @@ import type {
 	AnyUntypedNode,
 	RefusedWordsAt,
 	ShadowedTextsAt,
+	NumberBeside,
 	NumericInput,
 	RefuseUndeclared,
 	RefusingInput,
@@ -13507,7 +13508,7 @@ export function coerceToRealLiteralArm1<const I extends T.RealLiteralArm1.Loose>
 ): ReturnType<typeof F.buildRealLiteralArm1>;
 
 export function coerceToRealLiteralArm1(input: T.RealLiteralArm1.Loose): ReturnType<typeof F.buildRealLiteralArm1> {
-	if (!_isLooseConfig<T.RealLiteralArm1.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.RealLiteralArm1.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralArm1, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm1>;
 	}
@@ -13551,7 +13552,7 @@ export function coerceToRealLiteralArm2<const I extends T.RealLiteralArm2.Loose>
 ): ReturnType<typeof F.buildRealLiteralArm2>;
 
 export function coerceToRealLiteralArm2(input: T.RealLiteralArm2.Loose): ReturnType<typeof F.buildRealLiteralArm2> {
-	if (!_isLooseConfig<T.RealLiteralArm2.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.RealLiteralArm2.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralArm2, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm2>;
 	}
@@ -13591,7 +13592,7 @@ export function coerceToRealLiteralArm3<const I extends T.RealLiteralArm3.Loose>
 ): ReturnType<typeof F.buildRealLiteralArm3>;
 
 export function coerceToRealLiteralArm3(input: T.RealLiteralArm3.Loose): ReturnType<typeof F.buildRealLiteralArm3> {
-	if (!_isLooseConfig<T.RealLiteralArm3.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.RealLiteralArm3.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralArm3, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm3>;
 	}

@@ -38,5 +38,14 @@ integer(1e21);
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
 const pinned = <T extends true>(): T | void => undefined;
 pinned<Equal<NumericLiteral<-1, true>, { readonly 'a numeric builder takes a non-negative value': -1 }>>();
+enum Kinds {
+	Plus = 7
+}
+enum Status {
+	Ok = 7
+}
+pinned<Equal<NumericLiteral<Kinds.Plus, true, Kinds>, { readonly 'a numeric builder takes a number, not a kind': Kinds.Plus }>>();
+pinned<Equal<NumericLiteral<Status.Ok, true, Kinds>, Status.Ok>>();
+pinned<Equal<NumericLiteral<7, true, Kinds>, 7>>();
 pinned<Equal<NumericLiteral<1.5, true>, { readonly 'this numeric builder takes an integer': 1.5 }>>();
 pinned<Equal<NumericLiteral<9007199254740992, true>, { readonly 'an unsafe integer: pass a bigint': 9007199254740992 }>>();

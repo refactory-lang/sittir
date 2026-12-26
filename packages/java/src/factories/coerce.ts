@@ -8,6 +8,7 @@ import type {
 	AnyUntypedNode,
 	RefusedWordsAt,
 	ShadowedTextsAt,
+	NumberBeside,
 	NumericInput,
 	RefuseUndeclared,
 	RefusingInput
@@ -5610,7 +5611,7 @@ export function coerceToOctalIntegerLiteral<const I extends T.OctalIntegerLitera
 export function coerceToOctalIntegerLiteral(
 	input: T.OctalIntegerLiteral.Loose
 ): ReturnType<typeof F.buildOctalIntegerLiteral> {
-	if (!_isLooseConfig<T.OctalIntegerLiteral.LooseConfig | string | number | bigint>(input)) {
+	if (!_isLooseConfig<T.OctalIntegerLiteral.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.OctalIntegerLiteral, input);
 		return input as unknown as ReturnType<typeof F.buildOctalIntegerLiteral>;
 	}
@@ -5643,7 +5644,7 @@ export function coerceToBinaryIntegerLiteral<const I extends T.BinaryIntegerLite
 export function coerceToBinaryIntegerLiteral(
 	input: T.BinaryIntegerLiteral.Loose
 ): ReturnType<typeof F.buildBinaryIntegerLiteral> {
-	if (!_isLooseConfig<T.BinaryIntegerLiteral.LooseConfig | string | number | bigint>(input)) {
+	if (!_isLooseConfig<T.BinaryIntegerLiteral.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.BinaryIntegerLiteral, input);
 		return input as unknown as ReturnType<typeof F.buildBinaryIntegerLiteral>;
 	}
@@ -8135,7 +8136,7 @@ export function coerceToDecimalFloatingPointLiteralArm1<const I extends T.Decima
 export function coerceToDecimalFloatingPointLiteralArm1(
 	input: T.DecimalFloatingPointLiteralArm1.Loose
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm1> {
-	if (!_isLooseConfig<T.DecimalFloatingPointLiteralArm1.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.DecimalFloatingPointLiteralArm1.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralArm1, input);
 		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm1>;
 	}
@@ -8250,7 +8251,7 @@ export function coerceToDecimalFloatingPointLiteralArm3Arm2<
 export function coerceToDecimalFloatingPointLiteralArm3Arm2(
 	input: T.DecimalFloatingPointLiteralArm3Arm2.Loose
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm3Arm2> {
-	if (!_isLooseConfig<T.DecimalFloatingPointLiteralArm3Arm2.LooseConfig | string | number>(input)) {
+	if (!_isLooseConfig<T.DecimalFloatingPointLiteralArm3Arm2.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralArm3Arm2, input);
 		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm3Arm2>;
 	}

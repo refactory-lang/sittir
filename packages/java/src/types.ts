@@ -2176,7 +2176,7 @@ export interface OctalIntegerLiteral {
 	};
 	readonly __slotHints__?: {
 		readonly prefix: SlotHint<'0o' | '0O' | '0'>;
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly suffix: SlotHint<'l' | 'L', true>;
 	};
 	readonly prefix: () => '0o' | '0O' | '0';
@@ -2196,7 +2196,7 @@ export interface BinaryIntegerLiteral {
 	};
 	readonly __slotHints__?: {
 		readonly prefix: SlotHint<'0b' | '0B'>;
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly suffix: SlotHint<'l' | 'L', true>;
 	};
 	readonly prefix: () => '0b' | '0B';
@@ -8217,7 +8217,7 @@ export interface DecimalFloatingPointLiteralArm1 {
 		readonly _content2: 'content2';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly content2: SlotHint<string>;
 	};
 	readonly content: () => string;
@@ -8231,7 +8231,7 @@ export interface DecimalFloatingPointLiteralArm2 {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 	};
 	readonly content: () => string;
 }
@@ -8249,7 +8249,7 @@ export interface DecimalFloatingPointLiteralArm3Arm1 {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<string>;
 		readonly suffix: SlotHint<'-' | '+', true>;
-		readonly content2: SlotHint<string | number | bigint>;
+		readonly content2: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 	};
 	readonly content: () => string;
 	readonly suffix: () => '-' | '+' | undefined;
@@ -8269,7 +8269,7 @@ export interface DecimalFloatingPointLiteralArm3Arm2 {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<string>;
 		readonly suffix: SlotHint<'-' | '+', true>;
-		readonly content2: SlotHint<string | number | bigint>;
+		readonly content2: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 	};
 	readonly content: () => string;
 	readonly suffix: () => '-' | '+' | undefined;
@@ -8315,7 +8315,7 @@ export interface EscapeSequenceArm2 {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string | number | bigint>;
+		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 	};
 	readonly content: () => string;
 }
@@ -17918,7 +17918,7 @@ export namespace OctalIntegerLiteral {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.OctalIntegerLiteral>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.OctalIntegerLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -17937,18 +17937,20 @@ export namespace OctalIntegerLiteral {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.OctalIntegerLiteral>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.OctalIntegerLiteral>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [config: WidenSlots<ConfigOf<T.OctalIntegerLiteral>, { content: number | bigint }>];
+	export type BuildArgs = [
+		config: WidenSlots<ConfigOf<T.OctalIntegerLiteral>, { content: NumberBeside<TSKindId> | bigint }>
+	];
 	export type LooseArgs = [config: T.OctalIntegerLiteral.Loose];
 	export type Kind = TSKindId.OctalIntegerLiteral;
 }
@@ -17957,7 +17959,7 @@ export namespace BinaryIntegerLiteral {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.BinaryIntegerLiteral>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.BinaryIntegerLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -17976,18 +17978,20 @@ export namespace BinaryIntegerLiteral {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.BinaryIntegerLiteral>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.BinaryIntegerLiteral>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [config: WidenSlots<ConfigOf<T.BinaryIntegerLiteral>, { content: number | bigint }>];
+	export type BuildArgs = [
+		config: WidenSlots<ConfigOf<T.BinaryIntegerLiteral>, { content: NumberBeside<TSKindId> | bigint }>
+	];
 	export type LooseArgs = [config: T.BinaryIntegerLiteral.Loose];
 	export type Kind = TSKindId.BinaryIntegerLiteral;
 }
@@ -21088,7 +21092,7 @@ export namespace DecimalFloatingPointLiteralArm1 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.DecimalFloatingPointLiteralArm1>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.DecimalFloatingPointLiteralArm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -21107,19 +21111,19 @@ export namespace DecimalFloatingPointLiteralArm1 {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.DecimalFloatingPointLiteralArm1>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
 		| string
-		| number;
+		| NumberBeside<TSKindId>;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.DecimalFloatingPointLiteralArm1>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type BuildArgs = [
-		config: WidenSlots<ConfigOf<T.DecimalFloatingPointLiteralArm1>, { content: number | bigint }>
+		config: WidenSlots<ConfigOf<T.DecimalFloatingPointLiteralArm1>, { content: NumberBeside<TSKindId> | bigint }>
 	];
 	export type LooseArgs = [config: T.DecimalFloatingPointLiteralArm1.Loose];
 	export type Kind = TSKindId.DecimalFloatingPointLiteralArm1;
@@ -21129,7 +21133,7 @@ export namespace DecimalFloatingPointLiteralArm2 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.DecimalFloatingPointLiteralArm2>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.DecimalFloatingPointLiteralArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -21148,19 +21152,23 @@ export namespace DecimalFloatingPointLiteralArm2 {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.DecimalFloatingPointLiteralArm2>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.DecimalFloatingPointLiteralArm2>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `.${string}`, affix: false];
-	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `.${string}`, affix: false];
+	export type BuildArgs =
+		| [content: string | NumberBeside<TSKindId> | bigint, affix?: true]
+		| [text: `.${string}`, affix: false];
+	export type LooseArgs =
+		| [content: string | NumberBeside<TSKindId> | bigint, affix?: true]
+		| [text: `.${string}`, affix: false];
 	export type Kind = TSKindId.DecimalFloatingPointLiteralArm2;
 }
 
@@ -21168,7 +21176,7 @@ export namespace DecimalFloatingPointLiteralArm3Arm1 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.DecimalFloatingPointLiteralArm3Arm1>,
 		{
-			content2: number | bigint;
+			content2: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound
@@ -21188,18 +21196,18 @@ export namespace DecimalFloatingPointLiteralArm3Arm1 {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.DecimalFloatingPointLiteralArm3Arm1>,
 				{
-					content2: number | bigint;
+					content2: NumberBeside<TSKindId> | bigint;
 				}
 		  >
 		| string;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.DecimalFloatingPointLiteralArm3Arm1>,
 		{
-			content2: number | bigint;
+			content2: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type BuildArgs = [
-		config: WidenSlots<ConfigOf<T.DecimalFloatingPointLiteralArm3Arm1>, { content2: number | bigint }>
+		config: WidenSlots<ConfigOf<T.DecimalFloatingPointLiteralArm3Arm1>, { content2: NumberBeside<TSKindId> | bigint }>
 	];
 	export type LooseArgs = [config: T.DecimalFloatingPointLiteralArm3Arm1.Loose];
 	export type Kind = TSKindId.DecimalFloatingPointLiteralArm3Arm1;
@@ -21209,7 +21217,7 @@ export namespace DecimalFloatingPointLiteralArm3Arm2 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.DecimalFloatingPointLiteralArm3Arm2>,
 		{
-			content2: number | bigint;
+			content2: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound
@@ -21229,19 +21237,19 @@ export namespace DecimalFloatingPointLiteralArm3Arm2 {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.DecimalFloatingPointLiteralArm3Arm2>,
 				{
-					content2: number | bigint;
+					content2: NumberBeside<TSKindId> | bigint;
 				}
 		  >
 		| string
-		| number;
+		| NumberBeside<TSKindId>;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.DecimalFloatingPointLiteralArm3Arm2>,
 		{
-			content2: number | bigint;
+			content2: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export type BuildArgs = [
-		config: WidenSlots<ConfigOf<T.DecimalFloatingPointLiteralArm3Arm2>, { content2: number | bigint }>
+		config: WidenSlots<ConfigOf<T.DecimalFloatingPointLiteralArm3Arm2>, { content2: NumberBeside<TSKindId> | bigint }>
 	];
 	export type LooseArgs = [config: T.DecimalFloatingPointLiteralArm3Arm2.Loose];
 	export type Kind = TSKindId.DecimalFloatingPointLiteralArm3Arm2;
@@ -21291,7 +21299,7 @@ export namespace EscapeSequenceArm2 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.EscapeSequenceArm2>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
 	export interface Bound extends BoundOf<T.EscapeSequenceArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -21310,19 +21318,23 @@ export namespace EscapeSequenceArm2 {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.EscapeSequenceArm2>,
 				{
-					content: number | bigint;
+					content: NumberBeside<TSKindId> | bigint;
 				}
 		  >
-		| number
+		| NumberBeside<TSKindId>
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.EscapeSequenceArm2>,
 		{
-			content: number | bigint;
+			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
-	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `\\${string}`, affix: false];
-	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `\\${string}`, affix: false];
+	export type BuildArgs =
+		| [content: string | NumberBeside<TSKindId> | bigint, affix?: true]
+		| [text: `\\${string}`, affix: false];
+	export type LooseArgs =
+		| [content: string | NumberBeside<TSKindId> | bigint, affix?: true]
+		| [text: `\\${string}`, affix: false];
 	export type Kind = TSKindId.EscapeSequenceArm2;
 }
 

@@ -8,6 +8,7 @@ import type {
 	AnyUntypedNode,
 	RefusedWordsAt,
 	ShadowedTextsAt,
+	NumberBeside,
 	NumericInput,
 	RefuseUndeclared,
 	RefusingInput,
@@ -13051,7 +13052,7 @@ export function coerceToIntegerLiteralDecimal<const I extends T.IntegerLiteralDe
 export function coerceToIntegerLiteralDecimal(
 	input: T.IntegerLiteralDecimal.Loose
 ): ReturnType<typeof F.buildIntegerLiteralDecimal> {
-	if (!_isLooseConfig<T.IntegerLiteralDecimal.LooseConfig | string | number | bigint>(input)) {
+	if (!_isLooseConfig<T.IntegerLiteralDecimal.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralDecimal, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralDecimal>;
 	}
@@ -13083,7 +13084,7 @@ export function coerceToIntegerLiteralHex<const I extends T.IntegerLiteralHex.Lo
 export function coerceToIntegerLiteralHex(
 	input: T.IntegerLiteralHex.Loose
 ): ReturnType<typeof F.buildIntegerLiteralHex> {
-	if (!_isLooseConfig<T.IntegerLiteralHex.LooseConfig | string | number | bigint>(input)) {
+	if (!_isLooseConfig<T.IntegerLiteralHex.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralHex, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralHex>;
 	}
@@ -13115,7 +13116,7 @@ export function coerceToIntegerLiteralBinary<const I extends T.IntegerLiteralBin
 export function coerceToIntegerLiteralBinary(
 	input: T.IntegerLiteralBinary.Loose
 ): ReturnType<typeof F.buildIntegerLiteralBinary> {
-	if (!_isLooseConfig<T.IntegerLiteralBinary.LooseConfig | string | number | bigint>(input)) {
+	if (!_isLooseConfig<T.IntegerLiteralBinary.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralBinary, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralBinary>;
 	}
@@ -13147,7 +13148,7 @@ export function coerceToIntegerLiteralOctal<const I extends T.IntegerLiteralOcta
 export function coerceToIntegerLiteralOctal(
 	input: T.IntegerLiteralOctal.Loose
 ): ReturnType<typeof F.buildIntegerLiteralOctal> {
-	if (!_isLooseConfig<T.IntegerLiteralOctal.LooseConfig | string | number | bigint>(input)) {
+	if (!_isLooseConfig<T.IntegerLiteralOctal.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralOctal, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralOctal>;
 	}

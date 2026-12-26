@@ -10,6 +10,7 @@ import type {
 	ListOptions,
 	NonEmptyArgs,
 	NonEmptyArray,
+	NumberBeside,
 	NumericConfig,
 	NumericLiteral,
 	RefuseUndeclared,
@@ -219,11 +220,11 @@ function withProgram(node: object, setter: string, args: readonly unknown[]): un
 	throw new Error(`program has no $with.${setter}`);
 }
 
-export function buildHexIntegerLiteral<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildHexIntegerLiteral<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.HexIntegerLiteral.Bound['$type']>;
 export function buildHexIntegerLiteral(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.HexIntegerLiteral.Bound['$type']> {
 	text = numberText(16, '0x', text);
 	if (typeof text !== 'string') throw new Error(`hex_integer_literal: text must be a string: ${describeValue(text)}`);
@@ -266,21 +267,21 @@ function leafHexIntegerLiteral(
 }
 
 export function buildOctalIntegerLiteral<
-	const C extends WidenSlots<T.OctalIntegerLiteral.Config, { content: number | bigint }>,
+	const C extends WidenSlots<T.OctalIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>,
 	PrefixSlot extends T.OctalIntegerLiteral.Config['prefix'],
 	ContentSlot extends T.OctalIntegerLiteral.Config['content'],
 	SuffixSlot extends T.OctalIntegerLiteral.Config['suffix']
 >(
 	config: C &
 		NumericConfig<C, { content: true }> &
-		RefuseUndeclared<C, WidenSlots<T.OctalIntegerLiteral.Config, { content: number | bigint }>> &
+		RefuseUndeclared<C, WidenSlots<T.OctalIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
-			WidenSlots<T.OctalIntegerLiteral.Config, { content: number | bigint }>,
+			WidenSlots<T.OctalIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>,
 			{ prefix: PrefixSlot; content: ContentSlot; suffix: SuffixSlot }
 		>
 ): T.OctalIntegerLiteral.Bound;
 export function buildOctalIntegerLiteral(
-	config: WidenSlots<T.OctalIntegerLiteral.Config, { content: number | bigint }>
+	config: WidenSlots<T.OctalIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.OctalIntegerLiteral.Bound {
 	currentHandle()?.admit?.(TSKindId.OctalIntegerLiteral, [config]);
 	const _prefix = config.prefix;
@@ -315,7 +316,7 @@ export function buildOctalIntegerLiteral(
 
 function buildOctalIntegerLiteral$patch(
 	source: object,
-	config: WidenSlots<T.OctalIntegerLiteral.Config, { content: number | bigint }>
+	config: WidenSlots<T.OctalIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.OctalIntegerLiteral.Bound {
 	currentHandle()?.admit?.(TSKindId.OctalIntegerLiteral, [config]);
 	const _prefix = config.prefix;
@@ -422,7 +423,7 @@ function withOctalIntegerLiteral(node: object, setter: string, args: readonly un
 				rebuilt(node, handle, () => buildOctalIntegerLiteral$set(node, 'prefix', { prefix: value }))
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildOctalIntegerLiteral$set(node, 'content', { content: value }))
 			);
 		case 'suffix':
@@ -434,21 +435,21 @@ function withOctalIntegerLiteral(node: object, setter: string, args: readonly un
 }
 
 export function buildBinaryIntegerLiteral<
-	const C extends WidenSlots<T.BinaryIntegerLiteral.Config, { content: number | bigint }>,
+	const C extends WidenSlots<T.BinaryIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>,
 	PrefixSlot extends T.BinaryIntegerLiteral.Config['prefix'],
 	ContentSlot extends T.BinaryIntegerLiteral.Config['content'],
 	SuffixSlot extends T.BinaryIntegerLiteral.Config['suffix']
 >(
 	config: C &
 		NumericConfig<C, { content: true }> &
-		RefuseUndeclared<C, WidenSlots<T.BinaryIntegerLiteral.Config, { content: number | bigint }>> &
+		RefuseUndeclared<C, WidenSlots<T.BinaryIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
-			WidenSlots<T.BinaryIntegerLiteral.Config, { content: number | bigint }>,
+			WidenSlots<T.BinaryIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>,
 			{ prefix: PrefixSlot; content: ContentSlot; suffix: SuffixSlot }
 		>
 ): T.BinaryIntegerLiteral.Bound;
 export function buildBinaryIntegerLiteral(
-	config: WidenSlots<T.BinaryIntegerLiteral.Config, { content: number | bigint }>
+	config: WidenSlots<T.BinaryIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.BinaryIntegerLiteral.Bound {
 	currentHandle()?.admit?.(TSKindId.BinaryIntegerLiteral, [config]);
 	const _prefix = config.prefix;
@@ -483,7 +484,7 @@ export function buildBinaryIntegerLiteral(
 
 function buildBinaryIntegerLiteral$patch(
 	source: object,
-	config: WidenSlots<T.BinaryIntegerLiteral.Config, { content: number | bigint }>
+	config: WidenSlots<T.BinaryIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.BinaryIntegerLiteral.Bound {
 	currentHandle()?.admit?.(TSKindId.BinaryIntegerLiteral, [config]);
 	const _prefix = config.prefix;
@@ -593,7 +594,7 @@ function withBinaryIntegerLiteral(node: object, setter: string, args: readonly u
 				rebuilt(node, handle, () => buildBinaryIntegerLiteral$set(node, 'prefix', { prefix: value }))
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildBinaryIntegerLiteral$set(node, 'content', { content: value }))
 			);
 		case 'suffix':
@@ -15630,11 +15631,11 @@ function leafDecimalIntegerLiteralArm1(
 	return node;
 }
 
-export function buildDecimalIntegerLiteralArm2<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildDecimalIntegerLiteralArm2<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.DecimalIntegerLiteralArm2.Bound['$type']>;
 export function buildDecimalIntegerLiteralArm2(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.DecimalIntegerLiteralArm2.Bound['$type']> {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string')
@@ -15678,20 +15679,23 @@ function leafDecimalIntegerLiteralArm2(
 }
 
 export function buildDecimalFloatingPointLiteralArm1<
-	const C extends WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: number | bigint }>,
+	const C extends WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>,
 	ContentSlot extends T.DecimalFloatingPointLiteralArm1.Config['content'],
 	Content2Slot extends T.DecimalFloatingPointLiteralArm1.Config['content2']
 >(
 	config: C &
 		NumericConfig<C, { content: true }> &
-		RefuseUndeclared<C, WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: number | bigint }>> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>
+		> &
 		RefusingConfig<
-			WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: number | bigint }>,
+			WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>,
 			{ content: ContentSlot; content2: Content2Slot }
 		>
 ): T.DecimalFloatingPointLiteralArm1.Bound;
 export function buildDecimalFloatingPointLiteralArm1(
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.DecimalFloatingPointLiteralArm1.Bound {
 	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralArm1, [config]);
 	const _content = numberText(10, '', config.content);
@@ -15724,7 +15728,7 @@ export function buildDecimalFloatingPointLiteralArm1(
 
 function buildDecimalFloatingPointLiteralArm1$patch(
 	source: object,
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.DecimalFloatingPointLiteralArm1.Bound {
 	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralArm1, [config]);
 	const _content = numberText(10, '', config.content);
@@ -15818,7 +15822,7 @@ function withDecimalFloatingPointLiteralArm1(node: object, setter: string, args:
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildDecimalFloatingPointLiteralArm1$set(node, 'content', { content: value }))
 			);
 		case 'content2':
@@ -15829,8 +15833,8 @@ function withDecimalFloatingPointLiteralArm1(node: object, setter: string, args:
 	throw new Error(`decimal_floating_point_literal_arm1 has no $with.${setter}`);
 }
 
-export function buildDecimalFloatingPointLiteralArm2<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildDecimalFloatingPointLiteralArm2<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.DecimalFloatingPointLiteralArm2.Bound;
 export function buildDecimalFloatingPointLiteralArm2(
@@ -15838,7 +15842,7 @@ export function buildDecimalFloatingPointLiteralArm2(
 	affix: false
 ): T.DecimalFloatingPointLiteralArm2.Bound;
 export function buildDecimalFloatingPointLiteralArm2(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.DecimalFloatingPointLiteralArm2.Bound {
 	let value = input;
@@ -15868,7 +15872,7 @@ export function buildDecimalFloatingPointLiteralArm2(
 
 function buildDecimalFloatingPointLiteralArm2$patch(
 	source: object,
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.DecimalFloatingPointLiteralArm2.Bound {
 	let value = input;
@@ -15899,7 +15903,7 @@ function withDecimalFloatingPointLiteralArm2(node: object, setter: string, args:
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildDecimalFloatingPointLiteralArm2$patch(node, value))
 			);
 	}
@@ -15907,21 +15911,27 @@ function withDecimalFloatingPointLiteralArm2(node: object, setter: string, args:
 }
 
 export function buildDecimalFloatingPointLiteralArm3Arm1<
-	const C extends WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: number | bigint }>,
+	const C extends WidenSlots<
+		T.DecimalFloatingPointLiteralArm3Arm1.Config,
+		{ content2: NumberBeside<TSKindId> | bigint }
+	>,
 	ContentSlot extends T.DecimalFloatingPointLiteralArm3Arm1.Config['content'],
 	SuffixSlot extends T.DecimalFloatingPointLiteralArm3Arm1.Config['suffix'],
 	Content2Slot extends T.DecimalFloatingPointLiteralArm3Arm1.Config['content2']
 >(
 	config: C &
 		NumericConfig<C, { content2: true }> &
-		RefuseUndeclared<C, WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: number | bigint }>> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: NumberBeside<TSKindId> | bigint }>
+		> &
 		RefusingConfig<
-			WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: number | bigint }>,
+			WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: NumberBeside<TSKindId> | bigint }>,
 			{ content: ContentSlot; suffix: SuffixSlot; content2: Content2Slot }
 		>
 ): T.DecimalFloatingPointLiteralArm3Arm1.Bound;
 export function buildDecimalFloatingPointLiteralArm3Arm1(
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: NumberBeside<TSKindId> | bigint }>
 ): T.DecimalFloatingPointLiteralArm3Arm1.Bound {
 	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralArm3Arm1, [config]);
 	const _content = config.content;
@@ -15972,7 +15982,7 @@ export function buildDecimalFloatingPointLiteralArm3Arm1(
 
 function buildDecimalFloatingPointLiteralArm3Arm1$patch(
 	source: object,
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: NumberBeside<TSKindId> | bigint }>
 ): T.DecimalFloatingPointLiteralArm3Arm1.Bound {
 	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralArm3Arm1, [config]);
 	const _content = config.content;
@@ -16114,7 +16124,7 @@ function withDecimalFloatingPointLiteralArm3Arm1(node: object, setter: string, a
 				rebuilt(node, handle, () => buildDecimalFloatingPointLiteralArm3Arm1$set(node, 'suffix', { suffix: value }))
 			);
 		case 'content2':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildDecimalFloatingPointLiteralArm3Arm1$set(node, 'content2', { content2: value }))
 			);
 	}
@@ -16122,21 +16132,27 @@ function withDecimalFloatingPointLiteralArm3Arm1(node: object, setter: string, a
 }
 
 export function buildDecimalFloatingPointLiteralArm3Arm2<
-	const C extends WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: number | bigint }>,
+	const C extends WidenSlots<
+		T.DecimalFloatingPointLiteralArm3Arm2.Config,
+		{ content2: NumberBeside<TSKindId> | bigint }
+	>,
 	ContentSlot extends T.DecimalFloatingPointLiteralArm3Arm2.Config['content'],
 	SuffixSlot extends T.DecimalFloatingPointLiteralArm3Arm2.Config['suffix'],
 	Content2Slot extends T.DecimalFloatingPointLiteralArm3Arm2.Config['content2']
 >(
 	config: C &
 		NumericConfig<C, { content2: true }> &
-		RefuseUndeclared<C, WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: number | bigint }>> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: NumberBeside<TSKindId> | bigint }>
+		> &
 		RefusingConfig<
-			WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: number | bigint }>,
+			WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: NumberBeside<TSKindId> | bigint }>,
 			{ content: ContentSlot; suffix: SuffixSlot; content2: Content2Slot }
 		>
 ): T.DecimalFloatingPointLiteralArm3Arm2.Bound;
 export function buildDecimalFloatingPointLiteralArm3Arm2(
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: NumberBeside<TSKindId> | bigint }>
 ): T.DecimalFloatingPointLiteralArm3Arm2.Bound {
 	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralArm3Arm2, [config]);
 	const _content = config.content;
@@ -16187,7 +16203,7 @@ export function buildDecimalFloatingPointLiteralArm3Arm2(
 
 function buildDecimalFloatingPointLiteralArm3Arm2$patch(
 	source: object,
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: NumberBeside<TSKindId> | bigint }>
 ): T.DecimalFloatingPointLiteralArm3Arm2.Bound {
 	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralArm3Arm2, [config]);
 	const _content = config.content;
@@ -16329,7 +16345,7 @@ function withDecimalFloatingPointLiteralArm3Arm2(node: object, setter: string, a
 				rebuilt(node, handle, () => buildDecimalFloatingPointLiteralArm3Arm2$set(node, 'suffix', { suffix: value }))
 			);
 		case 'content2':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildDecimalFloatingPointLiteralArm3Arm2$set(node, 'content2', { content2: value }))
 			);
 	}
@@ -16714,13 +16730,13 @@ function withEscapeSequenceArm1(node: object, setter: string, args: readonly unk
 	throw new Error(`escape_sequence_arm1 has no $with.${setter}`);
 }
 
-export function buildEscapeSequenceArm2<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildEscapeSequenceArm2<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.EscapeSequenceArm2.Bound;
 export function buildEscapeSequenceArm2(text: `\\${string}`, affix: false): T.EscapeSequenceArm2.Bound;
 export function buildEscapeSequenceArm2(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceArm2.Bound {
 	let value = input;
@@ -16748,7 +16764,7 @@ export function buildEscapeSequenceArm2(
 
 function buildEscapeSequenceArm2$patch(
 	source: object,
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceArm2.Bound {
 	let value = input;
@@ -16777,7 +16793,7 @@ function withEscapeSequenceArm2(node: object, setter: string, args: readonly unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildEscapeSequenceArm2$patch(node, value))
 			);
 	}

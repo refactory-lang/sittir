@@ -2975,7 +2975,7 @@ The base and affix arguments of the `numberText` call an emitter writes for a sh
 
 ### `packages/codegen/src/emitters/interior.ts::numberInputType`
 
-The JavaScript values a numeric text slot of this shape accepts: `number | bigint` for an integer in any base, `number` for a float (a bigint has no float spelling). The one source for every emitted numeric input type: leaf text parameters, slot element types, `WidenNumeric` keys, bare loose inputs and `LeafScalarMap`.
+The JavaScript values a numeric text slot of this shape accepts, as text: see `numberInputTypeOf`. The one source for every emitted numeric input type: leaf text parameters, slot element types, `WidenNumeric` keys, bare loose inputs and `LeafScalarMap`.
 
 ### `packages/codegen/src/emitters/interior.ts::numericLiteralSignature`
 
@@ -6266,7 +6266,15 @@ The type expression of a kind's discriminant, with the refusal `kindDiscriminant
 
 ### `packages/codegen/src/emitters/interior.ts::numberInputTypeOf`
 
-The type expression of what a number leaf accepts: `number` for a float, `number | bigint` otherwise.
+The type expression of what a number leaf accepts: a number for a float (a bigint has no float spelling), a number or a bigint otherwise. The number is `NUMBER_BESIDE_KINDS`, so the types refuse a kind id there.
+
+### `packages/codegen/src/emitters/interior.ts::NUMBER_BESIDE_KINDS`
+
+The type of a number wherever a generated signature takes one: any number, with the language's kind ids named beside it.
+
+### `packages/codegen/src/emitters/interior.ts::numericLiteralArgument`
+
+The parameter type of a builder that takes bare digits: the argument's own type `N`, with the literals and kind ids it refuses.
 
 ### `packages/codegen/src/emitters/shared.ts::enumMemberDiscriminantType`
 
