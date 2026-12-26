@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { PortableBuildArm } from '@sittir/model/portable-table';
 import type { QueryPlan, QuerySubject } from '@sittir/types/query-plan';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { emitThroughPin, projectThroughPin, readArm } from './support.ts';
@@ -36,9 +37,11 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the flags of a number, in the 
 
 const SPELLED = { numeric: { integer: 'integer', fraction: 'fraction', exponent: 'exponent' }, modifiers: { imaginary: { presets: [{ steps: [{ key: 'imaginary', optional: true as const }], text: 'j' }] } } };
 
-const built = (flagged: boolean, written?: typeof SPELLED) => {
+type Written = Pick<PortableBuildArm, 'numeric' | 'modifiers'>;
+
+const emitted = (flagged: boolean, written?: Written) => {
 	const number = (kind: number, builder: string, set: boolean) => ({ kind, builder, scalar: 'float' as const, when: flagged ? [{ modifier: 'imaginary', set }] : [], slots: [], presets: [], modifiers: {}, ...written });
-	const { text, diagnostics } = emitThroughPin('src/portable/build.ts', {
+	return emitThroughPin('src/portable/build.ts', {
 		grammar: 'python',
 		node: 'PythonNode',
 		map: 'PythonMap',
@@ -65,6 +68,10 @@ const built = (flagged: boolean, written?: typeof SPELLED) => {
 		decided: {},
 		narrowings: {}
 	});
+};
+
+const built = (flagged: boolean, written?: Written) => {
+	const { text, diagnostics } = emitted(flagged, written);
 	expect(diagnostics.map((found) => JSON.stringify(found))).toEqual([]);
 	return text!;
 };
@@ -79,5 +86,10 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the flags of a number, in the 
 		const calls = built(false, SPELLED).match(/b\.point\(\{[\s\S]*?\}\)/g) ?? [];
 		expect(calls).not.toEqual([]);
 		for (const call of calls) expect(call).toMatch(/imaginary: [^,]*'imaginary'[^,]*'j'/);
+	});
+
+	it('are refused where the flag is written between the items of a list, which is no slot of the number', () => {
+		const { diagnostics } = emitted(false, { ...SPELLED, modifiers: { imaginary: { presets: [], delimiter: 12 } } });
+		expect(JSON.stringify(diagnostics)).toContain("literal.number.float's number arm writes its flag imaginary in no slot");
 	});
 });

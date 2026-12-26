@@ -14,8 +14,20 @@ export const TOKEN_INTERIORS = {
 		regex: '^/\\*(?<content>(?:[^*]*\\*+(?:[^/*][^*]*\\*+)*))/$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	character_literal: {
-		regex: "^'(?<content>(?:[^\\\\'\\r\\n]|\\\\(?:[bstnfr\"'\\\\]|[0-3][0-7]{0,2}|[4-7][0-7]?|u+[0-9a-fA-F]{4})))'$",
+	character_literal_escaped_octal: {
+		regex: "^'(?<content>\\\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))'$",
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	character_literal_escaped_simple: {
+		regex: "^'(?<content>\\\\(?:[bstnfr\"'\\\\]))'$",
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	character_literal_escaped_unicode_fixed: {
+		regex: "^'(?<content>\\\\(?:u+[0-9a-fA-F]{4}))'$",
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	character_literal_plain: {
+		regex: "^'(?<content>(?:[^\\\\'\\r\\n]))'$",
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	decimal_floating_point_literal_leading_point: {

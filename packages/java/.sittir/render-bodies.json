@@ -863,10 +863,10 @@
 			"field": "break_statement_after"
 		}
 	],
-	"case_label": [
+	"case_label_constant": [
 		{
 			"kind": "seam",
-			"field": "case_label_before"
+			"field": "case_label_constant_before"
 		},
 		{
 			"kind": "text",
@@ -915,10 +915,6 @@
 										{
 											"kind": "slot",
 											"name": "default_label"
-										},
-										{
-											"kind": "seam",
-											"field": "default_label_after"
 										}
 									]
 								}
@@ -927,6 +923,28 @@
 					]
 				}
 			]
+		},
+		{
+			"kind": "seam",
+			"field": "case_label_constant_after"
+		}
+	],
+	"case_label_pattern": [
+		{
+			"kind": "seam",
+			"field": "case_label_pattern_before"
+		},
+		{
+			"kind": "text",
+			"text": "case"
+		},
+		{
+			"kind": "seam",
+			"field": "case_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "labels"
 		},
 		{
 			"kind": "if",
@@ -944,7 +962,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "case_label_after"
+			"field": "case_label_pattern_after"
 		}
 	],
 	"cast_expression": [
@@ -1085,7 +1103,67 @@
 			"field": "catch_formal_parameter_after"
 		}
 	],
-	"character_literal": [
+	"character_literal_escaped_octal": [
+		{
+			"kind": "text",
+			"text": "'"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "content"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "text",
+			"text": "'"
+		}
+	],
+	"character_literal_escaped_simple": [
+		{
+			"kind": "text",
+			"text": "'"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "content"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "text",
+			"text": "'"
+		}
+	],
+	"character_literal_escaped_unicode_fixed": [
+		{
+			"kind": "text",
+			"text": "'"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "content"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "text",
+			"text": "'"
+		}
+	],
+	"character_literal_plain": [
 		{
 			"kind": "text",
 			"text": "'"

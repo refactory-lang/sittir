@@ -2767,6 +2767,10 @@ The call shape of the arm's seat.
 
 The scalar type of a number arm.
 
+### `packages/model/src/portable-table.ts::PortableBuildArm::exact`
+
+The claim's `exact`: the reader takes the float by its exact value.
+
 ### `packages/model/src/portable-table.ts::PortableBuildArm::numeric`
 
 The numeric text or decimal parts of a number arm. With a base prefix in its own slot, the list is the prefix slot and then the digits. An empty list means no slot spells the number: the arm takes no `$value`, and a read keeps its node.
@@ -2906,6 +2910,14 @@ The text of `true`.
 ### `packages/model/src/portable-table.ts::PortableValueBuild::false`
 
 The text of `false`.
+
+### `packages/model/src/portable-table.ts::FoldedKinds`
+
+What a table's `folds` says about kinds, asked in both directions: the kinds a display stands for, itself first (`membersOf`); the displays of some kinds, each kind that no display stands for as itself (`displaysOf`); and whether a kind, or one it stands for, is among some kinds (`isAmong`).
+
+### `packages/model/src/portable-table.ts::foldedKindsOf`
+
+Derives `FoldedKinds` from a table's `folds`. The reader's seats (`portable-unread.ts::seatReadsOf`), the read emitter and the build emitter all ask it, so what counts as a kind among kinds is derived once.
 
 ### `packages/model/src/portable-table.ts::PortableBuildTable`
 

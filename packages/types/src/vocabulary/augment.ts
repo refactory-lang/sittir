@@ -121,6 +121,7 @@ import type * as importTrees from './features/modules/import-trees/index.ts';
 import type * as innerDocComments from './features/inner-doc-comments/index.ts';
 import type * as interfaceConformance from './features/interface-conformance/index.ts';
 import type * as interfaceExtends from './features/interfaces/interface-extends/index.ts';
+import type * as interfaceVisibility from './features/visibility/interface-visibility/index.ts';
 import type * as interfaces from './features/interfaces/index.ts';
 import type * as javaDeclarations from './features/java-declarations/index.ts';
 import type * as javaExpressions from './features/java-expressions/index.ts';
@@ -136,7 +137,6 @@ import type * as javascriptStatements from './features/javascript-statements/ind
 import type * as keyValuePairs from './features/key-value-pairs/index.ts';
 import type * as labeledControlFlow from './features/labeled-control-flow/index.ts';
 import type * as labeledStatements from './features/labeled-control-flow/labeled-statements/index.ts';
-import type * as legacyOctals from './features/legacy-octals/index.ts';
 import type * as letPatterns from './features/match-expressions/let-patterns/index.ts';
 import type * as lifetimes from './features/parametric-polymorphism/lifetimes/index.ts';
 import type * as lineDocComments from './features/line-doc-comments/index.ts';
@@ -2739,6 +2739,20 @@ declare module './declaration.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.type.definition'> = 'declaration.type.definition'
 			> extends goDeclarations.Declaration.Type.Definition<G, K> {}
+			namespace Definition {
+				interface Private<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.definition.private'> = 'declaration.type.definition.private'
+				> extends goDeclarations.Declaration.Type.Definition.Private<G, K> {}
+				interface Public<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.definition.public'> = 'declaration.type.definition.public'
+				> extends goDeclarations.Declaration.Type.Definition.Public<G, K> {}
+				type Any<G extends GrammarMap> =
+					| V.Declaration.Type.Definition<G>
+					| V.Declaration.Type.Definition.Private<G>
+					| V.Declaration.Type.Definition.Public<G>;
+			}
 			interface Enum<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.type.enum'> = 'declaration.type.enum'
@@ -2881,7 +2895,7 @@ declare module './declaration.ts' {
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.interface.private'> = 'declaration.type.interface.private'
-				> extends typeVisibility.Declaration.Type.Interface.Private<G, K> {}
+				> extends interfaceVisibility.Declaration.Type.Interface.Private<G, K> {}
 				interface Protected<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.interface.protected'> = 'declaration.type.interface.protected'
@@ -2889,7 +2903,7 @@ declare module './declaration.ts' {
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.interface.public'> = 'declaration.type.interface.public'
-				> extends typeVisibility.Declaration.Type.Interface.Public<G, K> {}
+				> extends interfaceVisibility.Declaration.Type.Interface.Public<G, K> {}
 				interface Trait<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.interface.trait'> = 'declaration.type.interface.trait'
@@ -3236,6 +3250,8 @@ declare module './declaration.ts' {
 				| V.Declaration.Type.Class.Record.Protected<G>
 				| V.Declaration.Type.Class.Record.Public<G>
 				| V.Declaration.Type.Definition<G>
+				| V.Declaration.Type.Definition.Private<G>
+				| V.Declaration.Type.Definition.Public<G>
 				| V.Declaration.Type.Enum<G>
 				| V.Declaration.Type.Enum.Private<G>
 				| V.Declaration.Type.Enum.Protected<G>
@@ -3650,6 +3666,8 @@ declare module './declaration.ts' {
 			| V.Declaration.Type.Class.Record.Protected<G>
 			| V.Declaration.Type.Class.Record.Public<G>
 			| V.Declaration.Type.Definition<G>
+			| V.Declaration.Type.Definition.Private<G>
+			| V.Declaration.Type.Definition.Public<G>
 			| V.Declaration.Type.Enum<G>
 			| V.Declaration.Type.Enum.Private<G>
 			| V.Declaration.Type.Enum.Protected<G>
@@ -5003,13 +5021,6 @@ declare module './literal.ts' {
 						literalSuffixes.Literal.Number.Integer.Octal<G, K>['suffix']
 					>;
 				}
-				namespace Octal {
-					interface Legacy<
-						G extends GrammarMap,
-						K extends gate.Under<'literal.number.integer.octal.legacy'> = 'literal.number.integer.octal.legacy'
-					> extends legacyOctals.Literal.Number.Integer.Octal.Legacy<G, K> {}
-					type Any<G extends GrammarMap> = V.Literal.Number.Integer.Octal<G> | V.Literal.Number.Integer.Octal.Legacy<G>;
-				}
 				type Any<G extends GrammarMap> =
 					| V.Literal.Number.Integer<G>
 					| V.Literal.Number.Integer.Big<G>
@@ -5022,8 +5033,7 @@ declare module './literal.ts' {
 					| V.Literal.Number.Integer.Imaginary.Binary<G>
 					| V.Literal.Number.Integer.Imaginary.Hex<G>
 					| V.Literal.Number.Integer.Imaginary.Octal<G>
-					| V.Literal.Number.Integer.Octal<G>
-					| V.Literal.Number.Integer.Octal.Legacy<G>;
+					| V.Literal.Number.Integer.Octal<G>;
 			}
 			type Any<G extends GrammarMap> =
 				| V.Literal.Number<G>
@@ -5043,7 +5053,6 @@ declare module './literal.ts' {
 				| V.Literal.Number.Integer.Imaginary.Hex<G>
 				| V.Literal.Number.Integer.Imaginary.Octal<G>
 				| V.Literal.Number.Integer.Octal<G>
-				| V.Literal.Number.Integer.Octal.Legacy<G>
 				| V.Literal.Number.Negative<G>;
 		}
 		interface Regex<
@@ -5235,7 +5244,6 @@ declare module './literal.ts' {
 			| V.Literal.Number.Integer.Imaginary.Hex<G>
 			| V.Literal.Number.Integer.Imaginary.Octal<G>
 			| V.Literal.Number.Integer.Octal<G>
-			| V.Literal.Number.Integer.Octal.Legacy<G>
 			| V.Literal.Number.Negative<G>
 			| V.Literal.Regex<G>
 			| V.Literal.Regex.Flags<G>
@@ -7523,6 +7531,16 @@ declare module './map.ts' {
 			V.Declaration.Type.Class.Record.Public<G>
 		>;
 		readonly 'declaration.type.definition': gate.In<G, features.GoDeclarations, V.Declaration.Type.Definition<G>>;
+		readonly 'declaration.type.definition.private': gate.In<
+			G,
+			features.GoDeclarations,
+			V.Declaration.Type.Definition.Private<G>
+		>;
+		readonly 'declaration.type.definition.public': gate.In<
+			G,
+			features.GoDeclarations,
+			V.Declaration.Type.Definition.Public<G>
+		>;
 		readonly 'declaration.type.enum': gate.In<G, features.Enumerations, V.Declaration.Type.Enum<G>>;
 		readonly 'declaration.type.enum.private': gate.In<G, features.ModuleVisibility, V.Declaration.Type.Enum.Private<G>>;
 		readonly 'declaration.type.enum.protected': gate.In<
@@ -7569,7 +7587,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.interface.private': gate.In<
 			G,
-			features.TypeVisibility,
+			features.InterfaceVisibility,
 			V.Declaration.Type.Interface.Private<G>
 		>;
 		readonly 'declaration.type.interface.protected': gate.In<
@@ -7579,7 +7597,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.interface.public': gate.In<
 			G,
-			features.TypeVisibility,
+			features.InterfaceVisibility,
 			V.Declaration.Type.Interface.Public<G>
 		>;
 		readonly 'declaration.type.interface.trait': gate.In<G, features.Traits, V.Declaration.Type.Interface.Trait<G>>;
@@ -8196,11 +8214,6 @@ declare module './map.ts' {
 			V.Literal.Number.Integer.Imaginary.Octal<G>
 		>;
 		readonly 'literal.number.integer.octal': V.Literal.Number.Integer.Octal<G>;
-		readonly 'literal.number.integer.octal.legacy': gate.In<
-			G,
-			features.LegacyOctals,
-			V.Literal.Number.Integer.Octal.Legacy<G>
-		>;
 		readonly 'literal.number.negative': V.Literal.Number.Negative<G>;
 		readonly 'literal.regex': gate.In<G, features.RegularExpressions, V.Literal.Regex<G>>;
 		readonly 'literal.regex.flags': gate.In<G, features.RegularExpressions, V.Literal.Regex.Flags<G>>;

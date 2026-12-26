@@ -25,6 +25,7 @@ import {
 	checkDelimited,
 	hoistedWith,
 	wrapHoisted,
+	wrapHoistedEach,
 	isNodeOfKind,
 	wholeOr,
 	listSlotWith,
@@ -98,9 +99,12 @@ import {
 	_slotRe_buildBinaryIntegerLiteral_suffix,
 	_slotRe_buildHexFloatingPointLiteral_content,
 	_slotRe_buildHexFloatingPointLiteral_suffix,
-	_slotRe_buildCharacterLiteral_content,
 	_slotRe_buildLineComment_content,
 	_slotRe_buildBlockComment_content,
+	_slotRe_buildCharacterLiteralPlain_content,
+	_slotRe_buildCharacterLiteralEscapedSimple_content,
+	_slotRe_buildCharacterLiteralEscapedOctal_content,
+	_slotRe_buildCharacterLiteralEscapedUnicodeFixed_content,
 	_slotRe_buildDecimalFloatingPointLiteralPoint_integer,
 	_slotRe_buildDecimalFloatingPointLiteralPoint_fraction,
 	_slotRe_buildDecimalFloatingPointLiteralPoint_marker,
@@ -992,66 +996,6 @@ function withHexFloatingPointLiteral(node: object, setter: string, args: readonl
 export const buildTrue: TSKindId.True = TSKindId.True;
 
 export const buildFalse: TSKindId.False = TSKindId.False;
-
-export function buildCharacterLiteral(content: string, affix?: true): T.CharacterLiteral.Bound;
-export function buildCharacterLiteral(text: `'${string}'`, affix: false): T.CharacterLiteral.Bound;
-export function buildCharacterLiteral(input: string, affix: boolean = true): T.CharacterLiteral.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`character_literal.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'character_literal');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`character_literal.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildCharacterLiteral_content.test(_content))
-		throw new Error(`character_literal.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'character_literal', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CharacterLiteral as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.CharacterLiteral as const);
-		storeCell(arena, record, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.CharacterLiteral.Bound;
-	});
-}
-
-function buildCharacterLiteral$patch(source: object, input: string, affix: boolean = true): T.CharacterLiteral.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`character_literal.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'character_literal');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`character_literal.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildCharacterLiteral_content.test(_content))
-		throw new Error(`character_literal.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'character_literal', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CharacterLiteral as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.CharacterLiteral as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.CharacterLiteral.Bound;
-	});
-}
-function withCharacterLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
-				rebuilt(node, handle, () => buildCharacterLiteral$patch(node, value))
-			);
-	}
-	throw new Error(`character_literal has no $with.${setter}`);
-}
 
 export function buildStringFragment(text: string): LeafLiteral<T.StringFragment.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`string_fragment: text must be a string: ${describeValue(text)}`);
@@ -15997,142 +15941,6 @@ function withSwitchStatementRule(node: object, setter: string, args: readonly un
 	throw new Error(`switch_statement_rule has no $with.${setter}`);
 }
 
-export function buildCaseLabel<
-	LabelsSlot extends T.CaseLabel.Config['labels'],
-	GuardSlot extends T.CaseLabel.Config['guard']
->(config: RefusingConfig<T.CaseLabel.Config, { labels: LabelsSlot; guard: GuardSlot }, T.CaseLabel>): T.CaseLabel.Bound;
-export function buildCaseLabel(config: T.CaseLabel.Config): T.CaseLabel.Bound {
-	currentHandle()?.admit?.(TSKindId.CaseLabel, [config]);
-	const _labels = listStorage<NonNullable<T.CaseLabel['_labels']>>(config.labels, kindIdStorage);
-	const _default_label = strictBooleanStorage(config.defaultLabel);
-	const _guard = wrapHoisted(config.guard, (v: never) => buildGuard(v), TSKindId.Guard);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'case_label', { labels: _labels, defaultLabel: _default_label, guard: _guard });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CaseLabel as const, { _labels, _default_label, _guard });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.CaseLabel as const);
-		storeList(arena, record, 3, _labels);
-		if (_default_label) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 4, _guard);
-		const node = arena.view(record);
-		return node as unknown as T.CaseLabel.Bound;
-	});
-}
-
-function buildCaseLabel$patch(source: object, config: T.CaseLabel.Config): T.CaseLabel.Bound {
-	currentHandle()?.admit?.(TSKindId.CaseLabel, [config]);
-	const _labels = listStorage<NonNullable<T.CaseLabel['_labels']>>(config.labels, kindIdStorage);
-	const _default_label = strictBooleanStorage(config.defaultLabel);
-	const _guard = wrapHoisted(config.guard, (v: never) => buildGuard(v), TSKindId.Guard);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'case_label', { labels: _labels, defaultLabel: _default_label, guard: _guard });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CaseLabel as const, { _labels, _default_label, _guard });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.CaseLabel as const);
-		patchList(arena, record, 3, _labels);
-		patchFlag(record, 2, 1, _default_label);
-		patchCell(arena, record, 4, carriedSlot(source, 'guard', _guard));
-		const node = arena.view(record);
-		return node as unknown as T.CaseLabel.Bound;
-	});
-}
-function buildCaseLabel$set(
-	source: object,
-	...[slot, input]:
-		| ['labels', Partial<T.CaseLabel.Config>]
-		| ['defaultLabel', Partial<T.CaseLabel.Config>]
-		| ['guard', Partial<T.CaseLabel.Config>]
-): T.CaseLabel.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'labels':
-			case 'defaultLabel':
-			case 'guard':
-				return buildCaseLabel$patch(source, { ...(inputs.config as T.CaseLabel.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'labels': {
-			const config = input;
-			const _labels = listStorage<NonNullable<T.CaseLabel['_labels']>>(config.labels, kindIdStorage);
-			return setSlot(
-				source,
-				TSKindId.CaseLabel as const,
-				'case_label',
-				0,
-				'labels',
-				_labels
-			) as unknown as T.CaseLabel.Bound;
-		}
-		case 'defaultLabel': {
-			const config = input;
-			const _default_label = strictBooleanStorage(config.defaultLabel);
-			return setSlot(
-				source,
-				TSKindId.CaseLabel as const,
-				'case_label',
-				1,
-				'defaultLabel',
-				_default_label
-			) as unknown as T.CaseLabel.Bound;
-		}
-		case 'guard': {
-			const config = input;
-			const _guard = wrapHoisted(config.guard, (v: never) => buildGuard(v), TSKindId.Guard);
-			return setSlot(
-				source,
-				TSKindId.CaseLabel as const,
-				'case_label',
-				2,
-				'guard',
-				_guard
-			) as unknown as T.CaseLabel.Bound;
-		}
-	}
-}
-function withCaseLabel(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'labels':
-			return applySetter(
-				args,
-				(
-					...values: Admit<
-						NonEmptyArray<Extract<NonNullable<NonNullable<T.CaseLabel.Config>['labels']>, readonly unknown[]>[number]>
-					>
-				) => rebuilt(node, handle, () => buildCaseLabel$set(node, 'labels', { labels: restItems(values) }))
-			);
-		case 'defaultLabel':
-			return applySetter(args, (value?: Admit<NonNullable<T.CaseLabel.Config>['defaultLabel']>) =>
-				rebuilt(node, handle, () => buildCaseLabel$set(node, 'defaultLabel', { defaultLabel: value }))
-			);
-		case 'guard':
-			return hoistedWith(
-				node,
-				'guard',
-				'_guard',
-				'expression',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.CaseLabel.Config>['guard']>) =>
-						rebuilt(node, handle, () => buildCaseLabel$set(node, 'guard', { guard: value }))
-					),
-				undefined,
-				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildGuard(v), TSKindId.Guard)),
-				TSKindId.Guard
-			);
-	}
-	throw new Error(`case_label has no $with.${setter}`);
-}
-
 export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
 
 export function buildWildcardBound<
@@ -17408,6 +17216,537 @@ function withArrayCreationExpressionInitialized(node: object, setter: string, ar
 			);
 	}
 	throw new Error(`array_creation_expression_initialized has no $with.${setter}`);
+}
+
+export function buildCaseLabelConstant<LabelsSlot extends T.CaseLabelConstant.Config['labels']>(
+	config: RefusingConfig<T.CaseLabelConstant.Config, { labels: LabelsSlot }, T.CaseLabelConstant>
+): T.CaseLabelConstant.Bound;
+export function buildCaseLabelConstant(config: T.CaseLabelConstant.Config): T.CaseLabelConstant.Bound {
+	currentHandle()?.admit?.(TSKindId.CaseLabelConstant, [config]);
+	const _labels = listStorage<NonNullable<T.CaseLabelConstant['_labels']>>(config.labels, kindIdStorage);
+	const _default_label = strictBooleanStorage(config.defaultLabel);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'case_label_constant', { labels: _labels, defaultLabel: _default_label });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CaseLabelConstant as const, { _labels, _default_label });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.CaseLabelConstant as const);
+		storeList(arena, record, 3, _labels);
+		if (_default_label) storeFlag(record.data, record.base + 2, 1);
+		const node = arena.view(record);
+		return node as unknown as T.CaseLabelConstant.Bound;
+	});
+}
+
+function buildCaseLabelConstant$patch(source: object, config: T.CaseLabelConstant.Config): T.CaseLabelConstant.Bound {
+	currentHandle()?.admit?.(TSKindId.CaseLabelConstant, [config]);
+	const _labels = listStorage<NonNullable<T.CaseLabelConstant['_labels']>>(config.labels, kindIdStorage);
+	const _default_label = strictBooleanStorage(config.defaultLabel);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'case_label_constant', { labels: _labels, defaultLabel: _default_label });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CaseLabelConstant as const, { _labels, _default_label });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.CaseLabelConstant as const);
+		patchList(arena, record, 3, _labels);
+		patchFlag(record, 2, 1, _default_label);
+		const node = arena.view(record);
+		return node as unknown as T.CaseLabelConstant.Bound;
+	});
+}
+function buildCaseLabelConstant$set(
+	source: object,
+	...[slot, input]:
+		| ['labels', Partial<T.CaseLabelConstant.Config>]
+		| ['defaultLabel', Partial<T.CaseLabelConstant.Config>]
+): T.CaseLabelConstant.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'labels':
+			case 'defaultLabel':
+				return buildCaseLabelConstant$patch(source, { ...(inputs.config as T.CaseLabelConstant.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'labels': {
+			const config = input;
+			const _labels = listStorage<NonNullable<T.CaseLabelConstant['_labels']>>(config.labels, kindIdStorage);
+			return setSlot(
+				source,
+				TSKindId.CaseLabelConstant as const,
+				'case_label_constant',
+				0,
+				'labels',
+				_labels
+			) as unknown as T.CaseLabelConstant.Bound;
+		}
+		case 'defaultLabel': {
+			const config = input;
+			const _default_label = strictBooleanStorage(config.defaultLabel);
+			return setSlot(
+				source,
+				TSKindId.CaseLabelConstant as const,
+				'case_label_constant',
+				1,
+				'defaultLabel',
+				_default_label
+			) as unknown as T.CaseLabelConstant.Bound;
+		}
+	}
+}
+function withCaseLabelConstant(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'labels':
+			return applySetter(
+				args,
+				(
+					...values: Admit<
+						NonEmptyArray<
+							Extract<NonNullable<NonNullable<T.CaseLabelConstant.Config>['labels']>, readonly unknown[]>[number]
+						>
+					>
+				) => rebuilt(node, handle, () => buildCaseLabelConstant$set(node, 'labels', { labels: restItems(values) }))
+			);
+		case 'defaultLabel':
+			return applySetter(args, (value?: Admit<NonNullable<T.CaseLabelConstant.Config>['defaultLabel']>) =>
+				rebuilt(node, handle, () => buildCaseLabelConstant$set(node, 'defaultLabel', { defaultLabel: value }))
+			);
+	}
+	throw new Error(`case_label_constant has no $with.${setter}`);
+}
+
+export function buildCaseLabelPattern<
+	LabelsSlot extends T.CaseLabelPattern.Config['labels'],
+	GuardSlot extends T.CaseLabelPattern.Config['guard']
+>(
+	config: RefusingConfig<T.CaseLabelPattern.Config, { labels: LabelsSlot; guard: GuardSlot }>
+): T.CaseLabelPattern.Bound;
+export function buildCaseLabelPattern(config: T.CaseLabelPattern.Config): T.CaseLabelPattern.Bound {
+	currentHandle()?.admit?.(TSKindId.CaseLabelPattern, [config]);
+	const _labels = listStorage<NonNullable<T.CaseLabelPattern['_labels']>>(
+		wrapHoistedEach(config.labels, (v: never) => buildPattern(v), TSKindId.Pattern)
+	);
+	const _guard = wrapHoisted(config.guard, (v: never) => buildGuard(v), TSKindId.Guard);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'case_label_pattern', { labels: _labels, guard: _guard });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CaseLabelPattern as const, { _labels, _guard });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.CaseLabelPattern as const);
+		storeList(arena, record, 2, _labels);
+		storeCell(arena, record, 3, _guard);
+		const node = arena.view(record);
+		return node as unknown as T.CaseLabelPattern.Bound;
+	});
+}
+
+function buildCaseLabelPattern$patch(source: object, config: T.CaseLabelPattern.Config): T.CaseLabelPattern.Bound {
+	currentHandle()?.admit?.(TSKindId.CaseLabelPattern, [config]);
+	const _labels = listStorage<NonNullable<T.CaseLabelPattern['_labels']>>(
+		wrapHoistedEach(config.labels, (v: never) => buildPattern(v), TSKindId.Pattern)
+	);
+	const _guard = wrapHoisted(config.guard, (v: never) => buildGuard(v), TSKindId.Guard);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'case_label_pattern', { labels: _labels, guard: _guard });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CaseLabelPattern as const, { _labels, _guard });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.CaseLabelPattern as const);
+		patchList(arena, record, 2, _labels);
+		patchCell(arena, record, 3, carriedSlot(source, 'guard', _guard));
+		const node = arena.view(record);
+		return node as unknown as T.CaseLabelPattern.Bound;
+	});
+}
+function buildCaseLabelPattern$set(
+	source: object,
+	...[slot, input]: ['labels', Partial<T.CaseLabelPattern.Config>] | ['guard', Partial<T.CaseLabelPattern.Config>]
+): T.CaseLabelPattern.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'labels':
+			case 'guard':
+				return buildCaseLabelPattern$patch(source, { ...(inputs.config as T.CaseLabelPattern.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'labels': {
+			const config = input;
+			const _labels = listStorage<NonNullable<T.CaseLabelPattern['_labels']>>(
+				wrapHoistedEach(config.labels, (v: never) => buildPattern(v), TSKindId.Pattern)
+			);
+			return setSlot(
+				source,
+				TSKindId.CaseLabelPattern as const,
+				'case_label_pattern',
+				0,
+				'labels',
+				_labels
+			) as unknown as T.CaseLabelPattern.Bound;
+		}
+		case 'guard': {
+			const config = input;
+			const _guard = wrapHoisted(config.guard, (v: never) => buildGuard(v), TSKindId.Guard);
+			return setSlot(
+				source,
+				TSKindId.CaseLabelPattern as const,
+				'case_label_pattern',
+				1,
+				'guard',
+				_guard
+			) as unknown as T.CaseLabelPattern.Bound;
+		}
+	}
+}
+function withCaseLabelPattern(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'labels':
+			return hoistedWith(
+				node,
+				'labels',
+				'_labels',
+				'content',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								NonEmptyArray<
+									Extract<NonNullable<NonNullable<T.CaseLabelPattern.Config>['labels']>, readonly unknown[]>[number]
+								>
+							>
+						) => rebuilt(node, handle, () => buildCaseLabelPattern$set(node, 'labels', { labels: restItems(values) }))
+					),
+				undefined,
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
+				TSKindId.Pattern
+			);
+		case 'guard':
+			return hoistedWith(
+				node,
+				'guard',
+				'_guard',
+				'expression',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.CaseLabelPattern.Config>['guard']>) =>
+						rebuilt(node, handle, () => buildCaseLabelPattern$set(node, 'guard', { guard: value }))
+					),
+				undefined,
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildGuard(v), TSKindId.Guard)),
+				TSKindId.Guard
+			);
+	}
+	throw new Error(`case_label_pattern has no $with.${setter}`);
+}
+
+export function buildCharacterLiteralPlain(content: string, affix?: true): T.CharacterLiteralPlain.Bound;
+export function buildCharacterLiteralPlain(text: `'${string}'`, affix: false): T.CharacterLiteralPlain.Bound;
+export function buildCharacterLiteralPlain(input: string, affix: boolean = true): T.CharacterLiteralPlain.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`character_literal_plain.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'character_literal_plain');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`character_literal_plain.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildCharacterLiteralPlain_content.test(_content))
+		throw new Error(`character_literal_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_plain', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CharacterLiteralPlain as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.CharacterLiteralPlain as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.CharacterLiteralPlain.Bound;
+	});
+}
+
+function buildCharacterLiteralPlain$patch(
+	source: object,
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralPlain.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`character_literal_plain.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'character_literal_plain');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`character_literal_plain.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildCharacterLiteralPlain_content.test(_content))
+		throw new Error(`character_literal_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_plain', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CharacterLiteralPlain as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.CharacterLiteralPlain as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.CharacterLiteralPlain.Bound;
+	});
+}
+function withCharacterLiteralPlain(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildCharacterLiteralPlain$patch(node, value))
+			);
+	}
+	throw new Error(`character_literal_plain has no $with.${setter}`);
+}
+
+export function buildCharacterLiteralEscapedSimple(
+	content: string,
+	affix?: true
+): T.CharacterLiteralEscapedSimple.Bound;
+export function buildCharacterLiteralEscapedSimple(
+	text: `'${string}'`,
+	affix: false
+): T.CharacterLiteralEscapedSimple.Bound;
+export function buildCharacterLiteralEscapedSimple(
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedSimple.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`character_literal_escaped_simple.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'character_literal_escaped_simple');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`character_literal_escaped_simple.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildCharacterLiteralEscapedSimple_content.test(_content))
+		throw new Error(
+			`character_literal_escaped_simple.content: text does not match pattern: ${describeValue(_content)}`
+		);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_escaped_simple', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CharacterLiteralEscapedSimple as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.CharacterLiteralEscapedSimple as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.CharacterLiteralEscapedSimple.Bound;
+	});
+}
+
+function buildCharacterLiteralEscapedSimple$patch(
+	source: object,
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedSimple.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`character_literal_escaped_simple.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'character_literal_escaped_simple');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`character_literal_escaped_simple.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildCharacterLiteralEscapedSimple_content.test(_content))
+		throw new Error(
+			`character_literal_escaped_simple.content: text does not match pattern: ${describeValue(_content)}`
+		);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_escaped_simple', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CharacterLiteralEscapedSimple as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.CharacterLiteralEscapedSimple as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.CharacterLiteralEscapedSimple.Bound;
+	});
+}
+function withCharacterLiteralEscapedSimple(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildCharacterLiteralEscapedSimple$patch(node, value))
+			);
+	}
+	throw new Error(`character_literal_escaped_simple has no $with.${setter}`);
+}
+
+export function buildCharacterLiteralEscapedOctal(content: string, affix?: true): T.CharacterLiteralEscapedOctal.Bound;
+export function buildCharacterLiteralEscapedOctal(
+	text: `'${string}'`,
+	affix: false
+): T.CharacterLiteralEscapedOctal.Bound;
+export function buildCharacterLiteralEscapedOctal(
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedOctal.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'character_literal_escaped_octal');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildCharacterLiteralEscapedOctal_content.test(_content))
+		throw new Error(`character_literal_escaped_octal.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_escaped_octal', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CharacterLiteralEscapedOctal as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.CharacterLiteralEscapedOctal as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.CharacterLiteralEscapedOctal.Bound;
+	});
+}
+
+function buildCharacterLiteralEscapedOctal$patch(
+	source: object,
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedOctal.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'character_literal_escaped_octal');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildCharacterLiteralEscapedOctal_content.test(_content))
+		throw new Error(`character_literal_escaped_octal.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_escaped_octal', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CharacterLiteralEscapedOctal as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.CharacterLiteralEscapedOctal as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.CharacterLiteralEscapedOctal.Bound;
+	});
+}
+function withCharacterLiteralEscapedOctal(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildCharacterLiteralEscapedOctal$patch(node, value))
+			);
+	}
+	throw new Error(`character_literal_escaped_octal has no $with.${setter}`);
+}
+
+export function buildCharacterLiteralEscapedUnicodeFixed(
+	content: string,
+	affix?: true
+): T.CharacterLiteralEscapedUnicodeFixed.Bound;
+export function buildCharacterLiteralEscapedUnicodeFixed(
+	text: `'${string}'`,
+	affix: false
+): T.CharacterLiteralEscapedUnicodeFixed.Bound;
+export function buildCharacterLiteralEscapedUnicodeFixed(
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedUnicodeFixed.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(
+				`character_literal_escaped_unicode_fixed.content: text must be a string: ${describeValue(input)}`
+			);
+		value = unaffixed(input, "'", "'", 'character_literal_escaped_unicode_fixed');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(
+			`character_literal_escaped_unicode_fixed.content: text must be a string: ${describeValue(_content)}`
+		);
+	if (!_slotRe_buildCharacterLiteralEscapedUnicodeFixed_content.test(_content))
+		throw new Error(
+			`character_literal_escaped_unicode_fixed.content: text does not match pattern: ${describeValue(_content)}`
+		);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_escaped_unicode_fixed', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CharacterLiteralEscapedUnicodeFixed as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.CharacterLiteralEscapedUnicodeFixed as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.CharacterLiteralEscapedUnicodeFixed.Bound;
+	});
+}
+
+function buildCharacterLiteralEscapedUnicodeFixed$patch(
+	source: object,
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedUnicodeFixed.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(
+				`character_literal_escaped_unicode_fixed.content: text must be a string: ${describeValue(input)}`
+			);
+		value = unaffixed(input, "'", "'", 'character_literal_escaped_unicode_fixed');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(
+			`character_literal_escaped_unicode_fixed.content: text must be a string: ${describeValue(_content)}`
+		);
+	if (!_slotRe_buildCharacterLiteralEscapedUnicodeFixed_content.test(_content))
+		throw new Error(
+			`character_literal_escaped_unicode_fixed.content: text does not match pattern: ${describeValue(_content)}`
+		);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_escaped_unicode_fixed', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CharacterLiteralEscapedUnicodeFixed as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.CharacterLiteralEscapedUnicodeFixed as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.CharacterLiteralEscapedUnicodeFixed.Bound;
+	});
+}
+function withCharacterLiteralEscapedUnicodeFixed(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildCharacterLiteralEscapedUnicodeFixed$patch(node, value))
+			);
+	}
+	throw new Error(`character_literal_escaped_unicode_fixed has no $with.${setter}`);
 }
 
 export function buildMethodInvocationMember<
@@ -21499,7 +21838,6 @@ export type FluentKindMap = {
 	hex_floating_point_literal: T.HexFloatingPointLiteral.Bound;
 	true: T.True;
 	false: T.False;
-	character_literal: T.CharacterLiteral.Bound;
 	string_fragment: T.StringFragment;
 	multiline_string_fragment: T.MultilineStringFragment;
 	string_interpolation: T.StringInterpolation.Bound;
@@ -21626,7 +21964,6 @@ export type FluentKindMap = {
 	empty_statement: T.EmptyStatement;
 	switch_expression_rule: T.SwitchExpressionRule.Bound;
 	switch_statement_rule: T.SwitchStatementRule.Bound;
-	case_label: T.CaseLabel.Bound;
 	default_case_label: T.DefaultCaseLabel;
 	wildcard_bound: T.WildcardBound.Bound;
 	native_modifier: T.NativeModifier;
@@ -21641,6 +21978,12 @@ export type FluentKindMap = {
 	text_block_white_space: T.TextBlockWhiteSpace;
 	array_creation_expression_sized: T.ArrayCreationExpressionSized.Bound;
 	array_creation_expression_initialized: T.ArrayCreationExpressionInitialized.Bound;
+	case_label_constant: T.CaseLabelConstant.Bound;
+	case_label_pattern: T.CaseLabelPattern.Bound;
+	character_literal_plain: T.CharacterLiteralPlain.Bound;
+	character_literal_escaped_simple: T.CharacterLiteralEscapedSimple.Bound;
+	character_literal_escaped_octal: T.CharacterLiteralEscapedOctal.Bound;
+	character_literal_escaped_unicode_fixed: T.CharacterLiteralEscapedUnicodeFixed.Bound;
 	method_invocation_member: T.MethodInvocationMember.Bound;
 	explicit_constructor_invocation_unqualified: T.ExplicitConstructorInvocationUnqualified.Bound;
 	explicit_constructor_invocation_qualified: T.ExplicitConstructorInvocationQualified.Bound;
@@ -21685,7 +22028,6 @@ export const _factoryMap = {
 	hex_floating_point_literal: buildHexFloatingPointLiteral,
 	true: buildTrue,
 	false: buildFalse,
-	character_literal: buildCharacterLiteral,
 	string_fragment: buildStringFragment,
 	multiline_string_fragment: buildMultilineStringFragment,
 	string_interpolation: buildStringInterpolation,
@@ -21812,7 +22154,6 @@ export const _factoryMap = {
 	empty_statement: buildEmptyStatement,
 	switch_expression_rule: buildSwitchExpressionRule,
 	switch_statement_rule: buildSwitchStatementRule,
-	case_label: buildCaseLabel,
 	default_case_label: buildDefaultCaseLabel,
 	wildcard_bound: buildWildcardBound,
 	native_modifier: buildNativeModifier,
@@ -21827,6 +22168,12 @@ export const _factoryMap = {
 	text_block_white_space: buildTextBlockWhiteSpace,
 	array_creation_expression_sized: buildArrayCreationExpressionSized,
 	array_creation_expression_initialized: buildArrayCreationExpressionInitialized,
+	case_label_constant: buildCaseLabelConstant,
+	case_label_pattern: buildCaseLabelPattern,
+	character_literal_plain: buildCharacterLiteralPlain,
+	character_literal_escaped_simple: buildCharacterLiteralEscapedSimple,
+	character_literal_escaped_octal: buildCharacterLiteralEscapedOctal,
+	character_literal_escaped_unicode_fixed: buildCharacterLiteralEscapedUnicodeFixed,
 	method_invocation_member: buildMethodInvocationMember,
 	explicit_constructor_invocation_unqualified: buildExplicitConstructorInvocationUnqualified,
 	explicit_constructor_invocation_qualified: buildExplicitConstructorInvocationQualified,
@@ -21870,161 +22217,165 @@ export const builtViews: BuiltViews = Object.freeze({
 		4: withOctalIntegerLiteral,
 		5: withBinaryIntegerLiteral,
 		6: withHexFloatingPointLiteral,
-		9: withCharacterLiteral,
-		118: withLineComment,
-		119: withBlockComment,
-		135: withDecimalFloatingPointLiteralPoint,
-		136: withDecimalFloatingPointLiteralLeadingPoint,
-		137: withDecimalFloatingPointLiteralScientific,
-		138: withDecimalFloatingPointLiteralSuffixed,
-		139: withEscapeSequenceSimple,
-		140: withEscapeSequenceOctal,
-		141: withEscapeSequenceUnicodeFixed,
-		142: withEscapeSequenceLineBreak,
-		153: withProgram,
-		161: withStringInterpolation,
-		164: withCastExpression,
-		165: withAssignmentExpression,
-		166: withBinaryExpression,
-		167: withInstanceofExpression,
-		168: withLambdaExpression,
-		169: withInferredParameters,
-		170: withTernaryExpression,
-		171: withUnaryExpression,
-		175: withDimensionsExpr,
-		176: withParenthesizedExpression,
-		177: withClassLiteral,
-		178: withObjectCreationExpression,
-		179: withUnqualifiedObjectCreationExpression,
-		180: withFieldAccess,
-		181: withTemplateExpression,
-		182: withArrayAccess,
-		183: withMethodInvocation,
-		184: withArgumentList,
-		185: withMethodReference,
-		186: withTypeArguments,
-		187: withWildcard,
-		188: withDimensions,
-		189: withSwitchExpression,
-		190: withSwitchBlockStatementGroup,
-		192: withPattern,
-		193: withTypePattern,
-		194: withRecordPattern,
-		195: withRecordPatternBody,
-		196: withRecordPatternComponent,
-		197: withGuard,
-		199: withBlock,
-		200: withExpressionStatement,
-		201: withLabeledStatement,
-		202: withAssertStatement,
-		203: withDoStatement,
-		204: withBreakStatement,
-		205: withContinueStatement,
-		206: withReturnStatement,
-		207: withYieldStatement,
-		208: withSynchronizedStatement,
-		209: withThrowStatement,
-		211: withCatchClause,
-		212: withCatchFormalParameter,
-		214: withFinallyClause,
-		215: withTryWithResourcesStatement,
-		216: withResourceSpecification,
-		217: withResource,
-		218: withIfStatement,
-		219: withWhileStatement,
-		220: withForStatement,
-		221: withEnhancedForStatement,
-		223: withMarkerAnnotation,
-		224: withAnnotation,
-		225: withAnnotationArgumentList,
-		226: withElementValuePair,
-		228: withElementValueArrayInitializer,
-		230: withModuleDeclaration,
-		231: withModuleBody,
-		233: withRequiresModuleDirective,
-		235: withExportsModuleDirective,
-		236: withOpensModuleDirective,
-		237: withUsesModuleDirective,
-		238: withProvidesModuleDirective,
-		239: withPackageDeclaration,
-		240: withImportDeclaration,
-		241: withAsterisk,
-		242: withEnumDeclaration,
-		243: withEnumBody,
-		244: withEnumBodyDeclarations,
-		245: withEnumConstant,
-		246: withClassDeclaration,
-		247: withModifiers,
-		248: withTypeParameters,
-		249: withTypeParameter,
-		250: withTypeBound,
-		251: withSuperclass,
-		252: withSuperInterfaces,
-		253: withTypeList,
-		254: withPermits,
-		255: withClassBody,
-		256: withStaticInitializer,
-		257: withConstructorDeclaration,
-		259: withConstructorBody,
-		261: withScopedIdentifier,
-		262: withFieldDeclaration,
-		263: withRecordDeclaration,
-		264: withAnnotationTypeDeclaration,
-		265: withAnnotationTypeBody,
-		266: withAnnotationTypeElementDeclaration,
-		268: withInterfaceDeclaration,
-		269: withExtendsInterfaces,
-		270: withInterfaceBody,
-		271: withConstantDeclaration,
-		273: withVariableDeclarator,
-		275: withArrayInitializer,
-		278: withAnnotatedType,
-		279: withScopedTypeIdentifier,
-		280: withGenericType,
-		281: withArrayType,
-		286: withFormalParameters,
-		287: withFormalParameter,
-		288: withReceiverParameter,
-		289: withSpreadParameter,
-		290: withThrows,
-		291: withLocalVariableDeclaration,
-		292: withMethodDeclaration,
-		293: withCompactConstructorDeclaration,
-		296: withResources,
-		297: withElementValues,
-		298: withEnumConstants,
-		299: withVariableInitializers,
-		302: withSwitchExpressionRule,
-		303: withSwitchStatementRule,
-		304: withCaseLabel,
-		307: withWildcardBound,
-		308: withQualifiedSuperConstructor,
-		309: withFormalParametersElements,
-		311: withDimension,
-		312: withEnhancedForVariable,
-		313: withIntersectionType,
-		314: withUnionType,
-		315: withQualifiedSuper,
-		316: withQualifiedThis,
-		318: withArrayCreationExpressionSized,
-		319: withArrayCreationExpressionInitialized,
-		320: withMethodInvocationMember,
-		321: withExplicitConstructorInvocationUnqualified,
-		322: withExplicitConstructorInvocationQualified,
-		323: withForStatementExpressions,
-		324: withObjectCreationExpressionQualified,
-		325: withResourceDeclaration,
-		326: withStringLiteralLine,
-		327: withStringLiteralTextBlock,
-		328: withTryStatementCatches,
-		329: withTryStatementFinally,
-		330: withUpdateExpressionPostfix,
-		331: withUpdateExpressionPrefix,
-		334: withSwitchStatement,
-		335: withSwitchExpressionBlock,
-		336: withSwitchStatementBlock,
-		339: withFormalParametersElementsReceiver,
-		340: withFormalParametersElementsReceiverGroup
+		117: withLineComment,
+		118: withBlockComment,
+		134: withCharacterLiteralPlain,
+		135: withCharacterLiteralEscapedSimple,
+		136: withCharacterLiteralEscapedOctal,
+		137: withCharacterLiteralEscapedUnicodeFixed,
+		138: withDecimalFloatingPointLiteralPoint,
+		139: withDecimalFloatingPointLiteralLeadingPoint,
+		140: withDecimalFloatingPointLiteralScientific,
+		141: withDecimalFloatingPointLiteralSuffixed,
+		142: withEscapeSequenceSimple,
+		143: withEscapeSequenceOctal,
+		144: withEscapeSequenceUnicodeFixed,
+		145: withEscapeSequenceLineBreak,
+		156: withProgram,
+		165: withStringInterpolation,
+		168: withCastExpression,
+		169: withAssignmentExpression,
+		170: withBinaryExpression,
+		171: withInstanceofExpression,
+		172: withLambdaExpression,
+		173: withInferredParameters,
+		174: withTernaryExpression,
+		175: withUnaryExpression,
+		179: withDimensionsExpr,
+		180: withParenthesizedExpression,
+		181: withClassLiteral,
+		182: withObjectCreationExpression,
+		183: withUnqualifiedObjectCreationExpression,
+		184: withFieldAccess,
+		185: withTemplateExpression,
+		186: withArrayAccess,
+		187: withMethodInvocation,
+		188: withArgumentList,
+		189: withMethodReference,
+		190: withTypeArguments,
+		191: withWildcard,
+		192: withDimensions,
+		193: withSwitchExpression,
+		194: withSwitchBlockStatementGroup,
+		196: withPattern,
+		197: withTypePattern,
+		198: withRecordPattern,
+		199: withRecordPatternBody,
+		200: withRecordPatternComponent,
+		201: withGuard,
+		203: withBlock,
+		204: withExpressionStatement,
+		205: withLabeledStatement,
+		206: withAssertStatement,
+		207: withDoStatement,
+		208: withBreakStatement,
+		209: withContinueStatement,
+		210: withReturnStatement,
+		211: withYieldStatement,
+		212: withSynchronizedStatement,
+		213: withThrowStatement,
+		215: withCatchClause,
+		216: withCatchFormalParameter,
+		218: withFinallyClause,
+		219: withTryWithResourcesStatement,
+		220: withResourceSpecification,
+		221: withResource,
+		222: withIfStatement,
+		223: withWhileStatement,
+		224: withForStatement,
+		225: withEnhancedForStatement,
+		227: withMarkerAnnotation,
+		228: withAnnotation,
+		229: withAnnotationArgumentList,
+		230: withElementValuePair,
+		232: withElementValueArrayInitializer,
+		234: withModuleDeclaration,
+		235: withModuleBody,
+		237: withRequiresModuleDirective,
+		239: withExportsModuleDirective,
+		240: withOpensModuleDirective,
+		241: withUsesModuleDirective,
+		242: withProvidesModuleDirective,
+		243: withPackageDeclaration,
+		244: withImportDeclaration,
+		245: withAsterisk,
+		246: withEnumDeclaration,
+		247: withEnumBody,
+		248: withEnumBodyDeclarations,
+		249: withEnumConstant,
+		250: withClassDeclaration,
+		251: withModifiers,
+		252: withTypeParameters,
+		253: withTypeParameter,
+		254: withTypeBound,
+		255: withSuperclass,
+		256: withSuperInterfaces,
+		257: withTypeList,
+		258: withPermits,
+		259: withClassBody,
+		260: withStaticInitializer,
+		261: withConstructorDeclaration,
+		263: withConstructorBody,
+		265: withScopedIdentifier,
+		266: withFieldDeclaration,
+		267: withRecordDeclaration,
+		268: withAnnotationTypeDeclaration,
+		269: withAnnotationTypeBody,
+		270: withAnnotationTypeElementDeclaration,
+		272: withInterfaceDeclaration,
+		273: withExtendsInterfaces,
+		274: withInterfaceBody,
+		275: withConstantDeclaration,
+		277: withVariableDeclarator,
+		279: withArrayInitializer,
+		282: withAnnotatedType,
+		283: withScopedTypeIdentifier,
+		284: withGenericType,
+		285: withArrayType,
+		290: withFormalParameters,
+		291: withFormalParameter,
+		292: withReceiverParameter,
+		293: withSpreadParameter,
+		294: withThrows,
+		295: withLocalVariableDeclaration,
+		296: withMethodDeclaration,
+		297: withCompactConstructorDeclaration,
+		300: withResources,
+		301: withElementValues,
+		302: withEnumConstants,
+		303: withVariableInitializers,
+		306: withSwitchExpressionRule,
+		307: withSwitchStatementRule,
+		311: withWildcardBound,
+		312: withQualifiedSuperConstructor,
+		313: withFormalParametersElements,
+		315: withDimension,
+		316: withEnhancedForVariable,
+		317: withIntersectionType,
+		318: withUnionType,
+		319: withQualifiedSuper,
+		320: withQualifiedThis,
+		322: withArrayCreationExpressionSized,
+		323: withArrayCreationExpressionInitialized,
+		324: withCaseLabelConstant,
+		325: withCaseLabelPattern,
+		327: withMethodInvocationMember,
+		328: withExplicitConstructorInvocationUnqualified,
+		329: withExplicitConstructorInvocationQualified,
+		330: withForStatementExpressions,
+		331: withObjectCreationExpressionQualified,
+		332: withResourceDeclaration,
+		333: withStringLiteralLine,
+		334: withStringLiteralTextBlock,
+		335: withTryStatementCatches,
+		336: withTryStatementFinally,
+		337: withUpdateExpressionPostfix,
+		338: withUpdateExpressionPrefix,
+		341: withSwitchStatement,
+		342: withSwitchExpressionBlock,
+		343: withSwitchStatementBlock,
+		346: withFormalParametersElementsReceiver,
+		347: withFormalParametersElementsReceiverGroup
 	}),
 	words: Object.freeze({
 		2: 5,
@@ -22032,161 +22383,165 @@ export const builtViews: BuiltViews = Object.freeze({
 		4: 5,
 		5: 6,
 		6: 5,
-		9: 4,
+		117: 4,
 		118: 4,
-		119: 4,
-		135: 9,
-		136: 8,
-		137: 8,
-		138: 5,
-		139: 4,
-		140: 4,
-		141: 4,
+		134: 4,
+		135: 4,
+		136: 4,
+		137: 4,
+		138: 9,
+		139: 8,
+		140: 8,
+		141: 5,
 		142: 4,
-		153: 4,
-		161: 3,
-		164: 4,
-		165: 5,
-		166: 5,
-		167: 4,
+		143: 4,
+		144: 4,
+		145: 4,
+		156: 4,
+		165: 3,
 		168: 4,
-		169: 3,
+		169: 5,
 		170: 5,
 		171: 4,
+		172: 4,
+		173: 3,
+		174: 5,
 		175: 4,
-		176: 3,
-		177: 3,
-		178: 3,
-		179: 7,
-		180: 4,
-		181: 4,
-		182: 4,
-		183: 4,
-		184: 3,
-		185: 5,
-		186: 3,
+		179: 4,
+		180: 3,
+		181: 3,
+		182: 3,
+		183: 7,
+		184: 4,
+		185: 4,
+		186: 4,
 		187: 4,
 		188: 3,
-		189: 4,
-		190: 4,
+		189: 5,
+		190: 3,
+		191: 4,
 		192: 3,
-		193: 5,
+		193: 4,
 		194: 4,
-		195: 3,
 		196: 3,
-		197: 3,
+		197: 5,
+		198: 4,
 		199: 3,
 		200: 3,
-		201: 4,
-		202: 4,
-		203: 4,
+		201: 3,
+		203: 3,
 		204: 3,
-		205: 3,
-		206: 3,
-		207: 3,
-		208: 4,
+		205: 4,
+		206: 4,
+		207: 4,
+		208: 3,
 		209: 3,
-		211: 4,
-		212: 6,
-		214: 3,
-		215: 6,
-		216: 3,
-		217: 3,
-		218: 5,
-		219: 4,
-		220: 6,
-		221: 5,
-		223: 3,
-		224: 4,
-		225: 3,
-		226: 4,
-		228: 3,
-		230: 6,
-		231: 3,
-		233: 4,
-		235: 4,
-		236: 4,
-		237: 3,
-		238: 4,
+		210: 3,
+		211: 3,
+		212: 4,
+		213: 3,
+		215: 4,
+		216: 6,
+		218: 3,
+		219: 6,
+		220: 3,
+		221: 3,
+		222: 5,
+		223: 4,
+		224: 6,
+		225: 5,
+		227: 3,
+		228: 4,
+		229: 3,
+		230: 4,
+		232: 3,
+		234: 6,
+		235: 3,
+		237: 4,
 		239: 4,
 		240: 4,
 		241: 3,
-		242: 6,
+		242: 4,
 		243: 4,
-		244: 3,
-		245: 6,
-		246: 9,
-		247: 3,
+		244: 4,
+		245: 3,
+		246: 6,
+		247: 4,
 		248: 3,
-		249: 5,
-		250: 3,
+		249: 6,
+		250: 9,
 		251: 3,
 		252: 3,
-		253: 3,
+		253: 5,
 		254: 3,
 		255: 3,
 		256: 3,
-		257: 8,
+		257: 3,
+		258: 3,
 		259: 3,
-		261: 4,
-		262: 5,
-		263: 8,
-		264: 5,
-		265: 3,
-		266: 7,
-		268: 8,
+		260: 3,
+		261: 8,
+		263: 3,
+		265: 4,
+		266: 5,
+		267: 8,
+		268: 5,
 		269: 3,
-		270: 3,
-		271: 5,
-		273: 5,
-		275: 3,
-		278: 4,
-		279: 4,
-		280: 4,
-		281: 4,
-		286: 3,
-		287: 6,
-		288: 5,
-		289: 6,
+		270: 7,
+		272: 8,
+		273: 3,
+		274: 3,
+		275: 5,
+		277: 5,
+		279: 3,
+		282: 4,
+		283: 4,
+		284: 4,
+		285: 4,
 		290: 3,
-		291: 5,
-		292: 11,
-		293: 5,
-		296: 3,
-		297: 3,
-		298: 3,
-		299: 3,
-		302: 4,
-		303: 4,
-		304: 5,
+		291: 6,
+		292: 5,
+		293: 6,
+		294: 3,
+		295: 5,
+		296: 11,
+		297: 5,
+		300: 3,
+		301: 3,
+		302: 3,
+		303: 3,
+		306: 4,
 		307: 4,
-		308: 4,
-		309: 3,
-		311: 3,
-		312: 6,
+		311: 4,
+		312: 4,
 		313: 3,
-		314: 3,
 		315: 3,
-		316: 3,
-		318: 6,
-		319: 6,
-		320: 5,
-		321: 5,
-		322: 4,
-		323: 3,
-		324: 8,
-		325: 7,
-		326: 3,
-		327: 4,
-		328: 4,
-		329: 5,
-		330: 4,
-		331: 4,
+		316: 6,
+		317: 3,
+		318: 3,
+		319: 3,
+		320: 3,
+		322: 6,
+		323: 6,
+		324: 4,
+		325: 4,
+		327: 5,
+		328: 5,
+		329: 4,
+		330: 3,
+		331: 8,
+		332: 7,
+		333: 3,
 		334: 4,
-		335: 3,
-		336: 3,
-		339: 4,
-		340: 3
+		335: 4,
+		336: 5,
+		337: 4,
+		338: 4,
+		341: 4,
+		342: 3,
+		343: 3,
+		346: 4,
+		347: 3
 	}),
 	cells: Object.freeze({
 		2: 2,
@@ -22194,9 +22549,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		4: 2,
 		5: 2,
 		6: 2,
-		9: 2,
+		117: 2,
 		118: 2,
-		119: 2,
+		134: 2,
 		135: 2,
 		136: 2,
 		137: 2,
@@ -22205,20 +22560,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		140: 2,
 		141: 2,
 		142: 2,
-		153: 2,
-		161: 2,
-		164: 2,
+		143: 2,
+		144: 2,
+		145: 2,
+		156: 2,
 		165: 2,
-		166: 2,
-		167: 2,
 		168: 2,
 		169: 2,
 		170: 2,
 		171: 2,
+		172: 2,
+		173: 2,
+		174: 2,
 		175: 2,
-		176: 2,
-		177: 2,
-		178: 2,
 		179: 2,
 		180: 2,
 		181: 2,
@@ -22231,16 +22585,16 @@ export const builtViews: BuiltViews = Object.freeze({
 		188: 2,
 		189: 2,
 		190: 2,
+		191: 2,
 		192: 2,
-		193: 3,
+		193: 2,
 		194: 2,
-		195: 2,
 		196: 2,
-		197: 2,
+		197: 3,
+		198: 2,
 		199: 2,
 		200: 2,
 		201: 2,
-		202: 2,
 		203: 2,
 		204: 2,
 		205: 2,
@@ -22248,34 +22602,34 @@ export const builtViews: BuiltViews = Object.freeze({
 		207: 2,
 		208: 2,
 		209: 2,
+		210: 2,
 		211: 2,
 		212: 2,
-		214: 2,
+		213: 2,
 		215: 2,
 		216: 2,
-		217: 2,
 		218: 2,
 		219: 2,
 		220: 2,
 		221: 2,
+		222: 2,
 		223: 2,
 		224: 2,
 		225: 2,
-		226: 2,
+		227: 2,
 		228: 2,
-		230: 3,
-		231: 2,
-		233: 2,
+		229: 2,
+		230: 2,
+		232: 2,
+		234: 3,
 		235: 2,
-		236: 2,
 		237: 2,
-		238: 2,
 		239: 2,
-		240: 3,
+		240: 2,
 		241: 2,
 		242: 2,
 		243: 2,
-		244: 2,
+		244: 3,
 		245: 2,
 		246: 2,
 		247: 2,
@@ -22289,66 +22643,71 @@ export const builtViews: BuiltViews = Object.freeze({
 		255: 2,
 		256: 2,
 		257: 2,
+		258: 2,
 		259: 2,
+		260: 2,
 		261: 2,
-		262: 2,
 		263: 2,
-		264: 2,
 		265: 2,
 		266: 2,
+		267: 2,
 		268: 2,
 		269: 2,
 		270: 2,
-		271: 2,
+		272: 2,
 		273: 2,
+		274: 2,
 		275: 2,
-		278: 2,
+		277: 2,
 		279: 2,
-		280: 2,
-		281: 2,
-		286: 2,
-		287: 2,
-		288: 2,
-		289: 2,
+		282: 2,
+		283: 2,
+		284: 2,
+		285: 2,
 		290: 2,
 		291: 2,
 		292: 2,
 		293: 2,
+		294: 2,
+		295: 2,
 		296: 2,
 		297: 2,
-		298: 2,
-		299: 2,
+		300: 2,
+		301: 2,
 		302: 2,
 		303: 2,
-		304: 3,
+		306: 2,
 		307: 2,
-		308: 2,
-		309: 2,
 		311: 2,
 		312: 2,
 		313: 2,
-		314: 2,
 		315: 2,
 		316: 2,
+		317: 2,
 		318: 2,
 		319: 2,
 		320: 2,
-		321: 2,
 		322: 2,
 		323: 2,
-		324: 2,
+		324: 3,
 		325: 2,
-		326: 2,
 		327: 2,
 		328: 2,
 		329: 2,
 		330: 2,
 		331: 2,
+		332: 2,
+		333: 2,
 		334: 2,
 		335: 2,
 		336: 2,
-		339: 2,
-		340: 2
+		337: 2,
+		338: 2,
+		341: 2,
+		342: 2,
+		343: 2,
+		346: 2,
+		347: 2
 	}),
 	places: Object.freeze({
 		2: [
@@ -22373,10 +22732,13 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_content'],
 			[3, false, '_suffix']
 		],
-		9: [[2, false, '_content']],
+		117: [[2, false, '_content']],
 		118: [[2, false, '_content']],
-		119: [[2, false, '_content']],
-		135: [
+		134: [[2, false, '_content']],
+		135: [[2, false, '_content']],
+		136: [[2, false, '_content']],
+		137: [[2, false, '_content']],
+		138: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
@@ -22384,252 +22746,252 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_exponent'],
 			[7, false, '_suffix']
 		],
-		136: [
+		139: [
 			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent'],
 			[6, false, '_suffix']
 		],
-		137: [
+		140: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent'],
 			[6, false, '_suffix']
 		],
-		138: [
+		141: [
 			[2, false, '_content'],
 			[3, false, '_suffix']
 		],
-		139: [[2, false, '_content']],
-		140: [[2, false, '_content']],
-		141: [[2, false, '_content']],
 		142: [[2, false, '_content']],
-		153: [
+		143: [[2, false, '_content']],
+		144: [[2, false, '_content']],
+		145: [[2, false, '_content']],
+		156: [
 			[2, false, '_package'],
 			[3, true, '_statements']
 		],
-		161: [[2, false, '_expression']],
-		164: [
+		165: [[2, false, '_expression']],
+		168: [
 			[2, false, '_type'],
 			[3, false, '_expression']
 		],
-		165: [
+		169: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		166: [
+		170: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		167: [
+		171: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		168: [
+		172: [
 			[2, false, '_parameters'],
 			[3, false, '_body']
 		],
-		169: [[2, true, '_element']],
-		170: [
+		173: [[2, true, '_element']],
+		174: [
 			[2, false, '_condition'],
 			[3, false, '_consequence'],
 			[4, false, '_alternative']
 		],
-		171: [
+		175: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		175: [
+		179: [
 			[2, true, '_attributes'],
 			[3, false, '_length']
 		],
-		176: [[2, false, '_expression']],
-		177: [[2, false, '_type']],
-		178: [[2, false, '_content']],
-		179: [
+		180: [[2, false, '_expression']],
+		181: [[2, false, '_type']],
+		182: [[2, false, '_content']],
+		183: [
 			[2, false, '_type_arguments'],
 			[3, true, '_attributes'],
 			[4, false, '_callee'],
 			[5, false, '_arguments'],
 			[6, false, '_body']
 		],
-		180: [
+		184: [
 			[2, false, '_object'],
 			[3, false, '_property']
 		],
-		181: [
+		185: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
-		182: [
+		186: [
 			[2, false, '_object'],
 			[3, false, '_index']
 		],
-		183: [
+		187: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
-		184: [[2, true, '_expression']],
-		185: [
+		188: [[2, true, '_expression']],
+		189: [
 			[2, false, '_object'],
 			[3, false, '_type_arguments'],
 			[4, false, '_method']
 		],
-		186: [[2, true, '_element']],
-		187: [
+		190: [[2, true, '_element']],
+		191: [
 			[2, true, '_attributes'],
 			[3, false, '_wildcard_bound']
 		],
-		188: [[2, true, '_dimension']],
-		189: [
+		192: [[2, true, '_dimension']],
+		193: [
 			[2, false, '_value'],
 			[3, false, '_body']
 		],
-		190: [
+		194: [
 			[2, false, '_switch_label'],
 			[3, true, '_statements']
 		],
-		192: [[2, false, '_content']],
-		193: [
+		196: [[2, false, '_content']],
+		197: [
 			[2, 0, '_final'],
 			[3, false, '_type'],
 			[4, false, '_name']
 		],
-		194: [
+		198: [
 			[2, false, '_type'],
 			[3, false, '_arguments']
 		],
-		195: [[2, true, '_element']],
-		196: [[2, false, '_content']],
-		197: [[2, false, '_expression']],
-		199: [[2, true, '_statements']],
-		200: [[2, false, '_expression']],
-		201: [
+		199: [[2, true, '_element']],
+		200: [[2, false, '_content']],
+		201: [[2, false, '_expression']],
+		203: [[2, true, '_statements']],
+		204: [[2, false, '_expression']],
+		205: [
 			[2, false, '_label'],
 			[3, false, '_body']
 		],
-		202: [
+		206: [
 			[2, false, '_condition'],
 			[3, false, '_message']
 		],
-		203: [
+		207: [
 			[2, false, '_body'],
 			[3, false, '_condition']
 		],
-		204: [[2, false, '_label']],
-		205: [[2, false, '_label']],
-		206: [[2, false, '_expression']],
-		207: [[2, false, '_expression']],
-		208: [
+		208: [[2, false, '_label']],
+		209: [[2, false, '_label']],
+		210: [[2, false, '_expression']],
+		211: [[2, false, '_expression']],
+		212: [
 			[2, false, '_value'],
 			[3, false, '_body']
 		],
-		209: [[2, false, '_expression']],
-		211: [
+		213: [[2, false, '_expression']],
+		215: [
 			[2, false, '_parameter'],
 			[3, false, '_body']
 		],
-		212: [
+		216: [
 			[2, false, '_modifiers'],
 			[3, false, '_type'],
 			[4, false, '_name'],
 			[5, false, '_dimensions']
 		],
-		214: [[2, false, '_body']],
-		215: [
+		218: [[2, false, '_body']],
+		219: [
 			[2, false, '_resources'],
 			[3, false, '_body'],
 			[4, true, '_handlers'],
 			[5, false, '_finally_clause']
 		],
-		216: [[2, false, '_resources']],
-		217: [[2, false, '_content']],
-		218: [
+		220: [[2, false, '_resources']],
+		221: [[2, false, '_content']],
+		222: [
 			[2, false, '_condition'],
 			[3, false, '_consequence'],
 			[4, false, '_alternative']
 		],
-		219: [
+		223: [
 			[2, false, '_condition'],
 			[3, false, '_body']
 		],
-		220: [
+		224: [
 			[2, false, '_initializers'],
 			[3, false, '_condition'],
 			[4, true, '_increments'],
 			[5, false, '_body']
 		],
-		221: [
+		225: [
 			[2, false, '_target'],
 			[3, false, '_iterable'],
 			[4, false, '_body']
 		],
-		223: [[2, false, '_path']],
-		224: [
+		227: [[2, false, '_path']],
+		228: [
 			[2, false, '_path'],
 			[3, false, '_arguments']
 		],
-		225: [[2, true, '_content']],
-		226: [
+		229: [[2, true, '_content']],
+		230: [
 			[2, false, '_parameter'],
 			[3, false, '_value']
 		],
-		228: [[2, false, '_element_values']],
-		230: [
+		232: [[2, false, '_element_values']],
+		234: [
 			[3, true, '_attributes'],
 			[2, 0, '_reflective'],
 			[4, false, '_name'],
 			[5, false, '_body']
 		],
-		231: [[2, true, '_module_directives']],
-		233: [
+		235: [[2, true, '_module_directives']],
+		237: [
 			[2, true, '_modifiers'],
 			[3, false, '_module']
 		],
-		235: [
+		239: [
 			[2, false, '_package'],
 			[3, true, '_modules']
 		],
-		236: [
+		240: [
 			[2, false, '_package'],
 			[3, true, '_modules']
 		],
-		237: [[2, false, '_service']],
-		238: [
+		241: [[2, false, '_service']],
+		242: [
 			[2, false, '_service'],
 			[3, true, '_providers']
 		],
-		239: [
+		243: [
 			[2, true, '_attributes'],
 			[3, false, '_name']
 		],
-		240: [
+		244: [
 			[2, 0, '_static'],
 			[3, false, '_argument']
 		],
-		241: [[2, false, '_path']],
-		242: [
+		245: [[2, false, '_path']],
+		246: [
 			[2, false, '_modifiers'],
 			[3, false, '_name'],
 			[4, false, '_implements'],
 			[5, false, '_body']
 		],
-		243: [
+		247: [
 			[2, false, '_enum_constants'],
 			[3, false, '_enum_body_declarations']
 		],
-		244: [[2, true, '_class_body_declarations']],
-		245: [
+		248: [[2, true, '_class_body_declarations']],
+		249: [
 			[2, false, '_modifiers'],
 			[3, false, '_name'],
 			[4, false, '_arguments'],
 			[5, false, '_body']
 		],
-		246: [
+		250: [
 			[2, false, '_modifiers'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -22638,21 +23000,21 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_permitting'],
 			[8, false, '_body']
 		],
-		247: [[2, true, '_elements']],
-		248: [[2, true, '_type_parameter']],
-		249: [
+		251: [[2, true, '_elements']],
+		252: [[2, true, '_type_parameter']],
+		253: [
 			[2, true, '_attributes'],
 			[3, false, '_name'],
 			[4, false, '_bounds']
 		],
-		250: [[2, true, '_type']],
-		251: [[2, false, '_type']],
-		252: [[2, false, '_type_list']],
-		253: [[2, true, '_type']],
-		254: [[2, false, '_type_list']],
-		255: [[2, true, '_class_body_declarations']],
-		256: [[2, false, '_body']],
-		257: [
+		254: [[2, true, '_type']],
+		255: [[2, false, '_type']],
+		256: [[2, false, '_type_list']],
+		257: [[2, true, '_type']],
+		258: [[2, false, '_type_list']],
+		259: [[2, true, '_class_body_declarations']],
+		260: [[2, false, '_body']],
+		261: [
 			[2, false, '_modifiers'],
 			[3, false, '_type_parameters'],
 			[4, false, '_name'],
@@ -22660,17 +23022,17 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_thrown'],
 			[7, false, '_body']
 		],
-		259: [[2, true, '_statements']],
-		261: [
+		263: [[2, true, '_statements']],
+		265: [
 			[2, false, '_qualifier'],
 			[3, false, '_name']
 		],
-		262: [
+		266: [
 			[2, false, '_modifiers'],
 			[3, false, '_type'],
 			[4, true, '_declarator']
 		],
-		263: [
+		267: [
 			[2, false, '_modifiers'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -22678,20 +23040,20 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_implements'],
 			[7, false, '_body']
 		],
-		264: [
+		268: [
 			[2, false, '_modifiers'],
 			[3, false, '_name'],
 			[4, false, '_body']
 		],
-		265: [[2, true, '_elements']],
-		266: [
+		269: [[2, true, '_elements']],
+		270: [
 			[2, false, '_modifiers'],
 			[3, false, '_return_type'],
 			[4, false, '_name'],
 			[5, false, '_dimensions'],
 			[6, false, '_default_value']
 		],
-		268: [
+		272: [
 			[2, false, '_modifiers'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -22699,60 +23061,60 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_permitting'],
 			[7, false, '_body']
 		],
-		269: [[2, false, '_type_list']],
-		270: [[2, true, '_elements']],
-		271: [
+		273: [[2, false, '_type_list']],
+		274: [[2, true, '_elements']],
+		275: [
 			[2, false, '_modifiers'],
 			[3, false, '_type'],
 			[4, true, '_declarator']
 		],
-		273: [
+		277: [
 			[2, false, '_name'],
 			[3, false, '_dimensions'],
 			[4, false, '_value']
 		],
-		275: [[2, false, '_variable_initializers']],
-		278: [
+		279: [[2, false, '_variable_initializers']],
+		282: [
 			[2, true, '_attributes'],
 			[3, false, '_type']
 		],
-		279: [
+		283: [
 			[2, false, '_qualifier'],
 			[3, false, '_name']
 		],
-		280: [
+		284: [
 			[2, false, '_type'],
 			[3, false, '_type_arguments']
 		],
-		281: [
+		285: [
 			[2, false, '_element'],
 			[3, true, '_attributes']
 		],
-		286: [[2, false, '_elements']],
-		287: [
+		290: [[2, false, '_elements']],
+		291: [
 			[2, false, '_modifiers'],
 			[3, false, '_type'],
 			[4, false, '_name'],
 			[5, false, '_dimensions']
 		],
-		288: [
+		292: [
 			[2, true, '_attributes'],
 			[3, false, '_type'],
 			[4, false, '_qualifier']
 		],
-		289: [
+		293: [
 			[2, false, '_modifiers'],
 			[3, false, '_type'],
 			[4, true, '_attributes'],
 			[5, false, '_name']
 		],
-		290: [[2, true, '_type']],
-		291: [
+		294: [[2, true, '_type']],
+		295: [
 			[2, false, '_modifiers'],
 			[3, false, '_type'],
 			[4, true, '_declarator']
 		],
-		292: [
+		296: [
 			[2, false, '_modifiers'],
 			[3, false, '_type_parameters'],
 			[4, true, '_attributes'],
@@ -22763,88 +23125,91 @@ export const builtViews: BuiltViews = Object.freeze({
 			[9, false, '_thrown'],
 			[10, false, '_body']
 		],
-		293: [
+		297: [
 			[2, false, '_modifiers'],
 			[3, false, '_name'],
 			[4, false, '_body']
 		],
-		296: [
+		300: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		297: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		298: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		299: [
+		301: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
 		302: [
-			[2, false, '_switch_label'],
-			[3, false, '_body']
+			[2, true, '_item'],
+			['side', true, false]
 		],
 		303: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		306: [
 			[2, false, '_switch_label'],
 			[3, false, '_body']
 		],
-		304: [
-			[3, true, '_labels'],
-			[2, 0, '_default_label'],
-			[4, false, '_guard']
-		],
 		307: [
+			[2, false, '_switch_label'],
+			[3, false, '_body']
+		],
+		311: [
 			[2, false, '_upper_bound'],
 			[3, false, '_lower_bound']
 		],
-		308: [
+		312: [
 			[2, false, '_object'],
 			[3, false, '_type_arguments']
 		],
-		309: [[2, true, '_item']],
-		311: [[2, true, '_attributes']],
-		312: [
+		313: [[2, true, '_item']],
+		315: [[2, true, '_attributes']],
+		316: [
 			[2, false, '_modifiers'],
 			[3, false, '_type'],
 			[4, false, '_name'],
 			[5, false, '_dimensions']
 		],
-		313: [[2, true, '_types']],
-		314: [[2, true, '_types']],
-		315: [[2, false, '_object']],
-		316: [[2, false, '_object']],
-		318: [
+		317: [[2, true, '_types']],
+		318: [[2, true, '_types']],
+		319: [[2, false, '_object']],
+		320: [[2, false, '_object']],
+		322: [
 			[2, true, '_attributes'],
 			[3, false, '_type'],
 			[4, true, '_lengths'],
 			[5, false, '_dimensions']
 		],
-		319: [
+		323: [
 			[2, true, '_attributes'],
 			[3, false, '_type'],
 			[4, false, '_dimensions'],
 			[5, false, '_value']
 		],
-		320: [
+		324: [
+			[3, true, '_labels'],
+			[2, 0, '_default_label']
+		],
+		325: [
+			[2, true, '_labels'],
+			[3, false, '_guard']
+		],
+		327: [
 			[2, false, '_object'],
 			[3, false, '_type_arguments'],
 			[4, false, '_property']
 		],
-		321: [
+		328: [
 			[2, false, '_type_arguments'],
 			[3, false, '_callee'],
 			[4, false, '_arguments']
 		],
-		322: [
+		329: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
-		323: [[2, true, '_init']],
-		324: [
+		330: [[2, true, '_init']],
+		331: [
 			[2, false, '_object'],
 			[3, false, '_type_arguments'],
 			[4, true, '_attributes'],
@@ -22852,51 +23217,51 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_arguments'],
 			[7, false, '_body']
 		],
-		325: [
+		332: [
 			[2, false, '_modifiers'],
 			[3, false, '_type'],
 			[4, false, '_name'],
 			[5, false, '_dimensions'],
 			[6, false, '_value']
 		],
-		326: [[2, true, '_elements']],
-		327: [
+		333: [[2, true, '_elements']],
+		334: [
 			[2, false, '_white_space'],
 			[3, true, '_elements']
 		],
-		328: [
+		335: [
 			[2, false, '_body'],
 			[3, true, '_handlers']
 		],
-		329: [
+		336: [
 			[2, false, '_body'],
 			[3, true, '_handlers'],
 			[4, false, '_finally_clause']
 		],
-		330: [
+		337: [
 			[2, false, '_argument'],
 			[3, false, '_operator']
 		],
-		331: [
+		338: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		334: [
+		341: [
 			[2, false, '_value'],
 			[3, false, '_body']
 		],
-		335: [[2, true, '_content']],
-		336: [[2, true, '_content']],
-		339: [
+		342: [[2, true, '_content']],
+		343: [[2, true, '_content']],
+		346: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		340: [[2, false, '_elements']]
+		347: [[2, false, '_elements']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,
-		12: leafStringFragment,
-		133: leafTextBlockWhiteSpace,
-		160: leafMultilineStringFragment
+		11: leafStringFragment,
+		131: leafTextBlockWhiteSpace,
+		164: leafMultilineStringFragment
 	})
 });

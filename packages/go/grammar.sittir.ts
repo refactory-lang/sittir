@@ -2,6 +2,7 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { FieldRule, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
+import { decimalExponent } from '../codegen/src/dsl/shared-numbers.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference, reauthored, replace, role, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
@@ -142,13 +143,11 @@ const OCTAL_DIGITS = /_?[0-7](_?[0-7])*/;
 const HEX_DIGITS = /_?[0-9a-fA-F](_?[0-9a-fA-F])*/;
 const HEX_FLOAT = /0[xX](_?[0-9a-fA-F](_?[0-9a-fA-F])*(\.([0-9a-fA-F](_?[0-9a-fA-F])*)?)?|\.[0-9a-fA-F](_?[0-9a-fA-F])*)[pP][+-]?[0-9](_?[0-9])*/;
 
-const exponentPart = () => seq(field('marker', choice('e', 'E')), field('exponent_sign', optional(choice('-', '+'))), field('exponent', DECIMAL_DIGITS));
+const pointFloat = () => seq(field('integer', DECIMAL_DIGITS), '.', field('fraction', optional(DECIMAL_DIGITS)), optional(decimalExponent(DECIMAL_DIGITS)));
 
-const pointFloat = () => seq(field('integer', DECIMAL_DIGITS), '.', field('fraction', optional(DECIMAL_DIGITS)), optional(exponentPart()));
+const leadingPointFloat = () => seq('.', field('fraction', DECIMAL_DIGITS), optional(decimalExponent(DECIMAL_DIGITS)));
 
-const leadingPointFloat = () => seq('.', field('fraction', DECIMAL_DIGITS), optional(exponentPart()));
-
-const scientificFloat = () => seq(field('integer', DECIMAL_DIGITS), exponentPart());
+const scientificFloat = () => seq(field('integer', DECIMAL_DIGITS), decimalExponent(DECIMAL_DIGITS));
 
 type Symbols = Readonly<Record<string, SymbolRule<string>>>;
 
@@ -188,7 +187,8 @@ export default grammar(enrich(base), wire({
 		statement_list: { before: preference('indent'), after: preference('dedent') },
 		type_conversion_expression: { 'trailing_comma:': preference('blank') },
 		int_literal_binary: { 'radix_prefix:': preference('0b') },
-		int_literal_octal: { 'radix_prefix:': preference('0o') },
+		int_literal_octal_prefixed: { 'radix_prefix:': preference('0o') },
+		assignment_statement_plain: { '"="/after': preference('space') },
 		int_literal_hex: { 'radix_prefix:': preference('0x') },
 		imaginary_literal_binary: { 'radix_prefix:': preference('0b') },
 		imaginary_literal_octal: { 'radix_prefix:': preference('0o') },
@@ -217,7 +217,6 @@ export default grammar(enrich(base), wire({
 		type_parameter_list: { before: preference('tight'), '"["/after': preference('tight'), '"]"/before': preference('tight') },
 		binary_expression: { 'operator:/after': preference('space') },
 		short_var_declaration: { '":="/after': preference('space') },
-		assignment_statement_plain: { '"="/after': preference('space') },
 		assignment_statement_compound: { 'operator:/after': preference('space') },
 		var_spec: { '"="/after': preference('space') },
 		keyed_element: { '":"/after': preference('space') },
@@ -357,7 +356,7 @@ export default grammar(enrich(base), wire({
 		),
 		assignment_statement: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($) =>
 			choice(
-				seq(field('left', $.expression_list), '=', field('right', $.expression_list)),
+				seq(field('targets', $.expression_list), '=', field('values', $.expression_list)),
 				seq(field('left', $._expression), field('operator', choice('*=', '/=', '%=', '<<=', '>>=', '&=', '&^=', '+=', '-=', '|=', '^=')), field('right', $._expression))
 			)
 		),
@@ -374,8 +373,7 @@ export default grammar(enrich(base), wire({
 				choice(
 					/0|[1-9](_?[0-9])*/,
 					seq(field('radix_prefix', choice('0b', '0B')), BINARY_DIGITS),
-					seq(field('radix_prefix', choice('0o', '0O')), OCTAL_DIGITS),
-					seq('0', OCTAL_DIGITS),
+					choice(seq(field('radix_prefix', choice('0o', '0O')), OCTAL_DIGITS), seq('0', OCTAL_DIGITS)),
 					seq(field('radix_prefix', choice('0x', '0X')), HEX_DIGITS)
 				)
 			)
@@ -426,8 +424,10 @@ export default grammar(enrich(base), wire({
 		],
 		comment: { 0: variant('line', { default: true }), 1: variant('block') },
 		const_declaration: { 'declarators:/(const_spec_list)': arm.default },
-		const_spec: { '1/0': variant('explicit', { default: true }), 1: variant('implicit', { absent: true }) },
-		default_case: [{ 0: alias('default_case_label') }, { 0: field('labels') }],
+		const_spec: [{ 'value:': field('values') }, { '1/0': variant('explicit', { default: true }), 1: variant('implicit', { absent: true }) }],
+		block: { 'statement_list:': field('statements') },
+		communication_case: { 'statement_list:': field('statements') },
+		default_case: [{ 0: alias('default_case_label') }, { 0: field('labels'), 'statement_list:': field('statements') }],
 		escape_sequence: {
 			0: variant('simple', { default: true }),
 			1: variant('octal'),
@@ -435,6 +435,7 @@ export default grammar(enrich(base), wire({
 			3: variant('unicode_fixed'),
 			4: variant('unicode_wide')
 		},
+		expression_case: { 'value:': field('labels'), 'statement_list:': field('statements') },
 		field_declaration: { '0/0': variant('named', { default: true }), '0/1': variant('embedded') },
 		field_declaration_embedded: {
 			'0/0': blank(),
@@ -469,21 +470,28 @@ export default grammar(enrich(base), wire({
 			0: variant('decimal', { default: true }),
 			1: variant('binary'),
 			2: variant('octal'),
-			3: variant('legacy_octal'),
-			4: variant('hex')
+			'2/0': variant('prefixed', { default: true }),
+			'2/1': variant('legacy'),
+			3: variant('hex')
 		},
 		literal_element: [
 			{ '(literal_value)': ($) => alias(copy('literal_value'), $.elided_literal_value) },
 			{ '(literal_value)': arm.default }
 		],
-		package_clause: { '.': ($) => seq('package', field('name', $._package_identifier), field('terminator', optional(choice($.line_break, ';')))) },
+		package_clause: { '.': ($) => prec.right(seq('package', field('name', $._package_identifier), field('terminator', optional(choice($.line_break, ';'))))) },
+		return_statement: { 'expression_list:': field('values') },
+		short_var_declaration: { 'left:': field('names'), 'right:': field('values') },
+		type_case: { 'statement_list:': field('statements') },
+		type_instantiation_expression: { 2: field('type_arguments') },
+		type_spec: { 'type:': field('value') },
+		_type_switch_header: { 'alias:': field('name') },
 		range_clause: { 0: variant('bare', { default: true }), 1: variant('assign'), 2: variant('define') },
 		receive_statement: {
 			'.': ($) =>
 				choice(
 					variant('bare', field('right', $._expression), { default: true }),
-					variant('assign', seq(field('left', $.expression_list), '=', field('right', $._expression))),
-					variant('define', seq(field('left', $.expression_list), ':=', field('right', $._expression)))
+					variant('assign', seq(field('targets', $.expression_list), '=', field('values', $._expression))),
+					variant('define', seq(field('names', $.expression_list), ':=', field('values', $._expression)))
 				)
 		},
 		rune_literal: {
@@ -499,7 +507,7 @@ export default grammar(enrich(base), wire({
 			'1/2/0/1/1': field('content', /u[0-9a-fA-F]{4}/),
 			'1/3/0/1/1': field('content', /U[0-9a-fA-F]{8}/)
 		},
-		select_statement: { 'elements:/(default_case)': ($) => alias(copy.base('default_case'), $.default_communication_case) },
+		select_statement: { 'elements:/(default_case)': ($) => alias(edit(copy.base('default_case'), { 'statement_list:': field('statements') }), $.default_communication_case) },
 		slice_expression: { '2/0': variant('simple', { default: true }), '2/1': variant('full') },
 		special_argument_list_group: { 0: field('type'), '1/0/1': field('sizes'), '2/0': field('trailing_comma') },
 		type_conversion_expression: { '3/0': field('trailing_comma') },
@@ -512,7 +520,7 @@ export default grammar(enrich(base), wire({
 				)
 		},
 		var_declaration: [{ 1: field('declarators') }, { 'declarators:/(var_spec_list)': arm.default }],
-		var_spec: { '1/0': variant('typed', { default: true }), '1/1': variant('inferred') },
+		var_spec: [{ 'value:': field('values') }, { '1/0': variant('typed', { default: true }), '1/1': variant('inferred') }],
 		source_file_text: { '.': /\n+/ }
 	}
 }));

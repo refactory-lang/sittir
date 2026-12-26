@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { decimalSpelling, integerValue, numberRefusal, numberText } from '../src/number.ts';
-import { floatFrom } from '../src/portable/project-values.ts';
+import { exactDecimalFrom, exactFloatFrom, floatFrom } from '../src/portable/project-values.ts';
 
 describe('numberText', () => {
 	it('writes an integer in the base of the slot with its prefix', () => {
@@ -156,5 +156,35 @@ describe('decimalSpelling', () => {
 		const leading = decimalSpelling(0.5, { fraction: 'fraction' }, false)!;
 		const fraction: string = leading.fraction;
 		expect(fraction).toBe('5');
+	});
+});
+
+describe('exactFloatFrom', () => {
+	it.each([
+		['0.1', 0.1],
+		['2.50', 2.5],
+		['0.0', 0],
+		['1e400', undefined],
+		['1e-400', undefined],
+		['1e-7', 1e-7],
+		['1_000.5e-3', 1.0005],
+		['123456789012345678.0', undefined],
+		['123456789012345680.0', 123456789012345680],
+		['3.141592653589793', Math.PI],
+		['3.14159265358979323846264338327950288', undefined],
+		['0x1p-2', 0.25],
+		['0x1.fffffffffffffp0', 2 - 2 ** -52],
+		['0x1.fffffffffffff8p0', undefined],
+		['0x1p-1074', 5e-324],
+		['0x1p-1075', undefined],
+		['0x1p1024', undefined],
+		['0x0p0', 0]
+	])('reads %s as a number only where the number written out is the same value', (text, value) => {
+		expect(exactFloatFrom(text)).toBe(value);
+	});
+
+	it('reads the parts of a decimal the same way', () => {
+		expect(exactDecimalFrom('3', '14159265358979323846', undefined, undefined)).toBeUndefined();
+		expect(exactDecimalFrom('1', undefined, '3', '-')).toBe(0.001);
 	});
 });

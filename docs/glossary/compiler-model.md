@@ -4074,7 +4074,7 @@ The two sets a leaf kind is stamped with: `leading`, the gap kinds that may stan
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::leafEdgesOf`
 
-A leaf's `LeafEdges`, or nothing when both edges take every gap kind the grammar admits. A gap kind is refused at an edge when its text is not empty and every character of it is one the pattern can begin (or end) with: written there, the lexer would read the text as part of the leaf. `_tight` has no characters and is always taken. A `token.immediate` leaf takes only `_tight` before it. A leaf with no pattern, or one the automaton cannot read, takes every kind at the edge it cannot decide. A grammar that declares no whitespace has no sets.
+A leaf's `LeafEdges`, or nothing when both edges take every gap kind the grammar admits. A gap kind is refused at an edge when its text is not empty and every character of it is one the pattern can begin (or end) with: written there, the lexer would read the text as part of the leaf. `_tight` has no characters and is always taken. A `token.immediate` leaf takes only `_tight` before it. A leaf of fixed text begins and ends with that text's own characters: beside go's `line_break`, whose text is one line break, the lexer reads further line breaks into the leaf, since `\s` is an extra there. A leaf an external scanner gives, whose reach the scanner decides, or a pattern the automaton cannot read, takes every kind at the edge it cannot decide. A grammar that declares no whitespace has no sets.
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::indentChars`
 

@@ -155,6 +155,7 @@ export interface PortableBuildArm {
 	readonly valueless?: true;
 	readonly scalar?: 'integer' | 'float' | 'bigint';
 	readonly numeric?: readonly string[] | PortableDecimalParts;
+	readonly exact?: true;
 	readonly carriesNode?: true;
 	readonly scientific?: true;
 	readonly digits?: { readonly base: 2 | 8 | 10 | 16; readonly affix: string };
@@ -208,6 +209,22 @@ export interface PortableHeldSlot {
 	readonly number: number;
 	readonly kinds: readonly number[];
 	readonly many?: true;
+}
+
+export interface FoldedKinds {
+	readonly membersOf: (kind: number) => readonly number[];
+	readonly displaysOf: (kinds: readonly number[]) => readonly number[];
+	readonly isAmong: (kind: number, kinds: readonly number[]) => boolean;
+}
+
+export function foldedKindsOf(folds: PortableBuildTable['folds'] = {}): FoldedKinds {
+	const membersOf = (kind: number): readonly number[] => [kind, ...(folds[kind] ?? [])];
+	const displayOf = new Map(Object.keys(folds).flatMap((kind) => folds[Number(kind)]!.map((member) => [member, Number(kind)] as const)));
+	return {
+		membersOf,
+		displaysOf: (kinds) => [...new Set(kinds.map((kind) => displayOf.get(kind) ?? kind))],
+		isAmong: (kind, kinds) => membersOf(kind).some((member) => kinds.includes(member))
+	};
 }
 
 export interface PortableBuildTable {

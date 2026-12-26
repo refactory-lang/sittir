@@ -152,13 +152,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly unicodeFixed: typeof F.buildEscapeSequenceUnicodeFixed;
 		readonly unicodeWide: typeof F.buildEscapeSequenceUnicodeWide;
 	};
-	readonly intLiteral: typeof F.buildIntLiteralDecimal & {
-		readonly decimal: typeof F.buildIntLiteralDecimal;
-		readonly binary: Builders['buildIntLiteralBinary'];
-		readonly octal: Builders['buildIntLiteralOctal'];
-		readonly legacyOctal: typeof F.buildIntLiteralLegacyOctal;
-		readonly hex: Builders['buildIntLiteralHex'];
-	};
 	readonly floatLiteral: Overlay.Routes<Builders>['floatLiteralPoint'] & {
 		readonly point: Overlay.Routes<Builders>['floatLiteralPoint'];
 		readonly leadingPoint: Overlay.Routes<Builders>['floatLiteralLeadingPoint'];
@@ -179,6 +172,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly line: typeof F.buildCommentLine;
 		readonly block: typeof F.buildCommentBlock;
 	};
+	readonly intLiteralOctal: Builders['buildIntLiteralOctalPrefixed'] & {
+		readonly prefixed: Builders['buildIntLiteralOctalPrefixed'];
+		readonly legacy: typeof F.buildIntLiteralOctalLegacy;
+	};
 	readonly runeLiteralEscaped: Builders['buildRuneLiteralEscapedSimple'] & {
 		readonly hex: typeof F.buildRuneLiteralEscapedHex;
 		readonly octal: typeof F.buildRuneLiteralEscapedOctal;
@@ -193,6 +190,12 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly dec: Builders['buildDecStatement'];
 		readonly assignment: Overlay.Routes<Builders>['assignmentStatement'];
 		readonly shortVar: Builders['buildShortVarDeclaration'];
+	};
+	readonly intLiteral: typeof F.buildIntLiteralDecimal & {
+		readonly decimal: typeof F.buildIntLiteralDecimal;
+		readonly binary: Builders['buildIntLiteralBinary'];
+		readonly octal: Overlay.Routes<Builders>['intLiteralOctal'];
+		readonly hex: Builders['buildIntLiteralHex'];
 	};
 	readonly runeLiteral: typeof F.buildRuneLiteralPlain & {
 		readonly plain: typeof F.buildRuneLiteralPlain;
@@ -261,7 +264,7 @@ export const specialArgumentList$flatten$specialArgumentListGroup =
 			? _fwd<ReturnType<PF>>(parent, config, options)
 			: _fwd<ReturnType<PF>>(parent, _c(child)(config), options);
 
-export const typeInstantiationExpression$types = <
+export const typeInstantiationExpression$typeArguments = <
 	PF extends (config: never) => unknown,
 	CF extends (...args: never[]) => unknown
 >(
@@ -270,9 +273,9 @@ export const typeInstantiationExpression$types = <
 ) => {
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-		const seat = _o(config)['types'];
+		const seat = _o(config)['typeArguments'];
 		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-		return _fwd<ReturnType<PF>>(parent, { ..._o(config), types: _c(child)(...seat) }, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), typeArguments: _c(child)(...seat) }, options);
 	};
 };
 

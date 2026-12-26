@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "8c35b87880a990cf58450245bff0e2d69f8799280334d111ece8c2d5cf18ecba",
-		"wasm": "a9cf4f006b26f3a12f7061f99c6738d4417914d61744b3cdd5c5b2636c8b78c4"
+		"source": "134c67c9f0960bbbd461ec63b6a0aeb821c4809f781e91dea6e2b04f33aca01d",
+		"wasm": "1ac9d52d6a58083a6935293a9ed5681e8135269cef8069caf1d4dd39244b402e"
 	},
-	"inputs": "0c1cea29a2587a82d3becf6505859609ccaf27f1f5ad1fd3d8e39a365acca44a",
+	"inputs": "112faf03e53a534eb1b7816d7a5c26e17dec4335c6fc5e263489ec97dfc32c56",
 	"seams": [
 		{"seam":"_argument_list_optional1:members.0","next":"proven"},
 		{"seam":"_argument_list_optional1:members.1/content/members.1","next":"proven"},
@@ -43,11 +43,9 @@
 		{"seam":"binary_expression:members.8/members.2","previous":"proven","next":"proven"},
 		{"seam":"binary_expression:members.9/members.1","next":"proven"},
 		{"seam":"binary_expression:members.9/members.2","previous":"proven","next":"proven"},
-		{"seam":"case_label:members.1","next":"proven"},
-		{"seam":"case_label:members.1/members.0","next":"proven"},
-		{"seam":"case_label:members.1/members.0/members.0","next":"proven"},
-		{"seam":"case_label:members.1/members.1/content/members.1","next":"proven"},
-		{"seam":"case_label:members.1/members.1/content/members.1/members.0","next":"proven"},
+		{"seam":"case_label_constant:members.1","next":"proven"},
+		{"seam":"case_label_constant:members.1/members.0","next":"proven"},
+		{"seam":"case_label_constant:members.1/members.1/content/members.1","next":"proven"},
 		{"seam":"cast_expression:members.3","next":"proven"},
 		{"seam":"cast_expression:members.3/members.1","next":"proven"},
 		{"seam":"dimensions_expr:members.2","next":"proven"},

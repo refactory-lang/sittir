@@ -420,7 +420,7 @@ Per path and slot, the arm names of each path the slot holds only some arms of (
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::tailsOf`
 
-The tails of the paths one slot admits: for each admitted path, its shortest dot-suffix that no other admitted path ends with or is, when that is shorter than the path itself. A slot admitting one path has no tails, and a path that is another admitted path's suffix (`x` beside `a.x`) keeps only its full name, as `a.x` does. Rust's return `expression` gives `expression.binary.arithmetic.add` the tail `arithmetic.add`, since `expression.assignment.compound.add` also ends with `add`.
+The tails of the paths one slot admits: for each admitted path, its shortest dot-suffix that no other admitted path ends with or is, when that is shorter than the path itself. A path the slot takes only as text (one that isn't `viewed`, such as Python's `type.primitive.string` in an annotation) is given by no `$path` there, so it has no tail and makes no other path's suffix ambiguous: `string` still names `literal.string`. A slot admitting one path has no tails, and a path that is another admitted path's suffix (`x` beside `a.x`) keeps only its full name, as `a.x` does. Rust's return `expression` gives `expression.binary.arithmetic.add` the tail `arithmetic.add`, since `expression.assignment.compound.add` also ends with `add`.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapTailsOf`
 
@@ -687,7 +687,7 @@ Where a read entry's child tests lead: the steps to the deepest slot they reach,
 What read entries' child tests say of a node's shape, over one model. The build table and the exact sets both read it, so an arm that is built and a slot that is typed follow the same tests.
 
 - `formOf` gives an entry's form where its child tests alone decide it, with no pins, predicates, tokens, field literals or container, and where every test lies on the way to the deepest one. Any other entry has none.
-- `formsReadBefore` gives the forms of the entries a node is read by before a given one: each that refines it, and each other path listed ahead of it that it doesn't refine. A form comes from the tests the two entries don't share, and an entry that tests a slot's absence gives none.
+- `formsReadBefore` gives the forms of the entries a node is read by before a given one: each that refines it, and each other path listed ahead of it that it doesn't refine. A form comes from the tests the two entries don't share, a compared text among them: go's exported struct and its exported definition ask for the same first letter, so the struct type alone tells them apart. An entry that tests a slot's absence gives none.
 - `holdsKind` says whether named kinds take in a kind: by a subtype, a fold or a membership.
 - `entersOtherKind` says whether a route passes a slot that the entry's tests fill with a kind other than the one the route enters. The entry never reads through such a route.
 - `sameStep` and `stepsTo` compare two steps by the kinds that store them, and give the steps a test's subject takes from its owner.

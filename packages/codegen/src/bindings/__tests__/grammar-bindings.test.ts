@@ -340,9 +340,11 @@ describe('deriveGrammarBindings', () => {
 
 		it('keeps both kinds under their own grammar names, neither renamed nor merged, when their slots differ only in requiredness or arity', () => {
 			const slot = (required: boolean, multiple: boolean): ModelSlot => ({ name: 'x', propertyName: 'x', required, multiple, storage: 'verbatim', kinds: [], terminals: [] });
+			const listed: ModelSlot = { ...slot(true, false), chain: { storage: ['items'], slots: ['item'], list: true } };
 			for (const [first, second] of [
 				[slot(false, false), slot(true, false)],
-				[slot(false, true), slot(true, false)]
+				[slot(false, true), slot(true, false)],
+				[listed, slot(true, false)]
 			] as const) {
 				const model: SlotModel = new Map([
 					['call', node('call', { slots: [first] })],

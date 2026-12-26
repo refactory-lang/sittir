@@ -230,11 +230,12 @@ const holds1 = (items: any) =>
 		return text0 !== undefined && /^[a-z_]/u.test(text0);
 	});
 const holds2 = (items: any) => items.some((item0: any) => valueKind(item0) === 176);
-const holds3 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '-');
-const holds4 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '+');
-const holds5 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '^');
-const holds6 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '*');
-const holds7 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '&');
+const holds3 = (items: any) => items.some((item0: any) => valueKind(item0) === 180);
+const holds4 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '-');
+const holds5 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '+');
+const holds6 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '^');
+const holds7 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '*');
+const holds8 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '&');
 export const pathOf148 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
@@ -290,16 +291,24 @@ export const pathOf164 = (node: any): any => {
 export const pathOf166 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
-	const node_type = node.type();
-	const node_type_items = presentItems(node_type);
-	const held0 = holds0(node_name_items) && holds2(node_type_items);
+	const node_value = node.value();
+	const node_value_items = presentItems(node_value);
+	const held0 = holds0(node_name_items) && holds2(node_value_items);
 	if (held0) return 'declaration.type.struct.public';
-	const held1 = holds1(node_name_items) && holds2(node_type_items);
+	const held1 = holds1(node_name_items) && holds2(node_value_items);
 	if (held1) return 'declaration.type.struct.private';
-	const held2 = holds2(node_type_items);
-	if (held2) return 'declaration.type.struct';
-	const held3 = node_type_items.some((item0: any) => valueKind(item0) === 180);
-	if (held3) return 'declaration.type.interface';
+	const held2 = holds0(node_name_items) && holds3(node_value_items);
+	if (held2) return 'declaration.type.interface.public';
+	const held3 = holds1(node_name_items) && holds3(node_value_items);
+	if (held3) return 'declaration.type.interface.private';
+	const held4 = holds0(node_name_items);
+	if (held4) return 'declaration.type.definition.public';
+	const held5 = holds1(node_name_items);
+	if (held5) return 'declaration.type.definition.private';
+	const held6 = holds2(node_value_items);
+	if (held6) return 'declaration.type.struct';
+	const held7 = holds3(node_value_items);
+	if (held7) return 'declaration.type.interface';
 	return 'declaration.type.definition';
 };
 
@@ -338,12 +347,12 @@ export const pathOf231 = (node: any): any => {
 export const pathOf236 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
-	const held1 = holds3(node_operator_items);
-	const held2 = holds4(node_operator_items);
+	const held1 = holds4(node_operator_items);
+	const held2 = holds5(node_operator_items);
 	const held3 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '!');
-	const held4 = holds5(node_operator_items);
-	const held5 = holds6(node_operator_items);
-	const held6 = holds7(node_operator_items);
+	const held4 = holds6(node_operator_items);
+	const held5 = holds7(node_operator_items);
+	const held6 = holds8(node_operator_items);
 	const held7 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '<-');
 	if (!held1 && !held2 && !held3 && !held4 && !held5 && !held6 && !held7) return 'expression.unary';
 	if (held1) return 'expression.unary.negation';
@@ -360,9 +369,9 @@ export const pathOf237 = (node: any): any => {
 	const node_operator_items = presentItems(node_operator);
 	const held1 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '<<');
 	const held2 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '>>');
-	const held3 = holds4(node_operator_items);
-	const held4 = holds3(node_operator_items);
-	const held5 = holds6(node_operator_items);
+	const held3 = holds5(node_operator_items);
+	const held4 = holds4(node_operator_items);
+	const held5 = holds7(node_operator_items);
 	const held6 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '/');
 	const held7 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '%');
 	const held8 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '==');
@@ -371,10 +380,10 @@ export const pathOf237 = (node: any): any => {
 	const held11 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '>');
 	const held12 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '<=');
 	const held13 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '>=');
-	const held14 = holds7(node_operator_items);
+	const held14 = holds8(node_operator_items);
 	const held15 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '&^');
 	const held16 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '|');
-	const held17 = holds5(node_operator_items);
+	const held17 = holds6(node_operator_items);
 	const held18 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '&&');
 	const held19 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '||');
 	if (
@@ -486,7 +495,7 @@ export const pathOf274 = (node: any): any => {
 	return 'declaration.member.field';
 };
 
-export const pathOf286 = (node: any): any => {
+export const pathOf287 = (node: any): any => {
 	const node_names = node.names();
 	const node_names_items = presentItems(node_names);
 	const held0 = holds0(node_names_items);
@@ -496,7 +505,7 @@ export const pathOf286 = (node: any): any => {
 	return 'declaration.variable';
 };
 
-export const pathOf287 = (node: any): any => {
+export const pathOf288 = (node: any): any => {
 	const node_names = node.names();
 	const node_names_items = presentItems(node_names);
 	const held0 = holds0(node_names_items);

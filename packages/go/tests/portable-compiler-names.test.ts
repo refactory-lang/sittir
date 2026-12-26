@@ -52,14 +52,18 @@ const rows: [source: string, path: string, read: Record<string, unknown>, gone?:
 	[inFile('var a = 1'), 'declaration.variable', { declarators: [{ $path: 'declaration.variable.private', names: ['a'], values: [integer(1)] }] }],
 	[inFile('var (\n\ta = 1\n\tB int\n)'), 'declaration.variable', { declarators: [{ $path: 'declaration.variable.private', names: ['a'], values: [integer(1)] }, { $path: 'declaration.variable.public', names: ['B'], type: 'int' }] }],
 	[inFile('const (\n\tA int = iota\n\tB\n)'), 'declaration.constant', { declarators: [{ $path: 'declaration.constant.public', names: ['A'], type: 'int', values: ['iota'] }, { $path: 'declaration.constant.public', names: ['B'] }] }, ['constSpecGroup']],
+	[inFunction('iota, x := 0, 1'), 'declaration.variable', { names: ['iota', 'x'], values: [integer(0), integer(1)] }],
+	[inFunction('nil, true := a, b'), 'declaration.variable', { names: [{ $path: 'literal.null' }, { $path: 'literal.boolean.true', $value: true }], values: ['a', 'b'] }],
 	[inFunction('a, b := 1, g()'), 'declaration.variable', { names: ['a', 'b'], values: [integer(1), call('g')] }, ['left', 'right']],
 
-	[inFile('type A int'), 'declaration.type.list', { declarators: [{ $path: 'declaration.type.definition', name: 'A', value: 'int' }] }],
-	[inFile('type (\n\tA int\n\tB = C\n)'), 'declaration.type.list', { declarators: [{ $path: 'declaration.type.definition', name: 'A', value: 'int' }, { $path: 'declaration.type.type_alias.public', name: 'B', value: 'C' }] }],
-	[inFile('type L[T any] []T'), 'declaration.type.definition', { name: 'L', typeParameters: [{ names: ['T'], bounds: ['any'] }], value: { $path: 'type.expression.collection.list', element: 'T' } }],
+	[inFile('type A int'), 'declaration.type.list', { declarators: [{ $path: 'declaration.type.definition.public', name: 'A', value: 'int' }] }],
+	[inFile('type (\n\tA int\n\tB = C\n)'), 'declaration.type.list', { declarators: [{ $path: 'declaration.type.definition.public', name: 'A', value: 'int' }, { $path: 'declaration.type.type_alias.public', name: 'B', value: 'C' }] }],
+	[inFile('type L[T any] []T'), 'declaration.type.definition.public', { name: 'L', typeParameters: [{ names: ['T'], bounds: ['any'] }], value: { $path: 'type.expression.collection.list', element: 'T' } }],
 	[inFile('type P struct {\n\tX, Y int `json:"x"`\n\t*T\n\tpkg.Q\n}'), 'declaration.type.struct.public', { name: 'P', fields: [{ $path: 'declaration.member.field.public', names: ['X', 'Y'], type: 'int', tag: { $path: 'literal.string.raw' } }, { $path: 'declaration.member.field', type: { $path: 'type.expression.reference', type: 'T' } }, { $path: 'declaration.member.field', type: { $path: 'identifier.qualified', qualifier: 'pkg', name: 'Q' } }] }, ['type', 'value']],
+	[inFile('type d int'), 'declaration.type.definition.private', { name: 'd', value: 'int' }],
+	[inFile('type i interface{}'), 'declaration.type.interface.private', { name: 'i', extends: [], members: [] }],
 	[inFile('type e struct{}'), 'declaration.type.struct.private', { name: 'e', fields: [] }],
-	[inFile('type I interface {\n\tio.Reader\n\t~int | string\n\tM(int) error\n}'), 'declaration.type.interface', { name: 'I', extends: [{ $path: 'identifier.qualified', qualifier: 'io', name: 'Reader' }, { $path: 'type.expression.binary.logical.or', types: [{ $path: 'type.expression.unary.underlying', type: 'int' }, 'string'] }], members: [{ $path: 'declaration.member.method.signature.public', name: 'M', parameters: [parameter('int')], results: [parameter('error')] }] }, ['type']],
+	[inFile('type I interface {\n\tio.Reader\n\t~int | string\n\tM(int) error\n}'), 'declaration.type.interface.public', { name: 'I', extends: [{ $path: 'identifier.qualified', qualifier: 'io', name: 'Reader' }, { $path: 'type.expression.binary.logical.or', types: [{ $path: 'type.expression.unary.underlying', type: 'int' }, 'string'] }], members: [{ $path: 'declaration.member.method.signature.public', name: 'M', parameters: [parameter('int')], results: [parameter('error')] }] }, ['type']],
 
 	[inFunction('if v := g(); v > 0 {\n\th()\n} else if a {\n\ti()\n} else {\n\tj()\n}'), 'statement.if', { initializer: { $path: 'declaration.variable', names: ['v'], values: [call('g')] }, condition: { $path: 'expression.binary.comparison.greater' }, statements: [call('h')], alternative: [{ $path: 'statement.if', condition: 'a', statements: [call('i')], alternative: [call('j')] }] }, ['consequence']],
 	[inFunction('for {\n\tg()\n}'), 'statement.loop', { statements: [call('g')] }, ['body']],
@@ -71,6 +75,8 @@ const rows: [source: string, path: string, read: Record<string, unknown>, gone?:
 	[inFunction('switch v := g(); v {\ncase 1, 2:\n\th()\ndefault:\n\ti()\n}'), 'statement.switch', { initializer: { $path: 'declaration.variable' }, value: 'v', cases: [{ $path: 'clause.case.switch', labels: [integer(1), integer(2)], statements: [call('h')] }, { $path: 'clause.case.switch', labels: ['default'], statements: [call('i')] }] }],
 	[inFunction('switch {\ncase a:\n\tfallthrough\ncase b:\n}'), 'statement.switch', { cases: [{ labels: ['a'], statements: ['fallthrough'] }, { labels: ['b'], statements: [] }] }, ['value']],
 	[inFunction('switch v := x.(type) {\ncase int, string:\n\tg(v)\n}'), 'statement.switch.type', { name: 'v', value: 'x', cases: [{ $path: 'clause.case.switch', labels: ['int', 'string'], statements: [call('g', 'v')] }] }, ['alias']],
+	[inFunction('switch nil := x.(type) {\ncase int:\n}'), 'statement.switch.type', { name: { $path: 'literal.null' }, value: 'x' }],
+	[inFunction('select {\ncase iota, ok := <-c:\n}'), 'declaration.variable', { names: ['iota', 'ok'] }],
 	[inFunction('select {\ncase v := <-c:\n\tg(v)\ncase d <- 1:\ncase <-e:\ndefault:\n\th()\n}'), 'statement.select', { cases: [{ $path: 'clause.case.select', communication: { $path: 'declaration.variable', names: ['v'], values: [{ $path: 'expression.unary.receive', argument: 'c' }] }, statements: [call('g', 'v')] }, { communication: { $path: 'statement.send', channel: 'd', value: integer(1) }, statements: [] }, { communication: { $path: 'expression.unary.receive', argument: 'e' } }, { statements: [call('h')] }] }],
 	[inFunction('L:\n\tfor {\n\t\tbreak L\n\t\tcontinue L\n\t\tgoto L\n\t}'), 'statement.labeled', { label: 'L', body: { $path: 'statement.loop', statements: [{ $path: 'statement.break', label: 'L' }, { $path: 'statement.continue', label: 'L' }, { $path: 'statement.goto', label: 'L' }] } }],
 	[inFunction('g()\nL:'), 'declaration.function.private', { statements: [call('g'), { $path: 'statement.labeled', label: 'L' }] }],
@@ -114,7 +120,6 @@ const rows: [source: string, path: string, read: Record<string, unknown>, gone?:
 	[asType('List[int]'), 'type.expression.instantiation', { type: 'List', typeArguments: ['int'] }],
 	[asType('pkg.T'), 'identifier.qualified', { qualifier: 'pkg', name: 'T' }, ['package']],
 
-	[asValue('0600'), 'literal.number.integer.octal.legacy', { $value: 0o600 }],
 	[asValue('0o17'), 'literal.number.integer.octal', { $value: 15 }],
 	[asValue('0'), 'literal.number.integer', { $value: 0 }],
 	[asValue('3i'), 'literal.number.integer.imaginary', { $value: 3 }],
@@ -159,5 +164,26 @@ describe.each(Object.entries(engines))('go reads take the compiler names, and th
 		const structure = read(engine.parse(asValue('1.i')) as never);
 		expect(readsAt(structure, 'literal.number.float')).toMatchObject([{ $value: 1, $modifiers: ['imaginary'] }]);
 		expect(rebuilt(structure)).toContain('= 1.0i');
+	});
+
+	it('an octal literal without a prefix builds back with one', async () => {
+		const { read, rebuilt } = await runtime;
+		for (const [text, $value, built] of [['0600', 0o600, '0o600'], ['00', 0, '0o0']] as const) {
+			const structure = read(engine.parse(asValue(text)) as never);
+			expect(readsAt(structure, 'literal.number.integer.octal')).toMatchObject([{ $value }]);
+			expect(rebuilt(structure)).toContain(`= ${built}\n`);
+		}
+	});
+
+	it.each(['1e-400', '0x1p-1080', '100000000000000000000.5', '3.14159265358979323846264338327950288'])('the constant %s, which no number holds, stays a node', async (text) => {
+		const { read, rebuilt } = await runtime;
+		const structure = read(engine.parse(asValue(text)) as never);
+		expect(nodesIn(structure).map(String)).toEqual([text]);
+		expect(rebuilt(structure)).toContain(`= ${text}\n`);
+	});
+
+	it('a call of make takes no missing first argument, as no other list does', async () => {
+		const { build } = await runtime;
+		for (const callee of ['make', 'g']) expect(() => build({ $path: 'expression.call', callee, arguments: [undefined, integer(1)] })).toThrow('expression.call.arguments takes no undefined');
 	});
 });

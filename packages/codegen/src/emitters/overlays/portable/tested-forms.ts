@@ -53,8 +53,13 @@ export function testedFormsOf(model: SlotModel, nodeMap: NodeMap): TestedForms {
 				storageName(test.kinds[0]!) === storageName(deepest.path[test.path.length]!.owner));
 		return tests.every(implied) ? deepest : undefined;
 	};
+	const unshared = <T>(tests: readonly T[], own: readonly T[]): readonly T[] => tests.filter((test) => !own.some((one) => JSON.stringify(one) === JSON.stringify(test)));
 	const formBeyond = (kind: string, entry: ReadEntry, other: ReadEntry): TestedForm | undefined =>
-		formOf(kind, { ...other, children: other.children.filter((child) => !entry.children.some((own) => JSON.stringify(own) === JSON.stringify(child))) });
+		formOf(kind, {
+			...other,
+			children: unshared(other.children, entry.children),
+			claim: { ...other.claim, predicates: unshared(other.claim.predicates, entry.claim.predicates) }
+		});
 	const formsReadBefore = (kind: string, entry: ReadEntry, entries: readonly ReadEntry[]): readonly TestedForm[] => {
 		const at = entries.indexOf(entry);
 		return entries.flatMap((other, i) => {

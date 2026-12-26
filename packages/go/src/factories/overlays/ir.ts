@@ -123,8 +123,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly imaginaryLiteralFloatLeadingPoint: Overlay.Routes<Builders>['imaginaryLiteralFloatLeadingPoint'];
 	readonly imaginaryLiteralFloatScientific: Builders['buildImaginaryLiteralFloatScientific'];
 	readonly intLiteralBinary: Builders['buildIntLiteralBinary'];
-	readonly intLiteralOctal: Builders['buildIntLiteralOctal'];
 	readonly intLiteralHex: Builders['buildIntLiteralHex'];
+	readonly intLiteralOctalPrefixed: Builders['buildIntLiteralOctalPrefixed'];
 	readonly rangeClauseBare: Builders['buildRangeClauseBare'];
 	readonly rangeClauseAssign: Builders['buildRangeClauseAssign'];
 	readonly rangeClauseDefine: Builders['buildRangeClauseDefine'];
@@ -146,12 +146,13 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly callExpression: Overlay.Routes<Builders>['callExpression'];
 	readonly sliceExpression: Overlay.Routes<Builders>['sliceExpression'];
 	readonly escapeSequence: Overlay.Routes<Builders>['escapeSequence'];
-	readonly intLiteral: Overlay.Routes<Builders>['intLiteral'];
 	readonly floatLiteral: Overlay.Routes<Builders>['floatLiteral'];
 	readonly imaginaryLiteral: Overlay.Routes<Builders>['imaginaryLiteral'];
 	readonly comment: Overlay.Routes<Builders>['comment'];
+	readonly intLiteralOctal: Overlay.Routes<Builders>['intLiteralOctal'];
 	readonly runeLiteralEscaped: Overlay.Routes<Builders>['runeLiteralEscaped'];
 	readonly simpleStatement: Overlay.Routes<Builders>['simpleStatement'];
+	readonly intLiteral: Overlay.Routes<Builders>['intLiteral'];
 	readonly runeLiteral: Overlay.Routes<Builders>['runeLiteral'];
 	readonly dot: typeof F.buildDot;
 	readonly blankIdentifier: typeof F.buildBlankIdentifier;
@@ -172,7 +173,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly escapeSequenceUnicodeWide: typeof F.buildEscapeSequenceUnicodeWide;
 	readonly imaginaryLiteralDecimal: typeof F.buildImaginaryLiteralDecimal;
 	readonly imaginaryLiteralFloatHex: typeof F.buildImaginaryLiteralFloatHex;
-	readonly intLiteralLegacyOctal: typeof F.buildIntLiteralLegacyOctal;
+	readonly intLiteralOctalLegacy: typeof F.buildIntLiteralOctalLegacy;
 	readonly runeLiteralPlain: typeof F.buildRuneLiteralPlain;
 	readonly runeLiteralEscapedHex: typeof F.buildRuneLiteralEscapedHex;
 	readonly runeLiteralEscapedOctal: typeof F.buildRuneLiteralEscapedOctal;
@@ -338,15 +339,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			unicodeWide: F.buildEscapeSequenceUnicodeWide
 		} as const)
 	);
-	const intLiteral: Overlay.Routes<Builders>['intLiteral'] = Object.freeze(
-		Object.assign(delegate(F.buildIntLiteralDecimal), {
-			decimal: F.buildIntLiteralDecimal,
-			binary: $at('buildIntLiteralBinary'),
-			octal: $at('buildIntLiteralOctal'),
-			legacyOctal: F.buildIntLiteralLegacyOctal,
-			hex: $at('buildIntLiteralHex')
-		} as const)
-	);
 	const floatLiteral: Overlay.Routes<Builders>['floatLiteral'] = Object.freeze(
 		Object.assign(delegate(floatLiteralPoint), {
 			point: floatLiteralPoint,
@@ -370,6 +362,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const comment: Overlay.Routes<Builders>['comment'] = Object.freeze(
 		Object.assign(delegate(F.buildCommentLine), { line: F.buildCommentLine, block: F.buildCommentBlock } as const)
 	);
+	const intLiteralOctal: Overlay.Routes<Builders>['intLiteralOctal'] = Object.freeze(
+		Object.assign(delegate($at('buildIntLiteralOctalPrefixed')), {
+			prefixed: $at('buildIntLiteralOctalPrefixed'),
+			legacy: F.buildIntLiteralOctalLegacy
+		} as const)
+	);
 	const runeLiteralEscaped: Overlay.Routes<Builders>['runeLiteralEscaped'] = Object.freeze(
 		Object.assign(delegate($at('buildRuneLiteralEscapedSimple')), {
 			hex: F.buildRuneLiteralEscapedHex,
@@ -387,6 +385,14 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		assignment: assignmentStatement,
 		shortVar: $at('buildShortVarDeclaration')
 	} as const);
+	const intLiteral: Overlay.Routes<Builders>['intLiteral'] = Object.freeze(
+		Object.assign(delegate(F.buildIntLiteralDecimal), {
+			decimal: F.buildIntLiteralDecimal,
+			binary: $at('buildIntLiteralBinary'),
+			octal: intLiteralOctal,
+			hex: $at('buildIntLiteralHex')
+		} as const)
+	);
 	const runeLiteral: Overlay.Routes<Builders>['runeLiteral'] = Object.freeze(
 		Object.assign(delegate(F.buildRuneLiteralPlain), {
 			plain: F.buildRuneLiteralPlain,
@@ -512,8 +518,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		imaginaryLiteralFloatLeadingPoint: imaginaryLiteralFloatLeadingPoint,
 		imaginaryLiteralFloatScientific: $at('buildImaginaryLiteralFloatScientific'),
 		intLiteralBinary: $at('buildIntLiteralBinary'),
-		intLiteralOctal: $at('buildIntLiteralOctal'),
 		intLiteralHex: $at('buildIntLiteralHex'),
+		intLiteralOctalPrefixed: $at('buildIntLiteralOctalPrefixed'),
 		rangeClauseBare: $at('buildRangeClauseBare'),
 		rangeClauseAssign: $at('buildRangeClauseAssign'),
 		rangeClauseDefine: $at('buildRangeClauseDefine'),
@@ -535,12 +541,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		callExpression: callExpression,
 		sliceExpression: sliceExpression,
 		escapeSequence: escapeSequence,
-		intLiteral: intLiteral,
 		floatLiteral: floatLiteral,
 		imaginaryLiteral: imaginaryLiteral,
 		comment: comment,
+		intLiteralOctal: intLiteralOctal,
 		runeLiteralEscaped: runeLiteralEscaped,
 		simpleStatement: simpleStatement,
+		intLiteral: intLiteral,
 		runeLiteral: runeLiteral,
 		dot: F.buildDot,
 		blankIdentifier: F.buildBlankIdentifier,
@@ -561,7 +568,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		escapeSequenceUnicodeWide: F.buildEscapeSequenceUnicodeWide,
 		imaginaryLiteralDecimal: F.buildImaginaryLiteralDecimal,
 		imaginaryLiteralFloatHex: F.buildImaginaryLiteralFloatHex,
-		intLiteralLegacyOctal: F.buildIntLiteralLegacyOctal,
+		intLiteralOctalLegacy: F.buildIntLiteralOctalLegacy,
 		runeLiteralPlain: F.buildRuneLiteralPlain,
 		runeLiteralEscapedHex: F.buildRuneLiteralEscapedHex,
 		runeLiteralEscapedOctal: F.buildRuneLiteralEscapedOctal,

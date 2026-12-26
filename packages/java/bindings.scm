@@ -147,6 +147,7 @@
 (field_declaration (modifiers "volatile" @volatile))
 (constant_declaration) @declaration.constant
 ((constant_declaration (modifiers "public")) @declaration.constant.public)
+((constant_declaration (modifiers "private")) @declaration.constant.private)
 (constant_declaration type: (_) @type)
 (constant_declaration (modifiers [(annotation) (marker_annotation)] @attributes))
 ((constant_declaration (modifiers ["static" "final"] @dropped)) (#set! reason "an interface's field is static and final whether or not it says so"))
@@ -207,19 +208,22 @@
 (catch_clause body: (block statements: (_) @statements))
 (default_case_label) @clause.case.label.default
 (switch_block_statement_group) @clause.case.switch
-(switch_block_statement_group switch_label: (case_label labels: (_)* @labels default_label: (_)? @labels))
+(switch_block_statement_group switch_label: (case_label_constant labels: (_)* @labels default_label: (_)? @labels))
+(switch_block_statement_group switch_label: (case_label_pattern labels: (_)* @labels))
 (switch_block_statement_group switch_label: (default_case_label) @labels)
-(switch_block_statement_group switch_label: (case_label (guard expression: (_) @guard)))
+(switch_block_statement_group switch_label: (case_label_pattern (guard expression: (_) @guard)))
 (switch_statement_rule) @clause.case.switch.rule
-(switch_statement_rule switch_label: (case_label labels: (_)* @labels default_label: (_)? @labels))
+(switch_statement_rule switch_label: (case_label_constant labels: (_)* @labels default_label: (_)? @labels))
+(switch_statement_rule switch_label: (case_label_pattern labels: (_)* @labels))
 (switch_statement_rule switch_label: (default_case_label) @labels)
-(switch_statement_rule switch_label: (case_label (guard expression: (_) @guard)))
+(switch_statement_rule switch_label: (case_label_pattern (guard expression: (_) @guard)))
 (switch_statement_rule body: (block statements: (_) @statements))
 (switch_statement_rule body: [(expression_statement) (throw_statement)] @statements)
 (switch_expression_rule) @clause.case.switch.rule
-(switch_expression_rule switch_label: (case_label labels: (_)* @labels default_label: (_)? @labels))
+(switch_expression_rule switch_label: (case_label_constant labels: (_)* @labels default_label: (_)? @labels))
+(switch_expression_rule switch_label: (case_label_pattern labels: (_)* @labels))
 (switch_expression_rule switch_label: (default_case_label) @labels)
-(switch_expression_rule switch_label: (case_label (guard expression: (_) @guard)))
+(switch_expression_rule switch_label: (case_label_pattern (guard expression: (_) @guard)))
 (switch_expression_rule body: (block statements: (_) @statements))
 (switch_expression_rule body: (throw_statement) @statements)
 (switch_expression_rule body: (_) @body)
@@ -450,6 +454,7 @@
 (decimal_floating_point_literal_scientific) @literal.number.float.scientific
 (hex_floating_point_literal) @literal.number.float.hex
 (character_literal) @literal.character
+((character_literal_escaped) @literal.character (#set! part "literal.string.escape"))
 (string_literal) @literal.string
 (string_literal_text_block) @literal.string.multiline
 (string_fragment) @literal.string.text

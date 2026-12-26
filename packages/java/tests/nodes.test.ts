@@ -108,19 +108,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('character_literal', () => {
-		it('factory produces correct type', () => {
-			const node = ir.characterLiteral('a');
-			expect(node.$type).toBe(TSKindId.CharacterLiteral);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.characterLiteral('a');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('string_fragment', () => {
 		it('factory produces correct type', () => {
 			const node = ir.stringFragment('test');
@@ -2457,19 +2444,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('case_label', () => {
-		it('factory produces correct type', () => {
-			const node = ir.caseLabel({ labels: [TSKindId.This as never] });
-			expect(node.$type).toBe(TSKindId.CaseLabel);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.caseLabel({ labels: [TSKindId.This as never] });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('default_case_label', () => {
 		it('is the kind id', () => {
 			expect(ir.defaultCaseLabel).toBe(TSKindId.DefaultCaseLabel);
@@ -2667,6 +2641,100 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				dimensions: [{ $type: TSKindId.Dimension, attributes: [] } as never],
 				value: [TSKindId.This as never]
 			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('case_label_constant', () => {
+		it('factory produces correct type', () => {
+			const node = ir.caseLabelConstant({ labels: [TSKindId.This as never] });
+			expect(node.$type).toBe(TSKindId.CaseLabelConstant);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.caseLabelConstant({ labels: [TSKindId.This as never] });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('case_label_pattern', () => {
+		it('factory produces correct type', () => {
+			const node = ir.caseLabelPattern({
+				labels: [
+					{
+						$type: TSKindId.TypePattern,
+						type: TSKindId.BooleanType as never,
+						name: { $type: TSKindId.Identifier, text: 'test' } as never
+					} as never
+				]
+			});
+			expect(node.$type).toBe(TSKindId.CaseLabelPattern);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.caseLabelPattern({
+				labels: [
+					{
+						$type: TSKindId.TypePattern,
+						type: TSKindId.BooleanType as never,
+						name: { $type: TSKindId.Identifier, text: 'test' } as never
+					} as never
+				]
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('character_literal_plain', () => {
+		it('factory produces correct type', () => {
+			const node = ir.characterLiteralPlain('a');
+			expect(node.$type).toBe(TSKindId.CharacterLiteralPlain);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.characterLiteralPlain('a');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('character_literal_escaped_simple', () => {
+		it('factory produces correct type', () => {
+			const node = ir.characterLiteralEscapedSimple('\\n');
+			expect(node.$type).toBe(TSKindId.CharacterLiteralEscapedSimple);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.characterLiteralEscapedSimple('\\n');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('character_literal_escaped_octal', () => {
+		it('factory produces correct type', () => {
+			const node = ir.characterLiteralEscapedOctal('\\0');
+			expect(node.$type).toBe(TSKindId.CharacterLiteralEscapedOctal);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.characterLiteralEscapedOctal('\\0');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('character_literal_escaped_unicode_fixed', () => {
+		it('factory produces correct type', () => {
+			const node = ir.characterLiteralEscapedUnicodeFixed('\\u0000');
+			expect(node.$type).toBe(TSKindId.CharacterLiteralEscapedUnicodeFixed);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.characterLiteralEscapedUnicodeFixed('\\u0000');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

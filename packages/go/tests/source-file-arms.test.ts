@@ -33,4 +33,18 @@ describe.each(Object.entries(engines))('%s source text', (_, engine) => {
 		for (const source of ['package p', 'package p\n', 'package p; import "a"', 'package p // c\n\nimport "a"\n', '// c\n\npackage p\n\nvar a = 1\n', 'var a = 1\n']) expect([source, errors(source)]).toEqual([source, 0]);
 		for (const source of ['import "a"\npackage p\n', 'package p\npackage q\n']) expect([source, errors(source) > 0]).toEqual([source, true]);
 	});
+
+	it('keeps one blank line after its package clause, however often it is edited', () => {
+		const edited = (source: string): string => {
+			const file = engine.parse(source);
+			return file.$with.statements(file.statements()!).$render();
+		};
+		for (const source of ['package p\n\nimport "a"\n\nfunc f() {}\n', '// c\n\npackage p\n\nvar x = 1\n', 'package p\n\n// doc\nfunc f() {}\n', 'package p;\n\nvar x = 1\n', 'package p; var x = 1\n'])
+			expect([source, edited(edited(source))]).toEqual([source, edited(source)]);
+		expect(edited('package p\n\nvar x = 1\n')).toBe('package p\n\nvar x = 1\n');
+	});
+
+	it('gives the semicolon that ends its package clause to the clause', () => {
+		for (const source of ['package p;', 'package p;\n\nvar x = 1\n', 'package p; var x = 1\n']) expect(engine.parse(source).package()!.$render()).toBe('package p;');
+	});
 });

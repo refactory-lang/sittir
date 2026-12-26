@@ -77,6 +77,27 @@ export function hexFloatValue(text: string): number | undefined {
 	return Number.isFinite(value) ? value : undefined;
 }
 
+const MANTISSA_BITS = 53;
+const LEAST_POWER = -1074;
+
+export function holdsHexFloat(text: string): boolean {
+	const [, whole = '', fraction = '', exponent = '0'] = /^0x([\da-f]*)\.?([\da-f]*)p([+-]?\d+)$/i.exec(text) ?? [];
+	const bits = BigInt(`0x0${whole}${fraction}`).toString(2);
+	const kept = bits.replace(/0+$/, '');
+	return kept.length <= MANTISSA_BITS && (kept === '' || Number(exponent) - 4 * fraction.length + bits.length - kept.length >= LEAST_POWER);
+}
+
+const DECIMAL_TEXT = /^(\d*)\.?(\d*)(?:e([+-]?\d+))?$/i;
+
+function significandText(text: string): string | undefined {
+	const [, whole = '', fraction = '', exponent = '0'] = DECIMAL_TEXT.exec(text) ?? [];
+	const written = `${whole}${fraction}`.replace(/^0+/, '');
+	const digits = written.replace(/0+$/, '');
+	return digits === '' ? undefined : `${digits}e${Number(exponent) - fraction.length + written.length - digits.length}`;
+}
+
+export const holdsDecimal = (text: string, value: number): boolean => significandText(text) === significandText(String(value));
+
 export function numberRefusal(value: number | bigint, integer: boolean, signed: boolean): string | undefined {
 	if (typeof value === 'number' && !Number.isFinite(value)) return `${value} has no literal spelling`;
 	const negativeZero = Object.is(value, -0);

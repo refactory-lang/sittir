@@ -4575,15 +4575,6 @@ export const goEnrichedShape = {
 						variant: 'arm4',
 						variantOf: 'int_literal'
 					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'int_literal_arm5',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm5',
-						variantOf: 'int_literal'
-					}
 				}
 			]
 		},
@@ -4969,6 +4960,33 @@ export const goEnrichedShape = {
 			}
 		},
 		int_literal_arm3: {
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'int_literal_arm3_arm1',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm1',
+						variantOf: 'int_literal_arm3'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'int_literal_arm3_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm2',
+						variantOf: 'int_literal_arm3',
+						default: true
+					}
+				}
+			],
+			annotations: {
+				tokenForm: true
+			}
+		},
+		int_literal_arm3_arm1: {
 			type: 'TOKEN',
 			content: {
 				type: 'SEQ',
@@ -5004,7 +5022,7 @@ export const goEnrichedShape = {
 				hoisted: true
 			}
 		},
-		int_literal_arm4: {
+		int_literal_arm3_arm2: {
 			type: 'TOKEN',
 			content: {
 				type: 'SEQ',
@@ -5024,7 +5042,7 @@ export const goEnrichedShape = {
 				hoisted: true
 			}
 		},
-		int_literal_arm5: {
+		int_literal_arm4: {
 			type: 'TOKEN',
 			content: {
 				type: 'SEQ',

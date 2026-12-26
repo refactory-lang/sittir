@@ -137,8 +137,12 @@ export interface SubBuilderRowKind {
 	'intLiteral.binary': TSKindId.IntLiteralBinary;
 	'intLiteral.decimal': TSKindId.IntLiteralDecimal;
 	'intLiteral.hex': TSKindId.IntLiteralHex;
-	'intLiteral.legacyOctal': TSKindId.IntLiteralLegacyOctal;
-	'intLiteral.octal': TSKindId.IntLiteralOctal;
+	'intLiteral.octal': TSKindId.IntLiteralOctalPrefixed;
+	'intLiteral.octal.legacy': TSKindId.IntLiteralOctalLegacy;
+	'intLiteral.octal.prefixed': TSKindId.IntLiteralOctalPrefixed;
+	intLiteralOctal: TSKindId.IntLiteralOctalPrefixed;
+	'intLiteralOctal.legacy': TSKindId.IntLiteralOctalLegacy;
+	'intLiteralOctal.prefixed': TSKindId.IntLiteralOctalPrefixed;
 	rangeClause: TSKindId.RangeClauseBare;
 	'rangeClause.assign': TSKindId.RangeClauseAssign;
 	'rangeClause.bare': TSKindId.RangeClauseBare;

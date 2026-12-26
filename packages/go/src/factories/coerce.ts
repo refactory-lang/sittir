@@ -149,14 +149,6 @@ const _leafRegistry: {
 			return F.buildIntLiteralBinary(cfg['content'] as never, { radixPrefix: cfg['radixPrefix'] } as never);
 		}
 	},
-	int_literal_octal: {
-		pattern: interiorPattern(TOKEN_INTERIORS['int_literal_octal']),
-		factory: (text: string) => {
-			const cfg = lexedConfig(text, TOKEN_INTERIORS['int_literal_octal'], 'int_literal_octal');
-			return F.buildIntLiteralOctal(cfg['content'] as never, { radixPrefix: cfg['radixPrefix'] } as never);
-		}
-	},
-	int_literal_legacy_octal: { factory: (content: string) => _resolveByKind('int_literal_legacy_octal', content) },
 	int_literal_hex: {
 		pattern: interiorPattern(TOKEN_INTERIORS['int_literal_hex']),
 		factory: (text: string) => {
@@ -164,6 +156,14 @@ const _leafRegistry: {
 			return F.buildIntLiteralHex(cfg['content'] as never, { radixPrefix: cfg['radixPrefix'] } as never);
 		}
 	},
+	int_literal_octal_prefixed: {
+		pattern: interiorPattern(TOKEN_INTERIORS['int_literal_octal_prefixed']),
+		factory: (text: string) => {
+			const cfg = lexedConfig(text, TOKEN_INTERIORS['int_literal_octal_prefixed'], 'int_literal_octal_prefixed');
+			return F.buildIntLiteralOctalPrefixed(cfg['content'] as never, { radixPrefix: cfg['radixPrefix'] } as never);
+		}
+	},
+	int_literal_octal_legacy: { factory: (content: string) => _resolveByKind('int_literal_octal_legacy', content) },
 	rune_literal_plain: { factory: (content: string) => _resolveByKind('rune_literal_plain', content) },
 	rune_literal_escaped_hex: { factory: (content: string) => _resolveByKind('rune_literal_escaped_hex', content) },
 	rune_literal_escaped_octal: { factory: (content: string) => _resolveByKind('rune_literal_escaped_octal', content) },
@@ -194,7 +194,7 @@ const _AFFIXED_KINDS: ReadonlySet<string> = new Set([
 	'imaginary_literal_octal',
 	'imaginary_literal_hex',
 	'imaginary_literal_float_hex',
-	'int_literal_legacy_octal',
+	'int_literal_octal_legacy',
 	'rune_literal_plain',
 	'rune_literal_escaped_hex',
 	'rune_literal_escaped_octal',
@@ -278,7 +278,7 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'identifier',
 	'int_literal_decimal',
 	'int_literal_binary',
-	'int_literal_octal',
+	'int_literal_octal_prefixed',
 	'int_literal_hex',
 	'float_literal_point',
 	'float_literal_leading_point',
@@ -495,72 +495,72 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	import_declaration: new Set([86, 148, 150, 239, 240, 246]),
 	import_spec_list: new Set([86, 148, 239, 240, 246]),
 	const_declaration: new Set([257, 258, 271, 272]),
-	var_declaration: new Set([156, 259, 286, 287]),
-	var_spec_list: new Set([259, 286, 287]),
+	var_declaration: new Set([156, 259, 287, 288]),
+	var_spec_list: new Set([259, 287, 288]),
 	type_parameter_list: new Set([160, 247]),
 	parameter_list: new Set([162, 163, 248]),
 	type_declaration: new Set([164, 166, 260, 261]),
 	parenthesized_type: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	type_arguments: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 249, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 249, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	pointer_type: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	implicit_length_array_type: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	slice_type: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	struct_type: new Set([178, 250, 274, 275]),
 	negated_type: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	field_declaration_list: new Set([250, 274, 275]),
 	interface_type: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	type_elem: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	block: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
 		130, 131, 132, 133, 134, 152, 154, 156, 164, 165, 166, 167, 186, 187, 189, 191, 192, 194, 195, 197, 198, 199, 200,
 		201, 202, 203, 204, 205, 206, 207, 211, 214, 217, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 257,
-		258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 284, 285, 286, 287
+		258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 285, 286, 287, 288
 	]),
 	statement_list: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
 		130, 131, 132, 133, 134, 152, 154, 156, 164, 165, 166, 167, 186, 187, 189, 191, 192, 194, 195, 197, 198, 199, 200,
 		201, 202, 203, 204, 205, 206, 207, 211, 214, 217, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 257,
-		258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 284, 285, 286, 287
+		258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 285, 286, 287, 288
 	]),
 	expression_statement: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 284, 285
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 285, 286
 	]),
 	receive_statement: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 284, 285, 292, 293
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 285, 286, 293, 294
 	]),
 	inc_statement: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 284, 285
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 285, 286
 	]),
 	dec_statement: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 284, 285
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 285, 286
 	]),
 	empty_labeled_statement: new Set([1]),
 	break_statement: new Set([1]),
@@ -569,40 +569,40 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	return_statement: new Set([167]),
 	go_statement: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 284, 285
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 285, 286
 	]),
 	defer_statement: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 284, 285
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 285, 286
 	]),
 	default_case: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
 		130, 131, 132, 133, 134, 152, 154, 156, 164, 165, 166, 167, 186, 187, 189, 191, 192, 194, 195, 197, 198, 199, 200,
 		201, 202, 203, 204, 205, 206, 207, 211, 214, 217, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 257,
-		258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 284, 285, 286, 287
+		258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 285, 286, 287, 288
 	]),
 	parenthesized_expression: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 284, 285
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 285, 286
 	]),
 	variadic_argument: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 284, 285
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 285, 286
 	]),
 	special_argument_list: new Set([255]),
 	argument_list: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 222, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 252, 266, 267, 284, 285
+		130, 131, 132, 133, 134, 220, 222, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 252, 266, 267, 285, 286
 	]),
 	literal_value: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 233, 234, 235, 236, 237, 239, 240, 254, 266, 267, 284,
-		285, 291
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 233, 234, 235, 236, 237, 239, 240, 254, 266, 267, 285,
+		286, 292
 	]),
 	literal_element: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 233, 234, 235, 236, 237, 239, 240, 254, 266, 267, 284,
-		285, 291
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 233, 234, 235, 236, 237, 239, 240, 254, 266, 267, 285,
+		286, 292
 	]),
 	raw_string_literal: new Set([86]),
 	import_specs: new Set([86, 148, 239, 240]),
@@ -610,74 +610,74 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	parameter_list_elements: new Set([162, 163]),
 	type_elems: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	field_declarations: new Set([274, 275]),
 	interface_elems: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	argument_list_elements: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 222, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 284, 285
+		130, 131, 132, 133, 134, 220, 222, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 285, 286
 	]),
 	types: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	literal_value_elements: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 233, 234, 235, 236, 237, 239, 240, 254, 266, 267, 284,
-		285, 291
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 233, 234, 235, 236, 237, 239, 240, 254, 266, 267, 285,
+		286, 292
 	]),
 	source_file_statements: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
 		130, 131, 132, 133, 134, 147, 148, 150, 152, 154, 156, 157, 158, 164, 165, 166, 167, 186, 187, 189, 191, 192, 194,
 		195, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 211, 214, 217, 220, 225, 226, 228, 229, 230, 231, 235,
-		236, 237, 239, 240, 246, 257, 258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 284, 285, 286,
-		287
+		236, 237, 239, 240, 246, 257, 258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 285, 286, 287,
+		288
 	]),
 	const_spec_list: new Set([258, 271, 272]),
 	const_specs: new Set([271, 272]),
-	var_specs: new Set([286, 287]),
+	var_specs: new Set([287, 288]),
 	type_spec_list: new Set([164, 166, 261]),
 	type_specs: new Set([164, 166]),
 	channel_type_bidirectional: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	channel_type_send_only: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	channel_type_receive_only: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	]),
 	for_statement_bare: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
 		130, 131, 132, 133, 134, 152, 154, 156, 164, 165, 166, 167, 186, 187, 189, 191, 192, 194, 195, 197, 198, 199, 200,
 		201, 202, 203, 204, 205, 206, 207, 211, 214, 217, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 257,
-		258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 284, 285, 286, 287
+		258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 285, 286, 287, 288
 	]),
 	range_clause_bare: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 284, 285
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 266, 267, 285, 286
 	]),
 	elided_literal_value: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
-		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 233, 234, 235, 236, 237, 239, 240, 254, 266, 267, 284,
-		285, 291
+		130, 131, 132, 133, 134, 220, 225, 226, 228, 229, 230, 231, 233, 234, 235, 236, 237, 239, 240, 254, 266, 267, 285,
+		286, 292
 	]),
 	default_communication_case: new Set([
 		1, 82, 83, 84, 85, 86, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
 		130, 131, 132, 133, 134, 152, 154, 156, 164, 165, 166, 167, 186, 187, 189, 191, 192, 194, 195, 197, 198, 199, 200,
 		201, 202, 203, 204, 205, 206, 207, 211, 214, 217, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 239, 240, 257,
-		258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 284, 285, 286, 287
+		258, 259, 260, 261, 264, 265, 266, 267, 271, 272, 276, 277, 278, 279, 285, 286, 287, 288
 	]),
 	type_constraint: new Set([
 		1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 170, 172, 173, 175, 176, 177, 178, 180, 181,
-		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 295
+		182, 183, 185, 238, 250, 251, 268, 269, 270, 274, 275, 296
 	])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
@@ -808,8 +808,8 @@ function _takesAlone(holder: string, kind: string | undefined): boolean {
 				case 'int_literal_binary':
 				case 'int_literal_decimal':
 				case 'int_literal_hex':
-				case 'int_literal_legacy_octal':
-				case 'int_literal_octal':
+				case 'int_literal_octal_legacy':
+				case 'int_literal_octal_prefixed':
 				case 'interpreted_string_literal':
 				case 'iota':
 				case 'nil':
@@ -857,8 +857,8 @@ function _takesAlone(holder: string, kind: string | undefined): boolean {
 				case 'int_literal_binary':
 				case 'int_literal_decimal':
 				case 'int_literal_hex':
-				case 'int_literal_legacy_octal':
-				case 'int_literal_octal':
+				case 'int_literal_octal_legacy':
+				case 'int_literal_octal_prefixed':
 				case 'interpreted_string_literal':
 				case 'iota':
 				case 'nil':
@@ -909,8 +909,8 @@ function _takesAlone(holder: string, kind: string | undefined): boolean {
 				case 'int_literal_binary':
 				case 'int_literal_decimal':
 				case 'int_literal_hex':
-				case 'int_literal_legacy_octal':
-				case 'int_literal_octal':
+				case 'int_literal_octal_legacy':
+				case 'int_literal_octal_prefixed':
 				case 'interpreted_string_literal':
 				case 'iota':
 				case 'nil':
@@ -1020,8 +1020,8 @@ function _takesByDefault(holder: string, kind: string | undefined): boolean {
 				case 'int_literal_binary':
 				case 'int_literal_decimal':
 				case 'int_literal_hex':
-				case 'int_literal_legacy_octal':
-				case 'int_literal_octal':
+				case 'int_literal_octal_legacy':
+				case 'int_literal_octal_prefixed':
 				case 'interpreted_string_literal':
 				case 'iota':
 				case 'nil':
@@ -1382,8 +1382,8 @@ const _wrapItemKinds: {
 		'raw_string_literal',
 		'interpreted_string_literal',
 		'int_literal_binary',
-		'int_literal_octal',
-		'int_literal_legacy_octal',
+		'int_literal_octal_prefixed',
+		'int_literal_octal_legacy',
 		'int_literal_hex',
 		'float_literal_point',
 		'float_literal_leading_point',
@@ -1798,8 +1798,8 @@ const _K12: readonly string[] = [
 	'raw_string_literal',
 	'interpreted_string_literal',
 	'int_literal_binary',
-	'int_literal_octal',
-	'int_literal_legacy_octal',
+	'int_literal_octal_prefixed',
+	'int_literal_octal_legacy',
 	'int_literal_hex',
 	'float_literal_point',
 	'float_literal_leading_point',
@@ -1888,8 +1888,8 @@ const _K18: readonly string[] = [
 	'raw_string_literal',
 	'interpreted_string_literal',
 	'int_literal_binary',
-	'int_literal_octal',
-	'int_literal_legacy_octal',
+	'int_literal_octal_prefixed',
+	'int_literal_octal_legacy',
 	'int_literal_hex',
 	'float_literal_point',
 	'float_literal_leading_point',
@@ -1993,8 +1993,8 @@ const _K29: readonly string[] = [
 	'raw_string_literal',
 	'interpreted_string_literal',
 	'int_literal_binary',
-	'int_literal_octal',
-	'int_literal_legacy_octal',
+	'int_literal_octal_prefixed',
+	'int_literal_octal_legacy',
 	'int_literal_hex',
 	'float_literal_point',
 	'float_literal_leading_point',
@@ -2036,8 +2036,8 @@ const _K33: readonly string[] = [
 	'raw_string_literal',
 	'interpreted_string_literal',
 	'int_literal_binary',
-	'int_literal_octal',
-	'int_literal_legacy_octal',
+	'int_literal_octal_prefixed',
+	'int_literal_octal_legacy',
 	'int_literal_hex',
 	'float_literal_point',
 	'float_literal_leading_point',
@@ -2914,9 +2914,11 @@ export function resolveTypeSpec_typeParameters(
 			)) as unknown as T.TypeSpec.Config['typeParameters'];
 }
 
-export function resolveTypeSpec_type(value: T.TypeSpec.LooseConfig['type']): Admit<T.TypeSpec['_type']> {
+export function resolveTypeSpec_value(value: T.TypeSpec.LooseConfig['value']): Admit<T.TypeSpec['_value']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Type>(value, _K8, _K9, undefined, _S0, 'TypeSpec.type', _members0)),
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<T.Type>(value, _K8, _K9, undefined, _S0, 'TypeSpec.value', _members0)
+		),
 		[]
 	);
 }
@@ -2931,7 +2933,7 @@ export function coerceToTypeSpec(input: T.TypeSpec.Loose): ReturnType<typeof F.b
 	return F.buildTypeSpec({
 		name: resolveTypeSpec_name(input.name),
 		typeParameters: resolveTypeSpec_typeParameters(input.typeParameters),
-		type: resolveTypeSpec_type(input.type)
+		value: resolveTypeSpec_value(input.value)
 	});
 }
 
@@ -3546,9 +3548,7 @@ export function coerceToFunctionType(input?: T.FunctionType.Loose): ReturnType<t
 	});
 }
 
-export function resolveBlock_statementList(
-	value: T.Block.LooseConfig['statementList']
-): T.Block.Config['statementList'] {
+export function resolveBlock_statements(value: T.Block.LooseConfig['statements']): T.Block.Config['statements'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToStatementList(...(value as unknown as Parameters<typeof coerceToStatementList>))
 		: _resolveOneBranch<T.StatementList>(
@@ -3556,7 +3556,7 @@ export function resolveBlock_statementList(
 				'statement_list',
 				undefined,
 				true
-			)) as unknown as T.Block.Config['statementList'];
+			)) as unknown as T.Block.Config['statements'];
 }
 
 export function coerceToBlock(): T.EmptyBlock;
@@ -3575,11 +3575,11 @@ export function coerceToBlock(...args: unknown[]): ReturnType<typeof F.buildBloc
 	if (args.length > 1)
 		return F.buildBlock(coerceToStatementList(...(args as Parameters<typeof coerceToStatementList>)));
 	const input = args[0] as T.Block.Loose | undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'statementList', TSKindId.Block))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'statements', TSKindId.Block))
 		currentHandle()?.admit?.(TSKindId.Block, [input], undefined, true);
 	return F.buildBlock(
 		_resolveOneBranch<T.StatementList>(
-			configFieldOr(input, 'statementList', () => input, TSKindId.Block),
+			configFieldOr(input, 'statements', () => input, TSKindId.Block),
 			'statement_list',
 			undefined,
 			true
@@ -3863,23 +3863,26 @@ export function coerceToDecStatement(input: T.DecStatement.Loose): ReturnType<ty
 	);
 }
 
-export function resolveShortVarDeclaration_left(
-	value: T.ShortVarDeclaration.LooseConfig['left']
-): T.ShortVarDeclaration.Config['left'] {
-	return (Array.isArray(value) && value.length > 0
-		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
-		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.ShortVarDeclaration.Config['left'];
-}
-
-export function resolveShortVarDeclaration_right(
-	value: T.ShortVarDeclaration.LooseConfig['right']
-): T.ShortVarDeclaration.Config['right'] {
+export function resolveShortVarDeclaration_names(
+	value: T.ShortVarDeclaration.LooseConfig['names']
+): T.ShortVarDeclaration.Config['names'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
 				value,
 				'expression_list'
-			)) as unknown as T.ShortVarDeclaration.Config['right'];
+			)) as unknown as T.ShortVarDeclaration.Config['names'];
+}
+
+export function resolveShortVarDeclaration_values(
+	value: T.ShortVarDeclaration.LooseConfig['values']
+): T.ShortVarDeclaration.Config['values'] {
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
+		: _resolveOneBranch<T.ExpressionList>(
+				value,
+				'expression_list'
+			)) as unknown as T.ShortVarDeclaration.Config['values'];
 }
 
 export function coerceToShortVarDeclaration<const I extends T.ShortVarDeclaration.Loose>(
@@ -3893,8 +3896,8 @@ export function coerceToShortVarDeclaration(
 		return input as unknown as ReturnType<typeof F.buildShortVarDeclaration>;
 	currentHandle()?.admit?.(TSKindId.ShortVarDeclaration, [input]);
 	return F.buildShortVarDeclaration({
-		left: resolveShortVarDeclaration_left(input.left),
-		right: resolveShortVarDeclaration_right(input.right)
+		names: resolveShortVarDeclaration_names(input.names),
+		values: resolveShortVarDeclaration_values(input.values)
 	});
 }
 
@@ -4045,9 +4048,9 @@ export function coerceToGotoStatement(input: T.GotoStatement.Loose): ReturnType<
 	);
 }
 
-export function resolveReturnStatement_expressionList(
-	value: T.ReturnStatement.LooseConfig['expressionList']
-): T.ReturnStatement.Config['expressionList'] {
+export function resolveReturnStatement_values(
+	value: T.ReturnStatement.LooseConfig['values']
+): T.ReturnStatement.Config['values'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
@@ -4055,7 +4058,7 @@ export function resolveReturnStatement_expressionList(
 				'expression_list',
 				undefined,
 				true
-			)) as unknown as T.ReturnStatement.Config['expressionList'];
+			)) as unknown as T.ReturnStatement.Config['values'];
 }
 
 export function coerceToReturnStatement<const A extends T.ExpressionList.LooseArgs>(
@@ -4074,11 +4077,11 @@ export function coerceToReturnStatement(...args: unknown[]): ReturnType<typeof F
 	const input = args[0] as T.ReturnStatement.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement))
 		return input as unknown as ReturnType<typeof F.buildReturnStatement>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expressionList', TSKindId.ReturnStatement))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'values', TSKindId.ReturnStatement))
 		currentHandle()?.admit?.(TSKindId.ReturnStatement, [input], undefined, true);
 	return F.buildReturnStatement(
 		_resolveOneBranch<T.ExpressionList>(
-			configFieldOr(input, 'expressionList', () => input, TSKindId.ReturnStatement),
+			configFieldOr(input, 'values', () => input, TSKindId.ReturnStatement),
 			'expression_list',
 			undefined,
 			true
@@ -4293,17 +4296,17 @@ export function coerceToExpressionSwitchStatement(
 	});
 }
 
-export function resolveExpressionCase_value(
-	value: T.ExpressionCase.LooseConfig['value']
-): T.ExpressionCase.Config['value'] {
+export function resolveExpressionCase_labels(
+	value: T.ExpressionCase.LooseConfig['labels']
+): T.ExpressionCase.Config['labels'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
-		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.ExpressionCase.Config['value'];
+		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.ExpressionCase.Config['labels'];
 }
 
-export function resolveExpressionCase_statementList(
-	value: T.ExpressionCase.LooseConfig['statementList']
-): T.ExpressionCase.Config['statementList'] {
+export function resolveExpressionCase_statements(
+	value: T.ExpressionCase.LooseConfig['statements']
+): T.ExpressionCase.Config['statements'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToStatementList(...(value as unknown as Parameters<typeof coerceToStatementList>))
 		: _resolveOneBranch<T.StatementList>(
@@ -4311,7 +4314,7 @@ export function resolveExpressionCase_statementList(
 				'statement_list',
 				undefined,
 				true
-			)) as unknown as T.ExpressionCase.Config['statementList'];
+			)) as unknown as T.ExpressionCase.Config['statements'];
 }
 
 export function coerceToExpressionCase<const I extends T.ExpressionCase.Loose>(
@@ -4323,14 +4326,14 @@ export function coerceToExpressionCase(input: T.ExpressionCase.Loose): ReturnTyp
 		return input as unknown as ReturnType<typeof F.buildExpressionCase>;
 	currentHandle()?.admit?.(TSKindId.ExpressionCase, [input]);
 	return F.buildExpressionCase({
-		value: resolveExpressionCase_value(input.value),
-		statementList: resolveExpressionCase_statementList(input.statementList)
+		labels: resolveExpressionCase_labels(input.labels),
+		statements: resolveExpressionCase_statements(input.statements)
 	});
 }
 
-export function resolveDefaultCase_statementList(
-	value: T.DefaultCase.LooseConfig['statementList']
-): T.DefaultCase.Config['statementList'] {
+export function resolveDefaultCase_statements(
+	value: T.DefaultCase.LooseConfig['statements']
+): T.DefaultCase.Config['statements'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToStatementList(...(value as unknown as Parameters<typeof coerceToStatementList>))
 		: _resolveOneBranch<T.StatementList>(
@@ -4338,7 +4341,7 @@ export function resolveDefaultCase_statementList(
 				'statement_list',
 				undefined,
 				true
-			)) as unknown as T.DefaultCase.Config['statementList'];
+			)) as unknown as T.DefaultCase.Config['statements'];
 }
 
 export function coerceToDefaultCase<const A extends T.StatementList.LooseArgs>(
@@ -4357,11 +4360,11 @@ export function coerceToDefaultCase(...args: unknown[]): ReturnType<typeof F.bui
 	const input = args[0] as T.DefaultCase.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.DefaultCase))
 		return input as unknown as ReturnType<typeof F.buildDefaultCase>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'statementList', TSKindId.DefaultCase))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'statements', TSKindId.DefaultCase))
 		currentHandle()?.admit?.(TSKindId.DefaultCase, [input], undefined, true);
 	return F.buildDefaultCase(
 		_resolveOneBranch<T.StatementList>(
-			configFieldOr(input, 'statementList', () => input, TSKindId.DefaultCase),
+			configFieldOr(input, 'statements', () => input, TSKindId.DefaultCase),
 			'statement_list',
 			undefined,
 			true
@@ -4375,9 +4378,9 @@ export function resolveTypeSwitchStatement_initializer(
 	return _resolveOne<T.SimpleStatement>(value, _K1, _K20);
 }
 
-export function resolveTypeSwitchStatement_alias(
-	value: T.TypeSwitchStatement.LooseConfig['alias']
-): T.TypeSwitchStatement.Config['alias'] {
+export function resolveTypeSwitchStatement_name(
+	value: T.TypeSwitchStatement.LooseConfig['name']
+): T.TypeSwitchStatement.Config['name'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
@@ -4385,7 +4388,7 @@ export function resolveTypeSwitchStatement_alias(
 				'expression_list',
 				undefined,
 				true
-			)) as unknown as T.TypeSwitchStatement.Config['alias'];
+			)) as unknown as T.TypeSwitchStatement.Config['name'];
 }
 
 export function resolveTypeSwitchStatement_value(
@@ -4417,7 +4420,7 @@ export function coerceToTypeSwitchStatement(
 	currentHandle()?.admit?.(TSKindId.TypeSwitchStatement, [input]);
 	return F.buildTypeSwitchStatement({
 		initializer: resolveTypeSwitchStatement_initializer(input.initializer),
-		alias: resolveTypeSwitchStatement_alias(input.alias),
+		name: resolveTypeSwitchStatement_name(input.name),
 		value: resolveTypeSwitchStatement_value(input.value),
 		cases: resolveTypeSwitchStatement_cases(input.cases)
 	});
@@ -4432,9 +4435,9 @@ export function resolveTypeCase_labels(value: T.TypeCase.LooseConfig['labels']):
 	) as Admit<T.TypeCase['_labels']>;
 }
 
-export function resolveTypeCase_statementList(
-	value: T.TypeCase.LooseConfig['statementList']
-): T.TypeCase.Config['statementList'] {
+export function resolveTypeCase_statements(
+	value: T.TypeCase.LooseConfig['statements']
+): T.TypeCase.Config['statements'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToStatementList(...(value as unknown as Parameters<typeof coerceToStatementList>))
 		: _resolveOneBranch<T.StatementList>(
@@ -4442,7 +4445,7 @@ export function resolveTypeCase_statementList(
 				'statement_list',
 				undefined,
 				true
-			)) as unknown as T.TypeCase.Config['statementList'];
+			)) as unknown as T.TypeCase.Config['statements'];
 }
 
 export function coerceToTypeCase<const I extends T.TypeCase.Loose>(
@@ -4454,7 +4457,7 @@ export function coerceToTypeCase(input: T.TypeCase.Loose): ReturnType<typeof F.b
 	currentHandle()?.admit?.(TSKindId.TypeCase, [input]);
 	return F.buildTypeCase({
 		labels: resolveTypeCase_labels(input.labels),
-		statementList: resolveTypeCase_statementList(input.statementList)
+		statements: resolveTypeCase_statements(input.statements)
 	});
 }
 
@@ -4488,9 +4491,9 @@ export function resolveCommunicationCase_communication(
 	return _resolveOne<T.SendStatement | T.ReceiveStatement>(value, _K1, _K25);
 }
 
-export function resolveCommunicationCase_statementList(
-	value: T.CommunicationCase.LooseConfig['statementList']
-): T.CommunicationCase.Config['statementList'] {
+export function resolveCommunicationCase_statements(
+	value: T.CommunicationCase.LooseConfig['statements']
+): T.CommunicationCase.Config['statements'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToStatementList(...(value as unknown as Parameters<typeof coerceToStatementList>))
 		: _resolveOneBranch<T.StatementList>(
@@ -4498,7 +4501,7 @@ export function resolveCommunicationCase_statementList(
 				'statement_list',
 				undefined,
 				true
-			)) as unknown as T.CommunicationCase.Config['statementList'];
+			)) as unknown as T.CommunicationCase.Config['statements'];
 }
 
 export function coerceToCommunicationCase<const I extends T.CommunicationCase.Loose>(
@@ -4513,7 +4516,7 @@ export function coerceToCommunicationCase(
 	currentHandle()?.admit?.(TSKindId.CommunicationCase, [input]);
 	return F.buildCommunicationCase({
 		communication: resolveCommunicationCase_communication(input.communication),
-		statementList: resolveCommunicationCase_statementList(input.statementList)
+		statements: resolveCommunicationCase_statements(input.statements)
 	});
 }
 
@@ -4869,12 +4872,12 @@ export function resolveTypeInstantiationExpression_function(
 	);
 }
 
-export function resolveTypeInstantiationExpression_types(
-	value: T.TypeInstantiationExpression.LooseConfig['types']
-): T.TypeInstantiationExpression.Config['types'] {
+export function resolveTypeInstantiationExpression_typeArguments(
+	value: T.TypeInstantiationExpression.LooseConfig['typeArguments']
+): T.TypeInstantiationExpression.Config['typeArguments'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>))
-		: _resolveOneBranch<T.Types>(value, 'types')) as unknown as T.TypeInstantiationExpression.Config['types'];
+		: _resolveOneBranch<T.Types>(value, 'types')) as unknown as T.TypeInstantiationExpression.Config['typeArguments'];
 }
 
 export function coerceToTypeInstantiationExpression<const I extends T.TypeInstantiationExpression.Loose>(
@@ -4889,7 +4892,7 @@ export function coerceToTypeInstantiationExpression(
 	currentHandle()?.admit?.(TSKindId.TypeInstantiationExpression, [input]);
 	return F.buildTypeInstantiationExpression({
 		function: resolveTypeInstantiationExpression_function(input.function),
-		types: resolveTypeInstantiationExpression_types(input.types)
+		typeArguments: resolveTypeInstantiationExpression_typeArguments(input.typeArguments)
 	});
 }
 
@@ -5671,8 +5674,8 @@ export function coerceToArgumentListElements(
 				'raw_string_literal',
 				'interpreted_string_literal',
 				'int_literal_binary',
-				'int_literal_octal',
-				'int_literal_legacy_octal',
+				'int_literal_octal_prefixed',
+				'int_literal_octal_legacy',
 				'int_literal_hex',
 				'float_literal_point',
 				'float_literal_leading_point',
@@ -6119,26 +6122,26 @@ export function coerceToTypeSpecs(...input: T.TypeSpecs.LooseArgs): ReturnType<t
 	);
 }
 
-export function resolveAssignmentStatementPlain_left(
-	value: T.AssignmentStatementPlain.LooseConfig['left']
-): T.AssignmentStatementPlain.Config['left'] {
+export function resolveAssignmentStatementPlain_targets(
+	value: T.AssignmentStatementPlain.LooseConfig['targets']
+): T.AssignmentStatementPlain.Config['targets'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
 				value,
 				'expression_list'
-			)) as unknown as T.AssignmentStatementPlain.Config['left'];
+			)) as unknown as T.AssignmentStatementPlain.Config['targets'];
 }
 
-export function resolveAssignmentStatementPlain_right(
-	value: T.AssignmentStatementPlain.LooseConfig['right']
-): T.AssignmentStatementPlain.Config['right'] {
+export function resolveAssignmentStatementPlain_values(
+	value: T.AssignmentStatementPlain.LooseConfig['values']
+): T.AssignmentStatementPlain.Config['values'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
 				value,
 				'expression_list'
-			)) as unknown as T.AssignmentStatementPlain.Config['right'];
+			)) as unknown as T.AssignmentStatementPlain.Config['values'];
 }
 
 export function coerceToAssignmentStatementPlain<const I extends T.AssignmentStatementPlain.Loose>(
@@ -6152,8 +6155,8 @@ export function coerceToAssignmentStatementPlain(
 		return input as unknown as ReturnType<typeof F.buildAssignmentStatementPlain>;
 	currentHandle()?.admit?.(TSKindId.AssignmentStatementPlain, [input]);
 	return F.buildAssignmentStatementPlain({
-		left: resolveAssignmentStatementPlain_left(input.left),
-		right: resolveAssignmentStatementPlain_right(input.right)
+		targets: resolveAssignmentStatementPlain_targets(input.targets),
+		values: resolveAssignmentStatementPlain_values(input.values)
 	});
 }
 
@@ -6548,12 +6551,12 @@ export function resolveConstSpecExplicit_type(
 	);
 }
 
-export function resolveConstSpecExplicit_value(
-	value: T.ConstSpecExplicit.LooseConfig['value']
-): T.ConstSpecExplicit.Config['value'] {
+export function resolveConstSpecExplicit_values(
+	value: T.ConstSpecExplicit.LooseConfig['values']
+): T.ConstSpecExplicit.Config['values'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
-		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.ConstSpecExplicit.Config['value'];
+		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.ConstSpecExplicit.Config['values'];
 }
 
 export function coerceToConstSpecExplicit<const I extends T.ConstSpecExplicit.Loose>(
@@ -6569,7 +6572,7 @@ export function coerceToConstSpecExplicit(
 	return F.buildConstSpecExplicit({
 		names: resolveConstSpecExplicit_names(input.names),
 		type: resolveConstSpecExplicit_type(input.type),
-		value: resolveConstSpecExplicit_value(input.value)
+		values: resolveConstSpecExplicit_values(input.values)
 	});
 }
 
@@ -8110,171 +8113,6 @@ export function coerceToIntLiteralBinary<
 	>;
 }
 
-export function resolveIntLiteralOctal_content(
-	value: T.IntLiteralOctal.LooseConfig['content']
-): Admit<T.IntLiteralOctal['_content']> {
-	return typeof value === 'number' || typeof value === 'bigint'
-		? numberText(8, '', value)
-		: _resolveOne<string>(value, _K1, _K1);
-}
-
-export function coerceToIntLiteralOctal<
-	const I extends T.IntLiteralOctal.Loose,
-	const O extends T.IntLiteralOctal.Options | undefined = T.IntLiteralOctal.Options | undefined
->(
-	input: I &
-		NumericInput<
-			I,
-			true,
-			{
-				content: true;
-			}
-		> &
-		RefuseUndeclared<I, T.IntLiteralOctal.Loose>,
-	options: O
-): WithSpelling<
-	ReturnType<typeof F.buildIntLiteralOctal>,
-	'radixPrefix',
-	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
->;
-
-export function coerceToIntLiteralOctal<
-	const I extends T.IntLiteralOctal.Loose,
-	const _O extends T.IntLiteralOctal.Options | undefined = undefined
->(
-	input: I &
-		NumericInput<
-			I,
-			true,
-			{
-				content: true;
-			}
-		> &
-		RefuseUndeclared<I, T.IntLiteralOctal.Loose>,
-	options?: undefined
-): WithSpelling<
-	ReturnType<typeof F.buildIntLiteralOctal>,
-	'radixPrefix',
-	CoercedSpelling<I, undefined, 'radixPrefix', '0o' | '0O', '0o'>
->;
-
-export function coerceToIntLiteralOctal<
-	const I extends T.IntLiteralOctal.Loose,
-	const O extends T.IntLiteralOctal.Options | undefined = T.IntLiteralOctal.Options | undefined
->(
-	input: I &
-		NumericInput<
-			I,
-			true,
-			{
-				content: true;
-			}
-		> &
-		RefuseUndeclared<I, T.IntLiteralOctal.Loose>,
-	options?: O
-): WithSpelling<
-	ReturnType<typeof F.buildIntLiteralOctal>,
-	'radixPrefix',
-	CoercedSpelling<I, O | undefined, 'radixPrefix', '0o' | '0O', '0o'>
->;
-
-export function coerceToIntLiteralOctal<
-	const I extends T.IntLiteralOctal.Loose,
-	const O extends T.IntLiteralOctal.Options | undefined = T.IntLiteralOctal.Options | undefined
->(
-	input: I &
-		NumericInput<
-			I,
-			true,
-			{
-				content: true;
-			}
-		>,
-	options?: O
-): WithSpelling<
-	ReturnType<typeof F.buildIntLiteralOctal>,
-	'radixPrefix',
-	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
-> {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntLiteralOctal, _K39)) {
-		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
-		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
-		if (_own0 !== undefined && _held0 !== undefined)
-			throw new TypeError('int_literal_octal: radixPrefix given twice, in the options and in the config');
-		if (_own0 !== undefined) {
-			const _merged: Record<string, unknown> = {};
-			_merged['radixPrefix'] = _own0;
-			options = _merged as typeof options;
-		}
-	}
-	if (isNodeValue(input))
-		return input as unknown as WithSpelling<
-			ReturnType<typeof F.buildIntLiteralOctal>,
-			'radixPrefix',
-			CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
-		>;
-	const _spelled = typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntLiteralOctal, _K39))
-		currentHandle()?.admit?.(TSKindId.IntLiteralOctal, [input], undefined, true);
-	const _value = configFieldOr(
-		input,
-		'content',
-		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntLiteralOctal,
-		_K39
-	);
-	return F.buildIntLiteralOctal(
-		typeof _value === 'number' || typeof _value === 'bigint'
-			? numberText(8, '', _value)
-			: _resolveOne<string>(_value, _K1, _K1),
-		_spelled === undefined ? options : { ...options, radixPrefix: options?.radixPrefix ?? _spelled.open }
-	) as WithSpelling<
-		ReturnType<typeof F.buildIntLiteralOctal>,
-		'radixPrefix',
-		CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
-	>;
-}
-
-export function resolveIntLiteralLegacyOctal_content(
-	value: T.IntLiteralLegacyOctal.LooseConfig['content']
-): Admit<T.IntLiteralLegacyOctal['_content']> {
-	return typeof value === 'number' || typeof value === 'bigint'
-		? numberText(8, '', value)
-		: _resolveOne<string>(value, _K1, _K1);
-}
-
-export function coerceToIntLiteralLegacyOctal<const I extends T.IntLiteralLegacyOctal.Loose>(
-	input: I &
-		NumericInput<
-			I,
-			true,
-			{
-				content: true;
-			}
-		> &
-		RefuseUndeclared<I, T.IntLiteralLegacyOctal.Loose>
-): ReturnType<typeof F.buildIntLiteralLegacyOctal>;
-
-export function coerceToIntLiteralLegacyOctal(
-	input: T.IntLiteralLegacyOctal.Loose
-): ReturnType<typeof F.buildIntLiteralLegacyOctal> {
-	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildIntLiteralLegacyOctal>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntLiteralLegacyOctal))
-		currentHandle()?.admit?.(TSKindId.IntLiteralLegacyOctal, [input], undefined, true);
-	const _value = configFieldOr(
-		input,
-		'content',
-		() =>
-			typeof input === 'string' ? spelledInterior(input, '0', '', F._slotRe_buildIntLiteralLegacyOctal_content) : input,
-		TSKindId.IntLiteralLegacyOctal
-	);
-	return F.buildIntLiteralLegacyOctal(
-		typeof _value === 'number' || typeof _value === 'bigint'
-			? numberText(8, '', _value)
-			: _resolveOne<string>(_value, _K1, _K1)
-	);
-}
-
 export function resolveIntLiteralHex_content(
 	value: T.IntLiteralHex.LooseConfig['content']
 ): Admit<T.IntLiteralHex['_content']> {
@@ -8398,6 +8236,171 @@ export function coerceToIntLiteralHex<
 		'radixPrefix',
 		CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 	>;
+}
+
+export function resolveIntLiteralOctalPrefixed_content(
+	value: T.IntLiteralOctalPrefixed.LooseConfig['content']
+): Admit<T.IntLiteralOctalPrefixed['_content']> {
+	return typeof value === 'number' || typeof value === 'bigint'
+		? numberText(8, '', value)
+		: _resolveOne<string>(value, _K1, _K1);
+}
+
+export function coerceToIntLiteralOctalPrefixed<
+	const I extends T.IntLiteralOctalPrefixed.Loose,
+	const O extends T.IntLiteralOctalPrefixed.Options | undefined = T.IntLiteralOctalPrefixed.Options | undefined
+>(
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntLiteralOctalPrefixed.Loose>,
+	options: O
+): WithSpelling<
+	ReturnType<typeof F.buildIntLiteralOctalPrefixed>,
+	'radixPrefix',
+	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
+>;
+
+export function coerceToIntLiteralOctalPrefixed<
+	const I extends T.IntLiteralOctalPrefixed.Loose,
+	const _O extends T.IntLiteralOctalPrefixed.Options | undefined = undefined
+>(
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntLiteralOctalPrefixed.Loose>,
+	options?: undefined
+): WithSpelling<
+	ReturnType<typeof F.buildIntLiteralOctalPrefixed>,
+	'radixPrefix',
+	CoercedSpelling<I, undefined, 'radixPrefix', '0o' | '0O', '0o'>
+>;
+
+export function coerceToIntLiteralOctalPrefixed<
+	const I extends T.IntLiteralOctalPrefixed.Loose,
+	const O extends T.IntLiteralOctalPrefixed.Options | undefined = T.IntLiteralOctalPrefixed.Options | undefined
+>(
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntLiteralOctalPrefixed.Loose>,
+	options?: O
+): WithSpelling<
+	ReturnType<typeof F.buildIntLiteralOctalPrefixed>,
+	'radixPrefix',
+	CoercedSpelling<I, O | undefined, 'radixPrefix', '0o' | '0O', '0o'>
+>;
+
+export function coerceToIntLiteralOctalPrefixed<
+	const I extends T.IntLiteralOctalPrefixed.Loose,
+	const O extends T.IntLiteralOctalPrefixed.Options | undefined = T.IntLiteralOctalPrefixed.Options | undefined
+>(
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
+	options?: O
+): WithSpelling<
+	ReturnType<typeof F.buildIntLiteralOctalPrefixed>,
+	'radixPrefix',
+	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
+> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntLiteralOctalPrefixed, _K39)) {
+		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('int_literal_octal_prefixed: radixPrefix given twice, in the options and in the config');
+		if (_own0 !== undefined) {
+			const _merged: Record<string, unknown> = {};
+			_merged['radixPrefix'] = _own0;
+			options = _merged as typeof options;
+		}
+	}
+	if (isNodeValue(input))
+		return input as unknown as WithSpelling<
+			ReturnType<typeof F.buildIntLiteralOctalPrefixed>,
+			'radixPrefix',
+			CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
+		>;
+	const _spelled = typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, [''] as const) : undefined;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntLiteralOctalPrefixed, _K39))
+		currentHandle()?.admit?.(TSKindId.IntLiteralOctalPrefixed, [input], undefined, true);
+	const _value = configFieldOr(
+		input,
+		'content',
+		() => (_spelled === undefined ? input : _spelled.interior),
+		TSKindId.IntLiteralOctalPrefixed,
+		_K39
+	);
+	return F.buildIntLiteralOctalPrefixed(
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolveOne<string>(_value, _K1, _K1),
+		_spelled === undefined ? options : { ...options, radixPrefix: options?.radixPrefix ?? _spelled.open }
+	) as WithSpelling<
+		ReturnType<typeof F.buildIntLiteralOctalPrefixed>,
+		'radixPrefix',
+		CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
+	>;
+}
+
+export function resolveIntLiteralOctalLegacy_content(
+	value: T.IntLiteralOctalLegacy.LooseConfig['content']
+): Admit<T.IntLiteralOctalLegacy['_content']> {
+	return typeof value === 'number' || typeof value === 'bigint'
+		? numberText(8, '', value)
+		: _resolveOne<string>(value, _K1, _K1);
+}
+
+export function coerceToIntLiteralOctalLegacy<const I extends T.IntLiteralOctalLegacy.Loose>(
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntLiteralOctalLegacy.Loose>
+): ReturnType<typeof F.buildIntLiteralOctalLegacy>;
+
+export function coerceToIntLiteralOctalLegacy(
+	input: T.IntLiteralOctalLegacy.Loose
+): ReturnType<typeof F.buildIntLiteralOctalLegacy> {
+	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildIntLiteralOctalLegacy>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntLiteralOctalLegacy))
+		currentHandle()?.admit?.(TSKindId.IntLiteralOctalLegacy, [input], undefined, true);
+	const _value = configFieldOr(
+		input,
+		'content',
+		() =>
+			typeof input === 'string' ? spelledInterior(input, '0', '', F._slotRe_buildIntLiteralOctalLegacy_content) : input,
+		TSKindId.IntLiteralOctalLegacy
+	);
+	return F.buildIntLiteralOctalLegacy(
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolveOne<string>(_value, _K1, _K1)
+	);
 }
 
 export function resolveRangeClauseBare_iterable(
@@ -8873,7 +8876,9 @@ export function resolveVarSpecTyped_type(value: T.VarSpecTyped.LooseConfig['type
 	);
 }
 
-export function resolveVarSpecTyped_value(value: T.VarSpecTyped.LooseConfig['value']): T.VarSpecTyped.Config['value'] {
+export function resolveVarSpecTyped_values(
+	value: T.VarSpecTyped.LooseConfig['values']
+): T.VarSpecTyped.Config['values'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
@@ -8881,7 +8886,7 @@ export function resolveVarSpecTyped_value(value: T.VarSpecTyped.LooseConfig['val
 				'expression_list',
 				undefined,
 				true
-			)) as unknown as T.VarSpecTyped.Config['value'];
+			)) as unknown as T.VarSpecTyped.Config['values'];
 }
 
 export function coerceToVarSpecTyped<const I extends T.VarSpecTyped.Loose>(
@@ -8895,7 +8900,7 @@ export function coerceToVarSpecTyped(input: T.VarSpecTyped.Loose): ReturnType<ty
 	return F.buildVarSpecTyped({
 		names: resolveVarSpecTyped_names(input.names),
 		type: resolveVarSpecTyped_type(input.type),
-		value: resolveVarSpecTyped_value(input.value)
+		values: resolveVarSpecTyped_values(input.values)
 	});
 }
 
@@ -8907,12 +8912,12 @@ export function resolveVarSpecInferred_names(
 	>;
 }
 
-export function resolveVarSpecInferred_value(
-	value: T.VarSpecInferred.LooseConfig['value']
-): T.VarSpecInferred.Config['value'] {
+export function resolveVarSpecInferred_values(
+	value: T.VarSpecInferred.LooseConfig['values']
+): T.VarSpecInferred.Config['values'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
-		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.VarSpecInferred.Config['value'];
+		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.VarSpecInferred.Config['values'];
 }
 
 export function coerceToVarSpecInferred<const I extends T.VarSpecInferred.Loose>(
@@ -8925,7 +8930,7 @@ export function coerceToVarSpecInferred(input: T.VarSpecInferred.Loose): ReturnT
 	currentHandle()?.admit?.(TSKindId.VarSpecInferred, [input]);
 	return F.buildVarSpecInferred({
 		names: resolveVarSpecInferred_names(input.names),
-		value: resolveVarSpecInferred_value(input.value)
+		values: resolveVarSpecInferred_values(input.values)
 	});
 }
 
@@ -8974,15 +8979,15 @@ export function coerceToElidedLiteralValue(...args: unknown[]): ReturnType<typeo
 	);
 }
 
-export function resolveReceiveStatementAssign_left(
-	value: T.ReceiveStatementAssign.LooseConfig['left']
-): T.ReceiveStatementAssign.Config['left'] {
+export function resolveReceiveStatementAssign_targets(
+	value: T.ReceiveStatementAssign.LooseConfig['targets']
+): T.ReceiveStatementAssign.Config['targets'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
 				value,
 				'expression_list'
-			)) as unknown as T.ReceiveStatementAssign.Config['left'];
+			)) as unknown as T.ReceiveStatementAssign.Config['targets'];
 }
 
 export function resolveReceiveStatementAssign_values(
@@ -9007,20 +9012,20 @@ export function coerceToReceiveStatementAssign(
 		return input as unknown as ReturnType<typeof F.buildReceiveStatementAssign>;
 	currentHandle()?.admit?.(TSKindId.ReceiveStatementAssign, [input]);
 	return F.buildReceiveStatementAssign({
-		left: resolveReceiveStatementAssign_left(input.left),
+		targets: resolveReceiveStatementAssign_targets(input.targets),
 		values: resolveReceiveStatementAssign_values(input.values)
 	});
 }
 
-export function resolveReceiveStatementDefine_left(
-	value: T.ReceiveStatementDefine.LooseConfig['left']
-): T.ReceiveStatementDefine.Config['left'] {
+export function resolveReceiveStatementDefine_names(
+	value: T.ReceiveStatementDefine.LooseConfig['names']
+): T.ReceiveStatementDefine.Config['names'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
 				value,
 				'expression_list'
-			)) as unknown as T.ReceiveStatementDefine.Config['left'];
+			)) as unknown as T.ReceiveStatementDefine.Config['names'];
 }
 
 export function resolveReceiveStatementDefine_values(
@@ -9045,14 +9050,14 @@ export function coerceToReceiveStatementDefine(
 		return input as unknown as ReturnType<typeof F.buildReceiveStatementDefine>;
 	currentHandle()?.admit?.(TSKindId.ReceiveStatementDefine, [input]);
 	return F.buildReceiveStatementDefine({
-		left: resolveReceiveStatementDefine_left(input.left),
+		names: resolveReceiveStatementDefine_names(input.names),
 		values: resolveReceiveStatementDefine_values(input.values)
 	});
 }
 
-export function resolveDefaultCommunicationCase_statementList(
-	value: T.DefaultCommunicationCase.LooseConfig['statementList']
-): T.DefaultCommunicationCase.Config['statementList'] {
+export function resolveDefaultCommunicationCase_statements(
+	value: T.DefaultCommunicationCase.LooseConfig['statements']
+): T.DefaultCommunicationCase.Config['statements'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToStatementList(...(value as unknown as Parameters<typeof coerceToStatementList>))
 		: _resolveOneBranch<T.StatementList>(
@@ -9060,7 +9065,7 @@ export function resolveDefaultCommunicationCase_statementList(
 				'statement_list',
 				undefined,
 				true
-			)) as unknown as T.DefaultCommunicationCase.Config['statementList'];
+			)) as unknown as T.DefaultCommunicationCase.Config['statements'];
 }
 
 export function coerceToDefaultCommunicationCase<const A extends T.StatementList.LooseArgs>(
@@ -9083,14 +9088,11 @@ export function coerceToDefaultCommunicationCase(
 	const input = args[0] as T.DefaultCommunicationCase.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.DefaultCommunicationCase))
 		return input as unknown as ReturnType<typeof F.buildDefaultCommunicationCase>;
-	if (
-		currentHandle()?.admit !== undefined &&
-		isWrapperConfig(input, 'statementList', TSKindId.DefaultCommunicationCase)
-	)
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'statements', TSKindId.DefaultCommunicationCase))
 		currentHandle()?.admit?.(TSKindId.DefaultCommunicationCase, [input], undefined, true);
 	return F.buildDefaultCommunicationCase(
 		_resolveOneBranch<T.StatementList>(
-			configFieldOr(input, 'statementList', () => input, TSKindId.DefaultCommunicationCase),
+			configFieldOr(input, 'statements', () => input, TSKindId.DefaultCommunicationCase),
 			'statement_list',
 			undefined,
 			true
@@ -9341,9 +9343,9 @@ export interface _FromMap {
 	readonly imaginary_literal_float_hex: typeof coerceToImaginaryLiteralFloatHex;
 	readonly int_literal_decimal: typeof coerceToIntLiteralDecimal;
 	readonly int_literal_binary: typeof coerceToIntLiteralBinary;
-	readonly int_literal_octal: typeof coerceToIntLiteralOctal;
-	readonly int_literal_legacy_octal: typeof coerceToIntLiteralLegacyOctal;
 	readonly int_literal_hex: typeof coerceToIntLiteralHex;
+	readonly int_literal_octal_prefixed: typeof coerceToIntLiteralOctalPrefixed;
+	readonly int_literal_octal_legacy: typeof coerceToIntLiteralOctalLegacy;
 	readonly range_clause_bare: typeof coerceToRangeClauseBare;
 	readonly range_clause_assign: typeof coerceToRangeClauseAssign;
 	readonly range_clause_define: typeof coerceToRangeClauseDefine;
@@ -9518,9 +9520,9 @@ export const _fromMap: _FromMap = {
 	imaginary_literal_float_hex: coerceToImaginaryLiteralFloatHex,
 	int_literal_decimal: coerceToIntLiteralDecimal,
 	int_literal_binary: coerceToIntLiteralBinary,
-	int_literal_octal: coerceToIntLiteralOctal,
-	int_literal_legacy_octal: coerceToIntLiteralLegacyOctal,
 	int_literal_hex: coerceToIntLiteralHex,
+	int_literal_octal_prefixed: coerceToIntLiteralOctalPrefixed,
+	int_literal_octal_legacy: coerceToIntLiteralOctalLegacy,
 	range_clause_bare: coerceToRangeClauseBare,
 	range_clause_assign: coerceToRangeClauseAssign,
 	range_clause_define: coerceToRangeClauseDefine,
@@ -9569,8 +9571,8 @@ const _fromOptionedRows: {
 	imaginary_literal_float_scientific: (rest, options) =>
 		coerceToImaginaryLiteralFloatScientific(rest as never, options as never),
 	int_literal_binary: (rest, options) => coerceToIntLiteralBinary(rest as never, options as never),
-	int_literal_octal: (rest, options) => coerceToIntLiteralOctal(rest as never, options as never),
-	int_literal_hex: (rest, options) => coerceToIntLiteralHex(rest as never, options as never)
+	int_literal_hex: (rest, options) => coerceToIntLiteralHex(rest as never, options as never),
+	int_literal_octal_prefixed: (rest, options) => coerceToIntLiteralOctalPrefixed(rest as never, options as never)
 };
 export const _fromOptioned: {
 	readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined;
@@ -9596,7 +9598,7 @@ export const _slotKeys: {
 	variadic_parameter_declaration: ['name', 'type'],
 	type_alias: ['name', 'typeParameters', 'value'],
 	type_declaration: ['declarators'],
-	type_spec: ['name', 'typeParameters', 'type'],
+	type_spec: ['name', 'typeParameters', 'value'],
 	expression_list: ['expressions'],
 	parenthesized_type: ['type'],
 	generic_type: ['type', 'typeArguments'],
@@ -9613,31 +9615,31 @@ export const _slotKeys: {
 	type_elem: ['content'],
 	map_type: ['key', 'value'],
 	function_type: ['parameters', 'results'],
-	block: ['statementList'],
+	block: ['statements'],
 	statement_list: ['items'],
 	expression_statement: ['expression'],
 	send_statement: ['channel', 'value'],
 	receive_statement: ['content'],
 	inc_statement: ['argument'],
 	dec_statement: ['argument'],
-	short_var_declaration: ['left', 'right'],
+	short_var_declaration: ['names', 'values'],
 	labeled_statement: ['label', 'body'],
 	empty_labeled_statement: ['label'],
 	break_statement: ['label'],
 	continue_statement: ['label'],
 	goto_statement: ['label'],
-	return_statement: ['expressionList'],
+	return_statement: ['values'],
 	go_statement: ['call'],
 	defer_statement: ['call'],
 	if_statement: ['initializer', 'condition', 'consequence', 'alternative'],
 	for_clause: ['initializer', 'condition', 'update'],
 	expression_switch_statement: ['initializer', 'value', 'cases'],
-	expression_case: ['value', 'statementList'],
-	default_case: ['statementList'],
-	type_switch_statement: ['initializer', 'alias', 'value', 'cases'],
-	type_case: ['labels', 'statementList'],
+	expression_case: ['labels', 'statements'],
+	default_case: ['statements'],
+	type_switch_statement: ['initializer', 'name', 'value', 'cases'],
+	type_case: ['labels', 'statements'],
 	select_statement: ['cases'],
-	communication_case: ['communication', 'statementList'],
+	communication_case: ['communication', 'statements'],
 	parenthesized_expression: ['expression'],
 	variadic_argument: ['expression'],
 	special_argument_list: ['specialArgumentListGroup'],
@@ -9646,7 +9648,7 @@ export const _slotKeys: {
 	index_expression: ['object', 'index'],
 	type_assertion_expression: ['expression', 'type'],
 	type_conversion_expression: ['type', 'expression', 'trailingComma'],
-	type_instantiation_expression: ['function', 'types'],
+	type_instantiation_expression: ['function', 'typeArguments'],
 	composite_literal: ['type', 'body'],
 	literal_value: ['elements'],
 	literal_element: ['content'],
@@ -9673,7 +9675,7 @@ export const _slotKeys: {
 	var_specs: ['items'],
 	type_spec_list: ['typeSpecs'],
 	type_specs: ['items'],
-	assignment_statement_plain: ['left', 'right'],
+	assignment_statement_plain: ['targets', 'values'],
 	assignment_statement_compound: ['left', 'operator', 'right'],
 	call_expression_allocation: ['callee', 'arguments'],
 	call_expression_call: ['callee', 'typeArguments', 'arguments'],
@@ -9683,7 +9685,7 @@ export const _slotKeys: {
 	comment_line: ['content'],
 	comment_block: ['content'],
 	const_spec_implicit: ['names'],
-	const_spec_explicit: ['names', 'type', 'value'],
+	const_spec_explicit: ['names', 'type', 'values'],
 	escape_sequence_simple: ['content'],
 	escape_sequence_octal: ['content'],
 	escape_sequence_hex: ['content'],
@@ -9707,9 +9709,9 @@ export const _slotKeys: {
 	imaginary_literal_float_scientific: ['integer', 'marker', 'exponentSign', 'exponent'],
 	imaginary_literal_float_hex: ['content'],
 	int_literal_binary: ['radixPrefix', 'content'],
-	int_literal_octal: ['radixPrefix', 'content'],
-	int_literal_legacy_octal: ['content'],
 	int_literal_hex: ['radixPrefix', 'content'],
+	int_literal_octal_prefixed: ['radixPrefix', 'content'],
+	int_literal_octal_legacy: ['content'],
 	range_clause_bare: ['iterable'],
 	range_clause_assign: ['key', 'value', 'iterable'],
 	range_clause_define: ['key', 'value', 'iterable'],
@@ -9721,12 +9723,12 @@ export const _slotKeys: {
 	rune_literal_escaped_simple: ['content'],
 	slice_expression_simple: ['object', 'start', 'stop'],
 	slice_expression_full: ['object', 'start', 'stop', 'capacity'],
-	var_spec_typed: ['names', 'type', 'value'],
-	var_spec_inferred: ['names', 'value'],
+	var_spec_typed: ['names', 'type', 'values'],
+	var_spec_inferred: ['names', 'values'],
 	elided_literal_value: ['elements'],
-	receive_statement_assign: ['left', 'values'],
-	receive_statement_define: ['left', 'values'],
-	default_communication_case: ['statementList'],
+	receive_statement_assign: ['targets', 'values'],
+	receive_statement_define: ['names', 'values'],
+	default_communication_case: ['statements'],
 	type_elem_union: ['types'],
 	type_constraint: ['content']
 });

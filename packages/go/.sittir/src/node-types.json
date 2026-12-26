@@ -466,11 +466,21 @@
         "named": true
       },
       {
-        "type": "int_literal_legacy_octal",
+        "type": "int_literal_octal",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "int_literal_octal",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "int_literal_octal_legacy",
         "named": true
       },
       {
-        "type": "int_literal_octal",
+        "type": "int_literal_octal_prefixed",
         "named": true
       }
     ]
@@ -707,7 +717,7 @@
     "type": "assignment_statement_plain",
     "named": true,
     "fields": {
-      "left": {
+      "targets": {
         "multiple": false,
         "required": true,
         "types": [
@@ -717,7 +727,7 @@
           }
         ]
       },
-      "right": {
+      "values": {
         "multiple": false,
         "required": true,
         "types": [
@@ -841,7 +851,7 @@
     "type": "block",
     "named": true,
     "fields": {
-      "statement_list": {
+      "statements": {
         "multiple": false,
         "required": false,
         "types": [
@@ -1009,7 +1019,7 @@
           }
         ]
       },
-      "statement_list": {
+      "statements": {
         "multiple": false,
         "required": false,
         "types": [
@@ -1127,7 +1137,7 @@
           }
         ]
       },
-      "value": {
+      "values": {
         "multiple": false,
         "required": true,
         "types": [
@@ -1247,7 +1257,7 @@
           }
         ]
       },
-      "statement_list": {
+      "statements": {
         "multiple": false,
         "required": false,
         "types": [
@@ -1268,7 +1278,7 @@
     "type": "default_communication_case",
     "named": true,
     "fields": {
-      "statement_list": {
+      "statements": {
         "multiple": false,
         "required": false,
         "types": [
@@ -1342,22 +1352,22 @@
     "type": "expression_case",
     "named": true,
     "fields": {
-      "statement_list": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "statement_list",
-            "named": true
-          }
-        ]
-      },
-      "value": {
+      "labels": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "expression_list",
+            "named": true
+          }
+        ]
+      },
+      "statements": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "statement_list",
             "named": true
           }
         ]
@@ -2750,7 +2760,7 @@
     "type": "receive_statement_assign",
     "named": true,
     "fields": {
-      "left": {
+      "targets": {
         "multiple": false,
         "required": true,
         "types": [
@@ -2776,7 +2786,7 @@
     "type": "receive_statement_define",
     "named": true,
     "fields": {
-      "left": {
+      "names": {
         "multiple": false,
         "required": true,
         "types": [
@@ -2802,7 +2812,7 @@
     "type": "return_statement",
     "named": true,
     "fields": {
-      "expression_list": {
+      "values": {
         "multiple": false,
         "required": false,
         "types": [
@@ -2890,7 +2900,7 @@
     "type": "short_var_declaration",
     "named": true,
     "fields": {
-      "left": {
+      "names": {
         "multiple": false,
         "required": true,
         "types": [
@@ -2900,7 +2910,7 @@
           }
         ]
       },
-      "right": {
+      "values": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3287,7 +3297,7 @@
           }
         ]
       },
-      "statement_list": {
+      "statements": {
         "multiple": false,
         "required": false,
         "types": [
@@ -3520,17 +3530,17 @@
             "named": true
           }
         ]
+      },
+      "type_arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "types",
+            "named": true
+          }
+        ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "types",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -3604,7 +3614,17 @@
           }
         ]
       },
-      "type": {
+      "type_parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_parameter_list",
+            "named": true
+          }
+        ]
+      },
+      "value": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3614,16 +3634,6 @@
           },
           {
             "type": "parenthesized_type",
-            "named": true
-          }
-        ]
-      },
-      "type_parameters": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "type_parameter_list",
             "named": true
           }
         ]
@@ -3680,16 +3690,6 @@
     "type": "type_switch_statement",
     "named": true,
     "fields": {
-      "alias": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression_list",
-            "named": true
-          }
-        ]
-      },
       "cases": {
         "multiple": true,
         "required": false,
@@ -3710,6 +3710,16 @@
         "types": [
           {
             "type": "_simple_statement",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression_list",
             "named": true
           }
         ]
@@ -3830,7 +3840,7 @@
           }
         ]
       },
-      "value": {
+      "values": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3886,7 +3896,7 @@
           }
         ]
       },
-      "value": {
+      "values": {
         "multiple": false,
         "required": false,
         "types": [
@@ -4345,11 +4355,11 @@
     "named": true
   },
   {
-    "type": "int_literal_legacy_octal",
+    "type": "int_literal_octal_legacy",
     "named": true
   },
   {
-    "type": "int_literal_octal",
+    "type": "int_literal_octal_prefixed",
     "named": true
   },
   {

@@ -133,11 +133,11 @@ export const TOKEN_INTERIORS = {
 			{ name: 'content', propertyName: 'content' }
 		]
 	},
-	int_literal_legacy_octal: {
+	int_literal_octal_legacy: {
 		regex: '^0(?<content>(?:_?[0-7](?:_?[0-7])*))$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	int_literal_octal: {
+	int_literal_octal_prefixed: {
 		regex: '^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7](?:_?[0-7])*))$',
 		slots: [
 			{ name: 'radix_prefix', propertyName: 'radixPrefix' },

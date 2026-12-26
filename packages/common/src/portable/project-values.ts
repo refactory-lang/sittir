@@ -1,4 +1,4 @@
-import { hexFloatValue, integerValue } from '../number.ts';
+import { hexFloatValue, holdsDecimal, holdsHexFloat, integerValue } from '../number.ts';
 import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@sittir/types';
 import { nodeText, parseErrorsOf, sidesOf, spanOf, unitSidesOf } from '../node-data.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
@@ -186,13 +186,26 @@ export const floatFrom = (text: string | undefined): number | undefined => {
 	return Number.isFinite(value) ? value : undefined;
 };
 
+export const exactFloatFrom = (text: string | undefined): number | undefined => {
+	const value = floatFrom(text);
+	if (value === undefined) return undefined;
+	const digits = text!.replaceAll('_', '');
+	return (/^0x/i.test(digits) ? holdsHexFloat(digits) : holdsDecimal(digits, value)) ? value : undefined;
+};
+
 export const integerFrom = (text: string | undefined, base: 2 | 8 | 10 | 16, affix: string, big: boolean): number | bigint | undefined => {
 	const value = text === undefined ? undefined : integerValue(base, affix, text);
 	return value === undefined || big || value > BigInt(Number.MAX_SAFE_INTEGER) ? value : Number(value);
 };
 
+const decimalText = (integer: string | undefined, fraction: string | undefined, exponent: string | undefined, sign: string | undefined): string =>
+	`${integer ?? '0'}.${fraction ?? '0'}${exponent === undefined ? '' : `e${sign ?? ''}${exponent}`}`;
+
 export const decimalFrom = (integer: string | undefined, fraction: string | undefined, exponent: string | undefined, sign: string | undefined): number | undefined =>
-	floatFrom(`${integer ?? '0'}.${fraction ?? '0'}${exponent === undefined ? '' : `e${sign ?? ''}${exponent}`}`);
+	floatFrom(decimalText(integer, fraction, exponent, sign));
+
+export const exactDecimalFrom = (integer: string | undefined, fraction: string | undefined, exponent: string | undefined, sign: string | undefined): number | undefined =>
+	exactFloatFrom(decimalText(integer, fraction, exponent, sign));
 
 export const joinedText = (texts: readonly (string | undefined)[]): string | undefined => (texts.every((text) => text !== undefined) ? texts.join('') : undefined);
 

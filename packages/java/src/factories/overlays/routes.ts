@@ -134,10 +134,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly sized: Builders['buildArrayCreationExpressionSized'];
 		readonly initialized: Builders['buildArrayCreationExpressionInitialized'];
 	};
-	readonly switchLabel: {
-		readonly case: Builders['buildCaseLabel'];
-		readonly defaultCase: typeof F.buildDefaultCaseLabel;
-	};
 	readonly tryStatement: {
 		readonly catches: Builders['buildTryStatementCatches'];
 		readonly finally: Builders['buildTryStatementFinally'];
@@ -168,6 +164,46 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly assignment: Builders['buildAssignmentExpression'];
 		readonly update: Overlay.Routes<Builders>['updateExpression'];
 	};
+	readonly caseLabel: Builders['buildCaseLabelConstant'] & {
+		readonly constant: Builders['buildCaseLabelConstant'];
+		readonly pattern: Builders['buildCaseLabelPattern'];
+	};
+	readonly characterLiteralEscaped: typeof F.buildCharacterLiteralEscapedSimple & {
+		readonly simple: typeof F.buildCharacterLiteralEscapedSimple;
+		readonly octal: typeof F.buildCharacterLiteralEscapedOctal;
+		readonly unicodeFixed: typeof F.buildCharacterLiteralEscapedUnicodeFixed;
+	};
+	readonly characterLiteral: typeof F.buildCharacterLiteralPlain & {
+		readonly plain: typeof F.buildCharacterLiteralPlain;
+		readonly escaped: Overlay.Routes<Builders>['characterLiteralEscaped'];
+	};
+	readonly switchLabel: {
+		readonly case: Overlay.Routes<Builders>['caseLabel'];
+		readonly defaultCase: typeof F.buildDefaultCaseLabel;
+	};
+	readonly statement: Builders['buildExpressionStatement'] & {
+		readonly declaration: Overlay.Routes<Builders>['declaration'];
+		readonly expression: Builders['buildExpressionStatement'];
+		readonly labeled: Builders['buildLabeledStatement'];
+		readonly if: Builders['buildIfStatement'];
+		readonly while: Builders['buildWhileStatement'];
+		readonly for: Overlay.Routes<Builders>['forStatement'];
+		readonly enhancedFor: Builders['buildEnhancedForStatement'];
+		readonly block: Builders['buildBlock'];
+		readonly empty: typeof F.buildEmptyStatement;
+		readonly assert: Builders['buildAssertStatement'];
+		readonly do: Builders['buildDoStatement'];
+		readonly break: Builders['buildBreakStatement'];
+		readonly continue: Builders['buildContinueStatement'];
+		readonly return: Builders['buildReturnStatement'];
+		readonly yield: Builders['buildYieldStatement'];
+		readonly switch: Builders['buildSwitchStatement'];
+		readonly synchronized: Builders['buildSynchronizedStatement'];
+		readonly localVariable: Builders['buildLocalVariableDeclaration'];
+		readonly throw: Builders['buildThrowStatement'];
+		readonly try: Overlay.Routes<Builders>['tryStatement'];
+		readonly tryWithResources: Builders['buildTryWithResourcesStatement'];
+	};
 	readonly literal: {
 		readonly decimalInteger: Builders['buildDecimalIntegerLiteral'];
 		readonly hexInteger: Builders['buildHexIntegerLiteral'];
@@ -177,7 +213,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly hexFloatingPoint: Builders['buildHexFloatingPointLiteral'];
 		readonly true: typeof F.buildTrue;
 		readonly false: typeof F.buildFalse;
-		readonly character: typeof F.buildCharacterLiteral;
+		readonly character: Overlay.Routes<Builders>['characterLiteral'];
 		readonly string: Overlay.Routes<Builders>['stringLiteral'];
 		readonly null: typeof F.buildNullLiteral;
 	};
@@ -419,14 +455,14 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$literal$character: <
 		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'object'> & {
-			object: ArgsOf<typeof F.buildCharacterLiteral>;
+			object: ArgsOf<Overlay.Routes<Builders>['characterLiteral']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'object'> & {
-					object: ArgsOf<typeof F.buildCharacterLiteral>;
+					object: ArgsOf<Overlay.Routes<Builders>['characterLiteral']>;
 				}
 			>,
 		options?: OptionsArg<Builders['buildMethodReference']>
@@ -563,29 +599,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly methodReference: Overlay.Routes<Builders>['methodReference'];
 		readonly arrayCreation: Overlay.Routes<Builders>['arrayCreationExpression'];
 		readonly template: Builders['buildTemplateExpression'];
-	};
-	readonly statement: Builders['buildExpressionStatement'] & {
-		readonly declaration: Overlay.Routes<Builders>['declaration'];
-		readonly expression: Builders['buildExpressionStatement'];
-		readonly labeled: Builders['buildLabeledStatement'];
-		readonly if: Builders['buildIfStatement'];
-		readonly while: Builders['buildWhileStatement'];
-		readonly for: Overlay.Routes<Builders>['forStatement'];
-		readonly enhancedFor: Builders['buildEnhancedForStatement'];
-		readonly block: Builders['buildBlock'];
-		readonly empty: typeof F.buildEmptyStatement;
-		readonly assert: Builders['buildAssertStatement'];
-		readonly do: Builders['buildDoStatement'];
-		readonly break: Builders['buildBreakStatement'];
-		readonly continue: Builders['buildContinueStatement'];
-		readonly return: Builders['buildReturnStatement'];
-		readonly yield: Builders['buildYieldStatement'];
-		readonly switch: Builders['buildSwitchStatement'];
-		readonly synchronized: Builders['buildSynchronizedStatement'];
-		readonly localVariable: Builders['buildLocalVariableDeclaration'];
-		readonly throw: Builders['buildThrowStatement'];
-		readonly try: Overlay.Routes<Builders>['tryStatement'];
-		readonly tryWithResources: Builders['buildTryWithResourcesStatement'];
 	};
 	readonly expression: {
 		readonly assignment: Builders['buildAssignmentExpression'];

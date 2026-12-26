@@ -153,7 +153,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					{
 						$type: TSKindId.ConstSpecExplicit,
 						names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-						value: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+						values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 					} as never
 				]
 			} as never);
@@ -167,7 +167,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					{
 						$type: TSKindId.ConstSpecExplicit,
 						names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-						value: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+						values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 					} as never
 				]
 			} as never);
@@ -411,7 +411,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						bounds: { $type: TSKindId.Identifier, text: 'test' } as never
 					} as never
 				],
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
+				value: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
 			expect(node.$type).toBe(TSKindId.TypeDeclaration);
 			expectBuiltNode(node);
@@ -427,7 +427,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						bounds: { $type: TSKindId.Identifier, text: 'test' } as never
 					} as never
 				],
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
+				value: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -439,7 +439,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.typeSpec({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
+				value: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.TypeSpec);
 			expectBuiltNode(node);
@@ -447,7 +447,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.typeSpec({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
+				value: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -876,7 +876,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('receive_statement sub-factories', () => {
 		it('assign builds the parent', () => {
 			const node = ir.receiveStatement.assign({
-				left: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				targets: [{ $type: TSKindId.Identifier, text: 'test' } as never],
 				values: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.ReceiveStatement);
@@ -885,7 +885,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('define builds the parent', () => {
 			const node = ir.receiveStatement.define({
-				left: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
 				values: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.ReceiveStatement);
@@ -925,16 +925,16 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('short_var_declaration', () => {
 		it('factory produces correct type', () => {
 			const node = ir.shortVarDeclaration({
-				left: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-				right: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.ShortVarDeclaration);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.shortVarDeclaration({
-				left: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-				right: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -1103,12 +1103,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('expression_case', () => {
 		it('factory produces correct type', () => {
-			const node = ir.expressionCase({ value: [{ $type: TSKindId.Identifier, text: 'test' } as never] });
+			const node = ir.expressionCase({ labels: [{ $type: TSKindId.Identifier, text: 'test' } as never] });
 			expect(node.$type).toBe(TSKindId.ExpressionCase);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.expressionCase({ value: [{ $type: TSKindId.Identifier, text: 'test' } as never] });
+			const node = ir.expressionCase({ labels: [{ $type: TSKindId.Identifier, text: 'test' } as never] });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -1321,7 +1321,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.typeInstantiationExpression({
 				function: { $type: TSKindId.Identifier, text: 'test' } as never,
-				types: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				typeArguments: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.TypeInstantiationExpression);
 			expectBuiltNode(node);
@@ -1329,7 +1329,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.typeInstantiationExpression({
 				function: { $type: TSKindId.Identifier, text: 'test' } as never,
-				types: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				typeArguments: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -1834,7 +1834,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					{
 						$type: TSKindId.ConstSpecExplicit,
 						names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-						value: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+						values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 					} as never
 				]
 			);
@@ -1847,7 +1847,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					{
 						$type: TSKindId.ConstSpecExplicit,
 						names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-						value: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+						values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 					} as never
 				]
 			);
@@ -1902,7 +1902,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					{
 						$type: TSKindId.TypeSpec,
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						type: { $type: TSKindId.Identifier, text: 'test' } as never
+						value: { $type: TSKindId.Identifier, text: 'test' } as never
 					} as never
 				]
 			);
@@ -1915,7 +1915,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					{
 						$type: TSKindId.TypeSpec,
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						type: { $type: TSKindId.Identifier, text: 'test' } as never
+						value: { $type: TSKindId.Identifier, text: 'test' } as never
 					} as never
 				]
 			);
@@ -1926,16 +1926,16 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('assignment_statement_plain', () => {
 		it('factory produces correct type', () => {
 			const node = ir.assignmentStatementPlain({
-				left: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-				right: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				targets: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.AssignmentStatementPlain);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.assignmentStatementPlain({
-				left: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-				right: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				targets: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -2095,7 +2095,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.constSpecExplicit({
 				names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-				value: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.ConstSpecExplicit);
 			expectBuiltNode(node);
@@ -2103,7 +2103,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.constSpecExplicit({
 				names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-				value: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -2256,7 +2256,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.forStatementBare({
 				$type: TSKindId.Block,
-				statementList: [TSKindId.FallthroughStatement as never]
+				statements: [TSKindId.FallthroughStatement as never]
 			} as never);
 			expect(node.$type).toBe(TSKindId.ForStatementBare);
 			expectBuiltNode(node);
@@ -2264,7 +2264,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.forStatementBare({
 				$type: TSKindId.Block,
-				statementList: [TSKindId.FallthroughStatement as never]
+				statements: [TSKindId.FallthroughStatement as never]
 			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -2452,32 +2452,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('int_literal_octal', () => {
-		it('factory produces correct type', () => {
-			const node = ir.intLiteralOctal('1', { radixPrefix: '0o' });
-			expect(node.$type).toBe(TSKindId.IntLiteralOctal);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.intLiteralOctal('1', { radixPrefix: '0o' });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('int_literal_legacy_octal', () => {
-		it('factory produces correct type', () => {
-			const node = ir.intLiteralLegacyOctal('1');
-			expect(node.$type).toBe(TSKindId.IntLiteralLegacyOctal);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.intLiteralLegacyOctal('1');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('int_literal_hex', () => {
 		it('factory produces correct type', () => {
 			const node = ir.intLiteralHex('a', { radixPrefix: '0x' });
@@ -2486,6 +2460,32 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.intLiteralHex('a', { radixPrefix: '0x' });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('int_literal_octal_prefixed', () => {
+		it('factory produces correct type', () => {
+			const node = ir.intLiteralOctalPrefixed('1', { radixPrefix: '0o' });
+			expect(node.$type).toBe(TSKindId.IntLiteralOctalPrefixed);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.intLiteralOctalPrefixed('1', { radixPrefix: '0o' });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('int_literal_octal_legacy', () => {
+		it('factory produces correct type', () => {
+			const node = ir.intLiteralOctalLegacy('1');
+			expect(node.$type).toBe(TSKindId.IntLiteralOctalLegacy);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.intLiteralOctalLegacy('1');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2678,7 +2678,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.varSpecInferred({
 				names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-				value: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.VarSpecInferred);
 			expectBuiltNode(node);
@@ -2686,7 +2686,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.varSpecInferred({
 				names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-				value: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

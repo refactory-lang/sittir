@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { portableOn, sharedEngine } from '@sittir/common/testing';
 import language from '../src/index.ts';
+import { TSKindId } from '../src/kinds.ts';
 
 type Read = { readonly $path?: string; readonly [slot: string]: unknown };
 
@@ -33,6 +34,8 @@ const integer = ($value: number) => ({ $path: 'literal.number.integer', $value }
 const call = (callee: string, ...args: readonly unknown[]) => ({ $path: 'expression.call', callee, arguments: args });
 const dimension = { $path: 'type.element.dimension', attributes: [] };
 const attribute = { $path: 'attribute', path: 'X' };
+
+const escape = ($value: string) => ({ $path: 'literal.string.escape', $value });
 
 const rows: [source: string, path: string, read: Record<string, unknown>, gone?: string[]][] = [
 	[inMethod('m(x);'), 'expression.call', { callee: 'm', arguments: ['x'] }, ['function']],
@@ -96,7 +99,13 @@ const rows: [source: string, path: string, read: Record<string, unknown>, gone?:
 	[asValue('"a\\n"'), 'literal.string', { elements: ['a', { $path: 'literal.string.escape', $value: 'n' }] }],
 
 	[inClass('Map<String, ? extends List<? super T>> m;'), 'type.wildcard', { upperBound: { $path: 'type.expression.instantiation', type: 'List', typeArguments: [{ $path: 'type.wildcard', lowerBound: 'T' }] } }],
-	[inClass('java.util.@X List m;'), 'identifier.qualified', { name: { $path: 'type.element.attributed', attributes: [attribute], type: 'List' } }]
+	[inClass('java.util.@X List m;'), 'identifier.qualified', { name: { $path: 'type.element.attributed', attributes: [attribute], type: 'List' } }],
+
+	[asValue("'a'"), 'literal.character', { content: 'a' }],
+	[asValue("'\\n'"), 'literal.character', { content: escape('\\n') }],
+	[asValue("'\\101'"), 'literal.character', { content: escape('\\101') }],
+	[asValue("'\\u0041'"), 'literal.character', { content: escape('\\u0041') }],
+	['interface I { private int X = 1; }\n', 'declaration.constant.private', { type: 'int', declarators: [{ name: 'X', value: integer(1) }] }]
 ];
 
 describe.each(Object.entries(engines))('java reads take the compiler names, and the whole file builds back, in %s storage', (_, engine) => {
@@ -112,5 +121,20 @@ describe.each(Object.entries(engines))('java reads take the compiler names, and 
 		expect(found, path).toMatchObject(read);
 		for (const member of gone) expect(found).not.toHaveProperty(member);
 		expect(withoutSpace(rebuilt(structure))).toBe(withoutSpace(source));
+	});
+
+	it('a bare number among the labels is a number, never the kind id of the default label', async () => {
+		const { build } = await runtime;
+		const clause = (...labels: readonly unknown[]) => withoutSpace(String(build({ $path: 'clause.case.switch', labels, statements: [] })));
+		expect(clause(integer(5), TSKindId.DefaultCaseLabel)).toBe(`case5,${TSKindId.DefaultCaseLabel}:`);
+		expect(clause(TSKindId.DefaultCaseLabel)).toBe(`case${TSKindId.DefaultCaseLabel}:`);
+		expect(clause({ $path: 'literal.null' }, 'default')).toBe('casenull,default:');
+		expect(clause('default')).toBe('default:');
+	});
+
+	it('takes constants or patterns in one label, and a guard after patterns only', () => {
+		const errors = (label: string): number => engine.parse(inMethod(`switch (x) { case ${label} -> g(); }`)).$errors.length;
+		for (const label of ['1, 2', 'null, default', 'A a', 'A a when b', 'A a, B c when b', 'P(int a) when b']) expect([label, errors(label)]).toEqual([label, 0]);
+		for (const label of ['1 when b', '1, A a', 'A a, 1', 'A a, default']) expect([label, errors(label) > 0]).toEqual([label, true]);
 	});
 });

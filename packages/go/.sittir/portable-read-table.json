@@ -5,7 +5,7 @@
 				218,
 				213,
 				273,
-				294,
+				295,
 				212,
 				148,
 				216
@@ -16,7 +16,7 @@
 				218,
 				213,
 				273,
-				294,
+				295,
 				212,
 				216
 			]
@@ -35,7 +35,7 @@
 		"clause.case.select": {
 			"ids": [
 				218,
-				294
+				295
 			]
 		},
 		"clause.case.switch": {
@@ -73,7 +73,7 @@
 		},
 		"declaration": {
 			"ids": [
-				290,
+				291,
 				152,
 				272,
 				271,
@@ -85,7 +85,7 @@
 				158,
 				181,
 				162,
-				293,
+				294,
 				197,
 				164,
 				165,
@@ -93,8 +93,8 @@
 				166,
 				214,
 				154,
+				288,
 				287,
-				286,
 				163
 			],
 			"targets": [
@@ -251,7 +251,7 @@
 		},
 		"declaration.parameter": {
 			"ids": [
-				290,
+				291,
 				162,
 				163
 			]
@@ -274,7 +274,27 @@
 				166
 			]
 		},
+		"declaration.type.definition.private": {
+			"ids": [
+				166
+			]
+		},
+		"declaration.type.definition.public": {
+			"ids": [
+				166
+			]
+		},
 		"declaration.type.interface": {
+			"ids": [
+				166
+			]
+		},
+		"declaration.type.interface.private": {
+			"ids": [
+				166
+			]
+		},
+		"declaration.type.interface.public": {
 			"ids": [
 				166
 			]
@@ -330,23 +350,23 @@
 		},
 		"declaration.variable": {
 			"ids": [
-				293,
+				294,
 				197,
 				154,
-				287,
-				286
+				288,
+				287
 			]
 		},
 		"declaration.variable.private": {
 			"ids": [
-				287,
-				286
+				288,
+				287
 			]
 		},
 		"declaration.variable.public": {
 			"ids": [
-				287,
-				286
+				288,
+				287
 			]
 		},
 		"element": {
@@ -374,7 +394,7 @@
 				267,
 				231,
 				195,
-				291,
+				292,
 				107,
 				106,
 				105,
@@ -399,9 +419,9 @@
 				226,
 				124,
 				123,
+				125,
 				127,
 				126,
-				125,
 				240,
 				87,
 				85,
@@ -410,7 +430,7 @@
 				238,
 				239,
 				86,
-				292,
+				293,
 				130,
 				131,
 				134,
@@ -418,8 +438,8 @@
 				133,
 				129,
 				225,
+				286,
 				285,
-				284,
 				83,
 				228,
 				229,
@@ -435,7 +455,7 @@
 			"ids": [
 				265,
 				264,
-				292
+				293
 			]
 		},
 		"expression.assignment.compound": {
@@ -657,13 +677,13 @@
 		"expression.collection": {
 			"ids": [
 				231,
-				291
+				292
 			],
 			"namespace": true
 		},
 		"expression.collection.elided": {
 			"ids": [
-				291
+				292
 			]
 		},
 		"expression.collection.list": {
@@ -724,9 +744,9 @@
 				117,
 				124,
 				123,
+				125,
 				127,
 				126,
-				125,
 				240,
 				87,
 				82,
@@ -762,8 +782,8 @@
 		},
 		"expression.slice": {
 			"ids": [
-				285,
-				284
+				286,
+				285
 			]
 		},
 		"expression.subscript": {
@@ -861,9 +881,9 @@
 				117,
 				124,
 				123,
+				125,
 				127,
 				126,
-				125,
 				240,
 				87,
 				82,
@@ -925,9 +945,9 @@
 				117,
 				124,
 				123,
+				125,
 				127,
-				126,
-				125
+				126
 			]
 		},
 		"literal.number.float": {
@@ -968,9 +988,9 @@
 				117,
 				124,
 				123,
+				125,
 				127,
-				126,
-				125
+				126
 			]
 		},
 		"literal.number.integer.binary": {
@@ -982,7 +1002,7 @@
 		"literal.number.integer.hex": {
 			"ids": [
 				118,
-				127
+				125
 			]
 		},
 		"literal.number.integer.imaginary": {
@@ -1011,12 +1031,7 @@
 		"literal.number.integer.octal": {
 			"ids": [
 				117,
-				126,
-				125
-			]
-		},
-		"literal.number.integer.octal.legacy": {
-			"ids": [
+				127,
 				126
 			]
 		},
@@ -1077,9 +1092,9 @@
 				117,
 				124,
 				123,
+				125,
 				127,
 				126,
-				125,
 				240,
 				87,
 				85,
@@ -1133,9 +1148,9 @@
 				117,
 				124,
 				123,
+				125,
 				127,
 				126,
-				125,
 				240,
 				87,
 				82,
@@ -1161,7 +1176,7 @@
 		},
 		"statement": {
 			"ids": [
-				290,
+				291,
 				265,
 				264,
 				237,
@@ -1176,7 +1191,7 @@
 				202,
 				195,
 				206,
-				291,
+				292,
 				199,
 				189,
 				107,
@@ -1217,9 +1232,9 @@
 				226,
 				124,
 				123,
+				125,
 				127,
 				126,
-				125,
 				240,
 				87,
 				85,
@@ -1232,8 +1247,8 @@
 				238,
 				239,
 				86,
-				292,
 				293,
+				294,
 				204,
 				130,
 				131,
@@ -1245,8 +1260,8 @@
 				225,
 				192,
 				197,
+				286,
 				285,
-				284,
 				83,
 				164,
 				228,
@@ -1258,8 +1273,8 @@
 				214,
 				236,
 				154,
+				288,
 				287,
-				286,
 				163
 			],
 			"targets": [
@@ -1289,7 +1304,7 @@
 		},
 		"statement.declaration": {
 			"ids": [
-				290,
+				291,
 				152,
 				272,
 				271,
@@ -1301,7 +1316,7 @@
 				158,
 				181,
 				162,
-				293,
+				294,
 				197,
 				164,
 				165,
@@ -1309,8 +1324,8 @@
 				166,
 				214,
 				154,
+				288,
 				287,
-				286,
 				163
 			],
 			"namespace": true,
@@ -1340,7 +1355,7 @@
 				267,
 				231,
 				195,
-				291,
+				292,
 				107,
 				106,
 				105,
@@ -1365,9 +1380,9 @@
 				226,
 				124,
 				123,
+				125,
 				127,
 				126,
-				125,
 				240,
 				87,
 				85,
@@ -1376,7 +1391,7 @@
 				238,
 				239,
 				86,
-				292,
+				293,
 				130,
 				131,
 				134,
@@ -1384,8 +1399,8 @@
 				133,
 				129,
 				225,
+				286,
 				285,
-				284,
 				83,
 				228,
 				229,
@@ -1481,7 +1496,7 @@
 		},
 		"type": {
 			"ids": [
-				296,
+				297,
 				173,
 				15,
 				268,
@@ -1518,9 +1533,9 @@
 				17,
 				124,
 				123,
+				125,
 				127,
 				126,
-				125,
 				180,
 				240,
 				87,
@@ -1544,7 +1559,7 @@
 				16,
 				176,
 				83,
-				295,
+				296,
 				24,
 				25,
 				26,
@@ -1588,7 +1603,7 @@
 		},
 		"type.expression": {
 			"ids": [
-				296,
+				297,
 				173,
 				185,
 				170,
@@ -1599,24 +1614,24 @@
 				172,
 				175,
 				176,
-				295
+				296
 			]
 		},
 		"type.expression.binary": {
 			"ids": [
-				295
+				296
 			],
 			"namespace": true
 		},
 		"type.expression.binary.logical": {
 			"ids": [
-				295
+				296
 			],
 			"namespace": true
 		},
 		"type.expression.binary.logical.or": {
 			"ids": [
-				295
+				296
 			]
 		},
 		"type.expression.collection": {
@@ -1669,7 +1684,7 @@
 		},
 		"type.expression.reference": {
 			"ids": [
-				296,
+				297,
 				172
 			]
 		},
@@ -1716,9 +1731,9 @@
 				117,
 				124,
 				123,
+				125,
 				127,
 				126,
-				125,
 				240,
 				87,
 				82,
@@ -1834,7 +1849,7 @@
 		},
 		"type.union": {
 			"ids": [
-				295
+				296
 			],
 			"namespace": true,
 			"targets": [
@@ -2288,21 +2303,21 @@
 		],
 		"125": [
 			{
-				"path": "literal.number.integer.octal",
+				"path": "literal.number.integer.hex",
 				"within": [],
 				"test": []
 			}
 		],
 		"126": [
 			{
-				"path": "literal.number.integer.octal.legacy",
+				"path": "literal.number.integer.octal",
 				"within": [],
 				"test": []
 			}
 		],
 		"127": [
 			{
-				"path": "literal.number.integer.hex",
+				"path": "literal.number.integer.octal",
 				"within": [],
 				"test": []
 			}
@@ -2807,6 +2822,114 @@
 				],
 				"refines": [
 					"declaration.type.struct",
+					"declaration.type.definition"
+				]
+			},
+			{
+				"path": "declaration.type.interface.public",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"166": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								180
+							],
+							"slots": {
+								"166": 2
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.type.interface",
+					"declaration.type.definition"
+				]
+			},
+			{
+				"path": "declaration.type.interface.private",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-z_]",
+							"slots": {
+								"166": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								180
+							],
+							"slots": {
+								"166": 2
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.type.interface",
+					"declaration.type.definition"
+				]
+			},
+			{
+				"path": "declaration.type.definition.public",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"166": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.type.definition"
+				]
+			},
+			{
+				"path": "declaration.type.definition.private",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-z_]",
+							"slots": {
+								"166": 0
+							}
+						}
+					}
+				],
+				"refines": [
 					"declaration.type.definition"
 				]
 			},
@@ -4353,13 +4476,6 @@
 				"test": []
 			}
 		],
-		"284": [
-			{
-				"path": "expression.slice",
-				"within": [],
-				"test": []
-			}
-		],
 		"285": [
 			{
 				"path": "expression.slice",
@@ -4369,47 +4485,7 @@
 		],
 		"286": [
 			{
-				"path": "declaration.variable.public",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "match",
-							"pattern": "^[A-Z]",
-							"slots": {
-								"286": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.variable"
-				]
-			},
-			{
-				"path": "declaration.variable.private",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "match",
-							"pattern": "^[a-z_]",
-							"slots": {
-								"286": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.variable"
-				]
-			},
-			{
-				"path": "declaration.variable",
+				"path": "expression.slice",
 				"within": [],
 				"test": []
 			}
@@ -4461,49 +4537,96 @@
 				"test": []
 			}
 		],
-		"290": [
+		"288": [
 			{
-				"path": "declaration.parameter",
+				"path": "declaration.variable.public",
 				"within": [],
-				"test": []
-			}
-		],
-		"291": [
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"288": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.variable"
+				]
+			},
 			{
-				"path": "expression.collection.elided",
+				"path": "declaration.variable.private",
 				"within": [],
-				"test": []
-			}
-		],
-		"292": [
-			{
-				"path": "expression.assignment",
-				"within": [],
-				"test": []
-			}
-		],
-		"293": [
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-z_]",
+							"slots": {
+								"288": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.variable"
+				]
+			},
 			{
 				"path": "declaration.variable",
 				"within": [],
 				"test": []
 			}
 		],
+		"291": [
+			{
+				"path": "declaration.parameter",
+				"within": [],
+				"test": []
+			}
+		],
+		"292": [
+			{
+				"path": "expression.collection.elided",
+				"within": [],
+				"test": []
+			}
+		],
+		"293": [
+			{
+				"path": "expression.assignment",
+				"within": [],
+				"test": []
+			}
+		],
 		"294": [
 			{
-				"path": "clause.case.select",
+				"path": "declaration.variable",
 				"within": [],
 				"test": []
 			}
 		],
 		"295": [
 			{
-				"path": "type.expression.binary.logical.or",
+				"path": "clause.case.select",
 				"within": [],
 				"test": []
 			}
 		],
 		"296": [
+			{
+				"path": "type.expression.binary.logical.or",
+				"within": [],
+				"test": []
+			}
+		],
+		"297": [
 			{
 				"path": "type.expression.reference",
 				"within": [],
@@ -4690,7 +4813,7 @@
 			"define": {
 				"op": "is",
 				"types": [
-					282
+					283
 				],
 				"slots": {
 					"279": 0
@@ -4745,7 +4868,7 @@
 			}
 		},
 		"166": {
-			"type": {
+			"value": {
 				"unsigned": {
 					"types": [
 						22,
@@ -5476,42 +5599,7 @@
 				}
 			}
 		},
-		"280": {
-			"iterable": {
-				"imaginary": {
-					"types": [
-						119,
-						120,
-						121,
-						122
-					],
-					"kinds": []
-				}
-			}
-		},
 		"281": {
-			"key": {
-				"imaginary": {
-					"types": [
-						119,
-						120,
-						121,
-						122
-					],
-					"kinds": []
-				}
-			},
-			"value": {
-				"imaginary": {
-					"types": [
-						119,
-						120,
-						121,
-						122
-					],
-					"kinds": []
-				}
-			},
 			"iterable": {
 				"imaginary": {
 					"types": [
@@ -5559,7 +5647,42 @@
 				}
 			}
 		},
-		"284": {
+		"283": {
+			"key": {
+				"imaginary": {
+					"types": [
+						119,
+						120,
+						121,
+						122
+					],
+					"kinds": []
+				}
+			},
+			"value": {
+				"imaginary": {
+					"types": [
+						119,
+						120,
+						121,
+						122
+					],
+					"kinds": []
+				}
+			},
+			"iterable": {
+				"imaginary": {
+					"types": [
+						119,
+						120,
+						121,
+						122
+					],
+					"kinds": []
+				}
+			}
+		},
+		"285": {
 			"object": {
 				"imaginary": {
 					"types": [
@@ -5594,7 +5717,7 @@
 				}
 			}
 		},
-		"285": {
+		"286": {
 			"object": {
 				"imaginary": {
 					"types": [
@@ -5640,7 +5763,7 @@
 				}
 			}
 		},
-		"286": {
+		"287": {
 			"type": {
 				"unsigned": {
 					"types": [
@@ -5655,7 +5778,7 @@
 				}
 			}
 		},
-		"290": {
+		"291": {
 			"type": {
 				"unsigned": {
 					"types": [
@@ -5665,19 +5788,6 @@
 						25,
 						26,
 						27
-					],
-					"kinds": []
-				}
-			}
-		},
-		"292": {
-			"values": {
-				"imaginary": {
-					"types": [
-						119,
-						120,
-						121,
-						122
 					],
 					"kinds": []
 				}
@@ -5696,7 +5806,20 @@
 				}
 			}
 		},
-		"295": {
+		"294": {
+			"values": {
+				"imaginary": {
+					"types": [
+						119,
+						120,
+						121,
+						122
+					],
+					"kinds": []
+				}
+			}
+		},
+		"296": {
 			"types": {
 				"unsigned": {
 					"types": [
@@ -5711,7 +5834,7 @@
 				}
 			}
 		},
-		"296": {
+		"297": {
 			"type": {
 				"unsigned": {
 					"types": [
@@ -5726,7 +5849,7 @@
 				}
 			}
 		},
-		"323": {
+		"324": {
 			"content": {
 				"unsigned": {
 					"types": [

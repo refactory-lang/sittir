@@ -25,9 +25,6 @@ export const buildHexFloatingPointLiteral = /* @__PURE__ */ dispatched(
 );
 export const buildTrue = O.buildTrue;
 export const buildFalse = O.buildFalse;
-export const buildCharacterLiteral = /* @__PURE__ */ dispatched(
-	() => records()?.buildCharacterLiteral ?? O.buildCharacterLiteral
-);
 export const buildStringFragment = /* @__PURE__ */ dispatched(
 	() => records()?.buildStringFragment ?? O.buildStringFragment
 );
@@ -329,7 +326,6 @@ export const buildSwitchExpressionRule = /* @__PURE__ */ dispatched(
 export const buildSwitchStatementRule = /* @__PURE__ */ dispatched(
 	() => records()?.buildSwitchStatementRule ?? O.buildSwitchStatementRule
 );
-export const buildCaseLabel = /* @__PURE__ */ dispatched(() => records()?.buildCaseLabel ?? O.buildCaseLabel);
 export const buildDefaultCaseLabel = O.buildDefaultCaseLabel;
 export const buildWildcardBound = /* @__PURE__ */ dispatched(
 	() => records()?.buildWildcardBound ?? O.buildWildcardBound
@@ -363,6 +359,24 @@ export const buildArrayCreationExpressionSized = /* @__PURE__ */ dispatched(
 );
 export const buildArrayCreationExpressionInitialized = /* @__PURE__ */ dispatched(
 	() => records()?.buildArrayCreationExpressionInitialized ?? O.buildArrayCreationExpressionInitialized
+);
+export const buildCaseLabelConstant = /* @__PURE__ */ dispatched(
+	() => records()?.buildCaseLabelConstant ?? O.buildCaseLabelConstant
+);
+export const buildCaseLabelPattern = /* @__PURE__ */ dispatched(
+	() => records()?.buildCaseLabelPattern ?? O.buildCaseLabelPattern
+);
+export const buildCharacterLiteralPlain = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralPlain ?? O.buildCharacterLiteralPlain
+);
+export const buildCharacterLiteralEscapedSimple = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralEscapedSimple ?? O.buildCharacterLiteralEscapedSimple
+);
+export const buildCharacterLiteralEscapedOctal = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralEscapedOctal ?? O.buildCharacterLiteralEscapedOctal
+);
+export const buildCharacterLiteralEscapedUnicodeFixed = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralEscapedUnicodeFixed ?? O.buildCharacterLiteralEscapedUnicodeFixed
 );
 export const buildMethodInvocationMember = /* @__PURE__ */ dispatched(
 	() => records()?.buildMethodInvocationMember ?? O.buildMethodInvocationMember
@@ -457,7 +471,6 @@ export const _factoryMap = {
 	hex_floating_point_literal: buildHexFloatingPointLiteral,
 	true: buildTrue,
 	false: buildFalse,
-	character_literal: buildCharacterLiteral,
 	string_fragment: buildStringFragment,
 	multiline_string_fragment: buildMultilineStringFragment,
 	string_interpolation: buildStringInterpolation,
@@ -584,7 +597,6 @@ export const _factoryMap = {
 	empty_statement: buildEmptyStatement,
 	switch_expression_rule: buildSwitchExpressionRule,
 	switch_statement_rule: buildSwitchStatementRule,
-	case_label: buildCaseLabel,
 	default_case_label: buildDefaultCaseLabel,
 	wildcard_bound: buildWildcardBound,
 	native_modifier: buildNativeModifier,
@@ -599,6 +611,12 @@ export const _factoryMap = {
 	text_block_white_space: buildTextBlockWhiteSpace,
 	array_creation_expression_sized: buildArrayCreationExpressionSized,
 	array_creation_expression_initialized: buildArrayCreationExpressionInitialized,
+	case_label_constant: buildCaseLabelConstant,
+	case_label_pattern: buildCaseLabelPattern,
+	character_literal_plain: buildCharacterLiteralPlain,
+	character_literal_escaped_simple: buildCharacterLiteralEscapedSimple,
+	character_literal_escaped_octal: buildCharacterLiteralEscapedOctal,
+	character_literal_escaped_unicode_fixed: buildCharacterLiteralEscapedUnicodeFixed,
 	method_invocation_member: buildMethodInvocationMember,
 	explicit_constructor_invocation_unqualified: buildExplicitConstructorInvocationUnqualified,
 	explicit_constructor_invocation_qualified: buildExplicitConstructorInvocationQualified,

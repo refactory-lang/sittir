@@ -430,22 +430,23 @@ export function mapNarrowingsOf(slots: ReadonlyMap<string, ReadonlyMap<string, E
 
 export type MapTails = readonly (readonly [path: string, slots: readonly (readonly [slot: string, tails: readonly (readonly [admitted: string, tail: string])[]])[]])[];
 
-export function tailsOf(admitted: readonly string[]): readonly (readonly [admitted: string, tail: string])[] {
+export function tailsOf(admitted: readonly string[], viewed: ReadonlySet<string> = new Set(admitted)): readonly (readonly [admitted: string, tail: string])[] {
 	if (admitted.length < 2) return [];
-	return admitted.flatMap((path) => {
+	const stated = admitted.filter((path) => viewed.has(path));
+	return stated.flatMap((path) => {
 		const segments = path.split('.');
 		for (let length = 1; length < segments.length; length++) {
 			const tail = segments.slice(-length).join('.');
-			if (!admitted.some((other) => other !== path && (other === tail || other.endsWith(`.${tail}`)))) return [[path, tail] as const];
+			if (!admitted.includes(tail) && !stated.some((other) => other !== path && other.endsWith(`.${tail}`))) return [[path, tail] as const];
 		}
 		return [];
 	});
 }
 
-export function mapTailsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>, grammarPaths: ReadonlySet<string>): MapTails {
+export function mapTailsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>, grammarPaths: ReadonlySet<string>, viewed: ReadonlySet<string>): MapTails {
 	return [...slots].flatMap(([path, sets]) => {
 		const tailed = [...sets].flatMap(([slot, set]) => {
-			const tails = tailsOf(set.kinds);
+			const tails = tailsOf(set.kinds, viewed);
 			for (const [admitted, tail] of tails)
 				if (grammarPaths.has(tail))
 					throw emitShapeFailure({
@@ -537,7 +538,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		admitted.length === 0
 			? 'never'
 			: [`Exclude<${map}['nodes'][${q(child)}], { readonly $type: ${admitted[0]![0]}['$type'] }>`, ...admitted.map(narrowingTypeOf).flatMap((type) => [`SupertypeSurface<${type}, T.BoundByKindId>`, `SupertypeSurface<${type}, T.ParsedByKindId>`])].join(' | ');
-	const tails = mapTailsOf(slots, new Set([...reads.readPaths, ...slots.keys(), ...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.kinds))]));
+	const tails = mapTailsOf(slots, new Set([...reads.readPaths, ...slots.keys(), ...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.kinds))]), new Set(reads.viewed));
 	lines.push(
 		'\t};',
 		'\treadonly inputs: {',

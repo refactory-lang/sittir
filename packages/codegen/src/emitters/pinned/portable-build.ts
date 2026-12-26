@@ -1,5 +1,5 @@
 import { GENERATED_HEADER_TEXT, asciiJson } from '../../util/generated-source.ts';
-import { holeTakerOf, refusedWordsOf } from '@sittir/model/portable-table';
+import { foldedKindsOf, holeTakerOf, refusedWordsOf } from '@sittir/model/portable-table';
 import type { PortableBuildArm, PortableBuildPath, PortableBuildTable, PortableContainer, PortablePickTest, PortablePreset, PortableReadTexts, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSlotText, PortableSpelledFact, PortableTemplate, PortableValueBuild } from '@sittir/model/portable-table';
 import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFlat, writeFrame, type FrameCode, type Given, type Part } from './portable-frames.ts';
 import { InternedUnions } from '../interned-unions.ts';
@@ -350,7 +350,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			),
 			returnType: t.typeAnnotation(booleanType),
 			body: block(
-				when(binary(binary(t.unaryExpression({ operator: 'typeof', argument: id('value') }), '!==', str('object')), '||', binary(id('value'), '===', t.null)), ret(call(dot(id('kinds'), 'includes'), id('value')))),
+				when(binary(binary(t.unaryExpression({ operator: 'typeof', argument: id('value') }), '!==', str('object')), '||', binary(id('value'), '===', t.null)), ret(binary(binary(t.unaryExpression({ operator: 'typeof', argument: id('value') }), '===', str('string')), '&&', call(dot(id('kinds'), 'includes'), id('value'))))),
 				t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: 'held', type: t.typeAnnotation(objectTypeOf([['$path', unknownType, true], ['$type', unknownType, true]])), value: id('value') })] }),
 				ret(ternary(binary(dot(id('held'), '$type'), '===', id('undefined')), call(dot(id('paths'), 'includes'), dot(id('held'), '$path')), call(dot(id('kinds'), 'includes'), dot(id('held'), '$type'))))
 			)
@@ -416,6 +416,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const takesHoles = holeTakerOf(input.holes);
 	const isNothing = (value: Expression) => or([binary(value, '===', t.null), binary(value, '===', id('undefined'))])!;
 
+	const { membersOf } = foldedKindsOf(table.folds);
 	const shapeOf = (builder: string) => table.builders[builder];
 	const rowOf = (path: string): PortableBuildPath | undefined => (Object.hasOwn(table.paths, path) ? table.paths[path] : undefined);
 	const seatsFor = (arm: PortableBuildArm, seats: readonly PortableSeat[]): readonly PortableSeat[] =>
@@ -496,7 +497,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const all = isListed(leading) ? items : paren(ternary(call(id(uses('listed')), given), given, ternary(binary(given, '===', id('undefined')), t.array(), t.array(given))));
 			if (all !== items) prelude.push(constant(`${trailing.name}$all`, all));
 			const held = all === items ? items : id(`${trailing.name}$all`);
-			const first = isListed(leading) ? call(dot(held, 'slice'), num(0), num(1)) : t.subscriptExpression({ object: held, index: num(0) });
+			const head = t.subscriptExpression({ object: held, index: num(0) });
+			const first = isListed(leading) ? call(dot(held, 'slice'), num(0), num(1)) : ternary(call(id(uses('holdsNone')), str(`${path}.${trailing.name}`), head, held), id('undefined'), head);
 			return partedRoutes(arm, leading, trailing, obj([['leading', first], ['trailing', call(dot(held, 'slice'), num(1))]]));
 		}
 		const [first, second] = [liveSeats(leading), liveSeats(trailing)];
@@ -508,7 +510,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return partedRoutes(arm, leading, trailing, obj([kept('leading'), kept('trailing')]));
 	};
 	const liveSeats = (route: PortableSlotRoute): readonly PortableSeat[] => readSeated(route).seats.filter(takesValue);
-	const readSeated = (slot: PortableSlotRoute): PortableSlotRoute => (slot.reads === undefined ? slot : derived(slot, { seats: slot.seats.map(keptSeat(slot.reads.flatMap((kind) => [kind, ...(table.folds?.[kind] ?? [])]))) }));
+	const readSeated = (slot: PortableSlotRoute): PortableSlotRoute => (slot.reads === undefined ? slot : derived(slot, { seats: slot.seats.map(keptSeat(slot.reads.flatMap(membersOf))) }));
 	const takesValue = (seat: PortableSeat): boolean => seat.kinds.length > 0 || seat.leaf !== undefined || seat.text === true || seat.tokens !== undefined || seat.count === true || seat.contents !== undefined;
 	const headKey = ({ key, builder, mounted, flatten }: PortableContainer): string => JSON.stringify([key, builder, mounted, flatten]);
 	const entered = (route: PortableSlotRoute): { readonly route: PortableSlotRoute; readonly flat?: true } => {

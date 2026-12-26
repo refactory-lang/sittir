@@ -6,7 +6,7 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type AnnotatedType$332 = { readonly $type: TSKindId.AnnotatedType; readonly type: () => T.Identifier };
+export type AnnotatedType$339 = { readonly $type: TSKindId.AnnotatedType; readonly type: () => T.Identifier };
 
 export interface JavaMap extends V.GrammarMap {
 	readonly features: V.JavaFeatures;
@@ -883,6 +883,32 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly $forms: V.Form<'type', never, {}, 'declarators'>;
+		};
+		readonly 'declaration.constant.private': {
+			readonly attributes: V.Read<JavaMap, 'attribute'>;
+			readonly declarators: V.Read<JavaMap, 'declaration.variable', 'variable_declarator'>;
+			readonly type:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short';
+			readonly $forms: V.Form<'attributes' | 'type', never, {}, 'declarators'>;
 		};
 		readonly 'declaration.constant.public': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
@@ -6039,6 +6065,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly members:
 				| V.Read<JavaMap, 'declaration.constant'>
+				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
 				| V.Read<JavaMap, 'declaration.member.method'>
 				| V.Read<JavaMap, 'declaration.member.method.private'>
@@ -6114,6 +6141,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly extends: never;
 			readonly members:
 				| V.Read<JavaMap, 'declaration.constant'>
+				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
@@ -6147,6 +6175,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly extends: never;
 			readonly members:
 				| V.Read<JavaMap, 'declaration.constant'>
+				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
@@ -6180,6 +6209,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly extends: never;
 			readonly members:
 				| V.Read<JavaMap, 'declaration.constant'>
+				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
@@ -6213,6 +6243,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly extends: never;
 			readonly members:
 				| V.Read<JavaMap, 'declaration.constant'>
+				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
@@ -6267,6 +6298,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly members:
 				| V.Read<JavaMap, 'declaration.constant'>
+				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
 				| V.Read<JavaMap, 'declaration.member.method'>
 				| V.Read<JavaMap, 'declaration.member.method.private'>
@@ -6363,6 +6395,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly members:
 				| V.Read<JavaMap, 'declaration.constant'>
+				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
 				| V.Read<JavaMap, 'declaration.member.method'>
 				| V.Read<JavaMap, 'declaration.member.method.private'>
@@ -6459,6 +6492,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly members:
 				| V.Read<JavaMap, 'declaration.constant'>
+				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
 				| V.Read<JavaMap, 'declaration.member.method'>
 				| V.Read<JavaMap, 'declaration.member.method.private'>
@@ -14157,7 +14191,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'identifier.qualified': {
-			readonly name: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'type.element.attributed', 'annotated_type$332'>;
+			readonly name: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'type.element.attributed', 'annotated_type$339'>;
 			readonly qualifier:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -14183,7 +14217,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $text: PortableTexts['identifier.super'];
 		};
 		readonly 'literal.character': {
-			readonly content: string;
+			readonly content: V.Read<JavaMap, 'literal.string.escape'> | string;
 			readonly $forms: V.Form<'content'>;
 		};
 		readonly 'literal.class': {
@@ -16044,7 +16078,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly $forms: V.Form<'type', never, {}, 'attributes'>;
 			readonly $arms: {
-				readonly annotated_type$332: V.Form<
+				readonly annotated_type$339: V.Form<
 					never,
 					never,
 					{ readonly type: V.Read<JavaMap, 'identifier'> },
@@ -16354,6 +16388,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'comment.block.doc': TSKindId.BlockComment;
 			readonly 'comment.line': TSKindId.LineComment;
 			readonly 'declaration.constant': TSKindId.ConstantDeclaration;
+			readonly 'declaration.constant.private': TSKindId.ConstantDeclaration;
 			readonly 'declaration.constant.public': TSKindId.ConstantDeclaration;
 			readonly 'declaration.member.constructor': TSKindId.ConstructorDeclaration;
 			readonly 'declaration.member.constructor.compact': TSKindId.CompactConstructorDeclaration;
@@ -16502,7 +16537,11 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'identifier.super': TSKindId.Super;
 			readonly 'literal.boolean.false': TSKindId.False;
 			readonly 'literal.boolean.true': TSKindId.True;
-			readonly 'literal.character': TSKindId.CharacterLiteral;
+			readonly 'literal.character':
+				| TSKindId.CharacterLiteralEscapedOctal
+				| TSKindId.CharacterLiteralEscapedSimple
+				| TSKindId.CharacterLiteralEscapedUnicodeFixed
+				| TSKindId.CharacterLiteralPlain;
 			readonly 'literal.class': TSKindId.ClassLiteral;
 			readonly 'literal.null': TSKindId.NullLiteral;
 			readonly 'literal.number.float':
@@ -16583,6 +16622,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'comment.block.doc': never;
 		readonly 'comment.line': never;
 		readonly 'declaration.constant': never;
+		readonly 'declaration.constant.private': never;
 		readonly 'declaration.constant.public': never;
 		readonly 'declaration.member.constructor': never;
 		readonly 'declaration.member.constructor.compact': never;
@@ -16789,6 +16829,10 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'clause.module.requires': { readonly module: 'identifier.qualified' };
 		readonly 'clause.module.uses': { readonly service: 'identifier.qualified' };
 		readonly 'declaration.constant': { readonly attributes: 'attribute'; readonly declarators: 'declaration.variable' };
+		readonly 'declaration.constant.private': {
+			readonly attributes: 'attribute';
+			readonly declarators: 'declaration.variable';
+		};
 		readonly 'declaration.constant.public': {
 			readonly attributes: 'attribute';
 			readonly declarators: 'declaration.variable';
@@ -17056,9 +17100,9 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'identifier.qualified': {
 			readonly name: {
 				readonly 'type.element.attributed':
-					| Exclude<JavaMap['nodes']['type.element.attributed'], { readonly $type: AnnotatedType$332['$type'] }>
-					| SupertypeSurface<AnnotatedType$332, T.BoundByKindId>
-					| SupertypeSurface<AnnotatedType$332, T.ParsedByKindId>;
+					| Exclude<JavaMap['nodes']['type.element.attributed'], { readonly $type: AnnotatedType$339['$type'] }>
+					| SupertypeSurface<AnnotatedType$339, T.BoundByKindId>
+					| SupertypeSurface<AnnotatedType$339, T.ParsedByKindId>;
 			};
 		};
 	};
@@ -17115,7 +17159,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17186,7 +17229,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17257,7 +17299,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17275,7 +17316,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string.multiline': 'multiline';
 			};
 			readonly labels: {
-				readonly 'clause.case.label.default': 'default';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
 				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
@@ -17325,7 +17365,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17389,7 +17428,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -17457,7 +17495,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17525,7 +17562,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17543,7 +17579,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string.multiline': 'multiline';
 			};
 			readonly labels: {
-				readonly 'clause.case.label.default': 'default';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
 				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
@@ -17593,7 +17628,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17657,7 +17691,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -17674,7 +17707,6 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'clause.catch': {
-			readonly name: { readonly 'pattern.wildcard': 'wildcard' };
 			readonly statements: {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.type.class': 'class';
@@ -17720,7 +17752,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -17740,14 +17771,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'clause.import.wildcard': { readonly path: { readonly 'identifier.qualified': 'qualified' } };
@@ -17770,14 +17793,13 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
+			};
+		};
+		readonly 'declaration.constant.private': {
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.constant.public': {
@@ -17785,14 +17807,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.constructor': {
@@ -17847,7 +17861,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -17867,14 +17880,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.constructor.compact': {
@@ -17923,7 +17928,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -17985,7 +17989,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -18047,7 +18050,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -18109,7 +18111,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -18177,7 +18178,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -18197,14 +18197,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.constructor.protected': {
@@ -18259,7 +18251,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -18279,14 +18270,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.constructor.public': {
@@ -18341,7 +18324,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -18361,14 +18343,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.enum_member': {
@@ -18423,7 +18397,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18494,7 +18467,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 		};
 		readonly 'declaration.member.field': {
@@ -18502,14 +18474,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.field.private': {
@@ -18517,14 +18481,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.field.protected': {
@@ -18532,14 +18488,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.field.public': {
@@ -18547,14 +18495,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method': {
@@ -18568,15 +18508,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -18623,7 +18554,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -18643,14 +18573,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.private': {
@@ -18664,15 +18586,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -18719,7 +18632,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -18739,14 +18651,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.protected': {
@@ -18760,15 +18664,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -18815,7 +18710,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -18835,14 +18729,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.public': {
@@ -18856,15 +18742,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -18911,7 +18788,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -18931,14 +18807,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.signature': {
@@ -18993,7 +18861,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19020,15 +18887,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -19075,7 +18933,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -19095,14 +18952,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.signature.abstract': {
@@ -19157,7 +19006,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19184,15 +19032,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -19239,7 +19078,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -19259,14 +19097,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.signature.abstract.protected': {
@@ -19280,15 +19110,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -19335,7 +19156,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -19355,14 +19175,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.signature.abstract.public': {
@@ -19417,7 +19229,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19444,15 +19255,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -19499,7 +19301,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -19519,14 +19320,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.signature.private': {
@@ -19540,15 +19333,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -19595,7 +19379,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -19615,14 +19398,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.signature.protected': {
@@ -19636,15 +19411,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -19691,7 +19457,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -19711,14 +19476,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.signature.public': {
@@ -19773,7 +19530,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19800,15 +19556,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -19855,7 +19602,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -19875,14 +19621,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.signature.static': {
@@ -19896,15 +19634,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -19951,7 +19680,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -19971,14 +19699,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.private': {
@@ -19992,15 +19712,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -20047,7 +19758,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -20067,14 +19777,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.protected': {
@@ -20088,15 +19790,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -20143,7 +19836,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -20163,14 +19855,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.public': {
@@ -20184,15 +19868,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -20239,7 +19914,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -20259,14 +19933,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.static': {
@@ -20280,15 +19946,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -20335,7 +19992,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -20355,14 +20011,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.static.private': {
@@ -20376,15 +20024,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -20431,7 +20070,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -20451,14 +20089,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.static.protected': {
@@ -20472,15 +20102,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -20527,7 +20148,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -20547,14 +20167,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.method.static.public': {
@@ -20568,15 +20180,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly statements: {
 				readonly 'declaration.module': 'module';
@@ -20623,7 +20226,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -20643,14 +20245,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.member.static_block': {
@@ -20699,7 +20293,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -20726,35 +20319,17 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.parameter': {
-			readonly name: { readonly 'pattern.wildcard': 'wildcard' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.parameter.constant': {
-			readonly name: { readonly 'pattern.wildcard': 'wildcard' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.parameter.receiver': {
@@ -20763,14 +20338,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.parameter.variadic': {
@@ -20778,14 +20345,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.parameter.variadic.constant': {
@@ -20793,14 +20352,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.type.class': {
@@ -20809,28 +20360,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -20886,21 +20421,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.type.class.private': {
@@ -20909,28 +20435,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -20986,21 +20496,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.type.class.protected': {
@@ -21009,28 +20510,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -21086,21 +20571,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.type.class.public': {
@@ -21109,28 +20585,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -21186,21 +20646,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.type.class.record': {
@@ -21209,14 +20660,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -21272,7 +20715,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
@@ -21287,14 +20729,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -21350,7 +20784,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
@@ -21365,14 +20798,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -21428,7 +20853,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
@@ -21443,14 +20867,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -21506,7 +20922,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
@@ -21521,14 +20936,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -21585,7 +20992,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 		};
 		readonly 'declaration.type.enum.private': {
@@ -21594,14 +21000,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -21658,7 +21056,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 		};
 		readonly 'declaration.type.enum.protected': {
@@ -21667,14 +21064,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -21731,7 +21120,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 		};
 		readonly 'declaration.type.enum.public': {
@@ -21740,14 +21128,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -21804,7 +21184,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 		};
 		readonly 'declaration.type.interface': {
@@ -21813,17 +21192,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
+				readonly 'declaration.constant.private': 'constant.private';
 				readonly 'declaration.constant.public': 'constant.public';
 				readonly 'declaration.member.method': 'method';
 				readonly 'declaration.member.method.private': 'method.private';
@@ -21864,26 +21236,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.private': 'interface.private';
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.type.interface.annotation': {
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
+				readonly 'declaration.constant.private': 'constant.private';
 				readonly 'declaration.constant.public': 'constant.public';
 				readonly 'declaration.member.method.signature': 'signature';
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
@@ -21905,12 +21269,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.private': 'interface.private';
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
-				readonly 'statement.empty': 'empty';
 			};
 		};
 		readonly 'declaration.type.interface.annotation.private': {
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
+				readonly 'declaration.constant.private': 'constant.private';
 				readonly 'declaration.constant.public': 'constant.public';
 				readonly 'declaration.member.method.signature': 'signature';
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
@@ -21932,12 +21296,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.private': 'interface.private';
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
-				readonly 'statement.empty': 'empty';
 			};
 		};
 		readonly 'declaration.type.interface.annotation.protected': {
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
+				readonly 'declaration.constant.private': 'constant.private';
 				readonly 'declaration.constant.public': 'constant.public';
 				readonly 'declaration.member.method.signature': 'signature';
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
@@ -21959,12 +21323,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.private': 'interface.private';
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
-				readonly 'statement.empty': 'empty';
 			};
 		};
 		readonly 'declaration.type.interface.annotation.public': {
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
+				readonly 'declaration.constant.private': 'constant.private';
 				readonly 'declaration.constant.public': 'constant.public';
 				readonly 'declaration.member.method.signature': 'signature';
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
@@ -21986,7 +21350,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.private': 'interface.private';
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
-				readonly 'statement.empty': 'empty';
 			};
 		};
 		readonly 'declaration.type.interface.private': {
@@ -21995,17 +21358,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
+				readonly 'declaration.constant.private': 'constant.private';
 				readonly 'declaration.constant.public': 'constant.public';
 				readonly 'declaration.member.method': 'method';
 				readonly 'declaration.member.method.private': 'method.private';
@@ -22046,21 +21402,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.private': 'interface.private';
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.type.interface.protected': {
@@ -22069,17 +21416,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
+				readonly 'declaration.constant.private': 'constant.private';
 				readonly 'declaration.constant.public': 'constant.public';
 				readonly 'declaration.member.method': 'method';
 				readonly 'declaration.member.method.private': 'method.private';
@@ -22120,21 +21460,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.private': 'interface.private';
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.type.interface.public': {
@@ -22143,17 +21474,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
+				readonly 'declaration.constant.private': 'constant.private';
 				readonly 'declaration.constant.public': 'constant.public';
 				readonly 'declaration.member.method': 'method';
 				readonly 'declaration.member.method.private': 'method.private';
@@ -22194,21 +21518,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.private': 'interface.private';
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.type_parameter': {
@@ -22217,30 +21532,13 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'declaration.variable': {
-			readonly name: { readonly 'pattern.wildcard': 'wildcard' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -22293,7 +21591,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22312,19 +21609,10 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.variable.constant': {
-			readonly name: { readonly 'pattern.wildcard': 'wildcard' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -22377,7 +21665,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22448,7 +21735,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22519,7 +21805,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22590,7 +21875,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22661,7 +21945,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22732,7 +22015,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22803,7 +22085,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22874,7 +22155,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22945,7 +22225,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23016,7 +22295,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23087,7 +22365,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23158,7 +22435,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23229,7 +22505,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23299,7 +22574,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23367,7 +22641,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23437,7 +22710,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23505,7 +22777,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23575,7 +22846,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23643,7 +22913,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23713,7 +22982,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23781,7 +23049,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23851,7 +23118,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23919,7 +23185,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23989,7 +23254,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24057,7 +23321,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24127,7 +23390,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24195,7 +23457,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24265,7 +23526,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24333,7 +23593,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24403,7 +23662,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24471,7 +23729,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24541,7 +23798,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24609,7 +23865,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24679,7 +23934,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24747,7 +24001,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24817,7 +24070,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24885,7 +24137,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24955,7 +24206,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25023,7 +24273,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25093,7 +24342,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25161,7 +24409,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25231,7 +24478,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25299,7 +24545,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25369,7 +24614,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25437,7 +24681,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25507,7 +24750,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25575,7 +24817,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25645,7 +24886,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25670,14 +24910,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'expression.binary.shift.left': {
@@ -25732,7 +24964,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25800,7 +25031,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25870,7 +25100,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25938,7 +25167,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26008,7 +25236,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26076,7 +25303,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26146,7 +25372,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26163,20 +25388,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 			};
-			readonly callee: { readonly 'identifier.receiver': 'receiver'; readonly 'identifier.super': 'super' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 				readonly 'type.wildcard': 'wildcard';
 			};
 		};
@@ -26232,7 +25448,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26252,14 +25467,6 @@ export interface JavaMap extends V.GrammarMap {
 			readonly callee: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly members: {
 				readonly 'declaration.member.constructor': 'constructor';
@@ -26315,7 +25522,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected': 'interface.protected';
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
-				readonly 'statement.empty': 'empty';
 			};
 			readonly object: {
 				readonly 'expression.call': 'call';
@@ -26326,7 +25532,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26348,14 +25553,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 				readonly 'type.wildcard': 'wildcard';
 			};
 		};
@@ -26411,7 +25608,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26433,14 +25629,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 				readonly 'type.wildcard': 'wildcard';
 			};
 		};
@@ -26455,7 +25643,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26492,7 +25679,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26515,14 +25701,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'expression.collection.list': {
@@ -26577,7 +25755,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26645,7 +25822,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26666,14 +25842,6 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'expression.conditional': {
@@ -26728,7 +25896,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26796,7 +25963,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26864,7 +26030,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26934,7 +26099,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27004,7 +26168,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27072,7 +26235,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -27099,8 +26261,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'identifier.super': 'super';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27117,7 +26277,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 			};
-			readonly property: { readonly 'identifier.receiver': 'receiver'; readonly 'identifier.super': 'super' };
 		};
 		readonly 'expression.member_reference': {
 			readonly object: {
@@ -27129,10 +26288,9 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'identifier.super': 'super';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
@@ -27147,28 +26305,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 				readonly 'type.wildcard': 'wildcard';
 			};
 		};
@@ -27224,7 +26366,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27294,7 +26435,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27320,7 +26460,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27391,7 +26530,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27461,7 +26599,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27531,7 +26668,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27601,7 +26737,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27671,7 +26806,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27741,7 +26875,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27811,7 +26944,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27881,7 +27013,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27951,7 +27082,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28035,7 +27165,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -28063,15 +27192,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'literal.string': {
@@ -28094,14 +27214,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'pattern.declaration.variable.constant': {
@@ -28110,14 +27222,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'pattern.expression.call.construct': {
@@ -28125,7 +27229,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.declaration.variable.constant': 'constant';
 				readonly 'pattern.expression.call.construct': 'construct';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 			readonly type: { readonly 'type.expression.instantiation': 'instantiation' };
 		};
@@ -28181,7 +27284,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28249,7 +27351,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28313,7 +27414,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -28381,7 +27481,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28445,7 +27544,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -28505,7 +27603,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -28573,7 +27670,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -28635,7 +27731,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -28701,7 +27796,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28771,7 +27865,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28873,7 +27966,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -28935,7 +28027,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -29003,7 +28094,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29065,7 +28155,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -29131,7 +28220,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -29193,7 +28281,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -29258,7 +28345,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -29326,7 +28412,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29397,7 +28482,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29467,7 +28551,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29531,7 +28614,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -29591,7 +28673,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.labeled': 'labeled';
@@ -29612,14 +28693,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'type.element.dimension': {
@@ -29674,7 +28747,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29698,14 +28770,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'type.expression.binary.logical.or': {
@@ -29713,14 +28777,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'type.expression.collection.list': {
@@ -29728,14 +28784,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'type.expression.instantiation': {
@@ -29745,14 +28793,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 				readonly 'type.wildcard': 'wildcard';
 			};
 		};
@@ -29762,28 +28802,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 			readonly upperBound: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 	};

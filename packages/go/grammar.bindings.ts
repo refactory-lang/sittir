@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '3ecb05851c841eb7a0388a8667dbc2ed96b862f1abed366fef2f3bec79f848dd';
+export const hash = 'd8599cf9dbad4217ecf6898c645daefad2cbf75176ad94f40dbec1181af5765a';
 
 export const renames = {
 	source_file: 'file',
@@ -48,7 +48,6 @@ export const renames = {
 	int_literal_decimal: 'integer_number_literal',
 	int_literal_binary: 'binary_integer_number_literal',
 	int_literal_octal: 'octal_integer_number_literal',
-	int_literal_legacy_octal: 'legacy_octal_integer_number_literal',
 	int_literal_hex: 'hex_integer_number_literal',
 	float_literal_point: 'float_number_literal',
 	float_literal_leading_point: 'leading_point_float_number_literal',
@@ -93,8 +92,6 @@ export default grammar(
 			method_declaration: { '4': field('results') },
 			method_elem: { '2': field('results') },
 			qualified_type: { '0': field('qualifier') },
-			receive_statement_assign: { '2': field('values') },
-			receive_statement_define: { '2': field('values') },
 			select_statement: { '2': field('cases') },
 			selector_expression: { '0': field('object'), '2': field('property') },
 			slice_expression_full: { '0': field('object'), '2/2': field('stop') },

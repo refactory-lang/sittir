@@ -30,7 +30,7 @@ export interface PortableIds {
 	'comment.block': TSKindId.CommentBlock;
 	'comment.line': TSKindId.CommentLine;
 	declaration:
-		| 290
+		| 291
 		| TSKindId.ConstDeclaration
 		| TSKindId.ConstSpecExplicit
 		| TSKindId.ConstSpecImplicit
@@ -83,11 +83,15 @@ export interface PortableIds {
 	'declaration.member.method.signature': TSKindId.MethodDeclaration | TSKindId.MethodElem;
 	'declaration.member.method.signature.private': TSKindId.MethodDeclaration | TSKindId.MethodElem;
 	'declaration.member.method.signature.public': TSKindId.MethodDeclaration | TSKindId.MethodElem;
-	'declaration.parameter': 290 | TSKindId.ParameterDeclaration | TSKindId.VariadicParameterDeclaration;
+	'declaration.parameter': 291 | TSKindId.ParameterDeclaration | TSKindId.VariadicParameterDeclaration;
 	'declaration.parameter.variadic': TSKindId.VariadicParameterDeclaration;
 	'declaration.type': TSKindId.TypeAlias | TSKindId.TypeDeclaration | TSKindId.TypeSpec;
 	'declaration.type.definition': TSKindId.TypeSpec;
+	'declaration.type.definition.private': TSKindId.TypeSpec;
+	'declaration.type.definition.public': TSKindId.TypeSpec;
 	'declaration.type.interface': TSKindId.TypeSpec;
+	'declaration.type.interface.private': TSKindId.TypeSpec;
+	'declaration.type.interface.public': TSKindId.TypeSpec;
 	'declaration.type.list': TSKindId.TypeDeclaration;
 	'declaration.type.struct': TSKindId.TypeSpec;
 	'declaration.type.struct.private': TSKindId.TypeSpec;
@@ -142,8 +146,8 @@ export interface PortableIds {
 		| TSKindId.IntLiteralBinary
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralHex
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
 		| TSKindId.Iota
@@ -243,8 +247,8 @@ export interface PortableIds {
 		| TSKindId.IntLiteralBinary
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralHex
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
 		| TSKindId.Nil
@@ -297,8 +301,8 @@ export interface PortableIds {
 		| TSKindId.IntLiteralBinary
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralHex
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
 		| TSKindId.Nil
@@ -338,8 +342,8 @@ export interface PortableIds {
 		| TSKindId.IntLiteralBinary
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralHex
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal;
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed;
 	'literal.number.float':
 		| TSKindId.FloatLiteralHex
 		| TSKindId.FloatLiteralLeadingPoint
@@ -360,8 +364,8 @@ export interface PortableIds {
 		| TSKindId.IntLiteralBinary
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralHex
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal;
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed;
 	'literal.number.integer.binary': TSKindId.ImaginaryLiteralBinary | TSKindId.IntLiteralBinary;
 	'literal.number.integer.hex': TSKindId.ImaginaryLiteralHex | TSKindId.IntLiteralHex;
 	'literal.number.integer.imaginary':
@@ -374,9 +378,8 @@ export interface PortableIds {
 	'literal.number.integer.imaginary.octal': TSKindId.ImaginaryLiteralOctal;
 	'literal.number.integer.octal':
 		| TSKindId.ImaginaryLiteralOctal
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal;
-	'literal.number.integer.octal.legacy': TSKindId.IntLiteralLegacyOctal;
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed;
 	'literal.string':
 		| TSKindId.EscapeSequenceHex
 		| TSKindId.EscapeSequenceOctal
@@ -419,8 +422,8 @@ export interface PortableIds {
 		| TSKindId.IntLiteralBinary
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralHex
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
 		| TSKindId.Iota
@@ -458,8 +461,8 @@ export interface PortableIds {
 		| TSKindId.IntLiteralBinary
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralHex
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
 		| TSKindId.Nil
@@ -474,7 +477,7 @@ export interface PortableIds {
 		| TSKindId.True;
 	'pattern.wildcard': TSKindId.BlankIdentifier;
 	statement:
-		| 290
+		| 291
 		| TSKindId.AssignmentStatementCompound
 		| TSKindId.AssignmentStatementPlain
 		| TSKindId.BinaryExpression
@@ -531,8 +534,8 @@ export interface PortableIds {
 		| TSKindId.IntLiteralBinary
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralHex
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
 		| TSKindId.Iota
@@ -578,7 +581,7 @@ export interface PortableIds {
 	'statement.break': TSKindId.BreakStatement;
 	'statement.continue': TSKindId.ContinueStatement;
 	'statement.declaration':
-		| 290
+		| 291
 		| TSKindId.ConstDeclaration
 		| TSKindId.ConstSpecExplicit
 		| TSKindId.ConstSpecImplicit
@@ -637,8 +640,8 @@ export interface PortableIds {
 		| TSKindId.IntLiteralBinary
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralHex
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
 		| TSKindId.Iota
@@ -682,7 +685,7 @@ export interface PortableIds {
 	'statement.switch': TSKindId.ExpressionSwitchStatement | TSKindId.TypeSwitchStatement;
 	'statement.switch.type': TSKindId.TypeSwitchStatement;
 	type:
-		| 296
+		| 297
 		| TSKindId.ArrayType
 		| TSKindId.BoolKeyword
 		| TSKindId.ChannelTypeBidirectional
@@ -720,8 +723,8 @@ export interface PortableIds {
 		| TSKindId.IntLiteralBinary
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralHex
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed
 		| TSKindId.InterfaceType
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
@@ -758,7 +761,7 @@ export interface PortableIds {
 	'type.declaration': TSKindId.InterfaceType;
 	'type.declaration.interface': TSKindId.InterfaceType;
 	'type.expression':
-		| 296
+		| 297
 		| TSKindId.ArrayType
 		| TSKindId.FunctionType
 		| TSKindId.GenericType
@@ -786,7 +789,7 @@ export interface PortableIds {
 	'type.expression.function': TSKindId.FunctionType;
 	'type.expression.instantiation': TSKindId.GenericType;
 	'type.expression.parenthesized': TSKindId.ParenthesizedType;
-	'type.expression.reference': 296 | TSKindId.PointerType;
+	'type.expression.reference': 297 | TSKindId.PointerType;
 	'type.expression.unary': TSKindId.NegatedType;
 	'type.expression.unary.underlying': TSKindId.NegatedType;
 	'type.identifier': TSKindId.Identifier | TSKindId.Iota | TSKindId.QualifiedType;
@@ -812,8 +815,8 @@ export interface PortableIds {
 		| TSKindId.IntLiteralBinary
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralHex
-		| TSKindId.IntLiteralLegacyOctal
-		| TSKindId.IntLiteralOctal
+		| TSKindId.IntLiteralOctalLegacy
+		| TSKindId.IntLiteralOctalPrefixed
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
 		| TSKindId.Nil
@@ -909,7 +912,11 @@ export interface PortableTexts {
 	'declaration.parameter.variadic': never;
 	'declaration.type': never;
 	'declaration.type.definition': never;
+	'declaration.type.definition.private': never;
+	'declaration.type.definition.public': never;
 	'declaration.type.interface': never;
+	'declaration.type.interface.private': never;
+	'declaration.type.interface.public': never;
 	'declaration.type.list': never;
 	'declaration.type.struct': never;
 	'declaration.type.struct.private': never;
@@ -1015,7 +1022,6 @@ export interface PortableTexts {
 	'literal.number.integer.imaginary.hex': never;
 	'literal.number.integer.imaginary.octal': never;
 	'literal.number.integer.octal': never;
-	'literal.number.integer.octal.legacy': never;
 	'literal.string': never;
 	'literal.string.escape': never;
 	'literal.string.raw': never;
@@ -1241,8 +1247,20 @@ export interface PortableKindsAt {
 		readonly struct: PortableKindsAt['declaration.type.struct'];
 		readonly type_alias: PortableKindsAt['declaration.type.type_alias'];
 	};
-	'declaration.type.definition': { readonly $path: 'declaration.type.definition' };
-	'declaration.type.interface': { readonly $path: 'declaration.type.interface' };
+	'declaration.type.definition': {
+		readonly $path: 'declaration.type.definition';
+		readonly private: PortableKindsAt['declaration.type.definition.private'];
+		readonly public: PortableKindsAt['declaration.type.definition.public'];
+	};
+	'declaration.type.definition.private': { readonly $path: 'declaration.type.definition.private' };
+	'declaration.type.definition.public': { readonly $path: 'declaration.type.definition.public' };
+	'declaration.type.interface': {
+		readonly $path: 'declaration.type.interface';
+		readonly private: PortableKindsAt['declaration.type.interface.private'];
+		readonly public: PortableKindsAt['declaration.type.interface.public'];
+	};
+	'declaration.type.interface.private': { readonly $path: 'declaration.type.interface.private' };
+	'declaration.type.interface.public': { readonly $path: 'declaration.type.interface.public' };
 	'declaration.type.list': { readonly $path: 'declaration.type.list' };
 	'declaration.type.struct': {
 		readonly $path: 'declaration.type.struct';
@@ -1488,11 +1506,7 @@ export interface PortableKindsAt {
 	'literal.number.integer.imaginary.binary': { readonly $path: 'literal.number.integer.imaginary.binary' };
 	'literal.number.integer.imaginary.hex': { readonly $path: 'literal.number.integer.imaginary.hex' };
 	'literal.number.integer.imaginary.octal': { readonly $path: 'literal.number.integer.imaginary.octal' };
-	'literal.number.integer.octal': {
-		readonly $path: 'literal.number.integer.octal';
-		readonly legacy: PortableKindsAt['literal.number.integer.octal.legacy'];
-	};
-	'literal.number.integer.octal.legacy': { readonly $path: 'literal.number.integer.octal.legacy' };
+	'literal.number.integer.octal': { readonly $path: 'literal.number.integer.octal' };
 	'literal.string': {
 		readonly $path: 'literal.string';
 		readonly escape: PortableKindsAt['literal.string.escape'];
@@ -1910,12 +1924,42 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['declaration.type.definition']
+	> & {
+		readonly private: PortableIsAt['declaration.type.definition.private'];
+		readonly public: PortableIsAt['declaration.type.definition.public'];
+	};
+	'declaration.type.definition.private': PortableGuard<
+		PortableIds['declaration.type.definition.private'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.type.definition.private']
+	> & {};
+	'declaration.type.definition.public': PortableGuard<
+		PortableIds['declaration.type.definition.public'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.type.definition.public']
 	> & {};
 	'declaration.type.interface': PortableGuard<
 		PortableIds['declaration.type.interface'],
 		GoNode,
 		TSKindId,
 		PortableTexts['declaration.type.interface']
+	> & {
+		readonly private: PortableIsAt['declaration.type.interface.private'];
+		readonly public: PortableIsAt['declaration.type.interface.public'];
+	};
+	'declaration.type.interface.private': PortableGuard<
+		PortableIds['declaration.type.interface.private'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.type.interface.private']
+	> & {};
+	'declaration.type.interface.public': PortableGuard<
+		PortableIds['declaration.type.interface.public'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.type.interface.public']
 	> & {};
 	'declaration.type.list': PortableGuard<
 		PortableIds['declaration.type.list'],
@@ -2619,12 +2663,6 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['literal.number.integer.octal']
-	> & { readonly legacy: PortableIsAt['literal.number.integer.octal.legacy'] };
-	'literal.number.integer.octal.legacy': PortableGuard<
-		PortableIds['literal.number.integer.octal.legacy'],
-		GoNode,
-		TSKindId,
-		PortableTexts['literal.number.integer.octal.legacy']
 	> & {};
 	'literal.string': PortableGuard<PortableIds['literal.string'], GoNode, TSKindId, PortableTexts['literal.string']> & {
 		readonly escape: PortableIsAt['literal.string.escape'];
@@ -3105,7 +3143,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly value: 'unsigned' };
 	}
 	interface TypeSpec {
-		readonly __slotModifiers__?: { readonly type: 'unsigned' };
+		readonly __slotModifiers__?: { readonly value: 'unsigned' };
 	}
 	interface ExpressionList {
 		readonly __slotModifiers__?: { readonly expressions: 'imaginary' };

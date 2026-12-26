@@ -57,7 +57,7 @@ const dividedAt = <T>(owner: string, items: ReadonlyArray<T>, count: number | un
 	return { leading: items.slice(0, at), trailing: items.slice(at) };
 };
 const sitsIn = (value: unknown, paths: ReadonlyArray<unknown>, kinds: ReadonlyArray<unknown>): boolean => {
-	if (typeof value !== 'object' || value === null) return kinds.includes(value);
+	if (typeof value !== 'object' || value === null) return typeof value === 'string' && kinds.includes(value);
 	const held: {
 		readonly $path?: unknown;
 		readonly $type?: unknown;
@@ -2703,7 +2703,7 @@ type _I22 =
 	  >
 	| RustMap['nodes']['declaration.type.struct.tuple.public.restricted']
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit'>, declaration_type_struct_unit$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.type.struct.unit', 'struct.unit'>, declaration_type_struct_unit$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.type.struct.unit', 'unit'>, declaration_type_struct_unit$Slots>
 	| RustMap['nodes']['declaration.type.struct.unit']
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit.private'>, declaration_type_struct_unit_private$Slots>
 	| ArmInput<
@@ -5357,6 +5357,7 @@ type _I40 =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -5374,6 +5375,7 @@ type _I40 =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -18920,7 +18922,7 @@ const declaration_function$208_statements = (value: declaration_function$Slots['
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -20649,7 +20651,7 @@ const declaration_function_private$208_statements = (value: declaration_function
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -22384,7 +22386,7 @@ const declaration_function_public$208_statements = (value: declaration_function_
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -24143,7 +24145,7 @@ const declaration_function_public_internal$208_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -25906,7 +25908,7 @@ const declaration_function_public_parent$208_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -27737,7 +27739,7 @@ const declaration_function_public_restricted$208_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -44157,7 +44159,7 @@ const declaration_member_method$492_statements = (value: declaration_member_meth
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -45907,7 +45909,7 @@ const declaration_member_method_private$492_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -47657,7 +47659,7 @@ const declaration_member_method_public$492_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -49441,7 +49443,7 @@ const declaration_member_method_public_internal$492_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -51226,7 +51228,7 @@ const declaration_member_method_public_parent$492_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -53072,7 +53074,7 @@ const declaration_member_method_public_restricted$492_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -62473,7 +62475,7 @@ const declaration_member_method_static$492_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -64256,7 +64258,7 @@ const declaration_member_method_static_private$492_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -66041,7 +66043,7 @@ const declaration_member_method_static_public$492_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -67830,7 +67832,7 @@ const declaration_member_method_static_public_internal$492_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -69619,7 +69621,7 @@ const declaration_member_method_static_public_parent$492_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -71467,7 +71469,7 @@ const declaration_member_method_static_public_restricted$492_statements = (
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -94441,6 +94443,7 @@ const element_type_argument$433_argument = (value: element_type_argument$Slots['
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$118(value);
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -94489,6 +94492,7 @@ const element_type_argument$433_argument = (value: element_type_argument$Slots['
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return literal_number_integer_octal$144(value);
+		case 'string':
 		case 'literal.string':
 			return literal_string$329(value);
 		case 'bytes':
@@ -121617,7 +121621,7 @@ const expression_lambda$375_statements = (value: expression_lambda$Slots['statem
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -123116,7 +123120,7 @@ const expression_lambda$376_statements = (value: expression_lambda$Slots['statem
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -132662,7 +132666,7 @@ const file$176_statements = (value: file$Slots['statements']) => {
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -146102,7 +146106,7 @@ const pattern_statement_block_const$487_statements = (value: pattern_statement_b
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -147202,7 +147206,7 @@ const statement_block$310_statements = (value: statement_block$Slots['statements
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -148285,7 +148289,7 @@ const statement_block_async$307_statements = (value: statement_block_async$Slots
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -149368,7 +149372,7 @@ const statement_block_const$297_statements = (value: statement_block_const$Slots
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -150451,7 +150455,7 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -151536,7 +151540,7 @@ const statement_block_try$309_statements = (value: statement_block_try$Slots['st
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -152619,7 +152623,7 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$Slo
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -154500,7 +154504,7 @@ const statement_if$284_statements = (value: statement_if$Slots['statements']) =>
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -156037,7 +156041,7 @@ const statement_loop$295_statements = (value: statement_loop$Slots['statements']
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -157501,7 +157505,7 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$S
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -159154,7 +159158,7 @@ const statement_loop_while$294_statements = (value: statement_loop_while$Slots['
 		case 'tuple.public.restricted':
 		case 'declaration.type.struct.tuple.public.restricted':
 			return declaration_type_struct_tuple_public_restricted$426(value);
-		case 'struct.unit':
+		case 'unit':
 		case 'declaration.type.struct.unit':
 			return declaration_type_struct_unit$427(value);
 		case 'unit.private':
@@ -171120,10 +171124,7 @@ const declaration_type_struct_tuple_public_restricted$426 = (
 	});
 };
 const declaration_type_struct_unit$427 = (
-	input: ArmInput<
-		PathInput<RustMap, 'declaration.type.struct.unit', 'struct.unit' | 'unit'>,
-		declaration_type_struct_unit$Slots
-	>
+	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.unit', 'unit'>, declaration_type_struct_unit$Slots>
 ): ReturnType<typeof b.structItemUnit> => {
 	refuseUnheld('declaration.type.struct.unit', input, ['name', 'typeParameters']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -173285,7 +173286,7 @@ const expression_unary_not$264 = (
 	refuseUnheld('expression.unary.not', input, ['argument']);
 	return b.unaryExpression({ argument: expression_unary_not$264_argument(input.argument), operator: 30 });
 };
-const expression_unit$278 = (input: PathInput<RustMap, 'expression.unit', 'unit'>) => {
+const expression_unit$278 = (input: PathInput<RustMap, 'expression.unit'>) => {
 	refuseUnheld('expression.unit', input);
 	return 278;
 };
@@ -173357,7 +173358,7 @@ const identifier_qualified$262 = (
 		name: identifier_qualified$262_name(input.name)
 	});
 };
-const identifier_receiver$128 = (input: PathInput<RustMap, 'identifier.receiver', 'receiver'>) => {
+const identifier_receiver$128 = (input: PathInput<RustMap, 'identifier.receiver'>) => {
 	refuseUnheld('identifier.receiver', input, ['$value']);
 	return 128;
 };
@@ -173888,7 +173889,7 @@ const pattern_declaration_variable$322 = (
 				: pattern_declaration_variable$322_pattern(input.pattern)
 	});
 };
-const pattern_element_struct_base$318 = (input: PathInput<RustMap, 'pattern.element.struct.base', 'base'>) => {
+const pattern_element_struct_base$318 = (input: PathInput<RustMap, 'pattern.element.struct.base'>) => {
 	refuseUnheld('pattern.element.struct.base', input);
 	return 318;
 };
@@ -174191,7 +174192,7 @@ const pattern_statement_block_const$487 = (
 		})
 	);
 };
-const pattern_wildcard$438 = (input: PathInput<RustMap, 'pattern.wildcard', 'wildcard'>) => {
+const pattern_wildcard$438 = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
 	refuseUnheld('pattern.wildcard', input);
 	return 438;
 };
@@ -174330,7 +174331,7 @@ const statement_continue$302 = (
 	refuseUnheld('statement.continue', input, ['label']);
 	return b.continueExpression(input.label === undefined ? undefined : statement_continue$302_label(input.label));
 };
-const statement_empty$178 = (input: PathInput<RustMap, 'statement.empty', 'empty'>) => {
+const statement_empty$178 = (input: PathInput<RustMap, 'statement.empty'>) => {
 	refuseUnheld('statement.empty', input);
 	return 178;
 };
@@ -174753,7 +174754,7 @@ const type_expression_reference_raw$393 = (
 	refuseUnheld('type.expression.reference.raw', input, ['type'], ['writable']);
 	return b.pointerTypeMutable(type_expression_reference_raw$393_type(input.type));
 };
-const type_expression_unit$241 = (input: PathInput<RustMap, 'type.expression.unit', 'unit'>) => {
+const type_expression_unit$241 = (input: PathInput<RustMap, 'type.expression.unit'>) => {
 	refuseUnheld('type.expression.unit', input);
 	return 241;
 };
@@ -174825,83 +174826,75 @@ const type_primitive$77 = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 77;
 };
-const type_primitive_boolean$75 = (input: PathInput<RustMap, 'type.primitive.boolean', 'boolean'>) => {
+const type_primitive_boolean$75 = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
 	refuseUnheld('type.primitive.boolean', input);
 	return 75;
 };
-const type_primitive_character$77 = (
-	input: PathInput<RustMap, 'type.primitive.character', 'character' | 'primitive.character'>
-) => {
+const type_primitive_character$77 = (input: PathInput<RustMap, 'type.primitive.character'>) => {
 	refuseUnheld('type.primitive.character', input);
 	return 77;
 };
-const type_primitive_floating_float32$73 = (
-	input: PathInput<RustMap, 'type.primitive.floating.float32', 'float32'>
-) => {
+const type_primitive_floating_float32$73 = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
 	refuseUnheld('type.primitive.floating.float32', input);
 	return 73;
 };
-const type_primitive_floating_float64$74 = (
-	input: PathInput<RustMap, 'type.primitive.floating.float64', 'float64'>
-) => {
+const type_primitive_floating_float64$74 = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
 	refuseUnheld('type.primitive.floating.float64', input);
 	return 74;
 };
-const type_primitive_integral_int128$69 = (input: PathInput<RustMap, 'type.primitive.integral.int128', 'int128'>) => {
+const type_primitive_integral_int128$69 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
 	refuseUnheld('type.primitive.integral.int128', input, ['$value']);
 	return 69;
 };
-const type_primitive_integral_int128$70 = (input: PathInput<RustMap, 'type.primitive.integral.int128', 'int128'>) => {
+const type_primitive_integral_int128$70 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
 	refuseUnheld('type.primitive.integral.int128', input, ['$value']);
 	return 70;
 };
-const type_primitive_integral_int16$63 = (input: PathInput<RustMap, 'type.primitive.integral.int16', 'int16'>) => {
+const type_primitive_integral_int16$63 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 63;
 };
-const type_primitive_integral_int16$64 = (input: PathInput<RustMap, 'type.primitive.integral.int16', 'int16'>) => {
+const type_primitive_integral_int16$64 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 64;
 };
-const type_primitive_integral_int32$65 = (input: PathInput<RustMap, 'type.primitive.integral.int32', 'int32'>) => {
+const type_primitive_integral_int32$65 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 65;
 };
-const type_primitive_integral_int32$66 = (input: PathInput<RustMap, 'type.primitive.integral.int32', 'int32'>) => {
+const type_primitive_integral_int32$66 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 66;
 };
-const type_primitive_integral_int64$67 = (input: PathInput<RustMap, 'type.primitive.integral.int64', 'int64'>) => {
+const type_primitive_integral_int64$67 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 67;
 };
-const type_primitive_integral_int64$68 = (input: PathInput<RustMap, 'type.primitive.integral.int64', 'int64'>) => {
+const type_primitive_integral_int64$68 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 68;
 };
-const type_primitive_integral_int8$61 = (input: PathInput<RustMap, 'type.primitive.integral.int8', 'int8'>) => {
+const type_primitive_integral_int8$61 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 61;
 };
-const type_primitive_integral_int8$62 = (input: PathInput<RustMap, 'type.primitive.integral.int8', 'int8'>) => {
+const type_primitive_integral_int8$62 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 62;
 };
-const type_primitive_integral_size$71 = (input: PathInput<RustMap, 'type.primitive.integral.size', 'size'>) => {
+const type_primitive_integral_size$71 = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input, ['$value']);
 	return 71;
 };
-const type_primitive_integral_size$72 = (input: PathInput<RustMap, 'type.primitive.integral.size', 'size'>) => {
+const type_primitive_integral_size$72 = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input, ['$value']);
 	return 72;
 };
-const type_primitive_never$251 = (input: PathInput<RustMap, 'type.primitive.never', 'never'>) => {
+const type_primitive_never$251 = (input: PathInput<RustMap, 'type.primitive.never'>) => {
 	refuseUnheld('type.primitive.never', input);
 	return 251;
 };
-const type_primitive_string$76 = (
-	input: PathInput<RustMap, 'type.primitive.string', 'primitive.string' | 'string'>
-) => {
+const type_primitive_string$76 = (input: PathInput<RustMap, 'type.primitive.string'>) => {
 	refuseUnheld('type.primitive.string', input);
 	return 76;
 };

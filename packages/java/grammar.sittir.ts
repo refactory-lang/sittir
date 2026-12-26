@@ -3,6 +3,7 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { ReplacingFn } from '@sittir/model/transform';
 import type { ChoiceRule, FieldRule, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
+import { decimalExponent } from '../codegen/src/dsl/shared-numbers.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference, reauthored, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
@@ -217,10 +218,12 @@ const integerSuffix = () => field('suffix', optional(choice('l', 'L')));
 
 const floatSuffix = () => choice('f', 'F', 'd', 'D');
 
-const exponentPart = () => seq(field('marker', choice('e', 'E')), field('exponent_sign', optional(choice('-', '+'))), field('exponent', DIGITS));
-
 const ESCAPE_PRODUCTION =
 	'JLS 3.10.7 EscapeSequence: `\\` with one of `b s t n f r " \' \\`, an OctalEscape or a LineTerminator; JLS 3.3 UnicodeEscape: `\\` u {u} and four hex digits. javac refuses every other character behind the backslash';
+
+const SIMPLE_ESCAPE = /[bstnfr"'\\]/;
+const OCTAL_ESCAPE = /[0-3][0-7]{0,2}|[4-7][0-7]?/;
+const UNICODE_ESCAPE = /u+[0-9a-fA-F]{4}/;
 
 const escapeWitness = (text: string, form: readonly string[]) => ({ text, form, kind: 'escape_sequence', production: ESCAPE_PRODUCTION }) as const;
 
@@ -655,8 +658,10 @@ export default grammar(enrich(base), wire({
 		annotation_type_body: { 'elements:/0/(_kw_semi)': ($) => $.empty_statement },
 		array_creation_expression: { '3/0': variant('sized'), '3/1': variant('initialized') },
 		array_creation_expression_sized: { '3/0': ($) => field('lengths', repeat1($.dimensions_expr)) },
+		case_label: { 0: variant('constant', { default: true }), 1: variant('pattern') },
 		catch_clause: { 2: field('parameter') },
 		catch_formal_parameter: { 1: field('type') },
+		character_literal: { 0: variant('plain', { default: true }), 1: variant('escaped'), '1/0': variant('simple', { default: true }), '1/1': variant('octal'), '1/2': variant('unicode_fixed') },
 		class_literal: { 0: ($) => field('type', orVoid($, $._unannotated_type)) },
 		finally_clause: { 1: field('body') },
 		generic_type: { 0: field('type') },
@@ -721,7 +726,12 @@ export default grammar(enrich(base), wire({
 			],
 			($) => choice($.case_label, $.default_case_label)
 		),
-		case_label: vocabulary(($) => seq('case', commaSeparated(field('labels', choice($.expression, $.pattern))), optional($._case_label_optional1), optional(field('guard', $.guard)))),
+		case_label: vocabulary(($) =>
+			choice(
+				seq('case', commaSeparated(field('labels', $.expression)), optional($._case_label_optional1)),
+				seq('case', commaSeparated(field('labels', $.pattern)), optional(field('guard', $.guard)))
+			)
+		),
 		_case_label_optional1: vocabulary(($) => seq(',', field('default_label', $.default_case_label))),
 		default_case_label: vocabulary(() => 'default'),
 		program: reauthored('accepts-invalid-syntax', PACKAGE_WITNESSES, ($, original) => seq(optional(field('package', $.package_declaration)), original)),
@@ -883,9 +893,9 @@ export default grammar(enrich(base), wire({
 			() =>
 				token(
 					choice(
-						seq(field('integer', DIGITS), '.', field('fraction', optional(DIGITS)), optional(exponentPart()), field('suffix', optional(floatSuffix()))),
-						seq('.', field('fraction', DIGITS), optional(exponentPart()), field('suffix', optional(floatSuffix()))),
-						seq(field('integer', DIGITS), exponentPart(), field('suffix', optional(floatSuffix()))),
+						seq(field('integer', DIGITS), '.', field('fraction', optional(DIGITS)), optional(decimalExponent(DIGITS)), field('suffix', optional(floatSuffix()))),
+						seq('.', field('fraction', DIGITS), optional(decimalExponent(DIGITS)), field('suffix', optional(floatSuffix()))),
+						seq(field('integer', DIGITS), decimalExponent(DIGITS), field('suffix', optional(floatSuffix()))),
 						seq(DIGITS, field('suffix', floatSuffix()))
 					)
 				)
@@ -904,14 +914,14 @@ export default grammar(enrich(base), wire({
 				)
 		),
 		character_literal: reauthored('accepts-invalid-syntax', CHARACTER_WITNESSES, () =>
-			token(seq("'", /[^\\'\r\n]|\\([bstnfr"'\\]|[0-3][0-7]{0,2}|[4-7][0-7]?|u+[0-9a-fA-F]{4})/, "'"))
+			token(seq("'", choice(/[^\\'\r\n]/, seq('\\', choice(SIMPLE_ESCAPE, OCTAL_ESCAPE, UNICODE_ESCAPE))), "'"))
 		),
 		escape_sequence: reauthored(
 			[
 				['accepts-invalid-syntax', ESCAPE_WITNESSES],
 				['rejects-valid-syntax', UNICODE_ESCAPE_WITNESSES]
 			],
-			() => token.immediate(seq('\\', choice(/[bstnfr"'\\]/, /[0-3][0-7]{0,2}|[4-7][0-7]?/, /u+[0-9a-fA-F]{4}/, /\r?\n|\r/)))
+			() => token.immediate(seq('\\', choice(SIMPLE_ESCAPE, OCTAL_ESCAPE, UNICODE_ESCAPE, /\r?\n|\r/)))
 		),
 		_string_literal: reauthored('accepts-invalid-syntax', LINE_BREAK_ESCAPE_WITNESSES, ($, original) =>
 			edit(original, { '(escape_sequence)': narrow.except(match('escape_sequence_line_break')) })

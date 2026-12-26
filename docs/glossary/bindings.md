@@ -590,7 +590,7 @@ The family of a literal split: the contextual keywords of the slot the claim nam
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::mergeShapeOf`
 
-A kind's merge shape as the derivation compares it (`MergeShape`), from the model record: its slots' names, requiredness and multiplicity and its template layout, each slot under the name the bound grammar gives it (`boundName`: the field one of the derivation's own edits adds or renames it to, else its grammar field name; `withSlotNames` renames the layout), and the kinds each slot of the layout holds (`slotKindsInLayout`), its kinds as concrete kinds (`routes.ts::concreteKinds`) and its fixed tokens by quoted text. So two kinds whose lists sit in swapped slots differ, as the compile sees them, while python's `list_splat_pattern` and `splat_pattern_list`, holding `target` and `name` unbound, both compare as `pattern`, the field the derivation renames each to, and fold. The held kinds let the derivation agree with the compiler's fold check on a list one kind leads with its separator. Undefined when the record holds no template layout, so only compounds fold by shape, and when the derivation's edits split a slot (`splitSlotsOf`), whose bound fields no projection of names shows. `foldsInShape` compares a group of them, and the residue for a path whose kinds stay apart says which reason holds.
+A kind's merge shape as the derivation compares it (`MergeShape`), from the model record: its slots' names, requiredness and multiplicity (a slot whose one kind is a list, such as Go's `expression_list`, counts as several, since its builder takes the items: `a, b = b, a` and `v = <-c` stay two kinds) and its template layout, each slot under the name the bound grammar gives it (`boundName`: the field one of the derivation's own edits adds or renames it to, else its grammar field name; `withSlotNames` renames the layout), and the kinds each slot of the layout holds (`slotKindsInLayout`), its kinds as concrete kinds (`routes.ts::concreteKinds`) and its fixed tokens by quoted text. So two kinds whose lists sit in swapped slots differ, as the compile sees them, while python's `list_splat_pattern` and `splat_pattern_list`, holding `target` and `name` unbound, both compare as `pattern`, the field the derivation renames each to, and fold. The held kinds let the derivation agree with the compiler's fold check on a list one kind leads with its separator. Undefined when the record holds no template layout, so only compounds fold by shape, and when the derivation's edits split a slot (`splitSlotsOf`), whose bound fields no projection of names shows. `foldsInShape` compares a group of them, and the residue for a path whose kinds stay apart says which reason holds.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::fieldRequestsOf`
 
@@ -2055,6 +2055,10 @@ Whether the model node is a unit.
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::value`
 
 The value the claim states with `#set! value`: a boolean or a number.
+
+### `packages/codegen/src/bindings/facts.ts::ClaimFact::exact`
+
+Set by `#set! value exact`: the language takes the literal by its exact value, as go does a constant, so the portable read gives a number only where the number is that value (`exactFloatFrom`). Only a float's claim may say so.
 
 ### `packages/codegen/src/bindings/input.ts::resolvedModelNodes`
 

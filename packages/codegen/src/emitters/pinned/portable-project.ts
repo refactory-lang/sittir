@@ -1,4 +1,4 @@
-import type { PortableSlotRoute } from '@sittir/model/portable-table';
+import { foldedKindsOf, type PortableSlotRoute } from '@sittir/model/portable-table';
 import { armReadsSlots, containerSeatsOf, directSeatsOf, onlyPathOf, pendingSeatsOf, seatKeysOf, seatReadsOf, type PendingSeat, type UnreadCase, type UnreadCheck } from '@sittir/model/portable-unread';
 import type { PortableDecimalParts, QueryPlan, QuerySubject } from '@sittir/types/query-plan';
 import type { ProjectionArm, ProjectionEmitInput } from '../inputs/portable-project.ts';
@@ -67,6 +67,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const openers = new Map<string, string>();
 	const openerFunctions: Statement[] = [];
 	const opensNothing = new Set<string>();
+	const holdsEvery = new Set<string>();
 	const openerOf = (pending: readonly PendingSeat[], possible: readonly number[], container?: number): string => {
 		const cases = possible.flatMap((kind) => {
 			const keys = heldIn(pending, kind) === 'always' ? [] : keysIn(pending, kind);
@@ -96,6 +97,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			...claimed.filter((kind) => !cases.some((found) => found.kind === kind)).map((kind) => [kind, value('unfit')] as const)
 		].sort(([a], [b]) => a - b);
 		if (openedBy.length === 0) opensNothing.add(name);
+		if (openedBy.length === 0 && every && ids) holdsEvery.add(name);
 		const isNumber = binary(t.unaryExpression({ operator: 'typeof', argument: id('item') }), '===', str('number'));
 		const otherwise = texts ? ternary(binary(call(value('nodeText'), id('item')), '!==', id('undefined')), id('item'), value('unfit')) : value('unfit');
 		const isHeld = and([call(value('isNode'), id('item')), ...(every ? [] : [paren(kindIn(itemKind(), always))])]);
@@ -189,8 +191,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const part = route.seats.find((seat) => seat.part !== undefined)?.part;
 		return part === undefined ? result : call(value('mapped'), result, lambda(ternary(binary(t.unaryExpression({ operator: 'typeof', argument: id('held') }), '===', str('string')), object(pair('$path', str(part)), pair('$value', id('held'))), id('held')), 'held'));
 	};
-	const displayOf = new Map(Object.entries(input.folds).flatMap(([kind, members]) => members.map((member) => [member, Number(kind)] as const)));
-	const displaysOf = (kinds: readonly number[]): readonly number[] => [...new Set(kinds.map((kind) => displayOf.get(kind) ?? kind))];
+	const { displaysOf } = foldedKindsOf(input.folds);
 	const admittedKinds = (kinds: readonly number[]): readonly number[] => [...new Set([...kinds, ...displaysOf(kinds)])];
 	const seatedBy = (route: Seated, possible: readonly number[]): Expression => {
 		const pending = pendingSeatsOf(route.seats);
@@ -198,8 +199,9 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		return spellingOf(route, opener === undefined || opensNothing.has(opener) ? id('item') : call(value('openedOr'), id('item'), id(opener)));
 	};
 
-	const fittedOf = (route: PortableSlotRoute, held: string, possible: readonly number[], eachItem: boolean): Expression => {
+	const fittedOf = (route: PortableSlotRoute, held: string, possible: readonly number[], eachItem: boolean): Expression | undefined => {
 		const opener = openerOf(pendingSeatsOf(route.seats), possible);
+		if (holdsEvery.has(opener)) return undefined;
 		const opens = (at: string): Expression => binary(call(id(opener), id(at)), '!==', value('unfit'));
 		const isList = call(dot(id('Array'), 'isArray'), id(held));
 		return paren(eachItem ? ternary(isList, call(dot(id(held), 'every'), lambda(opens('at'), 'at')), opens(held)) : or([isList, opens(held)]));
@@ -518,8 +520,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const choosers = new Map<string, (held: (i: number) => Expression) => Expression>();
 			const several = hasFallback ? [...names] : names.filter((name) => owned.get(name)!.length > 1 || joinedNames.has(name));
 			if (several.length > 0) {
-				const fitOf = (name: string, i: number): Statement => constant(`${name}_f${i}`, and([defined(`${name}_c${i}`), fitsIn(name, i)])!);
-				const fitsIn = (name: string, i: number): Expression => {
+				const fitOf = (name: string, i: number): Statement => constant(`${name}_f${i}`, and([defined(`${name}_c${i}`), fitsIn(name, i)].filter((part) => part !== undefined))!);
+				const fitsIn = (name: string, i: number): Expression | undefined => {
 					const route = owned.get(name)![i]!;
 					return fittedOf(route, `${name}_c${i}`, kindsReached(arm.kind, route.steps), hasFallback);
 				};
@@ -657,9 +659,9 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const part = (key: string | undefined): Expression => (key === undefined ? id('undefined') : call(value('valueText'), slotRead('node', arm.kind, key), fixed()));
 			const scalar =
 				numeric !== undefined && isDecimalParts(numeric)
-					? call(value('decimalFrom'), part(numeric.integer), part(numeric.fraction), part(numeric.exponent), part(numeric.exponentSign))
+					? call(value(built.exact === true ? 'exactDecimalFrom' : 'decimalFrom'), part(numeric.integer), part(numeric.fraction), part(numeric.exponent), part(numeric.exponentSign))
 					: built.scalar === 'float'
-						? call(value('floatFrom'), text)
+						? call(value(built.exact === true ? 'exactFloatFrom' : 'floatFrom'), text)
 						: digits === undefined
 							? id('undefined')
 							: call(value('integerFrom'), text, num(digits.base), str(digits.affix), big ? t.true : t.false);

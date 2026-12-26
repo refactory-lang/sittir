@@ -24,7 +24,6 @@ export const records = {
 		verbatim: { word: 5 }
 	},
 	HexFloatingPointLiteralNode: { words: 5, content: { word: 2 }, suffix: { word: 3 }, verbatim: { word: 4 } },
-	CharacterLiteralNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	StringFragmentNode: { words: 2 },
 	MultilineStringFragmentNode: { words: 2 },
 	StringInterpolationNode: { words: 3, expression: { word: 2 } },
@@ -249,7 +248,6 @@ export const records = {
 	VariableInitializersNode: { words: 3, item: { word: 2, run: true } },
 	SwitchExpressionRuleNode: { words: 4, switch_label: { word: 2 }, body: { word: 3 } },
 	SwitchStatementRuleNode: { words: 4, switch_label: { word: 2 }, body: { word: 3 } },
-	CaseLabelNode: { words: 5, labels: { word: 3, run: true }, default_label: { word: 2, bit: 0 }, guard: { word: 4 } },
 	WildcardBoundNode: { words: 4, upper_bound: { word: 2 }, lower_bound: { word: 3 } },
 	QualifiedSuperConstructorNode: { words: 4, object: { word: 2 }, type_arguments: { word: 3 } },
 	FormalParametersElementsNode: { words: 3, item: { word: 2, run: true } },
@@ -280,6 +278,12 @@ export const records = {
 		dimensions: { word: 4 },
 		value: { word: 5 }
 	},
+	CaseLabelConstantNode: { words: 4, labels: { word: 3, run: true }, default_label: { word: 2, bit: 0 } },
+	CaseLabelPatternNode: { words: 4, labels: { word: 2, run: true }, guard: { word: 3 } },
+	CharacterLiteralPlainNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	CharacterLiteralEscapedSimpleNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	CharacterLiteralEscapedOctalNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	CharacterLiteralEscapedUnicodeFixedNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	MethodInvocationMemberNode: { words: 5, object: { word: 2 }, type_arguments: { word: 3 }, property: { word: 4 } },
 	ExplicitConstructorInvocationUnqualifiedNode: {
 		words: 5,

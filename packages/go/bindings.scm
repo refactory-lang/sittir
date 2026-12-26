@@ -56,13 +56,14 @@
 (var_spec) @declaration.variable
 ((var_spec name: (identifier) @_n) @declaration.variable.public (#match? @_n "^[A-Z]"))
 ((var_spec name: (identifier) @_n) @declaration.variable.private (#match? @_n "^[a-z_]"))
-(var_spec value: (_) @values)
-(var_spec value: (expression_list expression: (_) @values))
+(var_spec values: (_) @values)
+(var_spec values: (expression_list expression: (_) @values))
 (short_var_declaration) @declaration.variable
-(short_var_declaration left: (_) @names)
-(short_var_declaration left: (expression_list expression: (identifier) @names))
-(short_var_declaration right: (_) @values)
-(short_var_declaration right: (expression_list expression: (_) @values))
+; `iota`, `nil`, `true` and `false` are predeclared names, no keywords, so a declaration may give any of them a new meaning
+(short_var_declaration names: (_) @names)
+(short_var_declaration names: (expression_list expression: [(identifier) (iota) (nil) (true) (false)] @names))
+(short_var_declaration values: (_) @values)
+(short_var_declaration values: (expression_list expression: (_) @values))
 (const_declaration) @declaration.constant
 (const_declaration declarators: (const_spec) @declarators)
 (const_declaration declarators: (const_spec_list (const_specs item: (_) @declarators)))
@@ -70,18 +71,22 @@
 ((const_spec name: (identifier) @_n) @declaration.constant.public (#match? @_n "^[A-Z]"))
 ((const_spec name: (identifier) @_n) @declaration.constant.private (#match? @_n "^[a-z_]"))
 (const_spec type: (_) @type)
-(const_spec value: (_) @values)
-(const_spec value: (expression_list expression: (_) @values))
+(const_spec values: (_) @values)
+(const_spec values: (expression_list expression: (_) @values))
 (type_declaration) @declaration.type.list
 (type_declaration declarators: (type_spec) @declarators)
 (type_declaration declarators: (type_alias) @declarators)
 (type_declaration declarators: (type_spec_list (type_specs item: (_) @declarators)))
-(type_spec type: (_) @value) @declaration.type.definition
+(type_spec value: (_) @value) @declaration.type.definition
+((type_spec name: (identifier) @_n value: (_) @value) @declaration.type.definition.public (#match? @_n "^[A-Z]"))
+((type_spec name: (identifier) @_n value: (_) @value) @declaration.type.definition.private (#match? @_n "^[a-z_]"))
 (type_spec type_parameters: (_) @typeParameters)
-(type_spec type: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.struct
-((type_spec name: (identifier) @_n type: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.struct.public (#match? @_n "^[A-Z]"))
-((type_spec name: (identifier) @_n type: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.struct.private (#match? @_n "^[a-z_]"))
-(type_spec type: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.interface
+(type_spec value: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.struct
+((type_spec name: (identifier) @_n value: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.struct.public (#match? @_n "^[A-Z]"))
+((type_spec name: (identifier) @_n value: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.struct.private (#match? @_n "^[a-z_]"))
+(type_spec value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.interface
+((type_spec name: (identifier) @_n value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.interface.public (#match? @_n "^[A-Z]"))
+((type_spec name: (identifier) @_n value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.interface.private (#match? @_n "^[a-z_]"))
 (type_alias) @declaration.type.type_alias
 ((type_alias name: (identifier) @_n) @declaration.type.type_alias.public (#match? @_n "^[A-Z]"))
 ((type_alias name: (identifier) @_n) @declaration.type.type_alias.private (#match? @_n "^[a-z_]"))
@@ -99,39 +104,39 @@
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
 (expression_case) @clause.case.switch
-(expression_case value: (_) @labels)
-(expression_case value: (expression_list expression: (_) @labels))
-(expression_case statement_list: (_) @statements)
-(expression_case statement_list: (statement_list item: (_) @statements))
+(expression_case labels: (_) @labels)
+(expression_case labels: (expression_list expression: (_) @labels))
+(expression_case statements: (_) @statements)
+(expression_case statements: (statement_list item: (_) @statements))
 (type_case) @clause.case.switch
 (type_case type: (_) @labels)
-(type_case statement_list: (_) @statements)
-(type_case statement_list: (statement_list item: (_) @statements))
+(type_case statements: (_) @statements)
+(type_case statements: (statement_list item: (_) @statements))
 (default_case_label) @clause.case.label.default
 (default_case) @clause.case.switch
 (default_case labels: (_) @labels)
-(default_case statement_list: (_) @statements)
-(default_case statement_list: (statement_list item: (_) @statements))
+(default_case statements: (_) @statements)
+(default_case statements: (statement_list item: (_) @statements))
 (communication_case) @clause.case.select
-(communication_case statement_list: (_) @statements)
-(communication_case statement_list: (statement_list item: (_) @statements))
+(communication_case statements: (_) @statements)
+(communication_case statements: (statement_list item: (_) @statements))
 (default_communication_case) @clause.case.select
-(default_communication_case statement_list: (_) @statements)
-(default_communication_case statement_list: (statement_list item: (_) @statements))
+(default_communication_case statements: (_) @statements)
+(default_communication_case statements: (statement_list item: (_) @statements))
 
 ; ── statement ──────────────────────────────────────────────────────────────────
 (import_declaration) @statement.import
 (import_declaration names: (import_spec) @names)
 (import_declaration names: (import_spec_list (import_specs item: (_) @names)))
 (block) @statement.block
-(block statement_list: (_) @statements)
-(block statement_list: (statement_list item: (_) @statements))
+(block statements: (_) @statements)
+(block statements: (statement_list item: (_) @statements))
 (expression_statement (_) @element)
 (empty_statement) @statement.empty
 (if_statement) @statement.if
 (if_statement consequence: (block (statement_list item: (_) @statements)))
 (if_statement alternative: (if_statement) @alternative)
-(if_statement alternative: (block (statement_list item: (_) @alternative)))
+(if_statement alternative: (block statements: (statement_list item: (_) @alternative)))
 (for_statement_bare) @statement.loop
 (for_statement_condition) @statement.loop.while
 (for_statement_condition condition: (_) @condition)
@@ -152,14 +157,14 @@
 (expression_switch_statement) @statement.switch
 (expression_switch_statement elements: (_) @cases)
 (type_switch_statement) @statement.switch.type
-(type_switch_statement alias: (_) @name)
-(type_switch_statement alias: (expression_list expression: (identifier) @name))
+(type_switch_statement name: (_) @name)
+(type_switch_statement name: (expression_list expression: [(identifier) (iota) (nil) (true) (false)] @name))
 (type_switch_statement elements: (_) @cases)
 (select_statement) @statement.select
 (select_statement elements: (_) @cases)
 (return_statement) @statement.return
-(return_statement expression_list: (_) @values)
-(return_statement expression_list: (expression_list expression: (_) @values))
+(return_statement values: (_) @values)
+(return_statement values: (expression_list expression: (_) @values))
 (break_statement) @statement.break
 (break_statement identifier: (_) @label)
 (continue_statement) @statement.continue
@@ -180,13 +185,13 @@
 (dec_statement) @expression.update.decrement
 (dec_statement expression: (_) @argument)
 (receive_statement_define) @declaration.variable
-(receive_statement_define left: (_) @names)
-(receive_statement_define left: (expression_list expression: (identifier) @names))
-(receive_statement_define right: (_) @values)
+(receive_statement_define names: (_) @names)
+(receive_statement_define names: (expression_list expression: [(identifier) (iota) (nil) (true) (false)] @names))
+(receive_statement_define values: (_) @values)
 (receive_statement_assign) @expression.assignment
-(receive_statement_assign left: (_) @targets)
-(receive_statement_assign left: (expression_list expression: (_) @targets))
-(receive_statement_assign right: (_) @values)
+(receive_statement_assign targets: (_) @targets)
+(receive_statement_assign targets: (expression_list expression: (_) @targets))
+(receive_statement_assign values: (_) @values)
 (receive_statement_bare right: (_) @element)
 
 ; ── expression ─────────────────────────────────────────────────────────────────
@@ -220,8 +225,8 @@
 ((type_conversion_expression trailing_comma: _ @dropped) (#set! reason "a comma after the operand is layout: go/ast holds the same conversion without it"))
 (type_instantiation_expression) @expression.instantiation
 (type_instantiation_expression type: (_) @function)
-(type_instantiation_expression types: (_) @typeArguments)
-(type_instantiation_expression types: (types item: (_) @typeArguments))
+(type_instantiation_expression type_arguments: (_) @typeArguments)
+(type_instantiation_expression type_arguments: (types item: (_) @typeArguments))
 (variadic_argument) @element.spread
 (keyed_element) @element.pair
 (literal_element (_) @element)
@@ -265,10 +270,10 @@
 (unary_expression operator: "&") @expression.reference
 (unary_expression operator: "<-") @expression.unary.receive
 (assignment_statement_plain) @expression.assignment
-(assignment_statement_plain left: (_) @targets)
-(assignment_statement_plain left: (expression_list expression: (_) @targets))
-(assignment_statement_plain right: (_) @values)
-(assignment_statement_plain right: (expression_list expression: (_) @values))
+(assignment_statement_plain targets: (_) @targets)
+(assignment_statement_plain targets: (expression_list expression: (_) @targets))
+(assignment_statement_plain values: (_) @values)
+(assignment_statement_plain values: (expression_list expression: (_) @values))
 (assignment_statement_compound operator: "+=") @expression.assignment.compound.add
 (assignment_statement_compound operator: "-=") @expression.assignment.compound.subtract
 (assignment_statement_compound operator: "*=") @expression.assignment.compound.multiply
@@ -328,26 +333,26 @@
 (type_elem_union type: (_) @types)
 
 ; ── literal ────────────────────────────────────────────────────────────────────
+; a Go constant is exact, whatever a float64 can hold, so a float that a number can't spell stays a node
 (int_literal_decimal) @literal.number.integer
 (int_literal_binary) @literal.number.integer.binary
 (int_literal_octal) @literal.number.integer.octal
-(int_literal_legacy_octal) @literal.number.integer.octal.legacy
 (int_literal_hex) @literal.number.integer.hex
-(float_literal_point) @literal.number.float
-(float_literal_leading_point) @literal.number.float.leading_point
-(float_literal_scientific) @literal.number.float.scientific
-(float_literal_hex) @literal.number.float.hex
+((float_literal_point) @literal.number.float (#set! value exact))
+((float_literal_leading_point) @literal.number.float.leading_point (#set! value exact))
+((float_literal_scientific) @literal.number.float.scientific (#set! value exact))
+((float_literal_hex) @literal.number.float.hex (#set! value exact))
 (imaginary_literal_decimal) @literal.number.integer.imaginary
 (imaginary_literal_binary) @literal.number.integer.imaginary.binary
 (imaginary_literal_octal) @literal.number.integer.imaginary.octal
 (imaginary_literal_hex) @literal.number.integer.imaginary.hex
-(imaginary_literal_float_point) @literal.number.float
+((imaginary_literal_float_point) @literal.number.float (#set! value exact))
 (imaginary_literal_float_point "i" @imaginary)
-(imaginary_literal_float_leading_point) @literal.number.float.leading_point
+((imaginary_literal_float_leading_point) @literal.number.float.leading_point (#set! value exact))
 (imaginary_literal_float_leading_point "i" @imaginary)
-(imaginary_literal_float_scientific) @literal.number.float.scientific
+((imaginary_literal_float_scientific) @literal.number.float.scientific (#set! value exact))
 (imaginary_literal_float_scientific "i" @imaginary)
-(imaginary_literal_float_hex) @literal.number.float.hex
+((imaginary_literal_float_hex) @literal.number.float.hex (#set! value exact))
 (imaginary_literal_float_hex "i" @imaginary)
 (rune_literal) @literal.character
 ((rune_literal_escaped) @literal.character (#set! part "literal.string.escape"))

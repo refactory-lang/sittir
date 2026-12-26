@@ -59,7 +59,7 @@ const pickIn = (...arms: readonly PortableBuildArm[]): string => {
 		decided: {},
 		narrowings: {}
 	});
-	expect(diagnostics).toEqual([]);
+	expect(diagnostics.map((found) => JSON.stringify(found)).join('\n')).toBe('');
 	const start = text.indexOf('const statement_loop_counted = ');
 	return text.slice(start, text.indexOf('\n};', start));
 };
@@ -84,5 +84,15 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a path that picks its arm by w
 		expect(body).toContain(
 			`${EVERY}(item) => [${VARIABLE}, ${UPDATE}].includes(statement_loop_counted$8_initializers$kind(item) ?? -1) || [${VARIABLE}, ${UPDATE}].includes(statement_loop_counted$8_initializers$1$kind(item) ?? -1))`
 		);
+	}, 150_000);
+
+	it.each([
+		['an empty list', { empty: ['initializers'] }, '(input.initializers ?? []).length === 0'],
+		['what an item spells', { spelled: 'initializers', value: 'i', list: true }, "spelledValueIs(input.initializers, 'i', true)"]
+	] as const)('asks the last arm too where it is picked by %s, and refuses what no arm takes', (_, test, condition) => {
+		const last: PortableBuildArm = { ...arm('called', [VARIABLE], listed('calls', VARIABLE)), when: [test] };
+		const body = pickIn(arm('declared', [VARIABLE], sole), last);
+		expect(body.slice(body.lastIndexOf('if ('))).toContain(condition);
+		expect(body).toMatch(/throw noFormBuildsError\([^;]*\);?\s*$/);
 	}, 150_000);
 });

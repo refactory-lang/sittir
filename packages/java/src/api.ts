@@ -53,7 +53,7 @@ export const hooks: LanguageHooks<JavaAPI> = Object.freeze<LanguageHooks<JavaAPI
 	}),
 	records: () => import('./factories/records.js'),
 	trivia: triviaFacts,
-	rootKinds: Object.freeze([153]),
+	rootKinds: Object.freeze([156]),
 	querySlots,
 	nativeSlots,
 	structure,

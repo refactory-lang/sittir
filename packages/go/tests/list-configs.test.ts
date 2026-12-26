@@ -109,3 +109,15 @@ describe.each(engines)('an array where a function takes its results ($nodeStorag
 		expect(() => String(build.functionDeclaration({ name: 'f', parameters, results: [field] }))).toThrow(/unknown kind id \d+ \(field_declaration/);
 	});
 });
+
+describe.each(engines)('what an assignment writes to and takes ($nodeStorage storage)', ({ engine }) => {
+	const { build, kinds } = engine;
+	const received = build.unaryExpression({ operator: kinds.LtDash, argument: 'c' });
+
+	it('is a list on both sides, or the one value a receive gives', () => {
+		expect(String(build.assignmentStatement.plain({ targets: ['a', 'b'], values: ['b', 'a'] }))).toBe('a, b = b, a');
+		expect(String(build.shortVarDeclaration({ names: ['a', 'b'], values: ['b', 'a'] }))).toBe('a, b := b, a');
+		expect(String(build.receiveStatement.assign({ targets: ['v', 'ok'], values: received }))).toBe('v, ok = <-c');
+		expect(String(build.receiveStatement.define({ names: ['v', 'ok'], values: received }))).toBe('v, ok := <-c');
+	});
+});

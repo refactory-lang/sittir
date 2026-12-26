@@ -594,7 +594,7 @@ const route5 = (node: any): any => {
 	const type_c1 = presentValue(
 		asList(type1_1).filter((at: any) => valueKind(at) === 297 || valueKind(seat6(at)) === 297)
 	);
-	const type_f0 = type_c0 !== undefined && (Array.isArray(type_c0) || open0(type_c0) !== unfit);
+	const type_f0 = type_c0 !== undefined;
 	const type_f1 = type_c1 !== undefined && (Array.isArray(type_c1) || open7(type_c1) !== unfit);
 	const type_at =
 		type_c0 !== undefined && type_f0
@@ -1157,8 +1157,8 @@ const route64 = (node: any): any => {
 	const value_c1 = presentValue(
 		asList(value1_0).filter((at: any) => kinds3(valueKind(at)) || kinds3(valueKind(seat58(at))))
 	);
-	const value_f0 = value_c0 !== undefined && (Array.isArray(value_c0) || open0(value_c0) !== unfit);
-	const value_f1 = value_c1 !== undefined && (Array.isArray(value_c1) || open0(value_c1) !== unfit);
+	const value_f0 = value_c0 !== undefined;
+	const value_f1 = value_c1 !== undefined;
 	const value_at =
 		value_c0 !== undefined && value_f0
 			? 0
@@ -6741,9 +6741,7 @@ const expression_lambda$218 = (
 		(Array.isArray(parameters_c1)
 			? parameters_c1.every((at: any) => open22(at) !== unfit)
 			: open22(parameters_c1) !== unfit);
-	const body_f1 =
-		body_c1 !== undefined &&
-		(Array.isArray(body_c1) ? body_c1.every((at: any) => open0(at) !== unfit) : open0(body_c1) !== unfit);
+	const body_f1 = body_c1 !== undefined;
 	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat103, false, true, false);
 	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat104, false, true, false);
 	const parameters_seated =
@@ -7040,14 +7038,8 @@ const identifier_qualified$187 = (
 	const name0_0 = node_name;
 	const qualifier_c0 = presentValue(qualifier0_0);
 	const name_c0 = presentValue(name0_0);
-	const qualifier_f0 =
-		qualifier_c0 !== undefined &&
-		(Array.isArray(qualifier_c0)
-			? qualifier_c0.every((at: any) => open0(at) !== unfit)
-			: open0(qualifier_c0) !== unfit);
-	const name_f0 =
-		name_c0 !== undefined &&
-		(Array.isArray(name_c0) ? name_c0.every((at: any) => open0(at) !== unfit) : open0(name_c0) !== unfit);
+	const qualifier_f0 = qualifier_c0 !== undefined;
+	const name_f0 = name_c0 !== undefined;
 	const fallback_need = (qualifier_c0 !== undefined && !qualifier_f0) || (name_c0 !== undefined && !name_f0);
 	const fallback = fallback_need
 		? (() => {
@@ -7058,14 +7050,8 @@ const identifier_qualified$187 = (
 		: undefined;
 	const qualifier_c1 = fallback === undefined ? undefined : fallback.qualifier_c1;
 	const name_c1 = fallback === undefined ? undefined : fallback.name_c1;
-	const qualifier_f1 =
-		qualifier_c1 !== undefined &&
-		(Array.isArray(qualifier_c1)
-			? qualifier_c1.every((at: any) => open0(at) !== unfit)
-			: open0(qualifier_c1) !== unfit);
-	const name_f1 =
-		name_c1 !== undefined &&
-		(Array.isArray(name_c1) ? name_c1.every((at: any) => open0(at) !== unfit) : open0(name_c1) !== unfit);
+	const qualifier_f1 = qualifier_c1 !== undefined;
+	const name_f1 = name_c1 !== undefined;
 	const qualifier_s0 = qualifier_c0 === undefined ? undefined : slotValue(qualifier_c0, seat120, false, false, false);
 	const qualifier_s1 = qualifier_c1 === undefined ? undefined : slotValue(qualifier_c1, seat121, false, false, false);
 	const qualifier_seated =
@@ -8304,9 +8290,7 @@ const pattern_element_spread_map$206 = (
 	const node_pattern = node.pattern();
 	const pattern0_0 = node_pattern;
 	const pattern_c0 = presentValue(pattern0_0);
-	const pattern_f0 =
-		pattern_c0 !== undefined &&
-		(Array.isArray(pattern_c0) ? pattern_c0.every((at: any) => open0(at) !== unfit) : open0(pattern_c0) !== unfit);
+	const pattern_f0 = pattern_c0 !== undefined;
 	const fallback_need = pattern_c0 !== undefined && !pattern_f0;
 	const fallback = fallback_need
 		? (() => {

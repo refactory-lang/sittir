@@ -149,9 +149,9 @@ export {
 	coerceToImaginaryLiteralFloatHex as buildImaginaryLiteralFloatHex,
 	coerceToIntLiteralDecimal as buildIntLiteralDecimal,
 	coerceToIntLiteralBinary as buildIntLiteralBinary,
-	coerceToIntLiteralOctal as buildIntLiteralOctal,
-	coerceToIntLiteralLegacyOctal as buildIntLiteralLegacyOctal,
 	coerceToIntLiteralHex as buildIntLiteralHex,
+	coerceToIntLiteralOctalPrefixed as buildIntLiteralOctalPrefixed,
+	coerceToIntLiteralOctalLegacy as buildIntLiteralOctalLegacy,
 	coerceToRangeClauseBare as buildRangeClauseBare,
 	coerceToRangeClauseAssign as buildRangeClauseAssign,
 	coerceToRangeClauseDefine as buildRangeClauseDefine,
@@ -201,7 +201,7 @@ export const specialArgumentList$seated: EmptyForm<
 export const typeInstantiationExpression$seated: Seat<
 	T.TypeInstantiationExpression.LooseArgs,
 	ReturnType<typeof C.coerceToTypeInstantiationExpression>
-> = K.typeInstantiationExpression$types(C.coerceToTypeInstantiationExpression, C.coerceToTypes);
+> = K.typeInstantiationExpression$typeArguments(C.coerceToTypeInstantiationExpression, C.coerceToTypes);
 
 export const floatLiteralPoint$seated: Seat<
 	T.FloatLiteralPoint.LooseArgs,

@@ -1,5 +1,5 @@
 import type { PortableStep, QueryPlan, QuerySubject, StepAnchor } from '@sittir/types/query-plan';
-import type { PortableBuildArm, PortableBuildTable, PortableContainer, PortableSeat, PortableSlotRoute, PortableSlotStep } from './portable-table.ts';
+import { foldedKindsOf, type PortableBuildArm, type PortableBuildTable, type PortableContainer, type PortableSeat, type PortableSlotRoute, type PortableSlotStep } from './portable-table.ts';
 
 export interface SlotCondition {
 	readonly via: readonly PortableStep[];
@@ -123,7 +123,7 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 	const { folds, slotsOf, kindsIn, numberOf, single, claimsOf, tellsText, readWhole } = facts;
 	const armed = new Set(facts.arms.map((arm) => arm.kind));
 	const builtBy = Map.groupBy(facts.arms, (arm) => arm.builder);
-	const isAmong = (kind: number, kinds: readonly number[]): boolean => kinds.includes(kind) || folds[kind]?.some((member) => kinds.includes(member)) === true;
+	const { isAmong } = foldedKindsOf(folds);
 	const heldIn: SeatReads['heldIn'] = (pending, kind) => {
 		const seats = directSeatsOf(pending).filter((seat) => isAmong(kind, seat.kinds) && !pending.some((other) => other.seat === seat && other.containers[0]?.sets?.kind === kind));
 		if (seats.some((seat) => seat.refined?.includes(kind) !== true)) return 'always';

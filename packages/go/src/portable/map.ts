@@ -6,13 +6,13 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type ParameterDeclaration$290 = {
+export type ParameterDeclaration$291 = {
 	readonly $type: TSKindId.ParameterDeclaration;
 	readonly names: () => readonly [];
 	readonly type: () => T.SimpleType;
 };
 
-export type PointerType$296 = {
+export type PointerType$297 = {
 	readonly $type: TSKindId.PointerType;
 	readonly type: () =>
 		| T.Identifier
@@ -103,7 +103,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.send'>
@@ -193,7 +192,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -292,7 +290,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'type.channel'>
@@ -422,7 +419,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -523,7 +519,6 @@ export interface GoMap extends V.GrammarMap {
 							| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 							| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 							| V.Read<GoMap, 'literal.number.integer.octal'>
-							| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 							| V.Read<GoMap, 'literal.string'>
 							| V.Read<GoMap, 'literal.string.raw'>
 							| 'iota'
@@ -714,7 +709,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -843,7 +837,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -964,7 +957,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -1060,7 +1052,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -1180,7 +1171,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -1300,7 +1290,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -1420,7 +1409,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -1540,7 +1528,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -1660,7 +1647,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -1993,7 +1979,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -2113,7 +2098,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -2233,7 +2217,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -2353,7 +2336,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -2477,7 +2459,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -2601,7 +2582,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -2944,7 +2924,215 @@ export interface GoMap extends V.GrammarMap {
 				| T.FunctionType.Parsed;
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
+		readonly 'declaration.type.definition.private': {
+			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
+			readonly value:
+				| V.Read<GoMap, 'identifier'>
+				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'type.channel'>
+				| V.Read<GoMap, 'type.channel.receive_only'>
+				| V.Read<GoMap, 'type.channel.send_only'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.map'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
+				| V.Read<GoMap, 'type.expression.unary.underlying'>
+				| V.Text<GoMap, 'type.primitive.boolean'>
+				| V.Text<GoMap, 'type.primitive.character'>
+				| V.Text<GoMap, 'type.primitive.floating.float32'>
+				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Text<GoMap, 'type.primitive.integral.size'>
+				| V.Text<GoMap, 'type.primitive.string'>
+				| 'bool'
+				| 'float32'
+				| 'float64'
+				| 'int'
+				| 'int16'
+				| 'int32'
+				| 'int64'
+				| 'int8'
+				| 'rune'
+				| 'string'
+				| 'uint'
+				| 'uint16'
+				| 'uint32'
+				| 'uint64'
+				| 'uint8'
+				| 'uintptr'
+				| T.FunctionType.Parsed;
+			readonly $forms: V.Form<'name' | 'value'>;
+		};
+		readonly 'declaration.type.definition.public': {
+			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
+			readonly value:
+				| V.Read<GoMap, 'identifier'>
+				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'type.channel'>
+				| V.Read<GoMap, 'type.channel.receive_only'>
+				| V.Read<GoMap, 'type.channel.send_only'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.map'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
+				| V.Read<GoMap, 'type.expression.unary.underlying'>
+				| V.Text<GoMap, 'type.primitive.boolean'>
+				| V.Text<GoMap, 'type.primitive.character'>
+				| V.Text<GoMap, 'type.primitive.floating.float32'>
+				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Text<GoMap, 'type.primitive.integral.size'>
+				| V.Text<GoMap, 'type.primitive.string'>
+				| 'bool'
+				| 'float32'
+				| 'float64'
+				| 'int'
+				| 'int16'
+				| 'int32'
+				| 'int64'
+				| 'int8'
+				| 'rune'
+				| 'string'
+				| 'uint'
+				| 'uint16'
+				| 'uint32'
+				| 'uint64'
+				| 'uint8'
+				| 'uintptr'
+				| T.FunctionType.Parsed;
+			readonly $forms: V.Form<'name' | 'value'>;
+		};
 		readonly 'declaration.type.interface': {
+			readonly extends:
+				| V.Read<GoMap, 'identifier'>
+				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'type.channel'>
+				| V.Read<GoMap, 'type.channel.receive_only'>
+				| V.Read<GoMap, 'type.channel.send_only'>
+				| V.Read<GoMap, 'type.declaration.interface'>
+				| V.Read<GoMap, 'type.expression.binary.logical.or'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.map'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
+				| V.Read<GoMap, 'type.expression.unary.underlying'>
+				| V.Text<GoMap, 'type.primitive.boolean'>
+				| V.Text<GoMap, 'type.primitive.character'>
+				| V.Text<GoMap, 'type.primitive.floating.float32'>
+				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Text<GoMap, 'type.primitive.integral.size'>
+				| V.Text<GoMap, 'type.primitive.string'>
+				| 'bool'
+				| 'float32'
+				| 'float64'
+				| 'int'
+				| 'int16'
+				| 'int32'
+				| 'int64'
+				| 'int8'
+				| 'rune'
+				| 'string'
+				| 'uint'
+				| 'uint16'
+				| 'uint32'
+				| 'uint64'
+				| 'uint8'
+				| 'uintptr'
+				| T.FunctionType.Parsed;
+			readonly members:
+				| V.Read<GoMap, 'declaration.member.method.signature', 'method_elem'>
+				| V.Read<GoMap, 'declaration.member.method.signature.private', 'method_elem'>
+				| V.Read<GoMap, 'declaration.member.method.signature.public', 'method_elem'>
+				| T.MethodElem.Parsed;
+			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'declaration.type.interface.private': {
+			readonly extends:
+				| V.Read<GoMap, 'identifier'>
+				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'type.channel'>
+				| V.Read<GoMap, 'type.channel.receive_only'>
+				| V.Read<GoMap, 'type.channel.send_only'>
+				| V.Read<GoMap, 'type.declaration.interface'>
+				| V.Read<GoMap, 'type.expression.binary.logical.or'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.map'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
+				| V.Read<GoMap, 'type.expression.unary.underlying'>
+				| V.Text<GoMap, 'type.primitive.boolean'>
+				| V.Text<GoMap, 'type.primitive.character'>
+				| V.Text<GoMap, 'type.primitive.floating.float32'>
+				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Text<GoMap, 'type.primitive.integral.size'>
+				| V.Text<GoMap, 'type.primitive.string'>
+				| 'bool'
+				| 'float32'
+				| 'float64'
+				| 'int'
+				| 'int16'
+				| 'int32'
+				| 'int64'
+				| 'int8'
+				| 'rune'
+				| 'string'
+				| 'uint'
+				| 'uint16'
+				| 'uint32'
+				| 'uint64'
+				| 'uint8'
+				| 'uintptr'
+				| T.FunctionType.Parsed;
+			readonly members:
+				| V.Read<GoMap, 'declaration.member.method.signature', 'method_elem'>
+				| V.Read<GoMap, 'declaration.member.method.signature.private', 'method_elem'>
+				| V.Read<GoMap, 'declaration.member.method.signature.public', 'method_elem'>
+				| T.MethodElem.Parsed;
+			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'declaration.type.interface.public': {
 			readonly extends:
 				| V.Read<GoMap, 'identifier'>
 				| V.Text<GoMap, 'identifier'>
@@ -3003,7 +3191,11 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.list': {
 			readonly declarators:
 				| V.Read<GoMap, 'declaration.type.definition'>
+				| V.Read<GoMap, 'declaration.type.definition.private'>
+				| V.Read<GoMap, 'declaration.type.definition.public'>
 				| V.Read<GoMap, 'declaration.type.interface'>
+				| V.Read<GoMap, 'declaration.type.interface.private'>
+				| V.Read<GoMap, 'declaration.type.interface.public'>
 				| V.Read<GoMap, 'declaration.type.struct'>
 				| V.Read<GoMap, 'declaration.type.struct.private'>
 				| V.Read<GoMap, 'declaration.type.struct.public'>
@@ -3244,7 +3436,13 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.variable', 'var_spec_inferred' | 'var_spec_typed'>
 				| V.Read<GoMap, 'declaration.variable.private'>
 				| V.Read<GoMap, 'declaration.variable.public'>;
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names:
+				| V.Read<GoMap, 'identifier'>
+				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'literal.boolean.false'>
+				| V.Read<GoMap, 'literal.boolean.true'>
+				| V.Read<GoMap, 'literal.null'>
+				| 'iota';
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Text<GoMap, 'identifier'>
@@ -3348,7 +3546,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -3369,8 +3566,18 @@ export interface GoMap extends V.GrammarMap {
 				readonly receive_statement_define: V.Form<never, 'declarators' | 'type', {}, 'names' | 'values'>;
 				readonly short_var_declaration: V.Form<never, 'declarators' | 'type', {}, 'names' | 'values'>;
 				readonly var_declaration: V.Form<'declarators', 'names' | 'type' | 'values'>;
-				readonly var_spec_inferred: V.Form<never, 'declarators' | 'type', {}, 'names' | 'values'>;
-				readonly var_spec_typed: V.Form<'type', 'declarators', {}, 'names'>;
+				readonly var_spec_inferred: V.Form<
+					never,
+					'declarators' | 'type',
+					{ readonly names: (V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>)[] },
+					'names' | 'values'
+				>;
+				readonly var_spec_typed: V.Form<
+					'type',
+					'declarators',
+					{ readonly names: (V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>)[] },
+					'names'
+				>;
 			};
 		};
 		readonly 'declaration.variable.private': {
@@ -3479,7 +3686,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -3600,7 +3806,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -3675,7 +3880,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -3747,7 +3951,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -3821,7 +4024,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -3895,7 +4097,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -3966,7 +4167,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4040,7 +4240,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4111,7 +4310,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4187,7 +4385,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4258,7 +4455,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4334,7 +4530,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4405,7 +4600,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4481,7 +4675,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4552,7 +4745,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4628,7 +4820,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4699,7 +4890,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4775,7 +4965,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4846,7 +5035,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4922,7 +5110,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -4993,7 +5180,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5069,7 +5255,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5140,7 +5325,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5216,7 +5400,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5287,7 +5470,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5363,7 +5545,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5434,7 +5615,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5510,7 +5690,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5581,7 +5760,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5657,7 +5835,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5728,7 +5905,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5801,7 +5977,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5872,7 +6047,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -5946,7 +6120,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6017,7 +6190,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6091,7 +6263,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6162,7 +6333,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6236,7 +6406,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6307,7 +6476,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6381,7 +6549,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6452,7 +6619,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6526,7 +6692,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6597,7 +6762,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6671,7 +6835,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6742,7 +6905,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6816,7 +6978,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6887,7 +7048,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -6961,7 +7121,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7032,7 +7191,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7106,7 +7264,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7177,7 +7334,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7251,7 +7407,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7322,7 +7477,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7396,7 +7550,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7467,7 +7620,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7541,7 +7693,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7612,7 +7763,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7686,7 +7836,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7757,7 +7906,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7831,7 +7979,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7902,7 +8049,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -7976,7 +8122,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -8047,7 +8192,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -8121,7 +8265,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -8192,7 +8335,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -8266,7 +8408,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -8337,7 +8478,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -8411,7 +8551,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -8482,7 +8621,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -8558,7 +8696,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'type.channel'>
@@ -8669,7 +8806,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -8792,7 +8928,6 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 								| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 								| V.Read<GoMap, 'literal.number.integer.octal'>
-								| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 								| V.Read<GoMap, 'literal.string'>
 								| V.Read<GoMap, 'literal.string.raw'>
 								| 'iota'
@@ -8864,7 +8999,6 @@ export interface GoMap extends V.GrammarMap {
 										| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 										| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 										| V.Read<GoMap, 'literal.number.integer.octal'>
-										| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 										| V.Read<GoMap, 'literal.string'>
 										| V.Read<GoMap, 'literal.string.raw'>
 										| 'iota'
@@ -8942,7 +9076,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -9063,7 +9196,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -9182,7 +9314,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -9274,7 +9405,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -9349,7 +9479,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -9428,7 +9557,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -9505,7 +9633,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -9606,7 +9733,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -9795,7 +9921,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -9870,7 +9995,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -9944,7 +10068,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10018,7 +10141,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10089,7 +10211,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10160,7 +10281,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10231,7 +10351,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10305,7 +10424,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10376,7 +10494,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10450,7 +10567,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10523,7 +10639,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10597,7 +10712,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10671,7 +10785,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10745,7 +10858,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10819,7 +10931,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10893,7 +11004,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -10967,7 +11077,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -11041,7 +11150,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -11145,7 +11253,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -11246,9 +11353,6 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'literal.number.integer.octal': {
 			readonly $forms: V.Form<'$value'>;
 		};
-		readonly 'literal.number.integer.octal.legacy': {
-			readonly $forms: V.Form<'$value'>;
-		};
 		readonly 'literal.string': {
 			readonly elements: V.Read<GoMap, 'literal.string.escape'> | V.Read<GoMap, 'literal.string.text'>;
 		};
@@ -11342,7 +11446,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -11444,7 +11547,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -11524,7 +11626,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -11619,7 +11720,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -11713,7 +11813,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -11799,7 +11898,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.send'>
@@ -11889,7 +11987,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -12007,7 +12104,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -12123,7 +12219,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -12219,7 +12314,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -12305,7 +12399,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.send'>
@@ -12393,7 +12486,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.send'>
@@ -12483,7 +12575,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -12579,7 +12670,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -12650,7 +12740,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -12738,7 +12827,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -12832,7 +12920,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -12906,7 +12993,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -12994,7 +13080,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.block'>
@@ -13091,7 +13176,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -13167,7 +13251,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -13238,7 +13321,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -13328,7 +13410,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.send'>
@@ -13401,7 +13482,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -13490,7 +13570,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| V.Read<GoMap, 'statement.send'>
@@ -13505,7 +13584,13 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed
 				| T.ShortVarDeclaration.Parsed;
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name:
+				| V.Read<GoMap, 'identifier'>
+				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'literal.boolean.false'>
+				| V.Read<GoMap, 'literal.boolean.true'>
+				| V.Read<GoMap, 'literal.null'>
+				| 'iota';
 			readonly value:
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
@@ -13564,7 +13649,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -13976,7 +14060,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.number.integer.imaginary.hex'>
 				| V.Read<GoMap, 'literal.number.integer.imaginary.octal'>
 				| V.Read<GoMap, 'literal.number.integer.octal'>
-				| V.Read<GoMap, 'literal.number.integer.octal.legacy'>
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
@@ -14485,7 +14568,6 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'literal.number.integer.imaginary.hex': number;
 		readonly 'literal.number.integer.imaginary.octal': number;
 		readonly 'literal.number.integer.octal': number;
-		readonly 'literal.number.integer.octal.legacy': number;
 		readonly 'literal.string.text': string;
 	};
 	readonly nodes: V.NodesOf<
@@ -14521,7 +14603,11 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'declaration.parameter': TSKindId.ParameterDeclaration;
 			readonly 'declaration.parameter.variadic': TSKindId.VariadicParameterDeclaration;
 			readonly 'declaration.type.definition': TSKindId.TypeSpec;
+			readonly 'declaration.type.definition.private': TSKindId.TypeSpec;
+			readonly 'declaration.type.definition.public': TSKindId.TypeSpec;
 			readonly 'declaration.type.interface': TSKindId.TypeSpec;
+			readonly 'declaration.type.interface.private': TSKindId.TypeSpec;
+			readonly 'declaration.type.interface.public': TSKindId.TypeSpec;
 			readonly 'declaration.type.list': TSKindId.TypeDeclaration;
 			readonly 'declaration.type.struct': TSKindId.TypeSpec;
 			readonly 'declaration.type.struct.private': TSKindId.TypeSpec;
@@ -14622,8 +14708,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'literal.number.integer.imaginary.binary': TSKindId.ImaginaryLiteralBinary;
 			readonly 'literal.number.integer.imaginary.hex': TSKindId.ImaginaryLiteralHex;
 			readonly 'literal.number.integer.imaginary.octal': TSKindId.ImaginaryLiteralOctal;
-			readonly 'literal.number.integer.octal': TSKindId.IntLiteralOctal;
-			readonly 'literal.number.integer.octal.legacy': TSKindId.IntLiteralLegacyOctal;
+			readonly 'literal.number.integer.octal': TSKindId.IntLiteralOctalLegacy | TSKindId.IntLiteralOctalPrefixed;
 			readonly 'literal.string': TSKindId.InterpretedStringLiteral;
 			readonly 'literal.string.escape':
 				| TSKindId.EscapeSequenceHex
@@ -14712,7 +14797,11 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.parameter': never;
 		readonly 'declaration.parameter.variadic': never;
 		readonly 'declaration.type.definition': never;
+		readonly 'declaration.type.definition.private': never;
+		readonly 'declaration.type.definition.public': never;
 		readonly 'declaration.type.interface': never;
+		readonly 'declaration.type.interface.private': never;
+		readonly 'declaration.type.interface.public': never;
 		readonly 'declaration.type.list': never;
 		readonly 'declaration.type.struct': never;
 		readonly 'declaration.type.struct.private': never;
@@ -14801,7 +14890,6 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'literal.number.integer.imaginary.hex': never;
 		readonly 'literal.number.integer.imaginary.octal': never;
 		readonly 'literal.number.integer.octal': never;
-		readonly 'literal.number.integer.octal.legacy': never;
 		readonly 'literal.string': never;
 		readonly 'literal.string.escape': never;
 		readonly 'literal.string.raw': never;
@@ -14910,19 +14998,24 @@ export interface GoMap extends V.GrammarMap {
 			readonly results: 'declaration.parameter';
 		};
 		readonly 'declaration.type.definition': { readonly typeParameters: 'declaration.type_parameter' };
+		readonly 'declaration.type.definition.private': { readonly typeParameters: 'declaration.type_parameter' };
+		readonly 'declaration.type.definition.public': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.interface': { readonly typeParameters: 'declaration.type_parameter' };
+		readonly 'declaration.type.interface.private': { readonly typeParameters: 'declaration.type_parameter' };
+		readonly 'declaration.type.interface.public': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.struct': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.struct.private': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.struct.public': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.type_alias': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.type_alias.private': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.type_alias.public': { readonly typeParameters: 'declaration.type_parameter' };
+		readonly 'declaration.variable': { readonly names: 'literal.null' };
 		readonly 'expression.call.member': { readonly callee: 'expression.member' };
 		readonly 'expression.collection.map': { readonly type: 'type.expression.collection.map' };
 		readonly 'expression.function': { readonly results: 'declaration.parameter' };
 		readonly 'statement.select': { readonly cases: 'clause.case.select' };
 		readonly 'statement.switch': { readonly cases: 'clause.case.switch' };
-		readonly 'statement.switch.type': { readonly cases: 'clause.case.switch' };
+		readonly 'statement.switch.type': { readonly cases: 'clause.case.switch'; readonly name: 'literal.null' };
 		readonly 'type.expression.function': { readonly results: 'declaration.parameter' };
 		readonly 'type.expression.instantiation': { readonly type: 'identifier.qualified' };
 	};
@@ -14930,121 +15023,121 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.function': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.signature': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.signature.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.signature.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.field': {
 			readonly type: {
 				readonly 'type.expression.reference':
-					| Exclude<GoMap['nodes']['type.expression.reference'], { readonly $type: PointerType$296['$type'] }>
-					| SupertypeSurface<PointerType$296, T.BoundByKindId>
-					| SupertypeSurface<PointerType$296, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['type.expression.reference'], { readonly $type: PointerType$297['$type'] }>
+					| SupertypeSurface<PointerType$297, T.BoundByKindId>
+					| SupertypeSurface<PointerType$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.signature': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.signature.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'expression.function': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 		readonly 'type.expression.function': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$290['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$290, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$290, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
 			};
 		};
 	};
@@ -15107,7 +15200,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.send': 'send';
@@ -15184,15 +15276,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -15210,7 +15299,6 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'clause.case.switch': {
 			readonly labels: {
-				readonly 'clause.case.label.default': 'default';
 				readonly 'expression.binary.arithmetic.add': 'add';
 				readonly 'expression.binary.arithmetic.divide': 'divide';
 				readonly 'expression.binary.arithmetic.modulo': 'modulo';
@@ -15246,6 +15334,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.float.hex': 'float.hex';
@@ -15259,7 +15348,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
@@ -15268,17 +15357,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -15352,15 +15430,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -15400,17 +15475,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly values: {
 				readonly 'expression.binary.arithmetic.add': 'add';
@@ -15467,7 +15531,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -15488,17 +15551,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly values: {
 				readonly 'expression.binary.arithmetic.add': 'add';
@@ -15555,7 +15607,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -15576,17 +15627,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly values: {
 				readonly 'expression.binary.arithmetic.add': 'add';
@@ -15643,7 +15683,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -15725,15 +15764,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -15826,15 +15862,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -15927,15 +15960,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -16028,15 +16058,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -16129,15 +16156,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -16230,15 +16254,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -16256,7 +16277,6 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.import.namespace': {
 			readonly module: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
-			readonly name: { readonly 'pattern.wildcard': 'wildcard' };
 		};
 		readonly 'declaration.member.field': {
 			readonly tag: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
@@ -16275,17 +16295,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.private': {
@@ -16305,17 +16314,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.public': {
@@ -16335,17 +16333,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.method': {
@@ -16425,15 +16412,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -16526,15 +16510,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -16627,15 +16608,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -16728,15 +16706,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -16829,15 +16804,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -16930,15 +16902,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -16970,17 +16939,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.parameter.variadic': {
@@ -16999,17 +16957,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.definition': {
@@ -17026,17 +16973,38 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
+			};
+		};
+		readonly 'declaration.type.definition.private': {
+			readonly value: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.channel': 'channel';
+				readonly 'type.channel.receive_only': 'receive_only';
+				readonly 'type.channel.send_only': 'send_only';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.map': 'map';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.unary.underlying': 'underlying';
+			};
+		};
+		readonly 'declaration.type.definition.public': {
+			readonly value: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.channel': 'channel';
+				readonly 'type.channel.receive_only': 'receive_only';
+				readonly 'type.channel.send_only': 'send_only';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.map': 'map';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.unary.underlying': 'underlying';
 			};
 		};
 		readonly 'declaration.type.interface': {
@@ -17056,17 +17024,54 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
+			};
+			readonly members: {
+				readonly 'declaration.member.method.signature': 'signature';
+				readonly 'declaration.member.method.signature.private': 'private';
+				readonly 'declaration.member.method.signature.public': 'public';
+			};
+		};
+		readonly 'declaration.type.interface.private': {
+			readonly extends: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.channel': 'channel';
+				readonly 'type.channel.receive_only': 'receive_only';
+				readonly 'type.channel.send_only': 'send_only';
+				readonly 'type.declaration.interface': 'interface';
+				readonly 'type.expression.binary.logical.or': 'or';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.map': 'map';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.unary.underlying': 'underlying';
+			};
+			readonly members: {
+				readonly 'declaration.member.method.signature': 'signature';
+				readonly 'declaration.member.method.signature.private': 'private';
+				readonly 'declaration.member.method.signature.public': 'public';
+			};
+		};
+		readonly 'declaration.type.interface.public': {
+			readonly extends: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.channel': 'channel';
+				readonly 'type.channel.receive_only': 'receive_only';
+				readonly 'type.channel.send_only': 'send_only';
+				readonly 'type.declaration.interface': 'interface';
+				readonly 'type.expression.binary.logical.or': 'or';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.map': 'map';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.unary.underlying': 'underlying';
 			};
 			readonly members: {
 				readonly 'declaration.member.method.signature': 'signature';
@@ -17077,7 +17082,11 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.list': {
 			readonly declarators: {
 				readonly 'declaration.type.definition': 'definition';
+				readonly 'declaration.type.definition.private': 'definition.private';
+				readonly 'declaration.type.definition.public': 'definition.public';
 				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.interface.private': 'interface.private';
+				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'declaration.type.struct': 'struct';
 				readonly 'declaration.type.struct.private': 'struct.private';
 				readonly 'declaration.type.struct.public': 'struct.public';
@@ -17123,17 +17132,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.private': {
@@ -17152,17 +17150,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.public': {
@@ -17181,17 +17168,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type_parameter': {
@@ -17211,17 +17187,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.variable': {
@@ -17229,6 +17194,11 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.variable': 'variable';
 				readonly 'declaration.variable.private': 'private';
 				readonly 'declaration.variable.public': 'public';
+			};
+			readonly names: {
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
@@ -17245,17 +17215,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly values: {
 				readonly 'expression.binary.arithmetic.add': 'add';
@@ -17312,7 +17271,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -17333,17 +17291,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly values: {
 				readonly 'expression.binary.arithmetic.add': 'add';
@@ -17400,7 +17347,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -17421,17 +17367,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly values: {
 				readonly 'expression.binary.arithmetic.add': 'add';
@@ -17488,7 +17423,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -17550,7 +17484,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -17610,7 +17543,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -17671,7 +17603,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -17732,7 +17663,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -17791,7 +17721,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -17852,7 +17781,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -17911,7 +17839,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -17972,7 +17899,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18031,7 +17957,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18092,7 +18017,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18151,7 +18075,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18212,7 +18135,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18271,7 +18193,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18332,7 +18253,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18391,7 +18311,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18452,7 +18371,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18511,7 +18429,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18572,7 +18489,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18631,7 +18547,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18692,7 +18607,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18751,7 +18665,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18812,7 +18725,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18871,7 +18783,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18932,7 +18843,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -18991,7 +18901,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19052,7 +18961,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19111,7 +19019,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19172,7 +19079,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19231,7 +19137,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19292,7 +19197,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19351,7 +19255,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19412,7 +19315,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19471,7 +19373,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19532,7 +19433,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19591,7 +19491,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19652,7 +19551,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19711,7 +19609,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19772,7 +19669,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19831,7 +19727,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19892,7 +19787,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -19951,7 +19845,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20012,7 +19905,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20071,7 +19963,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20132,7 +20023,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20191,7 +20081,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20252,7 +20141,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20311,7 +20199,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20372,7 +20259,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20431,7 +20317,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20492,7 +20377,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20551,7 +20435,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20612,7 +20495,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20671,7 +20553,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20732,7 +20613,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20791,7 +20671,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20852,7 +20731,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20911,7 +20789,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -20972,7 +20849,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21031,7 +20907,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21092,7 +20967,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21151,7 +21025,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21212,7 +21085,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21271,7 +21143,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21332,7 +21203,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21391,7 +21261,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21452,7 +21321,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21511,7 +21379,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21554,6 +21421,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.float.hex': 'float.hex';
@@ -21567,7 +21435,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
@@ -21576,17 +21444,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 			readonly callee: {
 				readonly 'expression.binary.arithmetic.add': 'add';
@@ -21643,7 +21500,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21663,17 +21519,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'expression.call.member': {
@@ -21733,7 +21578,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21753,17 +21597,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'expression.cast.assertion': {
@@ -21822,7 +21655,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21841,17 +21673,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'expression.cast.conversion': {
@@ -21910,7 +21731,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -21987,7 +21807,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22050,7 +21869,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22117,7 +21935,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22180,7 +21997,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22267,15 +22083,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -22307,17 +22120,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
@@ -22334,17 +22136,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'expression.member': {
@@ -22403,7 +22194,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22464,7 +22254,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22525,7 +22314,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22586,7 +22374,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22645,7 +22432,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22704,7 +22490,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22763,7 +22548,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22824,7 +22608,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22883,7 +22666,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -22944,7 +22726,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23005,7 +22786,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23066,7 +22846,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23127,7 +22906,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23188,7 +22966,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23249,7 +23026,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23310,7 +23086,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23371,7 +23146,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23432,7 +23206,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23520,15 +23293,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -23621,15 +23391,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -23701,7 +23468,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23762,7 +23528,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23840,15 +23605,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -23918,7 +23680,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -23992,7 +23753,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.send': 'send';
@@ -24069,15 +23829,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -24172,15 +23929,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -24269,15 +24023,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -24349,7 +24100,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -24423,7 +24173,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.send': 'send';
@@ -24498,7 +24247,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.send': 'send';
@@ -24575,15 +24323,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -24655,7 +24400,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -24714,7 +24458,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -24790,15 +24533,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -24868,7 +24608,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -24929,7 +24668,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -25005,15 +24743,12 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.defer': 'defer';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.fallthrough': 'fallthrough';
 				readonly 'statement.go': 'go';
 				readonly 'statement.goto': 'goto';
 				readonly 'statement.if': 'if';
@@ -25085,7 +24820,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -25146,7 +24880,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -25205,7 +24938,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -25281,7 +25013,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.send': 'send';
@@ -25341,7 +25072,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -25417,10 +25147,14 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.send': 'send';
+			};
+			readonly name: {
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
 			};
 			readonly value: {
 				readonly 'expression.binary.arithmetic.add': 'add';
@@ -25477,7 +25211,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -25498,17 +25231,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.channel.receive_only': {
@@ -25527,17 +25249,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.channel.send_only': {
@@ -25556,17 +25267,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.declaration.interface': {
@@ -25586,17 +25286,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.member.method.signature': 'signature';
@@ -25620,17 +25309,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.collection.list': {
@@ -25649,17 +25327,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.collection.list.sized': {
@@ -25678,17 +25345,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly length: {
 				readonly 'expression.binary.arithmetic.add': 'add';
@@ -25745,7 +25401,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.number.integer.imaginary.hex': 'imaginary.hex';
 				readonly 'literal.number.integer.imaginary.octal': 'imaginary.octal';
 				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.integer.octal.legacy': 'legacy';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
@@ -25766,17 +25421,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
@@ -25793,17 +25437,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.collection.object': {
@@ -25837,17 +25470,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.parenthesized': {
@@ -25866,17 +25488,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.reference': {
@@ -25895,17 +25506,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.unary.underlying': {
@@ -25924,17 +25524,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.unary.underlying': 'underlying';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral': 'integral';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 	};

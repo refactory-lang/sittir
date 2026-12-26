@@ -8,7 +8,8 @@ import {
 	AssembledSupertype,
 	isFixedTextLeaf,
 	isNodeRef,
-	storageKindOfRef
+	storageKindOfRef,
+	type StorageNode
 } from './node-map.ts';
 import { displayNameOf } from './display-name.ts';
 import { DEPTH_KINDS, LAYOUT_SUPERTYPE, type Layout } from '../../dsl/primitives/spacing.ts';
@@ -19,6 +20,7 @@ import { lineEndingsOf } from './line-endings.ts';
 import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
 import { INDENT_MEMBERS, NEWLINE_MEMBER, SPACE_MEMBER, TIGHT_MEMBER, canonicalText } from '../../dsl/whitespace.ts';
 import { indentProblemOf } from '@sittir/model/layout-kinds';
+import { ruleListParts } from '../../dsl/rule-patterns.ts';
 
 export function declaresWhitespace(nodeMap: Pick<NodeMap, 'nodes'>): boolean {
 	return storageNodeOf(nodeMap.nodes.get(LAYOUT_SUPERTYPE)) instanceof AssembledSupertype;
@@ -156,7 +158,7 @@ export interface LeafEdges {
 	readonly trailing: number;
 }
 
-export function leafEdgesOf(node: AssembledLeaf, nodeMap: NodeMap): LeafEdges | undefined {
+export function leafEdgesOf(node: Extract<StorageNode, AssembledLeaf>, nodeMap: NodeMap): LeafEdges | undefined {
 	const declared = declaresWhitespace(nodeMap)
 		? [...layoutSymbolsOf(nodeMap).values()].flatMap((symbol) => {
 				const bit = LAYOUT_KIND_BITS[symbol];
@@ -169,12 +171,13 @@ export function leafEdgesOf(node: AssembledLeaf, nodeMap: NodeMap): LeafEdges | 
 	const all = gaps.reduce((set, { bit }) => set | bit, 0);
 	const pattern = node instanceof AssembledPattern ? node.textPattern : undefined;
 	const dfa = pattern === undefined ? undefined : patternDfa(pattern);
+	const fixed = isFixedTextLeaf(node) && !ruleListParts(nodeMap.externals ?? []).names.includes(node.kind) ? [...node.text] : undefined;
 	const accepts = (edge: CharSet | undefined): number =>
 		edge === undefined
 			? all
 			: gaps.reduce((set, { bit, text }) => (text !== '' && [...text].every((c) => edge.has(c.codePointAt(0)!)) ? set : set | bit), 0);
-	const leading = node.immediate ? LAYOUT_KIND_BITS[TIGHT_MEMBER]! : accepts(dfa && leadingChars(dfa));
-	const trailing = accepts(dfa && trailingChars(dfa));
+	const leading = node.immediate ? LAYOUT_KIND_BITS[TIGHT_MEMBER]! : accepts(fixed ? CharSet.chars(fixed[0] ?? '') : dfa && leadingChars(dfa));
+	const trailing = accepts(fixed ? CharSet.chars(fixed.at(-1) ?? '') : dfa && trailingChars(dfa));
 	return !node.immediate && leading === all && trailing === all ? undefined : { leading, trailing };
 }
 

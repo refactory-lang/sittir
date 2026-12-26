@@ -74,6 +74,7 @@ export interface PortableIds {
 		| TSKindId.TypeParameter
 		| TSKindId.VariableDeclarator;
 	'declaration.constant': TSKindId.ConstantDeclaration;
+	'declaration.constant.private': TSKindId.ConstantDeclaration;
 	'declaration.constant.public': TSKindId.ConstantDeclaration;
 	'declaration.member':
 		| TSKindId.AnnotationTypeElementDeclaration
@@ -174,7 +175,10 @@ export interface PortableIds {
 		| TSKindId.BinaryExpression
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CastExpression
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
 		| TSKindId.DecimalFloatingPointLiteralPoint
@@ -295,7 +299,10 @@ export interface PortableIds {
 	'expression.lambda': TSKindId.LambdaExpression;
 	'expression.literal':
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
 		| TSKindId.DecimalFloatingPointLiteralPoint
@@ -346,7 +353,10 @@ export interface PortableIds {
 	'identifier.super': TSKindId.Super;
 	literal:
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
 		| TSKindId.DecimalFloatingPointLiteralPoint
@@ -370,7 +380,11 @@ export interface PortableIds {
 	'literal.boolean': TSKindId.False | TSKindId.True;
 	'literal.boolean.false': TSKindId.False;
 	'literal.boolean.true': TSKindId.True;
-	'literal.character': TSKindId.CharacterLiteral;
+	'literal.character':
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain;
 	'literal.class': TSKindId.ClassLiteral;
 	'literal.null': TSKindId.NullLiteral;
 	'literal.number':
@@ -420,7 +434,10 @@ export interface PortableIds {
 	'modifier.extern': TSKindId.NativeModifier;
 	pattern:
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
 		| TSKindId.DecimalFloatingPointLiteralPoint
@@ -463,7 +480,10 @@ export interface PortableIds {
 		| TSKindId.This;
 	'pattern.literal':
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
 		| TSKindId.DecimalFloatingPointLiteralPoint
@@ -500,7 +520,10 @@ export interface PortableIds {
 		| TSKindId.Block
 		| TSKindId.BreakStatement
 		| TSKindId.CastExpression
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassDeclaration
 		| TSKindId.ClassLiteral
 		| TSKindId.CompactConstructorDeclaration
@@ -622,7 +645,10 @@ export interface PortableIds {
 		| TSKindId.BinaryExpression
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CastExpression
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
 		| TSKindId.DecimalFloatingPointLiteralPoint
@@ -688,14 +714,17 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatementCatches | TSKindId.TryStatementFinally;
 	type:
-		| 332
+		| 339
 		| TSKindId.AnnotatedType
 		| TSKindId.ArrayType
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.BooleanType
 		| TSKindId.ByteKeyword
 		| TSKindId.CharKeyword
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
 		| TSKindId.DecimalFloatingPointLiteralPoint
@@ -733,8 +762,8 @@ export interface PortableIds {
 		| TSKindId.UnionType
 		| TSKindId.VoidType
 		| TSKindId.Wildcard;
-	'type.element': 332 | TSKindId.AnnotatedType | TSKindId.Dimension | TSKindId.DimensionsExpr;
-	'type.element.attributed': 332 | TSKindId.AnnotatedType;
+	'type.element': 339 | TSKindId.AnnotatedType | TSKindId.Dimension | TSKindId.DimensionsExpr;
+	'type.element.attributed': 339 | TSKindId.AnnotatedType;
 	'type.element.dimension': TSKindId.Dimension | TSKindId.DimensionsExpr;
 	'type.expression': TSKindId.ArrayType | TSKindId.GenericType | TSKindId.IntersectionType | TSKindId.UnionType;
 	'type.expression.binary': TSKindId.IntersectionType | TSKindId.UnionType;
@@ -753,7 +782,10 @@ export interface PortableIds {
 	'type.intersection': TSKindId.IntersectionType;
 	'type.literal':
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
 		| TSKindId.DecimalFloatingPointLiteralPoint
@@ -829,6 +861,7 @@ export interface PortableTexts {
 	'comment.line': never;
 	declaration: never;
 	'declaration.constant': never;
+	'declaration.constant.private': never;
 	'declaration.constant.public': never;
 	'declaration.member': never;
 	'declaration.member.constant': never;
@@ -1113,8 +1146,10 @@ export interface PortableKindsAt {
 	};
 	'declaration.constant': {
 		readonly $path: 'declaration.constant';
+		readonly private: PortableKindsAt['declaration.constant.private'];
 		readonly public: PortableKindsAt['declaration.constant.public'];
 	};
+	'declaration.constant.private': { readonly $path: 'declaration.constant.private' };
 	'declaration.constant.public': { readonly $path: 'declaration.constant.public' };
 	'declaration.member': {
 		readonly $namespace: 'declaration.member';
@@ -1789,7 +1824,16 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.constant']
-	> & { readonly public: PortableIsAt['declaration.constant.public'] };
+	> & {
+		readonly private: PortableIsAt['declaration.constant.private'];
+		readonly public: PortableIsAt['declaration.constant.public'];
+	};
+	'declaration.constant.private': PortableGuard<
+		PortableIds['declaration.constant.private'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.constant.private']
+	> & {};
 	'declaration.constant.public': PortableGuard<
 		PortableIds['declaration.constant.public'],
 		JavaNode,
@@ -3536,7 +3580,7 @@ declare module '../types.js' {
 	interface SwitchExpressionRule {
 		readonly __slotModifiers__?: { readonly body: 'prefix' };
 	}
-	interface CaseLabel {
+	interface CaseLabelConstant {
 		readonly __slotModifiers__?: { readonly labels: 'prefix' };
 	}
 	interface ForStatementExpressions {

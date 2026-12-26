@@ -348,14 +348,14 @@ export const buildIntLiteralDecimal = /* @__PURE__ */ dispatched(
 export const buildIntLiteralBinary = /* @__PURE__ */ dispatched(
 	() => records()?.buildIntLiteralBinary ?? O.buildIntLiteralBinary
 );
-export const buildIntLiteralOctal = /* @__PURE__ */ dispatched(
-	() => records()?.buildIntLiteralOctal ?? O.buildIntLiteralOctal
-);
-export const buildIntLiteralLegacyOctal = /* @__PURE__ */ dispatched(
-	() => records()?.buildIntLiteralLegacyOctal ?? O.buildIntLiteralLegacyOctal
-);
 export const buildIntLiteralHex = /* @__PURE__ */ dispatched(
 	() => records()?.buildIntLiteralHex ?? O.buildIntLiteralHex
+);
+export const buildIntLiteralOctalPrefixed = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntLiteralOctalPrefixed ?? O.buildIntLiteralOctalPrefixed
+);
+export const buildIntLiteralOctalLegacy = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntLiteralOctalLegacy ?? O.buildIntLiteralOctalLegacy
 );
 export const buildRangeClauseBare = /* @__PURE__ */ dispatched(
 	() => records()?.buildRangeClauseBare ?? O.buildRangeClauseBare
@@ -566,9 +566,9 @@ export const _factoryMap = {
 	imaginary_literal_float_hex: buildImaginaryLiteralFloatHex,
 	int_literal_decimal: buildIntLiteralDecimal,
 	int_literal_binary: buildIntLiteralBinary,
-	int_literal_octal: buildIntLiteralOctal,
-	int_literal_legacy_octal: buildIntLiteralLegacyOctal,
 	int_literal_hex: buildIntLiteralHex,
+	int_literal_octal_prefixed: buildIntLiteralOctalPrefixed,
+	int_literal_octal_legacy: buildIntLiteralOctalLegacy,
 	range_clause_bare: buildRangeClauseBare,
 	range_clause_assign: buildRangeClauseAssign,
 	range_clause_define: buildRangeClauseDefine,

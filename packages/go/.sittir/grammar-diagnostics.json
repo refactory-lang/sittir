@@ -371,39 +371,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "go",
-    "message": "conflict between package_clause on ';' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "package_clause"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "package_clause"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'package'",
-          "identifier"
-        ],
-        "lookahead": "';'",
-        "interpretations": [
-          "package_clause",
-          "package_clause"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "go",
     "message": "conflict between parameter_declaration, _simple_type on ',' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -790,7 +757,7 @@
     "code": "accessor-class-clash",
     "severity": "warning",
     "canProceed": true,
-    "message": "accessor 'content' holds single (type_elem, receive_statement, literal_element, comment_line, comment_block, escape_sequence_simple, escape_sequence_octal, escape_sequence_hex, escape_sequence_unicode_fixed, escape_sequence_unicode_wide, imaginary_literal_decimal, imaginary_literal_binary, imaginary_literal_octal, imaginary_literal_hex, imaginary_literal_float_hex, int_literal_binary, int_literal_octal, int_literal_legacy_octal, int_literal_hex, rune_literal_plain, rune_literal_escaped_hex, rune_literal_escaped_octal, rune_literal_escaped_unicode_fixed, rune_literal_escaped_unicode_wide, type_constraint); choice (rune_literal_escaped_simple); rename the choice side, or name the slot for what it holds",
+    "message": "accessor 'content' holds single (type_elem, receive_statement, literal_element, comment_line, comment_block, escape_sequence_simple, escape_sequence_octal, escape_sequence_hex, escape_sequence_unicode_fixed, escape_sequence_unicode_wide, imaginary_literal_decimal, imaginary_literal_binary, imaginary_literal_octal, imaginary_literal_hex, imaginary_literal_float_hex, int_literal_binary, int_literal_hex, int_literal_octal_prefixed, int_literal_octal_legacy, rune_literal_plain, rune_literal_escaped_hex, rune_literal_escaped_octal, rune_literal_escaped_unicode_fixed, rune_literal_escaped_unicode_wide, type_constraint); choice (rune_literal_escaped_simple); rename the choice side, or name the slot for what it holds",
     "details": {
       "name": "content",
       "classes": {
@@ -811,9 +778,9 @@
           "imaginary_literal_hex",
           "imaginary_literal_float_hex",
           "int_literal_binary",
-          "int_literal_octal",
-          "int_literal_legacy_octal",
           "int_literal_hex",
+          "int_literal_octal_prefixed",
+          "int_literal_octal_legacy",
           "rune_literal_plain",
           "rune_literal_escaped_hex",
           "rune_literal_escaped_octal",

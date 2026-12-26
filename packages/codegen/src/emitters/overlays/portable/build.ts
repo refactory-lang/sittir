@@ -1546,6 +1546,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const contentSlot = lexedContentSlot(node);
 			const config = builder !== undefined && builders.get(builder) === 'config';
 			const scalar = armScalar(shape, valueScalar === undefined ? undefined : (kindValueScalars.get(kind) ?? valueScalar));
+			if (entry.claim.exact === true && scalar !== 'float') throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', message: `${kind} as ${entry.vocab} states an exact value, which only a float can miss` });
 			const spellsValue = numberSlotsSpellValue(node, config);
 			const stamped = new Set((modelNode(model, node.kind)?.slots ?? []).flatMap((slot) => (slot.valueSource === true ? [slot.name] : [])));
 			const numericSlots = scalar === undefined || builder === undefined || !spellsValue ? [] : storageNodeOf(node).slots.filter((slot) => stamped.has(slot.name));
@@ -1626,6 +1627,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 						...(mount === undefined ? {} : { mounted: mount.mounted }),
 						...(unfilled ? { seated: node.factoryShape } : seated === undefined ? {} : { seated }),
 						...(numeric === undefined ? {} : { numeric }),
+						...(entry.claim.exact === undefined ? {} : { exact: entry.claim.exact }),
 						...(scientific ? { scientific } : {}),
 						...(digits === undefined ? {} : { digits }),
 						...(literals.has(kind) ? { literal: declaredValues.has(kind) ? { value: declaredValues.get(kind)! } : {} } : {}),

@@ -31,13 +31,7 @@ export namespace Declaration {
 			}
 		}
 		export namespace Interface {
-			export interface Private<G extends GrammarMap, K extends Under<'declaration.type.interface.private'> = 'declaration.type.interface.private'> extends RefinedBy<V.Declaration.Type.Interface<G, K>, V.Modifier.Visibility.Private<G>> {
-				readonly $path: K;
-			}
 			export interface Protected<G extends GrammarMap, K extends Under<'declaration.type.interface.protected'> = 'declaration.type.interface.protected'> extends RefinedBy<V.Declaration.Type.Interface<G, K>, V.Modifier.Visibility.Protected<G>> {
-				readonly $path: K;
-			}
-			export interface Public<G extends GrammarMap, K extends Under<'declaration.type.interface.public'> = 'declaration.type.interface.public'> extends RefinedBy<V.Declaration.Type.Interface<G, K>, V.Modifier.Visibility.Public<G>> {
 				readonly $path: K;
 			}
 		}

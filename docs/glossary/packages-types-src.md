@@ -2726,7 +2726,7 @@ The parameter's member under Go's declarations: `names`, the identifiers declare
 
 ### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Type`
 
-The `Type` namespace of Go's declarations. Its `Definition` kind, `declaration.type.definition`, is a type definition, a new named type (Go's `type Celsius float64`): `name`, optional `typeParameters`, and the type it is defined as in `value`, as go/ast's `TypeSpec` without `Assign`. Its `List` kind, `declaration.type.list`, is a type declaration with its specs in `declarators`, each a definition, an alias, a struct or an interface (Go's `type ( A int; B = C )`), as go/ast's `GenDecl`.
+The `Type` namespace of Go's declarations. Its `Definition` kind, `declaration.type.definition`, is a type definition, a new named type (Go's `type Celsius float64`): `name`, optional `typeParameters`, and the type it is defined as in `value`, as go/ast's `TypeSpec` without `Assign`. Its refinements `.public` and `.private` say whether the name starts with an upper-case letter, as a struct's do. Its `List` kind, `declaration.type.list`, is a type declaration with its specs in `declarators`, each a definition, an alias, a struct or an interface (Go's `type ( A int; B = C )`), as go/ast's `GenDecl`.
 
 ### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::TypeParameter`
 
@@ -2734,7 +2734,7 @@ The type parameter's member under Go's declarations: `names`, the type parameter
 
 ### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Variable`
 
-The variable declaration's members under Go's declarations: `names`, the variables declared together, and `values`, one value for each (Go's `var a, b = 1, 2`), as go/ast's `ValueSpec{Names, Values}`.
+The variable declaration's members under Go's declarations: `names`, the variables declared together, and `values`, one value for each (Go's `var a, b = 1, 2`), as go/ast's `ValueSpec{Names, Values}`. `nil`, `true` and `false` are predeclared names in Go and no keywords, so a `:=` may declare one of them. The parser can't tell such a name from the literal, so it stands in `names` as that literal.
 
 ### `packages/types/src/vocabulary/features/go-declarations/expression.ts::Expression`
 
@@ -2826,7 +2826,7 @@ The `statement.send` node: a value sent on a channel (Go's `ch <- v`), the chann
 
 ### `packages/types/src/vocabulary/features/go-statements/statement.ts::Statement::Switch`
 
-The `Switch` namespace of Go's statements. Its `Type` kind, `statement.switch.type`, is a type switch (Go's `switch v := x.(type)`), the bound name in `name`, as go/ast's `TypeSwitchStmt`. Java's, C#'s and Swift's type cases are patterns instead. The namespace declares no slots of its own.
+The `Switch` namespace of Go's statements. Its `Type` kind, `statement.switch.type`, is a type switch (Go's `switch v := x.(type)`), the bound name in `name`, as go/ast's `TypeSwitchStmt`. The name may be `nil`, `true` or `false`, as in a variable's `names`. Java's, C#'s and Swift's type cases are patterns instead. The namespace declares no slots of its own.
 
 ### `packages/types/src/vocabulary/features/go-types/index.ts::GoTypes`
 
@@ -3660,14 +3660,6 @@ The hexadecimal-floats feature: a float written in base sixteen with a power of 
 
 The `literal.number.float.hex` literal, a float in every respect but its notation: its `$value` is the number it means.
 
-### `packages/types/src/vocabulary/features/legacy-octals/index.ts::LegacyOctals`
-
-The legacy-octals feature: an octal integer written with a bare leading zero, as Go's `0600`, in a language that also has the `0o` notation. It gates the path `literal.number.integer.octal.legacy`.
-
-### `packages/types/src/vocabulary/features/legacy-octals/literal.ts::Literal`
-
-An octal integer in every respect but its spelling: its `$value` is the number, and the path says that the source wrote no `o`. A reader that asks for any octal integer finds both spellings.
-
 ### `packages/types/src/vocabulary/features/complex-numbers/imaginary-integer-radixes/index.ts::ImaginaryIntegerRadixes`
 
 The imaginary-integer-radixes feature: an imaginary integer literal written in binary, octal or hex, as in `0x1Fi`. It gates the paths `literal.number.integer.imaginary.binary`, `.hex` and `.octal`. Go holds it.
@@ -3688,10 +3680,18 @@ The wildcard-types feature: a type argument that stands for any type, or for any
 
 The `type.wildcard` type: its `upperBound` after `extends` or its `lowerBound` after `super`, never both, and its `attributes`, as javac's `JCWildcard`.
 
+### `packages/types/src/vocabulary/features/visibility/interface-visibility/index.ts::InterfaceVisibility`
+
+The interface-visibility feature: whether an interface is seen outside its package. It gates `declaration.type.interface.public` and `.private`. Java writes the level as a modifier, and Go gives it by the first letter of the name.
+
+### `packages/types/src/vocabulary/features/visibility/interface-visibility/declaration.ts::Declaration`
+
+The interface's refinements `.public` and `.private`. The third access level, `.protected`, belongs to type visibility, since Go has none.
+
 ### `packages/types/src/vocabulary/features/visibility/type-visibility/index.ts::TypeVisibility`
 
 The type-visibility feature: an access level on an interface, an enum, a record or a class nested in a type. It gates their `.private`, `.protected` and `.public` refinements, so a type's level reads as a member's does. Java holds it, and on paper C#.
 
 ### `packages/types/src/vocabulary/features/visibility/type-visibility/declaration.ts::Declaration`
 
-The refinements of type visibility: a class, a record and an interface with each access level, and the protected enum; the enum's other two belong to enumerations.
+The refinements of type visibility: a class and a record with each access level, and the protected interface and enum. The other two levels of an interface belong to interface visibility, those of an enum to enumerations.

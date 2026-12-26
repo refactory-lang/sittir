@@ -446,24 +446,28 @@ export const javaEnrichedShape = {
 			value: 'false'
 		},
 		character_literal: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: "'"
-					},
-					{
-						type: 'PATTERN',
-						value: "[^\\\\'\\r\\n]|\\\\([bstnfr\"'\\\\]|[0-3][0-7]{0,2}|[4-7][0-7]?|u+[0-9a-fA-F]{4})"
-					},
-					{
-						type: 'STRING',
-						value: "'"
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'character_literal_arm1',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm1',
+						variantOf: 'character_literal',
+						default: true
 					}
-				]
-			}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'character_literal_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm2',
+						variantOf: 'character_literal'
+					}
+				}
+			]
 		},
 		string_literal: {
 			type: 'CHOICE',
@@ -8252,6 +8256,165 @@ export const javaEnrichedShape = {
 						annotations: {
 							fieldSource: 'override'
 						}
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
+		},
+		character_literal_arm1: {
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: "'"
+					},
+					{
+						type: 'PATTERN',
+						value: "[^\\\\'\\r\\n]"
+					},
+					{
+						type: 'STRING',
+						value: "'"
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
+		},
+		character_literal_arm2: {
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'character_literal_arm2_arm1',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm1',
+						variantOf: 'character_literal_arm2',
+						default: true
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'character_literal_arm2_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'character_literal_arm2_arm2',
+						variantOf: 'character_literal_arm2'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'character_literal_arm2_arm3',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm3',
+						variantOf: 'character_literal_arm2'
+					}
+				}
+			],
+			annotations: {
+				tokenForm: true
+			}
+		},
+		character_literal_arm2_arm1: {
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: "'"
+					},
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: '\\'
+							},
+							{
+								type: 'PATTERN',
+								value: '[bstnfr"\'\\\\]'
+							}
+						]
+					},
+					{
+						type: 'STRING',
+						value: "'"
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
+		},
+		character_literal_arm2_arm2: {
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: "'"
+					},
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: '\\'
+							},
+							{
+								type: 'PATTERN',
+								value: '[0-3][0-7]{0,2}|[4-7][0-7]?'
+							}
+						]
+					},
+					{
+						type: 'STRING',
+						value: "'"
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
+		},
+		character_literal_arm2_arm3: {
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: "'"
+					},
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: '\\'
+							},
+							{
+								type: 'PATTERN',
+								value: 'u+[0-9a-fA-F]{4}'
+							}
+						]
+					},
+					{
+						type: 'STRING',
+						value: "'"
 					}
 				]
 			},

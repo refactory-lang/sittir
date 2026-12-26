@@ -30,6 +30,7 @@ import {
 	hoistRead,
 	listElementsHop,
 	wrapHoisted,
+	wrapHoistedEach,
 	isNodeOfKind,
 	wholeOr,
 	listSlotWith,
@@ -158,10 +159,12 @@ export const _slotRe_buildBinaryIntegerLiteral_suffix = _slotRe_buildDecimalInte
 export const _slotRe_buildHexFloatingPointLiteral_content =
 	/^(?:(?:0[xX]([0-9a-fA-F]+(_+[0-9a-fA-F]+)*\.?|([0-9a-fA-F]+(_+[0-9a-fA-F]+)*)?\.[0-9a-fA-F]+(_+[0-9a-fA-F]+)*)[pP][+-]?[0-9]+(_+[0-9]+)*))$/u;
 export const _slotRe_buildHexFloatingPointLiteral_suffix = /^(?:f|F|d|D)$/u;
-export const _slotRe_buildCharacterLiteral_content =
-	/^(?:(?:[^\\'\r\n]|\\([bstnfr"'\\]|[0-3][0-7]{0,2}|[4-7][0-7]?|u+[0-9a-fA-F]{4})))$/u;
 export const _slotRe_buildLineComment_content = /^(?:(?:[^\n]*))$/u;
 export const _slotRe_buildBlockComment_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
+export const _slotRe_buildCharacterLiteralPlain_content = /^(?:(?:[^\\'\r\n]))$/u;
+export const _slotRe_buildCharacterLiteralEscapedSimple_content = /^(?:\\(?:[bstnfr"'\\]))$/u;
+export const _slotRe_buildCharacterLiteralEscapedOctal_content = /^(?:\\(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u;
+export const _slotRe_buildCharacterLiteralEscapedUnicodeFixed_content = /^(?:\\(?:u+[0-9a-fA-F]{4}))$/u;
 export const _slotRe_buildDecimalFloatingPointLiteralPoint_integer = /^(?:(?:[0-9]+(_+[0-9]+)*))$/u;
 export const _slotRe_buildDecimalFloatingPointLiteralPoint_fraction =
 	_slotRe_buildDecimalFloatingPointLiteralPoint_integer;
@@ -767,59 +770,6 @@ export function objectHexFloatingPointLiteral$with$suffix(this: WithMembers, ...
 export const buildTrue: TSKindId.True = TSKindId.True;
 
 export const buildFalse: TSKindId.False = TSKindId.False;
-
-export function buildCharacterLiteral(content: string, affix?: true): T.CharacterLiteral.Bound;
-export function buildCharacterLiteral(text: `'${string}'`, affix: false): T.CharacterLiteral.Bound;
-export function buildCharacterLiteral(input: string, affix: boolean = true): T.CharacterLiteral.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`character_literal.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'character_literal');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`character_literal.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildCharacterLiteral_content.test(_content))
-		throw new Error(`character_literal.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'character_literal', { content: _content });
-	const node = {
-		$type: TSKindId.CharacterLiteral as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectCharacterLiteral$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildCharacterLiteral$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectCharacterLiteral$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.CharacterLiteral.Bound;
-}
-
-function buildCharacterLiteral$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) => rebuilt(node, handle, () => buildCharacterLiteral(value)));
-	}
-	throw new Error(`character_literal has no $with.${setter}`);
-}
-export function objectCharacterLiteral$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectCharacterLiteral$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
 
 export function buildStringFragment(text: string): LeafLiteral<T.StringFragment.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`string_fragment: text must be a string: ${describeValue(text)}`);
@@ -12695,108 +12645,6 @@ export function objectSwitchStatementRule$with$body(this: WithMembers, ...args: 
 	return callSetter(this, 'body', args);
 }
 
-export function buildCaseLabel<
-	LabelsSlot extends T.CaseLabel.Config['labels'],
-	GuardSlot extends T.CaseLabel.Config['guard']
->(config: RefusingConfig<T.CaseLabel.Config, { labels: LabelsSlot; guard: GuardSlot }, T.CaseLabel>): T.CaseLabel.Bound;
-export function buildCaseLabel(config: T.CaseLabel.Config): T.CaseLabel.Bound {
-	currentHandle()?.admit?.(TSKindId.CaseLabel, [config]);
-	const _labels = listStorage<NonNullable<T.CaseLabel['_labels']>>(config.labels, kindIdStorage);
-	const _default_label = strictBooleanStorage(config.defaultLabel);
-	const _guard = wrapHoisted(config.guard, (v: never) => buildGuard(v), TSKindId.Guard);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'case_label', { labels: _labels, defaultLabel: _default_label, guard: _guard });
-	const node = {
-		$type: TSKindId.CaseLabel as const,
-		_labels,
-		_default_label,
-		_guard,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		labels: objectCaseLabel$labels,
-		defaultLabel: objectCaseLabel$defaultLabel,
-		guard: objectCaseLabel$guard,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildCaseLabel$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		labels: objectCaseLabel$with$labels,
-		defaultLabel: objectCaseLabel$with$defaultLabel,
-		guard: objectCaseLabel$with$guard,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.CaseLabel.Bound;
-}
-
-function buildCaseLabel$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.CaseLabel.Config;
-	switch (setter) {
-		case 'labels':
-			return applySetter(
-				args,
-				(
-					...values: Admit<
-						NonEmptyArray<Extract<NonNullable<NonNullable<T.CaseLabel.Config>['labels']>, readonly unknown[]>[number]>
-					>
-				) => rebuilt(node, handle, () => buildCaseLabel({ ...config, labels: restItems(values) }))
-			);
-		case 'defaultLabel':
-			return applySetter(args, (value?: Admit<NonNullable<T.CaseLabel.Config>['defaultLabel']>) =>
-				rebuilt(node, handle, () => buildCaseLabel({ ...config, defaultLabel: value }))
-			);
-		case 'guard':
-			return hoistedWith(
-				node,
-				'guard',
-				'_guard',
-				'expression',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.CaseLabel.Config>['guard']>) =>
-						rebuilt(node, handle, () => buildCaseLabel({ ...config, guard: value }))
-					),
-				undefined,
-				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildGuard(v), TSKindId.Guard)),
-				TSKindId.Guard
-			);
-	}
-	throw new Error(`case_label has no $with.${setter}`);
-}
-export function objectCaseLabel$labels(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_labels');
-}
-export function objectCaseLabel$defaultLabel(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._default_label;
-}
-const objectCaseLabel$guard$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
-export function objectCaseLabel$guard(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_guard'), objectCaseLabel$guard$hops, false);
-}
-export function objectCaseLabel$with$labels(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'labels', args);
-}
-export function objectCaseLabel$with$defaultLabel(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'defaultLabel', args);
-}
-export function objectCaseLabel$with$guard(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'guard', args);
-}
-
 export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
 
 export function buildWildcardBound<
@@ -13842,6 +13690,442 @@ export function objectArrayCreationExpressionInitialized$with$dimensions(
 }
 export function objectArrayCreationExpressionInitialized$with$value(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'value', args);
+}
+
+export function buildCaseLabelConstant<LabelsSlot extends T.CaseLabelConstant.Config['labels']>(
+	config: RefusingConfig<T.CaseLabelConstant.Config, { labels: LabelsSlot }, T.CaseLabelConstant>
+): T.CaseLabelConstant.Bound;
+export function buildCaseLabelConstant(config: T.CaseLabelConstant.Config): T.CaseLabelConstant.Bound {
+	currentHandle()?.admit?.(TSKindId.CaseLabelConstant, [config]);
+	const _labels = listStorage<NonNullable<T.CaseLabelConstant['_labels']>>(config.labels, kindIdStorage);
+	const _default_label = strictBooleanStorage(config.defaultLabel);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'case_label_constant', { labels: _labels, defaultLabel: _default_label });
+	const node = {
+		$type: TSKindId.CaseLabelConstant as const,
+		_labels,
+		_default_label,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		labels: objectCaseLabelConstant$labels,
+		defaultLabel: objectCaseLabelConstant$defaultLabel,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildCaseLabelConstant$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		labels: objectCaseLabelConstant$with$labels,
+		defaultLabel: objectCaseLabelConstant$with$defaultLabel,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.CaseLabelConstant.Bound;
+}
+
+function buildCaseLabelConstant$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.CaseLabelConstant.Config;
+	switch (setter) {
+		case 'labels':
+			return applySetter(
+				args,
+				(
+					...values: Admit<
+						NonEmptyArray<
+							Extract<NonNullable<NonNullable<T.CaseLabelConstant.Config>['labels']>, readonly unknown[]>[number]
+						>
+					>
+				) => rebuilt(node, handle, () => buildCaseLabelConstant({ ...config, labels: restItems(values) }))
+			);
+		case 'defaultLabel':
+			return applySetter(args, (value?: Admit<NonNullable<T.CaseLabelConstant.Config>['defaultLabel']>) =>
+				rebuilt(node, handle, () => buildCaseLabelConstant({ ...config, defaultLabel: value }))
+			);
+	}
+	throw new Error(`case_label_constant has no $with.${setter}`);
+}
+export function objectCaseLabelConstant$labels(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_labels');
+}
+export function objectCaseLabelConstant$defaultLabel(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._default_label;
+}
+export function objectCaseLabelConstant$with$labels(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'labels', args);
+}
+export function objectCaseLabelConstant$with$defaultLabel(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'defaultLabel', args);
+}
+
+export function buildCaseLabelPattern<
+	LabelsSlot extends T.CaseLabelPattern.Config['labels'],
+	GuardSlot extends T.CaseLabelPattern.Config['guard']
+>(
+	config: RefusingConfig<T.CaseLabelPattern.Config, { labels: LabelsSlot; guard: GuardSlot }>
+): T.CaseLabelPattern.Bound;
+export function buildCaseLabelPattern(config: T.CaseLabelPattern.Config): T.CaseLabelPattern.Bound {
+	currentHandle()?.admit?.(TSKindId.CaseLabelPattern, [config]);
+	const _labels = listStorage<NonNullable<T.CaseLabelPattern['_labels']>>(
+		wrapHoistedEach(config.labels, (v: never) => buildPattern(v), TSKindId.Pattern)
+	);
+	const _guard = wrapHoisted(config.guard, (v: never) => buildGuard(v), TSKindId.Guard);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'case_label_pattern', { labels: _labels, guard: _guard });
+	const node = {
+		$type: TSKindId.CaseLabelPattern as const,
+		_labels,
+		_guard,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		labels: objectCaseLabelPattern$labels,
+		guard: objectCaseLabelPattern$guard,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildCaseLabelPattern$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		labels: objectCaseLabelPattern$with$labels,
+		guard: objectCaseLabelPattern$with$guard,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.CaseLabelPattern.Bound;
+}
+
+function buildCaseLabelPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.CaseLabelPattern.Config;
+	switch (setter) {
+		case 'labels':
+			return hoistedWith(
+				node,
+				'labels',
+				'_labels',
+				'content',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								NonEmptyArray<
+									Extract<NonNullable<NonNullable<T.CaseLabelPattern.Config>['labels']>, readonly unknown[]>[number]
+								>
+							>
+						) => rebuilt(node, handle, () => buildCaseLabelPattern({ ...config, labels: restItems(values) }))
+					),
+				undefined,
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
+				TSKindId.Pattern
+			);
+		case 'guard':
+			return hoistedWith(
+				node,
+				'guard',
+				'_guard',
+				'expression',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.CaseLabelPattern.Config>['guard']>) =>
+						rebuilt(node, handle, () => buildCaseLabelPattern({ ...config, guard: value }))
+					),
+				undefined,
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildGuard(v), TSKindId.Guard)),
+				TSKindId.Guard
+			);
+	}
+	throw new Error(`case_label_pattern has no $with.${setter}`);
+}
+const objectCaseLabelPattern$labels$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
+export function objectCaseLabelPattern$labels(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_labels'), objectCaseLabelPattern$labels$hops, true);
+}
+const objectCaseLabelPattern$guard$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
+export function objectCaseLabelPattern$guard(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_guard'), objectCaseLabelPattern$guard$hops, false);
+}
+export function objectCaseLabelPattern$with$labels(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'labels', args);
+}
+export function objectCaseLabelPattern$with$guard(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'guard', args);
+}
+
+export function buildCharacterLiteralPlain(content: string, affix?: true): T.CharacterLiteralPlain.Bound;
+export function buildCharacterLiteralPlain(text: `'${string}'`, affix: false): T.CharacterLiteralPlain.Bound;
+export function buildCharacterLiteralPlain(input: string, affix: boolean = true): T.CharacterLiteralPlain.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`character_literal_plain.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'character_literal_plain');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`character_literal_plain.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildCharacterLiteralPlain_content.test(_content))
+		throw new Error(`character_literal_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_plain', { content: _content });
+	const node = {
+		$type: TSKindId.CharacterLiteralPlain as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectCharacterLiteralPlain$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildCharacterLiteralPlain$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectCharacterLiteralPlain$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.CharacterLiteralPlain.Bound;
+}
+
+function buildCharacterLiteralPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildCharacterLiteralPlain(value))
+			);
+	}
+	throw new Error(`character_literal_plain has no $with.${setter}`);
+}
+export function objectCharacterLiteralPlain$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectCharacterLiteralPlain$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
+export function buildCharacterLiteralEscapedSimple(
+	content: string,
+	affix?: true
+): T.CharacterLiteralEscapedSimple.Bound;
+export function buildCharacterLiteralEscapedSimple(
+	text: `'${string}'`,
+	affix: false
+): T.CharacterLiteralEscapedSimple.Bound;
+export function buildCharacterLiteralEscapedSimple(
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedSimple.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`character_literal_escaped_simple.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'character_literal_escaped_simple');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`character_literal_escaped_simple.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildCharacterLiteralEscapedSimple_content.test(_content))
+		throw new Error(
+			`character_literal_escaped_simple.content: text does not match pattern: ${describeValue(_content)}`
+		);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_escaped_simple', { content: _content });
+	const node = {
+		$type: TSKindId.CharacterLiteralEscapedSimple as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectCharacterLiteralEscapedSimple$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildCharacterLiteralEscapedSimple$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectCharacterLiteralEscapedSimple$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.CharacterLiteralEscapedSimple.Bound;
+}
+
+function buildCharacterLiteralEscapedSimple$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildCharacterLiteralEscapedSimple(value))
+			);
+	}
+	throw new Error(`character_literal_escaped_simple has no $with.${setter}`);
+}
+export function objectCharacterLiteralEscapedSimple$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectCharacterLiteralEscapedSimple$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
+export function buildCharacterLiteralEscapedOctal(content: string, affix?: true): T.CharacterLiteralEscapedOctal.Bound;
+export function buildCharacterLiteralEscapedOctal(
+	text: `'${string}'`,
+	affix: false
+): T.CharacterLiteralEscapedOctal.Bound;
+export function buildCharacterLiteralEscapedOctal(
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedOctal.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'character_literal_escaped_octal');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`character_literal_escaped_octal.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildCharacterLiteralEscapedOctal_content.test(_content))
+		throw new Error(`character_literal_escaped_octal.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_escaped_octal', { content: _content });
+	const node = {
+		$type: TSKindId.CharacterLiteralEscapedOctal as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectCharacterLiteralEscapedOctal$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildCharacterLiteralEscapedOctal$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectCharacterLiteralEscapedOctal$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.CharacterLiteralEscapedOctal.Bound;
+}
+
+function buildCharacterLiteralEscapedOctal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildCharacterLiteralEscapedOctal(value))
+			);
+	}
+	throw new Error(`character_literal_escaped_octal has no $with.${setter}`);
+}
+export function objectCharacterLiteralEscapedOctal$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectCharacterLiteralEscapedOctal$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
+export function buildCharacterLiteralEscapedUnicodeFixed(
+	content: string,
+	affix?: true
+): T.CharacterLiteralEscapedUnicodeFixed.Bound;
+export function buildCharacterLiteralEscapedUnicodeFixed(
+	text: `'${string}'`,
+	affix: false
+): T.CharacterLiteralEscapedUnicodeFixed.Bound;
+export function buildCharacterLiteralEscapedUnicodeFixed(
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedUnicodeFixed.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(
+				`character_literal_escaped_unicode_fixed.content: text must be a string: ${describeValue(input)}`
+			);
+		value = unaffixed(input, "'", "'", 'character_literal_escaped_unicode_fixed');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(
+			`character_literal_escaped_unicode_fixed.content: text must be a string: ${describeValue(_content)}`
+		);
+	if (!_slotRe_buildCharacterLiteralEscapedUnicodeFixed_content.test(_content))
+		throw new Error(
+			`character_literal_escaped_unicode_fixed.content: text does not match pattern: ${describeValue(_content)}`
+		);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'character_literal_escaped_unicode_fixed', { content: _content });
+	const node = {
+		$type: TSKindId.CharacterLiteralEscapedUnicodeFixed as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectCharacterLiteralEscapedUnicodeFixed$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildCharacterLiteralEscapedUnicodeFixed$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectCharacterLiteralEscapedUnicodeFixed$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.CharacterLiteralEscapedUnicodeFixed.Bound;
+}
+
+function buildCharacterLiteralEscapedUnicodeFixed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildCharacterLiteralEscapedUnicodeFixed(value))
+			);
+	}
+	throw new Error(`character_literal_escaped_unicode_fixed has no $with.${setter}`);
+}
+export function objectCharacterLiteralEscapedUnicodeFixed$content(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectCharacterLiteralEscapedUnicodeFixed$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
 }
 
 export function buildMethodInvocationMember<
@@ -16910,7 +17194,6 @@ export type FluentKindMap = {
 	hex_floating_point_literal: T.HexFloatingPointLiteral.Bound;
 	true: T.True;
 	false: T.False;
-	character_literal: T.CharacterLiteral.Bound;
 	string_fragment: T.StringFragment;
 	multiline_string_fragment: T.MultilineStringFragment;
 	string_interpolation: T.StringInterpolation.Bound;
@@ -17037,7 +17320,6 @@ export type FluentKindMap = {
 	empty_statement: T.EmptyStatement;
 	switch_expression_rule: T.SwitchExpressionRule.Bound;
 	switch_statement_rule: T.SwitchStatementRule.Bound;
-	case_label: T.CaseLabel.Bound;
 	default_case_label: T.DefaultCaseLabel;
 	wildcard_bound: T.WildcardBound.Bound;
 	native_modifier: T.NativeModifier;
@@ -17052,6 +17334,12 @@ export type FluentKindMap = {
 	text_block_white_space: T.TextBlockWhiteSpace;
 	array_creation_expression_sized: T.ArrayCreationExpressionSized.Bound;
 	array_creation_expression_initialized: T.ArrayCreationExpressionInitialized.Bound;
+	case_label_constant: T.CaseLabelConstant.Bound;
+	case_label_pattern: T.CaseLabelPattern.Bound;
+	character_literal_plain: T.CharacterLiteralPlain.Bound;
+	character_literal_escaped_simple: T.CharacterLiteralEscapedSimple.Bound;
+	character_literal_escaped_octal: T.CharacterLiteralEscapedOctal.Bound;
+	character_literal_escaped_unicode_fixed: T.CharacterLiteralEscapedUnicodeFixed.Bound;
 	method_invocation_member: T.MethodInvocationMember.Bound;
 	explicit_constructor_invocation_unqualified: T.ExplicitConstructorInvocationUnqualified.Bound;
 	explicit_constructor_invocation_qualified: T.ExplicitConstructorInvocationQualified.Bound;
@@ -17096,7 +17384,6 @@ export const _factoryMap = {
 	hex_floating_point_literal: buildHexFloatingPointLiteral,
 	true: buildTrue,
 	false: buildFalse,
-	character_literal: buildCharacterLiteral,
 	string_fragment: buildStringFragment,
 	multiline_string_fragment: buildMultilineStringFragment,
 	string_interpolation: buildStringInterpolation,
@@ -17223,7 +17510,6 @@ export const _factoryMap = {
 	empty_statement: buildEmptyStatement,
 	switch_expression_rule: buildSwitchExpressionRule,
 	switch_statement_rule: buildSwitchStatementRule,
-	case_label: buildCaseLabel,
 	default_case_label: buildDefaultCaseLabel,
 	wildcard_bound: buildWildcardBound,
 	native_modifier: buildNativeModifier,
@@ -17238,6 +17524,12 @@ export const _factoryMap = {
 	text_block_white_space: buildTextBlockWhiteSpace,
 	array_creation_expression_sized: buildArrayCreationExpressionSized,
 	array_creation_expression_initialized: buildArrayCreationExpressionInitialized,
+	case_label_constant: buildCaseLabelConstant,
+	case_label_pattern: buildCaseLabelPattern,
+	character_literal_plain: buildCharacterLiteralPlain,
+	character_literal_escaped_simple: buildCharacterLiteralEscapedSimple,
+	character_literal_escaped_octal: buildCharacterLiteralEscapedOctal,
+	character_literal_escaped_unicode_fixed: buildCharacterLiteralEscapedUnicodeFixed,
 	method_invocation_member: buildMethodInvocationMember,
 	explicit_constructor_invocation_unqualified: buildExplicitConstructorInvocationUnqualified,
 	explicit_constructor_invocation_qualified: buildExplicitConstructorInvocationQualified,

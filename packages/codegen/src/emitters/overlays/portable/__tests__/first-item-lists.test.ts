@@ -55,7 +55,7 @@ describe('a list whose first item stands in a slot of its own', () => {
 		const written = text!.replace(/\s+/g, ' ');
 		expect(written).toMatch(/b\.held\(\{ type: .*, sizes: .* \}\)/);
 		expect(written).toContain('const arguments$all = (listed(input.arguments) ? input.arguments : input.arguments === undefined ? [] : [input.arguments])');
-		expect(written).toContain('{ leading: arguments$all[0], trailing: arguments$all.slice(1) }');
+		expect(written).toContain(`{ leading: holdsNone('${PATH}.arguments', arguments$all[0], arguments$all) ? undefined : arguments$all[0], trailing: arguments$all.slice(1) }`);
 		expect(written).not.toContain('builds only beside');
 	}, 150_000);
 });

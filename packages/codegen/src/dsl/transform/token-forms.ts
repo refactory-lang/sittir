@@ -29,14 +29,19 @@ export function classifyTokenChoice(choice: RuntimeRule): TokenChoiceClass {
 
 type Site = { readonly path: readonly number[]; readonly class: TokenChoiceClass; readonly arms: readonly RuntimeRule[]; readonly erased: readonly string[] };
 
-function formArmsOf(arms: readonly RuntimeRule[]): { readonly arms: RuntimeRule[]; readonly erased: string[] } {
+function formArmsOf(arms: readonly RuntimeRule[], variants: SitePaths): { readonly arms: RuntimeRule[]; readonly erased: string[] } {
 	const erased: string[] = [];
-	const flat = arms.flatMap((arm) => {
-		if (!isChoiceType(typeOf(arm)) || classifyTokenChoice(arm) !== 'forms') return [arm];
-		const inner = formArmsOf(membersOf(arm));
+	const flat: RuntimeRule[] = [];
+	for (const arm of arms) {
+		const namedWithin = variants.some((site) => site.length > 1 && site[0] === flat.length);
+		if (namedWithin || !isChoiceType(typeOf(arm)) || classifyTokenChoice(arm) !== 'forms') {
+			flat.push(arm);
+			continue;
+		}
+		const inner = formArmsOf(membersOf(arm), []);
 		erased.push(...emptyChoicesAt(arm), ...inner.erased);
-		return inner.arms;
-	});
+		flat.push(...inner.arms);
+	}
 	return { arms: flat, erased };
 }
 
@@ -76,7 +81,8 @@ function innerOptionalContentOf(rule: RuntimeRule, path: readonly number[], fiel
 	return { content, erased };
 }
 
-function outermostChoices(rule: RuntimeRule, path: readonly number[], at: readonly number[], fielded: SitePaths): Site[] {
+function outermostChoices(rule: RuntimeRule, path: readonly number[], at: readonly number[], sites: AuthoredSitePaths): Site[] {
+	const { fielded, variants } = sites;
 	const t = typeOf(rule);
 	if (t === 'FIELD' || isRepeatType(t)) return [];
 	const optional = innerOptionalContentOf(rule, at, fielded);
@@ -84,23 +90,23 @@ function outermostChoices(rule: RuntimeRule, path: readonly number[], at: readon
 	if (optional !== undefined) {
 		const { content, erased } = optional;
 		if (!isChoiceType(typeOf(content)) || classifyTokenChoice(content) !== 'forms') return [{ path, class: 'presence', arms: [content, BLANK], erased }];
-		const forms = formArmsOf([content]);
+		const forms = formArmsOf([content], []);
 		return [{ path, class: 'forms', arms: [...forms.arms, BLANK], erased: [...erased, ...forms.erased] }];
 	}
 	if (isChoiceType(t)) {
 		const kind = classifyTokenChoice(rule);
 		const erased = [...(kind === 'presence' ? membersOf(rule).filter(isEmptyChoice).flatMap(emptyChoicesWithin) : []), ...emptyChoicesAt(rule)];
-		const forms = formArmsOf(membersOf(rule));
+		const forms = formArmsOf(membersOf(rule), variants);
 		return [{ path, class: kind, arms: forms.arms, erased: [...erased, ...forms.erased] }];
 	}
-	if (isSeqType(t)) return membersOf(rule).flatMap((member, i) => outermostChoices(member, [...path, i], [...at, i], fielded));
-	if (contentOf(rule) !== undefined) return outermostChoices(contentOf(rule), [...path, 0], isPrecWrapper(rule as { type: string }) ? at : [...at, 0], fielded);
+	if (isSeqType(t)) return membersOf(rule).flatMap((member, i) => outermostChoices(member, [...path, i], [...at, i], sites));
+	if (contentOf(rule) !== undefined) return outermostChoices(contentOf(rule), [...path, 0], isPrecWrapper(rule as { type: string }) ? at : [...at, 0], sites);
 	return [];
 }
 
 export function splitsIntoForms(rule: RuntimeRule): boolean {
 	const { core } = peelPrecs(rule);
-	return isTokenWrapper(core) && outermostChoices(contentOf(core), [], [], []).some((choice) => choice.class === 'forms');
+	return isTokenWrapper(core) && outermostChoices(contentOf(core), [], [], NO_SITES).some((choice) => choice.class === 'forms');
 }
 
 function presenceSite(choices: readonly Site[], kind: string): Site {
@@ -232,7 +238,7 @@ export function distributeTokenForms(rule: RuntimeRule, kind: string, sites: Aut
 	const armed = sites.variants.some((site) => site.length === 1);
 	const fielded = armed ? [] : underWrapper(sites.fielded);
 	const body = contentOf(core);
-	const choices = outermostChoices(body, [], [], fielded);
+	const choices = outermostChoices(body, [], [], { fielded, variants: sites.variants });
 	const site = choices.find((choice) => choice.class === 'forms') ?? (armed ? presenceSite(choices, kind) : undefined);
 	if (site === undefined) return rule;
 	const arms = site.arms.map((arm) => (isBlank(arm) ? dropAt(body, site.path) : replaceAt(body, site.path, arm)));

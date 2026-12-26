@@ -49,7 +49,7 @@ const unbranched = (owner: string, slot: string, needed: string): never => {
 	throw new Error(owner + ': ' + slot + ' needs ' + needed);
 };
 const sitsIn = (value: unknown, paths: ReadonlyArray<unknown>, kinds: ReadonlyArray<unknown>): boolean => {
-	if (typeof value !== 'object' || value === null) return kinds.includes(value);
+	if (typeof value !== 'object' || value === null) return typeof value === 'string' && kinds.includes(value);
 	const held: {
 		readonly $path?: unknown;
 		readonly $type?: unknown;
@@ -2408,6 +2408,7 @@ type _I8 =
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
 	| PythonMap['nodes']['literal.number.integer.octal']
 	| BuildInput<PythonMap, 'literal.string'>
+	| TailInput<PythonMap, 'literal.string', 'string'>
 	| PythonMap['nodes']['literal.string']
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
@@ -15071,6 +15072,7 @@ const declaration_constant$303_type = (value: declaration_constant$Slots['type']
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -15398,6 +15400,7 @@ const declaration_constant$304_type = (value: declaration_constant$Slots['type']
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -16431,6 +16434,7 @@ const declaration_function$170_returnType = (value: declaration_function$Slots['
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -17825,6 +17829,7 @@ const declaration_function$327_returnType = (value: declaration_function$327_373
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -19241,6 +19246,7 @@ const declaration_function$373_returnType = (value: declaration_function$327_373
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -21317,6 +21323,7 @@ const declaration_member_accessor_getter$373_type = (value: declaration_member_a
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -22091,6 +22098,7 @@ const declaration_member_accessor_setter$373_returnType = (
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -23465,6 +23473,7 @@ const declaration_member_constructor$327_returnType = (value: declaration_member
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -24891,6 +24900,7 @@ const declaration_member_method$373_returnType = (value: declaration_member_meth
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -26309,6 +26319,7 @@ const declaration_member_method_class$373_returnType = (value: declaration_membe
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -27744,6 +27755,7 @@ const declaration_member_method_special$373$1_returnType = (
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -29181,6 +29193,7 @@ const declaration_member_method_special$373_returnType = (
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -30615,6 +30628,7 @@ const declaration_member_method_static$373_returnType = (
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -32240,6 +32254,7 @@ const declaration_parameter$204_type = (value: declaration_parameter$Slots['type
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -32575,6 +32590,7 @@ const declaration_parameter$229_type = (value: declaration_parameter$Slots['type
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -34806,6 +34822,7 @@ const declaration_type_parameter$321_bounds = (value: declaration_type_parameter
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -35239,6 +35256,7 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -35950,6 +35968,7 @@ const declaration_variable$303_type = (value: declaration_variable$Slots['type']
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -36301,6 +36320,7 @@ const declaration_variable$304_type = (value: declaration_variable$Slots['type']
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -86692,6 +86712,7 @@ const type_constrained$234_baseType = (value: type_constrained$Slots['baseType']
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -86997,6 +87018,7 @@ const type_constrained$234_constraint = (value: type_constrained$Slots['constrai
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -87567,6 +87589,7 @@ const type_expression_instantiation$232_typeArguments$item = (
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -87874,6 +87897,7 @@ const type_expression_instantiation_nullable$232_type = (
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
 		case 'literal.string':
 			return b.type(literal_string$252(value));
 		case 'bytes':
@@ -88324,7 +88348,7 @@ const clause_import_relative$138 = (
 		})
 	});
 };
-const clause_import_wildcard$143 = (input: PathInput<PythonMap, 'clause.import.wildcard', 'wildcard'>) => {
+const clause_import_wildcard$143 = (input: PathInput<PythonMap, 'clause.import.wildcard'>) => {
 	refuseUnheld('clause.import.wildcard', input);
 	return 143;
 };
@@ -91368,7 +91392,7 @@ const pattern_expression_parenthesized$325 = (
 	refuseUnheld('pattern.expression.parenthesized', input, ['pattern']);
 	return b.parenthesizedPattern(pattern_expression_parenthesized$325_pattern(input.pattern));
 };
-const pattern_wildcard$287 = (input: PathInput<PythonMap, 'pattern.wildcard', 'wildcard'>) => {
+const pattern_wildcard$287 = (input: PathInput<PythonMap, 'pattern.wildcard'>) => {
 	refuseUnheld('pattern.wildcard', input);
 	return 287;
 };
@@ -91381,11 +91405,11 @@ const statement_assert$146 = (
 		message: input.message === undefined ? undefined : statement_assert$146_message(input.message)
 	});
 };
-const statement_break$154 = (input: PathInput<PythonMap, 'statement.break', 'break'>) => {
+const statement_break$154 = (input: PathInput<PythonMap, 'statement.break'>) => {
 	refuseUnheld('statement.break', input);
 	return 154;
 };
-const statement_continue$155 = (input: PathInput<PythonMap, 'statement.continue', 'continue'>) => {
+const statement_continue$155 = (input: PathInput<PythonMap, 'statement.continue'>) => {
 	refuseUnheld('statement.continue', input);
 	return 155;
 };
@@ -91395,7 +91419,7 @@ const statement_delete$151 = (
 	refuseUnheld('statement.delete', input, ['targets']);
 	return b.deleteStatement(statement_delete$151_targets(input.targets));
 };
-const statement_empty$153 = (input: PathInput<PythonMap, 'statement.empty', 'empty'>) => {
+const statement_empty$153 = (input: PathInput<PythonMap, 'statement.empty'>) => {
 	refuseUnheld('statement.empty', input);
 	return 153;
 };
@@ -91526,7 +91550,7 @@ const statement_import_from$140 = (
 		content:
 			!holdsNone('statement.import.from.names', names$first, input.names ?? []) &&
 			names$rest.length === 0 &&
-			sitsIn(names$first, ['clause.import.wildcard', 'wildcard'], ['*', 143])
+			sitsIn(names$first, ['clause.import.wildcard'], ['*', 143])
 				? statement_import_from$140_names(names$first)
 				: b.importList(
 						...atLeast('statement.import.from.names', 1, (input.names ?? []).map(statement_import_from$140_names$item))
@@ -91830,26 +91854,24 @@ const type_expression_instantiation_nullable$232 = (
 	});
 };
 const type_primitive_boolean$230 = (
-	input: PathInput<PythonMap, 'type.primitive.boolean', 'boolean'>
+	input: PathInput<PythonMap, 'type.primitive.boolean'>
 ): ReturnType<typeof b.type> => {
 	refuseUnheld('type.primitive.boolean', input);
 	return b.type(b.identifier('bool'));
 };
 const type_primitive_floating_float64$230 = (
-	input: PathInput<PythonMap, 'type.primitive.floating.float64', 'float64'>
+	input: PathInput<PythonMap, 'type.primitive.floating.float64'>
 ): ReturnType<typeof b.type> => {
 	refuseUnheld('type.primitive.floating.float64', input);
 	return b.type(b.identifier('float'));
 };
 const type_primitive_integral$230 = (
-	input: PathInput<PythonMap, 'type.primitive.integral', 'integral'>
+	input: PathInput<PythonMap, 'type.primitive.integral'>
 ): ReturnType<typeof b.type> => {
 	refuseUnheld('type.primitive.integral', input);
 	return b.type(b.identifier('int'));
 };
-const type_primitive_string$230 = (
-	input: PathInput<PythonMap, 'type.primitive.string', 'primitive.string'>
-): ReturnType<typeof b.type> => {
+const type_primitive_string$230 = (input: PathInput<PythonMap, 'type.primitive.string'>): ReturnType<typeof b.type> => {
 	refuseUnheld('type.primitive.string', input);
 	return b.type(b.identifier('str'));
 };

@@ -134,6 +134,20 @@
     ]
   },
   {
+    "type": "case_label",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "case_label_constant",
+        "named": true
+      },
+      {
+        "type": "case_label_pattern",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "catch_type",
     "named": true,
     "subtypes": [
@@ -143,6 +157,38 @@
       },
       {
         "type": "union_type",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "character_literal",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "character_literal_escaped",
+        "named": true
+      },
+      {
+        "type": "character_literal_plain",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "character_literal_escaped",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "character_literal_escaped_octal",
+        "named": true
+      },
+      {
+        "type": "character_literal_escaped_simple",
+        "named": true
+      },
+      {
+        "type": "character_literal_escaped_unicode_fixed",
         "named": true
       }
     ]
@@ -1259,7 +1305,7 @@
     }
   },
   {
-    "type": "case_label",
+    "type": "case_label_constant",
     "named": true,
     "fields": {
       "default_label": {
@@ -1272,6 +1318,22 @@
           }
         ]
       },
+      "labels": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "case_label_pattern",
+    "named": true,
+    "fields": {
       "guard": {
         "multiple": false,
         "required": false,
@@ -1286,10 +1348,6 @@
         "multiple": true,
         "required": true,
         "types": [
-          {
-            "type": "expression",
-            "named": true
-          },
           {
             "type": "pattern",
             "named": true
@@ -5619,7 +5677,19 @@
     "named": false
   },
   {
-    "type": "character_literal",
+    "type": "character_literal_escaped_octal",
+    "named": true
+  },
+  {
+    "type": "character_literal_escaped_simple",
+    "named": true
+  },
+  {
+    "type": "character_literal_escaped_unicode_fixed",
+    "named": true
+  },
+  {
+    "type": "character_literal_plain",
     "named": true
   },
   {

@@ -918,8 +918,8 @@ const route32 = (node: any): any => {
 	const implements1_1 = isNode(implements1_0) ? implements1_0.trait() : undefined;
 	const implements_c0 = presentValue(implements0_1);
 	const implements_c1 = presentValue(implements1_1);
-	const implements_f0 = implements_c0 !== undefined && (Array.isArray(implements_c0) || open0(implements_c0) !== unfit);
-	const implements_f1 = implements_c1 !== undefined && (Array.isArray(implements_c1) || open0(implements_c1) !== unfit);
+	const implements_f0 = implements_c0 !== undefined;
+	const implements_f1 = implements_c1 !== undefined;
 	const implements_at =
 		implements_c0 !== undefined && implements_f0
 			? 0
@@ -18730,8 +18730,8 @@ const declaration_type_type_alias$207 = (
 	const value_c0 = presentValue(value0_0);
 	const bounds_c0 = presentValue(bounds0_2);
 	const bounds_c1 = presentValue(bounds1_2);
-	const bounds_f0 = bounds_c0 !== undefined && (Array.isArray(bounds_c0) || open0(bounds_c0) !== unfit);
-	const bounds_f1 = bounds_c1 !== undefined && (Array.isArray(bounds_c1) || open0(bounds_c1) !== unfit);
+	const bounds_f0 = bounds_c0 !== undefined;
+	const bounds_f1 = bounds_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const value_value = value_c0 !== undefined ? value_c0 : undefined;
@@ -18826,7 +18826,7 @@ const declaration_type_type_alias_associated$214 = (
 	const typeParameters_c0 = presentValue(typeParameters0_0);
 	const bounds_c0 = presentValue(bounds0_2);
 	const bounds_c1 = presentValue(bounds1_0);
-	const bounds_f0 = bounds_c0 !== undefined && (Array.isArray(bounds_c0) || open0(bounds_c0) !== unfit);
+	const bounds_f0 = bounds_c0 !== undefined;
 	const bounds_f1 = bounds_c1 !== undefined && (Array.isArray(bounds_c1) || open26(bounds_c1) !== unfit);
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -18933,8 +18933,8 @@ const declaration_type_type_alias_private$207 = (
 	const value_c0 = presentValue(value0_0);
 	const bounds_c0 = presentValue(bounds0_2);
 	const bounds_c1 = presentValue(bounds1_2);
-	const bounds_f0 = bounds_c0 !== undefined && (Array.isArray(bounds_c0) || open0(bounds_c0) !== unfit);
-	const bounds_f1 = bounds_c1 !== undefined && (Array.isArray(bounds_c1) || open0(bounds_c1) !== unfit);
+	const bounds_f0 = bounds_c0 !== undefined;
+	const bounds_f1 = bounds_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const value_value = value_c0 !== undefined ? value_c0 : undefined;
@@ -19026,8 +19026,8 @@ const declaration_type_type_alias_public$207 = (
 	const value_c0 = presentValue(value0_0);
 	const bounds_c0 = presentValue(bounds0_2);
 	const bounds_c1 = presentValue(bounds1_2);
-	const bounds_f0 = bounds_c0 !== undefined && (Array.isArray(bounds_c0) || open0(bounds_c0) !== unfit);
-	const bounds_f1 = bounds_c1 !== undefined && (Array.isArray(bounds_c1) || open0(bounds_c1) !== unfit);
+	const bounds_f0 = bounds_c0 !== undefined;
+	const bounds_f1 = bounds_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const value_value = value_c0 !== undefined ? value_c0 : undefined;
@@ -19140,8 +19140,8 @@ const declaration_type_type_alias_public_internal$207 = (
 	const value_c0 = presentValue(value0_0);
 	const bounds_c0 = presentValue(bounds0_2);
 	const bounds_c1 = presentValue(bounds1_2);
-	const bounds_f0 = bounds_c0 !== undefined && (Array.isArray(bounds_c0) || open0(bounds_c0) !== unfit);
-	const bounds_f1 = bounds_c1 !== undefined && (Array.isArray(bounds_c1) || open0(bounds_c1) !== unfit);
+	const bounds_f0 = bounds_c0 !== undefined;
+	const bounds_f1 = bounds_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const value_value = value_c0 !== undefined ? value_c0 : undefined;
@@ -19254,8 +19254,8 @@ const declaration_type_type_alias_public_parent$207 = (
 	const value_c0 = presentValue(value0_0);
 	const bounds_c0 = presentValue(bounds0_2);
 	const bounds_c1 = presentValue(bounds1_2);
-	const bounds_f0 = bounds_c0 !== undefined && (Array.isArray(bounds_c0) || open0(bounds_c0) !== unfit);
-	const bounds_f1 = bounds_c1 !== undefined && (Array.isArray(bounds_c1) || open0(bounds_c1) !== unfit);
+	const bounds_f0 = bounds_c0 !== undefined;
+	const bounds_f1 = bounds_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const value_value = value_c0 !== undefined ? value_c0 : undefined;
@@ -19369,8 +19369,8 @@ const declaration_type_type_alias_public_restricted$207 = (
 	const path_c0 = presentValue(path0_4);
 	const bounds_c0 = presentValue(bounds0_2);
 	const bounds_c1 = presentValue(bounds1_2);
-	const bounds_f0 = bounds_c0 !== undefined && (Array.isArray(bounds_c0) || open0(bounds_c0) !== unfit);
-	const bounds_f1 = bounds_c1 !== undefined && (Array.isArray(bounds_c1) || open0(bounds_c1) !== unfit);
+	const bounds_f0 = bounds_c0 !== undefined;
+	const bounds_f1 = bounds_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const value_value = value_c0 !== undefined ? value_c0 : undefined;
@@ -21667,9 +21667,7 @@ const identifier_qualified$260 = (
 		(Array.isArray(qualifier_c0)
 			? qualifier_c0.every((at: any) => open46(at) !== unfit)
 			: open46(qualifier_c0) !== unfit);
-	const name_f0 =
-		name_c0 !== undefined &&
-		(Array.isArray(name_c0) ? name_c0.every((at: any) => open0(at) !== unfit) : open0(name_c0) !== unfit);
+	const name_f0 = name_c0 !== undefined;
 	const fallback_need = (qualifier_c0 !== undefined && !qualifier_f0) || (name_c0 !== undefined && !name_f0);
 	const fallback = fallback_need
 		? (() => {
@@ -21694,11 +21692,7 @@ const identifier_qualified$260 = (
 		(Array.isArray(qualifier_c1)
 			? qualifier_c1.every((at: any) => open46(at) !== unfit)
 			: open46(qualifier_c1) !== unfit);
-	const qualifier_f2 =
-		qualifier_c2 !== undefined &&
-		(Array.isArray(qualifier_c2)
-			? qualifier_c2.every((at: any) => open0(at) !== unfit)
-			: open0(qualifier_c2) !== unfit);
+	const qualifier_f2 = qualifier_c2 !== undefined;
 	const name_f1 =
 		name_c1 !== undefined &&
 		(Array.isArray(name_c1) ? name_c1.every((at: any) => open34(at) !== unfit) : open34(name_c1) !== unfit);

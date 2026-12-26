@@ -129,11 +129,11 @@ import {
 	_slotRe_buildImaginaryLiteralFloatHex_content,
 	_slotRe_buildIntLiteralBinary_radix_prefix,
 	_slotRe_buildIntLiteralBinary_content,
-	_slotRe_buildIntLiteralOctal_radix_prefix,
-	_slotRe_buildIntLiteralOctal_content,
-	_slotRe_buildIntLiteralLegacyOctal_content,
 	_slotRe_buildIntLiteralHex_radix_prefix,
 	_slotRe_buildIntLiteralHex_content,
+	_slotRe_buildIntLiteralOctalPrefixed_radix_prefix,
+	_slotRe_buildIntLiteralOctalPrefixed_content,
+	_slotRe_buildIntLiteralOctalLegacy_content,
 	_slotRe_buildRuneLiteralPlain_content,
 	_slotRe_buildRuneLiteralEscapedHex_content,
 	_slotRe_buildRuneLiteralEscapedOctal_content,
@@ -1284,7 +1284,7 @@ function withFunctionDeclaration(node: object, setter: string, args: readonly un
 						{
 							slot: 'body',
 							kind: TSKindId.Block as const,
-							items: 'statementList',
+							items: 'statements',
 							nests: true,
 							optional: true,
 							empty: () => buildBlock(),
@@ -1652,7 +1652,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 						{
 							slot: 'body',
 							kind: TSKindId.Block as const,
-							items: 'statementList',
+							items: 'statements',
 							nests: true,
 							optional: true,
 							empty: () => buildBlock(),
@@ -2561,11 +2561,11 @@ function withTypeDeclaration(node: object, setter: string, args: readonly unknow
 export function buildTypeSpec<
 	NameSlot extends T.TypeSpec.Config['name'],
 	TypeParametersSlot extends T.TypeSpec.Config['typeParameters'],
-	TypeSlot extends T.TypeSpec.Config['type']
+	ValueSlot extends T.TypeSpec.Config['value']
 >(
 	config: RefusingConfig<
 		T.TypeSpec.Config,
-		{ name: NameSlot; typeParameters: TypeParametersSlot; type: TypeSlot },
+		{ name: NameSlot; typeParameters: TypeParametersSlot; value: ValueSlot },
 		T.TypeSpec
 	>
 ): T.TypeSpec.Bound;
@@ -2584,17 +2584,17 @@ export function buildTypeSpec(config: T.TypeSpec.Config): T.TypeSpec.Bound {
 					),
 		TSKindId.TypeParameterList
 	);
-	const _type = kindIdStorage<NonNullable<T.TypeSpec['_type']>>(config.type);
+	const _value = kindIdStorage<NonNullable<T.TypeSpec['_value']>>(config.value);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_spec', { name: _name, typeParameters: _type_parameters, type: _type });
+		admitChildren(handle, 'type_spec', { name: _name, typeParameters: _type_parameters, value: _value });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeSpec as const, { _name, _type_parameters, _type });
+	handle?.verifyStored?.(TSKindId.TypeSpec as const, { _name, _type_parameters, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeSpec as const);
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _type_parameters);
-		storeCell(arena, record, 4, _type);
+		storeCell(arena, record, 4, _value);
 		const node = arena.view(record);
 		return node as unknown as T.TypeSpec.Bound;
 	});
@@ -2615,17 +2615,17 @@ function buildTypeSpec$patch(source: object, config: T.TypeSpec.Config): T.TypeS
 					),
 		TSKindId.TypeParameterList
 	);
-	const _type = kindIdStorage<NonNullable<T.TypeSpec['_type']>>(config.type);
+	const _value = kindIdStorage<NonNullable<T.TypeSpec['_value']>>(config.value);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_spec', { name: _name, typeParameters: _type_parameters, type: _type });
+		admitChildren(handle, 'type_spec', { name: _name, typeParameters: _type_parameters, value: _value });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeSpec as const, { _name, _type_parameters, _type });
+	handle?.verifyStored?.(TSKindId.TypeSpec as const, { _name, _type_parameters, _value });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeSpec as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 3, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.TypeSpec.Bound;
 	});
@@ -2635,14 +2635,14 @@ function buildTypeSpec$set(
 	...[slot, input]:
 		| ['name', Partial<T.TypeSpec.Config>]
 		| ['typeParameters', Partial<T.TypeSpec.Config>]
-		| ['type', Partial<T.TypeSpec.Config>]
+		| ['value', Partial<T.TypeSpec.Config>]
 ): T.TypeSpec.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'name':
 			case 'typeParameters':
-			case 'type':
+			case 'value':
 				return buildTypeSpec$patch(source, { ...(inputs.config as T.TypeSpec.Config), ...input });
 		}
 	}
@@ -2675,10 +2675,17 @@ function buildTypeSpec$set(
 				_type_parameters
 			) as unknown as T.TypeSpec.Bound;
 		}
-		case 'type': {
+		case 'value': {
 			const config = input;
-			const _type = kindIdStorage<NonNullable<T.TypeSpec['_type']>>(config.type);
-			return setSlot(source, TSKindId.TypeSpec as const, 'type_spec', 2, 'type', _type) as unknown as T.TypeSpec.Bound;
+			const _value = kindIdStorage<NonNullable<T.TypeSpec['_value']>>(config.value);
+			return setSlot(
+				source,
+				TSKindId.TypeSpec as const,
+				'type_spec',
+				2,
+				'value',
+				_value
+			) as unknown as T.TypeSpec.Bound;
 		}
 	}
 }
@@ -2730,9 +2737,9 @@ function withTypeSpec(node: object, setter: string, args: readonly unknown[]): u
 				],
 				TSKindId.TypeParameterList
 			);
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.TypeSpec.Config>['type']>) =>
-				rebuilt(node, handle, () => buildTypeSpec$set(node, 'type', { type: value }))
+		case 'value':
+			return applySetter(args, (value: Admit<NonNullable<T.TypeSpec.Config>['value']>) =>
+				rebuilt(node, handle, () => buildTypeSpec$set(node, 'value', { value: value }))
 			);
 	}
 	throw new Error(`type_spec has no $with.${setter}`);
@@ -4305,32 +4312,32 @@ export function buildBlock(...args: unknown[]) {
 		: _buildBlock((buildStatementList as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildBlock>[0]);
 }
 function _buildBlock(value?: Admit<T.StatementList>): T.Block.Bound {
-	const _statement_list = hydrateStored(value);
-	const listView = ownerView(_statement_list, '_item');
-	if (listView.length === undefined) refuseParsedStub('_statement_list');
+	const _statements = hydrateStored(value);
+	const listView = ownerView(_statements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'block', { statementList: _statement_list });
+	if (handle !== undefined) admitChildren(handle, 'block', { statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Block as const, { _statement_list });
+	handle?.verifyStored?.(TSKindId.Block as const, { _statements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Block as const);
-		storeCell(arena, record, 2, _statement_list);
-		const node = arena.view(record, 2, _statement_list);
+		storeCell(arena, record, 2, _statements);
+		const node = arena.view(record, 2, _statements);
 		return node as unknown as T.Block.Bound;
 	});
 }
 
 function _buildBlock$patch(source: object, value?: Admit<T.StatementList>): T.Block.Bound {
-	const _statement_list = hydrateStored(value);
-	const listView = ownerView(_statement_list, '_item');
-	if (listView.length === undefined) refuseParsedStub('_statement_list');
+	const _statements = hydrateStored(value);
+	const listView = ownerView(_statements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'block', { statementList: _statement_list });
+	if (handle !== undefined) admitChildren(handle, 'block', { statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Block as const, { _statement_list });
+	handle?.verifyStored?.(TSKindId.Block as const, { _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Block as const);
-		const carried = carriedSlot(source, 'statementList', _statement_list);
+		const carried = carriedSlot(source, 'statements', _statements);
 		patchCell(arena, record, 2, carried);
 		const node = arena.view(record, 2, carried);
 		return node as unknown as T.Block.Bound;
@@ -4339,11 +4346,11 @@ function _buildBlock$patch(source: object, value?: Admit<T.StatementList>): T.Bl
 function withBlock(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'statementList':
+		case 'statements':
 			return hoistedWith(
 				node,
-				'statementList',
-				'_statement_list',
+				'statements',
+				'_statements',
 				'items',
 				true,
 				undefined,
@@ -4356,7 +4363,7 @@ function withBlock(node: object, setter: string, args: readonly unknown[]): unkn
 								node,
 								args,
 								{
-									slot: 'statementList',
+									slot: 'statements',
 									kind: TSKindId.StatementList as const,
 									items: 'items',
 									optional: true,
@@ -4875,31 +4882,31 @@ function withDecStatement(node: object, setter: string, args: readonly unknown[]
 }
 
 export function buildShortVarDeclaration<
-	LeftSlot extends T.ShortVarDeclaration.Config['left'],
-	RightSlot extends T.ShortVarDeclaration.Config['right']
+	NamesSlot extends T.ShortVarDeclaration.Config['names'],
+	ValuesSlot extends T.ShortVarDeclaration.Config['values']
 >(
-	config: RefusingConfig<T.ShortVarDeclaration.Config, { left: LeftSlot; right: RightSlot }>
+	config: RefusingConfig<T.ShortVarDeclaration.Config, { names: NamesSlot; values: ValuesSlot }>
 ): T.ShortVarDeclaration.Bound;
 export function buildShortVarDeclaration(config: T.ShortVarDeclaration.Config): T.ShortVarDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ShortVarDeclaration, [config]);
-	const _left = wrapHoisted(
-		config.left,
+	const _names = wrapHoisted(
+		config.names,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
-	const _right = wrapHoisted(
-		config.right,
+	const _values = wrapHoisted(
+		config.values,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'short_var_declaration', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'short_var_declaration', { names: _names, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ShortVarDeclaration as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.ShortVarDeclaration as const, { _names, _values });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ShortVarDeclaration as const);
-		storeCell(arena, record, 2, _left);
-		storeCell(arena, record, 3, _right);
+		storeCell(arena, record, 2, _names);
+		storeCell(arena, record, 3, _values);
 		const node = arena.view(record);
 		return node as unknown as T.ShortVarDeclaration.Bound;
 	});
@@ -4910,45 +4917,45 @@ function buildShortVarDeclaration$patch(
 	config: T.ShortVarDeclaration.Config
 ): T.ShortVarDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ShortVarDeclaration, [config]);
-	const _left = wrapHoisted(
-		config.left,
+	const _names = wrapHoisted(
+		config.names,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
-	const _right = wrapHoisted(
-		config.right,
+	const _values = wrapHoisted(
+		config.values,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'short_var_declaration', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'short_var_declaration', { names: _names, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ShortVarDeclaration as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.ShortVarDeclaration as const, { _names, _values });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ShortVarDeclaration as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'names', _names));
+		patchCell(arena, record, 3, carriedSlot(source, 'values', _values));
 		const node = arena.view(record);
 		return node as unknown as T.ShortVarDeclaration.Bound;
 	});
 }
 function buildShortVarDeclaration$set(
 	source: object,
-	...[slot, input]: ['left', Partial<T.ShortVarDeclaration.Config>] | ['right', Partial<T.ShortVarDeclaration.Config>]
+	...[slot, input]: ['names', Partial<T.ShortVarDeclaration.Config>] | ['values', Partial<T.ShortVarDeclaration.Config>]
 ): T.ShortVarDeclaration.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'left':
-			case 'right':
+			case 'names':
+			case 'values':
 				return buildShortVarDeclaration$patch(source, { ...(inputs.config as T.ShortVarDeclaration.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'left': {
+		case 'names': {
 			const config = input;
-			const _left = wrapHoisted(
-				config.left,
+			const _names = wrapHoisted(
+				config.names,
 				(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 				TSKindId.ExpressionList
 			);
@@ -4957,14 +4964,14 @@ function buildShortVarDeclaration$set(
 				TSKindId.ShortVarDeclaration as const,
 				'short_var_declaration',
 				0,
-				'left',
-				_left
+				'names',
+				_names
 			) as unknown as T.ShortVarDeclaration.Bound;
 		}
-		case 'right': {
+		case 'values': {
 			const config = input;
-			const _right = wrapHoisted(
-				config.right,
+			const _values = wrapHoisted(
+				config.values,
 				(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 				TSKindId.ExpressionList
 			);
@@ -4973,8 +4980,8 @@ function buildShortVarDeclaration$set(
 				TSKindId.ShortVarDeclaration as const,
 				'short_var_declaration',
 				1,
-				'right',
-				_right
+				'values',
+				_values
 			) as unknown as T.ShortVarDeclaration.Bound;
 		}
 	}
@@ -4982,11 +4989,11 @@ function buildShortVarDeclaration$set(
 function withShortVarDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'left':
+		case 'names':
 			return hoistedWith(
 				node,
-				'left',
-				'_left',
+				'names',
+				'_names',
 				'expressions',
 				false,
 				undefined,
@@ -4999,14 +5006,14 @@ function withShortVarDeclaration(node: object, setter: string, args: readonly un
 								node,
 								args,
 								{
-									slot: 'left',
+									slot: 'names',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
 									make: buildExpressionList
 								},
-								(value: Admit<NonNullable<T.ShortVarDeclaration.Config>['left']>) =>
-									buildShortVarDeclaration$set(node, 'left', { left: value })
+								(value: Admit<NonNullable<T.ShortVarDeclaration.Config>['names']>) =>
+									buildShortVarDeclaration$set(node, 'names', { names: value })
 							)
 						)
 					),
@@ -5017,11 +5024,11 @@ function withShortVarDeclaration(node: object, setter: string, args: readonly un
 				],
 				TSKindId.ExpressionList
 			);
-		case 'right':
+		case 'values':
 			return hoistedWith(
 				node,
-				'right',
-				'_right',
+				'values',
+				'_values',
 				'expressions',
 				false,
 				undefined,
@@ -5034,14 +5041,14 @@ function withShortVarDeclaration(node: object, setter: string, args: readonly un
 								node,
 								args,
 								{
-									slot: 'right',
+									slot: 'values',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
 									make: buildExpressionList
 								},
-								(value: Admit<NonNullable<T.ShortVarDeclaration.Config>['right']>) =>
-									buildShortVarDeclaration$set(node, 'right', { right: value })
+								(value: Admit<NonNullable<T.ShortVarDeclaration.Config>['values']>) =>
+									buildShortVarDeclaration$set(node, 'values', { values: value })
 							)
 						)
 					),
@@ -5351,28 +5358,28 @@ export function buildReturnStatement(...args: unknown[]) {
 			);
 }
 function _buildReturnStatement(value?: Admit<T.ExpressionList>): T.ReturnStatement.Bound {
-	const _expression_list = value;
+	const _values = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'return_statement', { expressionList: _expression_list });
+	if (handle !== undefined) admitChildren(handle, 'return_statement', { values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ReturnStatement as const, { _expression_list });
+	handle?.verifyStored?.(TSKindId.ReturnStatement as const, { _values });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReturnStatement as const);
-		storeCell(arena, record, 2, _expression_list);
+		storeCell(arena, record, 2, _values);
 		const node = arena.view(record);
 		return node as unknown as T.ReturnStatement.Bound;
 	});
 }
 
 function _buildReturnStatement$patch(source: object, value?: Admit<T.ExpressionList>): T.ReturnStatement.Bound {
-	const _expression_list = value;
+	const _values = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'return_statement', { expressionList: _expression_list });
+	if (handle !== undefined) admitChildren(handle, 'return_statement', { values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ReturnStatement as const, { _expression_list });
+	handle?.verifyStored?.(TSKindId.ReturnStatement as const, { _values });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ReturnStatement as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'expressionList', _expression_list));
+		patchCell(arena, record, 2, carriedSlot(source, 'values', _values));
 		const node = arena.view(record);
 		return node as unknown as T.ReturnStatement.Bound;
 	});
@@ -5380,11 +5387,11 @@ function _buildReturnStatement$patch(source: object, value?: Admit<T.ExpressionL
 function withReturnStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'expressionList':
+		case 'values':
 			return hoistedWith(
 				node,
-				'expressionList',
-				'_expression_list',
+				'values',
+				'_values',
 				'expressions',
 				true,
 				undefined,
@@ -5397,7 +5404,7 @@ function withReturnStatement(node: object, setter: string, args: readonly unknow
 								node,
 								args,
 								{
-									slot: 'expressionList',
+									slot: 'values',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: true,
@@ -5699,7 +5706,7 @@ function withIfStatement(node: object, setter: string, args: readonly unknown[])
 				node,
 				'consequence',
 				'_consequence',
-				'statementList',
+				'statements',
 				false,
 				undefined,
 				handle,
@@ -5713,7 +5720,7 @@ function withIfStatement(node: object, setter: string, args: readonly unknown[])
 								{
 									slot: 'consequence',
 									kind: TSKindId.Block as const,
-									items: 'statementList',
+									items: 'statements',
 									nests: true,
 									optional: false,
 									make: buildBlock
@@ -6005,32 +6012,32 @@ function withExpressionSwitchStatement(node: object, setter: string, args: reado
 }
 
 export function buildExpressionCase<
-	ValueSlot extends T.ExpressionCase.Config['value'],
-	StatementListSlot extends T.ExpressionCase.Config['statementList']
+	LabelsSlot extends T.ExpressionCase.Config['labels'],
+	StatementsSlot extends T.ExpressionCase.Config['statements']
 >(
-	config: RefusingConfig<T.ExpressionCase.Config, { value: ValueSlot; statementList: StatementListSlot }>
+	config: RefusingConfig<T.ExpressionCase.Config, { labels: LabelsSlot; statements: StatementsSlot }>
 ): T.ExpressionCase.Bound;
 export function buildExpressionCase(config: T.ExpressionCase.Config): T.ExpressionCase.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionCase, [config]);
-	const _value = wrapHoisted(
-		config.value,
+	const _labels = wrapHoisted(
+		config.labels,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
-	const _statement_list = wrapHoisted(
-		config.statementList,
+	const _statements = wrapHoisted(
+		config.statements,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.StatementList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'expression_case', { value: _value, statementList: _statement_list });
+	if (handle !== undefined) admitChildren(handle, 'expression_case', { labels: _labels, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExpressionCase as const, { _value, _statement_list });
+	handle?.verifyStored?.(TSKindId.ExpressionCase as const, { _labels, _statements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExpressionCase as const);
-		storeCell(arena, record, 2, _value);
-		storeCell(arena, record, 3, _statement_list);
+		storeCell(arena, record, 2, _labels);
+		storeCell(arena, record, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.ExpressionCase.Bound;
 	});
@@ -6038,46 +6045,46 @@ export function buildExpressionCase(config: T.ExpressionCase.Config): T.Expressi
 
 function buildExpressionCase$patch(source: object, config: T.ExpressionCase.Config): T.ExpressionCase.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionCase, [config]);
-	const _value = wrapHoisted(
-		config.value,
+	const _labels = wrapHoisted(
+		config.labels,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
-	const _statement_list = wrapHoisted(
-		config.statementList,
+	const _statements = wrapHoisted(
+		config.statements,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.StatementList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'expression_case', { value: _value, statementList: _statement_list });
+	if (handle !== undefined) admitChildren(handle, 'expression_case', { labels: _labels, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExpressionCase as const, { _value, _statement_list });
+	handle?.verifyStored?.(TSKindId.ExpressionCase as const, { _labels, _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExpressionCase as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 3, carriedSlot(source, 'statementList', _statement_list));
+		patchCell(arena, record, 2, carriedSlot(source, 'labels', _labels));
+		patchCell(arena, record, 3, carriedSlot(source, 'statements', _statements));
 		const node = arena.view(record);
 		return node as unknown as T.ExpressionCase.Bound;
 	});
 }
 function buildExpressionCase$set(
 	source: object,
-	...[slot, input]: ['value', Partial<T.ExpressionCase.Config>] | ['statementList', Partial<T.ExpressionCase.Config>]
+	...[slot, input]: ['labels', Partial<T.ExpressionCase.Config>] | ['statements', Partial<T.ExpressionCase.Config>]
 ): T.ExpressionCase.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'value':
-			case 'statementList':
+			case 'labels':
+			case 'statements':
 				return buildExpressionCase$patch(source, { ...(inputs.config as T.ExpressionCase.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'value': {
+		case 'labels': {
 			const config = input;
-			const _value = wrapHoisted(
-				config.value,
+			const _labels = wrapHoisted(
+				config.labels,
 				(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 				TSKindId.ExpressionList
 			);
@@ -6086,14 +6093,14 @@ function buildExpressionCase$set(
 				TSKindId.ExpressionCase as const,
 				'expression_case',
 				0,
-				'value',
-				_value
+				'labels',
+				_labels
 			) as unknown as T.ExpressionCase.Bound;
 		}
-		case 'statementList': {
+		case 'statements': {
 			const config = input;
-			const _statement_list = wrapHoisted(
-				config.statementList,
+			const _statements = wrapHoisted(
+				config.statements,
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
@@ -6105,8 +6112,8 @@ function buildExpressionCase$set(
 				TSKindId.ExpressionCase as const,
 				'expression_case',
 				1,
-				'statementList',
-				_statement_list
+				'statements',
+				_statements
 			) as unknown as T.ExpressionCase.Bound;
 		}
 	}
@@ -6114,11 +6121,11 @@ function buildExpressionCase$set(
 function withExpressionCase(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'value':
+		case 'labels':
 			return hoistedWith(
 				node,
-				'value',
-				'_value',
+				'labels',
+				'_labels',
 				'expressions',
 				false,
 				undefined,
@@ -6131,14 +6138,14 @@ function withExpressionCase(node: object, setter: string, args: readonly unknown
 								node,
 								args,
 								{
-									slot: 'value',
+									slot: 'labels',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
 									make: buildExpressionList
 								},
-								(value: Admit<NonNullable<T.ExpressionCase.Config>['value']>) =>
-									buildExpressionCase$set(node, 'value', { value: value })
+								(value: Admit<NonNullable<T.ExpressionCase.Config>['labels']>) =>
+									buildExpressionCase$set(node, 'labels', { labels: value })
 							)
 						)
 					),
@@ -6149,11 +6156,11 @@ function withExpressionCase(node: object, setter: string, args: readonly unknown
 				],
 				TSKindId.ExpressionList
 			);
-		case 'statementList':
+		case 'statements':
 			return hoistedWith(
 				node,
-				'statementList',
-				'_statement_list',
+				'statements',
+				'_statements',
 				'items',
 				true,
 				undefined,
@@ -6166,14 +6173,14 @@ function withExpressionCase(node: object, setter: string, args: readonly unknown
 								node,
 								args,
 								{
-									slot: 'statementList',
+									slot: 'statements',
 									kind: TSKindId.StatementList as const,
 									items: 'items',
 									optional: true,
 									make: buildStatementList
 								},
-								(value?: Admit<NonNullable<T.ExpressionCase.Config>['statementList']>) =>
-									buildExpressionCase$set(node, 'statementList', { statementList: value })
+								(value?: Admit<NonNullable<T.ExpressionCase.Config>['statements']>) =>
+									buildExpressionCase$set(node, 'statements', { statements: value })
 							)
 						)
 					),
@@ -6254,32 +6261,32 @@ export function buildDefaultCase(...args: unknown[]) {
 			);
 }
 function _buildDefaultCase(value?: Admit<T.StatementList>): T.DefaultCase.Bound {
-	const _statement_list = hydrateStored(value);
-	const listView = ownerView(_statement_list, '_item');
-	if (listView.length === undefined) refuseParsedStub('_statement_list');
+	const _statements = hydrateStored(value);
+	const listView = ownerView(_statements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'default_case', { statementList: _statement_list });
+	if (handle !== undefined) admitChildren(handle, 'default_case', { statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DefaultCase as const, { _statement_list });
+	handle?.verifyStored?.(TSKindId.DefaultCase as const, { _statements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DefaultCase as const);
-		storeCell(arena, record, 2, _statement_list);
-		const node = arena.view(record, 2, _statement_list);
+		storeCell(arena, record, 2, _statements);
+		const node = arena.view(record, 2, _statements);
 		return node as unknown as T.DefaultCase.Bound;
 	});
 }
 
 function _buildDefaultCase$patch(source: object, value?: Admit<T.StatementList>): T.DefaultCase.Bound {
-	const _statement_list = hydrateStored(value);
-	const listView = ownerView(_statement_list, '_item');
-	if (listView.length === undefined) refuseParsedStub('_statement_list');
+	const _statements = hydrateStored(value);
+	const listView = ownerView(_statements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'default_case', { statementList: _statement_list });
+	if (handle !== undefined) admitChildren(handle, 'default_case', { statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DefaultCase as const, { _statement_list });
+	handle?.verifyStored?.(TSKindId.DefaultCase as const, { _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DefaultCase as const);
-		const carried = carriedSlot(source, 'statementList', _statement_list);
+		const carried = carriedSlot(source, 'statements', _statements);
 		patchCell(arena, record, 2, carried);
 		const node = arena.view(record, 2, carried);
 		return node as unknown as T.DefaultCase.Bound;
@@ -6288,11 +6295,11 @@ function _buildDefaultCase$patch(source: object, value?: Admit<T.StatementList>)
 function withDefaultCase(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'statementList':
+		case 'statements':
 			return hoistedWith(
 				node,
-				'statementList',
-				'_statement_list',
+				'statements',
+				'_statements',
 				'items',
 				true,
 				undefined,
@@ -6305,7 +6312,7 @@ function withDefaultCase(node: object, setter: string, args: readonly unknown[])
 								node,
 								args,
 								{
-									slot: 'statementList',
+									slot: 'statements',
 									kind: TSKindId.StatementList as const,
 									items: 'items',
 									optional: true,
@@ -6330,21 +6337,21 @@ function withDefaultCase(node: object, setter: string, args: readonly unknown[])
 
 export function buildTypeSwitchStatement<
 	InitializerSlot extends T.TypeSwitchStatement.Config['initializer'],
-	AliasSlot extends T.TypeSwitchStatement.Config['alias'],
+	NameSlot extends T.TypeSwitchStatement.Config['name'],
 	ValueSlot extends T.TypeSwitchStatement.Config['value'],
 	CasesSlot extends T.TypeSwitchStatement.Config['cases']
 >(
 	config: RefusingConfig<
 		T.TypeSwitchStatement.Config,
-		{ initializer: InitializerSlot; alias: AliasSlot; value: ValueSlot; cases: CasesSlot },
+		{ initializer: InitializerSlot; name: NameSlot; value: ValueSlot; cases: CasesSlot },
 		T.TypeSwitchStatement
 	>
 ): T.TypeSwitchStatement.Bound;
 export function buildTypeSwitchStatement(config: T.TypeSwitchStatement.Config): T.TypeSwitchStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeSwitchStatement, [config]);
 	const _initializer = config.initializer;
-	const _alias = wrapHoisted(
-		config.alias,
+	const _name = wrapHoisted(
+		config.name,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
@@ -6355,16 +6362,16 @@ export function buildTypeSwitchStatement(config: T.TypeSwitchStatement.Config): 
 	if (handle !== undefined)
 		admitChildren(handle, 'type_switch_statement', {
 			initializer: _initializer,
-			alias: _alias,
+			name: _name,
 			value: _value,
 			cases: _cases
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeSwitchStatement as const, { _initializer, _alias, _value, _cases });
+	handle?.verifyStored?.(TSKindId.TypeSwitchStatement as const, { _initializer, _name, _value, _cases });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeSwitchStatement as const);
 		storeCell(arena, record, 2, _initializer);
-		storeCell(arena, record, 3, _alias);
+		storeCell(arena, record, 3, _name);
 		storeCell(arena, record, 4, _value);
 		storeList(arena, record, 5, _cases);
 		const node = arena.view(record);
@@ -6378,8 +6385,8 @@ function buildTypeSwitchStatement$patch(
 ): T.TypeSwitchStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeSwitchStatement, [config]);
 	const _initializer = config.initializer;
-	const _alias = wrapHoisted(
-		config.alias,
+	const _name = wrapHoisted(
+		config.name,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
@@ -6390,16 +6397,16 @@ function buildTypeSwitchStatement$patch(
 	if (handle !== undefined)
 		admitChildren(handle, 'type_switch_statement', {
 			initializer: _initializer,
-			alias: _alias,
+			name: _name,
 			value: _value,
 			cases: _cases
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeSwitchStatement as const, { _initializer, _alias, _value, _cases });
+	handle?.verifyStored?.(TSKindId.TypeSwitchStatement as const, { _initializer, _name, _value, _cases });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeSwitchStatement as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'initializer', _initializer));
-		patchCell(arena, record, 3, carriedSlot(source, 'alias', _alias));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 4, carriedSlot(source, 'value', _value));
 		patchList(arena, record, 5, _cases);
 		const node = arena.view(record);
@@ -6410,7 +6417,7 @@ function buildTypeSwitchStatement$set(
 	source: object,
 	...[slot, input]:
 		| ['initializer', Partial<T.TypeSwitchStatement.Config>]
-		| ['alias', Partial<T.TypeSwitchStatement.Config>]
+		| ['name', Partial<T.TypeSwitchStatement.Config>]
 		| ['value', Partial<T.TypeSwitchStatement.Config>]
 		| ['cases', Partial<T.TypeSwitchStatement.Config>]
 ): T.TypeSwitchStatement.Bound {
@@ -6418,7 +6425,7 @@ function buildTypeSwitchStatement$set(
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'initializer':
-			case 'alias':
+			case 'name':
 			case 'value':
 			case 'cases':
 				return buildTypeSwitchStatement$patch(source, { ...(inputs.config as T.TypeSwitchStatement.Config), ...input });
@@ -6437,10 +6444,10 @@ function buildTypeSwitchStatement$set(
 				_initializer
 			) as unknown as T.TypeSwitchStatement.Bound;
 		}
-		case 'alias': {
+		case 'name': {
 			const config = input;
-			const _alias = wrapHoisted(
-				config.alias,
+			const _name = wrapHoisted(
+				config.name,
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
@@ -6452,8 +6459,8 @@ function buildTypeSwitchStatement$set(
 				TSKindId.TypeSwitchStatement as const,
 				'type_switch_statement',
 				1,
-				'alias',
-				_alias
+				'name',
+				_name
 			) as unknown as T.TypeSwitchStatement.Bound;
 		}
 		case 'value': {
@@ -6489,11 +6496,11 @@ function withTypeSwitchStatement(node: object, setter: string, args: readonly un
 			return applySetter(args, (value?: Admit<T.SimpleStatement>) =>
 				rebuilt(node, handle, () => buildTypeSwitchStatement$set(node, 'initializer', { initializer: value }))
 			);
-		case 'alias':
+		case 'name':
 			return hoistedWith(
 				node,
-				'alias',
-				'_alias',
+				'name',
+				'_name',
 				'expressions',
 				true,
 				undefined,
@@ -6506,14 +6513,14 @@ function withTypeSwitchStatement(node: object, setter: string, args: readonly un
 								node,
 								args,
 								{
-									slot: 'alias',
+									slot: 'name',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: true,
 									make: buildExpressionList
 								},
-								(value?: Admit<NonNullable<T.TypeSwitchStatement.Config>['alias']>) =>
-									buildTypeSwitchStatement$set(node, 'alias', { alias: value })
+								(value?: Admit<NonNullable<T.TypeSwitchStatement.Config>['name']>) =>
+									buildTypeSwitchStatement$set(node, 'name', { name: value })
 							)
 						)
 					),
@@ -6540,27 +6547,27 @@ function withTypeSwitchStatement(node: object, setter: string, args: readonly un
 
 export function buildTypeCase<
 	LabelsSlot extends T.TypeCase.Config['labels'],
-	StatementListSlot extends T.TypeCase.Config['statementList']
+	StatementsSlot extends T.TypeCase.Config['statements']
 >(
-	config: RefusingConfig<T.TypeCase.Config, { labels: LabelsSlot; statementList: StatementListSlot }, T.TypeCase>
+	config: RefusingConfig<T.TypeCase.Config, { labels: LabelsSlot; statements: StatementsSlot }, T.TypeCase>
 ): T.TypeCase.Bound;
 export function buildTypeCase(config: T.TypeCase.Config): T.TypeCase.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeCase, [config]);
 	const _labels = listStorage<NonNullable<T.TypeCase['_labels']>>(config.labels, kindIdStorage);
-	const _statement_list = wrapHoisted(
-		config.statementList,
+	const _statements = wrapHoisted(
+		config.statements,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.StatementList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_case', { labels: _labels, statementList: _statement_list });
+	if (handle !== undefined) admitChildren(handle, 'type_case', { labels: _labels, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeCase as const, { _labels, _statement_list });
+	handle?.verifyStored?.(TSKindId.TypeCase as const, { _labels, _statements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeCase as const);
 		storeList(arena, record, 2, _labels);
-		storeCell(arena, record, 3, _statement_list);
+		storeCell(arena, record, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.TypeCase.Bound;
 	});
@@ -6569,33 +6576,33 @@ export function buildTypeCase(config: T.TypeCase.Config): T.TypeCase.Bound {
 function buildTypeCase$patch(source: object, config: T.TypeCase.Config): T.TypeCase.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeCase, [config]);
 	const _labels = listStorage<NonNullable<T.TypeCase['_labels']>>(config.labels, kindIdStorage);
-	const _statement_list = wrapHoisted(
-		config.statementList,
+	const _statements = wrapHoisted(
+		config.statements,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.StatementList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_case', { labels: _labels, statementList: _statement_list });
+	if (handle !== undefined) admitChildren(handle, 'type_case', { labels: _labels, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeCase as const, { _labels, _statement_list });
+	handle?.verifyStored?.(TSKindId.TypeCase as const, { _labels, _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeCase as const);
 		patchList(arena, record, 2, _labels);
-		patchCell(arena, record, 3, carriedSlot(source, 'statementList', _statement_list));
+		patchCell(arena, record, 3, carriedSlot(source, 'statements', _statements));
 		const node = arena.view(record);
 		return node as unknown as T.TypeCase.Bound;
 	});
 }
 function buildTypeCase$set(
 	source: object,
-	...[slot, input]: ['labels', Partial<T.TypeCase.Config>] | ['statementList', Partial<T.TypeCase.Config>]
+	...[slot, input]: ['labels', Partial<T.TypeCase.Config>] | ['statements', Partial<T.TypeCase.Config>]
 ): T.TypeCase.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'labels':
-			case 'statementList':
+			case 'statements':
 				return buildTypeCase$patch(source, { ...(inputs.config as T.TypeCase.Config), ...input });
 		}
 	}
@@ -6612,10 +6619,10 @@ function buildTypeCase$set(
 				_labels
 			) as unknown as T.TypeCase.Bound;
 		}
-		case 'statementList': {
+		case 'statements': {
 			const config = input;
-			const _statement_list = wrapHoisted(
-				config.statementList,
+			const _statements = wrapHoisted(
+				config.statements,
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
@@ -6627,8 +6634,8 @@ function buildTypeCase$set(
 				TSKindId.TypeCase as const,
 				'type_case',
 				1,
-				'statementList',
-				_statement_list
+				'statements',
+				_statements
 			) as unknown as T.TypeCase.Bound;
 		}
 	}
@@ -6645,11 +6652,11 @@ function withTypeCase(node: object, setter: string, args: readonly unknown[]): u
 					>
 				) => rebuilt(node, handle, () => buildTypeCase$set(node, 'labels', { labels: restItems(values) }))
 			);
-		case 'statementList':
+		case 'statements':
 			return hoistedWith(
 				node,
-				'statementList',
-				'_statement_list',
+				'statements',
+				'_statements',
 				'items',
 				true,
 				undefined,
@@ -6662,14 +6669,14 @@ function withTypeCase(node: object, setter: string, args: readonly unknown[]): u
 								node,
 								args,
 								{
-									slot: 'statementList',
+									slot: 'statements',
 									kind: TSKindId.StatementList as const,
 									items: 'items',
 									optional: true,
 									make: buildStatementList
 								},
-								(value?: Admit<NonNullable<T.TypeCase.Config>['statementList']>) =>
-									buildTypeCase$set(node, 'statementList', { statementList: value })
+								(value?: Admit<NonNullable<T.TypeCase.Config>['statements']>) =>
+									buildTypeCase$set(node, 'statements', { statements: value })
 							)
 						)
 					),
@@ -6745,31 +6752,28 @@ function withSelectStatement(node: object, setter: string, args: readonly unknow
 
 export function buildCommunicationCase<
 	CommunicationSlot extends T.CommunicationCase.Config['communication'],
-	StatementListSlot extends T.CommunicationCase.Config['statementList']
+	StatementsSlot extends T.CommunicationCase.Config['statements']
 >(
-	config: RefusingConfig<
-		T.CommunicationCase.Config,
-		{ communication: CommunicationSlot; statementList: StatementListSlot }
-	>
+	config: RefusingConfig<T.CommunicationCase.Config, { communication: CommunicationSlot; statements: StatementsSlot }>
 ): T.CommunicationCase.Bound;
 export function buildCommunicationCase(config: T.CommunicationCase.Config): T.CommunicationCase.Bound {
 	currentHandle()?.admit?.(TSKindId.CommunicationCase, [config]);
 	const _communication = config.communication;
-	const _statement_list = wrapHoisted(
-		config.statementList,
+	const _statements = wrapHoisted(
+		config.statements,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.StatementList
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'communication_case', { communication: _communication, statementList: _statement_list });
+		admitChildren(handle, 'communication_case', { communication: _communication, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CommunicationCase as const, { _communication, _statement_list });
+	handle?.verifyStored?.(TSKindId.CommunicationCase as const, { _communication, _statements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CommunicationCase as const);
 		storeCell(arena, record, 2, _communication);
-		storeCell(arena, record, 3, _statement_list);
+		storeCell(arena, record, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.CommunicationCase.Bound;
 	});
@@ -6778,21 +6782,21 @@ export function buildCommunicationCase(config: T.CommunicationCase.Config): T.Co
 function buildCommunicationCase$patch(source: object, config: T.CommunicationCase.Config): T.CommunicationCase.Bound {
 	currentHandle()?.admit?.(TSKindId.CommunicationCase, [config]);
 	const _communication = config.communication;
-	const _statement_list = wrapHoisted(
-		config.statementList,
+	const _statements = wrapHoisted(
+		config.statements,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.StatementList
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'communication_case', { communication: _communication, statementList: _statement_list });
+		admitChildren(handle, 'communication_case', { communication: _communication, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CommunicationCase as const, { _communication, _statement_list });
+	handle?.verifyStored?.(TSKindId.CommunicationCase as const, { _communication, _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CommunicationCase as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'communication', _communication));
-		patchCell(arena, record, 3, carriedSlot(source, 'statementList', _statement_list));
+		patchCell(arena, record, 3, carriedSlot(source, 'statements', _statements));
 		const node = arena.view(record);
 		return node as unknown as T.CommunicationCase.Bound;
 	});
@@ -6801,13 +6805,13 @@ function buildCommunicationCase$set(
 	source: object,
 	...[slot, input]:
 		| ['communication', Partial<T.CommunicationCase.Config>]
-		| ['statementList', Partial<T.CommunicationCase.Config>]
+		| ['statements', Partial<T.CommunicationCase.Config>]
 ): T.CommunicationCase.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'communication':
-			case 'statementList':
+			case 'statements':
 				return buildCommunicationCase$patch(source, { ...(inputs.config as T.CommunicationCase.Config), ...input });
 		}
 	}
@@ -6824,10 +6828,10 @@ function buildCommunicationCase$set(
 				_communication
 			) as unknown as T.CommunicationCase.Bound;
 		}
-		case 'statementList': {
+		case 'statements': {
 			const config = input;
-			const _statement_list = wrapHoisted(
-				config.statementList,
+			const _statements = wrapHoisted(
+				config.statements,
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
@@ -6839,8 +6843,8 @@ function buildCommunicationCase$set(
 				TSKindId.CommunicationCase as const,
 				'communication_case',
 				1,
-				'statementList',
-				_statement_list
+				'statements',
+				_statements
 			) as unknown as T.CommunicationCase.Bound;
 		}
 	}
@@ -6852,11 +6856,11 @@ function withCommunicationCase(node: object, setter: string, args: readonly unkn
 			return applySetter(args, (value: Admit<T.SendStatement | T.ReceiveStatement>) =>
 				rebuilt(node, handle, () => buildCommunicationCase$set(node, 'communication', { communication: value }))
 			);
-		case 'statementList':
+		case 'statements':
 			return hoistedWith(
 				node,
-				'statementList',
-				'_statement_list',
+				'statements',
+				'_statements',
 				'items',
 				true,
 				undefined,
@@ -6869,14 +6873,14 @@ function withCommunicationCase(node: object, setter: string, args: readonly unkn
 								node,
 								args,
 								{
-									slot: 'statementList',
+									slot: 'statements',
 									kind: TSKindId.StatementList as const,
 									items: 'items',
 									optional: true,
 									make: buildStatementList
 								},
-								(value?: Admit<NonNullable<T.CommunicationCase.Config>['statementList']>) =>
-									buildCommunicationCase$set(node, 'statementList', { statementList: value })
+								(value?: Admit<NonNullable<T.CommunicationCase.Config>['statements']>) =>
+									buildCommunicationCase$set(node, 'statements', { statements: value })
 							)
 						)
 					),
@@ -7690,11 +7694,11 @@ function withTypeConversionExpression(node: object, setter: string, args: readon
 
 export function buildTypeInstantiationExpression<
 	FunctionSlot extends T.TypeInstantiationExpression.Config['function'],
-	TypesSlot extends T.TypeInstantiationExpression.Config['types']
+	TypeArgumentsSlot extends T.TypeInstantiationExpression.Config['typeArguments']
 >(
 	config: RefusingConfig<
 		T.TypeInstantiationExpression.Config,
-		{ function: FunctionSlot; types: TypesSlot },
+		{ function: FunctionSlot; typeArguments: TypeArgumentsSlot },
 		T.TypeInstantiationExpression
 	>
 ): T.TypeInstantiationExpression.Bound;
@@ -7703,20 +7707,20 @@ export function buildTypeInstantiationExpression(
 ): T.TypeInstantiationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeInstantiationExpression, [config]);
 	const _function = kindIdStorage<NonNullable<T.TypeInstantiationExpression['_function']>>(config.function);
-	const _types = wrapHoisted(
-		config.types,
+	const _type_arguments = wrapHoisted(
+		config.typeArguments,
 		(v: readonly never[]) => (buildTypes as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.Types
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_instantiation_expression', { function: _function, types: _types });
+		admitChildren(handle, 'type_instantiation_expression', { function: _function, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeInstantiationExpression as const, { _function, _types });
+	handle?.verifyStored?.(TSKindId.TypeInstantiationExpression as const, { _function, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeInstantiationExpression as const);
 		storeCell(arena, record, 2, _function);
-		storeCell(arena, record, 3, _types);
+		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.TypeInstantiationExpression.Bound;
 	});
@@ -7728,20 +7732,20 @@ function buildTypeInstantiationExpression$patch(
 ): T.TypeInstantiationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeInstantiationExpression, [config]);
 	const _function = kindIdStorage<NonNullable<T.TypeInstantiationExpression['_function']>>(config.function);
-	const _types = wrapHoisted(
-		config.types,
+	const _type_arguments = wrapHoisted(
+		config.typeArguments,
 		(v: readonly never[]) => (buildTypes as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.Types
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_instantiation_expression', { function: _function, types: _types });
+		admitChildren(handle, 'type_instantiation_expression', { function: _function, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeInstantiationExpression as const, { _function, _types });
+	handle?.verifyStored?.(TSKindId.TypeInstantiationExpression as const, { _function, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeInstantiationExpression as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, carriedSlot(source, 'types', _types));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.TypeInstantiationExpression.Bound;
 	});
@@ -7750,13 +7754,13 @@ function buildTypeInstantiationExpression$set(
 	source: object,
 	...[slot, input]:
 		| ['function', Partial<T.TypeInstantiationExpression.Config>]
-		| ['types', Partial<T.TypeInstantiationExpression.Config>]
+		| ['typeArguments', Partial<T.TypeInstantiationExpression.Config>]
 ): T.TypeInstantiationExpression.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'function':
-			case 'types':
+			case 'typeArguments':
 				return buildTypeInstantiationExpression$patch(source, {
 					...(inputs.config as T.TypeInstantiationExpression.Config),
 					...input
@@ -7776,10 +7780,10 @@ function buildTypeInstantiationExpression$set(
 				_function
 			) as unknown as T.TypeInstantiationExpression.Bound;
 		}
-		case 'types': {
+		case 'typeArguments': {
 			const config = input;
-			const _types = wrapHoisted(
-				config.types,
+			const _type_arguments = wrapHoisted(
+				config.typeArguments,
 				(v: readonly never[]) => (buildTypes as unknown as (...items: never[]) => never)(...(v as never[])),
 				TSKindId.Types
 			);
@@ -7788,8 +7792,8 @@ function buildTypeInstantiationExpression$set(
 				TSKindId.TypeInstantiationExpression as const,
 				'type_instantiation_expression',
 				1,
-				'types',
-				_types
+				'typeArguments',
+				_type_arguments
 			) as unknown as T.TypeInstantiationExpression.Bound;
 		}
 	}
@@ -7801,11 +7805,11 @@ function withTypeInstantiationExpression(node: object, setter: string, args: rea
 			return applySetter(args, (value: Admit<NonNullable<T.TypeInstantiationExpression.Config>['function']>) =>
 				rebuilt(node, handle, () => buildTypeInstantiationExpression$set(node, 'function', { function: value }))
 			);
-		case 'types':
+		case 'typeArguments':
 			return hoistedWith(
 				node,
-				'types',
-				'_types',
+				'typeArguments',
+				'_type_arguments',
 				'items',
 				false,
 				undefined,
@@ -7817,9 +7821,15 @@ function withTypeInstantiationExpression(node: object, setter: string, args: rea
 							listSlotWith(
 								node,
 								args,
-								{ slot: 'types', kind: TSKindId.Types as const, items: 'items', optional: false, make: buildTypes },
-								(value: Admit<NonNullable<T.TypeInstantiationExpression.Config>['types']>) =>
-									buildTypeInstantiationExpression$set(node, 'types', { types: value })
+								{
+									slot: 'typeArguments',
+									kind: TSKindId.Types as const,
+									items: 'items',
+									optional: false,
+									make: buildTypes
+								},
+								(value: Admit<NonNullable<T.TypeInstantiationExpression.Config>['typeArguments']>) =>
+									buildTypeInstantiationExpression$set(node, 'typeArguments', { typeArguments: value })
 							)
 						)
 					),
@@ -8290,8 +8300,8 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 						TSKindId.InterpretedStringLiteral,
 						TSKindId.IntLiteralDecimal,
 						TSKindId.IntLiteralBinary,
-						TSKindId.IntLiteralOctal,
-						TSKindId.IntLiteralLegacyOctal,
+						TSKindId.IntLiteralOctalPrefixed,
+						TSKindId.IntLiteralOctalLegacy,
 						TSKindId.IntLiteralHex,
 						TSKindId.FloatLiteralPoint,
 						TSKindId.FloatLiteralLeadingPoint,
@@ -8374,8 +8384,8 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 						TSKindId.InterpretedStringLiteral,
 						TSKindId.IntLiteralDecimal,
 						TSKindId.IntLiteralBinary,
-						TSKindId.IntLiteralOctal,
-						TSKindId.IntLiteralLegacyOctal,
+						TSKindId.IntLiteralOctalPrefixed,
+						TSKindId.IntLiteralOctalLegacy,
 						TSKindId.IntLiteralHex,
 						TSKindId.FloatLiteralPoint,
 						TSKindId.FloatLiteralLeadingPoint,
@@ -8685,7 +8695,7 @@ function withFuncLiteral(node: object, setter: string, args: readonly unknown[])
 				node,
 				'body',
 				'_body',
-				'statementList',
+				'statements',
 				false,
 				undefined,
 				handle,
@@ -8699,7 +8709,7 @@ function withFuncLiteral(node: object, setter: string, args: readonly unknown[])
 								{
 									slot: 'body',
 									kind: TSKindId.Block as const,
-									items: 'statementList',
+									items: 'statements',
 									nests: true,
 									optional: false,
 									make: buildBlock
@@ -12035,33 +12045,33 @@ function withTypeSpecs(node: object, setter: string, args: readonly unknown[]): 
 }
 
 export function buildAssignmentStatementPlain<
-	LeftSlot extends T.AssignmentStatementPlain.Config['left'],
-	RightSlot extends T.AssignmentStatementPlain.Config['right']
+	TargetsSlot extends T.AssignmentStatementPlain.Config['targets'],
+	ValuesSlot extends T.AssignmentStatementPlain.Config['values']
 >(
-	config: RefusingConfig<T.AssignmentStatementPlain.Config, { left: LeftSlot; right: RightSlot }>
+	config: RefusingConfig<T.AssignmentStatementPlain.Config, { targets: TargetsSlot; values: ValuesSlot }>
 ): T.AssignmentStatementPlain.Bound;
 export function buildAssignmentStatementPlain(
 	config: T.AssignmentStatementPlain.Config
 ): T.AssignmentStatementPlain.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentStatementPlain, [config]);
-	const _left = wrapHoisted(
-		config.left,
+	const _targets = wrapHoisted(
+		config.targets,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
-	const _right = wrapHoisted(
-		config.right,
+	const _values = wrapHoisted(
+		config.values,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'assignment_statement_plain', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'assignment_statement_plain', { targets: _targets, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.AssignmentStatementPlain as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.AssignmentStatementPlain as const, { _targets, _values });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AssignmentStatementPlain as const);
-		storeCell(arena, record, 2, _left);
-		storeCell(arena, record, 3, _right);
+		storeCell(arena, record, 2, _targets);
+		storeCell(arena, record, 3, _values);
 		const node = arena.view(record);
 		return node as unknown as T.AssignmentStatementPlain.Bound;
 	});
@@ -12072,24 +12082,24 @@ function buildAssignmentStatementPlain$patch(
 	config: T.AssignmentStatementPlain.Config
 ): T.AssignmentStatementPlain.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentStatementPlain, [config]);
-	const _left = wrapHoisted(
-		config.left,
+	const _targets = wrapHoisted(
+		config.targets,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
-	const _right = wrapHoisted(
-		config.right,
+	const _values = wrapHoisted(
+		config.values,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'assignment_statement_plain', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'assignment_statement_plain', { targets: _targets, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.AssignmentStatementPlain as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.AssignmentStatementPlain as const, { _targets, _values });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AssignmentStatementPlain as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'targets', _targets));
+		patchCell(arena, record, 3, carriedSlot(source, 'values', _values));
 		const node = arena.view(record);
 		return node as unknown as T.AssignmentStatementPlain.Bound;
 	});
@@ -12097,14 +12107,14 @@ function buildAssignmentStatementPlain$patch(
 function buildAssignmentStatementPlain$set(
 	source: object,
 	...[slot, input]:
-		| ['left', Partial<T.AssignmentStatementPlain.Config>]
-		| ['right', Partial<T.AssignmentStatementPlain.Config>]
+		| ['targets', Partial<T.AssignmentStatementPlain.Config>]
+		| ['values', Partial<T.AssignmentStatementPlain.Config>]
 ): T.AssignmentStatementPlain.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'left':
-			case 'right':
+			case 'targets':
+			case 'values':
 				return buildAssignmentStatementPlain$patch(source, {
 					...(inputs.config as T.AssignmentStatementPlain.Config),
 					...input
@@ -12112,10 +12122,10 @@ function buildAssignmentStatementPlain$set(
 		}
 	}
 	switch (slot) {
-		case 'left': {
+		case 'targets': {
 			const config = input;
-			const _left = wrapHoisted(
-				config.left,
+			const _targets = wrapHoisted(
+				config.targets,
 				(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 				TSKindId.ExpressionList
 			);
@@ -12124,14 +12134,14 @@ function buildAssignmentStatementPlain$set(
 				TSKindId.AssignmentStatementPlain as const,
 				'assignment_statement_plain',
 				0,
-				'left',
-				_left
+				'targets',
+				_targets
 			) as unknown as T.AssignmentStatementPlain.Bound;
 		}
-		case 'right': {
+		case 'values': {
 			const config = input;
-			const _right = wrapHoisted(
-				config.right,
+			const _values = wrapHoisted(
+				config.values,
 				(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 				TSKindId.ExpressionList
 			);
@@ -12140,8 +12150,8 @@ function buildAssignmentStatementPlain$set(
 				TSKindId.AssignmentStatementPlain as const,
 				'assignment_statement_plain',
 				1,
-				'right',
-				_right
+				'values',
+				_values
 			) as unknown as T.AssignmentStatementPlain.Bound;
 		}
 	}
@@ -12149,11 +12159,11 @@ function buildAssignmentStatementPlain$set(
 function withAssignmentStatementPlain(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'left':
+		case 'targets':
 			return hoistedWith(
 				node,
-				'left',
-				'_left',
+				'targets',
+				'_targets',
 				'expressions',
 				false,
 				undefined,
@@ -12166,14 +12176,14 @@ function withAssignmentStatementPlain(node: object, setter: string, args: readon
 								node,
 								args,
 								{
-									slot: 'left',
+									slot: 'targets',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
 									make: buildExpressionList
 								},
-								(value: Admit<NonNullable<T.AssignmentStatementPlain.Config>['left']>) =>
-									buildAssignmentStatementPlain$set(node, 'left', { left: value })
+								(value: Admit<NonNullable<T.AssignmentStatementPlain.Config>['targets']>) =>
+									buildAssignmentStatementPlain$set(node, 'targets', { targets: value })
 							)
 						)
 					),
@@ -12184,11 +12194,11 @@ function withAssignmentStatementPlain(node: object, setter: string, args: readon
 				],
 				TSKindId.ExpressionList
 			);
-		case 'right':
+		case 'values':
 			return hoistedWith(
 				node,
-				'right',
-				'_right',
+				'values',
+				'_values',
 				'expressions',
 				false,
 				undefined,
@@ -12201,14 +12211,14 @@ function withAssignmentStatementPlain(node: object, setter: string, args: readon
 								node,
 								args,
 								{
-									slot: 'right',
+									slot: 'values',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
 									make: buildExpressionList
 								},
-								(value: Admit<NonNullable<T.AssignmentStatementPlain.Config>['right']>) =>
-									buildAssignmentStatementPlain$set(node, 'right', { right: value })
+								(value: Admit<NonNullable<T.AssignmentStatementPlain.Config>['values']>) =>
+									buildAssignmentStatementPlain$set(node, 'values', { values: value })
 							)
 						)
 					),
@@ -13061,11 +13071,11 @@ function withConstSpecImplicit(node: object, setter: string, args: readonly unkn
 export function buildConstSpecExplicit<
 	NamesSlot extends T.ConstSpecExplicit.Config['names'],
 	TypeSlot extends T.ConstSpecExplicit.Config['type'],
-	ValueSlot extends T.ConstSpecExplicit.Config['value']
+	ValuesSlot extends T.ConstSpecExplicit.Config['values']
 >(
 	config: RefusingConfig<
 		T.ConstSpecExplicit.Config,
-		{ names: NamesSlot; type: TypeSlot; value: ValueSlot },
+		{ names: NamesSlot; type: TypeSlot; values: ValuesSlot },
 		T.ConstSpecExplicit
 	>
 ): T.ConstSpecExplicit.Bound;
@@ -13073,20 +13083,21 @@ export function buildConstSpecExplicit(config: T.ConstSpecExplicit.Config): T.Co
 	currentHandle()?.admit?.(TSKindId.ConstSpecExplicit, [config]);
 	const _name = listStorage<NonNullable<T.ConstSpecExplicit['_name']>>(config.names);
 	const _type = kindIdStorage<NonNullable<T.ConstSpecExplicit['_type']>>(config.type);
-	const _value = wrapHoisted(
-		config.value,
+	const _values = wrapHoisted(
+		config.values,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'const_spec_explicit', { names: _name, type: _type, value: _value });
+	if (handle !== undefined)
+		admitChildren(handle, 'const_spec_explicit', { names: _name, type: _type, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ConstSpecExplicit as const, { _name, _type, _value });
+	handle?.verifyStored?.(TSKindId.ConstSpecExplicit as const, { _name, _type, _values });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ConstSpecExplicit as const);
 		storeList(arena, record, 2, _name);
 		storeCell(arena, record, 3, _type);
-		storeCell(arena, record, 4, _value);
+		storeCell(arena, record, 4, _values);
 		const node = arena.view(record);
 		return node as unknown as T.ConstSpecExplicit.Bound;
 	});
@@ -13096,20 +13107,21 @@ function buildConstSpecExplicit$patch(source: object, config: T.ConstSpecExplici
 	currentHandle()?.admit?.(TSKindId.ConstSpecExplicit, [config]);
 	const _name = listStorage<NonNullable<T.ConstSpecExplicit['_name']>>(config.names);
 	const _type = kindIdStorage<NonNullable<T.ConstSpecExplicit['_type']>>(config.type);
-	const _value = wrapHoisted(
-		config.value,
+	const _values = wrapHoisted(
+		config.values,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'const_spec_explicit', { names: _name, type: _type, value: _value });
+	if (handle !== undefined)
+		admitChildren(handle, 'const_spec_explicit', { names: _name, type: _type, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ConstSpecExplicit as const, { _name, _type, _value });
+	handle?.verifyStored?.(TSKindId.ConstSpecExplicit as const, { _name, _type, _values });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConstSpecExplicit as const);
 		patchList(arena, record, 2, _name);
 		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 4, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 4, carriedSlot(source, 'values', _values));
 		const node = arena.view(record);
 		return node as unknown as T.ConstSpecExplicit.Bound;
 	});
@@ -13119,14 +13131,14 @@ function buildConstSpecExplicit$set(
 	...[slot, input]:
 		| ['names', Partial<T.ConstSpecExplicit.Config>]
 		| ['type', Partial<T.ConstSpecExplicit.Config>]
-		| ['value', Partial<T.ConstSpecExplicit.Config>]
+		| ['values', Partial<T.ConstSpecExplicit.Config>]
 ): T.ConstSpecExplicit.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'names':
 			case 'type':
-			case 'value':
+			case 'values':
 				return buildConstSpecExplicit$patch(source, { ...(inputs.config as T.ConstSpecExplicit.Config), ...input });
 		}
 	}
@@ -13155,10 +13167,10 @@ function buildConstSpecExplicit$set(
 				_type
 			) as unknown as T.ConstSpecExplicit.Bound;
 		}
-		case 'value': {
+		case 'values': {
 			const config = input;
-			const _value = wrapHoisted(
-				config.value,
+			const _values = wrapHoisted(
+				config.values,
 				(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 				TSKindId.ExpressionList
 			);
@@ -13167,8 +13179,8 @@ function buildConstSpecExplicit$set(
 				TSKindId.ConstSpecExplicit as const,
 				'const_spec_explicit',
 				2,
-				'value',
-				_value
+				'values',
+				_values
 			) as unknown as T.ConstSpecExplicit.Bound;
 		}
 	}
@@ -13184,11 +13196,11 @@ function withConstSpecExplicit(node: object, setter: string, args: readonly unkn
 			return applySetter(args, (value?: Admit<NonNullable<T.ConstSpecExplicit.Config>['type']>) =>
 				rebuilt(node, handle, () => buildConstSpecExplicit$set(node, 'type', { type: value }))
 			);
-		case 'value':
+		case 'values':
 			return hoistedWith(
 				node,
-				'value',
-				'_value',
+				'values',
+				'_values',
 				'expressions',
 				false,
 				undefined,
@@ -13201,14 +13213,14 @@ function withConstSpecExplicit(node: object, setter: string, args: readonly unkn
 								node,
 								args,
 								{
-									slot: 'value',
+									slot: 'values',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
 									make: buildExpressionList
 								},
-								(value: Admit<NonNullable<T.ConstSpecExplicit.Config>['value']>) =>
-									buildConstSpecExplicit$set(node, 'value', { value: value })
+								(value: Admit<NonNullable<T.ConstSpecExplicit.Config>['values']>) =>
+									buildConstSpecExplicit$set(node, 'values', { values: value })
 							)
 						)
 					),
@@ -14626,7 +14638,7 @@ function withForStatementBare(node: object, setter: string, args: readonly unkno
 				node,
 				'body',
 				'_body',
-				'statementList',
+				'statements',
 				false,
 				undefined,
 				handle,
@@ -14640,7 +14652,7 @@ function withForStatementBare(node: object, setter: string, args: readonly unkno
 								{
 									slot: 'body',
 									kind: TSKindId.Block as const,
-									items: 'statementList',
+									items: 'statements',
 									nests: true,
 									optional: false,
 									make: buildBlock
@@ -14812,7 +14824,7 @@ function withForStatementCondition(node: object, setter: string, args: readonly 
 				node,
 				'body',
 				'_body',
-				'statementList',
+				'statements',
 				false,
 				undefined,
 				handle,
@@ -14826,7 +14838,7 @@ function withForStatementCondition(node: object, setter: string, args: readonly 
 								{
 									slot: 'body',
 									kind: TSKindId.Block as const,
-									items: 'statementList',
+									items: 'statements',
 									nests: true,
 									optional: false,
 									make: buildBlock
@@ -14990,7 +15002,7 @@ function withForStatementClause(node: object, setter: string, args: readonly unk
 				node,
 				'body',
 				'_body',
-				'statementList',
+				'statements',
 				false,
 				undefined,
 				handle,
@@ -15004,7 +15016,7 @@ function withForStatementClause(node: object, setter: string, args: readonly unk
 								{
 									slot: 'body',
 									kind: TSKindId.Block as const,
-									items: 'statementList',
+									items: 'statements',
 									nests: true,
 									optional: false,
 									make: buildBlock
@@ -15165,7 +15177,7 @@ function withForStatementRange(node: object, setter: string, args: readonly unkn
 				node,
 				'body',
 				'_body',
-				'statementList',
+				'statements',
 				false,
 				undefined,
 				handle,
@@ -15179,7 +15191,7 @@ function withForStatementRange(node: object, setter: string, args: readonly unkn
 								{
 									slot: 'body',
 									kind: TSKindId.Block as const,
-									items: 'statementList',
+									items: 'statements',
 									nests: true,
 									optional: false,
 									make: buildBlock
@@ -16715,202 +16727,6 @@ function withIntLiteralBinary(node: object, setter: string, args: readonly unkno
 	throw new Error(`int_literal_binary has no $with.${setter}`);
 }
 
-export function buildIntLiteralOctal<const N extends string | number | bigint>(
-	value: Admit<string | (N & NumericLiteral<N, true>)>,
-	options?: T.IntLiteralOctal.Options
-): T.IntLiteralOctal.Bound;
-export function buildIntLiteralOctal(
-	value: Admit<string | number | bigint>,
-	options?: T.IntLiteralOctal.Options
-): T.IntLiteralOctal.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0o';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`int_literal_octal.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntLiteralOctal_radix_prefix.test(_radix_prefix))
-		throw new Error(`int_literal_octal.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`int_literal_octal.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntLiteralOctal_content.test(_content))
-		throw new Error(`int_literal_octal.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'int_literal_octal', { radixPrefix: _radix_prefix, content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.IntLiteralOctal as const, { _radix_prefix, _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.IntLiteralOctal as const);
-		storeCell(arena, record, 2, _radix_prefix);
-		storeCell(arena, record, 3, _content);
-		const node = arena.view(record);
-		return node as unknown as T.IntLiteralOctal.Bound;
-	});
-}
-
-function buildIntLiteralOctal$patch(
-	source: object,
-	value: Admit<string | number | bigint>,
-	options?: T.IntLiteralOctal.Options
-): T.IntLiteralOctal.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0o';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`int_literal_octal.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntLiteralOctal_radix_prefix.test(_radix_prefix))
-		throw new Error(`int_literal_octal.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`int_literal_octal.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntLiteralOctal_content.test(_content))
-		throw new Error(`int_literal_octal.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'int_literal_octal', { radixPrefix: _radix_prefix, content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.IntLiteralOctal as const, { _radix_prefix, _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.IntLiteralOctal as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.IntLiteralOctal.Bound;
-	});
-}
-function buildIntLiteralOctal$set(
-	source: object,
-	...[slot, input]: ['content', Admit<string | number | bigint>] | ['radixPrefix', T.IntLiteralOctal.Options]
-): T.IntLiteralOctal.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'content':
-				return buildIntLiteralOctal$patch(source, input, inputs.options as T.IntLiteralOctal.Options);
-			case 'radixPrefix':
-				return buildIntLiteralOctal$patch(source, inputs.config['content'] as Admit<string | number | bigint>, {
-					...(inputs.options as T.IntLiteralOctal.Options),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'content': {
-			const value = input;
-			const _content = numberText(8, '', value);
-			if (typeof _content !== 'string')
-				throw new Error(`int_literal_octal.content: text must be a string: ${describeValue(_content)}`);
-			if (!_slotRe_buildIntLiteralOctal_content.test(_content))
-				throw new Error(`int_literal_octal.content: text does not match pattern: ${describeValue(_content)}`);
-			return setSlot(
-				source,
-				TSKindId.IntLiteralOctal as const,
-				'int_literal_octal',
-				1,
-				'content',
-				_content
-			) as unknown as T.IntLiteralOctal.Bound;
-		}
-		case 'radixPrefix': {
-			const options = input;
-			const _radix_prefix = options?.radixPrefix ?? '0o';
-			if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-				throw new Error(`int_literal_octal.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-			if (_radix_prefix !== undefined && !_slotRe_buildIntLiteralOctal_radix_prefix.test(_radix_prefix))
-				throw new Error(`int_literal_octal.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-			return setSlot(
-				source,
-				TSKindId.IntLiteralOctal as const,
-				'int_literal_octal',
-				0,
-				'radixPrefix',
-				_radix_prefix
-			) as unknown as T.IntLiteralOctal.Bound;
-		}
-	}
-}
-function withIntLiteralOctal(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'radixPrefix':
-			return applySetter(args, (spelling: '0o' | '0O') =>
-				rebuilt(node, handle, () => buildIntLiteralOctal$set(node, 'radixPrefix', { radixPrefix: spelling }))
-			);
-		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
-				rebuilt(node, handle, () => buildIntLiteralOctal$set(node, 'content', value))
-			);
-	}
-	throw new Error(`int_literal_octal has no $with.${setter}`);
-}
-
-export function buildIntLiteralLegacyOctal<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
-	affix?: true
-): T.IntLiteralLegacyOctal.Bound;
-export function buildIntLiteralLegacyOctal(text: `0${string}`, affix: false): T.IntLiteralLegacyOctal.Bound;
-export function buildIntLiteralLegacyOctal(
-	input: string | number | bigint,
-	affix: boolean = true
-): T.IntLiteralLegacyOctal.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`int_literal_legacy_octal.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '0', '', 'int_literal_legacy_octal');
-	}
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`int_literal_legacy_octal.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntLiteralLegacyOctal_content.test(_content))
-		throw new Error(`int_literal_legacy_octal.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'int_literal_legacy_octal', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.IntLiteralLegacyOctal as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.IntLiteralLegacyOctal as const);
-		storeCell(arena, record, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.IntLiteralLegacyOctal.Bound;
-	});
-}
-
-function buildIntLiteralLegacyOctal$patch(
-	source: object,
-	input: string | number | bigint,
-	affix: boolean = true
-): T.IntLiteralLegacyOctal.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`int_literal_legacy_octal.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '0', '', 'int_literal_legacy_octal');
-	}
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`int_literal_legacy_octal.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntLiteralLegacyOctal_content.test(_content))
-		throw new Error(`int_literal_legacy_octal.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'int_literal_legacy_octal', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.IntLiteralLegacyOctal as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.IntLiteralLegacyOctal as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.IntLiteralLegacyOctal.Bound;
-	});
-}
-function withIntLiteralLegacyOctal(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
-				rebuilt(node, handle, () => buildIntLiteralLegacyOctal$patch(node, value))
-			);
-	}
-	throw new Error(`int_literal_legacy_octal has no $with.${setter}`);
-}
-
 export function buildIntLiteralHex<const N extends string | number | bigint>(
 	value: Admit<string | (N & NumericLiteral<N, true>)>,
 	options?: T.IntLiteralHex.Options
@@ -17033,6 +16849,210 @@ function withIntLiteralHex(node: object, setter: string, args: readonly unknown[
 			);
 	}
 	throw new Error(`int_literal_hex has no $with.${setter}`);
+}
+
+export function buildIntLiteralOctalPrefixed<const N extends string | number | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true>)>,
+	options?: T.IntLiteralOctalPrefixed.Options
+): T.IntLiteralOctalPrefixed.Bound;
+export function buildIntLiteralOctalPrefixed(
+	value: Admit<string | number | bigint>,
+	options?: T.IntLiteralOctalPrefixed.Options
+): T.IntLiteralOctalPrefixed.Bound {
+	const _radix_prefix = options?.radixPrefix ?? '0o';
+	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
+		throw new Error(`int_literal_octal_prefixed.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+	if (_radix_prefix !== undefined && !_slotRe_buildIntLiteralOctalPrefixed_radix_prefix.test(_radix_prefix))
+		throw new Error(
+			`int_literal_octal_prefixed.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
+		);
+	const _content = numberText(8, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`int_literal_octal_prefixed.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntLiteralOctalPrefixed_content.test(_content))
+		throw new Error(`int_literal_octal_prefixed.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'int_literal_octal_prefixed', { radixPrefix: _radix_prefix, content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.IntLiteralOctalPrefixed as const, { _radix_prefix, _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.IntLiteralOctalPrefixed as const);
+		storeCell(arena, record, 2, _radix_prefix);
+		storeCell(arena, record, 3, _content);
+		const node = arena.view(record);
+		return node as unknown as T.IntLiteralOctalPrefixed.Bound;
+	});
+}
+
+function buildIntLiteralOctalPrefixed$patch(
+	source: object,
+	value: Admit<string | number | bigint>,
+	options?: T.IntLiteralOctalPrefixed.Options
+): T.IntLiteralOctalPrefixed.Bound {
+	const _radix_prefix = options?.radixPrefix ?? '0o';
+	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
+		throw new Error(`int_literal_octal_prefixed.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+	if (_radix_prefix !== undefined && !_slotRe_buildIntLiteralOctalPrefixed_radix_prefix.test(_radix_prefix))
+		throw new Error(
+			`int_literal_octal_prefixed.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
+		);
+	const _content = numberText(8, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`int_literal_octal_prefixed.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntLiteralOctalPrefixed_content.test(_content))
+		throw new Error(`int_literal_octal_prefixed.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'int_literal_octal_prefixed', { radixPrefix: _radix_prefix, content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.IntLiteralOctalPrefixed as const, { _radix_prefix, _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.IntLiteralOctalPrefixed as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
+		patchCell(arena, record, 3, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.IntLiteralOctalPrefixed.Bound;
+	});
+}
+function buildIntLiteralOctalPrefixed$set(
+	source: object,
+	...[slot, input]: ['content', Admit<string | number | bigint>] | ['radixPrefix', T.IntLiteralOctalPrefixed.Options]
+): T.IntLiteralOctalPrefixed.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'content':
+				return buildIntLiteralOctalPrefixed$patch(source, input, inputs.options as T.IntLiteralOctalPrefixed.Options);
+			case 'radixPrefix':
+				return buildIntLiteralOctalPrefixed$patch(source, inputs.config['content'] as Admit<string | number | bigint>, {
+					...(inputs.options as T.IntLiteralOctalPrefixed.Options),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'content': {
+			const value = input;
+			const _content = numberText(8, '', value);
+			if (typeof _content !== 'string')
+				throw new Error(`int_literal_octal_prefixed.content: text must be a string: ${describeValue(_content)}`);
+			if (!_slotRe_buildIntLiteralOctalPrefixed_content.test(_content))
+				throw new Error(`int_literal_octal_prefixed.content: text does not match pattern: ${describeValue(_content)}`);
+			return setSlot(
+				source,
+				TSKindId.IntLiteralOctalPrefixed as const,
+				'int_literal_octal_prefixed',
+				1,
+				'content',
+				_content
+			) as unknown as T.IntLiteralOctalPrefixed.Bound;
+		}
+		case 'radixPrefix': {
+			const options = input;
+			const _radix_prefix = options?.radixPrefix ?? '0o';
+			if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
+				throw new Error(
+					`int_literal_octal_prefixed.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`
+				);
+			if (_radix_prefix !== undefined && !_slotRe_buildIntLiteralOctalPrefixed_radix_prefix.test(_radix_prefix))
+				throw new Error(
+					`int_literal_octal_prefixed.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
+				);
+			return setSlot(
+				source,
+				TSKindId.IntLiteralOctalPrefixed as const,
+				'int_literal_octal_prefixed',
+				0,
+				'radixPrefix',
+				_radix_prefix
+			) as unknown as T.IntLiteralOctalPrefixed.Bound;
+		}
+	}
+}
+function withIntLiteralOctalPrefixed(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'radixPrefix':
+			return applySetter(args, (spelling: '0o' | '0O') =>
+				rebuilt(node, handle, () => buildIntLiteralOctalPrefixed$set(node, 'radixPrefix', { radixPrefix: spelling }))
+			);
+		case 'content':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildIntLiteralOctalPrefixed$set(node, 'content', value))
+			);
+	}
+	throw new Error(`int_literal_octal_prefixed has no $with.${setter}`);
+}
+
+export function buildIntLiteralOctalLegacy<const N extends string | number | bigint>(
+	content: N & NumericLiteral<N, true>,
+	affix?: true
+): T.IntLiteralOctalLegacy.Bound;
+export function buildIntLiteralOctalLegacy(text: `0${string}`, affix: false): T.IntLiteralOctalLegacy.Bound;
+export function buildIntLiteralOctalLegacy(
+	input: string | number | bigint,
+	affix: boolean = true
+): T.IntLiteralOctalLegacy.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`int_literal_octal_legacy.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '0', '', 'int_literal_octal_legacy');
+	}
+	const _content = numberText(8, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`int_literal_octal_legacy.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntLiteralOctalLegacy_content.test(_content))
+		throw new Error(`int_literal_octal_legacy.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'int_literal_octal_legacy', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.IntLiteralOctalLegacy as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.IntLiteralOctalLegacy as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.IntLiteralOctalLegacy.Bound;
+	});
+}
+
+function buildIntLiteralOctalLegacy$patch(
+	source: object,
+	input: string | number | bigint,
+	affix: boolean = true
+): T.IntLiteralOctalLegacy.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`int_literal_octal_legacy.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '0', '', 'int_literal_octal_legacy');
+	}
+	const _content = numberText(8, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`int_literal_octal_legacy.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntLiteralOctalLegacy_content.test(_content))
+		throw new Error(`int_literal_octal_legacy.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'int_literal_octal_legacy', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.IntLiteralOctalLegacy as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.IntLiteralOctalLegacy as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.IntLiteralOctalLegacy.Bound;
+	});
+}
+function withIntLiteralOctalLegacy(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildIntLiteralOctalLegacy$patch(node, value))
+			);
+	}
+	throw new Error(`int_literal_octal_legacy has no $with.${setter}`);
 }
 
 export function buildRangeClauseBare<V extends Admit<T.Expression>>(
@@ -18019,29 +18039,33 @@ function withSliceExpressionFull(node: object, setter: string, args: readonly un
 export function buildVarSpecTyped<
 	NamesSlot extends T.VarSpecTyped.Config['names'],
 	TypeSlot extends T.VarSpecTyped.Config['type'],
-	ValueSlot extends T.VarSpecTyped.Config['value']
+	ValuesSlot extends T.VarSpecTyped.Config['values']
 >(
-	config: RefusingConfig<T.VarSpecTyped.Config, { names: NamesSlot; type: TypeSlot; value: ValueSlot }, T.VarSpecTyped>
+	config: RefusingConfig<
+		T.VarSpecTyped.Config,
+		{ names: NamesSlot; type: TypeSlot; values: ValuesSlot },
+		T.VarSpecTyped
+	>
 ): T.VarSpecTyped.Bound;
 export function buildVarSpecTyped(config: T.VarSpecTyped.Config): T.VarSpecTyped.Bound {
 	currentHandle()?.admit?.(TSKindId.VarSpecTyped, [config]);
 	const _name = listStorage<NonNullable<T.VarSpecTyped['_name']>>(config.names);
 	const _type = kindIdStorage<NonNullable<T.VarSpecTyped['_type']>>(config.type);
-	const _value = wrapHoisted(
-		config.value,
+	const _values = wrapHoisted(
+		config.values,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'var_spec_typed', { names: _name, type: _type, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'var_spec_typed', { names: _name, type: _type, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.VarSpecTyped as const, { _name, _type, _value });
+	handle?.verifyStored?.(TSKindId.VarSpecTyped as const, { _name, _type, _values });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VarSpecTyped as const);
 		storeList(arena, record, 2, _name);
 		storeCell(arena, record, 3, _type);
-		storeCell(arena, record, 4, _value);
+		storeCell(arena, record, 4, _values);
 		const node = arena.view(record);
 		return node as unknown as T.VarSpecTyped.Bound;
 	});
@@ -18051,21 +18075,21 @@ function buildVarSpecTyped$patch(source: object, config: T.VarSpecTyped.Config):
 	currentHandle()?.admit?.(TSKindId.VarSpecTyped, [config]);
 	const _name = listStorage<NonNullable<T.VarSpecTyped['_name']>>(config.names);
 	const _type = kindIdStorage<NonNullable<T.VarSpecTyped['_type']>>(config.type);
-	const _value = wrapHoisted(
-		config.value,
+	const _values = wrapHoisted(
+		config.values,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'var_spec_typed', { names: _name, type: _type, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'var_spec_typed', { names: _name, type: _type, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.VarSpecTyped as const, { _name, _type, _value });
+	handle?.verifyStored?.(TSKindId.VarSpecTyped as const, { _name, _type, _values });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.VarSpecTyped as const);
 		patchList(arena, record, 2, _name);
 		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 4, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 4, carriedSlot(source, 'values', _values));
 		const node = arena.view(record);
 		return node as unknown as T.VarSpecTyped.Bound;
 	});
@@ -18075,14 +18099,14 @@ function buildVarSpecTyped$set(
 	...[slot, input]:
 		| ['names', Partial<T.VarSpecTyped.Config>]
 		| ['type', Partial<T.VarSpecTyped.Config>]
-		| ['value', Partial<T.VarSpecTyped.Config>]
+		| ['values', Partial<T.VarSpecTyped.Config>]
 ): T.VarSpecTyped.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'names':
 			case 'type':
-			case 'value':
+			case 'values':
 				return buildVarSpecTyped$patch(source, { ...(inputs.config as T.VarSpecTyped.Config), ...input });
 		}
 	}
@@ -18111,10 +18135,10 @@ function buildVarSpecTyped$set(
 				_type
 			) as unknown as T.VarSpecTyped.Bound;
 		}
-		case 'value': {
+		case 'values': {
 			const config = input;
-			const _value = wrapHoisted(
-				config.value,
+			const _values = wrapHoisted(
+				config.values,
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
@@ -18126,8 +18150,8 @@ function buildVarSpecTyped$set(
 				TSKindId.VarSpecTyped as const,
 				'var_spec_typed',
 				2,
-				'value',
-				_value
+				'values',
+				_values
 			) as unknown as T.VarSpecTyped.Bound;
 		}
 	}
@@ -18143,11 +18167,11 @@ function withVarSpecTyped(node: object, setter: string, args: readonly unknown[]
 			return applySetter(args, (value: Admit<NonNullable<T.VarSpecTyped.Config>['type']>) =>
 				rebuilt(node, handle, () => buildVarSpecTyped$set(node, 'type', { type: value }))
 			);
-		case 'value':
+		case 'values':
 			return hoistedWith(
 				node,
-				'value',
-				'_value',
+				'values',
+				'_values',
 				'expressions',
 				true,
 				undefined,
@@ -18160,14 +18184,14 @@ function withVarSpecTyped(node: object, setter: string, args: readonly unknown[]
 								node,
 								args,
 								{
-									slot: 'value',
+									slot: 'values',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: true,
 									make: buildExpressionList
 								},
-								(value?: Admit<NonNullable<T.VarSpecTyped.Config>['value']>) =>
-									buildVarSpecTyped$set(node, 'value', { value: value })
+								(value?: Admit<NonNullable<T.VarSpecTyped.Config>['values']>) =>
+									buildVarSpecTyped$set(node, 'values', { values: value })
 							)
 						)
 					),
@@ -18186,26 +18210,26 @@ function withVarSpecTyped(node: object, setter: string, args: readonly unknown[]
 
 export function buildVarSpecInferred<
 	NamesSlot extends T.VarSpecInferred.Config['names'],
-	ValueSlot extends T.VarSpecInferred.Config['value']
+	ValuesSlot extends T.VarSpecInferred.Config['values']
 >(
-	config: RefusingConfig<T.VarSpecInferred.Config, { names: NamesSlot; value: ValueSlot }, T.VarSpecInferred>
+	config: RefusingConfig<T.VarSpecInferred.Config, { names: NamesSlot; values: ValuesSlot }, T.VarSpecInferred>
 ): T.VarSpecInferred.Bound;
 export function buildVarSpecInferred(config: T.VarSpecInferred.Config): T.VarSpecInferred.Bound {
 	currentHandle()?.admit?.(TSKindId.VarSpecInferred, [config]);
 	const _name = listStorage<NonNullable<T.VarSpecInferred['_name']>>(config.names);
-	const _value = wrapHoisted(
-		config.value,
+	const _values = wrapHoisted(
+		config.values,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'var_spec_inferred', { names: _name, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'var_spec_inferred', { names: _name, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.VarSpecInferred as const, { _name, _value });
+	handle?.verifyStored?.(TSKindId.VarSpecInferred as const, { _name, _values });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VarSpecInferred as const);
 		storeList(arena, record, 2, _name);
-		storeCell(arena, record, 3, _value);
+		storeCell(arena, record, 3, _values);
 		const node = arena.view(record);
 		return node as unknown as T.VarSpecInferred.Bound;
 	});
@@ -18214,32 +18238,32 @@ export function buildVarSpecInferred(config: T.VarSpecInferred.Config): T.VarSpe
 function buildVarSpecInferred$patch(source: object, config: T.VarSpecInferred.Config): T.VarSpecInferred.Bound {
 	currentHandle()?.admit?.(TSKindId.VarSpecInferred, [config]);
 	const _name = listStorage<NonNullable<T.VarSpecInferred['_name']>>(config.names);
-	const _value = wrapHoisted(
-		config.value,
+	const _values = wrapHoisted(
+		config.values,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'var_spec_inferred', { names: _name, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'var_spec_inferred', { names: _name, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.VarSpecInferred as const, { _name, _value });
+	handle?.verifyStored?.(TSKindId.VarSpecInferred as const, { _name, _values });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.VarSpecInferred as const);
 		patchList(arena, record, 2, _name);
-		patchCell(arena, record, 3, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, carriedSlot(source, 'values', _values));
 		const node = arena.view(record);
 		return node as unknown as T.VarSpecInferred.Bound;
 	});
 }
 function buildVarSpecInferred$set(
 	source: object,
-	...[slot, input]: ['names', Partial<T.VarSpecInferred.Config>] | ['value', Partial<T.VarSpecInferred.Config>]
+	...[slot, input]: ['names', Partial<T.VarSpecInferred.Config>] | ['values', Partial<T.VarSpecInferred.Config>]
 ): T.VarSpecInferred.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'names':
-			case 'value':
+			case 'values':
 				return buildVarSpecInferred$patch(source, { ...(inputs.config as T.VarSpecInferred.Config), ...input });
 		}
 	}
@@ -18256,10 +18280,10 @@ function buildVarSpecInferred$set(
 				_name
 			) as unknown as T.VarSpecInferred.Bound;
 		}
-		case 'value': {
+		case 'values': {
 			const config = input;
-			const _value = wrapHoisted(
-				config.value,
+			const _values = wrapHoisted(
+				config.values,
 				(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 				TSKindId.ExpressionList
 			);
@@ -18268,8 +18292,8 @@ function buildVarSpecInferred$set(
 				TSKindId.VarSpecInferred as const,
 				'var_spec_inferred',
 				1,
-				'value',
-				_value
+				'values',
+				_values
 			) as unknown as T.VarSpecInferred.Bound;
 		}
 	}
@@ -18281,11 +18305,11 @@ function withVarSpecInferred(node: object, setter: string, args: readonly unknow
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier>>) =>
 				rebuilt(node, handle, () => buildVarSpecInferred$set(node, 'names', { names: restItems(values) }))
 			);
-		case 'value':
+		case 'values':
 			return hoistedWith(
 				node,
-				'value',
-				'_value',
+				'values',
+				'_values',
 				'expressions',
 				false,
 				undefined,
@@ -18298,14 +18322,14 @@ function withVarSpecInferred(node: object, setter: string, args: readonly unknow
 								node,
 								args,
 								{
-									slot: 'value',
+									slot: 'values',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
 									make: buildExpressionList
 								},
-								(value: Admit<NonNullable<T.VarSpecInferred.Config>['value']>) =>
-									buildVarSpecInferred$set(node, 'value', { value: value })
+								(value: Admit<NonNullable<T.VarSpecInferred.Config>['values']>) =>
+									buildVarSpecInferred$set(node, 'values', { values: value })
 							)
 						)
 					),
@@ -18445,30 +18469,30 @@ function withElidedLiteralValue(node: object, setter: string, args: readonly unk
 }
 
 export function buildReceiveStatementAssign<
-	LeftSlot extends T.ReceiveStatementAssign.Config['left'],
+	TargetsSlot extends T.ReceiveStatementAssign.Config['targets'],
 	ValuesSlot extends T.ReceiveStatementAssign.Config['values']
 >(
 	config: RefusingConfig<
 		T.ReceiveStatementAssign.Config,
-		{ left: LeftSlot; values: ValuesSlot },
+		{ targets: TargetsSlot; values: ValuesSlot },
 		T.ReceiveStatementAssign
 	>
 ): T.ReceiveStatementAssign.Bound;
 export function buildReceiveStatementAssign(config: T.ReceiveStatementAssign.Config): T.ReceiveStatementAssign.Bound {
 	currentHandle()?.admit?.(TSKindId.ReceiveStatementAssign, [config]);
-	const _left = wrapHoisted(
-		config.left,
+	const _targets = wrapHoisted(
+		config.targets,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const _values = kindIdStorage<NonNullable<T.ReceiveStatementAssign['_values']>>(config.values);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'receive_statement_assign', { left: _left, values: _values });
+	if (handle !== undefined) admitChildren(handle, 'receive_statement_assign', { targets: _targets, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ReceiveStatementAssign as const, { _left, _values });
+	handle?.verifyStored?.(TSKindId.ReceiveStatementAssign as const, { _targets, _values });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReceiveStatementAssign as const);
-		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 2, _targets);
 		storeCell(arena, record, 3, _values);
 		const node = arena.view(record);
 		return node as unknown as T.ReceiveStatementAssign.Bound;
@@ -18480,19 +18504,19 @@ function buildReceiveStatementAssign$patch(
 	config: T.ReceiveStatementAssign.Config
 ): T.ReceiveStatementAssign.Bound {
 	currentHandle()?.admit?.(TSKindId.ReceiveStatementAssign, [config]);
-	const _left = wrapHoisted(
-		config.left,
+	const _targets = wrapHoisted(
+		config.targets,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const _values = kindIdStorage<NonNullable<T.ReceiveStatementAssign['_values']>>(config.values);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'receive_statement_assign', { left: _left, values: _values });
+	if (handle !== undefined) admitChildren(handle, 'receive_statement_assign', { targets: _targets, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ReceiveStatementAssign as const, { _left, _values });
+	handle?.verifyStored?.(TSKindId.ReceiveStatementAssign as const, { _targets, _values });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ReceiveStatementAssign as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 2, carriedSlot(source, 'targets', _targets));
 		patchCell(arena, record, 3, carriedSlot(source, 'values', _values));
 		const node = arena.view(record);
 		return node as unknown as T.ReceiveStatementAssign.Bound;
@@ -18501,13 +18525,13 @@ function buildReceiveStatementAssign$patch(
 function buildReceiveStatementAssign$set(
 	source: object,
 	...[slot, input]:
-		| ['left', Partial<T.ReceiveStatementAssign.Config>]
+		| ['targets', Partial<T.ReceiveStatementAssign.Config>]
 		| ['values', Partial<T.ReceiveStatementAssign.Config>]
 ): T.ReceiveStatementAssign.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'left':
+			case 'targets':
 			case 'values':
 				return buildReceiveStatementAssign$patch(source, {
 					...(inputs.config as T.ReceiveStatementAssign.Config),
@@ -18516,10 +18540,10 @@ function buildReceiveStatementAssign$set(
 		}
 	}
 	switch (slot) {
-		case 'left': {
+		case 'targets': {
 			const config = input;
-			const _left = wrapHoisted(
-				config.left,
+			const _targets = wrapHoisted(
+				config.targets,
 				(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 				TSKindId.ExpressionList
 			);
@@ -18528,8 +18552,8 @@ function buildReceiveStatementAssign$set(
 				TSKindId.ReceiveStatementAssign as const,
 				'receive_statement_assign',
 				0,
-				'left',
-				_left
+				'targets',
+				_targets
 			) as unknown as T.ReceiveStatementAssign.Bound;
 		}
 		case 'values': {
@@ -18549,11 +18573,11 @@ function buildReceiveStatementAssign$set(
 function withReceiveStatementAssign(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'left':
+		case 'targets':
 			return hoistedWith(
 				node,
-				'left',
-				'_left',
+				'targets',
+				'_targets',
 				'expressions',
 				false,
 				undefined,
@@ -18566,14 +18590,14 @@ function withReceiveStatementAssign(node: object, setter: string, args: readonly
 								node,
 								args,
 								{
-									slot: 'left',
+									slot: 'targets',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
 									make: buildExpressionList
 								},
-								(value: Admit<NonNullable<T.ReceiveStatementAssign.Config>['left']>) =>
-									buildReceiveStatementAssign$set(node, 'left', { left: value })
+								(value: Admit<NonNullable<T.ReceiveStatementAssign.Config>['targets']>) =>
+									buildReceiveStatementAssign$set(node, 'targets', { targets: value })
 							)
 						)
 					),
@@ -18593,30 +18617,30 @@ function withReceiveStatementAssign(node: object, setter: string, args: readonly
 }
 
 export function buildReceiveStatementDefine<
-	LeftSlot extends T.ReceiveStatementDefine.Config['left'],
+	NamesSlot extends T.ReceiveStatementDefine.Config['names'],
 	ValuesSlot extends T.ReceiveStatementDefine.Config['values']
 >(
 	config: RefusingConfig<
 		T.ReceiveStatementDefine.Config,
-		{ left: LeftSlot; values: ValuesSlot },
+		{ names: NamesSlot; values: ValuesSlot },
 		T.ReceiveStatementDefine
 	>
 ): T.ReceiveStatementDefine.Bound;
 export function buildReceiveStatementDefine(config: T.ReceiveStatementDefine.Config): T.ReceiveStatementDefine.Bound {
 	currentHandle()?.admit?.(TSKindId.ReceiveStatementDefine, [config]);
-	const _left = wrapHoisted(
-		config.left,
+	const _names = wrapHoisted(
+		config.names,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const _values = kindIdStorage<NonNullable<T.ReceiveStatementDefine['_values']>>(config.values);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'receive_statement_define', { left: _left, values: _values });
+	if (handle !== undefined) admitChildren(handle, 'receive_statement_define', { names: _names, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ReceiveStatementDefine as const, { _left, _values });
+	handle?.verifyStored?.(TSKindId.ReceiveStatementDefine as const, { _names, _values });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReceiveStatementDefine as const);
-		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 2, _names);
 		storeCell(arena, record, 3, _values);
 		const node = arena.view(record);
 		return node as unknown as T.ReceiveStatementDefine.Bound;
@@ -18628,19 +18652,19 @@ function buildReceiveStatementDefine$patch(
 	config: T.ReceiveStatementDefine.Config
 ): T.ReceiveStatementDefine.Bound {
 	currentHandle()?.admit?.(TSKindId.ReceiveStatementDefine, [config]);
-	const _left = wrapHoisted(
-		config.left,
+	const _names = wrapHoisted(
+		config.names,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
 	const _values = kindIdStorage<NonNullable<T.ReceiveStatementDefine['_values']>>(config.values);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'receive_statement_define', { left: _left, values: _values });
+	if (handle !== undefined) admitChildren(handle, 'receive_statement_define', { names: _names, values: _values });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ReceiveStatementDefine as const, { _left, _values });
+	handle?.verifyStored?.(TSKindId.ReceiveStatementDefine as const, { _names, _values });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ReceiveStatementDefine as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 2, carriedSlot(source, 'names', _names));
 		patchCell(arena, record, 3, carriedSlot(source, 'values', _values));
 		const node = arena.view(record);
 		return node as unknown as T.ReceiveStatementDefine.Bound;
@@ -18649,13 +18673,13 @@ function buildReceiveStatementDefine$patch(
 function buildReceiveStatementDefine$set(
 	source: object,
 	...[slot, input]:
-		| ['left', Partial<T.ReceiveStatementDefine.Config>]
+		| ['names', Partial<T.ReceiveStatementDefine.Config>]
 		| ['values', Partial<T.ReceiveStatementDefine.Config>]
 ): T.ReceiveStatementDefine.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'left':
+			case 'names':
 			case 'values':
 				return buildReceiveStatementDefine$patch(source, {
 					...(inputs.config as T.ReceiveStatementDefine.Config),
@@ -18664,10 +18688,10 @@ function buildReceiveStatementDefine$set(
 		}
 	}
 	switch (slot) {
-		case 'left': {
+		case 'names': {
 			const config = input;
-			const _left = wrapHoisted(
-				config.left,
+			const _names = wrapHoisted(
+				config.names,
 				(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 				TSKindId.ExpressionList
 			);
@@ -18676,8 +18700,8 @@ function buildReceiveStatementDefine$set(
 				TSKindId.ReceiveStatementDefine as const,
 				'receive_statement_define',
 				0,
-				'left',
-				_left
+				'names',
+				_names
 			) as unknown as T.ReceiveStatementDefine.Bound;
 		}
 		case 'values': {
@@ -18697,11 +18721,11 @@ function buildReceiveStatementDefine$set(
 function withReceiveStatementDefine(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'left':
+		case 'names':
 			return hoistedWith(
 				node,
-				'left',
-				'_left',
+				'names',
+				'_names',
 				'expressions',
 				false,
 				undefined,
@@ -18714,14 +18738,14 @@ function withReceiveStatementDefine(node: object, setter: string, args: readonly
 								node,
 								args,
 								{
-									slot: 'left',
+									slot: 'names',
 									kind: TSKindId.ExpressionList as const,
 									items: 'expressions',
 									optional: false,
 									make: buildExpressionList
 								},
-								(value: Admit<NonNullable<T.ReceiveStatementDefine.Config>['left']>) =>
-									buildReceiveStatementDefine$set(node, 'left', { left: value })
+								(value: Admit<NonNullable<T.ReceiveStatementDefine.Config>['names']>) =>
+									buildReceiveStatementDefine$set(node, 'names', { names: value })
 							)
 						)
 					),
@@ -18808,17 +18832,17 @@ export function buildDefaultCommunicationCase(...args: unknown[]) {
 			);
 }
 function _buildDefaultCommunicationCase(value?: Admit<T.StatementList>): T.DefaultCommunicationCase.Bound {
-	const _statement_list = hydrateStored(value);
-	const listView = ownerView(_statement_list, '_item');
-	if (listView.length === undefined) refuseParsedStub('_statement_list');
+	const _statements = hydrateStored(value);
+	const listView = ownerView(_statements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'default_communication_case', { statementList: _statement_list });
+	if (handle !== undefined) admitChildren(handle, 'default_communication_case', { statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DefaultCommunicationCase as const, { _statement_list });
+	handle?.verifyStored?.(TSKindId.DefaultCommunicationCase as const, { _statements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DefaultCommunicationCase as const);
-		storeCell(arena, record, 2, _statement_list);
-		const node = arena.view(record, 2, _statement_list);
+		storeCell(arena, record, 2, _statements);
+		const node = arena.view(record, 2, _statements);
 		return node as unknown as T.DefaultCommunicationCase.Bound;
 	});
 }
@@ -18827,16 +18851,16 @@ function _buildDefaultCommunicationCase$patch(
 	source: object,
 	value?: Admit<T.StatementList>
 ): T.DefaultCommunicationCase.Bound {
-	const _statement_list = hydrateStored(value);
-	const listView = ownerView(_statement_list, '_item');
-	if (listView.length === undefined) refuseParsedStub('_statement_list');
+	const _statements = hydrateStored(value);
+	const listView = ownerView(_statements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'default_communication_case', { statementList: _statement_list });
+	if (handle !== undefined) admitChildren(handle, 'default_communication_case', { statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DefaultCommunicationCase as const, { _statement_list });
+	handle?.verifyStored?.(TSKindId.DefaultCommunicationCase as const, { _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DefaultCommunicationCase as const);
-		const carried = carriedSlot(source, 'statementList', _statement_list);
+		const carried = carriedSlot(source, 'statements', _statements);
 		patchCell(arena, record, 2, carried);
 		const node = arena.view(record, 2, carried);
 		return node as unknown as T.DefaultCommunicationCase.Bound;
@@ -18845,11 +18869,11 @@ function _buildDefaultCommunicationCase$patch(
 function withDefaultCommunicationCase(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'statementList':
+		case 'statements':
 			return hoistedWith(
 				node,
-				'statementList',
-				'_statement_list',
+				'statements',
+				'_statements',
 				'items',
 				true,
 				undefined,
@@ -18862,7 +18886,7 @@ function withDefaultCommunicationCase(node: object, setter: string, args: readon
 								node,
 								args,
 								{
-									slot: 'statementList',
+									slot: 'statements',
 									kind: TSKindId.StatementList as const,
 									items: 'items',
 									optional: true,
@@ -19135,9 +19159,9 @@ export type FluentKindMap = {
 	imaginary_literal_float_hex: T.ImaginaryLiteralFloatHex.Bound;
 	int_literal_decimal: T.IntLiteralDecimal;
 	int_literal_binary: T.IntLiteralBinary.Bound;
-	int_literal_octal: T.IntLiteralOctal.Bound;
-	int_literal_legacy_octal: T.IntLiteralLegacyOctal.Bound;
 	int_literal_hex: T.IntLiteralHex.Bound;
+	int_literal_octal_prefixed: T.IntLiteralOctalPrefixed.Bound;
+	int_literal_octal_legacy: T.IntLiteralOctalLegacy.Bound;
 	range_clause_bare: T.RangeClauseBare.Bound;
 	range_clause_assign: T.RangeClauseAssign.Bound;
 	range_clause_define: T.RangeClauseDefine.Bound;
@@ -19312,9 +19336,9 @@ export const _factoryMap = {
 	imaginary_literal_float_hex: buildImaginaryLiteralFloatHex,
 	int_literal_decimal: buildIntLiteralDecimal,
 	int_literal_binary: buildIntLiteralBinary,
-	int_literal_octal: buildIntLiteralOctal,
-	int_literal_legacy_octal: buildIntLiteralLegacyOctal,
 	int_literal_hex: buildIntLiteralHex,
+	int_literal_octal_prefixed: buildIntLiteralOctalPrefixed,
+	int_literal_octal_legacy: buildIntLiteralOctalLegacy,
 	range_clause_bare: buildRangeClauseBare,
 	range_clause_assign: buildRangeClauseAssign,
 	range_clause_define: buildRangeClauseDefine,
@@ -19366,9 +19390,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		121: withImaginaryLiteralFloatScientific,
 		122: withImaginaryLiteralFloatHex,
 		124: withIntLiteralBinary,
-		125: withIntLiteralOctal,
-		126: withIntLiteralLegacyOctal,
-		127: withIntLiteralHex,
+		125: withIntLiteralHex,
+		126: withIntLiteralOctalPrefixed,
+		127: withIntLiteralOctalLegacy,
 		129: withRuneLiteralPlain,
 		130: withRuneLiteralEscapedHex,
 		131: withRuneLiteralEscapedOctal,
@@ -19484,19 +19508,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		277: withForStatementCondition,
 		278: withForStatementClause,
 		279: withForStatementRange,
-		280: withRangeClauseBare,
-		281: withRangeClauseAssign,
-		282: withRangeClauseDefine,
-		284: withSliceExpressionSimple,
-		285: withSliceExpressionFull,
-		286: withVarSpecTyped,
-		287: withVarSpecInferred,
-		291: withElidedLiteralValue,
-		292: withReceiveStatementAssign,
-		293: withReceiveStatementDefine,
-		294: withDefaultCommunicationCase,
-		295: withTypeElemUnion,
-		323: withTypeConstraint
+		281: withRangeClauseBare,
+		282: withRangeClauseAssign,
+		283: withRangeClauseDefine,
+		285: withSliceExpressionSimple,
+		286: withSliceExpressionFull,
+		287: withVarSpecTyped,
+		288: withVarSpecInferred,
+		292: withElidedLiteralValue,
+		293: withReceiveStatementAssign,
+		294: withReceiveStatementDefine,
+		295: withDefaultCommunicationCase,
+		296: withTypeElemUnion,
+		324: withTypeConstraint
 	}),
 	words: Object.freeze({
 		102: 4,
@@ -19519,8 +19543,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		122: 4,
 		124: 5,
 		125: 5,
-		126: 4,
-		127: 5,
+		126: 5,
+		127: 4,
 		129: 4,
 		130: 4,
 		131: 4,
@@ -19636,19 +19660,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		277: 4,
 		278: 4,
 		279: 4,
-		280: 3,
-		281: 5,
+		281: 3,
 		282: 5,
-		284: 5,
-		285: 6,
-		286: 5,
-		287: 4,
-		291: 3,
-		292: 4,
+		283: 5,
+		285: 5,
+		286: 6,
+		287: 5,
+		288: 4,
+		292: 3,
 		293: 4,
-		294: 3,
+		294: 4,
 		295: 3,
-		323: 3
+		296: 3,
+		324: 3
 	}),
 	cells: Object.freeze({
 		102: 2,
@@ -19788,19 +19812,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		277: 2,
 		278: 2,
 		279: 2,
-		280: 2,
 		281: 2,
 		282: 2,
-		284: 2,
+		283: 2,
 		285: 2,
 		286: 2,
 		287: 2,
-		291: 2,
+		288: 2,
 		292: 2,
 		293: 2,
 		294: 2,
 		295: 2,
-		323: 2
+		296: 2,
+		324: 2
 	}),
 	places: Object.freeze({
 		102: [[2, false, '_content']],
@@ -19870,11 +19894,11 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		126: [[2, false, '_content']],
-		127: [
+		126: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
+		127: [[2, false, '_content']],
 		129: [[2, false, '_content']],
 		130: [[2, false, '_content']],
 		131: [[2, false, '_content']],
@@ -19935,7 +19959,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		166: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
-			[4, false, '_type']
+			[4, false, '_value']
 		],
 		167: [[2, true, '_expression']],
 		168: [[2, false, '_type']],
@@ -19969,7 +19993,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_parameters'],
 			[3, false, '_results']
 		],
-		186: [[2, false, '_statement_list']],
+		186: [[2, false, '_statements']],
 		187: [
 			[2, true, '_item'],
 			['side', true, true]
@@ -19983,8 +20007,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		194: [[2, false, '_argument']],
 		195: [[2, false, '_argument']],
 		197: [
-			[2, false, '_left'],
-			[3, false, '_right']
+			[2, false, '_names'],
+			[3, false, '_values']
 		],
 		198: [
 			[2, false, '_label'],
@@ -19994,7 +20018,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		201: [[2, false, '_label']],
 		202: [[2, false, '_label']],
 		203: [[2, false, '_label']],
-		204: [[2, false, '_expression_list']],
+		204: [[2, false, '_values']],
 		205: [[2, false, '_call']],
 		206: [[2, false, '_call']],
 		207: [
@@ -20014,24 +20038,24 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, true, '_cases']
 		],
 		212: [
-			[2, false, '_value'],
-			[3, false, '_statement_list']
+			[2, false, '_labels'],
+			[3, false, '_statements']
 		],
-		213: [[2, false, '_statement_list']],
+		213: [[2, false, '_statements']],
 		214: [
 			[2, false, '_initializer'],
-			[3, false, '_alias'],
+			[3, false, '_name'],
 			[4, false, '_value'],
 			[5, true, '_cases']
 		],
 		216: [
 			[2, true, '_labels'],
-			[3, false, '_statement_list']
+			[3, false, '_statements']
 		],
 		217: [[2, true, '_cases']],
 		218: [
 			[2, false, '_communication'],
-			[3, false, '_statement_list']
+			[3, false, '_statements']
 		],
 		220: [[2, false, '_expression']],
 		222: [[2, false, '_expression']],
@@ -20056,7 +20080,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		230: [
 			[2, false, '_function'],
-			[3, false, '_types']
+			[3, false, '_type_arguments']
 		],
 		231: [
 			[2, false, '_type'],
@@ -20148,8 +20172,8 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, true]
 		],
 		264: [
-			[2, false, '_left'],
-			[3, false, '_right']
+			[2, false, '_targets'],
+			[3, false, '_values']
 		],
 		265: [
 			[2, false, '_left'],
@@ -20172,7 +20196,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		272: [
 			[2, true, '_name'],
 			[3, false, '_type'],
-			[4, false, '_value']
+			[4, false, '_values']
 		],
 		274: [
 			[2, true, '_name'],
@@ -20196,49 +20220,49 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_clause'],
 			[3, false, '_body']
 		],
-		280: [[2, false, '_iterable']],
-		281: [
-			[2, false, '_key'],
-			[3, false, '_value'],
-			[4, false, '_iterable']
-		],
+		281: [[2, false, '_iterable']],
 		282: [
 			[2, false, '_key'],
 			[3, false, '_value'],
 			[4, false, '_iterable']
 		],
-		284: [
+		283: [
+			[2, false, '_key'],
+			[3, false, '_value'],
+			[4, false, '_iterable']
+		],
+		285: [
 			[2, false, '_object'],
 			[3, false, '_start'],
 			[4, false, '_stop']
 		],
-		285: [
+		286: [
 			[2, false, '_object'],
 			[3, false, '_start'],
 			[4, false, '_stop'],
 			[5, false, '_capacity']
 		],
-		286: [
-			[2, true, '_name'],
-			[3, false, '_type'],
-			[4, false, '_value']
-		],
 		287: [
 			[2, true, '_name'],
-			[3, false, '_value']
+			[3, false, '_type'],
+			[4, false, '_values']
 		],
-		291: [[2, false, '_elements']],
-		292: [
-			[2, false, '_left'],
+		288: [
+			[2, true, '_name'],
 			[3, false, '_values']
 		],
+		292: [[2, false, '_elements']],
 		293: [
-			[2, false, '_left'],
+			[2, false, '_targets'],
 			[3, false, '_values']
 		],
-		294: [[2, false, '_statement_list']],
-		295: [[2, true, '_types']],
-		323: [[2, false, '_content']]
+		294: [
+			[2, false, '_names'],
+			[3, false, '_values']
+		],
+		295: [[2, false, '_statements']],
+		296: [[2, true, '_types']],
+		324: [[2, false, '_content']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,

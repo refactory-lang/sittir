@@ -1835,6 +1835,14 @@ Spells a finite number of zero or more as the digits of a hexadecimal float, wit
 
 The number a hexadecimal float's text reads as (`0x1.8p3` is 12), rounded once to the nearest double with a tie to even, as a compiler rounds the literal. It is `undefined` when the text is not one or its value lies past the largest double; a value too small for a double reads as zero. The significand is taken as one integer, so digits past a double's precision still count toward the rounding. Its caller takes the digit separators out first.
 
+### `packages/common/src/number.ts::holdsHexFloat`
+
+Whether a double holds a hexadecimal float exactly: its significand, without trailing zero bits, fits 53 bits, and its last bit lies at or above the smallest subnormal. The caller has the value already, so a text past the largest double never comes here.
+
+### `packages/common/src/number.ts::holdsDecimal`
+
+Whether a decimal text and the number read from it are one value. Both are compared as their digits without leading and trailing zeros and the power of ten of the last digit. The number is taken as the shortest text that reads as it, which is what a build writes.
+
 ### `packages/common/src/stored-slot.ts::storedSlotRead`
 
 The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else what an object node stores under `storage`, hydrated as its accessor hydrates it (`objectSlot`, `objectSlots`), and `undefined` when it stores none. A slot keeps what its first read hydrates, so this read and the accessor must hydrate alike: a parsed node's stored children are native data until one of them wraps them. A parsed object node (one that holds its read tree) has no native read, so it is not looked up. `many` picks the list read; it defaults to whether the stored value is an array. The portable reader and the classifier read claimed wrappers through it.
@@ -2244,6 +2252,14 @@ The integer a digit string reads as in `base` after `affix`, a bigint when `big`
 ### `packages/common/src/portable/project-values.ts::decimalFrom`
 
 The number a decimal's integer, fraction and exponent parts read as; a missing integer or fraction reads as zero.
+
+### `packages/common/src/portable/project-values.ts::exactFloatFrom`
+
+`floatFrom` for a language whose constants are exact (go): the number only where that number, written out, is the value the text spells, and `undefined` otherwise, so `0.1` reads as a number and `1e-400` or forty digits of pi stay the node.
+
+### `packages/common/src/portable/project-values.ts::exactDecimalFrom`
+
+`decimalFrom` under the rule of `exactFloatFrom`.
 
 ### `packages/common/src/portable/project-values.ts::joinedText`
 

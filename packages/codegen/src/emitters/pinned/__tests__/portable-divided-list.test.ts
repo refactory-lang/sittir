@@ -90,6 +90,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('one list a holder keeps in two
 		expect(text).toContain("tail: holdsNone('declaration.type.enum.members', members$trailing$first, (members$divided.trailing ?? [])) ? undefined : b.tail(");
 	}, 150_000);
 
+	it('is divided after its first item where the first place holds one, and refuses a first item that is none', () => {
+		const first: PortableSlotRoute = { name: 'members', steps: [{ key: 'first' }], multiple: false, list: false, seats: [{ at: [CLASS, 'first'], kinds: [CONSTANT] }] };
+		const { text, diagnostics } = emitted(['declaration.constant'], { slots: [first, { ...listOf('members', 'rest', [CONSTANT]), list: false }] });
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain("leading: holdsNone('declaration.type.enum.members', members$all[0], members$all) ? undefined : members$all[0], trailing: members$all.slice(1)");
+	}, 150_000);
+
 	describe('when one of the two holds a single item, a fixed text', () => {
 		const names = listOf('members', 'names', [WORD], { leaf: 'word', texts: [WORD], pattern: { source: '^[a-z]+$', flags: 'u' } });
 		const ending: PortableSlotRoute = { name: 'members', steps: [{ key: 'ending', optional: true }], multiple: false, list: true, seats: [{ at: [CLASS, 'ending'], kinds: [EMPTY], tokens: { ';': EMPTY } }] };

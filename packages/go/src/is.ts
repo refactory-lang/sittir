@@ -109,8 +109,8 @@ export interface KindMembers {
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralBinary
-		| TSKindId.IntLiteralOctal
-		| TSKindId.IntLiteralLegacyOctal
+		| TSKindId.IntLiteralOctalPrefixed
+		| TSKindId.IntLiteralOctalLegacy
 		| TSKindId.IntLiteralHex
 		| TSKindId.FloatLiteralPoint
 		| TSKindId.FloatLiteralLeadingPoint
@@ -146,8 +146,8 @@ export interface KindMembers {
 	[TSKindId.IntLiteral]:
 		| TSKindId.IntLiteralDecimal
 		| TSKindId.IntLiteralBinary
-		| TSKindId.IntLiteralOctal
-		| TSKindId.IntLiteralLegacyOctal
+		| TSKindId.IntLiteralOctalPrefixed
+		| TSKindId.IntLiteralOctalLegacy
 		| TSKindId.IntLiteralHex;
 	[TSKindId.FloatLiteral]:
 		| TSKindId.FloatLiteralPoint
@@ -170,6 +170,7 @@ export interface KindMembers {
 		| TSKindId.RuneLiteralEscapedUnicodeFixed
 		| TSKindId.RuneLiteralEscapedUnicodeWide
 		| TSKindId.RuneLiteralEscapedSimple;
+	[TSKindId.IntLiteralOctal]: TSKindId.IntLiteralOctalPrefixed | TSKindId.IntLiteralOctalLegacy;
 	[TSKindId.RuneLiteralEscaped]:
 		| TSKindId.RuneLiteralEscapedHex
 		| TSKindId.RuneLiteralEscapedOctal
@@ -2320,38 +2321,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.IntLiteralBinary;
 	};
-	intLiteralOctal<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.IntLiteralOctal;
-	};
-	intLiteralLegacyOctal<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.IntLiteralLegacyOctal;
-	};
 	intLiteralHex<
 		T extends
 			| {
@@ -2367,6 +2336,38 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.IntLiteralHex;
+	};
+	intLiteralOctalPrefixed<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.IntLiteralOctalPrefixed;
+	};
+	intLiteralOctalLegacy<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.IntLiteralOctalLegacy;
 	};
 	rangeClauseBare<
 		T extends
@@ -3425,38 +3426,7 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.IntLiteralBinary;
 		};
-		octal<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.IntLiteralOctal;
-		};
-		legacyOctal<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.IntLiteralLegacyOctal;
-		};
+		octal: IsGuards['intLiteralOctal'];
 		hex<
 			T extends
 				| {
@@ -3759,6 +3729,49 @@ export interface IsGuards {
 			readonly $type: TSKindId.CommentBlock;
 		};
 	};
+	readonly intLiteralOctal: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is NarrowTo<T, KindMembers[TSKindId.IntLiteralOctal]>;
+		prefixed<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.IntLiteralOctalPrefixed;
+		};
+		legacy<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.IntLiteralOctalLegacy;
+		};
+	};
 	readonly runeLiteralEscaped: {
 		<
 			T extends
@@ -4035,7 +4048,7 @@ export interface IsGuards {
 }
 
 const _supertype_constSpec_ids = new Set<number>([272, 271]);
-const _supertype_varSpec_ids = new Set<number>([286, 287]);
+const _supertype_varSpec_ids = new Set<number>([287, 288]);
 const _supertype_type_ids = new Set<number>([
 	1, 170, 238, 172, 176, 180, 173, 175, 183, 268, 269, 270, 185, 177, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
 	27, 28, 29, 30, 168
@@ -4053,19 +4066,20 @@ const _supertype_statement_ids = new Set<number>([
 const _supertype_simpleStatement_ids = new Set<number>([191, 192, 194, 195, 264, 265, 197]);
 const _supertype_assignmentStatement_ids = new Set<number>([264, 265]);
 const _supertype_forStatement_ids = new Set<number>([277, 278, 279, 276]);
-const _supertype_rangeClause_ids = new Set<number>([280, 281, 282]);
+const _supertype_rangeClause_ids = new Set<number>([281, 282, 283]);
 const _supertype_expression_ids = new Set<number>([
-	236, 237, 225, 226, 284, 285, 266, 267, 228, 229, 230, 1, 231, 235, 239, 240, 123, 124, 125, 126, 127, 110, 111, 112,
+	236, 237, 225, 226, 285, 286, 266, 267, 228, 229, 230, 1, 231, 235, 239, 240, 123, 124, 126, 127, 125, 110, 111, 112,
 	113, 115, 116, 117, 118, 119, 120, 121, 122, 129, 130, 131, 132, 133, 134, 82, 83, 84, 85, 220
 ]);
 const _supertype_callExpression_ids = new Set<number>([266, 267]);
-const _supertype_sliceExpression_ids = new Set<number>([284, 285]);
+const _supertype_sliceExpression_ids = new Set<number>([285, 286]);
 const _supertype_escapeSequence_ids = new Set<number>([105, 106, 107, 108, 109]);
-const _supertype_intLiteral_ids = new Set<number>([123, 124, 125, 126, 127]);
+const _supertype_intLiteral_ids = new Set<number>([123, 124, 126, 127, 125]);
 const _supertype_floatLiteral_ids = new Set<number>([110, 111, 112, 113]);
 const _supertype_imaginaryLiteral_ids = new Set<number>([115, 116, 117, 118, 119, 120, 121, 122]);
 const _supertype_runeLiteral_ids = new Set<number>([129, 130, 131, 132, 133, 134]);
 const _supertype_comment_ids = new Set<number>([102, 103]);
+const _supertype_intLiteralOctal_ids = new Set<number>([126, 127]);
 const _supertype_runeLiteralEscaped_ids = new Set<number>([130, 131, 132, 133, 134]);
 const _supertype_layout_ids = new Set<number>([136, 137, 138, 139, 140, 141, 142, 143]);
 const _members = new Map<number, ReadonlySet<number>>([
@@ -4087,6 +4101,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.FloatLiteral, _supertype_floatLiteral_ids],
 	[TSKindId.ImaginaryLiteral, _supertype_imaginaryLiteral_ids],
 	[TSKindId.RuneLiteral, _supertype_runeLiteral_ids],
+	[TSKindId.IntLiteralOctal, _supertype_intLiteralOctal_ids],
 	[TSKindId.RuneLiteralEscaped, _supertype_runeLiteralEscaped_ids],
 	[TSKindId.PrimitiveType, new Set<number>([15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30])]
 ]);
@@ -4180,8 +4195,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_EscapeSequenceUnicodeWide_guard = _g(TSKindId.EscapeSequenceUnicodeWide);
 	const _kind_IntLiteralDecimal_guard = _g(TSKindId.IntLiteralDecimal);
 	const _kind_IntLiteralBinary_guard = _g(TSKindId.IntLiteralBinary);
-	const _kind_IntLiteralOctal_guard = _g(TSKindId.IntLiteralOctal);
-	const _kind_IntLiteralLegacyOctal_guard = _g(TSKindId.IntLiteralLegacyOctal);
 	const _kind_IntLiteralHex_guard = _g(TSKindId.IntLiteralHex);
 	const _kind_FloatLiteralPoint_guard = _g(TSKindId.FloatLiteralPoint);
 	const _kind_FloatLiteralLeadingPoint_guard = _g(TSKindId.FloatLiteralLeadingPoint);
@@ -4198,6 +4211,8 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_RuneLiteralPlain_guard = _g(TSKindId.RuneLiteralPlain);
 	const _kind_CommentLine_guard = _g(TSKindId.CommentLine);
 	const _kind_CommentBlock_guard = _g(TSKindId.CommentBlock);
+	const _kind_IntLiteralOctalPrefixed_guard = _g(TSKindId.IntLiteralOctalPrefixed);
+	const _kind_IntLiteralOctalLegacy_guard = _g(TSKindId.IntLiteralOctalLegacy);
 	const _kind_RuneLiteralEscapedHex_guard = _g(TSKindId.RuneLiteralEscapedHex);
 	const _kind_RuneLiteralEscapedOctal_guard = _g(TSKindId.RuneLiteralEscapedOctal);
 	const _kind_RuneLiteralEscapedUnicodeFixed_guard = _g(TSKindId.RuneLiteralEscapedUnicodeFixed);
@@ -4391,13 +4406,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		unicodeFixed: _kind_EscapeSequenceUnicodeFixed_guard,
 		unicodeWide: _kind_EscapeSequenceUnicodeWide_guard
 	});
-	const _supertype_intLiteral_guard = _vg(_mg(242), {
-		decimal: _kind_IntLiteralDecimal_guard,
-		binary: _kind_IntLiteralBinary_guard,
-		octal: _kind_IntLiteralOctal_guard,
-		legacyOctal: _kind_IntLiteralLegacyOctal_guard,
-		hex: _kind_IntLiteralHex_guard
-	});
 	const _supertype_floatLiteral_guard = _vg(_mg(243), {
 		point: _kind_FloatLiteralPoint_guard,
 		leadingPoint: _kind_FloatLiteralLeadingPoint_guard,
@@ -4418,7 +4426,11 @@ export function guardsWith(test: KindTest): IsGuards {
 		line: _kind_CommentLine_guard,
 		block: _kind_CommentBlock_guard
 	});
-	const _supertype_runeLiteralEscaped_guard = _vg(_mg(283), {
+	const _supertype_intLiteralOctal_guard = _vg(_mg(280), {
+		prefixed: _kind_IntLiteralOctalPrefixed_guard,
+		legacy: _kind_IntLiteralOctalLegacy_guard
+	});
+	const _supertype_runeLiteralEscaped_guard = _vg(_mg(284), {
 		hex: _kind_RuneLiteralEscapedHex_guard,
 		octal: _kind_RuneLiteralEscapedOctal_guard,
 		unicodeFixed: _kind_RuneLiteralEscapedUnicodeFixed_guard,
@@ -4432,6 +4444,12 @@ export function guardsWith(test: KindTest): IsGuards {
 		dec: _kind_DecStatement_guard,
 		assignment: _supertype_assignmentStatement_guard,
 		shortVar: _kind_ShortVarDeclaration_guard
+	});
+	const _supertype_intLiteral_guard = _vg(_mg(242), {
+		decimal: _kind_IntLiteralDecimal_guard,
+		binary: _kind_IntLiteralBinary_guard,
+		octal: _supertype_intLiteralOctal_guard,
+		hex: _kind_IntLiteralHex_guard
 	});
 	const _supertype_runeLiteral_guard = _vg(_mg(245), {
 		plain: _kind_RuneLiteralPlain_guard,
@@ -4566,9 +4584,9 @@ export function guardsWith(test: KindTest): IsGuards {
 		imaginaryLiteralFloatScientific: _kind_ImaginaryLiteralFloatScientific_guard,
 		imaginaryLiteralFloatHex: _kind_ImaginaryLiteralFloatHex_guard,
 		intLiteralBinary: _kind_IntLiteralBinary_guard,
-		intLiteralOctal: _kind_IntLiteralOctal_guard,
-		intLiteralLegacyOctal: _kind_IntLiteralLegacyOctal_guard,
 		intLiteralHex: _kind_IntLiteralHex_guard,
+		intLiteralOctalPrefixed: _kind_IntLiteralOctalPrefixed_guard,
+		intLiteralOctalLegacy: _kind_IntLiteralOctalLegacy_guard,
 		rangeClauseBare: _kind_RangeClauseBare_guard,
 		rangeClauseAssign: _kind_RangeClauseAssign_guard,
 		rangeClauseDefine: _kind_RangeClauseDefine_guard,
@@ -4614,6 +4632,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		imaginaryLiteral: _supertype_imaginaryLiteral_guard,
 		runeLiteral: _supertype_runeLiteral_guard,
 		comment: _supertype_comment_guard,
+		intLiteralOctal: _supertype_intLiteralOctal_guard,
 		runeLiteralEscaped: _supertype_runeLiteralEscaped_guard,
 		layout: _sg(_supertype_layout_ids),
 		sourceFileText: _kind_SourceFileText_guard,
