@@ -17,6 +17,7 @@ export type ValueExpression =
 	| { readonly kind: 'spreadValue'; readonly expression: ValueExpression }
 	| { readonly kind: 'newValue'; readonly callee: ValueExpression; readonly arguments: readonly ValueExpression[] }
 	| { readonly kind: 'arrowValue'; readonly parameters: readonly ArrowParameter[]; readonly body: ValueExpression }
+	| { readonly kind: 'kindTestValue'; readonly kinds: readonly ValueExpression[] }
 	| { readonly kind: 'sequenceValue'; readonly expressions: readonly ValueExpression[] }
 	| { readonly kind: 'subscriptValue'; readonly object: ValueExpression; readonly index: ValueExpression }
 	| { readonly kind: 'nullValue' }

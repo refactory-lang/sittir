@@ -13,28 +13,23 @@ const engines = {
 	object: await sharedEngine(() => createEngine(language, { verifyStructure: 'runtime', nodeStorage: 'object' }))
 };
 
-describe.each(Object.entries(engines))("a slice expression's choice of arms, in %s storage", (_, engine) => {
-	const read = () => {
-		const parsed = engine.parse('package p\nvar x = a[1:2:3]\n');
-		const [slice] = [...parsed.$query().$descendants.ofType(engine.kinds.SliceExpression)] as unknown as Read[];
-		return { build: engine.build.sliceExpression as unknown as Build, operand: slice!.operand!(), start: slice!.start!(), end: slice!.end!(), capacity: slice!.capacity!() };
-	};
-
-	it("builds a slice with or without its capacity, and refuses a capacity without an end in 'runtime' mode", () => {
-		const { build, operand, start, end, capacity } = read();
-		expect(tokens(build({ operand }))).toBe('a[:]');
-		expect(tokens(build({ operand, start, end }))).toBe('a[1:2]');
-		expect(tokens(build({ operand, start, end, capacity }))).toBe('a[1:2:3]');
-		expect(() => build({ operand, start, capacity })).toThrow(
-			"slice_expression: fills 'start', 'capacity', which no arm of its choice admits; an arm holds 'start', 'end'; an arm holds 'start', 'end', 'capacity' and needs 'end', 'capacity'"
-		);
+describe.each(Object.entries(engines))("a slice expression's two forms, in %s storage", (_, engine) => {
+	it('are told apart by their capacity, which needs a stop', () => {
+		const [full] = [...engine.parse('package p\nvar x = a[1:2:3]\n').$query().$descendants.ofType(engine.kinds.SliceExpressionFull)] as unknown as Read[];
+		const [object, start, stop, capacity] = [full!.object!(), full!.start!(), full!.stop!(), full!.capacity!()];
+		const { sliceExpressionSimple, sliceExpressionFull } = engine.build as unknown as Record<string, Build>;
+		expect(tokens(sliceExpressionSimple!({ object }))).toBe('a[:]');
+		expect(tokens(sliceExpressionSimple!({ object, start, stop }))).toBe('a[1:2]');
+		expect(tokens(sliceExpressionFull!({ object, start, stop, capacity }))).toBe('a[1:2:3]');
+		expect(() => sliceExpressionFull!({ object, start, capacity }).$render()).toThrow();
+		expect(engine.parse('package p\nvar x = a[1::3]\n').$errors.length).toBeGreaterThan(0);
 	});
 });
 
 describe.each(Object.entries(engines))("a field's names, edited on a parsed field, in %s storage", (_, engine) => {
 	it("refuses an absent name in 'runtime' mode, as a build does", () => {
 		const parsed = engine.parse('package p\ntype S struct {\n\tf int\n}\n');
-		const [field] = [...parsed.$query().$descendants.ofType(engine.kinds.FieldDeclaration)] as unknown as { $with: { names: (...items: unknown[]) => Built } }[];
-		expect(() => field!.$with.names(null)).toThrow('field_declaration.names: absent item at index 0');
+		const [field] = [...parsed.$query().$descendants.ofType(engine.kinds.FieldDeclarationNamed)] as unknown as { $with: { names: (...items: unknown[]) => Built } }[];
+		expect(() => field!.$with.names(null)).toThrow('field_declaration_named.names: absent item at index 0');
 	});
 });

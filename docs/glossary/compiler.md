@@ -1931,6 +1931,20 @@ Each slot of a template layout by name, with the multiplicity the layout gives i
 
 The first difference between any two of a fold's kinds' shapes (`mergeDifference`), or undefined when every pair agrees. Agreement is not passed on: a list one kind leads with its separator agrees with a kind writing none over the same kinds, and that kind agrees with a third whose list holds other kinds, by template alone, while the first and third differ. So every pair is compared, the first kind against the rest before the rest against each other. `linkFold` refuses a `merge` by it and the bindings derivation adds a kind to a group only when it leaves it undefined (`grammar-bindings.ts::foldsInShape`).
 
+### `packages/codegen/src/compiler/merge-shape.ts::HeldFoldShape`
+
+What `heldFoldDifference` compares of one kind: for each slot, by fold, the kinds of that fold the slot holds. The compile fills it from the assembled nodes (`alias-envelopes.ts::heldFoldsOf`), where a fold is its display's name, and the bindings derivation from the slot model, where a fold is the path whose kinds it groups.
+
+### `packages/codegen/src/compiler/merge-shape.ts::heldFoldShape`
+
+A kind's `HeldFoldShape` from a list of what it holds, one entry for each kind a slot holds of a fold. Each caller names the slot, the fold and the kind from its own model.
+
+### `packages/codegen/src/compiler/merge-shape.ts::heldFoldDifference`
+
+The first slot where two kinds of one fold hold different kinds of another fold, as the reason that fold is refused, or undefined when none does. Only the kinds that hold the other fold in that slot are compared, since a kind holding none of it refuses a node of it by kind id. The compile refuses a `merge` by it (`alias-envelopes.ts::linkFolds`), and the bindings derivation leaves a kind out of a merge by it (`grammar-bindings.ts::withoutHeldFoldDifferences`), each over the shapes it reads from its own model, so the derivation proposes no merge the compile refuses.
+
+The refusal may be stricter than the run-time check needs: its message says that check places a node of a fold by its kind id alone, but a narrowing's read carries the fold its slot holds (`emitters/factories.ts::foldReadsUnder`), and the check places the node through that fold's row, by what the node holds (`common/src/verify-structure.ts::placementMisfit`). Whether generation works for the shape without the refusal is untested. The kinds a slot lists through a supertype are not compared, so kinds that reach another fold that way pass. A copy fold is not compared: a copy's narrowing read names what it holds of another fold (`emitters/factories.ts::foldReadsUnder`).
+
 ### `packages/codegen/src/compiler/link.ts::withoutReferences`
 
 The grammar with everything that needs a named external gone from its rules (`dsl/primitives/role.ts::needsSentinel`), and every other reference to one, applied to the `sentinel` externals before link reads any rule. A sequence that needs one goes whole, so none of its other tokens reaches the model. A rule, sequence or choice a removal empties goes with it, and a choice that loses a repetition or optional, which could match nothing, becomes optional; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
@@ -2283,6 +2297,17 @@ afterwards on its own. The separator's flanks come from the recognizer
 
 The `terminated` form is not read here; it is lifted for a whole seq only, by
 `liftTerminatedList`.
+
+A list whose last separator brings one element of a kind of its own carries
+`finalKinds` and `lastElementNoTrailingKinds` on its separator.
+
+### `packages/codegen/src/compiler/link.ts::liftListBesideLoneElements`
+
+Lifts a choice of a list and elements written alone, `choice(<list>, $.label)`,
+to that list: `separatedListBodyInfo` has said that each lone element is one the
+list takes, so one element is the list's own shortest text. The dropped arms' rule
+ids move to the list (`absorbDroppedIds`). A choice of a `terminated` list is
+`liftTerminatedList`'s, which is tried first.
 
 ### `packages/codegen/src/compiler/link.ts::carrySeqAttrs`
 
@@ -3661,6 +3686,10 @@ the text a SEQ collapses to is spaced by the grammar's word shape, not `\w`.
 // multi slot (no head single + tail array split).
 ```
 
+### `packages/codegen/src/compiler/flatten.ts::fixedReferencesOf`
+
+The test for a reference whose text is fixed: one single-cardinality symbol that link minted for a literal (`literal`), or that names a rule whose body is one fixed string (`collectFixedLiteral`). `factorChoiceArms` asks it before the terminality stamp exists, and `stampTerminality` writes the stamp from it.
+
 ### `packages/codegen/src/compiler/flatten.ts::stampTerminality`
 
 ```text
@@ -3693,9 +3722,11 @@ parts with the space its parser needs.
 
 ### `packages/codegen/src/compiler/flatten.ts::factorChoiceArms`
 
-A choice distributed over seq arms is one seq with a choice at the position that varies: `choice(seq(l, op1, r), seq(l, op2, r), …)` becomes `seq(l, choice(op1, op2, …), r)`. It applies when the seq arms have equal length, differ (by `structuralKey`) at exactly one position, and can factor without losing a fact (`armsCanFactor`); other arms (a lifted arm referenced as a symbol, such as typescript's `binary_expression_in`) stay beside the factored seq. The rebuilt choice directly wraps the varying members, so `attributeBuilder.choice` makes it the slot: this is how a fielded literal that differs between arms (`binary_expression.operator`) is an enum slot without any field-based rule. The choice carries the arms' unanimous fieldName and multiplicity (`sharedArmAttrs`).
+A choice distributed over seq arms is one seq with a choice at the position that varies: `choice(seq(l, op1, r), seq(l, op2, r), …)` becomes `seq(l, choice(op1, op2, …), r)`. It applies when the seq arms have equal length, differ (by `structuralKey`) at one position, or at several that each hold one field in every arm where some arm's is a fixed token, and can factor without losing a fact (`armsCanFactor`); other arms (a lifted arm referenced as a symbol, such as typescript's `binary_expression_in`) stay beside the factored seq. The rebuilt choice directly wraps the varying members, so `attributeBuilder.choice` makes it the slot: this is how a fielded literal that differs between arms (`binary_expression.operator`) is an enum slot without any field-based rule. The choice carries the arms' unanimous fieldName and multiplicity (`sharedArmAttrs`).
 
-An id follows the node it identifies. When every arm is a seq, the rebuilt choice is the source choice narrowed to the varying position, so it keeps the choice's id, absorbed ids and other non-position facts, and the seq around it is `factoredSeqOf` the arms, taking the choice's positional attributes but not its id (`withoutIdentity`). When other arms stay beside it, the source choice keeps its id, and the factored seq and its choice are nodes no source rule names: the seq stands for the seq arms at their indices in the choice (`memberRuleId(choice, indices)`), absorbs their ids and carries the facts they share, and the choice inside it is that seq's member at the varying position.
+Each position that varies gets a choice of its own, so `choice(seq(l, *, r), seq(l, ??, r2))` with a field on each member becomes `seq(l, choice(*, ??), choice(r, r2))`. Which operator goes with which right side is not kept, and no slot could say it: arms that hold the same slots give one slot per field with the values of all arms. Were the arms left apart, each operator would be fixed text of its arm, and the node would hold no slot that tells them apart. That is the reason to merge, so arms that differ in no fixed token stay as they are: each of their fields is a slot already. Positions without a field don't merge that way either, since the text or the kinds at one of them may be all that names the arm.
+
+An id follows the node it identifies. When every arm is a seq, the rebuilt choice is the source choice narrowed to the varying position, so it keeps the choice's id, absorbed ids and other non-position facts, and the seq around it is `factoredSeqOf` the arms, taking the choice's positional attributes but not its id (`withoutIdentity`). That holds for one varying position. With several, no one choice is the source choice, so the seq absorbs its id. There, and when other arms stay beside it and the source choice keeps its id, the factored seq and its choices are nodes no source rule names: the seq stands for the seq arms at their indices in the choice (`memberRuleId(choice, indices)`), absorbs their ids and carries the facts they share, and each choice inside it is that seq's member at its position.
 
 ### `packages/codegen/src/compiler/flatten.ts::permutationKey`
 
@@ -5096,7 +5127,7 @@ carries a required separator) to one `repeat1` with
 sole member of a seq. The body is the list's seq, or a choice of it and
 elements written alone: then the stamp also names their kinds as
 `singleElementNoTrailingKinds`, and the choice becomes that seq.
-`liftSeparators` tries a choice here before it lifts the choice's arms. The form is read from `separatedListBodyInfo`, the same
+`liftSeparators` tries a choice here, then as `liftListBesideLoneElements`, before it lifts the choice's arms. The form is read from `separatedListBodyInfo`, the same
 recognizer enrich used on the same body, so it matches either spelling (the
 suffix one and the choice one) and link holds no window of its own for it.
 
@@ -7203,7 +7234,7 @@ A rule's attributes without its id and absorbed ids. A factored seq takes these 
 
 ### `packages/codegen/src/compiler/flatten.ts::hasLiteralBesideTextArm`
 
-Whether an unfielded choice has exactly two arms, one a bare literal and the other a seq holding both fixed text and a slot: `choice(seq('return', $.expression), 'break')`. The slot being present or absent tells those two forms apart, so the literal is fixed text and not a value of the slot. Two literals, a third arm, a field on the choice or a repeated or optional choice leave the slot's presence unable to name the form, so the choice is not stamped and stays subject to the `slot-choice-text-lost` refusal.
+Whether an unfielded choice has exactly two arms, one a bare literal and the other a seq holding both a fixed token (`isFixedToken`, fielded or not) and a slot: `choice(seq('return', $.expression), 'break')`. The slot being present or absent tells those two forms apart, so the literal is fixed text and not a value of the slot. Two literals, a third arm, a field on the choice or a repeated or optional choice leave the slot's presence unable to name the form, so the choice is not stamped and stays subject to the `slot-choice-text-lost` refusal.
 
 ### `packages/codegen/src/compiler/generated-metadata.ts::foldedSymbols`
 
@@ -7320,9 +7351,9 @@ Folds an external that a `renderAs:` entry shows under another shown external's 
 
 Moves one reference to a folded copy or external to the kind it is read as. The reference keeps its kind id, so `node-map.ts::foldedKindOf` still tells which one the slot holds; its `copyOf` and cached storage go, and the storage is derived again from the new target.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldKinds`
+### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldsOf`
 
-What one slot holds of each fold it names: for each fold display a value references, the kinds under that fold the slot holds (`node-map.ts::foldedKindOf`), sorted and joined so two slots compare by text. A value that names no fold is left out, and a fold the slot reaches only through a supertype is not followed.
+What an assembled kind holds of each fold its slots name, as `merge-shape.ts::heldFoldDifference` compares it: for each slot value that references a fold's display, the kind under that fold the value stands for (`node-map.ts::foldedKindOf`). A value that names no fold is left out, and a fold a slot reaches only through a supertype is not followed.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::DroppedSubtype`
 
@@ -7335,10 +7366,6 @@ Refuses a supertype that shows two kinds of one `merge` under the fold's name an
 ### `packages/codegen/src/compiler/alias-envelopes.ts::admittedDifference`
 
 The first slot of two kinds of one fold that differs in requiredness, in arity or in the concrete kinds and literals it admits (`heldKindsOf`), as the text `refuseDroppedFoldKinds` reports, or undefined when every slot agrees. The two kinds have the same slot names, which `mergeDifference` checked when the fold was linked.
-
-### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldDifference`
-
-The first slot where the kinds of a `merge` hold different kinds of another fold (`heldFoldKinds`), as the reason `linkFolds` refuses it. Only the kinds that hold the other fold in that slot are compared, since a kind holding none of it refuses a node of it by kind id. The refusal may be stricter than the run-time check needs: its message says that check places a node of a fold by its kind id alone, but a narrowing's read carries the fold its slot holds (`emitters/factories.ts::foldReadsUnder`), and the check places the node through that fold's row, by what the node holds (`common/src/verify-structure.ts::placementMisfit`). Whether generation works for the shape without the refusal is untested, and no grammar has it. The kinds a slot lists through a supertype are not compared, so kinds that reach another fold that way pass. A copy fold is not compared: a copy's narrowing read names what it holds of another fold (`emitters/factories.ts::foldReadsUnder`).
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::mergeRefusal`
 
@@ -7368,7 +7395,15 @@ Every shown copy starts in the set, and while it is there it counts as its sourc
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::comparedShapes`
 
-The shapes a copy and its source are compared by: each slot as `shapeOf` gives it, with the fewest and most items it holds (`node-map.ts::slotMinimum`, `slotMaximum`), and each template, left out where both are exactly the choice of their content slot's arms (`choosesContentArms`), since comparing the two rules (`wideningBetween`) compares those arms.
+The shapes a copy and its source are compared by: each slot as `shapeOf` gives it, with the fewest and most items it holds (`node-map.ts::slotMinimum`, `slotMaximum`), and each template, left out where both are exactly the choice of their content slot's arms (`choosesContentArms`), since comparing the two rules (`wideningBetween`) compares those arms. Where the copy leaves optional slots of its source out, the source's shape is that of its rule without them (`heldSourceRule`); a slot the source requires stays in it, so a copy that lacks one differs.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::heldSlotNames`
+
+The names of the slots a storage node holds, which say what a copy kept of its source.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::heldSourceRule`
+
+The source's normalized rule as its copy holds it: without the optional members whose slots the copy has none of (`copy-narrowing.ts::withoutLeftOut`). `undefined` where the source has no rule.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::asListOfOne`
 
@@ -7415,7 +7450,7 @@ What comparing a copy's rule with its source's needs to know of the grammar. `de
 What a copy's rule admits at one place that its source's rule doesn't, in words, or undefined where every form the copy takes there is one the source takes. The two rules are read side by side:
 
 - A place the copy may leave out must be one its source may leave out.
-- Each arm of the copy (`armsOf`) must fit inside one arm of the source with the same slot (`fits`): it admits only kinds that arm admits, and only as many items as that arm takes, separated alike.
+- Each arm of the copy (`armsOf`) must fit inside one arm of the source with the same slot (`fits`): it admits only kinds that arm admits, and only as many items as that arm takes, separated alike. A kind the source's list holds only at its last position (`finalKinds`) must be held only there by the copy's too, or the copy admits an order its source doesn't.
 - A sequence fits a sequence of the same length whose members fit one by one (`memberWidening`). This compares what a field's sequence writes too, which a slot's layout leaves out.
 - Any other pair fits only where the two rules are the same (`dsl/rule-attrs.ts::structuralKey`), such as a repeat of lists.
 
@@ -7435,7 +7470,19 @@ How many items a rule takes: one where it doesn't repeat, and otherwise its fewe
 
 ### `packages/codegen/src/compiler/copy-narrowing.ts::fits`
 
-Whether one arm of a copy lies inside one arm of its source: the two are written alike, or the copy's takes no fewer and no more items, separates them the same way, and holds only what the source's holds.
+Whether one arm of a copy lies inside one arm of its source: the two are written alike, or the copy's takes no fewer and no more items, separates them the same way, and holds only what the source's holds, a kind the source takes only at the last position at no earlier one (`kindTakenBeforeLast`).
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::withoutFinalKinds`
+
+A list's separator facts without `finalKinds`, for comparing how two lists separate their items: which kinds only the last position takes is a fact about the items, compared by `kindTakenBeforeLast`.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::kindTakenBeforeLast`
+
+A kind a copy's list holds at every position where its source's list holds it only at the last one, or undefined where there is none.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::withoutLeftOut`
+
+A source's sequence without the members its copy leaves out: a member that may be left out and that writes named slots, none of which the copy holds. A separator or bracket that such a member writes goes with it, so the rest is the layout the copy has. A member that writes no named slot stays, since nothing says the copy left it out.
 
 ### `packages/codegen/src/compiler/copy-narrowing.ts::memberWidening`
 
@@ -7443,7 +7490,7 @@ What the members of a copy's sequence admit that the members in the same positio
 
 ### `packages/codegen/src/compiler/copy-narrowing.ts::armWidening`
 
-Why an arm of a copy fits no arm of its source, for the refusal: a held copy outside those the source holds, a count no arm holding those kinds takes, kinds that no one arm holds together, or a sequence written otherwise.
+Why an arm of a copy fits no arm of its source, for the refusal: a held copy outside those the source holds, a count no arm holding those kinds takes, kinds that no one arm holds together, a kind held before the last position where the source holds it only there, or a sequence written otherwise.
 
 ### `packages/codegen/src/compiler/copy-narrowing.ts::outsideOf`
 

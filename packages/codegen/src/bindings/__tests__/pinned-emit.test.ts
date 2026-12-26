@@ -962,9 +962,9 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it.each([
-		[['statement.block'], false],
-		[['identifier.qualified', 'statement.block'], true]
-	] as const)('reads a structure without $path as the slot\'s decided path, switching only among others: %j', async (viewed, switched) => {
+		[['statement.block']],
+		[['identifier.qualified', 'statement.block']]
+	] as const)('reads a structure without $path as the slot\'s decided path, and checks a stated one, whether the slot takes one path or several: %j', async (viewed) => {
 		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
@@ -992,8 +992,8 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain('const declaration_function$1_body = (');
 		expect(text).toContain("PathInput<PythonMap, 'statement.block'>");
 		expect(text).toContain('return statement_block$7(value);');
-		expect(text.includes('switch (value.$path)')).toBe(switched);
-		expect(text.includes('case undefined:')).toBe(switched);
+		expect(text).toContain('switch (value.$path)');
+		expect(text).toContain('case undefined:');
 	}, 60_000);
 
 	const exact = (optional: boolean) => ({ paths: ['statement.block'], texts: [], unmapped: [], string: false, scalars: [], optional, narrowed: [] });

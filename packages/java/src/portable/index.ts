@@ -11,29 +11,53 @@ export interface PortableIds {
 	clause:
 		| TSKindId.Asterisk
 		| TSKindId.CatchClause
-		| TSKindId.ExtendsInterfaces
-		| TSKindId.Superclass
+		| TSKindId.DefaultCaseLabel
+		| TSKindId.ExportsModuleDirective
+		| TSKindId.OpensModuleDirective
+		| TSKindId.ProvidesModuleDirective
+		| TSKindId.RequiresModuleDirective
 		| TSKindId.SwitchBlockStatementGroup
-		| TSKindId.SwitchRule
-		| TSKindId.TypeBound;
-	'clause.bounds': TSKindId.TypeBound;
-	'clause.case': TSKindId.SwitchBlockStatementGroup | TSKindId.SwitchRule;
-	'clause.case.match': TSKindId.SwitchRule;
-	'clause.case.switch': TSKindId.SwitchBlockStatementGroup;
+		| TSKindId.SwitchExpressionRule
+		| TSKindId.SwitchStatementRule
+		| TSKindId.UsesModuleDirective;
+	'clause.case':
+		| TSKindId.DefaultCaseLabel
+		| TSKindId.SwitchBlockStatementGroup
+		| TSKindId.SwitchExpressionRule
+		| TSKindId.SwitchStatementRule;
+	'clause.case.label': TSKindId.DefaultCaseLabel;
+	'clause.case.label.default': TSKindId.DefaultCaseLabel;
+	'clause.case.switch':
+		| TSKindId.SwitchBlockStatementGroup
+		| TSKindId.SwitchExpressionRule
+		| TSKindId.SwitchStatementRule;
+	'clause.case.switch.rule': TSKindId.SwitchExpressionRule | TSKindId.SwitchStatementRule;
 	'clause.catch': TSKindId.CatchClause;
-	'clause.extends': TSKindId.ExtendsInterfaces | TSKindId.Superclass;
-	'clause.extends.type': TSKindId.ExtendsInterfaces;
 	'clause.import': TSKindId.Asterisk;
 	'clause.import.wildcard': TSKindId.Asterisk;
+	'clause.module':
+		| TSKindId.ExportsModuleDirective
+		| TSKindId.OpensModuleDirective
+		| TSKindId.ProvidesModuleDirective
+		| TSKindId.RequiresModuleDirective
+		| TSKindId.UsesModuleDirective;
+	'clause.module.exports': TSKindId.ExportsModuleDirective;
+	'clause.module.opens': TSKindId.OpensModuleDirective;
+	'clause.module.provides': TSKindId.ProvidesModuleDirective;
+	'clause.module.requires': TSKindId.RequiresModuleDirective;
+	'clause.module.uses': TSKindId.UsesModuleDirective;
 	comment: TSKindId.BlockComment | TSKindId.LineComment;
 	'comment.block': TSKindId.BlockComment;
 	'comment.block.doc': TSKindId.BlockComment;
 	'comment.line': TSKindId.LineComment;
 	declaration:
+		| TSKindId.AnnotationTypeDeclaration
+		| TSKindId.AnnotationTypeElementDeclaration
 		| TSKindId.ClassDeclaration
 		| TSKindId.CompactConstructorDeclaration
 		| TSKindId.ConstantDeclaration
 		| TSKindId.ConstructorDeclaration
+		| TSKindId.EnhancedForVariable
 		| TSKindId.EnumConstant
 		| TSKindId.EnumDeclaration
 		| TSKindId.FieldDeclaration
@@ -44,14 +68,16 @@ export interface PortableIds {
 		| TSKindId.ModuleDeclaration
 		| TSKindId.ReceiverParameter
 		| TSKindId.RecordDeclaration
+		| TSKindId.ResourceDeclaration
 		| TSKindId.SpreadParameter
 		| TSKindId.StaticInitializer
 		| TSKindId.TypeParameter
-		| TSKindId.TypePattern;
+		| TSKindId.VariableDeclarator;
 	'declaration.constant': TSKindId.ConstantDeclaration;
 	'declaration.constant.private': TSKindId.ConstantDeclaration;
 	'declaration.constant.public': TSKindId.ConstantDeclaration;
 	'declaration.member':
+		| TSKindId.AnnotationTypeElementDeclaration
 		| TSKindId.CompactConstructorDeclaration
 		| TSKindId.ConstantDeclaration
 		| TSKindId.ConstructorDeclaration
@@ -61,20 +87,37 @@ export interface PortableIds {
 		| TSKindId.StaticInitializer;
 	'declaration.member.constant': TSKindId.ConstantDeclaration;
 	'declaration.member.constructor': TSKindId.CompactConstructorDeclaration | TSKindId.ConstructorDeclaration;
-	'declaration.member.constructor.private': TSKindId.ConstructorDeclaration;
-	'declaration.member.constructor.protected': TSKindId.ConstructorDeclaration;
-	'declaration.member.constructor.public': TSKindId.ConstructorDeclaration;
+	'declaration.member.constructor.compact': TSKindId.CompactConstructorDeclaration;
+	'declaration.member.constructor.compact.private': TSKindId.CompactConstructorDeclaration;
+	'declaration.member.constructor.compact.protected': TSKindId.CompactConstructorDeclaration;
+	'declaration.member.constructor.compact.public': TSKindId.CompactConstructorDeclaration;
+	'declaration.member.constructor.private': TSKindId.CompactConstructorDeclaration | TSKindId.ConstructorDeclaration;
+	'declaration.member.constructor.protected': TSKindId.CompactConstructorDeclaration | TSKindId.ConstructorDeclaration;
+	'declaration.member.constructor.public': TSKindId.CompactConstructorDeclaration | TSKindId.ConstructorDeclaration;
 	'declaration.member.enum_member': TSKindId.EnumConstant;
 	'declaration.member.field': TSKindId.FieldDeclaration;
 	'declaration.member.field.private': TSKindId.FieldDeclaration;
 	'declaration.member.field.protected': TSKindId.FieldDeclaration;
 	'declaration.member.field.public': TSKindId.FieldDeclaration;
-	'declaration.member.method': TSKindId.MethodDeclaration;
+	'declaration.member.method': TSKindId.AnnotationTypeElementDeclaration | TSKindId.MethodDeclaration;
 	'declaration.member.method.private': TSKindId.MethodDeclaration;
 	'declaration.member.method.protected': TSKindId.MethodDeclaration;
-	'declaration.member.method.public': TSKindId.MethodDeclaration;
-	'declaration.member.method.signature': TSKindId.MethodDeclaration;
-	'declaration.member.method.signature.abstract': TSKindId.MethodDeclaration;
+	'declaration.member.method.public': TSKindId.AnnotationTypeElementDeclaration | TSKindId.MethodDeclaration;
+	'declaration.member.method.signature': TSKindId.AnnotationTypeElementDeclaration | TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.abstract':
+		| TSKindId.AnnotationTypeElementDeclaration
+		| TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.abstract.protected': TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.abstract.public':
+		| TSKindId.AnnotationTypeElementDeclaration
+		| TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.private': TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.protected': TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.public': TSKindId.AnnotationTypeElementDeclaration | TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.static': TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.static.private': TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.static.protected': TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.static.public': TSKindId.MethodDeclaration;
 	'declaration.member.method.static': TSKindId.MethodDeclaration;
 	'declaration.member.method.static.private': TSKindId.MethodDeclaration;
 	'declaration.member.method.static.protected': TSKindId.MethodDeclaration;
@@ -82,63 +125,90 @@ export interface PortableIds {
 	'declaration.member.static_block': TSKindId.StaticInitializer;
 	'declaration.module': TSKindId.ModuleDeclaration;
 	'declaration.parameter': TSKindId.FormalParameter | TSKindId.ReceiverParameter | TSKindId.SpreadParameter;
+	'declaration.parameter.constant': TSKindId.FormalParameter | TSKindId.SpreadParameter;
 	'declaration.parameter.receiver': TSKindId.ReceiverParameter;
 	'declaration.parameter.variadic': TSKindId.SpreadParameter;
+	'declaration.parameter.variadic.constant': TSKindId.SpreadParameter;
 	'declaration.type':
+		| TSKindId.AnnotationTypeDeclaration
 		| TSKindId.ClassDeclaration
 		| TSKindId.EnumDeclaration
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.RecordDeclaration;
 	'declaration.type.class': TSKindId.ClassDeclaration | TSKindId.RecordDeclaration;
+	'declaration.type.class.private': TSKindId.ClassDeclaration | TSKindId.RecordDeclaration;
+	'declaration.type.class.protected': TSKindId.ClassDeclaration | TSKindId.RecordDeclaration;
+	'declaration.type.class.public': TSKindId.ClassDeclaration | TSKindId.RecordDeclaration;
+	'declaration.type.class.record': TSKindId.RecordDeclaration;
+	'declaration.type.class.record.private': TSKindId.RecordDeclaration;
+	'declaration.type.class.record.protected': TSKindId.RecordDeclaration;
+	'declaration.type.class.record.public': TSKindId.RecordDeclaration;
 	'declaration.type.enum': TSKindId.EnumDeclaration;
 	'declaration.type.enum.private': TSKindId.EnumDeclaration;
+	'declaration.type.enum.protected': TSKindId.EnumDeclaration;
 	'declaration.type.enum.public': TSKindId.EnumDeclaration;
-	'declaration.type.interface': TSKindId.InterfaceDeclaration;
+	'declaration.type.interface': TSKindId.AnnotationTypeDeclaration | TSKindId.InterfaceDeclaration;
+	'declaration.type.interface.annotation': TSKindId.AnnotationTypeDeclaration;
+	'declaration.type.interface.annotation.private': TSKindId.AnnotationTypeDeclaration;
+	'declaration.type.interface.annotation.protected': TSKindId.AnnotationTypeDeclaration;
+	'declaration.type.interface.annotation.public': TSKindId.AnnotationTypeDeclaration;
+	'declaration.type.interface.private': TSKindId.AnnotationTypeDeclaration | TSKindId.InterfaceDeclaration;
+	'declaration.type.interface.protected': TSKindId.AnnotationTypeDeclaration | TSKindId.InterfaceDeclaration;
+	'declaration.type.interface.public': TSKindId.AnnotationTypeDeclaration | TSKindId.InterfaceDeclaration;
 	'declaration.type_parameter': TSKindId.TypeParameter;
-	'declaration.variable': TSKindId.LocalVariableDeclaration | TSKindId.TypePattern;
-	'declaration.variable.constant': TSKindId.LocalVariableDeclaration | TSKindId.TypePattern;
+	'declaration.variable':
+		| TSKindId.EnhancedForVariable
+		| TSKindId.LocalVariableDeclaration
+		| TSKindId.ResourceDeclaration
+		| TSKindId.VariableDeclarator;
+	'declaration.variable.constant':
+		| TSKindId.EnhancedForVariable
+		| TSKindId.LocalVariableDeclaration
+		| TSKindId.ResourceDeclaration;
 	expression:
 		| TSKindId.UnqualifiedObjectCreationExpression
 		| TSKindId.ArrayAccess
-		| TSKindId.ArrayCreationExpression
+		| TSKindId.ArrayCreationExpressionInitialized
+		| TSKindId.ArrayCreationExpressionSized
 		| TSKindId.ArrayInitializer
 		| TSKindId.AssignmentExpression
 		| TSKindId.BinaryExpression
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CastExpression
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteralArm1
-		| TSKindId.DecimalFloatingPointLiteralArm2
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
-		| TSKindId.DecimalIntegerLiteralArm1
-		| TSKindId.DecimalIntegerLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
+		| TSKindId.DecimalFloatingPointLiteralPoint
+		| TSKindId.DecimalFloatingPointLiteralScientific
+		| TSKindId.DecimalFloatingPointLiteralSuffixed
+		| TSKindId.DecimalIntegerLiteral
 		| TSKindId.ElementValueArrayInitializer
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.ExplicitConstructorInvocationQualified
+		| TSKindId.ExplicitConstructorInvocationUnqualified
 		| TSKindId.False
 		| TSKindId.FieldAccess
-		| TSKindId.HexFloatingPointLiteralArm1
-		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.HexFloatingPointLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
 		| TSKindId.InstanceofExpression
 		| TSKindId.LambdaExpression
 		| TSKindId.MethodInvocation
-		| TSKindId.MethodInvocationArm
+		| TSKindId.MethodInvocationMember
 		| TSKindId.MethodReference
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
-		| TSKindId.ObjectCreationExpression
+		| TSKindId.ObjectCreationExpressionQualified
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedSuperConstructor
 		| TSKindId.QualifiedThis
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
@@ -197,19 +267,25 @@ export interface PortableIds {
 	'expression.binary.shift.right_unsigned': TSKindId.BinaryExpression;
 	'expression.call':
 		| TSKindId.UnqualifiedObjectCreationExpression
+		| TSKindId.ExplicitConstructorInvocationQualified
+		| TSKindId.ExplicitConstructorInvocationUnqualified
 		| TSKindId.MethodInvocation
-		| TSKindId.ObjectCreationExpression
+		| TSKindId.ObjectCreationExpressionQualified
 		| TSKindId.TemplateExpression;
-	'expression.call.construct': TSKindId.UnqualifiedObjectCreationExpression | TSKindId.ObjectCreationExpression;
-	'expression.call.member': TSKindId.MethodInvocation;
+	'expression.call.construct':
+		| TSKindId.UnqualifiedObjectCreationExpression
+		| TSKindId.ObjectCreationExpressionQualified;
+	'expression.call.member': TSKindId.ExplicitConstructorInvocationQualified | TSKindId.MethodInvocation;
 	'expression.call.template': TSKindId.TemplateExpression;
 	'expression.cast': TSKindId.CastExpression;
 	'expression.collection':
-		| TSKindId.ArrayCreationExpression
+		| TSKindId.ArrayCreationExpressionInitialized
+		| TSKindId.ArrayCreationExpressionSized
 		| TSKindId.ArrayInitializer
 		| TSKindId.ElementValueArrayInitializer;
 	'expression.collection.list':
-		| TSKindId.ArrayCreationExpression
+		| TSKindId.ArrayCreationExpressionInitialized
+		| TSKindId.ArrayCreationExpressionSized
 		| TSKindId.ArrayInitializer
 		| TSKindId.ElementValueArrayInitializer;
 	'expression.conditional': TSKindId.TernaryExpression;
@@ -223,24 +299,22 @@ export interface PortableIds {
 	'expression.lambda': TSKindId.LambdaExpression;
 	'expression.literal':
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteralArm1
-		| TSKindId.DecimalFloatingPointLiteralArm2
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
-		| TSKindId.DecimalIntegerLiteralArm1
-		| TSKindId.DecimalIntegerLiteralArm2
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
+		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
+		| TSKindId.DecimalFloatingPointLiteralPoint
+		| TSKindId.DecimalFloatingPointLiteralScientific
+		| TSKindId.DecimalFloatingPointLiteralSuffixed
+		| TSKindId.DecimalIntegerLiteral
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.False
-		| TSKindId.HexFloatingPointLiteralArm1
-		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.HexFloatingPointLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
@@ -251,8 +325,9 @@ export interface PortableIds {
 		| TSKindId.True;
 	'expression.member':
 		| TSKindId.FieldAccess
-		| TSKindId.MethodInvocationArm
+		| TSKindId.MethodInvocationMember
 		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedSuperConstructor
 		| TSKindId.QualifiedThis;
 	'expression.member_reference': TSKindId.MethodReference;
 	'expression.parenthesized': TSKindId.ParenthesizedExpression;
@@ -278,24 +353,22 @@ export interface PortableIds {
 	'identifier.super': TSKindId.Super;
 	literal:
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteralArm1
-		| TSKindId.DecimalFloatingPointLiteralArm2
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
-		| TSKindId.DecimalIntegerLiteralArm1
-		| TSKindId.DecimalIntegerLiteralArm2
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
+		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
+		| TSKindId.DecimalFloatingPointLiteralPoint
+		| TSKindId.DecimalFloatingPointLiteralScientific
+		| TSKindId.DecimalFloatingPointLiteralSuffixed
+		| TSKindId.DecimalIntegerLiteral
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.False
-		| TSKindId.HexFloatingPointLiteralArm1
-		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.HexFloatingPointLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
@@ -307,88 +380,82 @@ export interface PortableIds {
 	'literal.boolean': TSKindId.False | TSKindId.True;
 	'literal.boolean.false': TSKindId.False;
 	'literal.boolean.true': TSKindId.True;
-	'literal.character': TSKindId.CharacterLiteral;
+	'literal.character':
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain;
 	'literal.class': TSKindId.ClassLiteral;
 	'literal.null': TSKindId.NullLiteral;
 	'literal.number':
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.DecimalFloatingPointLiteralArm1
-		| TSKindId.DecimalFloatingPointLiteralArm2
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
-		| TSKindId.DecimalIntegerLiteralArm1
-		| TSKindId.DecimalIntegerLiteralArm2
-		| TSKindId.HexFloatingPointLiteralArm1
-		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
+		| TSKindId.DecimalFloatingPointLiteralPoint
+		| TSKindId.DecimalFloatingPointLiteralScientific
+		| TSKindId.DecimalFloatingPointLiteralSuffixed
+		| TSKindId.DecimalIntegerLiteral
+		| TSKindId.HexFloatingPointLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.OctalIntegerLiteral;
 	'literal.number.float':
-		| TSKindId.DecimalFloatingPointLiteralArm1
-		| TSKindId.DecimalFloatingPointLiteralArm2
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
-		| TSKindId.HexFloatingPointLiteralArm1
-		| TSKindId.HexFloatingPointLiteralArm2;
+		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
+		| TSKindId.DecimalFloatingPointLiteralPoint
+		| TSKindId.DecimalFloatingPointLiteralScientific
+		| TSKindId.DecimalFloatingPointLiteralSuffixed
+		| TSKindId.HexFloatingPointLiteral;
+	'literal.number.float.hex': TSKindId.HexFloatingPointLiteral;
+	'literal.number.float.leading_point': TSKindId.DecimalFloatingPointLiteralLeadingPoint;
+	'literal.number.float.scientific': TSKindId.DecimalFloatingPointLiteralScientific;
 	'literal.number.integer':
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.DecimalIntegerLiteralArm1
-		| TSKindId.DecimalIntegerLiteralArm2
+		| TSKindId.DecimalIntegerLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.OctalIntegerLiteral;
 	'literal.number.integer.binary': TSKindId.BinaryIntegerLiteral;
 	'literal.number.integer.hex': TSKindId.HexIntegerLiteral;
 	'literal.number.integer.octal': TSKindId.OctalIntegerLiteral;
 	'literal.string':
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.MultilineStringFragment
 		| TSKindId.StringFragment
 		| TSKindId.StringLiteralLine
 		| TSKindId.StringLiteralTextBlock;
 	'literal.string.escape':
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5;
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed;
 	'literal.string.multiline': TSKindId.StringLiteralTextBlock;
 	'literal.string.text': TSKindId.MultilineStringFragment | TSKindId.StringFragment;
-	modifier: TSKindId.Modifiers;
+	modifier: TSKindId.NativeModifier;
+	'modifier.extern': TSKindId.NativeModifier;
 	pattern:
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteralArm1
-		| TSKindId.DecimalFloatingPointLiteralArm2
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
-		| TSKindId.DecimalIntegerLiteralArm1
-		| TSKindId.DecimalIntegerLiteralArm2
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
+		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
+		| TSKindId.DecimalFloatingPointLiteralPoint
+		| TSKindId.DecimalFloatingPointLiteralScientific
+		| TSKindId.DecimalFloatingPointLiteralSuffixed
+		| TSKindId.DecimalIntegerLiteral
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.False
-		| TSKindId.HexFloatingPointLiteralArm1
-		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.HexFloatingPointLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.OctalIntegerLiteral
-		| TSKindId.Pattern
 		| TSKindId.RecordPattern
-		| TSKindId.RecordPatternComponent
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.StringFragment
@@ -397,10 +464,11 @@ export interface PortableIds {
 		| TSKindId.Super
 		| TSKindId.This
 		| TSKindId.True
+		| TSKindId.TypePattern
 		| TSKindId.UnderscorePattern;
-	'pattern.element': TSKindId.RecordPatternComponent;
-	'pattern.element.struct': TSKindId.RecordPatternComponent;
-	'pattern.element.struct.field': TSKindId.RecordPatternComponent;
+	'pattern.declaration': TSKindId.TypePattern;
+	'pattern.declaration.variable': TSKindId.TypePattern;
+	'pattern.declaration.variable.constant': TSKindId.TypePattern;
 	'pattern.expression': TSKindId.RecordPattern;
 	'pattern.expression.call': TSKindId.RecordPattern;
 	'pattern.expression.call.construct': TSKindId.RecordPattern;
@@ -412,24 +480,22 @@ export interface PortableIds {
 		| TSKindId.This;
 	'pattern.literal':
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteralArm1
-		| TSKindId.DecimalFloatingPointLiteralArm2
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
-		| TSKindId.DecimalIntegerLiteralArm1
-		| TSKindId.DecimalIntegerLiteralArm2
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
+		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
+		| TSKindId.DecimalFloatingPointLiteralPoint
+		| TSKindId.DecimalFloatingPointLiteralScientific
+		| TSKindId.DecimalFloatingPointLiteralSuffixed
+		| TSKindId.DecimalIntegerLiteral
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.False
-		| TSKindId.HexFloatingPointLiteralArm1
-		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.HexFloatingPointLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
@@ -441,8 +507,11 @@ export interface PortableIds {
 	'pattern.wildcard': TSKindId.UnderscorePattern;
 	statement:
 		| TSKindId.UnqualifiedObjectCreationExpression
+		| TSKindId.AnnotationTypeDeclaration
+		| TSKindId.AnnotationTypeElementDeclaration
 		| TSKindId.ArrayAccess
-		| TSKindId.ArrayCreationExpression
+		| TSKindId.ArrayCreationExpressionInitialized
+		| TSKindId.ArrayCreationExpressionSized
 		| TSKindId.ArrayInitializer
 		| TSKindId.AssertStatement
 		| TSKindId.AssignmentExpression
@@ -451,38 +520,40 @@ export interface PortableIds {
 		| TSKindId.Block
 		| TSKindId.BreakStatement
 		| TSKindId.CastExpression
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassDeclaration
 		| TSKindId.ClassLiteral
 		| TSKindId.CompactConstructorDeclaration
 		| TSKindId.ConstantDeclaration
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.ContinueStatement
-		| TSKindId.DecimalFloatingPointLiteralArm1
-		| TSKindId.DecimalFloatingPointLiteralArm2
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
-		| TSKindId.DecimalIntegerLiteralArm1
-		| TSKindId.DecimalIntegerLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
+		| TSKindId.DecimalFloatingPointLiteralPoint
+		| TSKindId.DecimalFloatingPointLiteralScientific
+		| TSKindId.DecimalFloatingPointLiteralSuffixed
+		| TSKindId.DecimalIntegerLiteral
 		| TSKindId.DoStatement
 		| TSKindId.ElementValueArrayInitializer
+		| TSKindId.EmptyStatement
 		| TSKindId.EnhancedForStatement
+		| TSKindId.EnhancedForVariable
 		| TSKindId.EnumConstant
 		| TSKindId.EnumDeclaration
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.ExplicitConstructorInvocationQualified
+		| TSKindId.ExplicitConstructorInvocationUnqualified
 		| TSKindId.False
 		| TSKindId.FieldAccess
 		| TSKindId.FieldDeclaration
 		| TSKindId.ForStatement
 		| TSKindId.FormalParameter
-		| TSKindId.HexFloatingPointLiteralArm1
-		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.HexFloatingPointLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
 		| TSKindId.IfStatement
@@ -494,18 +565,20 @@ export interface PortableIds {
 		| TSKindId.LocalVariableDeclaration
 		| TSKindId.MethodDeclaration
 		| TSKindId.MethodInvocation
-		| TSKindId.MethodInvocationArm
+		| TSKindId.MethodInvocationMember
 		| TSKindId.MethodReference
 		| TSKindId.ModuleDeclaration
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
-		| TSKindId.ObjectCreationExpression
+		| TSKindId.ObjectCreationExpressionQualified
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedSuperConstructor
 		| TSKindId.QualifiedThis
 		| TSKindId.ReceiverParameter
 		| TSKindId.RecordDeclaration
+		| TSKindId.ResourceDeclaration
 		| TSKindId.ReturnStatement
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
@@ -517,6 +590,8 @@ export interface PortableIds {
 		| TSKindId.StringLiteralTextBlock
 		| TSKindId.Super
 		| TSKindId.SwitchExpression
+		| TSKindId.SwitchStatement
+		| TSKindId.SynchronizedStatement
 		| TSKindId.TemplateExpression
 		| TSKindId.TernaryExpression
 		| TSKindId.This
@@ -526,20 +601,24 @@ export interface PortableIds {
 		| TSKindId.TryStatementFinally
 		| TSKindId.TryWithResourcesStatement
 		| TSKindId.TypeParameter
-		| TSKindId.TypePattern
 		| TSKindId.UnaryExpression
 		| TSKindId.UpdateExpressionPostfix
 		| TSKindId.UpdateExpressionPrefix
-		| TSKindId.WhileStatement;
+		| TSKindId.VariableDeclarator
+		| TSKindId.WhileStatement
+		| TSKindId.YieldStatement;
 	'statement.assert': TSKindId.AssertStatement;
 	'statement.block': TSKindId.Block;
-	'statement.break': TSKindId.BreakStatement;
+	'statement.break': TSKindId.BreakStatement | TSKindId.YieldStatement;
 	'statement.continue': TSKindId.ContinueStatement;
 	'statement.declaration':
+		| TSKindId.AnnotationTypeDeclaration
+		| TSKindId.AnnotationTypeElementDeclaration
 		| TSKindId.ClassDeclaration
 		| TSKindId.CompactConstructorDeclaration
 		| TSKindId.ConstantDeclaration
 		| TSKindId.ConstructorDeclaration
+		| TSKindId.EnhancedForVariable
 		| TSKindId.EnumConstant
 		| TSKindId.EnumDeclaration
 		| TSKindId.FieldDeclaration
@@ -550,52 +629,56 @@ export interface PortableIds {
 		| TSKindId.ModuleDeclaration
 		| TSKindId.ReceiverParameter
 		| TSKindId.RecordDeclaration
+		| TSKindId.ResourceDeclaration
 		| TSKindId.SpreadParameter
 		| TSKindId.StaticInitializer
 		| TSKindId.TypeParameter
-		| TSKindId.TypePattern;
+		| TSKindId.VariableDeclarator;
+	'statement.empty': TSKindId.EmptyStatement;
 	'statement.expression':
 		| TSKindId.UnqualifiedObjectCreationExpression
 		| TSKindId.ArrayAccess
-		| TSKindId.ArrayCreationExpression
+		| TSKindId.ArrayCreationExpressionInitialized
+		| TSKindId.ArrayCreationExpressionSized
 		| TSKindId.ArrayInitializer
 		| TSKindId.AssignmentExpression
 		| TSKindId.BinaryExpression
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CastExpression
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteralArm1
-		| TSKindId.DecimalFloatingPointLiteralArm2
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
-		| TSKindId.DecimalIntegerLiteralArm1
-		| TSKindId.DecimalIntegerLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
+		| TSKindId.DecimalFloatingPointLiteralPoint
+		| TSKindId.DecimalFloatingPointLiteralScientific
+		| TSKindId.DecimalFloatingPointLiteralSuffixed
+		| TSKindId.DecimalIntegerLiteral
 		| TSKindId.ElementValueArrayInitializer
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.ExplicitConstructorInvocationQualified
+		| TSKindId.ExplicitConstructorInvocationUnqualified
 		| TSKindId.False
 		| TSKindId.FieldAccess
-		| TSKindId.HexFloatingPointLiteralArm1
-		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.HexFloatingPointLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
 		| TSKindId.InstanceofExpression
 		| TSKindId.LambdaExpression
 		| TSKindId.MethodInvocation
-		| TSKindId.MethodInvocationArm
+		| TSKindId.MethodInvocationMember
 		| TSKindId.MethodReference
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
-		| TSKindId.ObjectCreationExpression
+		| TSKindId.ObjectCreationExpressionQualified
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedSuperConstructor
 		| TSKindId.QualifiedThis
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
@@ -615,6 +698,7 @@ export interface PortableIds {
 	'statement.if': TSKindId.IfStatement;
 	'statement.import': TSKindId.ImportDeclaration;
 	'statement.labeled': TSKindId.LabeledStatement;
+	'statement.lock': TSKindId.SynchronizedStatement;
 	'statement.loop':
 		| TSKindId.DoStatement
 		| TSKindId.EnhancedForStatement
@@ -626,39 +710,42 @@ export interface PortableIds {
 	'statement.loop.while': TSKindId.WhileStatement;
 	'statement.resource': TSKindId.TryWithResourcesStatement;
 	'statement.return': TSKindId.ReturnStatement;
-	'statement.switch': TSKindId.SwitchExpression;
+	'statement.switch': TSKindId.SwitchStatement;
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatementCatches | TSKindId.TryStatementFinally;
 	type:
+		| 339
+		| TSKindId.AnnotatedType
 		| TSKindId.ArrayType
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.BooleanType
 		| TSKindId.ByteKeyword
 		| TSKindId.CharKeyword
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteralArm1
-		| TSKindId.DecimalFloatingPointLiteralArm2
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
-		| TSKindId.DecimalIntegerLiteralArm1
-		| TSKindId.DecimalIntegerLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
+		| TSKindId.DecimalFloatingPointLiteralPoint
+		| TSKindId.DecimalFloatingPointLiteralScientific
+		| TSKindId.DecimalFloatingPointLiteralSuffixed
+		| TSKindId.DecimalIntegerLiteral
+		| TSKindId.Dimension
+		| TSKindId.DimensionsExpr
 		| TSKindId.DoubleKeyword
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.False
 		| TSKindId.FloatKeyword
 		| TSKindId.GenericType
-		| TSKindId.HexFloatingPointLiteralArm1
-		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.HexFloatingPointLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
 		| TSKindId.IntKeyword
+		| TSKindId.IntersectionType
 		| TSKindId.LongKeyword
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
@@ -672,8 +759,17 @@ export interface PortableIds {
 		| TSKindId.Super
 		| TSKindId.This
 		| TSKindId.True
-		| TSKindId.VoidType;
-	'type.expression': TSKindId.ArrayType | TSKindId.GenericType;
+		| TSKindId.UnionType
+		| TSKindId.VoidType
+		| TSKindId.Wildcard;
+	'type.element': 339 | TSKindId.AnnotatedType | TSKindId.Dimension | TSKindId.DimensionsExpr;
+	'type.element.attributed': 339 | TSKindId.AnnotatedType;
+	'type.element.dimension': TSKindId.Dimension | TSKindId.DimensionsExpr;
+	'type.expression': TSKindId.ArrayType | TSKindId.GenericType | TSKindId.IntersectionType | TSKindId.UnionType;
+	'type.expression.binary': TSKindId.IntersectionType | TSKindId.UnionType;
+	'type.expression.binary.logical': TSKindId.IntersectionType | TSKindId.UnionType;
+	'type.expression.binary.logical.and': TSKindId.IntersectionType;
+	'type.expression.binary.logical.or': TSKindId.UnionType;
 	'type.expression.collection': TSKindId.ArrayType;
 	'type.expression.collection.list': TSKindId.ArrayType;
 	'type.expression.instantiation': TSKindId.GenericType;
@@ -683,26 +779,25 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.Super
 		| TSKindId.This;
+	'type.intersection': TSKindId.IntersectionType;
 	'type.literal':
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.CharacterLiteral
+		| TSKindId.CharacterLiteralEscapedOctal
+		| TSKindId.CharacterLiteralEscapedSimple
+		| TSKindId.CharacterLiteralEscapedUnicodeFixed
+		| TSKindId.CharacterLiteralPlain
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteralArm1
-		| TSKindId.DecimalFloatingPointLiteralArm2
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
-		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
-		| TSKindId.DecimalIntegerLiteralArm1
-		| TSKindId.DecimalIntegerLiteralArm2
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
+		| TSKindId.DecimalFloatingPointLiteralLeadingPoint
+		| TSKindId.DecimalFloatingPointLiteralPoint
+		| TSKindId.DecimalFloatingPointLiteralScientific
+		| TSKindId.DecimalFloatingPointLiteralSuffixed
+		| TSKindId.DecimalIntegerLiteral
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.False
-		| TSKindId.HexFloatingPointLiteralArm1
-		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.HexFloatingPointLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
@@ -737,22 +832,29 @@ export interface PortableIds {
 	'type.primitive.integral.int64': TSKindId.LongKeyword;
 	'type.primitive.integral.int8': TSKindId.ByteKeyword;
 	'type.primitive.void': TSKindId.VoidType;
+	'type.union': TSKindId.UnionType;
+	'type.wildcard': TSKindId.Wildcard;
 }
 
 export interface PortableTexts {
 	argument: never;
 	'argument.named': never;
 	attribute: never;
-	clause: never;
-	'clause.bounds': never;
-	'clause.case': never;
-	'clause.case.match': never;
+	clause: 'default';
+	'clause.case': 'default';
+	'clause.case.label': 'default';
+	'clause.case.label.default': 'default';
 	'clause.case.switch': never;
+	'clause.case.switch.rule': never;
 	'clause.catch': never;
-	'clause.extends': never;
-	'clause.extends.type': never;
 	'clause.import': never;
 	'clause.import.wildcard': never;
+	'clause.module': never;
+	'clause.module.exports': never;
+	'clause.module.opens': never;
+	'clause.module.provides': never;
+	'clause.module.requires': never;
+	'clause.module.uses': never;
 	comment: never;
 	'comment.block': never;
 	'comment.block.doc': never;
@@ -764,6 +866,10 @@ export interface PortableTexts {
 	'declaration.member': never;
 	'declaration.member.constant': never;
 	'declaration.member.constructor': never;
+	'declaration.member.constructor.compact': never;
+	'declaration.member.constructor.compact.private': never;
+	'declaration.member.constructor.compact.protected': never;
+	'declaration.member.constructor.compact.public': never;
 	'declaration.member.constructor.private': never;
 	'declaration.member.constructor.protected': never;
 	'declaration.member.constructor.public': never;
@@ -778,6 +884,15 @@ export interface PortableTexts {
 	'declaration.member.method.public': never;
 	'declaration.member.method.signature': never;
 	'declaration.member.method.signature.abstract': never;
+	'declaration.member.method.signature.abstract.protected': never;
+	'declaration.member.method.signature.abstract.public': never;
+	'declaration.member.method.signature.private': never;
+	'declaration.member.method.signature.protected': never;
+	'declaration.member.method.signature.public': never;
+	'declaration.member.method.signature.static': never;
+	'declaration.member.method.signature.static.private': never;
+	'declaration.member.method.signature.static.protected': never;
+	'declaration.member.method.signature.static.public': never;
 	'declaration.member.method.static': never;
 	'declaration.member.method.static.private': never;
 	'declaration.member.method.static.protected': never;
@@ -785,14 +900,31 @@ export interface PortableTexts {
 	'declaration.member.static_block': never;
 	'declaration.module': never;
 	'declaration.parameter': never;
+	'declaration.parameter.constant': never;
 	'declaration.parameter.receiver': never;
 	'declaration.parameter.variadic': never;
+	'declaration.parameter.variadic.constant': never;
 	'declaration.type': never;
 	'declaration.type.class': never;
+	'declaration.type.class.private': never;
+	'declaration.type.class.protected': never;
+	'declaration.type.class.public': never;
+	'declaration.type.class.record': never;
+	'declaration.type.class.record.private': never;
+	'declaration.type.class.record.protected': never;
+	'declaration.type.class.record.public': never;
 	'declaration.type.enum': never;
 	'declaration.type.enum.private': never;
+	'declaration.type.enum.protected': never;
 	'declaration.type.enum.public': never;
 	'declaration.type.interface': never;
+	'declaration.type.interface.annotation': never;
+	'declaration.type.interface.annotation.private': never;
+	'declaration.type.interface.annotation.protected': never;
+	'declaration.type.interface.annotation.public': never;
+	'declaration.type.interface.private': never;
+	'declaration.type.interface.protected': never;
+	'declaration.type.interface.public': never;
 	'declaration.type_parameter': never;
 	'declaration.variable': never;
 	'declaration.variable.constant': never;
@@ -876,6 +1008,9 @@ export interface PortableTexts {
 	'literal.null': never;
 	'literal.number': never;
 	'literal.number.float': never;
+	'literal.number.float.hex': never;
+	'literal.number.float.leading_point': never;
+	'literal.number.float.scientific': never;
 	'literal.number.integer': never;
 	'literal.number.integer.binary': never;
 	'literal.number.integer.hex': never;
@@ -884,27 +1019,30 @@ export interface PortableTexts {
 	'literal.string.escape': never;
 	'literal.string.multiline': never;
 	'literal.string.text': never;
-	modifier: never;
+	modifier: 'native';
+	'modifier.extern': 'native';
 	pattern: '_' | 'super' | 'this';
-	'pattern.element': never;
-	'pattern.element.struct': never;
-	'pattern.element.struct.field': never;
+	'pattern.declaration': never;
+	'pattern.declaration.variable': never;
+	'pattern.declaration.variable.constant': never;
 	'pattern.expression': never;
 	'pattern.expression.call': never;
 	'pattern.expression.call.construct': never;
 	'pattern.identifier': 'super' | 'this';
 	'pattern.literal': never;
 	'pattern.wildcard': '_';
-	statement: 'super' | 'this';
+	statement: ';' | 'super' | 'this';
 	'statement.assert': never;
 	'statement.block': never;
 	'statement.break': never;
 	'statement.continue': never;
 	'statement.declaration': never;
+	'statement.empty': ';';
 	'statement.expression': 'super' | 'this';
 	'statement.if': never;
 	'statement.import': never;
 	'statement.labeled': never;
+	'statement.lock': never;
 	'statement.loop': never;
 	'statement.loop.counted': never;
 	'statement.loop.do_while': never;
@@ -916,11 +1054,19 @@ export interface PortableTexts {
 	'statement.throw': never;
 	'statement.try': never;
 	type: 'boolean' | 'byte' | 'char' | 'double' | 'float' | 'int' | 'long' | 'short' | 'super' | 'this' | 'void';
+	'type.element': never;
+	'type.element.attributed': never;
+	'type.element.dimension': never;
 	'type.expression': never;
+	'type.expression.binary': never;
+	'type.expression.binary.logical': never;
+	'type.expression.binary.logical.and': never;
+	'type.expression.binary.logical.or': never;
 	'type.expression.collection': never;
 	'type.expression.collection.list': never;
 	'type.expression.instantiation': never;
 	'type.identifier': 'super' | 'this';
+	'type.intersection': never;
 	'type.literal': never;
 	'type.primitive': 'boolean' | 'byte' | 'char' | 'double' | 'float' | 'int' | 'long' | 'short' | 'void';
 	'type.primitive.boolean': 'boolean';
@@ -934,6 +1080,8 @@ export interface PortableTexts {
 	'type.primitive.integral.int64': 'long';
 	'type.primitive.integral.int8': 'byte';
 	'type.primitive.void': 'void';
+	'type.union': never;
+	'type.wildcard': never;
 }
 
 export interface PortableKindsAt {
@@ -942,25 +1090,42 @@ export interface PortableKindsAt {
 	attribute: { readonly $path: 'attribute' };
 	clause: {
 		readonly $path: 'clause';
-		readonly bounds: PortableKindsAt['clause.bounds'];
 		readonly case: PortableKindsAt['clause.case'];
 		readonly catch: PortableKindsAt['clause.catch'];
-		readonly extends: PortableKindsAt['clause.extends'];
 		readonly import: PortableKindsAt['clause.import'];
+		readonly module: PortableKindsAt['clause.module'];
 	};
-	'clause.bounds': { readonly $path: 'clause.bounds' };
 	'clause.case': {
 		readonly $path: 'clause.case';
-		readonly match: PortableKindsAt['clause.case.match'];
+		readonly label: PortableKindsAt['clause.case.label'];
 		readonly switch: PortableKindsAt['clause.case.switch'];
 	};
-	'clause.case.match': { readonly $path: 'clause.case.match' };
-	'clause.case.switch': { readonly $path: 'clause.case.switch' };
+	'clause.case.label': {
+		readonly $namespace: 'clause.case.label';
+		readonly default: PortableKindsAt['clause.case.label.default'];
+	};
+	'clause.case.label.default': { readonly $path: 'clause.case.label.default' };
+	'clause.case.switch': {
+		readonly $path: 'clause.case.switch';
+		readonly rule: PortableKindsAt['clause.case.switch.rule'];
+	};
+	'clause.case.switch.rule': { readonly $path: 'clause.case.switch.rule' };
 	'clause.catch': { readonly $path: 'clause.catch' };
-	'clause.extends': { readonly $path: 'clause.extends'; readonly type: PortableKindsAt['clause.extends.type'] };
-	'clause.extends.type': { readonly $path: 'clause.extends.type' };
 	'clause.import': { readonly $path: 'clause.import'; readonly wildcard: PortableKindsAt['clause.import.wildcard'] };
 	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
+	'clause.module': {
+		readonly $namespace: 'clause.module';
+		readonly exports: PortableKindsAt['clause.module.exports'];
+		readonly opens: PortableKindsAt['clause.module.opens'];
+		readonly provides: PortableKindsAt['clause.module.provides'];
+		readonly requires: PortableKindsAt['clause.module.requires'];
+		readonly uses: PortableKindsAt['clause.module.uses'];
+	};
+	'clause.module.exports': { readonly $path: 'clause.module.exports' };
+	'clause.module.opens': { readonly $path: 'clause.module.opens' };
+	'clause.module.provides': { readonly $path: 'clause.module.provides' };
+	'clause.module.requires': { readonly $path: 'clause.module.requires' };
+	'clause.module.uses': { readonly $path: 'clause.module.uses' };
 	comment: {
 		readonly $path: 'comment';
 		readonly block: PortableKindsAt['comment.block'];
@@ -998,10 +1163,24 @@ export interface PortableKindsAt {
 	'declaration.member.constant': { readonly $namespace: 'declaration.member.constant' };
 	'declaration.member.constructor': {
 		readonly $path: 'declaration.member.constructor';
+		readonly compact: PortableKindsAt['declaration.member.constructor.compact'];
 		readonly private: PortableKindsAt['declaration.member.constructor.private'];
 		readonly protected: PortableKindsAt['declaration.member.constructor.protected'];
 		readonly public: PortableKindsAt['declaration.member.constructor.public'];
 	};
+	'declaration.member.constructor.compact': {
+		readonly $path: 'declaration.member.constructor.compact';
+		readonly private: PortableKindsAt['declaration.member.constructor.compact.private'];
+		readonly protected: PortableKindsAt['declaration.member.constructor.compact.protected'];
+		readonly public: PortableKindsAt['declaration.member.constructor.compact.public'];
+	};
+	'declaration.member.constructor.compact.private': {
+		readonly $path: 'declaration.member.constructor.compact.private';
+	};
+	'declaration.member.constructor.compact.protected': {
+		readonly $path: 'declaration.member.constructor.compact.protected';
+	};
+	'declaration.member.constructor.compact.public': { readonly $path: 'declaration.member.constructor.compact.public' };
 	'declaration.member.constructor.private': { readonly $path: 'declaration.member.constructor.private' };
 	'declaration.member.constructor.protected': { readonly $path: 'declaration.member.constructor.protected' };
 	'declaration.member.constructor.public': { readonly $path: 'declaration.member.constructor.public' };
@@ -1029,8 +1208,40 @@ export interface PortableKindsAt {
 	'declaration.member.method.signature': {
 		readonly $path: 'declaration.member.method.signature';
 		readonly abstract: PortableKindsAt['declaration.member.method.signature.abstract'];
+		readonly private: PortableKindsAt['declaration.member.method.signature.private'];
+		readonly protected: PortableKindsAt['declaration.member.method.signature.protected'];
+		readonly public: PortableKindsAt['declaration.member.method.signature.public'];
+		readonly static: PortableKindsAt['declaration.member.method.signature.static'];
 	};
-	'declaration.member.method.signature.abstract': { readonly $path: 'declaration.member.method.signature.abstract' };
+	'declaration.member.method.signature.abstract': {
+		readonly $path: 'declaration.member.method.signature.abstract';
+		readonly protected: PortableKindsAt['declaration.member.method.signature.abstract.protected'];
+		readonly public: PortableKindsAt['declaration.member.method.signature.abstract.public'];
+	};
+	'declaration.member.method.signature.abstract.protected': {
+		readonly $path: 'declaration.member.method.signature.abstract.protected';
+	};
+	'declaration.member.method.signature.abstract.public': {
+		readonly $path: 'declaration.member.method.signature.abstract.public';
+	};
+	'declaration.member.method.signature.private': { readonly $path: 'declaration.member.method.signature.private' };
+	'declaration.member.method.signature.protected': { readonly $path: 'declaration.member.method.signature.protected' };
+	'declaration.member.method.signature.public': { readonly $path: 'declaration.member.method.signature.public' };
+	'declaration.member.method.signature.static': {
+		readonly $path: 'declaration.member.method.signature.static';
+		readonly private: PortableKindsAt['declaration.member.method.signature.static.private'];
+		readonly protected: PortableKindsAt['declaration.member.method.signature.static.protected'];
+		readonly public: PortableKindsAt['declaration.member.method.signature.static.public'];
+	};
+	'declaration.member.method.signature.static.private': {
+		readonly $path: 'declaration.member.method.signature.static.private';
+	};
+	'declaration.member.method.signature.static.protected': {
+		readonly $path: 'declaration.member.method.signature.static.protected';
+	};
+	'declaration.member.method.signature.static.public': {
+		readonly $path: 'declaration.member.method.signature.static.public';
+	};
 	'declaration.member.method.static': {
 		readonly $path: 'declaration.member.method.static';
 		readonly private: PortableKindsAt['declaration.member.method.static.private'];
@@ -1044,26 +1255,72 @@ export interface PortableKindsAt {
 	'declaration.module': { readonly $path: 'declaration.module' };
 	'declaration.parameter': {
 		readonly $path: 'declaration.parameter';
+		readonly constant: PortableKindsAt['declaration.parameter.constant'];
 		readonly receiver: PortableKindsAt['declaration.parameter.receiver'];
 		readonly variadic: PortableKindsAt['declaration.parameter.variadic'];
 	};
+	'declaration.parameter.constant': { readonly $path: 'declaration.parameter.constant' };
 	'declaration.parameter.receiver': { readonly $path: 'declaration.parameter.receiver' };
-	'declaration.parameter.variadic': { readonly $path: 'declaration.parameter.variadic' };
+	'declaration.parameter.variadic': {
+		readonly $path: 'declaration.parameter.variadic';
+		readonly constant: PortableKindsAt['declaration.parameter.variadic.constant'];
+	};
+	'declaration.parameter.variadic.constant': { readonly $path: 'declaration.parameter.variadic.constant' };
 	'declaration.type': {
 		readonly $namespace: 'declaration.type';
 		readonly class: PortableKindsAt['declaration.type.class'];
 		readonly enum: PortableKindsAt['declaration.type.enum'];
 		readonly interface: PortableKindsAt['declaration.type.interface'];
 	};
-	'declaration.type.class': { readonly $path: 'declaration.type.class' };
+	'declaration.type.class': {
+		readonly $path: 'declaration.type.class';
+		readonly private: PortableKindsAt['declaration.type.class.private'];
+		readonly protected: PortableKindsAt['declaration.type.class.protected'];
+		readonly public: PortableKindsAt['declaration.type.class.public'];
+		readonly record: PortableKindsAt['declaration.type.class.record'];
+	};
+	'declaration.type.class.private': { readonly $path: 'declaration.type.class.private' };
+	'declaration.type.class.protected': { readonly $path: 'declaration.type.class.protected' };
+	'declaration.type.class.public': { readonly $path: 'declaration.type.class.public' };
+	'declaration.type.class.record': {
+		readonly $path: 'declaration.type.class.record';
+		readonly private: PortableKindsAt['declaration.type.class.record.private'];
+		readonly protected: PortableKindsAt['declaration.type.class.record.protected'];
+		readonly public: PortableKindsAt['declaration.type.class.record.public'];
+	};
+	'declaration.type.class.record.private': { readonly $path: 'declaration.type.class.record.private' };
+	'declaration.type.class.record.protected': { readonly $path: 'declaration.type.class.record.protected' };
+	'declaration.type.class.record.public': { readonly $path: 'declaration.type.class.record.public' };
 	'declaration.type.enum': {
 		readonly $path: 'declaration.type.enum';
 		readonly private: PortableKindsAt['declaration.type.enum.private'];
+		readonly protected: PortableKindsAt['declaration.type.enum.protected'];
 		readonly public: PortableKindsAt['declaration.type.enum.public'];
 	};
 	'declaration.type.enum.private': { readonly $path: 'declaration.type.enum.private' };
+	'declaration.type.enum.protected': { readonly $path: 'declaration.type.enum.protected' };
 	'declaration.type.enum.public': { readonly $path: 'declaration.type.enum.public' };
-	'declaration.type.interface': { readonly $path: 'declaration.type.interface' };
+	'declaration.type.interface': {
+		readonly $path: 'declaration.type.interface';
+		readonly annotation: PortableKindsAt['declaration.type.interface.annotation'];
+		readonly private: PortableKindsAt['declaration.type.interface.private'];
+		readonly protected: PortableKindsAt['declaration.type.interface.protected'];
+		readonly public: PortableKindsAt['declaration.type.interface.public'];
+	};
+	'declaration.type.interface.annotation': {
+		readonly $path: 'declaration.type.interface.annotation';
+		readonly private: PortableKindsAt['declaration.type.interface.annotation.private'];
+		readonly protected: PortableKindsAt['declaration.type.interface.annotation.protected'];
+		readonly public: PortableKindsAt['declaration.type.interface.annotation.public'];
+	};
+	'declaration.type.interface.annotation.private': { readonly $path: 'declaration.type.interface.annotation.private' };
+	'declaration.type.interface.annotation.protected': {
+		readonly $path: 'declaration.type.interface.annotation.protected';
+	};
+	'declaration.type.interface.annotation.public': { readonly $path: 'declaration.type.interface.annotation.public' };
+	'declaration.type.interface.private': { readonly $path: 'declaration.type.interface.private' };
+	'declaration.type.interface.protected': { readonly $path: 'declaration.type.interface.protected' };
+	'declaration.type.interface.public': { readonly $path: 'declaration.type.interface.public' };
 	'declaration.type_parameter': { readonly $path: 'declaration.type_parameter' };
 	'declaration.variable': {
 		readonly $path: 'declaration.variable';
@@ -1212,7 +1469,7 @@ export interface PortableKindsAt {
 	'expression.member_reference': { readonly $path: 'expression.member_reference' };
 	'expression.parenthesized': { readonly $path: 'expression.parenthesized' };
 	'expression.subscript': { readonly $path: 'expression.subscript' };
-	'expression.switch': { readonly $namespace: 'expression.switch' };
+	'expression.switch': { readonly $path: 'expression.switch' };
 	'expression.unary': {
 		readonly $path: 'expression.unary';
 		readonly bitwise_not: PortableKindsAt['expression.unary.bitwise_not'];
@@ -1265,7 +1522,15 @@ export interface PortableKindsAt {
 		readonly float: PortableKindsAt['literal.number.float'];
 		readonly integer: PortableKindsAt['literal.number.integer'];
 	};
-	'literal.number.float': { readonly $path: 'literal.number.float' };
+	'literal.number.float': {
+		readonly $path: 'literal.number.float';
+		readonly hex: PortableKindsAt['literal.number.float.hex'];
+		readonly leading_point: PortableKindsAt['literal.number.float.leading_point'];
+		readonly scientific: PortableKindsAt['literal.number.float.scientific'];
+	};
+	'literal.number.float.hex': { readonly $path: 'literal.number.float.hex' };
+	'literal.number.float.leading_point': { readonly $path: 'literal.number.float.leading_point' };
+	'literal.number.float.scientific': { readonly $path: 'literal.number.float.scientific' };
 	'literal.number.integer': {
 		readonly $path: 'literal.number.integer';
 		readonly binary: PortableKindsAt['literal.number.integer.binary'];
@@ -1284,24 +1549,25 @@ export interface PortableKindsAt {
 	'literal.string.escape': { readonly $path: 'literal.string.escape' };
 	'literal.string.multiline': { readonly $path: 'literal.string.multiline' };
 	'literal.string.text': { readonly $path: 'literal.string.text' };
-	modifier: { readonly $path: 'modifier' };
+	modifier: { readonly $path: 'modifier'; readonly extern: PortableKindsAt['modifier.extern'] };
+	'modifier.extern': { readonly $path: 'modifier.extern' };
 	pattern: {
 		readonly $path: 'pattern';
-		readonly element: PortableKindsAt['pattern.element'];
+		readonly declaration: PortableKindsAt['pattern.declaration'];
 		readonly expression: PortableKindsAt['pattern.expression'];
 		readonly identifier: PortableKindsAt['pattern.identifier'];
 		readonly literal: PortableKindsAt['pattern.literal'];
 		readonly wildcard: PortableKindsAt['pattern.wildcard'];
 	};
-	'pattern.element': {
-		readonly $namespace: 'pattern.element';
-		readonly struct: PortableKindsAt['pattern.element.struct'];
+	'pattern.declaration': {
+		readonly $namespace: 'pattern.declaration';
+		readonly variable: PortableKindsAt['pattern.declaration.variable'];
 	};
-	'pattern.element.struct': {
-		readonly $path: 'pattern.element.struct';
-		readonly field: PortableKindsAt['pattern.element.struct.field'];
+	'pattern.declaration.variable': {
+		readonly $path: 'pattern.declaration.variable';
+		readonly constant: PortableKindsAt['pattern.declaration.variable.constant'];
 	};
-	'pattern.element.struct.field': { readonly $path: 'pattern.element.struct.field' };
+	'pattern.declaration.variable.constant': { readonly $path: 'pattern.declaration.variable.constant' };
 	'pattern.expression': {
 		readonly $namespace: 'pattern.expression';
 		readonly call: PortableKindsAt['pattern.expression.call'];
@@ -1321,10 +1587,12 @@ export interface PortableKindsAt {
 		readonly break: PortableKindsAt['statement.break'];
 		readonly continue: PortableKindsAt['statement.continue'];
 		readonly declaration: PortableKindsAt['statement.declaration'];
+		readonly empty: PortableKindsAt['statement.empty'];
 		readonly expression: PortableKindsAt['statement.expression'];
 		readonly if: PortableKindsAt['statement.if'];
 		readonly import: PortableKindsAt['statement.import'];
 		readonly labeled: PortableKindsAt['statement.labeled'];
+		readonly lock: PortableKindsAt['statement.lock'];
 		readonly loop: PortableKindsAt['statement.loop'];
 		readonly resource: PortableKindsAt['statement.resource'];
 		readonly return: PortableKindsAt['statement.return'];
@@ -1337,10 +1605,12 @@ export interface PortableKindsAt {
 	'statement.break': { readonly $path: 'statement.break' };
 	'statement.continue': { readonly $path: 'statement.continue' };
 	'statement.declaration': { readonly $namespace: 'statement.declaration' };
+	'statement.empty': { readonly $path: 'statement.empty' };
 	'statement.expression': { readonly $namespace: 'statement.expression' };
 	'statement.if': { readonly $path: 'statement.if' };
 	'statement.import': { readonly $path: 'statement.import' };
 	'statement.labeled': { readonly $path: 'statement.labeled' };
+	'statement.lock': { readonly $path: 'statement.lock' };
 	'statement.loop': {
 		readonly $path: 'statement.loop';
 		readonly counted: PortableKindsAt['statement.loop.counted'];
@@ -1359,16 +1629,39 @@ export interface PortableKindsAt {
 	'statement.try': { readonly $path: 'statement.try' };
 	type: {
 		readonly $path: 'type';
+		readonly element: PortableKindsAt['type.element'];
 		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
+		readonly intersection: PortableKindsAt['type.intersection'];
 		readonly literal: PortableKindsAt['type.literal'];
 		readonly primitive: PortableKindsAt['type.primitive'];
+		readonly union: PortableKindsAt['type.union'];
+		readonly wildcard: PortableKindsAt['type.wildcard'];
 	};
+	'type.element': {
+		readonly $namespace: 'type.element';
+		readonly attributed: PortableKindsAt['type.element.attributed'];
+		readonly dimension: PortableKindsAt['type.element.dimension'];
+	};
+	'type.element.attributed': { readonly $path: 'type.element.attributed' };
+	'type.element.dimension': { readonly $path: 'type.element.dimension' };
 	'type.expression': {
 		readonly $path: 'type.expression';
+		readonly binary: PortableKindsAt['type.expression.binary'];
 		readonly collection: PortableKindsAt['type.expression.collection'];
 		readonly instantiation: PortableKindsAt['type.expression.instantiation'];
 	};
+	'type.expression.binary': {
+		readonly $namespace: 'type.expression.binary';
+		readonly logical: PortableKindsAt['type.expression.binary.logical'];
+	};
+	'type.expression.binary.logical': {
+		readonly $namespace: 'type.expression.binary.logical';
+		readonly and: PortableKindsAt['type.expression.binary.logical.and'];
+		readonly or: PortableKindsAt['type.expression.binary.logical.or'];
+	};
+	'type.expression.binary.logical.and': { readonly $path: 'type.expression.binary.logical.and' };
+	'type.expression.binary.logical.or': { readonly $path: 'type.expression.binary.logical.or' };
 	'type.expression.collection': {
 		readonly $namespace: 'type.expression.collection';
 		readonly list: PortableKindsAt['type.expression.collection.list'];
@@ -1376,6 +1669,7 @@ export interface PortableKindsAt {
 	'type.expression.collection.list': { readonly $path: 'type.expression.collection.list' };
 	'type.expression.instantiation': { readonly $path: 'type.expression.instantiation' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
+	'type.intersection': { readonly $namespace: 'type.intersection' };
 	'type.literal': { readonly $namespace: 'type.literal' };
 	'type.primitive': {
 		readonly $path: 'type.primitive';
@@ -1406,6 +1700,8 @@ export interface PortableKindsAt {
 	'type.primitive.integral.int64': { readonly $path: 'type.primitive.integral.int64' };
 	'type.primitive.integral.int8': { readonly $path: 'type.primitive.integral.int8' };
 	'type.primitive.void': { readonly $path: 'type.primitive.void' };
+	'type.union': { readonly $namespace: 'type.union' };
+	'type.wildcard': { readonly $path: 'type.wildcard' };
 }
 
 export interface PortableIsAt {
@@ -1420,42 +1716,40 @@ export interface PortableIsAt {
 	> & {};
 	attribute: PortableGuard<PortableIds['attribute'], JavaNode, TSKindId, PortableTexts['attribute']> & {};
 	clause: PortableGuard<PortableIds['clause'], JavaNode, TSKindId, PortableTexts['clause']> & {
-		readonly bounds: PortableIsAt['clause.bounds'];
 		readonly case: PortableIsAt['clause.case'];
 		readonly catch: PortableIsAt['clause.catch'];
-		readonly extends: PortableIsAt['clause.extends'];
 		readonly import: PortableIsAt['clause.import'];
+		readonly module: PortableIsAt['clause.module'];
 	};
-	'clause.bounds': PortableGuard<PortableIds['clause.bounds'], JavaNode, TSKindId, PortableTexts['clause.bounds']> & {};
 	'clause.case': PortableGuard<PortableIds['clause.case'], JavaNode, TSKindId, PortableTexts['clause.case']> & {
-		readonly match: PortableIsAt['clause.case.match'];
+		readonly label: PortableIsAt['clause.case.label'];
 		readonly switch: PortableIsAt['clause.case.switch'];
 	};
-	'clause.case.match': PortableGuard<
-		PortableIds['clause.case.match'],
+	'clause.case.label': PortableGuard<
+		PortableIds['clause.case.label'],
 		JavaNode,
 		TSKindId,
-		PortableTexts['clause.case.match']
+		PortableTexts['clause.case.label']
+	> & { readonly default: PortableIsAt['clause.case.label.default'] };
+	'clause.case.label.default': PortableGuard<
+		PortableIds['clause.case.label.default'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['clause.case.label.default']
 	> & {};
 	'clause.case.switch': PortableGuard<
 		PortableIds['clause.case.switch'],
 		JavaNode,
 		TSKindId,
 		PortableTexts['clause.case.switch']
+	> & { readonly rule: PortableIsAt['clause.case.switch.rule'] };
+	'clause.case.switch.rule': PortableGuard<
+		PortableIds['clause.case.switch.rule'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['clause.case.switch.rule']
 	> & {};
 	'clause.catch': PortableGuard<PortableIds['clause.catch'], JavaNode, TSKindId, PortableTexts['clause.catch']> & {};
-	'clause.extends': PortableGuard<
-		PortableIds['clause.extends'],
-		JavaNode,
-		TSKindId,
-		PortableTexts['clause.extends']
-	> & { readonly type: PortableIsAt['clause.extends.type'] };
-	'clause.extends.type': PortableGuard<
-		PortableIds['clause.extends.type'],
-		JavaNode,
-		TSKindId,
-		PortableTexts['clause.extends.type']
-	> & {};
 	'clause.import': PortableGuard<PortableIds['clause.import'], JavaNode, TSKindId, PortableTexts['clause.import']> & {
 		readonly wildcard: PortableIsAt['clause.import.wildcard'];
 	};
@@ -1464,6 +1758,43 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['clause.import.wildcard']
+	> & {};
+	'clause.module': PortableGuard<PortableIds['clause.module'], JavaNode, TSKindId, PortableTexts['clause.module']> & {
+		readonly exports: PortableIsAt['clause.module.exports'];
+		readonly opens: PortableIsAt['clause.module.opens'];
+		readonly provides: PortableIsAt['clause.module.provides'];
+		readonly requires: PortableIsAt['clause.module.requires'];
+		readonly uses: PortableIsAt['clause.module.uses'];
+	};
+	'clause.module.exports': PortableGuard<
+		PortableIds['clause.module.exports'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['clause.module.exports']
+	> & {};
+	'clause.module.opens': PortableGuard<
+		PortableIds['clause.module.opens'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['clause.module.opens']
+	> & {};
+	'clause.module.provides': PortableGuard<
+		PortableIds['clause.module.provides'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['clause.module.provides']
+	> & {};
+	'clause.module.requires': PortableGuard<
+		PortableIds['clause.module.requires'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['clause.module.requires']
+	> & {};
+	'clause.module.uses': PortableGuard<
+		PortableIds['clause.module.uses'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['clause.module.uses']
 	> & {};
 	comment: PortableGuard<PortableIds['comment'], JavaNode, TSKindId, PortableTexts['comment']> & {
 		readonly block: PortableIsAt['comment.block'];
@@ -1534,10 +1865,39 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member.constructor']
 	> & {
+		readonly compact: PortableIsAt['declaration.member.constructor.compact'];
 		readonly private: PortableIsAt['declaration.member.constructor.private'];
 		readonly protected: PortableIsAt['declaration.member.constructor.protected'];
 		readonly public: PortableIsAt['declaration.member.constructor.public'];
 	};
+	'declaration.member.constructor.compact': PortableGuard<
+		PortableIds['declaration.member.constructor.compact'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.constructor.compact']
+	> & {
+		readonly private: PortableIsAt['declaration.member.constructor.compact.private'];
+		readonly protected: PortableIsAt['declaration.member.constructor.compact.protected'];
+		readonly public: PortableIsAt['declaration.member.constructor.compact.public'];
+	};
+	'declaration.member.constructor.compact.private': PortableGuard<
+		PortableIds['declaration.member.constructor.compact.private'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.constructor.compact.private']
+	> & {};
+	'declaration.member.constructor.compact.protected': PortableGuard<
+		PortableIds['declaration.member.constructor.compact.protected'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.constructor.compact.protected']
+	> & {};
+	'declaration.member.constructor.compact.public': PortableGuard<
+		PortableIds['declaration.member.constructor.compact.public'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.constructor.compact.public']
+	> & {};
 	'declaration.member.constructor.private': PortableGuard<
 		PortableIds['declaration.member.constructor.private'],
 		JavaNode,
@@ -1625,12 +1985,79 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.signature']
-	> & { readonly abstract: PortableIsAt['declaration.member.method.signature.abstract'] };
+	> & {
+		readonly abstract: PortableIsAt['declaration.member.method.signature.abstract'];
+		readonly private: PortableIsAt['declaration.member.method.signature.private'];
+		readonly protected: PortableIsAt['declaration.member.method.signature.protected'];
+		readonly public: PortableIsAt['declaration.member.method.signature.public'];
+		readonly static: PortableIsAt['declaration.member.method.signature.static'];
+	};
 	'declaration.member.method.signature.abstract': PortableGuard<
 		PortableIds['declaration.member.method.signature.abstract'],
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.signature.abstract']
+	> & {
+		readonly protected: PortableIsAt['declaration.member.method.signature.abstract.protected'];
+		readonly public: PortableIsAt['declaration.member.method.signature.abstract.public'];
+	};
+	'declaration.member.method.signature.abstract.protected': PortableGuard<
+		PortableIds['declaration.member.method.signature.abstract.protected'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.abstract.protected']
+	> & {};
+	'declaration.member.method.signature.abstract.public': PortableGuard<
+		PortableIds['declaration.member.method.signature.abstract.public'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.abstract.public']
+	> & {};
+	'declaration.member.method.signature.private': PortableGuard<
+		PortableIds['declaration.member.method.signature.private'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.private']
+	> & {};
+	'declaration.member.method.signature.protected': PortableGuard<
+		PortableIds['declaration.member.method.signature.protected'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.protected']
+	> & {};
+	'declaration.member.method.signature.public': PortableGuard<
+		PortableIds['declaration.member.method.signature.public'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.public']
+	> & {};
+	'declaration.member.method.signature.static': PortableGuard<
+		PortableIds['declaration.member.method.signature.static'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static']
+	> & {
+		readonly private: PortableIsAt['declaration.member.method.signature.static.private'];
+		readonly protected: PortableIsAt['declaration.member.method.signature.static.protected'];
+		readonly public: PortableIsAt['declaration.member.method.signature.static.public'];
+	};
+	'declaration.member.method.signature.static.private': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.private'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.private']
+	> & {};
+	'declaration.member.method.signature.static.protected': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.protected'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.protected']
+	> & {};
+	'declaration.member.method.signature.static.public': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.public'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.public']
 	> & {};
 	'declaration.member.method.static': PortableGuard<
 		PortableIds['declaration.member.method.static'],
@@ -1678,9 +2105,16 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.parameter']
 	> & {
+		readonly constant: PortableIsAt['declaration.parameter.constant'];
 		readonly receiver: PortableIsAt['declaration.parameter.receiver'];
 		readonly variadic: PortableIsAt['declaration.parameter.variadic'];
 	};
+	'declaration.parameter.constant': PortableGuard<
+		PortableIds['declaration.parameter.constant'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.parameter.constant']
+	> & {};
 	'declaration.parameter.receiver': PortableGuard<
 		PortableIds['declaration.parameter.receiver'],
 		JavaNode,
@@ -1692,6 +2126,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.parameter.variadic']
+	> & { readonly constant: PortableIsAt['declaration.parameter.variadic.constant'] };
+	'declaration.parameter.variadic.constant': PortableGuard<
+		PortableIds['declaration.parameter.variadic.constant'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.parameter.variadic.constant']
 	> & {};
 	'declaration.type': PortableGuard<
 		PortableIds['declaration.type'],
@@ -1708,6 +2148,57 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.type.class']
+	> & {
+		readonly private: PortableIsAt['declaration.type.class.private'];
+		readonly protected: PortableIsAt['declaration.type.class.protected'];
+		readonly public: PortableIsAt['declaration.type.class.public'];
+		readonly record: PortableIsAt['declaration.type.class.record'];
+	};
+	'declaration.type.class.private': PortableGuard<
+		PortableIds['declaration.type.class.private'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.class.private']
+	> & {};
+	'declaration.type.class.protected': PortableGuard<
+		PortableIds['declaration.type.class.protected'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.class.protected']
+	> & {};
+	'declaration.type.class.public': PortableGuard<
+		PortableIds['declaration.type.class.public'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.class.public']
+	> & {};
+	'declaration.type.class.record': PortableGuard<
+		PortableIds['declaration.type.class.record'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.class.record']
+	> & {
+		readonly private: PortableIsAt['declaration.type.class.record.private'];
+		readonly protected: PortableIsAt['declaration.type.class.record.protected'];
+		readonly public: PortableIsAt['declaration.type.class.record.public'];
+	};
+	'declaration.type.class.record.private': PortableGuard<
+		PortableIds['declaration.type.class.record.private'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.class.record.private']
+	> & {};
+	'declaration.type.class.record.protected': PortableGuard<
+		PortableIds['declaration.type.class.record.protected'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.class.record.protected']
+	> & {};
+	'declaration.type.class.record.public': PortableGuard<
+		PortableIds['declaration.type.class.record.public'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.class.record.public']
 	> & {};
 	'declaration.type.enum': PortableGuard<
 		PortableIds['declaration.type.enum'],
@@ -1716,6 +2207,7 @@ export interface PortableIsAt {
 		PortableTexts['declaration.type.enum']
 	> & {
 		readonly private: PortableIsAt['declaration.type.enum.private'];
+		readonly protected: PortableIsAt['declaration.type.enum.protected'];
 		readonly public: PortableIsAt['declaration.type.enum.public'];
 	};
 	'declaration.type.enum.private': PortableGuard<
@@ -1723,6 +2215,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.type.enum.private']
+	> & {};
+	'declaration.type.enum.protected': PortableGuard<
+		PortableIds['declaration.type.enum.protected'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.enum.protected']
 	> & {};
 	'declaration.type.enum.public': PortableGuard<
 		PortableIds['declaration.type.enum.public'],
@@ -1735,6 +2233,57 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.type.interface']
+	> & {
+		readonly annotation: PortableIsAt['declaration.type.interface.annotation'];
+		readonly private: PortableIsAt['declaration.type.interface.private'];
+		readonly protected: PortableIsAt['declaration.type.interface.protected'];
+		readonly public: PortableIsAt['declaration.type.interface.public'];
+	};
+	'declaration.type.interface.annotation': PortableGuard<
+		PortableIds['declaration.type.interface.annotation'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.interface.annotation']
+	> & {
+		readonly private: PortableIsAt['declaration.type.interface.annotation.private'];
+		readonly protected: PortableIsAt['declaration.type.interface.annotation.protected'];
+		readonly public: PortableIsAt['declaration.type.interface.annotation.public'];
+	};
+	'declaration.type.interface.annotation.private': PortableGuard<
+		PortableIds['declaration.type.interface.annotation.private'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.interface.annotation.private']
+	> & {};
+	'declaration.type.interface.annotation.protected': PortableGuard<
+		PortableIds['declaration.type.interface.annotation.protected'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.interface.annotation.protected']
+	> & {};
+	'declaration.type.interface.annotation.public': PortableGuard<
+		PortableIds['declaration.type.interface.annotation.public'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.interface.annotation.public']
+	> & {};
+	'declaration.type.interface.private': PortableGuard<
+		PortableIds['declaration.type.interface.private'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.interface.private']
+	> & {};
+	'declaration.type.interface.protected': PortableGuard<
+		PortableIds['declaration.type.interface.protected'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.interface.protected']
+	> & {};
+	'declaration.type.interface.public': PortableGuard<
+		PortableIds['declaration.type.interface.public'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.interface.public']
 	> & {};
 	'declaration.type_parameter': PortableGuard<
 		PortableIds['declaration.type_parameter'],
@@ -2290,6 +2839,28 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['literal.number.float']
+	> & {
+		readonly hex: PortableIsAt['literal.number.float.hex'];
+		readonly leading_point: PortableIsAt['literal.number.float.leading_point'];
+		readonly scientific: PortableIsAt['literal.number.float.scientific'];
+	};
+	'literal.number.float.hex': PortableGuard<
+		PortableIds['literal.number.float.hex'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['literal.number.float.hex']
+	> & {};
+	'literal.number.float.leading_point': PortableGuard<
+		PortableIds['literal.number.float.leading_point'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['literal.number.float.leading_point']
+	> & {};
+	'literal.number.float.scientific': PortableGuard<
+		PortableIds['literal.number.float.scientific'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['literal.number.float.scientific']
 	> & {};
 	'literal.number.integer': PortableGuard<
 		PortableIds['literal.number.integer'],
@@ -2347,31 +2918,39 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['literal.string.text']
 	> & {};
-	modifier: PortableGuard<PortableIds['modifier'], JavaNode, TSKindId, PortableTexts['modifier']> & {};
+	modifier: PortableGuard<PortableIds['modifier'], JavaNode, TSKindId, PortableTexts['modifier']> & {
+		readonly extern: PortableIsAt['modifier.extern'];
+	};
+	'modifier.extern': PortableGuard<
+		PortableIds['modifier.extern'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['modifier.extern']
+	> & {};
 	pattern: PortableGuard<PortableIds['pattern'], JavaNode, TSKindId, PortableTexts['pattern']> & {
-		readonly element: PortableIsAt['pattern.element'];
+		readonly declaration: PortableIsAt['pattern.declaration'];
 		readonly expression: PortableIsAt['pattern.expression'];
 		readonly identifier: PortableIsAt['pattern.identifier'];
 		readonly literal: PortableIsAt['pattern.literal'];
 		readonly wildcard: PortableIsAt['pattern.wildcard'];
 	};
-	'pattern.element': PortableGuard<
-		PortableIds['pattern.element'],
+	'pattern.declaration': PortableGuard<
+		PortableIds['pattern.declaration'],
 		JavaNode,
 		TSKindId,
-		PortableTexts['pattern.element']
-	> & { readonly struct: PortableIsAt['pattern.element.struct'] };
-	'pattern.element.struct': PortableGuard<
-		PortableIds['pattern.element.struct'],
+		PortableTexts['pattern.declaration']
+	> & { readonly variable: PortableIsAt['pattern.declaration.variable'] };
+	'pattern.declaration.variable': PortableGuard<
+		PortableIds['pattern.declaration.variable'],
 		JavaNode,
 		TSKindId,
-		PortableTexts['pattern.element.struct']
-	> & { readonly field: PortableIsAt['pattern.element.struct.field'] };
-	'pattern.element.struct.field': PortableGuard<
-		PortableIds['pattern.element.struct.field'],
+		PortableTexts['pattern.declaration.variable']
+	> & { readonly constant: PortableIsAt['pattern.declaration.variable.constant'] };
+	'pattern.declaration.variable.constant': PortableGuard<
+		PortableIds['pattern.declaration.variable.constant'],
 		JavaNode,
 		TSKindId,
-		PortableTexts['pattern.element.struct.field']
+		PortableTexts['pattern.declaration.variable.constant']
 	> & {};
 	'pattern.expression': PortableGuard<
 		PortableIds['pattern.expression'],
@@ -2415,10 +2994,12 @@ export interface PortableIsAt {
 		readonly break: PortableIsAt['statement.break'];
 		readonly continue: PortableIsAt['statement.continue'];
 		readonly declaration: PortableIsAt['statement.declaration'];
+		readonly empty: PortableIsAt['statement.empty'];
 		readonly expression: PortableIsAt['statement.expression'];
 		readonly if: PortableIsAt['statement.if'];
 		readonly import: PortableIsAt['statement.import'];
 		readonly labeled: PortableIsAt['statement.labeled'];
+		readonly lock: PortableIsAt['statement.lock'];
 		readonly loop: PortableIsAt['statement.loop'];
 		readonly resource: PortableIsAt['statement.resource'];
 		readonly return: PortableIsAt['statement.return'];
@@ -2456,6 +3037,12 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['statement.declaration']
 	> & {};
+	'statement.empty': PortableGuard<
+		PortableIds['statement.empty'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['statement.empty']
+	> & {};
 	'statement.expression': PortableGuard<
 		PortableIds['statement.expression'],
 		JavaNode,
@@ -2474,6 +3061,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['statement.labeled']
+	> & {};
+	'statement.lock': PortableGuard<
+		PortableIds['statement.lock'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['statement.lock']
 	> & {};
 	'statement.loop': PortableGuard<
 		PortableIds['statement.loop'],
@@ -2536,20 +3129,68 @@ export interface PortableIsAt {
 	> & {};
 	'statement.try': PortableGuard<PortableIds['statement.try'], JavaNode, TSKindId, PortableTexts['statement.try']> & {};
 	type: PortableGuard<PortableIds['type'], JavaNode, TSKindId, PortableTexts['type']> & {
+		readonly element: PortableIsAt['type.element'];
 		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
+		readonly intersection: PortableIsAt['type.intersection'];
 		readonly literal: PortableIsAt['type.literal'];
 		readonly primitive: PortableIsAt['type.primitive'];
+		readonly union: PortableIsAt['type.union'];
+		readonly wildcard: PortableIsAt['type.wildcard'];
 	};
+	'type.element': PortableGuard<PortableIds['type.element'], JavaNode, TSKindId, PortableTexts['type.element']> & {
+		readonly attributed: PortableIsAt['type.element.attributed'];
+		readonly dimension: PortableIsAt['type.element.dimension'];
+	};
+	'type.element.attributed': PortableGuard<
+		PortableIds['type.element.attributed'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.element.attributed']
+	> & {};
+	'type.element.dimension': PortableGuard<
+		PortableIds['type.element.dimension'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.element.dimension']
+	> & {};
 	'type.expression': PortableGuard<
 		PortableIds['type.expression'],
 		JavaNode,
 		TSKindId,
 		PortableTexts['type.expression']
 	> & {
+		readonly binary: PortableIsAt['type.expression.binary'];
 		readonly collection: PortableIsAt['type.expression.collection'];
 		readonly instantiation: PortableIsAt['type.expression.instantiation'];
 	};
+	'type.expression.binary': PortableGuard<
+		PortableIds['type.expression.binary'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.expression.binary']
+	> & { readonly logical: PortableIsAt['type.expression.binary.logical'] };
+	'type.expression.binary.logical': PortableGuard<
+		PortableIds['type.expression.binary.logical'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.expression.binary.logical']
+	> & {
+		readonly and: PortableIsAt['type.expression.binary.logical.and'];
+		readonly or: PortableIsAt['type.expression.binary.logical.or'];
+	};
+	'type.expression.binary.logical.and': PortableGuard<
+		PortableIds['type.expression.binary.logical.and'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.expression.binary.logical.and']
+	> & {};
+	'type.expression.binary.logical.or': PortableGuard<
+		PortableIds['type.expression.binary.logical.or'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.expression.binary.logical.or']
+	> & {};
 	'type.expression.collection': PortableGuard<
 		PortableIds['type.expression.collection'],
 		JavaNode,
@@ -2573,6 +3214,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['type.identifier']
+	> & {};
+	'type.intersection': PortableGuard<
+		PortableIds['type.intersection'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.intersection']
 	> & {};
 	'type.literal': PortableGuard<PortableIds['type.literal'], JavaNode, TSKindId, PortableTexts['type.literal']> & {};
 	'type.primitive': PortableGuard<
@@ -2661,6 +3308,8 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.primitive.void']
 	> & {};
+	'type.union': PortableGuard<PortableIds['type.union'], JavaNode, TSKindId, PortableTexts['type.union']> & {};
+	'type.wildcard': PortableGuard<PortableIds['type.wildcard'], JavaNode, TSKindId, PortableTexts['type.wildcard']> & {};
 }
 
 export interface PortableKinds {
@@ -2697,34 +3346,61 @@ export interface PortableIs {
 
 declare module '../types.js' {
 	interface PortableReads extends PortableIds {}
+	interface AnnotationTypeDeclaration {
+		readonly __modifiers__?: 'strictfp';
+	}
+	interface CatchClause {
+		readonly __modifiers__?: 'final';
+	}
 	interface ClassDeclaration {
-		readonly __modifiers__?: 'abstract';
+		readonly __modifiers__?: 'abstract' | 'final' | 'static' | 'strictfp' | 'sealed' | 'nonSealed';
+	}
+	interface EnumDeclaration {
+		readonly __modifiers__?: 'strictfp';
 	}
 	interface FieldDeclaration {
-		readonly __modifiers__?: 'static' | 'readonly';
+		readonly __modifiers__?: 'static' | 'readonly' | 'transient' | 'volatile';
 	}
 	interface ImportDeclaration {
 		readonly __modifiers__?: 'static';
 	}
+	interface InterfaceDeclaration {
+		readonly __modifiers__?: 'strictfp' | 'sealed' | 'nonSealed';
+	}
 	interface MethodDeclaration {
-		readonly __modifiers__?: 'final' | 'synchronized' | 'strictfp';
+		readonly __modifiers__?: 'default' | 'final' | 'synchronized' | 'strictfp';
 	}
 	interface ModuleDeclaration {
 		readonly __modifiers__?: 'reflective';
+	}
+	interface RecordDeclaration {
+		readonly __modifiers__?: 'strictfp';
+	}
+	interface RequiresModuleDirective {
+		readonly __modifiers__?: 'transitive' | 'static';
 	}
 	interface UpdateExpressionPrefix {
 		readonly __modifiers__?: 'prefix';
 	}
 	interface Program {
 		readonly __slotModifiers__?: {
-			readonly toplevelStatements: 'abstract' | 'final' | 'reflective' | 'static' | 'strictfp' | 'synchronized';
+			readonly statements:
+				| 'abstract'
+				| 'default'
+				| 'final'
+				| 'nonSealed'
+				| 'reflective'
+				| 'sealed'
+				| 'static'
+				| 'strictfp'
+				| 'synchronized';
 		};
 	}
 	interface StringInterpolation {
 		readonly __slotModifiers__?: { readonly expression: 'prefix' };
 	}
 	interface CastExpression {
-		readonly __slotModifiers__?: { readonly value: 'prefix' };
+		readonly __slotModifiers__?: { readonly expression: 'prefix' };
 	}
 	interface AssignmentExpression {
 		readonly __slotModifiers__?: { readonly right: 'prefix' };
@@ -2746,10 +3422,10 @@ declare module '../types.js' {
 		};
 	}
 	interface UnaryExpression {
-		readonly __slotModifiers__?: { readonly operand: 'prefix' };
+		readonly __slotModifiers__?: { readonly argument: 'prefix' };
 	}
 	interface DimensionsExpr {
-		readonly __slotModifiers__?: { readonly expression: 'prefix' };
+		readonly __slotModifiers__?: { readonly length: 'prefix' };
 	}
 	interface ParenthesizedExpression {
 		readonly __slotModifiers__?: { readonly expression: 'prefix' };
@@ -2761,25 +3437,33 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly expressions: 'prefix' };
 	}
 	interface SwitchBlockStatementGroup {
-		readonly __slotModifiers__?: { readonly statements: 'abstract' | 'reflective' | 'static' };
+		readonly __slotModifiers__?: {
+			readonly statements: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
 	}
 	interface Guard {
 		readonly __slotModifiers__?: { readonly expression: 'prefix' };
 	}
 	interface Block {
-		readonly __slotModifiers__?: { readonly statements: 'abstract' | 'reflective' | 'static' };
+		readonly __slotModifiers__?: {
+			readonly statements: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
 	}
 	interface ExpressionStatement {
 		readonly __slotModifiers__?: { readonly expression: 'prefix' };
 	}
 	interface LabeledStatement {
-		readonly __slotModifiers__?: { readonly statement: 'abstract' | 'reflective' | 'static' };
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
 	}
 	interface AssertStatement {
-		readonly __slotModifiers__?: { readonly content: 'prefix' };
+		readonly __slotModifiers__?: { readonly condition: 'prefix'; readonly message: 'prefix' };
 	}
 	interface DoStatement {
-		readonly __slotModifiers__?: { readonly body: 'abstract' | 'reflective' | 'static' };
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
 	}
 	interface ReturnStatement {
 		readonly __slotModifiers__?: { readonly expression: 'prefix' };
@@ -2790,24 +3474,32 @@ declare module '../types.js' {
 	interface ThrowStatement {
 		readonly __slotModifiers__?: { readonly expression: 'prefix' };
 	}
+	interface TryWithResourcesStatement {
+		readonly __slotModifiers__?: { readonly handlers: 'final' };
+	}
 	interface IfStatement {
 		readonly __slotModifiers__?: {
-			readonly consequence: 'abstract' | 'reflective' | 'static';
-			readonly alternative: 'abstract' | 'reflective' | 'static';
+			readonly consequence: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+			readonly alternative: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
 		};
 	}
 	interface WhileStatement {
-		readonly __slotModifiers__?: { readonly body: 'abstract' | 'reflective' | 'static' };
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
 	}
 	interface ForStatement {
 		readonly __slotModifiers__?: {
 			readonly condition: 'prefix';
-			readonly updates: 'prefix';
-			readonly body: 'abstract' | 'reflective' | 'static';
+			readonly increments: 'prefix';
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
 		};
 	}
 	interface EnhancedForStatement {
-		readonly __slotModifiers__?: { readonly value: 'prefix'; readonly body: 'abstract' | 'reflective' | 'static' };
+		readonly __slotModifiers__?: {
+			readonly iterable: 'prefix';
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
 	}
 	interface AnnotationArgumentList {
 		readonly __slotModifiers__?: { readonly contents: 'prefix' };
@@ -2815,27 +3507,66 @@ declare module '../types.js' {
 	interface ElementValuePair {
 		readonly __slotModifiers__?: { readonly value: 'prefix' };
 	}
+	interface ModuleBody {
+		readonly __slotModifiers__?: { readonly moduleDirectives: 'static' | 'transitive' };
+	}
 	interface EnumBodyDeclarations {
 		readonly __slotModifiers__?: {
-			readonly classBodyDeclarations: 'abstract' | 'final' | 'readonly' | 'static' | 'strictfp' | 'synchronized';
+			readonly classBodyDeclarations:
+				| 'abstract'
+				| 'default'
+				| 'final'
+				| 'nonSealed'
+				| 'readonly'
+				| 'sealed'
+				| 'static'
+				| 'strictfp'
+				| 'synchronized'
+				| 'transient'
+				| 'volatile';
 		};
 	}
 	interface ClassBody {
 		readonly __slotModifiers__?: {
-			readonly classBodyDeclarations: 'abstract' | 'final' | 'readonly' | 'static' | 'strictfp' | 'synchronized';
+			readonly classBodyDeclarations:
+				| 'abstract'
+				| 'default'
+				| 'final'
+				| 'nonSealed'
+				| 'readonly'
+				| 'sealed'
+				| 'static'
+				| 'strictfp'
+				| 'synchronized'
+				| 'transient'
+				| 'volatile';
 		};
 	}
 	interface ConstructorBody {
-		readonly __slotModifiers__?: { readonly statements: 'abstract' | 'reflective' | 'static' };
+		readonly __slotModifiers__?: {
+			readonly statements: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
 	}
 	interface AnnotationTypeBody {
-		readonly __slotModifiers__?: { readonly elements: 'abstract' };
+		readonly __slotModifiers__?: {
+			readonly elements: 'abstract' | 'final' | 'nonSealed' | 'sealed' | 'static' | 'strictfp';
+		};
 	}
 	interface AnnotationTypeElementDeclaration {
-		readonly __slotModifiers__?: { readonly value: 'prefix' };
+		readonly __slotModifiers__?: { readonly defaultValue: 'prefix' };
 	}
 	interface InterfaceBody {
-		readonly __slotModifiers__?: { readonly elements: 'abstract' | 'final' | 'strictfp' | 'synchronized' };
+		readonly __slotModifiers__?: {
+			readonly elements:
+				| 'abstract'
+				| 'default'
+				| 'final'
+				| 'nonSealed'
+				| 'sealed'
+				| 'static'
+				| 'strictfp'
+				| 'synchronized';
+		};
 	}
 	interface VariableDeclarator {
 		readonly __slotModifiers__?: { readonly value: 'prefix' };
@@ -2846,19 +3577,25 @@ declare module '../types.js' {
 	interface VariableInitializers {
 		readonly __slotModifiers__?: { readonly items: 'prefix' };
 	}
-	interface SwitchLabelArm {
-		readonly __slotModifiers__?: { readonly contents: 'prefix' };
+	interface SwitchExpressionRule {
+		readonly __slotModifiers__?: { readonly body: 'prefix' };
 	}
-	interface AssertStatementArm {
-		readonly __slotModifiers__?: { readonly condition: 'prefix'; readonly message: 'prefix' };
+	interface CaseLabelConstant {
+		readonly __slotModifiers__?: { readonly labels: 'prefix' };
 	}
-	interface ResourceArm {
-		readonly __slotModifiers__?: { readonly value: 'prefix' };
-	}
-	interface ForStatementArm {
+	interface ForStatementExpressions {
 		readonly __slotModifiers__?: { readonly inits: 'prefix' };
 	}
+	interface ResourceDeclaration {
+		readonly __slotModifiers__?: { readonly value: 'prefix' };
+	}
+	interface TryStatementCatches {
+		readonly __slotModifiers__?: { readonly handlers: 'final' };
+	}
+	interface TryStatementFinally {
+		readonly __slotModifiers__?: { readonly handlers: 'final' };
+	}
 	interface UpdateExpressionPrefix {
-		readonly __slotModifiers__?: { readonly expression: 'prefix' };
+		readonly __slotModifiers__?: { readonly argument: 'prefix' };
 	}
 }

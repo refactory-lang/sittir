@@ -14,7 +14,11 @@ describe.each(engines)('an empty array for a clause without brackets ($nodeStora
 		const bare = String(build.functionSignatureItem(signature));
 		expect(bare).toBe('fn f();');
 		expect(String(build.functionSignatureItem({ ...signature, whereClause: [] }))).toBe(bare);
-		expect(String(build.functionSignatureItem({ ...signature, extern: [] }))).toBe(bare);
+	});
+
+	it('is refused by the types where the clause is no list', () => {
+		// @ts-expect-error an ABI is one string
+		void (() => build.functionSignatureItem({ ...signature, extern: [] }));
 	});
 
 	it('is an empty pair of brackets where the list has them', () => {

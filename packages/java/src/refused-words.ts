@@ -231,3 +231,124 @@ export const refusedWords3 = (text: string): string | undefined => {
 			return undefined;
 	}
 };
+
+export const refusedWords4 = (text: string): string | undefined => {
+	switch (text) {
+		case 'abstract':
+		case 'assert':
+		case 'boolean':
+		case 'break':
+		case 'byte':
+		case 'case':
+		case 'catch':
+		case 'char':
+		case 'class':
+		case 'continue':
+		case 'default':
+		case 'do':
+		case 'double':
+		case 'else':
+		case 'enum':
+		case 'extends':
+		case 'false':
+		case 'final':
+		case 'finally':
+		case 'float':
+		case 'for':
+		case 'if':
+		case 'implements':
+		case 'import':
+		case 'instanceof':
+		case 'int':
+		case 'interface':
+		case 'long':
+		case 'native':
+		case 'null':
+		case 'package':
+		case 'private':
+		case 'protected':
+		case 'public':
+		case 'return':
+		case 'short':
+		case 'static':
+		case 'strictfp':
+		case 'super':
+		case 'switch':
+		case 'synchronized':
+		case 'this':
+		case 'throw':
+		case 'throws':
+		case 'transient':
+		case 'true':
+		case 'try':
+		case 'void':
+		case 'volatile':
+		case 'while':
+			return 'is a reserved word';
+		case 'new':
+			return "is this slot's keyword";
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords5 = (text: string): string | undefined => {
+	switch (text) {
+		case '_':
+			return "is this slot's keyword";
+		case 'abstract':
+		case 'assert':
+		case 'boolean':
+		case 'break':
+		case 'byte':
+		case 'case':
+		case 'catch':
+		case 'char':
+		case 'class':
+		case 'continue':
+		case 'default':
+		case 'do':
+		case 'double':
+		case 'else':
+		case 'enum':
+		case 'extends':
+		case 'false':
+		case 'final':
+		case 'finally':
+		case 'float':
+		case 'for':
+		case 'if':
+		case 'implements':
+		case 'import':
+		case 'instanceof':
+		case 'int':
+		case 'interface':
+		case 'long':
+		case 'native':
+		case 'new':
+		case 'null':
+		case 'package':
+		case 'private':
+		case 'protected':
+		case 'public':
+		case 'return':
+		case 'short':
+		case 'static':
+		case 'strictfp':
+		case 'super':
+		case 'switch':
+		case 'synchronized':
+		case 'this':
+		case 'throw':
+		case 'throws':
+		case 'transient':
+		case 'true':
+		case 'try':
+		case 'void':
+		case 'volatile':
+		case 'while':
+			return 'is a reserved word';
+		default:
+			return undefined;
+	}
+};

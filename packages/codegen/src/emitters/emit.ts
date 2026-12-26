@@ -14,7 +14,7 @@ import type { RenderModuleDraft } from './render-module.ts';
 import type { GrammarName } from '@sittir/model/grammars';
 
 import { FactoryEmitter } from './factories.ts';
-import { FromEmitter } from './from.ts';
+import { FromEmitter, type CoerceEmitDraft } from './from.ts';
 import { WrapEmitter } from './wrap.ts';
 import { emitTypesModules } from './types.ts';
 import { constsEmitInput } from './consts.ts';
@@ -66,7 +66,7 @@ export interface EmitAllResult {
 	factoriesRecords: string;
 	factoriesDispatch: string;
 	overlayModules: Readonly<Record<OverlayModulePath, TypesEmitInput>>;
-	from: TypesEmitInput;
+	from: CoerceEmitDraft;
 	wrap: string;
 	types: TypesEmitInput;
 	typesInternal: TypesEmitInput;

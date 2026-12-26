@@ -68,14 +68,10 @@ describe.each(allGrammars())('%s: a slot that holds only enum members', (grammar
 		const owner = between(types, `export interface ${typeName} {`, '\n}\n');
 		const hint = between(between(owner, '__inputHints__?: {', '\n\t};'), `readonly ${slot.name}`, '>;');
 		expect(firstTypeArgument(hint, 'KindEnum<')).toBe('never');
-		const resolver = between(coerce, `export function resolve${typeName}_${slot.propertyName}(`, '\nexport function');
-		expect(resolver).not.toContain('as const');
-	});
-
-	it('imports the member helper exactly when a resolver uses it', () => {
-		const imported = /import \{[^}]*\bmemberStorage\b[^}]*\} from '@sittir\/common\/utils'/.test(coerce);
-		expect(imported).toBe(slots.length > 0);
-		expect(/\bmemberStorage\s*[<(]/.test(coerce)).toBe(slots.length > 0);
+		const name = coerce.slice(0, coerce.indexOf(`'${typeName}.${slot.propertyName}'`)).match(/\b_resolve\w+/g)!.at(-1)!;
+		const resolver = between(coerce, `function ${name}(`, '\n}\n');
+		expect(resolver).toContain("'one of kinds.");
+		expect(resolver).not.toContain("'string'");
 	});
 
 	it('finds the slots the grammar holds', () => {

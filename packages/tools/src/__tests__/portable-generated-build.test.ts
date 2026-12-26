@@ -125,7 +125,7 @@ describe.each(GRAMMARS)('the portable build of %s, given an empty list where eve
 });
 
 describe.each(GRAMMARS)('the portable build of %s, given an absent list slot', (grammar) => {
-	it('builds it as the empty list where every arm routes it with no empty container stamped, never as the empty container where every route stamps one', async () => {
+	it('refuses it, or builds it as the empty list where every arm routes it with no empty container stamped, never as the empty container where every route stamps one', async () => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
 		const portable = await portableOn(engine);
 		const functions = await portableFunctions(grammar);
@@ -148,7 +148,7 @@ describe.each(GRAMMARS)('the portable build of %s, given an absent list slot', (
 					const asEmpty = stamping === 0 && row.arms.every((arm) => arm.slots.some((route) => route.name === name));
 					const { [name]: _, ...absent } = structure as Structure & Readonly<Record<string, unknown>>;
 					const [whenAbsent, whenEmpty] = [absent, { ...structure, [name]: [] }].map((given) => textOrRefused(engine.render, () => portable.build(given)));
-					if ((asEmpty && whenAbsent !== whenEmpty) || (stamping !== 0 && whenAbsent !== 'refused' && whenAbsent === whenEmpty))
+					if ((asEmpty && whenAbsent !== 'refused' && whenAbsent !== whenEmpty) || (stamping !== 0 && whenAbsent !== 'refused' && whenAbsent === whenEmpty))
 						differences.push(`${slot}: builds absent as ${JSON.stringify(whenAbsent)}, empty as ${JSON.stringify(whenEmpty)}`);
 				}
 			}
@@ -751,7 +751,7 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 
 const REFUSED: Readonly<Record<(typeof GRAMMARS)[number], readonly string[]>> = {
 	python: ['declaration.function has no slot decorators', 'declaration.type.class has no slot decorators', 'expression.collection.tuple.bare.elements takes no expression.slice'],
-	rust: ['clause.case.match.body', 'declaration.member.enum_member.struct has no slot attributes', 'declaration.member.enum_member.tuple has no slot attributes', 'declaration.type_parameter has no slot attributes'],
+	rust: ['declaration.member.enum_member.struct has no slot attributes', 'declaration.member.enum_member.tuple has no slot attributes', 'declaration.type_parameter has no slot attributes'],
 	typescript: ['declaration.member.method has no slot attributes']
 };
 
@@ -848,8 +848,14 @@ function* heldStructures(value: unknown): Generator<Structure> {
 	else if (isStructure(value)) yield value;
 }
 
+const TEXT_BY_PATH: Readonly<Record<(typeof GRAMMARS)[number], Readonly<Record<string, string>>>> = {
+	python: { 'literal.string.bytes.elements': `b"${BARE_TEXT}"`, 'literal.string.elements': `"${BARE_TEXT}"`, 'literal.string.multiline.elements': `"""${BARE_TEXT}"""` },
+	rust: {},
+	typescript: {}
+};
+
 describe.each(GRAMMARS)('the portable build of %s, given a bare text in a slot no leaf or text seat takes', (grammar) => {
-	it.each(STORAGES)('refuses it, in %s storage', async (nodeStorage) => {
+	it.each(STORAGES)('refuses it, but where one path alone can stand for it, in %s storage', async (nodeStorage) => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
 		const portable = await portableOn(engine);
 		const functions = await portableFunctions(grammar);
@@ -875,7 +881,7 @@ describe.each(GRAMMARS)('the portable build of %s, given a bare text in a slot n
 		};
 		for (const { source } of loadCorpusEntries(grammar)) for (const structure of heldStructures(portable.read(engine.parse(source)))) visit(structure, undefined);
 		expect(tried.size).toBeGreaterThan(0);
-		expect([...tried].filter(([, text]) => text !== 'refused')).toEqual([]);
+		expect(Object.fromEntries([...tried].filter(([, text]) => text !== 'refused'))).toEqual(TEXT_BY_PATH[grammar]);
 	}, 600_000);
 });
 

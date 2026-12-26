@@ -22,5 +22,6 @@ describe('rust number input', () => {
 	});
 	it('refuses a bigint for a float literal', () => {
 		expect(() => rs.build.floatLiteral(1n as never)).toThrow(/cannot spell a float literal/);
+		expect(() => rs.build.floatLiteral({ content: 1n } as never)).toThrow(/cannot spell a float literal/);
 	});
 });

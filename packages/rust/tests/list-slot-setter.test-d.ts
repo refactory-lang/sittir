@@ -73,3 +73,19 @@ export function anOptionalSlotHoldingANeverEmptyListReadsItBackNonEmpty(paramete
 	const elements = args.elements();
 	if (elements !== undefined) args.$with.elements(elements);
 }
+
+export function aListWithAFixedLastItemKeepsItsPlace(block: T.MatchBlock.Bound, arm: T.MatchArm.Bound, last: T.LastMatchArm.Bound, arms: T.MatchArm.Bound[]): void {
+	block.$with.matchBlockArms(arm, last);
+	block.$with.matchBlockArms([arm, last]);
+	block.$with.matchBlockArms([...arms, last]);
+	block.$with.matchBlockArms(last);
+	block.$with.matchBlockArms([]);
+	// @ts-expect-error a list of arms ends with a last arm
+	block.$with.matchBlockArms(arm);
+	// @ts-expect-error a list of arms ends with a last arm, in an array as alone
+	block.$with.matchBlockArms([arm]);
+	// @ts-expect-error only the last place takes a last arm
+	block.$with.matchBlockArms(last, last);
+	// @ts-expect-error only the last place takes a last arm, in an array as alone
+	block.$with.matchBlockArms([last, arm]);
+}

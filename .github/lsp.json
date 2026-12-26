@@ -1,7 +1,7 @@
 {
 	"lspServers": {
 		"typescript": {
-			"command": "tsc",
+			"command": "tsrs",
 			"args": ["--lsp", "--stdio"],
 			"fileExtensions": {
 				".ts": "typescript",

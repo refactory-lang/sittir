@@ -8,6 +8,7 @@ import type {
 	ListItems,
 	NonEmptyArgs,
 	TwoOrMoreArgs,
+	NumberBeside,
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig
@@ -15,6 +16,7 @@ import type {
 import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
+	recordBuilders,
 	admitChildren,
 	hoistedWith,
 	hoistRead,
@@ -71,6 +73,205 @@ export const _leafRe_buildGroupName = /^(?:(?:[A-Za-z_][A-Za-z0-9_]*))$/u;
 export const _leafRe_buildDecimalDigits = /^(?:(?:[0-9]+))$/u;
 export const _leafRe_buildUnicodePropertyName = _leafRe_buildUnicodePropertyValue;
 export const _slotRe_buildIdentityEscape_content = /^(?:(?:[^kdDsSpPwWbfnrtv0-9]))$/u;
+
+export function placeEach<A extends readonly unknown[]>(items: A, place: (item: unknown) => unknown): A {
+	let placed: unknown[] | undefined;
+	for (let i = 0; i < items.length; i++) {
+		const item = place(items[i]);
+		if (item !== items[i]) (placed ??= [...items])[i] = item;
+	}
+	return (placed ?? items) as A;
+}
+
+export function place0<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Term:
+			return value;
+		case TSKindId.AnyCharacter:
+		case TSKindId.EndAssertion:
+		case TSKindId.BoundaryAssertion:
+		case TSKindId.NonBoundaryAssertion:
+		case TSKindId.PatternCharacter:
+		case TSKindId.DecimalEscape:
+		case TSKindId.CharacterClassEscapeText1:
+		case TSKindId.ControlLetterEscape:
+		case TSKindId.IdentityEscape:
+		case TSKindId.StartAssertion:
+		case TSKindId.LookaroundAssertion:
+		case TSKindId.LookaheadAssertion:
+		case TSKindId.LookbehindAssertion:
+		case TSKindId.CharacterClass:
+		case TSKindId.PosixCharacterClass:
+		case TSKindId.PosixClassName:
+		case TSKindId.AnonymousCapturingGroup:
+		case TSKindId.NamedCapturingGroup:
+		case TSKindId.NonCapturingGroup:
+		case TSKindId.BackreferenceEscape:
+		case TSKindId.NamedGroupBackreference:
+		case TSKindId.CharacterClassEscape:
+		case TSKindId.UnicodeCharacterEscape:
+		case TSKindId.ControlEscape:
+		case TSKindId.TermGroup:
+		case TSKindId.CharacterClassEscapeArm:
+		case TSKindId.InlineFlagsGroupEnable:
+		case TSKindId.InlineFlagsGroupToggle:
+		case TSKindId.InlineFlagsGroupDisable:
+			return (recordBuilders<{ readonly buildTerm: typeof buildTerm }>()?.buildTerm ?? buildTerm)(
+				place1(value) as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place1<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TermGroup:
+			return value;
+		case TSKindId.AnyCharacter:
+		case TSKindId.EndAssertion:
+		case TSKindId.BoundaryAssertion:
+		case TSKindId.NonBoundaryAssertion:
+		case TSKindId.PatternCharacter:
+		case TSKindId.DecimalEscape:
+		case TSKindId.CharacterClassEscapeText1:
+		case TSKindId.ControlLetterEscape:
+		case TSKindId.IdentityEscape:
+		case TSKindId.StartAssertion:
+		case TSKindId.LookaroundAssertion:
+		case TSKindId.LookaheadAssertion:
+		case TSKindId.LookbehindAssertion:
+		case TSKindId.CharacterClass:
+		case TSKindId.PosixCharacterClass:
+		case TSKindId.PosixClassName:
+		case TSKindId.AnonymousCapturingGroup:
+		case TSKindId.NamedCapturingGroup:
+		case TSKindId.NonCapturingGroup:
+		case TSKindId.BackreferenceEscape:
+		case TSKindId.NamedGroupBackreference:
+		case TSKindId.CharacterClassEscape:
+		case TSKindId.UnicodeCharacterEscape:
+		case TSKindId.ControlEscape:
+		case TSKindId.CharacterClassEscapeArm:
+		case TSKindId.InlineFlagsGroupEnable:
+		case TSKindId.InlineFlagsGroupToggle:
+		case TSKindId.InlineFlagsGroupDisable:
+			return (recordBuilders<{ readonly buildTermGroup: typeof buildTermGroup }>()?.buildTermGroup ?? buildTermGroup)({
+				content: place6(value)
+			} as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place2<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Pattern:
+			return value;
+		case TSKindId.Alternation:
+		case TSKindId.Term:
+			return (recordBuilders<{ readonly buildPattern: typeof buildPattern }>()?.buildPattern ?? buildPattern)(
+				value as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place3<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CharacterClassEscapeText1:
+		case TSKindId.UnicodeCharacterEscape:
+		case TSKindId.CharacterClassEscapeArm:
+			return (
+				recordBuilders<{ readonly buildCharacterClassEscape: typeof buildCharacterClassEscape }>()
+					?.buildCharacterClassEscape ?? buildCharacterClassEscape
+			)(value as never) as T;
+		case TSKindId.PosixClassName:
+			return (
+				recordBuilders<{ readonly buildPosixCharacterClass: typeof buildPosixCharacterClass }>()
+					?.buildPosixCharacterClass ?? buildPosixCharacterClass
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place4<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CharacterClassEscapeText1:
+		case TSKindId.UnicodeCharacterEscape:
+		case TSKindId.CharacterClassEscapeArm:
+			return (
+				recordBuilders<{ readonly buildCharacterClassEscape: typeof buildCharacterClassEscape }>()
+					?.buildCharacterClassEscape ?? buildCharacterClassEscape
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place5<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnicodePropertyName:
+			return (
+				recordBuilders<{
+					readonly buildUnicodePropertyValueExpressionGroup: typeof buildUnicodePropertyValueExpressionGroup;
+				}>()?.buildUnicodePropertyValueExpressionGroup ?? buildUnicodePropertyValueExpressionGroup
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place6<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.LookaheadAssertion:
+		case TSKindId.LookbehindAssertion:
+			return (
+				recordBuilders<{ readonly buildLookaroundAssertion: typeof buildLookaroundAssertion }>()
+					?.buildLookaroundAssertion ?? buildLookaroundAssertion
+			)(value as never) as T;
+		case TSKindId.PosixClassName:
+			return (
+				recordBuilders<{ readonly buildPosixCharacterClass: typeof buildPosixCharacterClass }>()
+					?.buildPosixCharacterClass ?? buildPosixCharacterClass
+			)(value as never) as T;
+		case TSKindId.CharacterClassEscapeText1:
+		case TSKindId.UnicodeCharacterEscape:
+		case TSKindId.CharacterClassEscapeArm:
+			return (
+				recordBuilders<{ readonly buildCharacterClassEscape: typeof buildCharacterClassEscape }>()
+					?.buildCharacterClassEscape ?? buildCharacterClassEscape
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place7<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.DecimalDigits:
+			return (
+				recordBuilders<{ readonly buildCountQuantifierGroup: typeof buildCountQuantifierGroup }>()
+					?.buildCountQuantifierGroup ?? buildCountQuantifierGroup
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place8<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnicodePropertyValue:
+			return (
+				recordBuilders<{ readonly buildUnicodePropertyValueExpression: typeof buildUnicodePropertyValueExpression }>()
+					?.buildUnicodePropertyValueExpression ?? buildUnicodePropertyValueExpression
+			)({ unicodePropertyValue: value } as never) as T;
+		default:
+			return value;
+	}
+}
 
 export function buildPattern<V extends Admit<T.Alternation | T.Term>>(value: V & RefuseUndeclared<V>): T.Pattern.Bound;
 export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bound {
@@ -156,7 +357,7 @@ function buildAlternation$with(node: Held, setter: string, args: readonly unknow
 	switch (setter) {
 		case 'terms':
 			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.Term>>) =>
-				rebuilt(node, handle, () => buildAlternation(...restItems(vs)))
+				rebuilt(node, handle, () => buildAlternation(...placeEach(restItems(vs), place0)))
 			);
 	}
 	throw new Error(`alternation has no $with.${setter}`);
@@ -212,7 +413,7 @@ function buildTerm$with(node: Held, setter: string, args: readonly unknown[]): u
 						node,
 						args,
 						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: buildTermGroup },
-						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm(...restItems(vs))
+						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm(...placeEach(restItems(vs), place1))
 					)
 				)
 			);
@@ -337,6 +538,7 @@ function buildLookaheadAssertion$with(node: Held, setter: string, args: readonly
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -346,7 +548,8 @@ function buildLookaheadAssertion$with(node: Held, setter: string, args: readonly
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`lookahead_assertion has no $with.${setter}`);
@@ -418,6 +621,7 @@ function buildLookbehindAssertion$with(node: Held, setter: string, args: readonl
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -427,7 +631,8 @@ function buildLookbehindAssertion$with(node: Held, setter: string, args: readonl
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`lookbehind_assertion has no $with.${setter}`);
@@ -557,7 +762,10 @@ function buildCharacterClass$with(node: Held, setter: string, args: readonly unk
 							| T.ClassRange
 						)[]
 					>
-				) => rebuilt(node, handle, () => buildCharacterClass({ ...config, classAtoms: restItems(values) }))
+				) =>
+					rebuilt(node, handle, () =>
+						buildCharacterClass({ ...config, classAtoms: placeEach(restItems(values), place3) })
+					)
 			);
 		case 'trailing':
 			return applySetter(args, (value?: Admit<NonNullable<T.CharacterClass.Config>['trailing']>) =>
@@ -710,11 +918,11 @@ function buildClassRange$with(node: Held, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'start':
 			return applySetter(args, (value: Admit<NonNullable<T.ClassRange.Config>['start']>) =>
-				rebuilt(node, handle, () => buildClassRange({ ...config, start: value }))
+				rebuilt(node, handle, () => buildClassRange({ ...config, start: place4(value) }))
 			);
 		case 'end':
 			return applySetter(args, (value: Admit<NonNullable<T.ClassRange.Config>['end']>) =>
-				rebuilt(node, handle, () => buildClassRange({ ...config, end: value }))
+				rebuilt(node, handle, () => buildClassRange({ ...config, end: place4(value) }))
 			);
 	}
 	throw new Error(`class_range has no $with.${setter}`);
@@ -834,6 +1042,7 @@ function buildAnonymousCapturingGroup$with(node: Held, setter: string, args: rea
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -843,7 +1052,8 @@ function buildAnonymousCapturingGroup$with(node: Held, setter: string, args: rea
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`anonymous_capturing_group has no $with.${setter}`);
@@ -921,6 +1131,7 @@ function buildNamedCapturingGroup$with(node: Held, setter: string, args: readonl
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -930,7 +1141,8 @@ function buildNamedCapturingGroup$with(node: Held, setter: string, args: readonl
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`named_capturing_group has no $with.${setter}`);
@@ -1023,6 +1235,7 @@ function buildNonCapturingGroup$with(node: Held, setter: string, args: readonly 
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -1032,7 +1245,8 @@ function buildNonCapturingGroup$with(node: Held, setter: string, args: readonly 
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`non_capturing_group has no $with.${setter}`);
@@ -1614,7 +1828,7 @@ function buildUnicodePropertyValueExpression$with(node: Held, setter: string, ar
 		case 'unicodePropertyValueExpressionGroup':
 			return applySetter(args, (value?: Admit<T.UnicodePropertyValueExpressionGroup>) =>
 				rebuilt(node, handle, () =>
-					buildUnicodePropertyValueExpression({ ...config, unicodePropertyValueExpressionGroup: value })
+					buildUnicodePropertyValueExpression({ ...config, unicodePropertyValueExpressionGroup: place5(value) })
 				)
 			);
 		case 'unicodePropertyValue':
@@ -1833,10 +2047,12 @@ export function objectGroupName$view(literal: Held, holder: Held): T.GroupName.B
 	return node as unknown as T.GroupName.Bound;
 }
 
-export function buildDecimalDigits<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildDecimalDigits<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.DecimalDigits.Bound['$type']>;
-export function buildDecimalDigits(text: string | number | bigint): LeafLiteral<T.DecimalDigits.Bound['$type']> {
+export function buildDecimalDigits(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.DecimalDigits.Bound['$type']> {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`decimal_digits: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`decimal_digits: text must be non-empty`);
@@ -1912,7 +2128,7 @@ function buildTermGroup$with(node: Held, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.TermGroup.Config>['content']>) =>
-				rebuilt(node, handle, () => buildTermGroup({ ...config, content: value }))
+				rebuilt(node, handle, () => buildTermGroup({ ...config, content: place6(value) }))
 			);
 		case 'quantifier':
 			return applySetter(args, (value?: Admit<T.ZeroOrMore | T.OneOrMore | T.Optional | T.CountQuantifier>) =>
@@ -2038,7 +2254,7 @@ function buildCountQuantifierArm$with(node: Held, setter: string, args: readonly
 			);
 		case 'countQuantifierGroup':
 			return applySetter(args, (value?: Admit<T.CountQuantifierGroup>) =>
-				rebuilt(node, handle, () => buildCountQuantifierArm({ ...config, countQuantifierGroup: value }))
+				rebuilt(node, handle, () => buildCountQuantifierArm({ ...config, countQuantifierGroup: place7(value) }))
 			);
 	}
 	throw new Error(`count_quantifier_arm has no $with.${setter}`);
@@ -2119,7 +2335,9 @@ function buildCharacterClassEscapeArm$with(node: Held, setter: string, args: rea
 			);
 		case 'unicodePropertyValueExpression':
 			return applySetter(args, (value: Admit<T.UnicodePropertyValueExpression>) =>
-				rebuilt(node, handle, () => buildCharacterClassEscapeArm({ ...config, unicodePropertyValueExpression: value }))
+				rebuilt(node, handle, () =>
+					buildCharacterClassEscapeArm({ ...config, unicodePropertyValueExpression: place8(value) })
+				)
 			);
 	}
 	throw new Error(`character_class_escape_arm has no $with.${setter}`);
@@ -2263,6 +2481,7 @@ function buildInlineFlagsGroupEnable$with(node: Held, setter: string, args: read
 				'_pattern',
 				'content',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -2272,7 +2491,8 @@ function buildInlineFlagsGroupEnable$with(node: Held, setter: string, args: read
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`inline_flags_group_enable has no $with.${setter}`);
@@ -2360,6 +2580,7 @@ function buildInlineFlagsGroupToggle$with(node: Held, setter: string, args: read
 				'_pattern',
 				'content',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -2369,7 +2590,8 @@ function buildInlineFlagsGroupToggle$with(node: Held, setter: string, args: read
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`inline_flags_group_toggle has no $with.${setter}`);
@@ -2453,6 +2675,7 @@ function buildInlineFlagsGroupDisable$with(node: Held, setter: string, args: rea
 				'_pattern',
 				'content',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -2462,7 +2685,8 @@ function buildInlineFlagsGroupDisable$with(node: Held, setter: string, args: rea
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`inline_flags_group_disable has no $with.${setter}`);

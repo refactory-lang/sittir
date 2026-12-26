@@ -39,6 +39,7 @@ import {
 	factoryArgs,
 	slotKeyOf,
 	nodeToConfig,
+	loadCoercers,
 	loadNodeModel,
 	loadScopedFactoryMap,
 	type FactoryEntry,
@@ -171,7 +172,7 @@ export async function validateFrom(grammar: string): Promise<FromValidationResul
 	// loose bag — per spec 008 US3, bare `readUntypedNode` output isn't a
 	// supported input. readNode wraps readUntypedNode output via the per-kind
 	// wrap function, producing a fluent UntypedNode that `.from()` accepts.
-	let fromMap: Record<string, (input: object) => unknown> = {};
+	let fromMap: Awaited<ReturnType<typeof loadCoercers>> = {};
 	let factoryMap: Record<string, FactoryEntry> = {};
 	let factoryShapes: Record<string, FactoryShape> = {};
 	let unitKinds: ReadonlySet<string> = new Set();
@@ -182,8 +183,7 @@ export async function validateFrom(grammar: string): Promise<FromValidationResul
 	let displayUnions: DisplayFamilies = {};
 	const errors: FromValidationError[] = [];
 	try {
-		const fromModule = await requireGrammarModule(grammar, 'factories/coerce.ts');
-		fromMap = fromModule._fromMap;
+		fromMap = await loadCoercers(grammar);
 	} catch (e) {
 		errors.push({
 			kind: '(from-module-load)',

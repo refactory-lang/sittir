@@ -1,7 +1,7 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { CHOICE, FIELD, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
+import { looseModule } from '../../__tests__/helpers/loose-module.ts';
 import {
 	AssembledBranch,
 	AssembledList,
@@ -72,27 +72,16 @@ function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 	return makeNodeMapWith(nodes);
 }
 
-function coercerOf(emitted: string, name: string): string {
-	const start = emitted.search(new RegExp(`export (?:const ${name}\\b|function ${name}\\()`));
-	expect(start).toBeGreaterThan(-1);
-	return emitted.slice(start, emitted.indexOf('\n}', start));
-}
+describe("a separated list's loose builder", () => {
+	const { loose, kinds } = looseModule({ grammar: 'synth', nodeMap: withIdTables((kindEntries) => makeNodeMap(kindEntries), ID_TABLES).nodeMap, generatedIdTables: ID_TABLES });
+	const identifier = { builder: 'buildIdentifier', args: ['a'] };
+	const integer = { builder: 'buildIntegerLiteral', args: ['7'] };
 
-describe('a separated list coercer resolves its elements through the content slot', () => {
-	const emitted = emitFrom({ grammar: 'synth', nodeMap: withIdTables((kindEntries) => makeNodeMap(kindEntries), ID_TABLES).nodeMap, generatedIdTables: ID_TABLES });
-	const coercer = coercerOf(emitted, 'coerceToArgumentsElements');
-
-	it('never spreads the fresh input raw into the strict factory', () => {
-		expect(coercer).not.toContain('F.buildArgumentsElements(...(input as unknown as');
+	it('builds each item as a value of the content slot, a number as a literal', () => {
+		expect(loose.coerceToArgumentsElements!('a', 7, { $type: kinds.IntegerLiteral, text: '7' })).toMatchObject({ builder: 'buildArgumentsElements', args: [identifier, integer, integer] });
 	});
 
-	it('maps each fresh element through the slot resolver', () => {
-		expect(coercer).toMatch(/_resolveMany</);
-	});
-
-	it('the array-wrap helper hands an array to the coercer, not to the strict factory', () => {
-		expect(emitted).toContain(
-			'case "arguments_elements": return (coerceToArgumentsElements as (...args: readonly unknown[]) => unknown)(...items);'
-		);
+	it('is given an array that stands where the list goes', () => {
+		expect(loose.coerceToArguments!(['a', 7])).toMatchObject({ builder: 'buildArguments', args: [{ builder: 'buildArgumentsElements', args: [identifier, integer] }] });
 	});
 });

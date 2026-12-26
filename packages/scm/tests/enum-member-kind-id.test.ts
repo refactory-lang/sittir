@@ -15,6 +15,6 @@ describe.each(['object', 'arena'] as const)('listElementQuantifier.quantifier, %
 	});
 
 	it('refuses the member given by its spelling, naming the slot', async () => {
-		await expect(render({ quantifier: '*' })).rejects.toThrow(/ListElementQuantifier\.quantifier: an enum member is given by its kind id/);
+		await expect(render({ quantifier: '*' })).rejects.toThrow(/^ListElementQuantifier\.quantifier: takes one of kinds\..*, not "\*"$/);
 	});
 });

@@ -43,4 +43,8 @@ export type ListAdmits = Expect<
 >;
 breakStatement.$with.label(label);
 export type ListRejectsString = Expect<Equals<FormsHolding<T.CallExpression.Parsed, 'typeArguments', string>, never>>;
-export type ListRejectsNode = Expect<Equals<FormsHolding<T.CallExpression.Parsed, 'typeArguments', T.Number.Parsed>, never>>;
+export type ListRejectsNode = Expect<Equals<FormsHolding<T.CallExpression.Parsed, 'typeArguments', T.BreakStatement.Parsed>, never>>;
+// A number is a type of its own, so the list's builder and the slot's setter both make it the one type argument.
+export type ListAdmitsItem = Expect<
+	Equals<FormsHolding<T.CallExpression.Parsed, 'typeArguments', T.Number.Parsed>['$type'], TSKindId.CallExpressionCall | TSKindId.CallExpressionMember>
+>;

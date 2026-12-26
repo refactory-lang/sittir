@@ -114,11 +114,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -241,11 +236,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -262,7 +252,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<'path'>;
+			readonly $forms: V.Form<'path', 'tokens'> | V.Form<'path', 'value'>;
 		};
 		readonly 'clause.bounds.higher_ranked': {
 			readonly type:
@@ -429,11 +419,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -544,11 +529,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -603,11 +583,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -739,11 +714,6 @@ export interface RustMap extends V.GrammarMap {
 								| 'self'
 								| 'true'
 								| T.AsyncBlock.Parsed
-								| T.CharLiteralEscapedHex.Parsed
-								| T.CharLiteralEscapedSimple.Parsed
-								| T.CharLiteralEscapedUnicodeBraced.Parsed
-								| T.CharLiteralEscapedUnicodeFixed.Parsed
-								| T.CharLiteralPlain.Parsed
 								| T.ClosureExpressionBlock.Parsed
 								| T.ClosureExpressionExpr.Parsed
 								| T.ConstBlock.Parsed
@@ -836,11 +806,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -940,11 +905,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1058,11 +1018,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1173,11 +1128,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1359,11 +1309,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1526,11 +1471,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1693,11 +1633,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1860,11 +1795,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -2027,11 +1957,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -2201,11 +2126,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -2682,11 +2602,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -2796,11 +2711,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -3116,11 +3026,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -3230,11 +3135,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -3550,11 +3450,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -3664,11 +3559,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -3984,11 +3874,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -4098,11 +3983,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -4418,11 +4298,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -4532,11 +4407,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -4859,11 +4729,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -4973,11 +4838,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -5891,11 +5751,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6010,11 +5865,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6129,11 +5979,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6248,11 +6093,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6367,11 +6207,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6493,11 +6328,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6618,11 +6448,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6743,11 +6568,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6868,11 +6688,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6993,11 +6808,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7118,11 +6928,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7250,11 +7055,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7375,11 +7175,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7500,11 +7295,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7625,11 +7415,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7750,11 +7535,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7875,11 +7655,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -8007,11 +7782,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -8083,7 +7853,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'type'>;
@@ -8142,7 +7912,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'type'>;
@@ -8201,7 +7971,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'type'>;
@@ -8260,7 +8030,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'type'>;
@@ -8319,7 +8089,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'type'>;
@@ -8385,7 +8155,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
-			readonly $forms: V.Form<'name' | 'path' | 'type'> | V.Form<'path' | 'type', 'name'>;
+			readonly $forms: V.Form<'path' | 'type'>;
 			readonly $arms: {
 				readonly attributed_ordered_field: V.Form<'path' | 'type', 'name'>;
 				readonly field_declaration: V.Form<'name' | 'path' | 'type'>;
@@ -8684,11 +8454,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -8798,11 +8563,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -9118,11 +8878,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -9232,11 +8987,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -9552,11 +9302,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -9666,11 +9411,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -9986,11 +9726,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -10100,11 +9835,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -10420,11 +10150,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -10534,11 +10259,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -10861,11 +10581,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -10975,11 +10690,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -12701,11 +12411,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -12815,11 +12520,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -13135,11 +12835,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -13249,11 +12944,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -13569,11 +13259,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -13683,11 +13368,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14003,11 +13683,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14117,11 +13792,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14437,11 +14107,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14551,11 +14216,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14878,11 +14538,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14992,11 +14647,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -15117,7 +14767,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.foreign': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
@@ -15318,7 +14968,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -15418,7 +15068,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public.internal': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -15518,7 +15168,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public.parent': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -15618,7 +15268,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.public.restricted': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -15725,7 +15375,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';'
 				| T.FunctionItem.Parsed;
-			readonly $forms: V.Form<'name' | 'path', 'statements'> | V.Form<'name' | 'path' | 'statements'>;
+			readonly $forms: V.Form<'name' | 'path'>;
 		};
 		readonly 'declaration.parameter': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -15767,11 +15417,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -15831,12 +15476,11 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed;
 			readonly $forms:
-				| V.Form<'type', never, { readonly name: 'self' }>
 				| V.Form<'name', 'attributes' | 'type'>
 				| V.Form<'name' | 'type'>
-				| V.Form<'attributes' | 'type', 'name'>;
+				| V.Form<'attributes' | 'type', 'name', {}, never, never, 'attributes'>;
 			readonly $arms: {
-				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name'>;
+				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name', {}, never, never, 'attributes'>;
 				readonly closure_parameter: V.Form<'name', 'attributes' | 'type'>;
 				readonly parameter: V.Form<
 					never,
@@ -15879,11 +15523,6 @@ export interface RustMap extends V.GrammarMap {
 							| '_'
 							| 'false'
 							| 'true'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.ConstPattern.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
@@ -16040,11 +15679,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -18244,11 +17878,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block'>
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -18348,11 +17977,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -18502,11 +18126,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -18523,7 +18142,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<'name' | 'type', 'alternative'> | V.Form<'name'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.variable.private': {
 			readonly alternative: never;
@@ -18670,11 +18289,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -18838,11 +18452,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19006,11 +18615,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19174,11 +18778,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19349,11 +18948,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19466,11 +19060,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19746,11 +19335,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19873,11 +19457,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19894,7 +19473,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<'name', 'value'> | V.Form<'name' | 'value'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'element.type_argument': {
 			readonly argument:
@@ -19964,11 +19543,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'u64'
 				| 'u8'
 				| 'usize'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed
@@ -20178,11 +19752,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20291,11 +19860,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20407,11 +19971,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20520,11 +20079,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20635,11 +20189,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20748,11 +20297,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20864,11 +20408,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20977,11 +20516,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21093,11 +20627,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21206,11 +20735,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21322,11 +20846,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21435,11 +20954,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21551,11 +21065,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21664,11 +21173,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21780,11 +21284,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21893,11 +21392,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22009,11 +21503,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22122,11 +21611,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22238,11 +21722,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22351,11 +21830,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22467,11 +21941,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22580,11 +22049,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22696,11 +22160,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22809,11 +22268,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22925,11 +22379,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23041,11 +22490,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23154,11 +22598,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23269,11 +22708,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23382,11 +22816,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23498,11 +22927,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23611,11 +23035,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23727,11 +23146,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23840,11 +23254,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23956,11 +23365,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24069,11 +23473,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24185,11 +23584,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24298,11 +23692,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24414,11 +23803,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24527,11 +23911,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24643,11 +24022,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24756,11 +24130,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24872,11 +24241,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24985,11 +24349,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25101,11 +24460,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25214,11 +24568,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25330,11 +24679,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25443,11 +24787,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25559,11 +24898,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25672,11 +25006,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25788,11 +25117,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25901,11 +25225,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26017,11 +25336,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26130,11 +25444,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26246,11 +25555,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26359,11 +25663,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26475,11 +25774,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26588,11 +25882,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26704,11 +25993,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26817,11 +26101,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26933,11 +26212,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27046,11 +26320,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27162,11 +26431,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27275,11 +26539,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27392,11 +26651,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27499,11 +26753,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27629,11 +26878,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27748,11 +26992,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27866,11 +27105,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28033,11 +27267,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28148,11 +27377,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28262,11 +27486,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28388,11 +27607,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28513,11 +27727,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28770,11 +27979,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28884,11 +28088,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28905,7 +28104,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<'parameters', 'returnType'> | V.Form<'parameters', 'body'>;
+			readonly $forms:
+				| V.Form<'body' | 'parameters', 'returnType' | 'trailingExpression', { readonly statements?: readonly [] }>
+				| V.Form<'parameters' | 'statements', 'body'>;
 		};
 		readonly 'expression.member': {
 			readonly object:
@@ -29000,11 +28201,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29126,11 +28322,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29242,11 +28433,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29358,11 +28544,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29471,11 +28652,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29492,7 +28668,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<never, 'end' | 'start'> | V.Form<'start', 'end'> | V.Form<'end', 'start'>;
+			readonly $forms: V.Form<never, 'end'> | V.Form<'end', 'start'>;
 		};
 		readonly 'expression.range.exclusive': {
 			readonly end:
@@ -29587,11 +28763,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29700,11 +28871,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29721,11 +28887,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms:
-				| V.Form<never, 'end' | 'start'>
-				| V.Form<'start', 'end'>
-				| V.Form<'end', 'start'>
-				| V.Form<'end' | 'start'>;
 		};
 		readonly 'expression.range.inclusive': {
 			readonly end:
@@ -29820,11 +28981,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29933,11 +29089,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30049,11 +29200,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30162,11 +29308,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30278,11 +29419,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30394,11 +29530,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30507,11 +29638,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30623,11 +29749,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30738,11 +29859,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30854,11 +29970,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30970,11 +30081,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -31089,11 +30195,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -31297,11 +30398,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -31432,9 +30528,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'literal.character': {
 			readonly content: V.Read<RustMap, 'literal.string.escape'> | string;
-			readonly $forms: V.Form<'content', '$value'> | V.Form<'$value', 'content'>;
+			readonly $forms: V.Form<'content', '$value'>;
 		};
 		readonly 'literal.number.float': {
+			readonly suffix: string;
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'literal.number.integer': {
@@ -31661,11 +30758,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -31775,11 +30867,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -31889,11 +30976,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32003,11 +31085,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32199,11 +31276,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32319,11 +31391,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -32456,11 +31523,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32576,11 +31638,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -32713,11 +31770,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32833,11 +31885,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -32969,11 +32016,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33101,11 +32143,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33221,11 +32258,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -33357,11 +32389,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33477,11 +32504,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -33613,11 +32635,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33733,11 +32750,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -33808,11 +32820,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -33820,7 +32827,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<'name' | 'pattern'>;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'pattern.element.struct.base': {
 			readonly $text: PortableTexts['pattern.element.struct.base'];
@@ -33865,11 +32872,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -33877,7 +32879,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'member', 'pattern'> | V.Form<'member' | 'pattern'>;
+			readonly $forms: V.Form<'member'>;
 		};
 		readonly 'pattern.expression.binary.logical.or': {
 			readonly patterns:
@@ -33917,11 +32919,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -33970,11 +32967,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -34043,11 +33035,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -34095,11 +33082,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -34155,11 +33137,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -34194,11 +33171,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34229,11 +33201,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34267,11 +33234,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34302,18 +33264,13 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'start', 'end'> | V.Form<'end', 'start'> | V.Form<'end' | 'start'>;
+			readonly $forms: V.Form<'end', 'start'> | V.Form<'start'>;
 		};
 		readonly 'pattern.expression.range.inclusive': {
 			readonly end:
@@ -34340,11 +33297,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34375,18 +33327,13 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'end', 'start'> | V.Form<'end' | 'start'>;
+			readonly $forms: V.Form<'end'>;
 		};
 		readonly 'pattern.expression.range.inclusive.legacy': {
 			readonly end:
@@ -34413,11 +33360,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34448,11 +33390,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34496,11 +33433,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -34696,11 +33628,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -34810,11 +33737,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35022,11 +33944,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35136,11 +34053,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35345,11 +34257,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35459,11 +34366,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35668,11 +34570,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35782,11 +34679,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35991,11 +34883,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36105,11 +34992,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36314,11 +35196,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36428,11 +35305,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36637,11 +35509,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36751,11 +35618,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36866,11 +35728,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36994,11 +35851,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -37200,11 +36052,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -37314,11 +36161,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -37335,7 +36177,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.TryBlock.Parsed
 				| T.UnsafeBlock.Parsed
 				| T.WhileExpression.Parsed;
-			readonly $forms: V.Form<'condition'>;
+			readonly $forms: V.Form<'condition', never, {}, never, never, 'alternative'>;
 		};
 		readonly 'statement.import': {
 			readonly argument:
@@ -37615,11 +36457,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -37729,11 +36566,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -37844,11 +36676,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38051,11 +36878,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38111,11 +36933,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -38215,11 +37032,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38333,11 +37145,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38540,11 +37347,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38654,11 +37456,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38771,11 +37568,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38887,11 +37679,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -39161,11 +37948,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -39822,7 +38604,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'literal.boolean.false': false;
 		readonly 'literal.boolean.true': true;
 		readonly 'literal.character': string;
-		readonly 'literal.number.float': string | number;
+		readonly 'literal.number.float': number;
 		readonly 'literal.number.integer': number;
 		readonly 'literal.number.integer.binary': number;
 		readonly 'literal.number.integer.hex': number;
@@ -40435,7 +39217,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'literal.boolean': never;
 		readonly 'literal.boolean.false': never;
 		readonly 'literal.boolean.true': never;
-		readonly 'literal.character': never;
+		readonly 'literal.character': 'byte';
 		readonly 'literal.number.float': never;
 		readonly 'literal.number.integer': never;
 		readonly 'literal.number.integer.binary': never;
@@ -43840,9 +42622,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -43932,9 +42712,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -43991,19 +42769,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'clause.bounds.use': { readonly bounds: { readonly 'identifier.lifetime': 'lifetime' } };
@@ -44060,9 +42825,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -44146,9 +42909,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -44196,7 +42957,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.binary.logical.or': 'or';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
@@ -44209,7 +42969,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 		};
 		readonly 'clause.import.list': {
@@ -44242,7 +43001,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.binary.logical.or': 'or';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
@@ -44255,7 +43013,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -44309,9 +43066,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -44397,9 +43152,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -44482,9 +43235,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -44530,19 +43281,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -44596,9 +43334,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -44644,19 +43380,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -44710,9 +43433,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -44758,19 +43479,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -44824,9 +43532,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -44872,19 +43578,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -44938,9 +43631,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -44986,19 +43677,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -45052,9 +43730,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -45101,19 +43777,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -45167,9 +43830,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -45298,7 +43959,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -45320,19 +43980,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -45358,19 +44005,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -45386,19 +44020,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -45460,7 +44081,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -45537,7 +44158,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -45560,7 +44180,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -45626,9 +44245,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -45682,19 +44299,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -45710,19 +44314,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -45784,7 +44375,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -45861,7 +44452,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -45884,7 +44474,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -45950,9 +44539,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -46006,19 +44593,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -46034,19 +44608,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -46108,7 +44669,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -46185,7 +44746,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -46208,7 +44768,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -46274,9 +44833,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -46330,19 +44887,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -46358,19 +44902,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -46432,7 +44963,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -46509,7 +45040,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -46532,7 +45062,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -46598,9 +45127,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -46654,19 +45181,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -46682,19 +45196,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -46756,7 +45257,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -46833,7 +45334,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -46856,7 +45356,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -46922,9 +45421,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -46978,19 +45475,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -47007,19 +45491,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -47081,7 +45552,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -47158,7 +45629,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47181,7 +45651,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -47247,9 +45716,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47303,19 +45770,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -47331,19 +45785,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -47369,19 +45810,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -47397,19 +45825,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -47435,19 +45850,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -47463,19 +45865,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -47501,19 +45890,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -47529,19 +45905,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -47567,19 +45930,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -47595,19 +45945,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -47633,19 +45970,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -47662,19 +45986,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -47682,17 +45993,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter.value': 'value';
 			};
 		};
-		readonly 'declaration.import.package': { readonly module: { readonly 'identifier.receiver': 'receiver' } };
-		readonly 'declaration.import.package.private': { readonly module: { readonly 'identifier.receiver': 'receiver' } };
-		readonly 'declaration.import.package.public': { readonly module: { readonly 'identifier.receiver': 'receiver' } };
-		readonly 'declaration.import.package.public.internal': {
-			readonly module: { readonly 'identifier.receiver': 'receiver' };
-		};
-		readonly 'declaration.import.package.public.parent': {
-			readonly module: { readonly 'identifier.receiver': 'receiver' };
-		};
 		readonly 'declaration.import.package.public.restricted': {
-			readonly module: { readonly 'identifier.receiver': 'receiver' };
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'declaration.import.specifier': { readonly path: { readonly 'identifier.qualified': 'qualified' } };
@@ -47749,9 +46050,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47835,9 +46134,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47921,9 +46218,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48007,9 +46302,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48093,9 +46386,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48180,9 +46471,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48274,9 +46563,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48368,9 +46655,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48462,9 +46747,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48556,9 +46839,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48650,9 +46931,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48745,9 +47024,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48839,9 +47116,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48933,9 +47208,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49027,9 +47300,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49121,9 +47392,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49215,9 +47484,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49310,9 +47577,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49358,19 +47623,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.private': {
@@ -49388,19 +47640,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.public': {
@@ -49418,19 +47657,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.public.internal': {
@@ -49448,19 +47674,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.public.parent': {
@@ -49478,19 +47691,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.public.restricted': {
@@ -49509,19 +47709,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.method': {
@@ -49542,19 +47729,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -49570,19 +47744,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -49644,7 +47805,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -49721,7 +47882,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49744,7 +47904,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -49810,9 +47969,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49866,19 +48023,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -49894,19 +48038,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -49968,7 +48099,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -50045,7 +48176,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50068,7 +48198,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -50134,9 +48263,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50190,19 +48317,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -50218,19 +48332,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -50292,7 +48393,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -50369,7 +48470,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50392,7 +48492,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -50458,9 +48557,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50514,19 +48611,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -50542,19 +48626,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -50616,7 +48687,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -50693,7 +48764,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50716,7 +48786,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -50782,9 +48851,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50838,19 +48905,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -50866,19 +48920,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -50940,7 +48981,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -51017,7 +49058,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -51040,7 +49080,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -51106,9 +49145,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -51162,19 +49199,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -51191,19 +49215,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -51265,7 +49276,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -51342,7 +49353,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -51365,7 +49375,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -51431,9 +49440,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -51487,19 +49494,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51515,19 +49509,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -51553,19 +49534,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51581,19 +49549,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -51619,19 +49574,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51647,19 +49589,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -51685,19 +49614,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51713,19 +49629,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -51751,19 +49654,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51779,19 +49669,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -51817,19 +49694,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -51846,19 +49710,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -51884,19 +49735,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51912,19 +49750,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -51950,19 +49775,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51978,19 +49790,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -52016,19 +49815,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52044,19 +49830,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -52082,19 +49855,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52110,19 +49870,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -52148,19 +49895,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52176,19 +49910,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -52214,19 +49935,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -52243,19 +49951,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -52281,19 +49976,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52309,19 +49991,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -52383,7 +50052,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -52460,7 +50129,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52483,7 +50151,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -52549,9 +50216,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52605,19 +50270,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52633,19 +50285,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -52707,7 +50346,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -52784,7 +50423,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52807,7 +50445,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -52873,9 +50510,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52929,19 +50564,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52957,19 +50579,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -53031,7 +50640,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -53108,7 +50717,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53131,7 +50739,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -53197,9 +50804,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53253,19 +50858,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -53281,19 +50873,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -53355,7 +50934,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -53432,7 +51011,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53455,7 +51033,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -53521,9 +51098,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53577,19 +51152,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -53605,19 +51167,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -53679,7 +51228,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -53756,7 +51305,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53779,7 +51327,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -53845,9 +51392,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53901,19 +51446,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -53930,19 +51462,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -54004,7 +51523,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -54081,7 +51600,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -54104,7 +51622,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -54170,9 +51687,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -54295,7 +51810,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -54391,7 +51905,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -54487,7 +52000,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -54583,7 +52095,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -54679,7 +52190,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -54775,7 +52285,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -54872,7 +52381,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -54900,7 +52408,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.binary.logical.or': 'or';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
@@ -54913,7 +52420,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
@@ -54929,19 +52435,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.parameter.receiver': {
@@ -54959,19 +52452,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.parameter.variadic': {
@@ -54993,7 +52473,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
 				readonly 'pattern.expression.collection.list': 'list';
@@ -55005,7 +52484,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 		};
 		readonly 'declaration.type.enum': {
@@ -55195,19 +52673,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -55307,7 +52772,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -55339,19 +52803,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -55451,7 +52902,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -55483,19 +52933,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -55595,7 +53032,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -55627,19 +53063,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -55739,7 +53162,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -55771,19 +53193,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -55883,7 +53292,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -55915,19 +53323,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -56027,7 +53422,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.variable.public.parent': 'variable.public.parent';
 				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
 				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
@@ -56300,19 +53694,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.associated': {
@@ -56333,19 +53714,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -56374,19 +53742,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.public': {
@@ -56410,19 +53765,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.public.internal': {
@@ -56446,19 +53788,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.public.parent': {
@@ -56482,19 +53811,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.public.restricted': {
@@ -56519,19 +53835,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.union': {
@@ -56648,19 +53951,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly default: {
 				readonly 'identifier.qualified': 'qualified';
@@ -56676,19 +53966,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type_parameter.lifetime': {
@@ -56708,19 +53985,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type_parameter.value': {
@@ -56756,19 +54020,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.variable': {
@@ -56790,7 +54041,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.binary.logical.or': 'or';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
@@ -56803,7 +54053,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
@@ -56819,19 +54068,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -56885,9 +54121,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -56933,19 +54167,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -56999,9 +54220,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57047,19 +54266,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -57113,9 +54319,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57161,19 +54365,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -57227,9 +54418,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57275,19 +54464,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -57341,9 +54517,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57390,19 +54564,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -57456,9 +54617,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57542,9 +54701,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57590,19 +54747,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly bounds: {
 				readonly 'clause.bounds.higher_ranked': 'higher_ranked';
@@ -57620,19 +54764,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -57657,19 +54788,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'element.struct.base': {
@@ -57725,9 +54843,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57817,9 +54933,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57857,11 +54971,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
@@ -57880,19 +54996,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'reference.raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 			readonly bounds: {
 				readonly 'clause.bounds.higher_ranked': 'higher_ranked';
@@ -57910,19 +55013,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'element.type_binding': {
@@ -57940,19 +55030,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'expression.assignment': {
@@ -58008,9 +55085,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58092,9 +55167,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58178,9 +55251,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58262,9 +55333,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58348,9 +55417,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58432,9 +55499,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58518,9 +55583,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58602,9 +55665,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58688,9 +55749,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58772,9 +55831,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58858,9 +55915,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58942,9 +55997,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59028,9 +56081,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59112,9 +56163,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59198,9 +56247,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59282,9 +56329,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59368,9 +56413,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59452,9 +56495,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59538,9 +56579,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59622,9 +56661,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59708,9 +56745,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59792,9 +56827,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59878,9 +56911,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59962,9 +56993,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60048,9 +57077,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60134,9 +57161,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60218,9 +57243,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60304,9 +57327,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60388,9 +57409,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60474,9 +57493,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60558,9 +57575,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60644,9 +57659,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60728,9 +57741,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60814,9 +57825,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60898,9 +57907,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60984,9 +57991,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61068,9 +58073,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61154,9 +58157,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61238,9 +58239,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61324,9 +58323,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61408,9 +58405,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61494,9 +58489,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61578,9 +58571,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61664,9 +58655,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61748,9 +58737,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61834,9 +58821,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61918,9 +58903,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62004,9 +58987,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62088,9 +59069,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62174,9 +59153,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62258,9 +59235,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62344,9 +59319,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62428,9 +59401,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62514,9 +59485,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62598,9 +59567,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62684,9 +59651,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62768,9 +59733,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62854,9 +59817,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62938,9 +59899,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63024,9 +59983,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63108,9 +60065,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63194,9 +60149,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63278,9 +60231,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63364,9 +60315,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63444,9 +60393,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63538,9 +60485,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63624,9 +60569,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63710,9 +60653,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63756,19 +60697,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'expression.collection.list': {
@@ -63825,9 +60753,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63911,9 +60837,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63995,9 +60919,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64089,9 +61011,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64178,9 +61098,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64223,19 +61141,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -64297,7 +61202,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -64374,7 +61279,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64397,7 +61301,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -64463,9 +61366,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64549,9 +61450,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64641,9 +61540,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64727,9 +61624,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64813,9 +61708,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64897,9 +61790,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64983,9 +61874,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65067,9 +61956,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65153,9 +62040,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65237,9 +62122,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65323,9 +62206,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65407,9 +62288,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65493,9 +62372,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65579,9 +62456,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65663,9 +62538,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65749,9 +62622,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65835,9 +62706,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65921,9 +62790,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66007,9 +62874,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66093,9 +62958,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66187,7 +63050,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -66264,7 +63127,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66287,7 +63149,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -66340,7 +63201,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group': {
 			readonly tokens: {
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66362,7 +63222,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group.brace': {
 			readonly tokens: {
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66384,7 +63243,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group.bracket': {
 			readonly tokens: {
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66406,7 +63264,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group.paren': {
 			readonly tokens: {
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66428,7 +63285,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.repetition.one_or_more': {
 			readonly tokens: {
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66469,7 +63325,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.repetition.zero_or_more': {
 			readonly tokens: {
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66510,7 +63365,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.repetition.zero_or_one': {
 			readonly tokens: {
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66551,7 +63405,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree': {
 			readonly tokens: {
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66592,7 +63445,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree.brace': {
 			readonly tokens: {
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66633,7 +63485,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree.bracket': {
 			readonly tokens: {
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66674,7 +63525,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree.paren': {
 			readonly tokens: {
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66742,7 +63592,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
 				readonly 'pattern.expression.collection.list': 'list';
@@ -66754,7 +63603,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 		};
 		readonly 'pattern.element.struct.field': {
@@ -66776,7 +63624,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.binary.logical.or': 'or';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
@@ -66789,7 +63636,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 		};
 		readonly 'pattern.expression.binary.logical.or': {
@@ -66811,7 +63657,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
 				readonly 'pattern.expression.collection.list': 'list';
@@ -66823,7 +63668,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 		};
 		readonly 'pattern.expression.call.construct': {
@@ -66845,7 +63689,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.binary.logical.or': 'or';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
@@ -66858,12 +63701,8 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
-			readonly fields: {
-				readonly 'pattern.element.struct.base': 'base';
-				readonly 'pattern.element.struct.field': 'field';
-			};
+			readonly fields: { readonly 'pattern.element.struct.field': 'field' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.instantiation.turbofish': 'turbofish';
@@ -66896,7 +63735,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.binary.logical.or': 'or';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
@@ -66909,7 +63747,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 		};
 		readonly 'pattern.expression.collection.tuple': {
@@ -66931,7 +63768,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.binary.logical.or': 'or';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
@@ -66944,7 +63780,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 		};
 		readonly 'pattern.expression.instantiation': { readonly type: { readonly 'identifier.qualified': 'qualified' } };
@@ -66967,7 +63802,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.binary.logical.or': 'or';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
@@ -66980,7 +63814,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 		};
 		readonly 'pattern.expression.range': {
@@ -67154,7 +63987,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
 				readonly 'pattern.expression.collection.list': 'list';
@@ -67163,7 +63995,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.parenthesized': 'parenthesized';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 		};
 		readonly 'pattern.statement.block.const': {
@@ -67227,7 +64058,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -67304,7 +64135,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67327,7 +64157,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -67393,9 +64222,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67487,7 +64314,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -67564,7 +64391,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67587,7 +64413,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -67653,9 +64478,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67747,7 +64570,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -67824,7 +64647,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67847,7 +64669,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -67913,9 +64734,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68007,7 +64826,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -68084,7 +64903,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68107,7 +64925,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -68173,9 +64990,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68267,7 +65082,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -68344,7 +65159,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68367,7 +65181,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -68433,9 +65246,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68527,7 +65338,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -68604,7 +65415,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68627,7 +65437,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -68693,9 +65502,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68787,7 +65594,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -68864,7 +65671,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68887,7 +65693,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -68953,9 +65758,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69039,9 +65842,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69128,9 +65929,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69220,7 +66019,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -69297,7 +66096,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69320,7 +66118,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -69386,9 +66183,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69535,7 +66330,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -69612,7 +66407,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69635,7 +66429,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -69701,9 +66494,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69787,9 +66578,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69879,7 +66668,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -69956,7 +66745,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69979,7 +66767,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -70011,7 +66798,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.base': 'base';
 				readonly 'pattern.expression.binary.logical.or': 'or';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
@@ -70024,7 +66810,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 			readonly trailingExpression: {
 				readonly 'expression.assignment': 'assignment';
@@ -70078,9 +66863,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70166,9 +66949,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70258,7 +67039,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
+				readonly 'declaration.type.struct.unit': 'unit';
 				readonly 'declaration.type.struct.unit.private': 'unit.private';
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
@@ -70335,7 +67116,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70358,7 +67138,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block.unsafe': 'unsafe';
 				readonly 'statement.break': 'break';
 				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.private': 'import.private';
@@ -70424,9 +67203,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70510,9 +67287,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70596,9 +67371,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70688,19 +67461,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.collection.list.sized': {
@@ -70718,19 +67478,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly length: {
 				readonly 'expression.assignment': 'assignment';
@@ -70784,9 +67531,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.deref': 'deref';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70832,19 +67577,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.function': {
@@ -70864,19 +67596,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -70892,19 +67611,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly trait: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
@@ -70932,19 +67638,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.reference': {
@@ -70962,19 +67655,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.reference.raw': {
@@ -70992,19 +67672,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.qualified': {
@@ -71021,19 +67688,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
@@ -71049,20 +67703,9 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 	};
+	readonly bareTexts: {};
+	readonly onlyTexts: {};
 }

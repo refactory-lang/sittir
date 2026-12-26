@@ -64,6 +64,20 @@ export function mintOwnersOf(origin: EnrichRuleOrigin): readonly string[] {
 	}
 }
 
+export interface LiftCopy {
+	readonly lift: string;
+	readonly holder: string;
+}
+
+export function withLiftCopies(origins: ReadonlyMap<string, EnrichRuleOrigin>, copies: ReadonlyMap<string, LiftCopy>): ReadonlyMap<string, EnrichRuleOrigin> {
+	const all = new Map(origins);
+	for (const [name, { lift, holder }] of copies) {
+		const origin = all.get(lift);
+		if (origin !== undefined) all.set(name, 'owners' in origin ? { ...origin, owners: [holder] } : origin);
+	}
+	return all;
+}
+
 export function isMintOrigin(origin: EnrichRuleOrigin): boolean {
 	return origin.kind !== 'promoted-group';
 }

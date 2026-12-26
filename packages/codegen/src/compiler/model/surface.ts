@@ -8,14 +8,16 @@ import { seatOf } from './sub-factories.ts';
 import { type Seat } from '@sittir/model/node-model-members';
 import { compareOrdinal } from '../../util/ordinal.ts';
 import { interiorOf } from './interior.ts';
-import { chainReadsAsList, wrapperChainOfSlot } from './wrapper-chain.ts';
+import { chainReadsAsList } from './held-lists.ts';
+import { wrapperChainOfSlot } from './wrapper-chain.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from './line-endings.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
 import { stampBareRoutes } from './bare-text.ts';
-import { collectKindEntries, findKindEntry } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry, hasCatalogEntry } from './kind-discriminant.ts';
+import { classifyFromEmission } from './shared.ts';
 import type {
 	ArmRoutes,
 	FlattenedVariantParent,
@@ -143,6 +145,7 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 			textLeavesThrough: transparentEnvelopeTextLeaves(node, nodeMap),
 			interiorPart: parts.length === 1 && parts[0]!.flag !== true ? parts[0]!.name : undefined,
 			factoryShape: factory.factoryShapes[kind],
+			coercer: hasCatalogEntry(kindEntries, kind) && classifyFromEmission(kind, node, { nodeMap, kindEntries }) === 'emit' ? node.fromFunctionName : undefined,
 			forwardsTo: factory.forwardsTo[kind],
 			forwardsArguments: factory.forwardsArguments.has(kind),
 			factoryFields: factory.factoryFields[kind],

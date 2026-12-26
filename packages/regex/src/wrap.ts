@@ -159,7 +159,10 @@ function wrapAlternation$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (...v: TwoOrMoreArray<NonNullable<T.Alternation['_terms']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapAlternation(
-						{ ...$edited(data), _terms: admitSlot(handle, TSKindId.Alternation, 'terms', restItems(v)) },
+						{
+							...$edited(data),
+							_terms: admitSlot(handle, TSKindId.Alternation, 'terms', RAW.placeEach(restItems(v), RAW.place0))
+						},
 						tree
 					)
 				)
@@ -209,7 +212,10 @@ function wrapTerm$with(node: Held, setter: string, args: readonly unknown[]): un
 						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: RAW.buildTermGroup },
 						(...v: NonEmptyArray<NonNullable<T.Term['_term_group']>[number]>) =>
 							wrapTerm(
-								{ ...$edited(data), _term_group: admitSlot(handle, TSKindId.Term, 'termGroups', restItems(v)) },
+								{
+									...$edited(data),
+									_term_group: admitSlot(handle, TSKindId.Term, 'termGroups', RAW.placeEach(restItems(v), RAW.place1))
+								},
 								tree
 							)
 					)
@@ -317,6 +323,7 @@ function wrapLookaheadAssertion$with(node: Held, setter: string, args: readonly 
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -332,7 +339,8 @@ function wrapLookaheadAssertion$with(node: Held, setter: string, args: readonly 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`lookahead_assertion has no $with.${setter}`);
@@ -396,6 +404,7 @@ function wrapLookbehindAssertion$with(node: Held, setter: string, args: readonly
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -411,7 +420,8 @@ function wrapLookbehindAssertion$with(node: Held, setter: string, args: readonly
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`lookbehind_assertion has no $with.${setter}`);
@@ -485,7 +495,15 @@ function wrapCharacterClass$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (...v: NonNullable<T.CharacterClass['_class_atoms']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapCharacterClass(
-						{ ...$edited(data), _class_atoms: admitSlot(handle, TSKindId.CharacterClass, 'classAtoms', restItems(v)) },
+						{
+							...$edited(data),
+							_class_atoms: admitSlot(
+								handle,
+								TSKindId.CharacterClass,
+								'classAtoms',
+								RAW.placeEach(restItems(v), RAW.place3)
+							)
+						},
 						tree
 					)
 				)
@@ -587,13 +605,16 @@ function wrapClassRange$with(node: Held, setter: string, args: readonly unknown[
 		case 'start':
 			return applySetter(args, (v: NonNullable<T.ClassRange['_start']>) =>
 				rebuilt(node, handle, () =>
-					wrapClassRange({ ...$edited(data), _start: admitSlot(handle, TSKindId.ClassRange, 'start', v) }, tree)
+					wrapClassRange(
+						{ ...$edited(data), _start: admitSlot(handle, TSKindId.ClassRange, 'start', RAW.place4(v)) },
+						tree
+					)
 				)
 			);
 		case 'end':
 			return applySetter(args, (v: NonNullable<T.ClassRange['_end']>) =>
 				rebuilt(node, handle, () =>
-					wrapClassRange({ ...$edited(data), _end: admitSlot(handle, TSKindId.ClassRange, 'end', v) }, tree)
+					wrapClassRange({ ...$edited(data), _end: admitSlot(handle, TSKindId.ClassRange, 'end', RAW.place4(v)) }, tree)
 				)
 			);
 	}
@@ -642,6 +663,7 @@ function wrapAnonymousCapturingGroup$with(node: Held, setter: string, args: read
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -657,7 +679,8 @@ function wrapAnonymousCapturingGroup$with(node: Held, setter: string, args: read
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`anonymous_capturing_group has no $with.${setter}`);
@@ -732,6 +755,7 @@ function wrapNamedCapturingGroup$with(node: Held, setter: string, args: readonly
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -747,7 +771,8 @@ function wrapNamedCapturingGroup$with(node: Held, setter: string, args: readonly
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`named_capturing_group has no $with.${setter}`);
@@ -797,6 +822,7 @@ function wrapNonCapturingGroup$with(node: Held, setter: string, args: readonly u
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -812,7 +838,8 @@ function wrapNonCapturingGroup$with(node: Held, setter: string, args: readonly u
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`non_capturing_group has no $with.${setter}`);
@@ -1199,7 +1226,7 @@ function wrapUnicodePropertyValueExpression$with(node: Held, setter: string, arg
 									handle,
 									TSKindId.UnicodePropertyValueExpression,
 									'unicodePropertyValueExpressionGroup',
-									v
+									RAW.place5(v)
 								)
 							},
 							tree
@@ -1312,7 +1339,10 @@ function wrapTermGroup$with(node: Held, setter: string, args: readonly unknown[]
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.TermGroup['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapTermGroup({ ...$edited(data), _content: admitSlot(handle, TSKindId.TermGroup, 'content', v) }, tree)
+					wrapTermGroup(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.TermGroup, 'content', RAW.place6(v)) },
+						tree
+					)
 				)
 			);
 		case 'quantifier':
@@ -1425,7 +1455,12 @@ function wrapCountQuantifierArm$with(node: Held, setter: string, args: readonly 
 					wrapCountQuantifierArm(
 						{
 							...$edited(data),
-							_count_quantifier_group: admitSlot(handle, TSKindId.CountQuantifierArm, 'countQuantifierGroup', v)
+							_count_quantifier_group: admitSlot(
+								handle,
+								TSKindId.CountQuantifierArm,
+								'countQuantifierGroup',
+								RAW.place7(v)
+							)
 						},
 						tree
 					)
@@ -1502,7 +1537,7 @@ function wrapCharacterClassEscapeArm$with(node: Held, setter: string, args: read
 								handle,
 								TSKindId.CharacterClassEscapeArm,
 								'unicodePropertyValueExpression',
-								v
+								RAW.place8(v)
 							)
 						},
 						tree
@@ -1628,6 +1663,7 @@ function wrapInlineFlagsGroupEnable$with(node: Held, setter: string, args: reado
 				'_pattern',
 				'content',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -1643,7 +1679,8 @@ function wrapInlineFlagsGroupEnable$with(node: Held, setter: string, args: reado
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`inline_flags_group_enable has no $with.${setter}`);
@@ -1721,6 +1758,7 @@ function wrapInlineFlagsGroupToggle$with(node: Held, setter: string, args: reado
 				'_pattern',
 				'content',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -1736,7 +1774,8 @@ function wrapInlineFlagsGroupToggle$with(node: Held, setter: string, args: reado
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`inline_flags_group_toggle has no $with.${setter}`);
@@ -1803,6 +1842,7 @@ function wrapInlineFlagsGroupDisable$with(node: Held, setter: string, args: read
 				'_pattern',
 				'content',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -1818,7 +1858,8 @@ function wrapInlineFlagsGroupDisable$with(node: Held, setter: string, args: read
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`inline_flags_group_disable has no $with.${setter}`);

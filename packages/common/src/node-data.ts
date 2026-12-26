@@ -653,6 +653,10 @@ export function sideEntries(node: object, side: TriviaSideName, built?: ArenaRef
 	return table === undefined ? NO_SIDE : { entries: (table.tree.triviaSide(table.index, side) ?? []) as TriviaEntry[], tree };
 }
 
+export function hasLeading(value: unknown): boolean {
+	return typeof value === 'object' && value !== null && sideEntries(value, 'leading').entries.length > 0;
+}
+
 export function sitedLeaf(node: object): (LeafHandle & { readonly $site: NonNullable<LeafHandle['$site']> }) | undefined {
 	return isLeafHandle(node) && node.$site !== undefined ? (node as LeafHandle & { readonly $site: NonNullable<LeafHandle['$site']> }) : undefined;
 }

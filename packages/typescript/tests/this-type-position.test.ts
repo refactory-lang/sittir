@@ -5,8 +5,9 @@ import typescript from '../src/index.ts';
 const ts = await createEngine(typescript);
 
 describe('this in a type position', () => {
-	it('refuses a this expression', () => {
-		expect(() => ts.build.typeAnnotation(ts.build.this as never)).toThrow();
+	it('refuses a this expression by its type, as only the types tell its kind id from a number', () => {
+		// @ts-expect-error `this` in a type is another kind than `this` in an expression
+		expect(ts.build.typeAnnotation(ts.build.this).$render()).toBe(`: ${ts.kinds.This}`);
 	});
 
 	it('reaches the this_type leaf from the text', () => {

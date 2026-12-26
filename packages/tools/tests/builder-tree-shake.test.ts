@@ -14,10 +14,10 @@ const BUILDERS = {
 	typescript: 'buildDebuggerStatement'
 } as const;
 
-async function bundled(grammar: string, builder: string): Promise<string> {
-	const raw = join(REPO_ROOT, 'packages', grammar, 'src/factories/raw.ts');
+async function bundled(grammar: string, module: 'raw' | 'coerce', builder: string): Promise<string> {
+	const source = join(REPO_ROOT, 'packages', grammar, 'src/factories', `${module}.ts`);
 	const { outputFiles } = await build({
-		stdin: { contents: `export { ${builder} as wanted } from ${JSON.stringify(raw)};`, resolveDir: REPO_ROOT, loader: 'ts' },
+		stdin: { contents: `export { ${builder} as wanted } from ${JSON.stringify(source)};`, resolveDir: REPO_ROOT, loader: 'ts' },
 		bundle: true,
 		write: false,
 		format: 'esm',
@@ -30,25 +30,40 @@ async function bundled(grammar: string, builder: string): Promise<string> {
 }
 
 function declarationsOf(bundle: string): ReadonlyMap<string, string> {
-	const starts = [...bundle.matchAll(/^(?:async )?(?:function\*?|var|let|const|class) (\w+)/gm)];
+	const starts = [...bundle.matchAll(/^(?:async )?(?:function\*?|var|let|const|class) ([\w$]+)/gm)];
 	return new Map(starts.map((start, i) => [start[1]!, bundle.slice(start.index, starts[i + 1]?.index)]));
 }
 
 function reachedFrom(name: string, declarations: ReadonlyMap<string, string>): ReadonlySet<string> {
 	const reached = new Set([name]);
-	for (const at of reached) for (const [word] of declarations.get(at)?.matchAll(/\w+/g) ?? []) if (declarations.has(word)) reached.add(word);
+	for (const at of reached) for (const [word] of declarations.get(at)?.matchAll(/[\w$]+/g) ?? []) if (declarations.has(word)) reached.add(word);
 	return reached;
+}
+
+const isBuilder = (name: string, text: string): boolean => /^build[A-Z]/.test(name) && /^function|= \/\* @__PURE__ \*\/ dispatched\(|= dispatched\(/.test(text);
+const isLooseBuilder = (name: string): boolean => /^_?coerceTo[A-Z]/.test(name);
+
+async function heldBeside(grammar: string, module: 'raw' | 'coerce', builder: string, counts: (name: string, text: string) => boolean): Promise<{ readonly held: readonly string[]; readonly unreached: readonly string[] }> {
+	const bundle = await bundled(grammar, module, builder);
+	const declarations = declarationsOf(bundle);
+	const wanted = /([\w$]+) as wanted/.exec(bundle)![1]!;
+	const reached = reachedFrom(wanted, declarations);
+	const held = [...declarations].filter(([name, text]) => counts(name, text)).map(([name]) => name);
+	expect(held).toContain(wanted);
+	return { held, unreached: held.filter((name) => !reached.has(name)) };
 }
 
 describe('a bundle of one strict builder', () => {
 	it.each(Object.entries(BUILDERS))('%s: holds no builder function that %s does not reach', async (grammar, builder) => {
-		const bundle = await bundled(grammar, builder);
-		const declarations = declarationsOf(bundle);
-		const wanted = /(\w+) as wanted/.exec(bundle)![1]!;
-		const reached = reachedFrom(wanted, declarations);
-		const builders = [...declarations].filter(([name, text]) => /^build[A-Z]/.test(name) && /^function|= \/\* @__PURE__ \*\/ dispatched\(|= dispatched\(/.test(text)).map(([name]) => name);
-		expect(builders).toContain(wanted);
-		expect(builders.filter((name) => !reached.has(name))).toEqual([]);
-		expect(builders.length).toBeLessThan(40);
+		const { held, unreached } = await heldBeside(grammar, 'raw', builder, isBuilder);
+		expect(unreached).toEqual([]);
+		expect(held.length).toBeLessThan(40);
+	});
+});
+
+describe('a bundle of one loose builder', () => {
+	it.each(Object.entries(BUILDERS).map(([grammar, builder]) => [grammar, builder.replace(/^build/, 'coerceTo')] as const))('%s: holds no builder, strict or loose, that %s does not reach', async (grammar, coercer) => {
+		const { unreached } = await heldBeside(grammar, 'coerce', coercer, (name, text) => isBuilder(name, text) || isLooseBuilder(name));
+		expect(unreached).toEqual([]);
 	});
 });

@@ -15,6 +15,6 @@ describe.each(['object', 'arena'] as const)('requiredParameter.accessibilityModi
 	});
 
 	it('refuses the member given by its spelling, naming the slot', async () => {
-		await expect(render({ accessibilityModifier: 'public' })).rejects.toThrow(/RequiredParameter\.accessibilityModifier: an enum member is given by its kind id/);
+		await expect(render({ accessibilityModifier: 'public' })).rejects.toThrow(/^RequiredParameter\.accessibilityModifier: takes one of kinds\..*, not "public"$/);
 	});
 });

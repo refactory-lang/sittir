@@ -42,7 +42,7 @@ describe.each(storages)('a word is checked where its text becomes a leaf (%s sto
 		expect(() => ts.build.typeArguments('T', 'class' as never)).toThrow("Types.items: 'class' is a reserved word");
 		expect(() => ts.build.tupleType('T', 'class' as never)).toThrow("TupleTypeMembers.items: 'class' is a reserved word");
 		expect(ts.build.typeArguments('T', 'U').$render!()).toBe('<T, U>');
-		expect(() => ts.build.typeParametersElements('T', 'class' as never)).toThrow("TypeParametersElements.name: 'class' is a reserved word");
+		expect(() => ts.build.typeParametersElements('T', 'class' as never)).toThrow("TypeParametersElements.items: 'class' is a reserved word");
 		expect(ts.build.exportSpecifiers('a', 'default').$render!()).toBe('a, default');
 	});
 

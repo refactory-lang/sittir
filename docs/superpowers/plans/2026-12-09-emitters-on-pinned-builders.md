@@ -521,7 +521,7 @@ May split into two PRs (objects and records, then raw) if the diff passes review
 
 ### Task 14b: The loose builders without run-time tables
 
-**Status:** not started. It waits for two changes of sittir-engine-api, since both edit the same emitter: one-slot kinds inside a slot (`fix/one-slot-kinds-inside-a-slot`), then the follow-up that places a node no single kind of the slot takes, in the slot's declared default or in a list of one (issue 1556). It comes before Task 15.
+**Status:** done, in its PR. Refused bigints and `0` are built now, and a `$type` config goes where a node of its kind goes; the PR lists every difference.
 
 **Ruled** (the user, 2026-12-23): "I don't like using generated tables at run time", then, for this module, "Close it, generate code". The portable builders already follow the rule ([portable API spec, section 9](../specs/2026-12-25-portable-api-design.md#9-the-generated-code)). It replaces Task 13's **Tables** and Task 14's shared copy of the fixed helpers, which still read them.
 
@@ -572,14 +572,14 @@ Nearly all of the text's time goes to `_resolveBareText`, which tries every text
 
 **The emit input** states, for each function, what each input becomes: the kind ids taken as they are; for each one-slot kind, its coercer and the ids its slot takes; the ids that several of them take; the texts and patterns in order, each with its builder; the refused words and members with their reasons; the default's coercer; and what an empty array is. The emitter spells the function from that, so no line of these functions is text. The facts come from the derivations that fill the tables today (`slotResolverKinds`, `bareAccepts`, `wordSiteOf`, `shadowedTextIdPairs`, `defaultArmKindOf`, `leafTextChecks`, `scalarResolutionOf`, `collectWrapChildrenEntries`), each read once per slot.
 
-- [ ] **Step 1: Record today's answers.** In all eight grammars, every coercer and field resolver runs on: `undefined`, `null`, `[]`; a node of every kind and every kind id; every fixed text, one text per pattern, each refused word and each refused member; `true` and `false`; numbers and bigints, negative, fractional and with an exponent; a `$type` config for every kind, and a config without a tag; arrays of one and of two. The record holds what is built (kind and text) or that it was refused. Start from the probes that compared the shared helpers with `master` (44,620 inputs).
-- [ ] **Step 2: The failing test.** In every grammar, the top-level statements of `coerce.ts` are imports, types and functions.
-- [ ] **Step 3: The facts and the emitter,** as above.
-- [ ] **Step 4: Gate.** Step 1's record is equal, refusal texts aside. Then the recipe's step 8, the validation report row for row.
-- [ ] **Step 5: A bundle holds what it reaches,** in a commit of its own, tests first. In each grammar, a bundle of one strict builder and a bundle of one coercer hold no builder and no coercer the first one doesn't reach. For python today, minified: `buildGlobalStatement` alone is 334 kB, 268 of them `objects.ts`, and `coerceToGlobalStatement` alone is 517 kB, where all coercers together are 538 kB. `.claude/architecture.md` calls the IR namespaces tree-shakeable, which is true only from here on.
+- [x] **Step 1: Record today's answers.** In all eight grammars, every coercer and field resolver runs on: `undefined`, `null`, `[]`; a node of every kind and every kind id; every fixed text, one text per pattern, each refused word and each refused member; `true` and `false`; numbers and bigints, negative, fractional and with an exponent; a `$type` config for every kind, and a config without a tag; arrays of one and of two. The record holds what is built (kind and text) or that it was refused. Start from the probes that compared the shared helpers with `master` (44,620 inputs).
+- [x] **Step 2: The failing test.** In every grammar, the top-level statements of `coerce.ts` are imports, types and functions.
+- [x] **Step 3: The facts and the emitter,** as above.
+- [x] **Step 4: Gate.** Step 1's record is equal, refusal texts aside. Then the recipe's step 8, the validation report row for row.
+- [x] **Step 5: A bundle holds what it reaches,** in a commit of its own, tests first. In each grammar, a bundle of one strict builder and a bundle of one coercer hold no builder and no coercer the first one doesn't reach. For python today, minified: `buildGlobalStatement` alone is 334 kB, 268 of them `objects.ts`, and `coerceToGlobalStatement` alone is 517 kB, where all coercers together are 538 kB. `.claude/architecture.md` calls the IR namespaces tree-shakeable, which is true only from here on.
   - **The builder half is done, in a PR of its own, ahead of the task.** Each `raw.ts` builder names its own object-storage function and its call is marked pure; `packages/tools/tests/builder-tree-shake.test.ts` holds it in every grammar. The builder constants (kind ids, one short line each) stay in a bundle, because reading a member of the kind-id enum isn't provably free of effects.
-  - **Open:** the coercer half, with `coerce.ts`'s import of the builders and `_fromOptioned`.
-- [ ] **Step 6: Measure, for the PR text.** Per grammar, the built module minified and gzipped, and step 5's two bundles. Loose builds in both storages against `master`, beside `master` against itself. If a grammar's module grows or a loose build is slower than two equal trees differ, the numbers go to sittir-brainstorm before the PR.
+  - **The coercer half is done with the task.** The same test bundles one coercer in every grammar.
+- [x] **Step 6: Measure, for the PR text.** Per grammar, the built module minified and gzipped, and step 5's two bundles. Loose builds in both storages against `master`, beside `master` against itself. If a grammar's module grows or a loose build is slower than two equal trees differ, the numbers go to sittir-brainstorm before the PR.
 
 ### Task 15: Wrap
 

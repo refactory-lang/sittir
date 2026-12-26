@@ -119,7 +119,15 @@ function wrapProgram$with(node: Held, setter: string, args: readonly unknown[]):
 			return applySetter(args, (...v: NonNullable<T.Program['_definitions']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapProgram(
-						{ ...$edited(data), _definitions: admitSlot(handle, TSKindId.Program, 'definitions', restItems(v)) },
+						{
+							...$edited(data),
+							_definitions: admitSlot(
+								handle,
+								TSKindId.Program,
+								'definitions',
+								RAW.placeEach(restItems(v), RAW.placeDefinition)
+							)
+						},
 						tree
 					)
 				)
@@ -254,9 +262,10 @@ function wrapString$with(node: Held, setter: string, args: readonly unknown[]): 
 				'_string_content',
 				'contents',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -285,7 +294,8 @@ function wrapString$with(node: Held, setter: string, args: readonly unknown[]): 
 							? undefined
 							: (RAW.buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.StringContent
+				[TSKindId.StringContent],
+				[TSKindId.StringContent]
 			);
 	}
 	throw new Error(`string has no $with.${setter}`);
@@ -335,9 +345,10 @@ function wrapImmediateString$with(node: Held, setter: string, args: readonly unk
 				'_string_content',
 				'contents',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -369,7 +380,8 @@ function wrapImmediateString$with(node: Held, setter: string, args: readonly unk
 							? undefined
 							: (RAW.buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.StringContent
+				[TSKindId.StringContent],
+				[TSKindId.StringContent]
 			);
 	}
 	throw new Error(`immediate_string has no $with.${setter}`);
@@ -461,7 +473,10 @@ function wrapParameters$with(node: Held, setter: string, args: readonly unknown[
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Parameters['_elements']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapParameters(
-						{ ...$edited(data), _elements: admitSlot(handle, TSKindId.Parameters, 'elements', restItems(v)) },
+						{
+							...$edited(data),
+							_elements: admitSlot(handle, TSKindId.Parameters, 'elements', RAW.placeEach(restItems(v), RAW.place1))
+						},
 						tree
 					)
 				)
@@ -547,7 +562,15 @@ function wrapList$with(node: Held, setter: string, args: readonly unknown[]): un
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.List['_definitions']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapList(
-						{ ...$edited(data), _definitions: admitSlot(handle, TSKindId.List, 'definitions', restItems(v)) },
+						{
+							...$edited(data),
+							_definitions: admitSlot(
+								handle,
+								TSKindId.List,
+								'definitions',
+								RAW.placeEach(restItems(v), RAW.placeDefinition)
+							)
+						},
 						tree
 					)
 				)
@@ -555,7 +578,13 @@ function wrapList$with(node: Held, setter: string, args: readonly unknown[]): un
 		case 'elements':
 			return applySetter(args, (...v: NonNullable<T.List['_elements']>[number][]) =>
 				rebuilt(node, handle, () =>
-					wrapList({ ...$edited(data), _elements: admitSlot(handle, TSKindId.List, 'elements', restItems(v)) }, tree)
+					wrapList(
+						{
+							...$edited(data),
+							_elements: admitSlot(handle, TSKindId.List, 'elements', RAW.placeEach(restItems(v), RAW.placeListElement))
+						},
+						tree
+					)
 				)
 			);
 	}
@@ -610,7 +639,12 @@ function wrapGrouping$with(node: Held, setter: string, args: readonly unknown[])
 							wrapGrouping(
 								{
 									...$edited(data),
-									_grouping_group: admitSlot(handle, TSKindId.Grouping, 'groupingGroups', restItems(v))
+									_grouping_group: admitSlot(
+										handle,
+										TSKindId.Grouping,
+										'groupingGroups',
+										RAW.placeEach(restItems(v), RAW.place2)
+									)
 								},
 								tree
 							)
@@ -621,7 +655,15 @@ function wrapGrouping$with(node: Held, setter: string, args: readonly unknown[])
 			return applySetter(args, (...v: NonNullable<T.Grouping['_elements']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapGrouping(
-						{ ...$edited(data), _elements: admitSlot(handle, TSKindId.Grouping, 'elements', restItems(v)) },
+						{
+							...$edited(data),
+							_elements: admitSlot(
+								handle,
+								TSKindId.Grouping,
+								'elements',
+								RAW.placeEach(restItems(v), RAW.placeListElement)
+							)
+						},
 						tree
 					)
 				)
@@ -664,16 +706,43 @@ function wrapMissingNode$with(node: Held, setter: string, args: readonly unknown
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.MissingNode['_name']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapMissingNode({ ...$edited(data), _name: admitSlot(handle, TSKindId.MissingNode, 'name', v) }, tree)
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.String as const,
+							items: 'stringContent',
+							optional: true,
+							empty: () => RAW.buildString(),
+							make: RAW.buildString,
+							arrays: true,
+							inner: TSKindId.StringContent,
+							alone: [TSKindId.StringContent]
+						},
+						(v: NonNullable<T.MissingNode['_name']>) =>
+							wrapMissingNode(
+								{ ...$edited(data), _name: admitSlot(handle, TSKindId.MissingNode, 'name', RAW.place3(v)) },
+								tree
+							)
+					)
 				)
 			);
 		case 'elements':
 			return applySetter(args, (...v: NonNullable<T.MissingNode['_elements']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapMissingNode(
-						{ ...$edited(data), _elements: admitSlot(handle, TSKindId.MissingNode, 'elements', restItems(v)) },
+						{
+							...$edited(data),
+							_elements: admitSlot(
+								handle,
+								TSKindId.MissingNode,
+								'elements',
+								RAW.placeEach(restItems(v), RAW.placeListElement)
+							)
+						},
 						tree
 					)
 				)
@@ -720,16 +789,42 @@ function wrapAnonymousNode$with(node: Held, setter: string, args: readonly unkno
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.AnonymousNode['_name']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapAnonymousNode({ ...$edited(data), _name: admitSlot(handle, TSKindId.AnonymousNode, 'name', v) }, tree)
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.String as const,
+							items: 'stringContent',
+							optional: false,
+							make: RAW.buildString,
+							arrays: true,
+							inner: TSKindId.StringContent,
+							alone: [TSKindId.StringContent]
+						},
+						(v: NonNullable<T.AnonymousNode['_name']>) =>
+							wrapAnonymousNode(
+								{ ...$edited(data), _name: admitSlot(handle, TSKindId.AnonymousNode, 'name', RAW.place4(v)) },
+								tree
+							)
+					)
 				)
 			);
 		case 'elements':
 			return applySetter(args, (...v: NonNullable<T.AnonymousNode['_elements']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapAnonymousNode(
-						{ ...$edited(data), _elements: admitSlot(handle, TSKindId.AnonymousNode, 'elements', restItems(v)) },
+						{
+							...$edited(data),
+							_elements: admitSlot(
+								handle,
+								TSKindId.AnonymousNode,
+								'elements',
+								RAW.placeEach(restItems(v), RAW.placeListElement)
+							)
+						},
 						tree
 					)
 				)
@@ -785,7 +880,10 @@ function wrapFieldDefinition$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (v: NonNullable<T.FieldDefinition['_definition']>) =>
 				rebuilt(node, handle, () =>
 					wrapFieldDefinition(
-						{ ...$edited(data), _definition: admitSlot(handle, TSKindId.FieldDefinition, 'definition', v) },
+						{
+							...$edited(data),
+							_definition: admitSlot(handle, TSKindId.FieldDefinition, 'definition', RAW.placeDefinition(v))
+						},
 						tree
 					)
 				)
@@ -905,9 +1003,10 @@ function wrapPredicate$with(node: Held, setter: string, args: readonly unknown[]
 				'_parameters',
 				'elements',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -919,7 +1018,10 @@ function wrapPredicate$with(node: Held, setter: string, args: readonly unknown[]
 									kind: TSKindId.Parameters as const,
 									items: 'elements',
 									optional: true,
-									make: RAW.buildParameters
+									make: (...items: never[]) =>
+										(RAW.buildParameters as unknown as (...items: never[]) => never)(
+											...RAW.placeEach(items, RAW.place1)
+										)
 								},
 								(v: NonNullable<T.Predicate['_parameters']>) =>
 									wrapPredicate(
@@ -934,9 +1036,12 @@ function wrapPredicate$with(node: Held, setter: string, args: readonly unknown[]
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (RAW.buildParameters as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (RAW.buildParameters as unknown as (...items: never[]) => never)(
+									...(RAW.placeEach(v, RAW.place1) as never[])
+								))(args)
 				],
-				TSKindId.Parameters
+				[TSKindId.Parameters],
+				[TSKindId.Parameters]
 			);
 	}
 	throw new Error(`predicate has no $with.${setter}`);
@@ -1036,7 +1141,7 @@ function wrapGroupExpressionArm$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.GroupExpressionArm['_left']>) =>
 				rebuilt(node, handle, () =>
 					wrapGroupExpressionArm(
-						{ ...$edited(data), _left: admitSlot(handle, TSKindId.GroupExpressionArm, 'left', v) },
+						{ ...$edited(data), _left: admitSlot(handle, TSKindId.GroupExpressionArm, 'left', RAW.place6(v)) },
 						tree
 					)
 				)
@@ -1045,7 +1150,7 @@ function wrapGroupExpressionArm$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.GroupExpressionArm['_right']>) =>
 				rebuilt(node, handle, () =>
 					wrapGroupExpressionArm(
-						{ ...$edited(data), _right: admitSlot(handle, TSKindId.GroupExpressionArm, 'right', v) },
+						{ ...$edited(data), _right: admitSlot(handle, TSKindId.GroupExpressionArm, 'right', RAW.place6(v)) },
 						tree
 					)
 				)
@@ -1098,7 +1203,7 @@ function wrapNamedNodeExpressionArm$with(node: Held, setter: string, args: reado
 			return applySetter(args, (v: NonNullable<T.NamedNodeExpressionArm['_left']>) =>
 				rebuilt(node, handle, () =>
 					wrapNamedNodeExpressionArm(
-						{ ...$edited(data), _left: admitSlot(handle, TSKindId.NamedNodeExpressionArm, 'left', v) },
+						{ ...$edited(data), _left: admitSlot(handle, TSKindId.NamedNodeExpressionArm, 'left', RAW.place7(v)) },
 						tree
 					)
 				)
@@ -1107,7 +1212,7 @@ function wrapNamedNodeExpressionArm$with(node: Held, setter: string, args: reado
 			return applySetter(args, (v: NonNullable<T.NamedNodeExpressionArm['_right']>) =>
 				rebuilt(node, handle, () =>
 					wrapNamedNodeExpressionArm(
-						{ ...$edited(data), _right: admitSlot(handle, TSKindId.NamedNodeExpressionArm, 'right', v) },
+						{ ...$edited(data), _right: admitSlot(handle, TSKindId.NamedNodeExpressionArm, 'right', RAW.place7(v)) },
 						tree
 					)
 				)
@@ -1157,7 +1262,10 @@ function wrapGroupingGroup$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (v: NonNullable<T.GroupingGroup['_group_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapGroupingGroup(
-						{ ...$edited(data), _group_expression: admitSlot(handle, TSKindId.GroupingGroup, 'groupExpression', v) },
+						{
+							...$edited(data),
+							_group_expression: admitSlot(handle, TSKindId.GroupingGroup, 'groupExpression', RAW.place6(v))
+						},
 						tree
 					)
 				)
@@ -1230,7 +1338,15 @@ function wrapNamedNodePlain$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (...v: NonNullable<T.NamedNodePlain['_elements']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapNamedNodePlain(
-						{ ...$edited(data), _elements: admitSlot(handle, TSKindId.NamedNodePlain, 'elements', restItems(v)) },
+						{
+							...$edited(data),
+							_elements: admitSlot(
+								handle,
+								TSKindId.NamedNodePlain,
+								'elements',
+								RAW.placeEach(restItems(v), RAW.placeListElement)
+							)
+						},
 						tree
 					)
 				)
@@ -1290,11 +1406,26 @@ function wrapNamedNodeSupertyped$with(node: Held, setter: string, args: readonly
 				)
 			);
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.NamedNodeSupertyped['_name']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapNamedNodeSupertyped(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.NamedNodeSupertyped, 'name', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.ImmediateString as const,
+							items: 'stringContent',
+							optional: false,
+							make: RAW.buildImmediateString,
+							arrays: true,
+							inner: TSKindId.StringContent,
+							alone: [TSKindId.StringContent]
+						},
+						(v: NonNullable<T.NamedNodeSupertyped['_name']>) =>
+							wrapNamedNodeSupertyped(
+								{ ...$edited(data), _name: admitSlot(handle, TSKindId.NamedNodeSupertyped, 'name', RAW.place8(v)) },
+								tree
+							)
 					)
 				)
 			);
@@ -1314,7 +1445,15 @@ function wrapNamedNodeSupertyped$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (...v: NonNullable<T.NamedNodeSupertyped['_elements']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapNamedNodeSupertyped(
-						{ ...$edited(data), _elements: admitSlot(handle, TSKindId.NamedNodeSupertyped, 'elements', restItems(v)) },
+						{
+							...$edited(data),
+							_elements: admitSlot(
+								handle,
+								TSKindId.NamedNodeSupertyped,
+								'elements',
+								RAW.placeEach(restItems(v), RAW.placeListElement)
+							)
+						},
 						tree
 					)
 				)
@@ -1387,7 +1526,7 @@ function wrapNamedNodeGroupChildren$with(node: Held, setter: string, args: reado
 										handle,
 										TSKindId.NamedNodeGroupChildren,
 										'namedNodeExpressions',
-										restItems(v)
+										RAW.placeEach(restItems(v), RAW.place7)
 									)
 								},
 								tree
@@ -1465,7 +1604,7 @@ function wrapNamedNodeGroupAnchoredLast$with(node: Held, setter: string, args: r
 										handle,
 										TSKindId.NamedNodeGroupAnchoredLast,
 										'namedNodeExpressions',
-										restItems(v)
+										RAW.placeEach(restItems(v), RAW.place7)
 									)
 								},
 								tree
@@ -1477,7 +1616,7 @@ function wrapNamedNodeGroupAnchoredLast$with(node: Held, setter: string, args: r
 			return applySetter(args, (v: NonNullable<T.NamedNodeGroupAnchoredLast['_last']>) =>
 				rebuilt(node, handle, () =>
 					wrapNamedNodeGroupAnchoredLast(
-						{ ...$edited(data), _last: admitSlot(handle, TSKindId.NamedNodeGroupAnchoredLast, 'last', v) },
+						{ ...$edited(data), _last: admitSlot(handle, TSKindId.NamedNodeGroupAnchoredLast, 'last', RAW.place7(v)) },
 						tree
 					)
 				)

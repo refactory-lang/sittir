@@ -10,7 +10,7 @@ import type {
 	Seat,
 	ShadowedTextsAt
 } from '@sittir/types';
-import { formArgument, formConfig, isFormConfig } from '@sittir/common/utils';
+import { formArgument, formConfig, isFormConfig, isNodeValue } from '@sittir/common/utils';
 import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
@@ -208,14 +208,16 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly extendsClause: Overlay.Routes<Builders>['classHeritage$extendsClause'];
 		readonly implementsClause: Overlay.Routes<Builders>['classHeritage$implementsClause'];
 	};
-	readonly memberExpression$dot: <const V extends OmitEach<ArgsOf<Builders['buildMemberExpression']>[0], 'operator'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMemberExpression']>[0], 'operator'>>,
+	readonly memberExpression$dot: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberExpression']>[0]>, 'operator'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberExpression']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildMemberExpression']>
 	) => T.MemberExpression.Dot.Bound;
 	readonly memberExpression$optional: <
-		const V extends OmitEach<ArgsOf<Builders['buildMemberExpression']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberExpression']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMemberExpression']>[0], 'operator'>>,
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberExpression']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildMemberExpression']>
 	) => T.MemberExpression.Optional.Bound;
 	readonly memberExpression: Builders['buildMemberExpression'] & {
@@ -277,15 +279,17 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly this: Overlay.Routes<Builders>['asserts$this'];
 	};
 	readonly typeQueryMemberExpression$dot: <
-		const V extends OmitEach<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildTypeQueryMemberExpression']>
 	) => ReturnType<Builders['buildTypeQueryMemberExpression']>;
 	readonly typeQueryMemberExpression$qmarkDot: <
-		const V extends OmitEach<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildTypeQueryMemberExpression']>
 	) => ReturnType<Builders['buildTypeQueryMemberExpression']>;
 	readonly typeQueryMemberExpression: Builders['buildTypeQueryMemberExpression'] & {
@@ -387,9 +391,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly setter: Overlay.Routes<Builders>['classBodyMemberMethodSig$setter'];
 	};
 	readonly importSpecifierRenamed$default: <
-		const V extends OmitEach<ArgsOf<Builders['buildImportSpecifierRenamed']>[0], 'export'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildImportSpecifierRenamed']>[0]>, 'export'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildImportSpecifierRenamed']>[0], 'export'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildImportSpecifierRenamed']>[0]>, 'export'>>,
 		options?: OptionsArg<Builders['buildImportSpecifierRenamed']>
 	) => ReturnType<Builders['buildImportSpecifierRenamed']>;
 	readonly importSpecifierRenamed: Builders['buildImportSpecifierRenamed'] & {
@@ -503,15 +508,17 @@ export interface Routes<Builders extends AnyBuilders> {
 		};
 	};
 	readonly publicFieldDefinitionPlain$qmark: <
-		const V extends OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildPublicFieldDefinitionPlain']>
 	) => ReturnType<Builders['buildPublicFieldDefinitionPlain']>;
 	readonly publicFieldDefinitionPlain$bang: <
-		const V extends OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildPublicFieldDefinitionPlain']>
 	) => ReturnType<Builders['buildPublicFieldDefinitionPlain']>;
 	readonly publicFieldDefinitionPlain: Builders['buildPublicFieldDefinitionPlain'] & {
@@ -1813,7 +1820,7 @@ export const importAttribute$assert =
 export const catchClause$flatten$catchClauseGroup =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;

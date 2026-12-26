@@ -142,6 +142,7 @@ export interface NodeShape {
 	readonly kindId?: number;
 	readonly variantOf?: string;
 	readonly factoryShape?: FactoryShape;
+	readonly coercer?: string;
 	readonly forwardsTo?: string;
 	readonly forwardsArguments?: boolean;
 	readonly factoryFields?: readonly string[];
@@ -227,6 +228,7 @@ export interface AliasShape {
 	readonly splitFrom?: string;
 	readonly clone?: boolean;
 	readonly variantOf?: string;
+	readonly coercer?: string;
 	readonly storageNode: NodeReference;
 }
 
@@ -311,6 +313,7 @@ export const NODE_KEYS = keysOf<NodeShape>()({
 		'kindId',
 		'variantOf',
 		'factoryShape',
+		'coercer',
 		'forwardsTo',
 		'forwardsArguments',
 		'factoryFields',
@@ -345,7 +348,7 @@ export const LIST_KEYS = keysOf<ListShape>()({
 
 export const ALIAS_KEYS = keysOf<AliasShape>()({
 	required: ['kind', 'modelType', 'typeName', 'storageNode'],
-	optional: ['exported', 'irKey', 'builderPath', 'builderPathAlternates', 'seated', 'renamedFrom', 'splitFrom', 'clone', 'variantOf']
+	optional: ['exported', 'irKey', 'builderPath', 'builderPathAlternates', 'seated', 'renamedFrom', 'splitFrom', 'clone', 'variantOf', 'coercer']
 });
 
 export const DELIMITER_PREFERENCE_KEYS = keysOf<DelimiterPreferenceShape>()({ required: ['open', 'token', 'facet'], optional: [] });

@@ -48,7 +48,7 @@ Gate numbers are **necessary but not sufficient**: when the dispatcher names a c
 
 `tsx` + tsconfig paths resolve `@sittir/*` to source, so **NO build is needed** for unit tests or probes.
 
-1. **Type-check**: `cd packages/codegen && pnpm exec tsc --noEmit -p tsconfig.json 2>&1 | grep -c 'error TS'`. The baseline is the number the dispatcher gives you (currently **0**). Any error is yours. For a task that also edits Rust, `cd rust && cargo build --workspace && cargo test -p sittir-core` is a fast signal too; the generated crates only compile against core once they are regenerated.
+1. **Type-check**: `cd packages/codegen && pnpm exec tsrs --noEmit -p tsconfig.json 2>&1 | grep -c 'error TS'`. The baseline is the number the dispatcher gives you (currently **0**). Any error is yours. For a task that also edits Rust, `cd rust && cargo build --workspace && cargo test -p sittir-core` is a fast signal too; the generated crates only compile against core once they are regenerated.
 2. **Unit tests, from the REPO ROOT**: `pnpm exec vitest run packages/codegen/src/<dir-or-file>` — green, with old-mechanism tests updated to the new mechanism. Never run vitest from `packages/codegen`: `loadGeneratedIdTables` resolves `packages/<g>/.sittir/src/parser.c` from `process.cwd()`, so every test that calls `generate()` (roundtrip, baseline-diff, strict-terminal) fails with "wrap emitter named no root surface" — a cwd artifact, not a regression. Never run tests while a regen is in progress either (same symptom, different cause).
 3. **Probes**: `pnpm exec tsx <scratch>.mts` running `evaluate` → `link` → `normalizeGrammar` → `assemble` on `packages/<g>/grammar.sittir.ts` (pass `generatedIdTables` when node NAMES matter — without the catalog, anonymous nodes key by raw text and any name diff is a probe artifact). `SITTIR_TRACE=<kind,…> … gen …` dumps a rule after every phase.
 4. **Finish with the comment gates, in this order, before reporting:**
@@ -67,7 +67,7 @@ Gate numbers are **necessary but not sufficient**: when the dispatcher names a c
 ## Report (your final message)
 
 - What changed: `file:line` for each edit; every symbol moved and every importer updated (for moves).
-- Fast signals: tsc count vs baseline, test run summary, probe output.
+- Fast signals: tsrs count vs baseline, test run summary, probe output.
 - Tests changed: each assertion → the rule it now pins.
 - Witnesses the dispatcher asked for.
 - Anything you could not do, and why. No commit unless asked; then the sha.

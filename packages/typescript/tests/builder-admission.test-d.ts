@@ -38,6 +38,16 @@ export function wrongKindRefused(): void {
 	tsStrict.build.functionDeclaration({ name: ts.build.identifier('g'), parameters: ts.build.formalParameters(), body: ts.build.formalParameters() });
 }
 
+export function wordsRefusedWhereNoKindTakesThem(): void {
+	const body = ts.build.identifier('y');
+	ts.build.arrowFunction({ content: ts.build.identifier('x'), body });
+	// @ts-expect-error a signature's parameter takes the word, but the slot also holds a lone parameter, and neither is chosen for a word
+	ts.build.arrowFunction({ content: ts.kinds.Undefined, body });
+	ts.build.importStatement({ moduleSpecifier: ts.build.stringDouble('a') });
+	// @ts-expect-error the word alone would write empty attributes after it
+	ts.build.importStatement({ moduleSpecifier: ts.build.stringDouble('a'), attributes: ts.kinds.WithKeyword });
+}
+
 export function listBuilderOptionsRefuseNodes(): void {
 	const fn = ts.parse('function f(a) {}\n').statements()[0]!;
 	if (!ts.is.functionDeclaration(fn)) return;

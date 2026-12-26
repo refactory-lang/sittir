@@ -56056,7 +56056,7 @@
 			]
 		},
 		"element.pair": {
-			"root": false,
+			"root": true,
 			"arms": [
 				{
 					"kind": 465,
@@ -56572,12 +56572,6 @@
 								"value"
 							]
 						}
-					],
-					"holders": [
-						[
-							483,
-							"items"
-						]
 					],
 					"valueless": true
 				}
@@ -76167,7 +76161,8 @@
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
-					"when": []
+					"when": [],
+					"fixedText": "this"
 				}
 			]
 		},
@@ -76179,7 +76174,8 @@
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
-					"when": []
+					"when": [],
+					"fixedText": "super"
 				}
 			]
 		},
@@ -77256,6 +77252,7 @@
 				{
 					"kind": 104,
 					"builder": "escapeSequence",
+					"numberTaken": true,
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
@@ -79359,8 +79356,7 @@
 										249,
 										300,
 										309,
-										315,
-										435
+										315
 									]
 								}
 							],

@@ -4,8 +4,8 @@ import type { Admit, HoldsSource, HoldsTree, Snapshot } from './node-surface.ts'
 import type { IsExactly } from './type-utils.ts';
 import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotModifiers, QuerySlots } from './query.ts';
 import type { PortableCarried, PortableModules, PortableSurface } from './portable.ts';
-import type { File } from './vocabulary/file.ts';
 import type { ReadOf } from './vocabulary/input.ts';
+import type { Read } from './vocabulary/index.ts';
 
 export interface TriviaFacts<Kind extends number = number> {
 	kindName(type: Kind): string | undefined;
@@ -277,7 +277,7 @@ export interface StructureRow {
 	readonly texts?: readonly (readonly [storageKey: string, label: string, texts: readonly string[]])[];
 	/** The arms of the kind's required choice, each as `[holds, needs]`: the `[storageKey, slot]` pairs it holds and the storage keys it needs. Every slot the node fills is held by one arm, and that arm's needed slots are filled; an empty list, `false` and a count of 0 fill nothing. */
 	readonly arms?: readonly (readonly [holds: readonly (readonly [storageKey: string, slot: string])[], needs: readonly string[]])[];
-	/** `[propertyName, label, expected, kinds]`: a value a hoisted slot's setter or builder takes, when it is a node, is one of `kinds` (membership): the hoisted content and each wrapper on the slot's chain. */
+	/** `[propertyName, label, expected, kinds]`: a value a hoisted slot's setter or builder takes, when it is a node, is one of `kinds` (membership): the hoisted content, each wrapper on the slot's chain, and the items of the list an array builds there. */
 	readonly hoisted?: readonly (readonly [propertyName: string, label: string, expected: string, kinds: readonly number[]])[];
 	/** `[storageKey, label, fold, held]`: a node of the fold `fold` that the slot stores fits one of the grammar kinds `held` names, as the fold's row reads them (`narrowings`). A copy shown as its source has no name of its own, so it is named by what it holds: `a pointer_type whose type is identifier / qualified_type / generic_type`. */
 	readonly folds?: readonly (readonly [storageKey: string, label: string, fold: number, held: readonly string[]])[];
@@ -669,7 +669,7 @@ export interface PortableEngine<API extends PortableLanguageAPI> extends EngineI
 	 * and the source did not parse cleanly. A plain `Error` when bytes are not valid UTF-8, whatever `options.errors` is. An ordinary engine's
 	 * `parse` returns the broken tree, and {@link project} reads the parts of it that did parse.
 	 */
-	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => File<API['portable']['map']>;
+	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => Read<API['portable']['map'], 'file'>;
 	/**
 	 * The structure of a node this engine built, or of one another engine of the same language parsed or built. A node the vocabulary can't
 	 * express comes back as itself.

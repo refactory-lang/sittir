@@ -361,6 +361,29 @@ describe('a factored choice keeps its identity', () => {
 		expect(factored.members![1]!.id).toBe('rule:k:members.1.2/members.1');
 	});
 
+	it('arms that differ at several members holding one field each become a seq of choices, each with an id of its own', () => {
+		const held = (field: string, name: string, id: string): Rule<'link'> => ({ type: FIELD, name: field, id: `${id}/field`, content: named(name, id) }) as Rule<'link'>;
+		const arm = (i: number, a: string, b: string): Rule<'link'> =>
+			seq(`rule:k:members.${i}`, held('a', a, `rule:k:members.${i}/members.0`), lit('=', `rule:k:members.${i}/members.1`), held('b', b, `rule:k:members.${i}/members.2`));
+		const out = flattenRules({ k: choice('rule:k:root', arm(0, 'plus', 'z'), arm(1, 'minus', 'w')), plus: lit('+', 'P'), minus: lit('-', 'M') })['k'] as unknown as Out;
+		expect(out.type).toBe(SEQ);
+		expect(out.id).toBe('rule:k:members.0.1');
+		expect(out.absorbedIds).toEqual(expect.arrayContaining(['rule:k:root', 'rule:k:members.0', 'rule:k:members.1']));
+		expect(out.members!.map((member) => [member.type, member.id])).toEqual([
+			[CHOICE, 'rule:k:members.0.1/members.0'],
+			[STRING, 'rule:k:members.0/members.1'],
+			[CHOICE, 'rule:k:members.0.1/members.2']
+		]);
+	});
+
+	it('arms that differ at several members stay apart when a member holds no field, or none holds a fixed token', () => {
+		const held = (field: string, name: string): Rule<'link'> => ({ type: FIELD, name: field, content: named(name, name) }) as Rule<'link'>;
+		const flat = (first: Rule<'link'>, second: Rule<'link'>): Out => flattenRules({ k: choice('C', first, second), plus: lit('+', 'P'), minus: lit('-', 'M') })['k'] as unknown as Out;
+		expect(flat(seq('S1', held('a', 'plus'), named('z', 'z')), seq('S2', held('a', 'minus'), named('w', 'w'))).type).toBe(CHOICE);
+		expect(flat(seq('S1', held('a', 'x'), held('b', 'z')), seq('S2', held('a', 'y'), held('b', 'w'))).type).toBe(CHOICE);
+		expect(flat(seq('S1', held('a', 'plus'), held('b', 'z')), seq('S2', held('a', 'minus'), held('b', 'w'))).type).toBe(SEQ);
+	});
+
 	it('a seq factored out of arms that are different seqs carries no id of its own and absorbs theirs', () => {
 		const out = flattenRules({
 			k: choice('C', seq('S1', lit('(', 'p'), named('x', 'x'), lit(')', 'q')), seq('S2', lit('(', 'p2'), named('y', 'y'), lit(')', 'q2')))

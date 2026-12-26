@@ -9,7 +9,7 @@ const RENDER_ONLY: Readonly<Record<string, readonly string[]>> = {
 	java: [],
 	python: ['string_end', 'string_start'],
 	regex: [],
-	rust: ['raw_string_literal_end', 'raw_string_literal_start'],
+	rust: ['float_literal', 'raw_string_literal_end', 'raw_string_literal_start'],
 	scm: [],
 	typescript: []
 };

@@ -34,6 +34,72 @@ describe.each(['object', 'arena'] as const)('the generated portable build of eac
 		expect(await rendered('rust', { $path: 'statement.match', subject: 'v', arms: [arm('a'), arm('b'), arm('c')] })).toBe('match v {\n    a => x,\n    b => x,\n    c => x\n}');
 	});
 
+	it("builds a match arm on its own from every body a match takes, in the form that ends with its comma, and reads it back", async () => {
+		const wildcard = '_';
+		const { build, read } = engines.rust;
+		for (const [body, text] of [
+			[{ $path: 'literal.number.integer', $value: 42 }, '_ => 42,'],
+			['x', '_ => x,'],
+			[{ $path: 'statement.block', statements: [] }, '_ => {}']
+		] as const) {
+			const arm = { $path: 'clause.case.match', pattern: wildcard, body };
+			expect(await rendered('rust', arm)).toBe(text);
+			expect(read(build(arm as never) as never)).toMatchObject({ $path: 'clause.case.match', body });
+		}
+		expect(await rendered('rust', { $path: 'clause.case.match', pattern: wildcard, body: 42 })).toBe('_ => 42,');
+	});
+
+	it("builds a plain string's bare text as the string's text, reads it back as that text, and refuses one in a string with interpolations", async () => {
+		const { build, read } = engines.python;
+		const text = { $path: 'literal.string.text', $value: 'a b' };
+		for (const $path of ['literal.string', 'literal.string.unicode', 'literal.string.multiline']) {
+			expect(await rendered('python', { $path, elements: ['a b'] })).toBe(await rendered('python', { $path, elements: [text] }));
+			expect(read(build({ $path, elements: ['a b'] } as never) as never)).toMatchObject({ $path, elements: [text] });
+		}
+		expect(await rendered('python', { $path: 'literal.string.interpolated', elements: [text] })).toBe('f"a b"');
+		await expect(rendered('python', { $path: 'literal.string.interpolated', elements: ['a b'] })).rejects.toThrow('literal.string.interpolated.elements has no route that seats the text "a b"');
+	});
+
+	it('builds from an empty list of a form other than the one its other slots name, as from none', async () => {
+		const lambda = { $path: 'expression.lambda', parameters: [] };
+		expect(await rendered('typescript', { ...lambda, body: 'b', statements: [] })).toBe('() => b');
+		expect(await rendered('typescript', { ...lambda, statements: [] })).toBe('() => {}');
+		expect(await rendered('rust', { ...lambda, body: 'b', statements: [] })).toBe('| | b');
+		expect(await rendered('rust', { ...lambda, statements: [] })).toBe('| | {}');
+		expect(await rendered('typescript', { $path: 'attribute', expression: 'a', arguments: [] })).toBe('@(a)');
+		expect(await rendered('typescript', { $path: 'attribute', path: 'a', arguments: [] })).toBe('@a()');
+		expect(await rendered('typescript', { $path: 'attribute', path: 'a' })).toBe('@a');
+	});
+
+	it('fills a place that holds one value from a list of one, and refuses a list of two by name', async () => {
+		const handler = { $path: 'clause.catch', name: 'e', statements: [] };
+		expect(await rendered('typescript', { ...handler, type: ['unknown'] })).toBe('catch (e: unknown) {}');
+		expect(await rendered('typescript', { ...handler, type: [] })).toBe('catch (e) {}');
+		expect(await rendered('typescript', { $path: 'clause.catch', type: [], statements: [] })).toBe('catch {}');
+		await expect(rendered('typescript', { ...handler, type: ['unknown', 'any'] })).rejects.toThrow('clause.catch.type holds one value, not 2');
+		expect(await rendered('python', { ...handler, type: ['E'], statements: ['x'] })).toBe(await rendered('python', { ...handler, type: 'E', statements: ['x'] }));
+		expect(await rendered('typescript', { $path: 'expression.lambda', parameters: ['a'], body: 'b' })).toBe('a => b');
+		expect(await rendered('typescript', { $path: 'expression.lambda', parameters: [{ $path: 'declaration.parameter', name: 'a' }], body: 'b' })).toBe('(a) => b');
+	});
+
+	it.each([
+		['typescript', { $path: 'declaration.type_parameter', name: 'T', bounds: ['A', 'B'] }, 'declaration.type_parameter.bounds'],
+		['typescript', { $path: 'statement.try', statements: [], handlers: [{ $path: 'clause.catch', statements: [] }, { $path: 'clause.catch', statements: [] }] }, 'statement.try.handlers'],
+		['python', { $path: 'declaration.type_parameter', name: 'T', bounds: ['A', 'B'] }, 'declaration.type_parameter.bounds']
+	] as const)("%s: refuses a second item by name where a list's place holds one: %o", async (grammar, structure, slot) => {
+		await expect(rendered(grammar, structure)).rejects.toThrow(`${slot} holds one value, not 2`);
+	});
+
+	it.each([
+		['typescript', { $path: 'declaration.function', name: 'f', statements: [] }, 'declaration.function.parameters'],
+		['typescript', { $path: 'statement.if', condition: 'c' }, 'statement.if.statements'],
+		['typescript', { $path: 'declaration.import.clause' }, 'declaration.import.clause.specifiers'],
+		['rust', { $path: 'expression.lambda', parameters: [], returnType: 'i32' }, 'expression.lambda.statements'],
+		['python', { $path: 'declaration.function', name: 'f', statements: ['x'] }, 'declaration.function.parameters']
+	] as const)('%s: refuses by name a list that is left out though its path needs it: %o', async (grammar, structure, slot) => {
+		await expect(rendered(grammar, structure)).rejects.toThrow(`${slot} is required`);
+	});
+
 	it('puts an element with a modifier its container sets in that container, in a list and on its own', async () => {
 		const inner = { $path: 'attribute', $modifiers: ['inner'], path: 'a' };
 		expect(await rendered('rust', { $path: 'file', statements: [inner] })).toBe('#![a]\n');

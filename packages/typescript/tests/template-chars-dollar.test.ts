@@ -11,6 +11,6 @@ describe('template characters take a dollar sign that no brace follows', () => {
 	});
 
 	it.each(['a${b', '${', '$${'])('refuses %j, which opens a substitution', (text) => {
-		expect(() => ts.build.templateString(text)).toThrow(/matches none of \[_template_chars/);
+		expect(() => ts.build.templateString(text)).toThrow(/^TemplateString\.elements: takes _template_chars, /);
 	});
 });

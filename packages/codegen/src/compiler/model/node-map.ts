@@ -1319,6 +1319,7 @@ export interface RecordFacts {
 	readonly textLeavesThrough: readonly string[];
 	readonly interiorPart: string | undefined;
 	readonly factoryShape: FactoryShape | undefined;
+	readonly coercer: string | undefined;
 	readonly forwardsTo: string | undefined;
 	readonly forwardsArguments: boolean;
 	readonly factoryFields: readonly string[] | undefined;
@@ -1369,6 +1370,10 @@ export abstract class SurfacedNode {
 
 	get factoryShape(): FactoryShape | undefined {
 		return this.recorded().factoryShape;
+	}
+
+	get coercer(): string | undefined {
+		return this.recorded().coercer;
 	}
 
 	get forwardsTo(): string | undefined {
@@ -3211,6 +3216,7 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 	readonly nonEmpty: boolean;
 	readonly terminatedSeparator: boolean;
 	readonly singleElementNoTrailingKinds: readonly string[];
+	readonly lastElementNoTrailingKinds: readonly string[];
 	readonly separator: string | undefined;
 	resolvedDelimiterArm?: string;
 
@@ -3250,6 +3256,7 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 		this.nonEmpty = rule.multiplicity === 'nonEmptyArray';
 		this.terminatedSeparator = rule.separator?.terminated === true;
 		this.singleElementNoTrailingKinds = rule.separator?.singleElementNoTrailingKinds ?? [];
+		this.lastElementNoTrailingKinds = rule.separator?.lastElementNoTrailingKinds ?? [];
 		this.separator = canonicalSeparatedListField(this).separator;
 	}
 

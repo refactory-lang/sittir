@@ -15,11 +15,15 @@ type In<P extends Path> = V.InputOf<V.Paths<PythonMap>[P], PythonMap>;
 type ElementAt<P extends Path> = At<P> extends { readonly elements?: infer L } ? (NonNullable<L> extends readonly (infer E)[] ? E : never) : never;
 
 declare const interpolation: At<'expression.interpolation'>;
-declare const text: At<'literal.string.text'>;
+declare const text: V.Structure<PythonMap, 'literal.string.text'>;
+declare const readText: At<'literal.string.text'>;
 
 export const formatted: In<'literal.string.interpolated'> = { $path: 'literal.string.interpolated', elements: [text, interpolation] };
 export const deferred: In<'literal.string.interpolated.deferred.raw'> = { $path: 'literal.string.interpolated.deferred.raw', elements: [interpolation] };
+// @ts-expect-error the elements of a string with interpolations are structures, and a text read elsewhere may be a bare one
+export const formattedFromRead: In<'literal.string.interpolated'> = { $path: 'literal.string.interpolated', elements: [readText] };
 export const plain: In<'literal.string'> = { $path: 'literal.string', elements: [text] };
+export const plainFromRead: In<'literal.string'> = { $path: 'literal.string', elements: [readText] };
 // @ts-expect-error a string with no prefix holds no interpolation
 export const plainInterpolated: In<'literal.string'> = { $path: 'literal.string', elements: [interpolation] };
 // @ts-expect-error a bytes string holds no interpolation

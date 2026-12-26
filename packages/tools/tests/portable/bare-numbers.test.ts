@@ -35,14 +35,14 @@ describe('a bare number in a slot that builds numbers is a number', () => {
 
 describe('a bare number in a slot with no number taker', () => {
 	it.each([
-		['python', 'declaration.function', PythonKindId.Identifier],
-		['python', 'declaration.function', 1.5],
-		['rust', 'declaration.module', RustKindId.Identifier],
-		['typescript', 'declaration.module', TypeScriptKindId.Identifier]
-	] as const)('%s %s refuses %s as its name', async (grammar, path, value) => {
+		['python', 'declaration.function', PythonKindId.Identifier, { parameters: [], statements: [] }],
+		['python', 'declaration.function', 1.5, { parameters: [], statements: [] }],
+		['rust', 'declaration.module', RustKindId.Identifier, {}],
+		['typescript', 'declaration.module', TypeScriptKindId.Identifier, {}]
+	] as const)('%s %s refuses %s as its name', async (grammar, path, value, lists) => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
 		const runtime = await portableOn(engine);
-		const structure = { $path: path, name: value };
+		const structure = { $path: path, name: value, ...lists };
 		const scalar = Number.isSafeInteger(value) ? 'integer' : 'float';
 		expect(() => runtime.build(structure as never)).toThrow(`${path}.name builds no ${scalar} number`);
 	});

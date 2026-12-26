@@ -1,35 +1,32 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { structure as typescriptStructure } from '../../typescript/src/utils.ts';
-import { structure as pythonStructure } from '../../python/src/utils.ts';
-import { structure as rustStructure } from '../../rust/src/utils.ts';
-import { structure as scmStructure } from '../../scm/src/utils.ts';
-import { structure as regexStructure } from '../../regex/src/utils.ts';
-import { KIND_NAMES as typescriptNames } from '../../typescript/src/types.ts';
-import { KIND_NAMES as pythonNames } from '../../python/src/types.ts';
-import { KIND_NAMES as rustNames } from '../../rust/src/types.ts';
-import { KIND_NAMES as scmNames } from '../../scm/src/types.ts';
-import { KIND_NAMES as regexNames } from '../../regex/src/types.ts';
-import { _slotKeys as typescriptKeys } from '../../typescript/src/factories/coerce.ts';
-import { _slotKeys as pythonKeys } from '../../python/src/factories/coerce.ts';
-import { _slotKeys as rustKeys } from '../../rust/src/factories/coerce.ts';
-import { _slotKeys as scmKeys } from '../../scm/src/factories/coerce.ts';
-import { _slotKeys as regexKeys } from '../../regex/src/factories/coerce.ts';
+import type { StructureRow } from '@sittir/types';
+import type { NodeModelRecord } from '@sittir/model/node-model';
+import { NODE_MODEL_FILE } from '@sittir/model/grammars';
+import { runLooseText, type BuilderCall } from '../src/__tests__/helpers/loose-module.ts';
+import { allGrammars, grammarPackageDir, nodeModelPath } from '../src/grammars.ts';
 
-const grammars = [
-	['typescript', typescriptStructure, typescriptNames, typescriptKeys],
-	['python', pythonStructure, pythonNames, pythonKeys],
-	['rust', rustStructure, rustNames, rustKeys],
-	['scm', scmStructure, scmNames, scmKeys],
-	['regex', regexStructure, regexNames, regexKeys]
-] as const;
+const imported = (grammar: string, file: string): Promise<Record<string, unknown>> => import(pathToFileURL(join(grammarPackageDir(grammar), 'src', file)).href);
+const holds = (args: readonly unknown[], key: string, value: unknown): boolean => args.some((arg) => typeof arg === 'object' && arg !== null && (arg as Readonly<Record<string, unknown>>)[key] === value);
 
-describe.each(grammars)('the option keys of %s have one source', (_name, structure, names, slotKeys) => {
-	it('lists every option key a structure row names among the keys its coercer accepts', () => {
-		const rows = Object.values(structure).filter((row) => (row.options?.length ?? 0) > 0);
-		for (const row of rows) {
-			const accepted = slotKeys[row.kind];
-			if (accepted !== undefined) expect(accepted, row.kind).toEqual(expect.arrayContaining([...(row.options ?? [])]));
-		}
-		expect(names.size).toBeGreaterThan(0);
+describe.each(allGrammars())('the option keys of %s have one source', (grammar) => {
+	it('hands the strict builder every option key a structure row names, given in a config', async () => {
+		const { structure } = (await imported(grammar, 'utils.ts')) as { readonly structure: Readonly<Record<string, StructureRow>> };
+		const { TSKindId } = (await imported(grammar, 'kinds.ts')) as { readonly TSKindId: Readonly<Record<string, number>> };
+		const refusedWords = await imported(grammar, 'refused-words.ts').catch(() => ({}));
+		const model = JSON.parse(readFileSync(nodeModelPath(grammar, NODE_MODEL_FILE), 'utf8')) as NodeModelRecord;
+		const coercers = new Map(model.nodes.flatMap(({ kind, coercer }) => (coercer === undefined ? [] : [[kind, coercer] as const])));
+		const loose = runLooseText(readFileSync(join(grammarPackageDir(grammar), 'src/factories/coerce.ts'), 'utf8'), refusedWords, { kinds: TSKindId });
+		const unread = Object.values(structure).flatMap(({ kind, options }) => {
+			const coercer = coercers.get(kind);
+			return coercer === undefined ? [] : (options ?? []).filter((key) => {
+				const given = `${kind}.${key}`;
+				const { args } = loose[coercer]!({ [key]: given }) as BuilderCall;
+				return !holds(args, key, given);
+			}).map((key) => `${kind}.${key}`);
+		});
+		expect(unread).toEqual([]);
 	});
 });

@@ -5,3 +5,5 @@ export type ReadAt<T, P extends PropertyKey> = T extends { readonly [Q in P]: ()
 export type ItemOfRead<Read> = Read extends readonly (infer Item)[] ? Item : Read;
 
 export type IsExactly<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
+
+export type IsKindConstant<V extends number> = `${V}` extends `${infer N extends number}` ? (IsExactly<V, N> extends true ? false : true) : false;

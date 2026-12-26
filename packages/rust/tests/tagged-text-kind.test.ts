@@ -24,6 +24,6 @@ describe('a kind tag in either input shape', () => {
 	});
 
 	it('a leaf that stores its text has no config: a tag without its text is refused', () => {
-		expect(() => value({ $type: rs.kinds.Identifier, content: 'y' })).toThrow(/the identifier tag takes its text/);
+		expect(() => value({ $type: rs.kinds.Identifier, content: 'y' })).toThrow(/identifier takes its text/);
 	});
 });

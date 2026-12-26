@@ -20,7 +20,7 @@ export interface GrammarModules {
 	};
 	'factories/raw.ts': Readonly<Record<string, unknown>> & { readonly _factoryMap: Record<string, FactoryEntry> };
 	'factories/records.ts': Readonly<Record<string, unknown>>;
-	'factories/coerce.ts': { readonly _fromMap: Record<string, (input: unknown) => unknown> };
+	'factories/coerce.ts': Readonly<Record<string, unknown>>;
 	'wrap.ts': {
 		wrapNode(data: unknown, tree: TreeHandle): unknown;
 		readonly hydrate: Hydrate;
@@ -37,7 +37,7 @@ const DECLARED_EXPORTS = {
 	'types.ts': ['TSKindId', 'KIND_NAMES', 'KIND_DISPLAY_NAMES', 'kindIdFromName'],
 	'factories/raw.ts': ['_factoryMap'],
 	'factories/records.ts': ['_factoryMap'],
-	'factories/coerce.ts': ['_fromMap'],
+	'factories/coerce.ts': [],
 	'wrap.ts': ['wrapNode', 'hydrate'],
 	'ir-strict.ts': ['ir'],
 	'consts.ts': ['TOKEN_INTERIORS'],

@@ -29,7 +29,7 @@ describe.each(engines)('an array where a suite goes ($nodeStorage storage)', ({ 
 		const loop = build.whileStatement({ condition: 'x', body: 'break' });
 		expect(loop.body().$type).toBe(kinds.SuiteInline);
 		expect(String(loop)).toBe('while x: break\n');
-		expect(() => build.whileStatement({ condition: 'x', body: 'f()' })).toThrow('picks no arm');
+		expect(() => build.whileStatement({ condition: 'x', body: 'f()' })).toThrow('WhileStatement.body: takes _suite, not "f()"');
 	});
 });
 
@@ -67,9 +67,9 @@ describe.each(engines)('an array where one type goes ($nodeStorage storage)', ({
 
 	it('is no list, and so is refused', () => {
 		// @ts-expect-error one type goes here, not a list
-		expect(() => build.functionDefinition({ ...rest, returnType: ['a'] })).toThrow('cannot resolve value');
+		expect(() => build.functionDefinition({ ...rest, returnType: ['a'] })).toThrow(/^Type\.content: takes .*, not \["a"\]$/);
 		// @ts-expect-error the same with two
-		expect(() => build.functionDefinition({ ...rest, returnType: ['a', 'b'] })).toThrow('cannot resolve value');
+		expect(() => build.functionDefinition({ ...rest, returnType: ['a', 'b'] })).toThrow(/^Type\.content: takes .*, not \["a","b"\]$/);
 	});
 
 	it('is a union of types when built as one', () => {
@@ -78,7 +78,7 @@ describe.each(engines)('an array where one type goes ($nodeStorage storage)', ({
 
 	it('is refused where an except clause takes one exception or a list of them', () => {
 		// @ts-expect-error an exception goes here, or a list built as one
-		expect(() => build.exceptClause({ exception: ['A', 'B'], body: rest.body })).toThrow('cannot resolve value');
+		expect(() => build.exceptClause({ exception: ['A', 'B'], body: rest.body })).toThrow('ExceptClauseException.content: takes except_clause_exception_named, except_clause_exception_list, not ["A","B"]');
 	});
 });
 
@@ -110,7 +110,7 @@ describe.each(engines)("an array as an item that is a kind of one child ($nodeSt
 	const { build } = engine;
 
 	it('is refused, not cut short', () => {
-		expect(() => build.withClauseBare(['a', 'b'] as never, ['c'] as never)).toThrow('cannot resolve value');
-		expect(() => build.withClauseBare([['a', 'b']] as never)).toThrow('cannot resolve value');
+		expect(() => build.withClauseBare(['a', 'b'] as never, ['c'] as never)).toThrow('WithItem.value: takes expression, not ["a","b"]');
+		expect(() => build.withClauseBare([['a', 'b']] as never)).toThrow('WithItem.value: takes expression, not ["a","b"]');
 	});
 });

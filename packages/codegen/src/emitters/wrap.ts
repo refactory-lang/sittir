@@ -9,11 +9,13 @@ import { envelopeListOf, envelopesOverList } from './node-projection.ts';
 import type { AssembledNode } from '../compiler/model/node-map.ts';
 import { storedTextKinds } from './built-from-text.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
+import { placedAt } from './place.ts';
 import { withHoists, groupSeatMembers, groupSeatReaders, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaInnerImports, triviaPositionsOf, listReadLines, listReadPostlude, listSelfViewParts, nodeMemberParts, ownerViewParts, receivedMembers, seatedSetters, triviaSides, type HeldLocal, type SetterEntry, type TriviaPositions } from './node-members.ts';
 import { DELIMITER_IMPORT, collectAliasTargetToSourceMap, isMultiple, finalSeatOf, slotListTypeOf, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, spelledReadExpr, spelledReadImports } from './shared.ts';
 import { isSlotBearingCompound } from '../compiler/model/shared.ts';
 import { formDefinedProperties } from '../compiler/model/refine-forms.ts';
-import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
+import { chainReadsAsList } from '../compiler/model/held-lists.ts';
+import { wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { setAcrossArms, itemsOptionsOf, leadingOptionsSet, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, loneItemDelimiter, objectMembersOf, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
 import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
 import { errorKindEntry, kindEnumEntryOf, kindIdRef } from './kind-discriminant.ts';
@@ -650,7 +652,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 				params: `...v: ${restType}`,
 				body: leadingOptionsSet(
 					itemsOptions?.slot === f ? itemsOptions.keys : [],
-					(items) => acrossArms(items, (cleared) => `${wrapFn}({ ...$edited(data), ${cleared}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, items, nodeMap, kindEntries, node.typeName))}${lone === undefined ? '' : `, _delimiter: ${lone.dropped(items, 'data._delimiter')} ? undefined : data._delimiter`} }, tree)`),
+					(items) => acrossArms(items, (cleared) => `${wrapFn}({ ...$edited(data), ${cleared}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, placedAt(node, f, items, nodeMap, 'RAW.'), nodeMap, kindEntries, node.typeName))}${lone === undefined ? '' : `, _delimiter: ${lone.dropped(items, 'data._delimiter')} ? undefined : data._delimiter`} }, tree)`),
 					'v'
 				)
 			};
@@ -668,7 +670,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 				? storageCallExpr('v', slotStorageCoercion(f, nodeMap, kindEntries, false), false)
 				: branch?.options.includes(method) === true && f.optionDefaultArm !== undefined
 					? `(v ?? ${asciiJson(f.optionDefaultArm)})`
-					: 'v';
+					: placedAt(node, f, 'v', nodeMap, 'RAW.');
 		const setOf = (cleared: string): string =>
 			`${wrapFn}({ ...$edited(data), ${cleared}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, blankFromInput(hasBlankArm(f), input), nodeMap, kindEntries, node.typeName))}${branchDefaults} }, tree)`;
 		const set = acrossArms('v', setOf);

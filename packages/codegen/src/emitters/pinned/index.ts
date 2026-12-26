@@ -4,6 +4,7 @@ import type { EmitDiagnostic, EmitInputs, EmitModule, EmitOutput, EmitRequest } 
 import { PinnedGap } from './code.ts';
 import type { PinnedBuilders, PinnedKinds, PinnedPrint, PinnedRead, PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
 import { emitApi, emitBackend, emitRenderEngine } from './engine-modules.ts';
+import { emitCoerce } from './coerce.ts';
 import { emitConsts } from './consts.ts';
 import { emitKinds } from './kinds.ts';
 import { emitUtils } from './utils.ts';
@@ -67,7 +68,7 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/factories/overlays/routes.ts': emitTypes,
 	'src/factories/overlays/groups.ts': emitTypes,
 	'src/factories/overlays/ir.ts': emitTypes,
-	'src/factories/coerce.ts': emitTypes,
+	'src/factories/coerce.ts': emitCoerce,
 	'src/factories/loose.ts': emitTypes,
 	'src/factories/strict.ts': emitTypes,
 	'src/ir.ts': emitTypes,

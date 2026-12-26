@@ -257,7 +257,7 @@ export function editGroupLift(rule: RuntimeRule, edit: (body: RuntimeRule) => Wa
 	if (!edited.matched) return { rule, matched: false };
 	const copy = lift.copy;
 	if (copy !== undefined) return { rule: asLiftReference(rule, enteredCopy(rule, copy, () => edited.rule)), matched: true };
-	wireSetLiftBody(lift.name, edited.rule);
+	wireSetLiftBody(lift.name, edited.rule, body);
 	return { rule, matched: true };
 }
 

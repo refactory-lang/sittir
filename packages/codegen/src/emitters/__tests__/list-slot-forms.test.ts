@@ -18,10 +18,10 @@ const UPSTREAM = {
 	].join(', ')
 };
 
+const LIST_BY_DEFAULT = "edits: { holder: { '0': arm.default } }";
+
 it('a list slot names the concrete members of a supertype form as whole values', async () => {
-	const raw = await evaluateTempGrammar(UPSTREAM, '');
-	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
-	const text = emitFactories({ grammar: 'demo', nodeMap, generatedIdTables });
+	const text = await emitDemo(UPSTREAM, LIST_BY_DEFAULT);
 	const forms = [...text.matchAll(/forms: \[([^\]]*)\]/g)].map((found) => found[1]!);
 	expect(forms).not.toEqual([]);
 	for (const list of forms) {
@@ -29,6 +29,10 @@ it('a list slot names the concrete members of a supertype form as whole values',
 		expect(list).toContain('Generic');
 		expect(list).not.toContain('Annotation');
 	}
+});
+
+it('a slot that holds a list beside kinds of equal rank takes no items', async () => {
+	expect(await emitDemo(UPSTREAM)).not.toContain('forms: [');
 });
 
 const ENUM_UPSTREAM = {
@@ -43,8 +47,8 @@ const ENUM_UPSTREAM = {
 	].join(', ')
 };
 
-async function emitDemo(upstream: Parameters<typeof evaluateTempGrammar>[0]): Promise<string> {
-	const raw = await evaluateTempGrammar(upstream, '');
+async function emitDemo(upstream: Parameters<typeof evaluateTempGrammar>[0], config = ''): Promise<string> {
+	const raw = await evaluateTempGrammar(upstream, config);
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	return emitFactories({ grammar: 'demo', nodeMap, generatedIdTables });
 }
@@ -57,7 +61,7 @@ it('a list slot names the stored members of an enum form as whole numbers, thoug
 });
 
 it('a list slot names no whole numbers when every form is a node', async () => {
-	expect(await emitDemo(UPSTREAM)).not.toContain('units: [');
+	expect(await emitDemo(UPSTREAM, LIST_BY_DEFAULT)).not.toContain('units: [');
 });
 
 const nestedIn = (statement: string) => ({
@@ -89,12 +93,14 @@ const inParentheses = (content: string) => ({
 	].join(', ')
 });
 
-it('a slot read through a wrapper that takes a list as well says when that wrapper can stand in itself', async () => {
-	const setter = (text: string): string | undefined => /return hoistedWith\(node, "value", .*?TSKindId\.Wrapped(?:, undefined, (?:true|false))?\);/.exec(text.replace(/\s+/g, ' '))?.[0];
-	const nested = setter(await emitDemo(inParentheses('$.word, $.wrapped, $.exprs')));
+it('a slot read through a wrapper that takes a list by default says when that wrapper can stand in itself', async () => {
+	const setter = (text: string): string | undefined => /return hoistedWith\(node, "value", .*?\[TSKindId\.Wrapped\], \[[^\]]*\](?:, undefined, (?:true|false))?\);/.exec(text.replace(/\s+/g, ' '))?.[0];
+	const beside = inParentheses('$.word, $.wrapped, $.exprs');
+	const nested = setter(await emitDemo(beside, "edits: { wrapped: { '1/2': arm.default } }"));
 	expect(nested).toContain("make:");
-	expect(nested).toMatch(/TSKindId\.Wrapped, undefined, true\);$/);
+	expect(nested).toMatch(/\[TSKindId\.Wrapped\], \[TSKindId\.Exprs\], undefined, true\);$/);
+	expect(setter(await emitDemo(beside))).not.toContain('make:');
 	const flat = setter(await emitDemo(inParentheses('$.word, $.exprs')));
 	expect(flat).toContain("make:");
-	expect(flat).toMatch(/TSKindId\.Wrapped\);$/);
+	expect(flat).toMatch(/\[TSKindId\.Wrapped\], \[TSKindId\.Exprs\]\);$/);
 });

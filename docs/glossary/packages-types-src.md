@@ -22,7 +22,7 @@ Walks a polymorph's sibling leads in the runtime's order and, for the first lead
 
 ### `packages/types/src/full-form.ts::SiblingLeadRefusal`
 
-The compile-time form of `refuseSiblingLead`: a full-form coercer's input is `I & SiblingLeadRefusal<I, …>`, so a literal whose interior starts the way a sibling arm does is refused while it is being typed. A plain `string` and a config object pass unchanged and are checked at runtime.
+The compile-time form of a loose builder's sibling-lead check (`SlotFunctions.leads`): a full-form coercer's input is `I & SiblingLeadRefusal<I, …>`, so a literal whose interior starts the way a sibling arm does is refused while it is being typed. A plain `string` and a config object pass unchanged and are checked at runtime.
 
 ### `packages/types/src/full-form.ts::AllOf`
 
@@ -212,6 +212,10 @@ The item type of a slot's read when the slot is a list, else the read itself. A 
 
 Whether two types are identical, by comparing two generic signatures that differ only in `A` and `B`. The comparison is between function types, which are not generic objects, so it resolves even while `A` and `B` are still deferred type parameters. It is the one identity test of `@sittir/types`: `RenderOptionsCheck` skips its check on it, and the refusal walk stops on it (`Refusals`). It lives in a module the package does not re-export, so it is not public. type-fest's `IsEqual` is not used in its place: it first tests assignability both ways, which does not resolve while `A` and `B` are deferred type parameters, so a caller generic over the language could no longer forward options typed `API['options']`, and across the refusal walk it costs about nine percent more instantiations.
 
+### `packages/types/src/type-utils.ts::IsKindConstant`
+
+Whether a number's type is a member of a grammar's kind enum and not a plain number. An enum member's text form reads back as a plain literal, which is another type than the member; for a plain literal both are the same. The types ask it to refuse a kind constant where a slot takes a number, because at run time the two are one value.
+
 ### `packages/types/src/engine-api.ts::EngineOptions`
 
 An engine's options, grouped by concern: the API selection (`ApiSelection`, which requires `api` for every mode except the default) and the other settings (`EngineSettings`). It is a type alias, not an interface.
@@ -272,6 +276,10 @@ Marks a kind that reads as a list, a separated list or a list owner: the item ty
 
 Marks a slot that holds a list, carrying the arguments of the kind its setter builds (`Args`, that kind's `BuildArgs`). Stamped per slot under the reserved `$listSlots` key of `__slotHints__`. The slot's setter (`ItemsSetter`) takes the same arguments as that kind's strict builder, so `$with.<slot>` is that builder. The kind is either the slot's own list kind or the list a chain of wrappers holds (`hoistedListKind`); a builder whose sole slot repeats counts as a list (`buildsFromItems`). When a wrapper above the list is optional, `Args` adds `[]`, so the empty call drops the optional wrapper. An empty array is among `Args` where it builds something. Where it leaves an optional slot out, `Cleared` is true instead, and the slot of the result reads as `undefined`. The whole node and, on an optional slot, no argument stay separate setter forms.
 
+### `packages/types/src/node-surface.ts::ArrayArgs`
+
+Of a builder's argument lists, those that are one array of items. A setter whose slot takes a single value reads only an array as items, so it offers these and not the spread form.
+
 ### `packages/types/src/node-surface.ts::FlatShapesOf`
 
 The flattened members of a seated node, one shape per seat, intersected; both the `Bound` and the `Parsed` alias of a seated kind add it to their surface. A required seat has one shape, present. An optional seat is the union of a present and an absent shape. Each flattened field is a property whose value is its reader: a function on the present shape and `undefined` on the absent one, so a plain property check narrows the whole shape, siblings included (`if (block.matchArms !== undefined) block.lastArm()`); `$has` (`FlatHas`) narrows it the same way, and also answers a flattened key that a node holds whatever its type.
@@ -296,7 +304,65 @@ The vocabulary flags a node type's kind declares, read from its `__flags__`, whi
 
 ### `packages/types/src/node-surface.ts::SlotHintsOf`
 
-The slot hints of a kind interface with the reserved `$listView` and `$listSlots` entries removed, so a setter is produced per slot and never for those facts.
+The slot hints of a kind interface with the reserved entries (`$listView`, `$listSlots`, `$placed`, `$flat`, `$branch`, `$clears`) removed, so a setter is produced per slot and never for those facts.
+
+### `packages/types/src/node-surface.ts::PlacedHint`
+
+What the builder takes at a slot (`Input`, the slot's type in the loose config, texts and configs included), and the kind ids among it that it puts into a kind the slot holds, given alone (`Alone`) and in an array (`Items`). Stamped per slot under the reserved `$placed` key of `__slotHints__`, for a slot that takes more than it holds. A setter takes the nodes of `Input` and these ids, and puts each into the kind the builder puts it into; the texts, numbers and configs of `Input` go to the builder alone.
+
+The ids are listed apart because `Input` can't give them back: next to `number`, TypeScript folds a kind id into it.
+
+### `packages/types/src/node-surface.ts::PlacedAt`
+
+The nodes and kind ids a slot's builder puts into a kind the slot holds, given alone. The slot's setter takes them too.
+
+### `packages/types/src/node-surface.ts::PlacedItemAt`
+
+The nodes and kind ids a slot's builder takes as items of an array.
+
+### `packages/types/src/node-surface.ts::PlacedItems`
+
+The arrays a slot's builder takes, with only the nodes and kind ids of their items left.
+
+### `packages/types/src/node-surface.ts::OpenItemsSetter`
+
+A list slot's setter for an array that may turn out empty, `names.map(…)` say, where an empty one leaves the slot out: the slot of the result then reads as the list or `undefined`. A list literal and an array known to hold an item go to the setter's own rows, whose result says that the slot is set.
+
+### `packages/types/src/node-surface.ts::PlacedList`
+
+The arrays a slot's builder takes (`PlacedItems`). Where an empty array leaves the slot out, the array has at least one item (`SettingItems`).
+
+### `packages/types/src/node-surface.ts::SettingItems`
+
+A list type as the setter of a slot takes it that an empty array leaves out: with at least one item, since the setter's result says that the slot is set. An array of unknown length may be empty, so `OpenItemsSetter` takes it there. Every other slot takes the list as it is. A slot whose array may be empty or a list with a fixed last item, like rust's match arms, has two list types, and each is answered by itself: together they would take the items in any order.
+
+### `packages/types/src/node-surface.ts::AdmitsList`
+
+A setter of one array of items. The array is inferred as a tuple, so an item type that holds only for the last item (`[...A[], A | B]`) is checked by position.
+
+### `packages/types/src/node-surface.ts::PlacedRows`
+
+`PlacedList` as a setter's arguments: the array, or its items one by one where the setter's own rows (`Rows`) take items so. The array is a `ListItems`: a list node reads as an array of its items, so a bare array type would take a list node of another kind, which the builder refuses.
+
+### `packages/types/src/node-surface.ts::SetterInput`
+
+What a setter of one value takes: the slot's own input and the nodes and kind ids placed there (`PlacedAt`). An array in the input takes no list node (`ArraysAsItems`).
+
+### `packages/types/src/node-surface.ts::ArraysAsItems`
+
+A type with each array in it as a `ListItems`, so that no list node passes for one. An empty array is written `readonly never[]`, which only `[]` fits: beside `readonly []`, whose length is a literal, TypeScript tells the arrays of the union apart by `length` and then compares the rest member by member, where a tuple's last item is not one, so rust's match arms would pass without the last one.
+
+### `packages/types/src/node-surface.ts::KeyInput`
+
+What the setter of a flattened key takes: `SetterInput`, and the arrays the builder takes there.
+
+### `packages/types/src/node-surface.ts::NodeIn`
+
+The nodes among a slot's builder input. It is a conditional type of its own, since `Extract` in its place writes a declaration that refers to itself.
+
+### `packages/types/src/node-surface.ts::AdmittedReads`
+
+The narrowed readers of a value a setter is given, each with the type the slot admits. It is exported because the declaration files of the grammar packages name it: without a name, the declaration of a setter over a narrowed list refers to itself and can't be written.
 
 ### `packages/types/src/node-surface.ts::ListViewOf`
 
@@ -344,11 +410,11 @@ What an input admits where it names a node: each member with a numeric `$type` b
 
 ### `packages/types/src/node-surface.ts::ValueSetter`
 
-A slot setter: one value admitted through `Admit` (for a repeated slot, its items as rest arguments or one array of them, each admitted the same way, a never-empty slot's items being `NonEmptyArgs` through `RestItems`), and no argument to clear an optional slot. It is generic over the value (`AdmitsOne`, `AdmitsEach`), so it refuses an untyped node, and a word whose literal text the slot refuses (`RefuseUndeclared` against `RefusedWordsAt<Of, K>`). Otherwise `$with.<slot>` takes what the builder's matching input takes, and the generated builders refuse an untyped node the same way.
+A slot setter: one value admitted through `Admit` (for a repeated slot, its items as rest arguments or one array of them, each admitted the same way, a never-empty slot's items being `NonEmptyArgs` through `RestItems`), and no argument to clear an optional slot. It is generic over the value (`AdmitsOne`, `AdmitsEach`), so it refuses an untyped node, and a word whose literal text the slot refuses (`RefuseUndeclared` against `RefusedWordsAt<Of, K>`). Otherwise `$with.<slot>` takes every node, kind id and array of them that the builder takes for the slot (`SetterInput`); texts, numbers and configs go to the builder alone. The generated builders refuse an untyped node the same way.
 
 ### `packages/types/src/node-surface.ts::ItemsSetter`
 
-A list slot's setter, generic over its arguments (`const A extends Args`), where `Args` is the `BuildArgs` of the kind the slot's setter builds, carried by `ListSlotHint`. The setter therefore takes exactly what that kind's strict builder takes: its items, or one array of them, each with or without the options first. `RefusingInput` refuses an untyped item, and `RefuseLoneList` a lone array that is not the item list. The slot's whole node and, on an optional slot, no argument are the other signatures of `SlotSetterOf`.
+A list slot's setter, generic over its arguments (`const A extends Args`), where `Args` is the `BuildArgs` of the kind the slot's setter builds, carried by `ListSlotHint`. The setter therefore takes what that kind's strict builder takes: its items, or one array of them, each with or without the options first. It also takes the nodes and kind ids that the slot's own builder takes there (`PlacedRows`). `RefusingInput` refuses an untyped item, and `RefuseLoneList` a lone array that is not the item list. The slot's whole node and, on an optional slot, no argument are the other signatures of `SlotSetterOf`.
 
 ### `packages/types/src/node-surface.ts::ListOptions`
 
@@ -356,7 +422,7 @@ A list's options bag where a caller passes it: a list slot's setter and a genera
 
 ### `packages/types/src/node-surface.ts::SlotSetterOf`
 
-A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`. Where an empty array leaves the slot out (`ListSlotHint`'s `Cleared`), `ClearingSetter` takes it. It stands between the two, because a value typed `any` picks the first signature and `SetterResults` reads the last.
+A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`. Where an empty array leaves the slot out (`ListSlotHint`'s `Cleared`), `ClearingSetter` takes it, and `OpenItemsSetter` one that may be empty. They stand between the two, because a value typed `any` picks the first signature and `SetterResults` reads the last.
 
 ### `packages/types/src/node-surface.ts::WithNode`
 
@@ -928,7 +994,7 @@ The match-arm clause of rust's declarations: an arm's `attributes`.
 
 ### `packages/types/src/vocabulary/features/complex-numbers/pattern.ts::Pattern::Expression::Binary::Arithmetic`
 
-The `pattern.expression.binary.arithmetic` node: python's complex-number pattern, `case 1+2j:`, which `ast` reads as a `MatchValue` holding a `BinOp`. It holds `real` and `imaginary`, and `negative` when the real part is negated; `.add` and `.subtract` name the operator.
+The `pattern.expression.binary.arithmetic` node: python's complex-number pattern, `case 1+2j:`, which `ast` reads as a `MatchValue` holding a `BinOp`. It holds the two numbers as `left` and `right`, as every binary operation does, and `negative` when the left one is negated; `.add` and `.subtract` name the operator.
 
 ### `packages/types/src/vocabulary/identifier.ts::Identifier::Qualified`
 
@@ -1066,11 +1132,19 @@ A builder's parameter takes only what the slot holds, a node or a config alike a
 
 What text and scalars build depends on the grammar and not on the builder, so it is not spelled at each builder: `Facts` is the grammar's one table (the generated `FoldFacts`), and a config nested in a slot is read from the same table as the outer one. `Depth` counts the configs of folds opened on the way down. A fold's loose config holds its own kind again, so without a limit TypeScript would expand it without end; past `MaxFoldDepth` a config reads as the slot's node of its fold.
 
-A slot whose read is a list goes to `FoldList`, any other to `FoldValue`. Some node types are list-like, so `ListIn` counts only the members with no `$type`. A value typed `any` reads as `any`, so it passes in a narrower place as it does everywhere.
+A slot whose read is a list goes to `FoldList`, any other to `FoldValue`, through `FoldThrough` for a slot that reads through a wrapper. Some node types are list-like, so `ListIn` counts only the members with no `$type`. A value typed `any` reads as `any`, so it passes in a narrower place as it does everywhere.
+
+### `packages/types/src/node-surface.ts::FoldThrough`
+
+What a slot that reads through a wrapper reads from the wrapper passed whole: what the wrapper's own accessor gives, so a list built one step before keeps what it was given. `Slot.through` names that accessor by the wrapper's kind id. Any other value reads as `Otherwise`.
 
 ### `packages/types/src/node-surface.ts::FoldList`
 
-What a list slot reads from the value given for it. A tuple keeps its length and each item's own read, taken apart by first and rest because a mapped type over a tuple that carries a marker is no longer a tuple. An array with no items reads as `undefined` where it leaves the slot absent, and as an empty list elsewhere, which a slot that needs an item doesn't take. An array of unknown length may be either (`FoldArray`). One value given alone is a list of that value. A node that is not one of the slot's items is the list node or the wrapper passed whole, so it reads as the slot's own read. The read is `readonly`, as the kind's accessor declares it: without that, the kind's bound node would not be assignable to what its builder returns.
+What a list slot reads from the value given for it. A tuple keeps its length and each item's own read. A spread between a first and a last item of unknown count (`FoldEnded`) keeps the last item's read apart from the others'. A slot left out reads as `undefined`, or as an empty list where the slot's read may be empty and has no `undefined`. An array with no items reads as `undefined` where it leaves the slot absent, and as an empty list elsewhere, which a slot that needs an item doesn't take. An array of unknown length may be either (`FoldArray`). One value given alone is a list of that value. A node that is not one of the slot's items is the list node or the wrapper passed whole, so it reads as the slot's own read. The read is `readonly`, as the kind's accessor declares it: without that, the kind's bound node would not be assignable to what its builder returns.
+
+### `packages/types/src/node-surface.ts::FoldEnded`
+
+The list an array of unknown length with a last item (`[...items, last]`) reads as: never empty, and ending in the last item's read. Where that read is one of the others', the position says nothing more, and the list reads as a non-empty array.
 
 ### `packages/types/src/node-surface.ts::FoldItem`
 
@@ -1112,15 +1186,15 @@ What a number, bigint or boolean builds at a slot: the slot's leaves whose scala
 
 ### `packages/types/src/node-surface.ts::AfterOptions`
 
-The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor a number or boolean, nor an array, nor `undefined`: the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names.
+The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor a number or boolean, nor an array, nor `undefined`, nor a config that holds the list's own key (`Slot`): the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names. The key is asked about in the last branch, as `Slot extends keyof Head`: beside the others in one test, TypeScript would cross every item with an object that holds the key.
 
 ### `packages/types/src/node-surface.ts::FoldSelf`
 
-What a builder over one slot or one list hands back unchanged when it is given alone. For most folds it is a node or config of the fold. A fold that holds its own kind (`SelfHeld`) hands back only the config: go's `pointerType(pointerType('T'))` is a pointer to a pointer, so a node given to it is the slot's value. The generator passes the flag by the test that decides the builder's own check (`emitters/shared.ts::holdsOwnKind`).
+What a builder over one slot or one list hands back unchanged when it is given alone. For most folds it is a node or config of the fold. A fold that holds its own kind (`SelfHeld`) hands back only the config: go's `pointerType(pointerType('T'))` is a pointer to a pointer, so a node given to it is the slot's value. The generator passes the flag by the test that decides the builder's own check (`compiler/model/held-lists.ts::holdsOwnKind`).
 
 ### `packages/types/src/node-surface.ts::FoldItems`
 
-The type-level side of how a generated list builder finds its items: after a leading options object (`AfterOptions`), in one array, or under the list's key in a lone config. It gives a config of the one slot instead of a read, so a list builder's result goes through the same `FoldBuilt` as every other fold builder's. A lone node with a `$type` is an item unless its kind is the fold's own, since the builder hands back a node of its own kind and never reads it as its items. `Keyed` is a parameter because a builder that takes options takes no config under its key.
+The type-level side of how a generated list builder finds its items: after a leading options object (`AfterOptions`), in one array, or under the list's key in a lone config. It gives a config of the one slot instead of a read, so a list builder's result goes through the same `FoldBuilt` as every other fold builder's. A lone node with a `$type` is an item unless its kind is the fold's own, since the builder hands back a node of its own kind and never reads it as its items. `Keyed` is a parameter because not every list builder takes a config under its key.
 
 It spells the arguments by their parts (`readonly [Head, ...Rest]`, `readonly [Only]`) and not as `A`, because in the true branch of a condition TypeScript intersects a type parameter with what it was tested against. Where the head is a union, each member would then be crossed with the whole tuple, and the list would read as one of unknown length that no slot takes.
 
@@ -1912,7 +1986,7 @@ The `Statement` namespace of counted loops. It groups the `Loop` namespace. The 
 
 ### `packages/types/src/vocabulary/features/counted-loops/statement.ts::Statement::Loop`
 
-The `Loop` namespace of counted loops. It groups the `Counted` arm, a loop with `initializer`, `condition`, optional `increment` and optional `statements` slots, claimed by the `t` claim tag. The namespace declares no slots of its own.
+The `Loop` namespace of counted loops. It groups the `Counted` arm, a loop whose `initializer`, `condition`, `increment` and `statements` slots may each be left out, since `for (;;)` writes none of the first three. The namespace declares no slots of its own.
 
 ### `packages/types/src/vocabulary/features/error-propagation/statement.ts::Statement`
 
@@ -2072,7 +2146,31 @@ The block unsafe-code adds beneath `statement.block`.
 
 ### `packages/types/src/vocabulary/input.ts::BuildInput`
 
-The input type of the build for path `P` in grammar `G`: the input of what reads as that path (`FormsRead`), with its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms.
+The input type of the build for path `P` in grammar `G`: its structure (`StructureInput`), or its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms.
+
+### `packages/types/src/vocabulary/input.ts::StructureInput`
+
+A path's input as a structure: the input of what reads as that path (`FormsRead`), without the bare text a path made of text also takes. A build's item types name it where the slot takes no bare text (`ExactSet::structured`): the pieces of a python f-string, where `'a'` could be the string's text or an expression.
+
+### `packages/types/src/vocabulary/input.ts::AtSlot`
+
+What a map member `F` that is keyed by path and then by slot states for member `M` of the read `R`, or `None` where it states nothing. `Decided`, `Tails`, `Narrowings` and `BareText` are this over their own map members.
+
+### `packages/types/src/vocabulary/input.ts::BareText`
+
+The path a bare text stands for at member `M` of the read `R`, from the map's `bareTexts`, or `never` where the member takes none.
+
+### `packages/types/src/vocabulary/input.ts::HoldsOneAtMost`
+
+Whether a list type is an `AtMostOneArray` and no tuple of a known length. `MemberInput` makes the input of such a list by name (`AtMostOneInput`): mapped over its keys, its `length` would become a member like any other, and the list a plain one.
+
+### `packages/types/src/vocabulary/input.ts::AtMostOneInput`
+
+What a build takes for a list a read gives as `AtMostOneArray`: any array whose length the compiler doesn't know, and one known to hold no more than one item. `'1'?: never` refuses a written-out second item, and `'0'` makes the compiler read a literal as a tuple, so that it sees one. A second item in an array of unknown length is refused by the build, by name.
+
+### `packages/types/src/vocabulary/input.ts::TakesOneAtMost`
+
+Whether a list of an input type is an `AtMostOneInput`: it declares the member `'1'` as a tuple of two does, but no item there.
 
 ### `packages/types/src/vocabulary/input.ts::PathInput`
 
@@ -2108,7 +2206,7 @@ One slot of `ArmInput`: the vocabulary's slot type `V` with its values replaced 
 
 ### `packages/types/src/vocabulary/input.ts::ArmItems`
 
-A list type `A` with each item replaced by `E`, its shape kept: a mapped type over the list's own keys, so `readonly [X, ...X[]]` becomes `readonly [E, ...E[]]` and `readonly X[]` becomes `readonly E[]`, distributing over a union of lists. `ArmSlot` narrows a list slot through it, which keeps the length a vocabulary list requires (`NonEmptyArray`, `TwoOrMoreArray`). The vocabulary's lists hold one item type throughout, so replacing every position with `E` loses no positional distinction.
+A list type `A` with each item replaced by `E`, its shape kept: a mapped type over the list's own keys, so `readonly [X, ...X[]]` becomes `readonly [E, ...E[]]` and `readonly X[]` becomes `readonly E[]`, distributing over a union of lists. `ArmSlot` narrows a list slot through it, which keeps the length a vocabulary list requires (`NonEmptyArray`, `TwoOrMoreArray`). A list of one item at most is rebuilt as `AtMostOneInput` (`TakesOneAtMost`). The vocabulary's lists hold one item type throughout, so replacing every position with `E` loses no positional distinction.
 
 ### `packages/types/src/vocabulary/input.ts::InputLists`
 
@@ -2144,6 +2242,22 @@ The forms the grammar's map states at a path under `$arms`, for the named arms.
 
 What reads as the path `P`, by its forms: the whole path's where `A` is `never`, else those of the arms `A` names. `Read` and the input types take it, so a place's read and its input follow the same arms.
 
+### `packages/types/src/vocabulary/map.ts::Structure`
+
+A path's read as a structure, without the bare text (`Valued`) that `Read` adds for a path made of text. The map writes it at a slot that never reads a bare text (`ExactSet::structured`), so a read's type says which places hold `'a'` and which hold `{ $path, $value: 'a' }`.
+
+### `packages/types/src/vocabulary/map.ts::GrammarMap::bareTexts`
+
+For each path and slot that has no text of its own and yet takes a bare text, the path that text stands for (`ExactSet::textPath`): python's `literal.string` takes `elements: ['a']` as `literal.string.text`. A slot of a string with interpolations has no entry, since a bare text there could be its text or an expression.
+
+### `packages/types/src/vocabulary/map.ts::GrammarMap::onlyTexts`
+
+The paths that read as a text alone, although the vocabulary gives them a structure, with their texts: typescript's `expression.meta` reads as `'import.meta'` or `'new.target'`. No structure of such a path builds, so its `$forms` is `never`.
+
+### `packages/types/src/vocabulary/map.ts::OnlyText`
+
+The texts of a path that reads as a text alone (`GrammarMap::onlyTexts`), else `never`. `Read` and `BuildInput` take them in. It looks the path up by its key and tests no form, so that a type generic over the path can still index the read.
+
 ### `packages/types/src/vocabulary/map.ts::FormMisfit`
 
 A path's forms that name a member the path lacks, or narrow one to a type outside it: one misfit per member, and one for something that is no `Form`, reported at the member `N` (`$forms`, or `$arms.<name>` for an arm).
@@ -2158,7 +2272,7 @@ For a type `D` shaped `{ $path; $value: string }`, the text input of that path. 
 
 ### `packages/types/src/vocabulary/map.ts::Form`
 
-One build arm's form of a path, as a grammar map's `$forms` states it: `R` the members the arm requires present, `A` those it requires absent, `M` members it narrows to the types the arm admits, `N` the list members it requires to hold at least one item, and `T` those it requires to hold at least two. `Formed` applies a path's forms to its read and its input, so on both a member in `N` is a `NonEmptyArray` and one in `T` a `TwoOrMoreArray`.
+One build arm's form of a path, as a grammar map's `$forms` states it: `R` the members the arm requires present, `A` those it requires absent, `M` members it narrows to the types the arm admits, `N` the list members it requires to hold at least one item, `T` those it requires to hold at least two, and `O` those that hold one item at most. `Formed` applies a path's forms to its read and its input, so on both a member in `N` is a `NonEmptyArray` and one in `T` a `TwoOrMoreArray`, one in `O` an `AtMostOneArray`, and one in both `N` and `O` a tuple of one.
 
 ### `packages/types/src/vocabulary/map.ts::NonEmptyOf`
 
@@ -2168,13 +2282,25 @@ A list type as a `NonEmptyArray` of its items; any other type unchanged. A union
 
 A list type as a `TwoOrMoreArray` of its items; any other type unchanged, as `NonEmptyOf` leaves it.
 
+### `packages/types/src/vocabulary/map.ts::AtMostOneOf`
+
+A list type as an `AtMostOneArray` of its items; any other type unchanged, as `NonEmptyOf` leaves it.
+
+### `packages/types/src/vocabulary/map.ts::OneOf`
+
+A list type as the tuple of one of its items; any other type unchanged.
+
 ### `packages/types/src/vocabulary/map.ts::MemberOf`
 
 The type a form gives a member before its item count is applied: the form's own narrowed type where the form narrows the member in `M`, else the read's, without `undefined`.
 
 ### `packages/types/src/vocabulary/map.ts::FilledMembers`
 
-The members a form names in `N` or `T`, each required and typed `NonEmptyOf` or `TwoOrMoreOf` its type (`MemberOf`). A form with neither leaves its members as they are.
+The members a form names in `N` or `T`, each required and typed `NonEmptyOf` or `TwoOrMoreOf` its type (`MemberOf`). A member in `N` that holds one item at most is a tuple of one (`OneOf`). A form with neither leaves its members as they are.
+
+### `packages/types/src/vocabulary/map.ts::SingleMembers`
+
+The members a form names in `O` alone, each typed `AtMostOneOf` its type. One the form also requires is present, and any other stays as optional as the path declares it. A member the form names in `N` too is `FilledMembers`'.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/index.ts::ScopedVisibility`
 
@@ -2448,6 +2574,10 @@ The config objects among `C`, the members that are objects and not built nodes. 
 
 The list a rule that needs two items holds: two or more, never one (`readonly [T, T, ...T[]]`). A read of such a list and its slot type are this, as a never-empty list's are `NonEmptyArray`.
 
+### `packages/types/src/index.ts::AtMostOneArray`
+
+The list of a slot whose build route seats one item: that item, or none (`readonly T[] & { readonly length: 0 | 1 }`). It is no union of `[]` and `[T]`, because reads give it: `includes` on that union takes nothing but `never`, and this is one array type whose methods take a `T`. An input takes more (`AtMostOneInput`): an array of unknown length too.
+
 ### `packages/types/src/index.ts::TwoOrMoreArgs`
 
 The arguments of a list whose rule needs two items, as a builder's or setter's rest parameter takes them: two or more, known from either end (`[T, T, ...T[]] | [...T[], T, T]`), as `NonEmptyArgs` is for one. The one-item call and the one-array-of-one call are refused in every form the list takes.
@@ -2510,11 +2640,31 @@ The array-creation-expressions expression of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/array-creation-expressions/expression.ts::Expression::Collection`
 
-The `Collection` namespace of array creation expressions. Its `List` member adds `lengths` to `expression.collection.list`: the length of each dimension an array creation gives (Java's `new int[3][4]`), as javac's `JCNewArray.dims`. The namespace declares no kind of its own.
+The `Collection` namespace of array creation expressions. Its `List` member adds `lengths` to `expression.collection.list`: the length of each dimension an array creation gives (Java's `new int[3][4]`), as javac's `JCNewArray.dims`. A length whose brackets have attributes of their own is a `type.element.dimension` that holds it (`new int @A [3]`). The namespace declares no kind of its own.
 
 ### `packages/types/src/vocabulary/features/array-creation-expressions/index.ts::ArrayCreationExpressions`
 
-The array-creation-expressions feature: a new array, created with the length of each of its dimensions. It adds the `lengths` member of `expression.collection.list`. Java holds it, and on paper C# and C++.
+The array-creation-expressions feature: a new array, created with the length of each of its dimensions. It adds the `lengths` member of `expression.collection.list` and the `length` of a `type.element.dimension`. Java holds it, and on paper C# and C++.
+
+### `packages/types/src/vocabulary/features/array-creation-expressions/type.ts::Type`
+
+The dimension's member under array creation: `length`, the length its brackets give (Java's `new int @A [3]`).
+
+### `packages/types/src/vocabulary/features/array-dimensions/index.ts::ArrayDimensions`
+
+The array-dimensions feature: pairs of brackets that stand apart from the element type, one item for each pair (Java's `int a[][]`, `int f()[]` and `new int[3][]`), and the attributes of a pair (`int @A []`). It gates the path `type.element.dimension`, adds the `dimensions` members, and gives an array type the `attributes` of its own pair. Java holds it, and on paper C# and C++.
+
+### `packages/types/src/vocabulary/features/array-dimensions/declaration.ts::Declaration`
+
+The members array dimensions add to declarations: `dimensions`, the pairs of brackets written after the name of a parameter, a variable or a method, which can't join the type written before it, each a `type.element.dimension`. Their number is the list's length.
+
+### `packages/types/src/vocabulary/features/array-dimensions/expression.ts::Expression`
+
+The member array dimensions add to `expression.collection.list`: `dimensions`, the pairs of brackets of a new array that give no length: those after the lengths (`new int[3][]`), or all of them where an initializer follows.
+
+### `packages/types/src/vocabulary/features/array-dimensions/type.ts::Type`
+
+What array dimensions add to types. `type.element.dimension` is one pair of brackets with its `attributes`, a part of a type and no type by itself. `type.expression.collection.list` gains `attributes`, those of its own pair: `int @A [] @B []` is an array with `@A` whose elements are arrays with `@B`.
 
 ### `packages/types/src/vocabulary/features/attributed-types/index.ts::AttributedTypes`
 
@@ -2546,11 +2696,11 @@ The constant-parameters declaration of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/constant-parameters/declaration.ts::Declaration::Parameter`
 
-The `Parameter` namespace of constant parameters. Its `Constant` kind, `declaration.parameter.constant`, is a parameter the body cannot assign (Java's `final int x`), a parameter in every other respect. The namespace declares no slots of its own.
+The `Parameter` namespace of constant parameters. Its `Constant` kind, `declaration.parameter.constant`, is a parameter the body cannot assign (Java's `final int x`), a parameter in every other respect, and `declaration.parameter.variadic.constant` is the same for a variadic one (`final int... xs`). The namespace declares no slots of its own.
 
 ### `packages/types/src/vocabulary/features/constant-parameters/index.ts::ConstantParameters`
 
-The constant-parameters feature: a parameter the function's body cannot assign. It gates the path `declaration.parameter.constant`. Java holds it (a `final` parameter), and on paper C and C++ (a `const` parameter). Swift's parameters are always constant and rust's are unless `mut`, so neither holds the refinement.
+The constant-parameters feature: a parameter the function's body cannot assign. It gates the paths `declaration.parameter.constant` and `declaration.parameter.variadic.constant`. Java holds it (a `final` parameter), and on paper C and C++ (a `const` parameter). Swift's parameters are always constant and rust's are unless `mut`, so neither holds the refinement.
 
 ### `packages/types/src/vocabulary/features/constructor-names/declaration.ts::Declaration`
 
@@ -2610,7 +2760,7 @@ The declarator-lists declaration of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/declarator-lists/constant-declarator-lists/declaration.ts::Declaration::Constant`
 
-The constant declaration's member under constant declarator lists: `declarators`, the constants one declaration introduces together, each a `declaration.variable` (Go's `const ( a = 1; b = 2 )`, a Java interface's `int A = 1, B = 2;`).
+The constant declaration's member under constant declarator lists: `declarators`, the constants one declaration introduces together. In a Java interface's `int A = 1, B = 2;` each is a `declaration.variable`, as in a variable declaration; in Go's `const ( a = 1; b = 2 )` each is a `declaration.constant` of its own.
 
 ### `packages/types/src/vocabulary/features/declarator-lists/declaration.ts::Declaration::Variable`
 
@@ -2698,7 +2848,7 @@ The parameter's member under Go's declarations: `names`, the identifiers declare
 
 ### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Type`
 
-The `Type` namespace of Go's declarations. Its `Definition` kind, `declaration.type.definition`, is a type definition, a new named type (Go's `type Celsius float64`): `name`, optional `typeParameters`, and the type it is defined as in `value`, as go/ast's `TypeSpec` without `Assign`. Its `List` kind, `declaration.type.list`, is a type declaration with its specs in `declarators`, each a definition, an alias, a struct or an interface (Go's `type ( A int; B = C )`), as go/ast's `GenDecl`.
+The `Type` namespace of Go's declarations. Its `Definition` kind, `declaration.type.definition`, is a type definition, a new named type (Go's `type Celsius float64`): `name`, optional `typeParameters`, and the type it is defined as in `value`, as go/ast's `TypeSpec` without `Assign`. Its refinements `.public` and `.private` say whether the name starts with an upper-case letter, as a struct's do. Its `List` kind, `declaration.type.list`, is a type declaration with its specs in `declarators`, each a definition, an alias, a struct or an interface (Go's `type ( A int; B = C )`), as go/ast's `GenDecl`.
 
 ### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::TypeParameter`
 
@@ -2706,7 +2856,7 @@ The type parameter's member under Go's declarations: `names`, the type parameter
 
 ### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Variable`
 
-The variable declaration's members under Go's declarations: `names`, the variables declared together, and `values`, one value for each (Go's `var a, b = 1, 2`), as go/ast's `ValueSpec{Names, Values}`.
+The variable declaration's members under Go's declarations: `names`, the variables declared together, and `values`, one value for each (Go's `var a, b = 1, 2`), as go/ast's `ValueSpec{Names, Values}`. `nil`, `true` and `false` are predeclared names in Go and no keywords, so a `:=` may declare one of them. The parser can't tell such a name from the literal, so it stands in `names` as that literal.
 
 ### `packages/types/src/vocabulary/features/go-declarations/expression.ts::Expression`
 
@@ -2798,7 +2948,7 @@ The `statement.send` node: a value sent on a channel (Go's `ch <- v`), the chann
 
 ### `packages/types/src/vocabulary/features/go-statements/statement.ts::Statement::Switch`
 
-The `Switch` namespace of Go's statements. Its `Type` kind, `statement.switch.type`, is a type switch (Go's `switch v := x.(type)`), the bound name in `name`, as go/ast's `TypeSwitchStmt`. Java's, C#'s and Swift's type cases are patterns instead. The namespace declares no slots of its own.
+The `Switch` namespace of Go's statements. Its `Type` kind, `statement.switch.type`, is a type switch (Go's `switch v := x.(type)`), the bound name in `name`, as go/ast's `TypeSwitchStmt`. The name may be `nil`, `true` or `false`, as in a variable's `names`. Java's, C#'s and Swift's type cases are patterns instead. The namespace declares no slots of its own.
 
 ### `packages/types/src/vocabulary/features/go-types/index.ts::GoTypes`
 
@@ -2834,27 +2984,27 @@ The `statement.goto` node: a jump to a label (Go's `goto L`), the label in `labe
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration`
 
-The java-declarations declaration of the vocabulary.
+The java-declarations declaration of the vocabulary. A variable, a constant and a module take `attributes`, the annotations on them.
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Member`
 
-The `Member` namespace of Java's declarations. `declaration.member.constructor.compact` is a record's compact constructor. A method gains `dimensions` and the flags `strictfp` and `synchronized`, a field the flag `transient`, and an enum constant its `arguments` and the `members` of its body. The flags are named for javac's `Flags`. C# marks synchronization and serialization with attributes, so they are Java's alone.
+The `Member` namespace of Java's declarations. `declaration.member.constructor.compact` is a record's compact constructor, which writes no parameters, with an access level (`.private`, `.protected`, `.public`). A constructor gains `receiver`, a method `split` and the flags `strictfp` and `synchronized`, a field the flag `transient`, an enum constant its `arguments` and the `members` of its body, and an annotation interface's method (`declaration.member.method.signature`) its `defaultValue`. `split` counts the method's `attributes` written before its type parameters (`@B <T> @A int f()`), since no annotation's kind tells its place. The flags are named for javac's `Flags`. C# marks synchronization and serialization with attributes, so they are Java's alone.
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Parameter`
 
-The parameter's member under Java's declarations: `dimensions`, the count of `[]` written after its name (Java's `int a[]`), which can't join the type. Its `Receiver` member adds `qualifier` to `declaration.parameter.receiver`: the enclosing class's name before `this` (Java's `Outer.this`), one identifier or qualified identifier, as javac holds it in one name expression.
+The `Parameter` namespace of Java's declarations. Its `Receiver` member adds `qualifier` to `declaration.parameter.receiver`: the enclosing class's name before `this` (Java's `Outer.this`), one identifier or qualified identifier, as javac holds it in one name expression. Its `Variadic` member adds `split` to `declaration.parameter.variadic`: how many of its `attributes` stand before the type, the others standing before the `...` (`@B String @A ... xs`).
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Type`
 
-The `Type` namespace of Java's declarations. A class and an interface gain the flags `sealed`, `nonSealed` and `strictfp`, and `permitting`, the types after `permits`. `declaration.type.interface.annotation` is an annotation interface (Java's `@interface`). C#'s `sealed` is Java's `final`, another fact, so Java's `sealed` is Java's alone.
+The `Type` namespace of Java's declarations. A class and an interface gain the flags `sealed`, `nonSealed` and `strictfp`, and `permitting`, the types after `permits`; a class nested in another gains `static`, and an enum `strictfp`. `declaration.type.interface.annotation` is an annotation interface (Java's `@interface`), with an access level (`.private`, `.protected`, `.public`). C#'s `sealed` is Java's `final`, another fact, so Java's `sealed` is Java's alone.
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Variable`
 
-The variable declaration's member under Java's declarations: `dimensions`, the count of `[]` written after its name (Java's `int a[]`).
+The variable declaration's member under Java's declarations: `attributes`, the annotations on it.
 
 ### `packages/types/src/vocabulary/features/java-declarations/index.ts::JavaDeclarations`
 
-The java-declarations feature: what Java's declarations hold that no other language in the feature matrix does. It gates the paths `declaration.member.constructor.compact` and `declaration.type.interface.annotation`, and adds the flags `synchronized`, `transient`, `strictfp`, `sealed` and `nonSealed`, `permitting`, `dimensions`, an enum constant's `arguments` and `members`, and the receiver's `qualifier`.
+The java-declarations feature: what Java's declarations hold that no other language in the feature matrix does. It gates the paths `declaration.member.constructor.compact` and `declaration.type.interface.annotation`, each with its access levels, and adds the flags `synchronized`, `transient`, `strictfp`, `sealed` and `nonSealed`, `permitting`, the `attributes` of variables, constants and modules, an enum constant's `arguments` and `members`, a constructor's `receiver` and the receiver's `qualifier`, an annotation method's `defaultValue`, and `split` where annotations stand in two places.
 
 ### `packages/types/src/vocabulary/features/java-expressions/expression.ts::Expression`
 
@@ -2862,11 +3012,15 @@ The java-expressions expression of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/java-expressions/expression.ts::Expression::Call`
 
-The `Call` namespace of Java's expressions. Its `Construct` member adds to `expression.call.construct` the `attributes` on the created type and `members`, an anonymous class's body (Java's `new @A T() { … }`), as javac's `JCNewClass.def`. The namespace declares no kind of its own.
+The `Call` namespace of Java's expressions. Its `Construct` member adds to `expression.call.construct` the `object` a creation is called on (Java's `outer.new Inner()`), the `attributes` on the created type and `members`, an anonymous class's body (Java's `new @A T() { … }`), as javac's `JCNewClass.encl` and `.def`. The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/java-expressions/expression.ts::Expression::Collection`
+
+The member Java's expressions add to `expression.collection.list`: `attributes`, the annotations on the element type of a new array (`new @A int[3]`).
 
 ### `packages/types/src/vocabulary/features/java-expressions/index.ts::JavaExpressions`
 
-The java-expressions feature: what Java's expressions hold that no other language in the feature matrix does. It adds an instance creation's `attributes` and `members`, an anonymous class's body; C#'s anonymous types hold no class body.
+The java-expressions feature: what Java's expressions hold that no other language in the feature matrix does. It adds an instance creation's `object`, `attributes` and `members`, an anonymous class's body, and the `attributes` on a new array's element type; C#'s anonymous types hold no class body.
 
 ### `packages/types/src/vocabulary/features/java-patterns/index.ts::JavaPatterns`
 
@@ -2998,11 +3152,11 @@ The switch-expressions expression of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/switch-expressions/expression.ts::Expression::Switch`
 
-The alias `expression.switch`, of `statement.switch`: Java's switch is an expression where an expression stands (`return switch (i) { … };`), as rust's `if` is.
+`expression.switch`: a switch that gives a value, the `value` it tests and its `cases`, the clauses `statement.switch` holds (Java's `return switch (i) { … };`), as javac's `JCSwitchExpression`. It is a kind of its own and no alias of the statement, since an arm that gives a value and an arm that runs statements are different forms.
 
 ### `packages/types/src/vocabulary/features/switch-expressions/index.ts::SwitchExpressions`
 
-The switch-expressions feature: a switch that stands where an expression stands and yields a value (Java's, C#'s and Swift's switch expressions). It gates the alias `expression.switch`. Java holds it, and on paper C# and Swift.
+The switch-expressions feature: a switch that stands where an expression stands and yields a value (Java's, C#'s and Swift's switch expressions). It gates the path `expression.switch`. Java holds it, and on paper C# and Swift.
 
 ### `packages/types/src/vocabulary/features/valued-breaks/index.ts::ValuedBreaks`
 
@@ -3066,7 +3220,7 @@ The clauses switch patterns add members to: `Clause.Case.Switch`, whose case gai
 
 ### `packages/types/src/vocabulary/features/java-statements/clause.ts::Clause`
 
-The clauses Java's statements add: `Clause.Case.Switch.Rule`, the arrow form `case 1 -> f();` of a switch case, a refinement of `clause.case.switch` whose expression body is its `body`.
+The clauses Java's statements add. `clause.case.switch.rule` is the arrow form `case 1 -> f();` of a switch case, a refinement of `clause.case.switch`: the statements its arm runs are its `statements`, and `body` is only the expression of an arm that gives a value. `clause.catch` gains the `attributes` and the flag `final` of the parameter it declares.
 
 ### `packages/types/src/vocabulary/features/resource-management/disposable-declarations/index.ts::DisposableDeclarations`
 
@@ -3126,7 +3280,7 @@ The primitive-character-types type namespace: the character type's text path.
 
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/index.ts::PrimitiveSizedNumberTypes`
 
-The primitive-sized-number-types vocabulary feature: the numbers of a stated size built into a language, `type.primitive.floating.float32` and `type.primitive.integral` with its 8, 16, 32 and 64-bit refinements. An integer path takes the `unsigned` modifier, which rust's `u8` sets. It extends primitive types, whose `floating` the 32-bit type refines. Java and rust compose it. Typescript doesn't, since its one number type states no size.
+The primitive-sized-number-types vocabulary feature: the numbers of a stated size built into a language, `type.primitive.floating.float32` and the 8, 16, 32 and 64-bit refinements of `type.primitive.integral`. It extends primitive types, whose `floating` the 32-bit type refines, and primitive integer types, whose `integral` the others refine. Java and rust compose it. Typescript doesn't, since its one number type states no size.
 
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/index.ts::PrimitiveSizedNumberTypes::primitive-sized-number-types`
 
@@ -3135,6 +3289,14 @@ The `primitive-sized-number-types` feature key of the primitive-sized-number-typ
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/type.ts::Type`
 
 The primitive-sized-number-types type namespace: the 32-bit floating type and the integers up to 64 bits.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-integer-types/index.ts::PrimitiveIntegerTypes`
+
+The primitive-integer-types vocabulary feature: an integer type of no stated size built into a language, `type.primitive.integral` (python's `int`, Go's `int` and `uint`). It extends primitive types, and the sized number types extend it.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-integer-types/type.ts::Type`
+
+The primitive-integer-types type namespace: the integer's text path, which takes the `unsigned` modifier that Go's `uint` and rust's `u8` set.
 
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-pointer-sized-integer-types/index.ts::PrimitivePointerSizedIntegerTypes`
 
@@ -3231,6 +3393,10 @@ The import statement's `module` under named imports: the module whose exports th
 ### `packages/types/src/vocabulary/features/modules/namespace-imports/import-lists/index.ts::ImportLists`
 
 The feature of a grammar whose one import statement lists several modules, python's `import a, b as c` and go's `import ( … )`, so that each binding names its own module. Typescript has namespace imports without it, since its statement names the one module.
+
+### `packages/types/src/vocabulary/features/modules/namespace-imports/import-lists/statement.ts::Statement`
+
+The import statement's member under import lists: `names`, the bindings it lists, each a namespace, a specifier, a wildcard or a module's name, which stands for itself.
 
 ### `packages/types/src/vocabulary/features/modules/namespace-imports/import-lists/declaration.ts::Declaration::Import::Namespace`
 
@@ -3512,6 +3678,8 @@ The keys of a narrowing its config must give: those whose read is never `undefin
 
 The loose form of one key of a narrowing: what the narrowing reads there (`Read`), widened as a slot's stored type is, with the words the kind refuses at that key. The widening starts at the depth a row's own config starts at, so a narrowing that holds itself, as a path holds a path, nests as deep as the kind does.
 
+The kind's own read (`Wide`) decides whether a config there needs its tag: the coercer is the kind's, so it chooses among all the kinds the slot takes, even where the narrowing reads one.
+
 A wrapper the slot is read through is taken as the kind takes it (`WrapperLooseValue`), because the narrowing says what the slot reads and nothing of what the wrapper may hold; under `verifyStructure: 'runtime'` its items are checked. A text that would build a kind the narrowing leaves out is refused as a literal (`NarrowedOutTexts`), the way a shadowed text is.
 
 ### `packages/types/src/index.ts::NarrowedOutKinds`
@@ -3542,19 +3710,43 @@ The kinds a slot holds only in a narrower form than the kind's own. They are the
 
 ### `packages/types/src/index.ts::ExceptBagsAndArrays`
 
-The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: `_resolveOne` reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
+The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: the slot's function reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
 
 ### `packages/types/src/index.ts::BareNodesAt`
 
 The generated types carry the ids per slot (`__bareNodes__`), because the type system can't count which of a slot's kinds take a node. The loose value of a slot keeps only the nodes and tagged configs with these ids among what its kinds take bare, and among the items of its arrays.
 
+### `packages/types/src/index.ts::PlacedIdsAt`
+
+The generated types carry the ids per slot (`__placedIds__`), from the same derivation as the setter's (`placedIdsAt`), so a builder and a setter take the same words by their ids. The loose value of a slot has them beside what its kinds take, alone and as an item of its arrays.
+
+### `packages/types/src/index.ts::HeldPlacedIds`
+
+The placed ids of the slot that a value given bare for a kind goes to. `BareArms` takes them out at a slot of several kinds unless the slot's own placements name them: the coercer places a word by the slot's placement function, which doesn't look into a kind for a word it doesn't list, so typescript's `arrowFunction({ content: kinds.Undefined })` would find no kind to go to.
+
+### `packages/types/src/index.ts::NumberBeside`
+
+`LeafScalarMap` types the numeric leaves with it. A kind id is a number, so a slot that takes any number would also take the id of a kind it doesn't hold and write it as a number. `KindRefusals` reads `Ids` back from the slot's type and refuses exactly those constants. An enum of the caller's own isn't among them, so its members pass as the numbers they are. The brand is optional and no value has it, so a plain number fits.
+
 ### `packages/types/src/index.ts::BareArray`
 
-Says that a slot of several kinds takes the arrays of one of them, the kind the grammar names its default. The types can't find that kind by themselves: a default is a fact of the slot, and an interface names only the kinds the slot holds. So the generator writes it, in `__looseHints__` and in the slot type of a list's arguments. It is a marker with one phantom field, and `WidenBareArrays` replaces it, so no value ever has it.
+Says that a slot of several kinds takes the arrays of one of them, and names the slot of that kind the items go to. The types can't find that kind by themselves: which kind an array builds is a fact of the slot, and an interface names only the kinds the slot holds. So the generator writes it, in `__looseHints__` and in the slot type of a list's arguments. It is a marker with one phantom field, and `WidenBareArrays` replaces it, so no value ever has it.
+
+### `packages/types/src/index.ts::KindIdsOf`
+
+The kind ids in `V` that are among the ids of `Nodes`. At a slot whose default builds a list, the builder takes a lone item, a word given by its kind id among them.
 
 ### `packages/types/src/index.ts::WidenBareArrays`
 
-The arrays a slot takes for its default kind: what that kind's own bare slot takes, less everything that is no array. A list may hold lists of its own kind (java's `{ { 1 }, { 2 } }`), so the kind is entered again where the other bare forms stop at a kind they have been through. `MaxBareHops` ends it.
+The arrays a slot takes for the kind `BareArray` names: what that kind's own slot takes, less everything that is no array. A node or a tagged bag alone stays where its kind is one of `Nodes`, since it is then the array's one item. A list may hold lists of its own kind (java's `{ { 1 }, { 2 } }`), so the kind is entered again where the other bare forms stop at a kind they have been through. `MaxBareHops` ends it.
+
+### `packages/types/src/index.ts::ArrayOrItem`
+
+The arrays in `V`, and the nodes and tagged bags in it whose kind is one of `Nodes`. `Nodes` is `unknown` where the slot has no list of the node kinds it takes, and then only the arrays stay.
+
+### `packages/types/src/index.ts::BareNarrowed`
+
+The bare slot of a kind that a slot holds only narrowed, among other kinds: what the narrowing's accessor reads there, widened as any slot is. A narrowing is written with accessors alone and has no stored field for `BareLoose` to look up, so the row's node names the accessor. Go's `results: 'int'` is typed through it: a result without parentheses is a parameter with no names.
 
 ### `packages/types/src/index.ts::HeldBareLoose`
 
@@ -3587,3 +3779,63 @@ The callback that receives each carried node and what it carries.
 ### `packages/types/src/portable.ts::PortableModules`
 
 Kept apart from the language's other hooks, so a strict engine never loads the build functions or the projection.
+
+### `packages/types/src/vocabulary/features/attributes/file-attributes/index.ts::FileAttributes`
+
+The file-attributes feature: an attribute on a whole file or on the package it declares (Java's annotations in `package-info.java`). It adds the `attributes` member of `file`. Java holds it, and on paper C# (`[assembly: …]`) and rust (`#![…]`).
+
+### `packages/types/src/vocabulary/features/attributes/file-attributes/file.ts::File`
+
+The file's member under file attributes: `attributes`, those on the file or on its package declaration.
+
+### `packages/types/src/vocabulary/features/attributes/type-attributes/index.ts::TypeAttributes`
+
+The type-attributes feature: an attribute on an interface or an enum. It adds the `attributes` members of `declaration.type.interface` and `declaration.type.enum`. A class's are class attributes. Java holds it, and on paper C#.
+
+### `packages/types/src/vocabulary/features/attributes/type-attributes/declaration.ts::Declaration`
+
+The members type attributes add: the `attributes` of an interface and of an enum.
+
+### `packages/types/src/vocabulary/features/hexadecimal-floats/index.ts::HexadecimalFloats`
+
+The hexadecimal-floats feature: a float written in base sixteen with a power of two after `p`, as in `0x1.8p3`, which is 12. It gates the path `literal.number.float.hex`. Java and Go hold it, and on paper C++ and Swift.
+
+### `packages/types/src/vocabulary/features/hexadecimal-floats/literal.ts::Literal`
+
+The `literal.number.float.hex` literal, a float in every respect but its notation: its `$value` is the number it means.
+
+### `packages/types/src/vocabulary/features/complex-numbers/imaginary-integer-radixes/index.ts::ImaginaryIntegerRadixes`
+
+The imaginary-integer-radixes feature: an imaginary integer literal written in binary, octal or hex, as in `0x1Fi`. It gates the paths `literal.number.integer.imaginary.binary`, `.hex` and `.octal`. Go holds it.
+
+### `packages/types/src/vocabulary/features/complex-numbers/imaginary-integer-radixes/literal.ts::Literal`
+
+The three notations of an imaginary integer besides the decimal one. Each is an imaginary integer in every respect but its notation: its `$value` is the number before the `i`.
+
+### `packages/types/src/vocabulary/features/literal-suffixes/literal.ts::Literal`
+
+The members literal suffixes add to numbers: `suffix`, the letters after a number that name its type (Java's `1L` and `1.5f`, rust's `1u8`), on `literal.number.float`, `literal.number.integer` and the integer's binary, hexadecimal and octal notations.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/wildcard-types/index.ts::WildcardTypes`
+
+The wildcard-types feature: a type argument that stands for any type, or for any type within a bound (Java's `?`, `? extends T` and `? super T`). It gates the path `type.wildcard`. Java holds it.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/wildcard-types/type.ts::Type`
+
+The `type.wildcard` type: its `upperBound` after `extends` or its `lowerBound` after `super`, never both, and its `attributes`, as javac's `JCWildcard`.
+
+### `packages/types/src/vocabulary/features/visibility/interface-visibility/index.ts::InterfaceVisibility`
+
+The interface-visibility feature: whether an interface is seen outside its package. It gates `declaration.type.interface.public` and `.private`. Java writes the level as a modifier, and Go gives it by the first letter of the name.
+
+### `packages/types/src/vocabulary/features/visibility/interface-visibility/declaration.ts::Declaration`
+
+The interface's refinements `.public` and `.private`. The third access level, `.protected`, belongs to type visibility, since Go has none.
+
+### `packages/types/src/vocabulary/features/visibility/type-visibility/index.ts::TypeVisibility`
+
+The type-visibility feature: an access level on an interface, an enum, a record or a class nested in a type. It gates their `.private`, `.protected` and `.public` refinements, so a type's level reads as a member's does. Java holds it, and on paper C#.
+
+### `packages/types/src/vocabulary/features/visibility/type-visibility/declaration.ts::Declaration`
+
+The refinements of type visibility: a class and a record with each access level, and the protected interface and enum. The other two levels of an interface belong to interface visibility, those of an enum to enumerations.

@@ -246,3 +246,219 @@ export const refusedWords5 = (text: string): string | undefined => {
 			return undefined;
 	}
 };
+
+export const refusedWords6 = (text: string): string | undefined => {
+	switch (text) {
+		case '_':
+		case 'as':
+		case 'async':
+		case 'await':
+		case 'break':
+		case 'const':
+		case 'continue':
+		case 'crate':
+		case 'default':
+		case 'enum':
+		case 'fn':
+		case 'for':
+		case 'gen':
+		case 'if':
+		case 'impl':
+		case 'let':
+		case 'loop':
+		case 'match':
+		case 'mod':
+		case 'mut':
+		case 'pub':
+		case 'return':
+		case 'self':
+		case 'static':
+		case 'struct':
+		case 'super':
+		case 'trait':
+		case 'type':
+		case 'union':
+		case 'unsafe':
+		case 'use':
+		case 'where':
+		case 'while':
+			return "is this slot's keyword";
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords7 = (text: string): string | undefined => {
+	switch (text) {
+		case 'as':
+		case 'break':
+		case 'const':
+		case 'continue':
+		case 'else':
+		case 'enum':
+		case 'extern':
+		case 'false':
+		case 'fn':
+		case 'for':
+		case 'if':
+		case 'impl':
+		case 'in':
+		case 'let':
+		case 'loop':
+		case 'match':
+		case 'mod':
+		case 'move':
+		case 'mut':
+		case 'pub':
+		case 'ref':
+		case 'return':
+		case 'static':
+		case 'struct':
+		case 'trait':
+		case 'true':
+		case 'type':
+		case 'use':
+		case 'where':
+		case 'while':
+		case 'yield':
+			return 'is a reserved word';
+		case 'crate':
+		case 'self':
+		case 'super':
+			return "is this slot's keyword";
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords8 = (text: string): string | undefined => {
+	switch (text) {
+		case 'as':
+		case 'break':
+		case 'const':
+		case 'continue':
+		case 'crate':
+		case 'else':
+		case 'enum':
+		case 'extern':
+		case 'false':
+		case 'fn':
+		case 'for':
+		case 'if':
+		case 'impl':
+		case 'in':
+		case 'let':
+		case 'loop':
+		case 'match':
+		case 'mod':
+		case 'move':
+		case 'mut':
+		case 'pub':
+		case 'ref':
+		case 'return':
+		case 'static':
+		case 'struct':
+		case 'super':
+		case 'trait':
+		case 'true':
+		case 'type':
+		case 'unsafe':
+		case 'use':
+		case 'where':
+		case 'while':
+		case 'yield':
+			return 'is a reserved word';
+		case 'self':
+			return "is this slot's keyword";
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords9 = (text: string): string | undefined => {
+	switch (text) {
+		case 'as':
+		case 'break':
+		case 'const':
+		case 'continue':
+		case 'else':
+		case 'enum':
+		case 'extern':
+		case 'false':
+		case 'fn':
+		case 'for':
+		case 'if':
+		case 'impl':
+		case 'in':
+		case 'let':
+		case 'loop':
+		case 'match':
+		case 'mod':
+		case 'move':
+		case 'mut':
+		case 'pub':
+		case 'ref':
+		case 'return':
+		case 'static':
+		case 'struct':
+		case 'trait':
+		case 'true':
+		case 'type':
+		case 'unsafe':
+		case 'use':
+		case 'where':
+		case 'while':
+		case 'yield':
+			return 'is a reserved word';
+		case 'crate':
+		case 'self':
+		case 'super':
+			return "is this slot's keyword";
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords10 = (text: string): string | undefined => {
+	switch (text) {
+		case 'as':
+		case 'break':
+		case 'const':
+		case 'continue':
+		case 'crate':
+		case 'else':
+		case 'enum':
+		case 'extern':
+		case 'false':
+		case 'fn':
+		case 'for':
+		case 'if':
+		case 'impl':
+		case 'in':
+		case 'let':
+		case 'loop':
+		case 'match':
+		case 'mod':
+		case 'move':
+		case 'mut':
+		case 'pub':
+		case 'ref':
+		case 'return':
+		case 'self':
+		case 'static':
+		case 'struct':
+		case 'trait':
+		case 'true':
+		case 'type':
+		case 'unsafe':
+		case 'use':
+		case 'where':
+		case 'while':
+		case 'yield':
+			return 'is a reserved word';
+		case 'super':
+			return "is this slot's keyword";
+		default:
+			return undefined;
+	}
+};

@@ -18,7 +18,7 @@ import {
 import type { ChoiceRule, RenderRule, Rule, RuleId, RuleSeparator, SeqRule } from '@sittir/model/rule';
 import { isSingle } from '@sittir/model/multiplicity';
 import { fuseHeadRepeatLists } from '../dsl/rule-transforms.ts';
-import { selfReferentialFoldOf, collectFixedLiteral } from '../dsl/rule-patterns.ts';
+import { selfReferentialFoldOf, collectFixedLiteral, isFixedToken } from '../dsl/rule-patterns.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { attributeBuilder, buildOptional, carryNodeFacts } from '../dsl/builders.ts';
 import { withId, withKindFacts, withAttrsFrom, sharedArmAttrs, absorbIds, absorbAlignedIds, armsCanFactor, factoredSeqOf, nonPositionFactsOf, sharedSeqFacts, structuralKey, factoredAtRoot } from '../dsl/rule-attrs.ts';
@@ -122,26 +122,23 @@ export function flattenRules(rules: Record<string, Rule<'link'>>, wordMatcher?: 
 		const flat = fuseHeadRepeatLists(flatten(applySelfReferentialFold(name, rule)));
 		result[name] = withKindFacts(flat, rule);
 	}
-	const factored = stampTerminality(factorChoiceArmsToFixpoint(result), wordMatcher);
+	const factored = stampTerminality(factorChoiceArmsToFixpoint(result, wordMatcher), wordMatcher);
 	return Object.fromEntries(Object.entries(factored).map(([name, rule]) => [name, rule.type === SEQ ? withoutSelfVariant(rule, name) : rule]));
 }
 
-function stampTerminality(rules: Record<string, RenderRule>, wordMatcher: RegExp | undefined): Record<string, RenderRule> {
-	const isLiteralRule = (name: string): boolean => {
-		const target = rules[name];
-		return (
-			target !== undefined &&
-			collectFixedLiteral(target, { tokenized: false, deterministic: false, wordMatcher }) !== undefined
-		);
+function fixedReferencesOf(rules: Readonly<Record<string, RenderRule>>, wordMatcher: RegExp | undefined): (rule: RenderRule) => boolean {
+	return (rule) => {
+		if (rule.type !== SYMBOL || !isSingle(rule.multiplicity)) return false;
+		if (rule.literal !== undefined) return true;
+		const target = rules[rule.name];
+		return target !== undefined && collectFixedLiteral(target, { tokenized: false, deterministic: false, wordMatcher }) !== undefined;
 	};
+}
+
+function stampTerminality(rules: Record<string, RenderRule>, wordMatcher: RegExp | undefined): Record<string, RenderRule> {
+	const isFixedReference = fixedReferencesOf(rules, wordMatcher);
 	const stamp = (rule: RenderRule): RenderRule => {
-		if (
-			rule.type === SYMBOL &&
-			rule.nonterminal === true &&
-			isSingle(rule.multiplicity) &&
-			(rule.literal !== undefined || isLiteralRule(rule.name))
-		)
-			return { ...rule, nonterminal: false };
+		if (rule.nonterminal === true && isFixedReference(rule)) return { ...rule, nonterminal: false };
 		if (rule.type === SEQ) {
 			const nonterminal = rule.members.some((m) => m.nonterminal === true);
 			return rule.nonterminal === nonterminal ? rule : { ...rule, nonterminal };
@@ -163,15 +160,14 @@ function stampTerminality(rules: Record<string, RenderRule>, wordMatcher: RegExp
 
 function hasLiteralBesideTextArm(rule: ChoiceRule<'normalize'>): boolean {
 	if (rule.fieldName !== undefined || rule.members.length !== 2) return false;
-	const isText = (member: RenderRule): boolean => member.type === STRING && member.nonterminal !== true;
-	const literal = rule.members.find(isText);
+	const literal = rule.members.find((member) => member.type === STRING && isFixedToken(member));
 	const arm = rule.members.find((member) => member !== literal);
-	return literal !== undefined && arm?.type === SEQ && arm.members.some(isText) && arm.members.some((member) => member.nonterminal === true);
+	return literal !== undefined && arm?.type === SEQ && arm.members.some(isFixedToken) && arm.members.some((member) => member.nonterminal === true);
 }
 
 const ruleWalker = new RuleWalker<RenderRule>();
 
-function factorChoiceArms(rule: RenderRule): RenderRule {
+function factorChoiceArms(rule: RenderRule, isFixedReference: (rule: RenderRule) => boolean): RenderRule {
 	if (rule.type !== CHOICE) return rule;
 	const seqArms = rule.members.filter((arm): arm is SeqRule<'normalize'> => arm.type === SEQ);
 	if (seqArms.length < 2) return rule;
@@ -182,27 +178,29 @@ function factorChoiceArms(rule: RenderRule): RenderRule {
 		const first = structuralKey(seqArms[0]!.members[i]!);
 		if (seqArms.some((arm) => structuralKey(arm.members[i]!) !== first)) differing.push(i);
 	}
-	if (differing.length !== 1 || !armsCanFactor(rule, seqArms)) return rule;
-	const at = differing[0]!;
-	const variantAt = new Map<string, number>();
-	const variants: RenderRule[] = [];
-	for (const arm of seqArms) {
-		const m = arm.members[at]!;
-		const key = structuralKey(m);
-		const seen = variantAt.get(key);
-		if (seen !== undefined) {
-			variants[seen] = absorbAlignedIds(variants[seen]!, m);
-			continue;
-		}
-		variantAt.set(key, variants.length);
-		variants.push(m);
-	}
+	const holdsOneField = (at: number): boolean => {
+		const { fieldName } = seqArms[0]!.members[at]!;
+		return fieldName !== undefined && seqArms.every((arm) => arm.members[at]!.fieldName === fieldName);
+	};
+	const holdsToken = (at: number): boolean => seqArms.some((arm) => isFixedToken(arm.members[at]!) || isFixedReference(arm.members[at]!));
+	const factors = differing.length === 1 || (differing.some(holdsToken) && differing.every(holdsOneField));
+	if (!factors || !armsCanFactor(rule, seqArms)) return rule;
 	const whole = seqArms.length === rule.members.length;
-	const seqId = whole || rule.id === undefined ? undefined : memberRuleId(rule.id, seqArms.map((arm) => rule.members.indexOf(arm)));
-	const choice = factoredChoiceOf(variants, whole ? rule : seqId === undefined ? undefined : { id: memberRuleId(seqId, [at]) });
+	const narrowed = whole && differing.length === 1;
+	const seqId = narrowed || rule.id === undefined ? undefined : memberRuleId(rule.id, seqArms.map((arm) => rule.members.indexOf(arm)));
+	const choiceAt = (at: number): RenderRule => {
+		const variants = new Map<string, RenderRule>();
+		for (const arm of seqArms) {
+			const member = arm.members[at]!;
+			const key = structuralKey(member);
+			const seen = variants.get(key);
+			variants.set(key, seen === undefined ? member : absorbAlignedIds(seen, member));
+		}
+		return factoredChoiceOf([...variants.values()], narrowed ? rule : seqId === undefined ? undefined : { id: memberRuleId(seqId, [at]) });
+	};
 	const others = seqArms.slice(1);
-	const members = seqArms[0]!.members.map((m, i) => (i === at ? choice : absorbAlignedIds(m, ...others.map((arm) => arm.members[i]!))));
-	const factored = seqId === undefined ? factoredSeqOf([members, seqArms]) : absorbIds({ type: SEQ, id: seqId, ...sharedSeqFacts(seqArms), members }, ...seqArms);
+	const members = seqArms[0]!.members.map((m, i) => (differing.includes(i) ? choiceAt(i) : absorbAlignedIds(m, ...others.map((arm) => arm.members[i]!))));
+	const factored = seqId === undefined ? factoredSeqOf([members, seqArms]) : absorbIds({ type: SEQ, id: seqId, ...sharedSeqFacts(seqArms), members }, ...(whole ? [rule] : []), ...seqArms);
 	if (whole) return withAttrsFrom(withoutIdentity(rule), factored);
 	let placed = false;
 	const rebuilt: RenderRule[] = [];
@@ -299,7 +297,8 @@ function foldPermutationArms(rule: RenderRule): RenderRule {
 	return folded;
 }
 
-function factorChoiceArmsToFixpoint(rules: Record<string, RenderRule>): Record<string, RenderRule> {
+function factorChoiceArmsToFixpoint(rules: Record<string, RenderRule>, wordMatcher: RegExp | undefined): Record<string, RenderRule> {
+	const isFixedReference = fixedReferencesOf(rules, wordMatcher);
 	const out: Record<string, RenderRule> = {};
 	for (const [name, rule] of Object.entries(rules)) {
 		let current = rule;
@@ -307,7 +306,7 @@ function factorChoiceArmsToFixpoint(rules: Record<string, RenderRule>): Record<s
 			name: 'flatten.factorChoiceArmsToFixpoint',
 			cap: 16,
 			step: () => {
-				const step = (r: RenderRule): RenderRule => foldPermutationArms(factorSharedLiterals(factorChoiceArms(r)));
+				const step = (r: RenderRule): RenderRule => foldPermutationArms(factorSharedLiterals(factorChoiceArms(r, isFixedReference)));
 				const next = factoredAtRoot(current, (bare) => step(ruleWalker.map(bare, step)));
 				if (next === current) return false;
 				current = next;

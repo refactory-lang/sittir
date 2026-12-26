@@ -74,7 +74,6 @@
 		"typedoc": "^0.28.19",
 		"typedoc-plugin-markdown": "^4.11.0",
 		"typedoc-plugin-to-skills": "^0.6.6",
-		"typescript": "7.1.0-beta",
 		"typescript6": "npm:@typescript/typescript6@^6.0.2",
 		"vitest": "^4.1.4",
 		"web-tree-sitter": "^0.27.1"

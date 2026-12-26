@@ -3,7 +3,7 @@ import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { camel, snake } from './names.ts';
 import { HOST_NAMESPACES, type Vocabulary } from './vocabulary.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { type GrammarInput, type GrammarRoutes, capturedKinds, concreteKinds, containerCaptureSlot, containerSlots, declaredContainerKinds, formsOf, guaranteedBy, holdsContainer, isLayout, modelNode, readsList, resolveRoutes, slotFor, spelledMemberText, unenteredForms, unreadClaims, unreadClaimText } from './routes.ts';
+import { type GrammarInput, type GrammarRoutes, capturedKinds, concreteKinds, containerCaptureSlot, containerSlots, declaredContainerKinds, formsOf, guaranteedBy, holdsContainer, isLayout, modelNode, readsList, resolveRoutes, slotFor, spelledMemberText, uncapturedKinds, uncapturedKindsText, unenteredForms, unreadClaims, unreadClaimText } from './routes.ts';
 
 interface Resolution {
 	readonly tokens: readonly string[];
@@ -91,6 +91,7 @@ export interface Derivation {
 	readonly wildcardUnrouted: readonly string[];
 	readonly unenteredForms: readonly string[];
 	readonly unreadClaims: readonly string[];
+	readonly uncapturedKinds: readonly string[];
 	readonly stoppedReads: readonly string[];
 }
 
@@ -190,6 +191,7 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 	const routed = new Map<string, GrammarRoutes>();
 	const unentered: string[] = [];
 	const unread: string[] = [];
+	const lostKinds: string[] = [];
 	const stoppedReads: string[] = [];
 	for (const input of inputs) {
 		collect(input, allvocab, contentDerived, holes);
@@ -197,6 +199,7 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 		routed.set(input.grammar, routes);
 		unentered.push(...unenteredForms(input, routes));
 		unread.push(...unreadClaims(routes).map(({ kind, vocab, claim }) => `${input.grammar}: ${vocab}: ${unreadClaimText({ kind, holder: claim.within[0]!, line: claim.line })}`));
+		lostKinds.push(...uncapturedKinds(input, routes).map(({ entry, ...lost }) => `${input.grammar}: ${entry.vocab}: ${uncapturedKindsText({ ...lost, line: entry.claim.line })}`));
 		stoppedReads.push(...routes.stopped.map((s) => `${input.grammar}: ${s.kind} @${s.vocab}`));
 	}
 	const routesOf = (g: string): GrammarRoutes | undefined => routed.get(g);
@@ -502,6 +505,7 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 		wildcardUnrouted: wildcardUnrouted(inputs, routesOf, slotsByLevel),
 		unenteredForms: unentered,
 		unreadClaims: unread,
+		uncapturedKinds: lostKinds,
 		stoppedReads
 	};
 }

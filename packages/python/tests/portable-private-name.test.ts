@@ -12,7 +12,7 @@ describe.each(['arena', 'object'] as const)('a python name read for its text, ho
 		['built node', (text: string): unknown => runtime.build({ $path: 'identifier', $value: text })]
 	] as const;
 	const cases = [
-		['declaration.member.method', 'name', { statements: ['pass'] }, (name: string) => `def ${name}(self):\n    pass\n`],
+		['declaration.member.method', 'name', { parameters: [], statements: ['pass'] }, (name: string) => `def ${name}(self):\n    pass\n`],
 		['expression.member', 'property', { object: 'self' }, (name: string) => `self.${name}`]
 	] as const;
 	const rendered = (node: unknown): string => String(engine.render(node as never));
@@ -28,6 +28,6 @@ describe.each(['arena', 'object'] as const)('a python name read for its text, ho
 	});
 
 	it.each(forms)('a special method takes its name given as %s', (_form, given) => {
-		expect(rendered(runtime.build({ $path: 'declaration.member.method.special', name: given('__eq__'), statements: ['pass'] }))).toContain('def __eq__(');
+		expect(rendered(runtime.build({ $path: 'declaration.member.method.special', name: given('__eq__'), parameters: [], statements: ['pass'] }))).toContain('def __eq__(');
 	});
 });

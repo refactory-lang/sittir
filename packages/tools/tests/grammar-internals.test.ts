@@ -3,7 +3,7 @@ import { createEngine } from '@sittir/common';
 import { stableGrammars } from '@sittir/codegen/grammars';
 import { grammarModulePath, importGrammarModule, requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';
-import { readNativeTree } from '../src/validate/common.ts';
+import { loadCoercers, readNativeTree } from '../src/validate/common.ts';
 
 const sources: Readonly<Record<string, string>> = {
 	rust: 'fn main() {}\n',
@@ -49,10 +49,10 @@ describe.each(stableGrammars())('%s grammar internals', (grammar) => {
 		if (source === undefined) throw new Error(`Missing fixture for ${grammar}`);
 		const engine = await createEngine(await languageByName(grammar));
 		try {
-			const [types, factories, coercion, wrap] = await Promise.all([
+			const [types, factories, coercers, wrap] = await Promise.all([
 				requireGrammarModule(grammar, 'types.ts'),
 				requireGrammarModule(grammar, 'factories/raw.ts'),
-				requireGrammarModule(grammar, 'factories/coerce.ts'),
+				loadCoercers(grammar),
 				requireGrammarModule(grammar, 'wrap.ts')
 			]);
 			const parsed = readNativeTree(engine, source);
@@ -64,7 +64,7 @@ describe.each(stableGrammars())('%s grammar internals', (grammar) => {
 
 			expect(types.kindIdFromName(kind)).toBe(wrapped.$type);
 			expect(factories._factoryMap[kind]).toBeTypeOf('function');
-			expect(coercion._fromMap[kind]).toBeTypeOf('function');
+			expect(coercers[kind]).toBeTypeOf('function');
 			expect(engine.render(wrapped).toString()).toBe(source);
 			expect(wrap.wrapNode(parsed.tree.read!(0), parsed.tree)).toMatchObject({ $type: wrapped.$type });
 		} finally {
@@ -86,15 +86,15 @@ describe('missing grammar artifacts', () => {
 	});
 
 	it('refuses a generated module that lacks an export its file declares', async () => {
-		const path = grammarModulePath('regex', 'factories/coerce.ts');
-		if (path === undefined) throw new Error('regex has no factories/coerce.ts');
+		const path = grammarModulePath('regex', 'factories/raw.ts');
+		if (path === undefined) throw new Error('regex has no factories/raw.ts');
 		vi.doMock(path, async (importOriginal) => {
-			return { ...(await importOriginal<Record<string, unknown>>()), _fromMap: undefined };
+			return { ...(await importOriginal<Record<string, unknown>>()), _factoryMap: undefined };
 		});
 		vi.resetModules();
 		try {
 			const { requireGrammarModule: reload } = await import('../src/grammar-internals.ts');
-			await expect(reload('regex', 'factories/coerce.ts')).rejects.toThrow("grammar 'regex' src/factories/coerce.ts has no export '_fromMap'");
+			await expect(reload('regex', 'factories/raw.ts')).rejects.toThrow("grammar 'regex' src/factories/raw.ts has no export '_factoryMap'");
 		} finally {
 			vi.doUnmock(path);
 			vi.resetModules();

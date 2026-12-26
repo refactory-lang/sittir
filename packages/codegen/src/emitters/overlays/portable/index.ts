@@ -1,5 +1,5 @@
-import { holdsChildTests, resolveRoutes, unreadClaims, valueTokensOf, type GrammarInput, type ReadEntry } from '../../../bindings/routes.ts';
-import { byCodepoint, compositionOf, declaredModifiers, textKind } from '../../../bindings/vocabulary.ts';
+import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
+import { byCodepoint, compositionOf, declaredModifiers, takesLists, textKind, type VocabularySlot } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
@@ -16,14 +16,15 @@ import { familyCoverageOf } from './covered.ts';
 import { uncoveredListPresets } from './list-presets.ts';
 import type { Body } from '@sittir/model/render-body';
 import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotSubjectOf } from './read-tests.ts';
-import { emitPortableSurface } from './surface.ts';
-import { namespaceTree } from './namespaces.ts';
+import { emitPortableSurface, fixedTextsOf } from './surface.ts';
+import { claimedTextsOf } from './guarded-paths.ts';
+import { descendants, namespaceTree } from './namespaces.ts';
 import { portableReadTable } from './read-table.ts';
 import type { PortableReadTable } from '@sittir/model/portable-read-table';
 import { emitPortableMap, type PortableMapOutput } from './portable-map.ts';
 import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE } from './grammar-map.ts';
 import type { ExactSlots } from './exact.ts';
-import { type PortableBuildTable, readsEmptyWhenAbsent, tableSeats } from '@sittir/model/portable-table';
+import { type PortableBuildTable, readsEmptyWhenAbsent, tableSeats, writtenModifiers } from '@sittir/model/portable-table';
 import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 
@@ -103,7 +104,8 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		});
 		return isSlotBearingCompound(node) && readable.length > 0 ? [[surfaceNodeOf(node).typeName, readable] as const] : [];
 	});
-	const build = portableBuildTable({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
+	const build = portableBuildTable({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, unreadTokens: unreadTokens(input, routes), features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), readsText: (path) => textKind(input.vocabulary, path), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
+	const textsOf = fixedTextsOf(fixedText, literals, kindIdOf, claimedTextsOf(build.table));
 	const namedKinds = [...routes.readEntries.keys(), ...nodeMap.nodes.keys()];
 	const kindNames = new Map(namedKinds.toReversed().flatMap((kind) => { const id = typeOf(kind); return id === undefined ? [] : [[id, kind] as const]; }));
 	const fixedTexts = new Map(fixedTextKinds(nodeMap, kindEntries).flatMap(([kind, text]) => { const id = typeOf(kind); return id === undefined ? [] : [[id, text] as const]; }));
@@ -130,9 +132,10 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			node: grammarNodeTypeName(nodeMap.name),
 			imports: { vocabulary: VOCABULARY_MODULE, builders: moduleSpecifier(PORTABLE_BUILD_FILE, 'ir-strict.ts'), map: moduleSpecifier(PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE), utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: moduleSpecifier(PORTABLE_BUILD_FILE, 'types.ts'), internal: moduleSpecifier(PORTABLE_BUILD_FILE, 'types-internal.ts'), surface: '@sittir/types', words: moduleSpecifier(PORTABLE_BUILD_FILE, REFUSED_WORDS_FILE) },
 			table: withHeldSlots(build.table, map.slots),
-			slots: emitSlotsOf(map, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)?.optional === true),
+			slots: emitSlotsOf(map, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)),
 			viewed: map.reads.viewed,
 			textPaths: map.reads.textPaths,
+			fixedTexts: Object.fromEntries(descendants(root).flatMap((node) => (map.reads.textPaths.includes(node.path) ? [[node.path, textsOf(node)] as const] : []))),
 			textInputs: map.textInputs,
 			textValues: map.textValues,
 			textKinds: [...input.vocabulary.kinds.keys()].filter((path) => textKind(input.vocabulary, path)).sort(byCodepoint),
@@ -143,6 +146,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 					return names.length === 0 ? [] : [[path, names] as const];
 				})
 			),
+			neededLists: Object.fromEntries(map.neededLists),
 			textChoices: build.textChoices,
 			valueBuilds: Object.fromEntries(Object.entries(build.table.values ?? {}).filter(([path]) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has('$value'))),
 			ownTextClaims: ownTextClaimsOf(routes.readEntries, readTest, nodeMap),
@@ -163,6 +167,8 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 				(claim): PickDiagnostic => ({ code: 'portable-claim-unplaced', path: claim.vocab, kinds: [claim.kind ?? (claim.token === undefined ? '(_)' : `"${claim.token}"`)] })
 			),
 			...unreadClaims(routes).map(({ kind, vocab, claim }): PickDiagnostic => ({ code: 'portable-claim-unread', path: vocab, kinds: [kind], holder: claim.within[0]!, line: claim.line })),
+			...uncapturedKinds(input, routes).map(({ entry, names, holder, slot, kinds }): PickDiagnostic => ({ code: 'portable-kind-uncaptured', path: entry.vocab, kinds, holder, slot, slots: names, line: entry.claim.line })),
+			...unwrittenModifiers(routes, build.table, typeOf),
 			...[...map.slots].flatMap(([path, sets]) =>
 				[...sets].flatMap(([slot, set]) =>
 					Object.entries(set.narrowings)
@@ -178,8 +184,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			aliases: input.vocabulary.aliases,
 			root,
 			kindIdOf,
-			fixedText: fixedText.map(([kind, text]) => [kindIdOf(kind), text] as const),
-			literals: literals.map(kindIdOf),
+			textsOf,
 			modifierTypes: flagTypes,
 			slotModifierTypes: slotFlagTypes
 		}),
@@ -199,10 +204,22 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	};
 }
 
+function unwrittenModifiers({ readEntries }: GrammarRoutes, table: PortableBuildTable, typeOf: (kind: string) => number | undefined): readonly PickDiagnostic[] {
+	return [...readEntries].flatMap(([kind, entries]) =>
+		entries.flatMap(({ vocab, claim, slots }) => {
+			const arms = (table.paths[vocab]?.arms ?? []).filter((arm) => arm.kind === typeOf(kind));
+			if (arms.every((arm) => arm.builder === undefined && arm.seated === undefined)) return [];
+			const written = new Set(arms.flatMap(writtenModifiers));
+			const read = new Set([...slots.flatMap((route) => (route.modifier === true ? [route.name] : [])), ...(claim.modifier === undefined ? [] : [claim.modifier])]);
+			return [...read.difference(written)].map((modifier): PickDiagnostic => ({ code: 'portable-modifier-unwritten', path: vocab, kinds: [kind], slot: modifier, line: claim.line }));
+		})
+	);
+}
+
 function emitSlotsOf(
 	{ slots: mapped, exact, slotArms }: Pick<PortableMapOutput, 'slots' | 'exact' | 'slotArms'>,
 	table: PortableBuildTable,
-	optional: (path: string, slot: string) => boolean
+	factsOf: (path: string, slot: string) => VocabularySlot | undefined
 ): PortableEmitInput<PortableBuildTable>['slots'] {
 	const scalars = scalarInputsOf(table);
 	const routed = new Map(mapped);
@@ -222,9 +239,12 @@ function emitSlotsOf(
 					unmapped: set.unmapped,
 					string: set.scalars.includes('string'),
 					scalars: [...new Set(set.kinds.flatMap((at) => scalars.get(at) ?? []))].sort(),
-					optional: optional(path, slot),
+					optional: factsOf(path, slot)?.optional === true,
+					...(takesLists(factsOf(path, slot)) ? { lists: true as const } : {}),
 					narrowed: Object.keys(set.narrowings).filter((child) => set.kinds.includes(child)),
 					...(set.holes ? { holes: true as const } : {}),
+					...(set.textPath === undefined ? {} : { textPath: set.textPath }),
+					...(set.structured === undefined ? {} : { structured: set.structured }),
 					...(slotArms.get(path)?.has(slot) ? { arms: slotArms.get(path)!.get(slot)! } : {})
 				}
 			]))

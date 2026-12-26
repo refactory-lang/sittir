@@ -7,6 +7,7 @@
 
 import { ir } from '../src/ir.ts';
 import { ir as strictIr } from '../src/ir-strict.ts';
+import { TSKindId } from '../src/types.ts';
 
 export function integerBuildersRefuseUnbuildableLiterals(): void {
 	ir.integer.hex(255);
@@ -64,4 +65,19 @@ export function everyCallingConventionRefusesANegativeLiteral(): void {
 	ir.list(1, -1);
 	// @ts-expect-error a negative item is refused in a list's array form
 	ir.list([1, -1]);
+}
+
+enum Status {
+	Ok = 200
+}
+
+export function aNumberOfTheCallersOwnEnumIsANumber(): void {
+	ir.returnStatement(Status.Ok);
+	ir.list(1, Status.Ok);
+	ir.binaryOperator({ left: Status.Ok, operator: '+', right: 2 });
+
+	// @ts-expect-error a kind id the slot does not hold is no number
+	ir.returnStatement(TSKindId.WildcardPattern);
+	// @ts-expect-error nor in a config
+	ir.binaryOperator({ left: TSKindId.WildcardPattern, operator: '+', right: 2 });
 }

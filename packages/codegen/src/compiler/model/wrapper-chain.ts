@@ -267,7 +267,7 @@ export function wrapperChainOfSlot(nodeMap: NodeMap, slot: AssembledNonterminal)
 	return chainTablesOf(nodeMap).bySlot.get(slot);
 }
 
-function isListHop(nodeMap: NodeMap, chain: WrapperChain, hop: number): boolean {
+export function isListHop(nodeMap: NodeMap, chain: WrapperChain, hop: number): boolean {
 	return storageNodeOf(nodeMap.nodes.get(chain.storage[hop]!)) instanceof AssembledList || isMultiple(chain.slots[hop]!);
 }
 
@@ -276,7 +276,7 @@ export function wholeHops(chain: WrapperChain, nodeMap: NodeMap, from = 0): read
 	return chain.storage.flatMap((_, hop) => (hop > from && (list < 0 || hop <= list) ? [hop] : []));
 }
 
-export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, factoryScope = '', holderOptional = false, from = 0): string {
+export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, factoryScope = '', holderOptional = false, from = 0, given: (value: string, items: boolean) => string = (value) => value): string {
 	const builder = (kind: string): string => `${factoryScope}${nodeMap.nodes.get(kind)!.rawFactoryName}`;
 	const kindId = (hop: number): string => `TSKindId.${nodeMap.nodes.get(chain.storage[hop]!)!.typeName}`;
 	const rest = chain.storage.some((_, hop) => hop >= from && isListHop(nodeMap, chain, hop));
@@ -296,7 +296,7 @@ export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, factoryScop
 		}
 		return expr;
 	};
-	const filled = wrapped(from, 'v', rest);
+	const filled = wrapped(from, given('v', rest), rest);
 	const arrow = (body: string): string => `(v: ${rest ? 'readonly never[]' : 'never'}) => ${body}`;
 	if (!rest || from > 0) return arrow(filled);
 	if (holderOptional) return arrow(`v.length === 0 ? undefined : ${filled}`);
@@ -310,13 +310,4 @@ export function hoistedCardinality(chain: WrapperChain, slot: AssembledNontermin
 	const multiple = isMultiple(slot) || chain.storage.some((_, hop) => isListHop(nodeMap, chain, hop));
 	const last = chain.slots[chain.slots.length - 1]!;
 	return { required: isRequired(slot) && chain.slots.every(isRequired), multiple, nonEmpty: isMultiple(slot) ? isNonEmpty(slot) : isNonEmpty(last) };
-}
-
-export function chainReadsAsList(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): boolean {
-	const last = chain.slots[chain.slots.length - 1]!;
-	return (
-		isMultiple(slot) ||
-		kindsOf(last).some((name) => storageNodeOf(nodeMap.nodes.get(name)) instanceof AssembledList) ||
-		chain.storage.some((_, hop) => isListHop(nodeMap, chain, hop))
-	);
 }

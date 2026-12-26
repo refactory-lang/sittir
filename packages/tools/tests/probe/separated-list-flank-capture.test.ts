@@ -22,8 +22,7 @@
  */
 import { afterAll, describe, expect, it } from 'vitest';
 import { probeTrace } from '../../src/probe/kind.ts';
-import { loadNativeEngine, disposeNativeEngines } from '../../src/validate/common.ts';
-import { requireGrammarModule } from '../../src/grammar-internals.ts';
+import { disposeNativeEngines, loadCoercers, loadNativeEngine } from '../../src/validate/common.ts';
 
 afterAll(disposeNativeEngines);
 
@@ -98,8 +97,7 @@ describe('separatedList from() reconstruction — preserves original separator f
 		const wrapped = trace.trace.native?.deep?.untypedNode as { _delimiter?: number };
 		expect(((wrapped._delimiter ?? 0) & 2) !== 0).toBe(true);
 
-		const { _fromMap } = await requireGrammarModule('typescript', 'factories/coerce.ts');
-		const coerce = _fromMap.object_type_content;
+		const coerce = (await loadCoercers('typescript')).object_type_content;
 		if (coerce === undefined) throw new Error('Missing object_type_content coercion');
 		const reconstructed = coerce(wrapped);
 		expect((((reconstructed as unknown as { _delimiter?: number })._delimiter ?? 0) & 2) !== 0).toBe(true);

@@ -4314,18 +4314,8 @@
 			"field": "lambda_expression_before"
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "attribute_lists",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "attribute_lists"
-						}
-					]
-				}
-			]
+			"kind": "slot",
+			"name": "attribute_lists"
 		},
 		{
 			"kind": "if",
@@ -4386,18 +4376,8 @@
 			]
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "parameters",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "parameters"
-						}
-					]
-				}
-			]
+			"kind": "slot",
+			"name": "parameters"
 		},
 		{
 			"kind": "seam",

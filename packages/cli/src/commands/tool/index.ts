@@ -11,6 +11,7 @@ import { pairedDecide } from './paired-decide.ts';
 import { pairedRefs } from './paired-refs.ts';
 import { bootstrapGrammar } from './bootstrap-grammar.ts';
 import { fetchCorpus } from './fetch-corpus.ts';
+import { buildInstructions } from './build-instructions.ts';
 import { checkBaseline } from './check-baseline.ts';
 import { checkPerf } from './check-perf.ts';
 import { classify } from './classify.ts';
@@ -39,6 +40,7 @@ import { outputGate } from './output-gate.ts';
 import { overrideCensus } from './override-census.ts';
 import { phantomKinds } from './phantom-kinds.ts';
 import { portableAdmission } from './portable-admission.ts';
+import { portableInputCensus } from './portable-input-census.ts';
 import { probeKind } from './probe-kind.ts';
 import { rebuildGaps } from './rebuild-gaps.ts';
 import { probeParity } from './probe-parity.ts';
@@ -73,6 +75,7 @@ export const toolModules: readonly CommandModule[] = [
 	comparePublicNames,
 	bootstrapGrammar,
 	fetchCorpus,
+	buildInstructions,
 	checkBaseline,
 	checkPerf,
 	classify,
@@ -105,6 +108,7 @@ export const toolModules: readonly CommandModule[] = [
 	pairedReference,
 	phantomKinds,
 	portableAdmission,
+	portableInputCensus,
 	probeKind,
 	probeParity,
 	probeStages,

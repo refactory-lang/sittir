@@ -134,6 +134,18 @@ export function flattenedVariantParents(nodeMap: NodeMap): readonly FlattenedVar
 	return nodeMap.irSurface.flattened;
 }
 
+export function otherFormsOf(parent: FlattenedVariantParent, nodeMap: NodeMap): readonly AssembledNode[] {
+	const parents = flattenedVariantParents(nodeMap);
+	const nested = ({ nestedParentKey }: FlattenedVariantRoute): FlattenedVariantParent | undefined => parents.find(({ key }) => key === nestedParentKey);
+	const formsOf = (choice: FlattenedVariantParent): readonly AssembledNode[] => choice.variants.flatMap((route) => (route.nestedParentKey === undefined ? [route.child] : formsOf(nested(route)!)));
+	const defaultOf = (choice: FlattenedVariantParent): AssembledNode | undefined => {
+		const route = choice.variants.find((variant) => variant.default);
+		return route?.nestedParentKey === undefined ? route?.child : defaultOf(nested(route)!);
+	};
+	const built = defaultOf(parent);
+	return [...new Set(formsOf(parent))].filter((form) => form !== built && storageNodeOf(form).storage !== 'kindId');
+}
+
 function deriveFlattenedVariantParents(
 	nodeMap: NodeMap,
 	kindEntries: KindEntries,

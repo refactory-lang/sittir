@@ -325,7 +325,7 @@ describe.each(['arena', 'object'] as const)('a receiver slot builds the receiver
 		const source = 'function f(this: T, x: number) {}';
 		const fn = (runtime.read(runtime.engine.parse(`${source}\n`)) as { readonly statements: readonly Read[] }).statements[0]!;
 		const built = (receiver: object): string => String(runtime.engine.render(runtime.build({ ...fn, receiver } as never) as never));
-		expect(() => built({ $path: 'declaration.parameter', name: 'this', type: 'T' })).toThrow('declaration.parameter.receiver has no slot name');
+		expect(() => built({ $path: 'declaration.parameter', name: 'this', type: 'T' })).toThrow('declaration.function.receiver takes no declaration.parameter');
 		expect(built({ $path: 'declaration.parameter.receiver', type: 'T' })).toBe(source);
 	});
 

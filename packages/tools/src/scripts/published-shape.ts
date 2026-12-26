@@ -2,7 +2,8 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync 
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { PACKAGES_DIR, assertGrammar, grammarPackageDir, nativeBindingDir, stableGrammars } from '@sittir/codegen/grammars';
-import { NATIVE_LOADER, NATIVE_TYPINGS, nativeBinaryName, nativePlatformPackage } from '@sittir/model/grammars';
+import { NATIVE_LOADER, NATIVE_TYPINGS, nativeBinaryName, nativePlatformPackage, PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
+import { grammarMapName } from '@sittir/codegen';
 import { hostPlatform, platformPackageName, platformSuffix } from '@sittir/common/engine';
 import {
 	NATIVE_PACKAGES_DIR,
@@ -52,8 +53,17 @@ const IMPORT_CHECK = `for (const specifier of process.argv.slice(2)) await impor
 console.log('every exported subpath imports from the installed packages');
 `;
 
+const mapCheck = (grammar: GrammarName): string => {
+	const map = grammarMapName(grammar);
+	return `import type { ${map} } from '@sittir/${grammar}';
+export type ${map}Call = V.Read<${map}, 'expression.call'>;
+// @ts-expect-error a call reads as a structure
+export const ${grammar}Call: ${map}Call = 0;
+`;
+};
+
 const TYPES_CHECK = `import type { SlotKey } from '@sittir/types';
-export type * as Vocabulary from '@sittir/types/vocabulary';
+import type * as V from '@sittir/types/vocabulary';
 interface Node { readonly _argument: readonly string[]; readonly __slotNames__?: { readonly _argument: 'arguments' } }
 export const plural: SlotKey<Node, 'argument'> = 'arguments';
 // @ts-expect-error a slot key is the model's slot name, not the storage name
@@ -138,10 +148,10 @@ try {
 	writeFileSync(join(consumer, 'package.json'), JSON.stringify({ name: 'consumer', private: true, type: 'module', dependencies }));
 	writeFileSync(join(consumer, 'smoke.mjs'), SMOKE);
 	run('npm', ['install', '--no-audit', '--no-fund'], consumer);
-	writeFileSync(join(consumer, 'types.ts'), TYPES_CHECK);
+	writeFileSync(join(consumer, 'types.ts'), TYPES_CHECK + grammars.filter((grammar) => existsSync(join(grammarPackageDir(grammar), 'src', PORTABLE_MAP_FILE))).map(mapCheck).join(''));
 	writeFileSync(join(consumer, 'tsconfig.json'), JSON.stringify(TYPES_CHECK_CONFIG));
 	run(process.execPath, [packageBin('tsrs', 'tsrs'), '-p', consumer], consumer);
-	console.log('@sittir/types: type-checks from the installed package, without its devDependencies');
+	console.log('@sittir/types and the portable maps: type-check from the installed packages, without their devDependencies');
 	writeFileSync(join(consumer, 'imports.mjs'), IMPORT_CHECK);
 	process.stdout.write(run('node', ['imports.mjs', ...specifiers], consumer));
 	for (const grammar of grammars) {

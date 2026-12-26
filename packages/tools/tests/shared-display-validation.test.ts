@@ -1,17 +1,15 @@
-import { afterAll, expect, it, vi } from 'vitest';
-import { _fromMap } from '../../python/src/factories/coerce.ts';
-import { TSKindId } from '../../python/src/types.ts';
+import { afterAll, expect, it } from 'vitest';
 import { validateFrom } from '../src/validate/from.ts';
 import { validateTemplateCoverage } from '../src/validate/template-coverage.ts';
-import { disposeNativeEngines } from '../src/validate/common.ts';
+import { disposeNativeEngines, loadCoercers } from '../src/validate/common.ts';
 
 afterAll(disposeNativeEngines);
 
 it('validates both Python lambda kinds through the one factory of the fold they are merged into', async () => {
-	const fold = vi.spyOn(_fromMap, 'lambda_expression');
 	const result = await validateFrom('python');
-	expect(fold).toHaveBeenCalledWith(expect.objectContaining({ $type: TSKindId.LambdaExpression }));
-	fold.mockRestore();
+	expect(result.casesByKind.lambda_expression).toBeGreaterThan(0);
+	const coercers = await loadCoercers('python');
+	expect(Object.keys(coercers).filter((kind) => kind.startsWith('lambda'))).toEqual(['lambda_expression', 'lambda_parameters']);
 	expect(result.errors).toEqual([]);
 	expect(result.total).toBe(184);
 	expect(result.pass).toBe(184);

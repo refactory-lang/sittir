@@ -2,6 +2,7 @@
 import type {
 	ConstDeclaration,
 	VarDeclaration,
+	ParameterDeclaration,
 	TypeDeclaration,
 	Identifier,
 	BoundByKindId,
@@ -19,110 +20,159 @@ export interface FoldFacts {
 	readonly nodes: BoundByKindId;
 	readonly scalars: LeafScalarMap;
 	readonly slots: {
-		readonly [TSKindId.PointerType]: {
-			readonly type: {
+		readonly [TSKindId.ParameterList]: {
+			readonly elements: {
+				readonly texts: {};
+				readonly leaf: ParameterDeclaration;
+				readonly through: {
+					readonly [TSKindId.ParameterListElements]: 'items';
+				};
+			};
+		};
+		readonly [TSKindId.ParameterDeclaration]: {
+			readonly names: {
 				readonly texts: {};
 				readonly leaf: Identifier;
+			};
+			readonly type: {
+				readonly texts: {
+					readonly bool: TSKindId.BoolKeyword;
+					readonly string: TSKindId.StringKeyword;
+					readonly int: TSKindId.IntKeyword;
+					readonly int8: TSKindId.Int8Keyword;
+					readonly int16: TSKindId.Int16Keyword;
+					readonly int32: TSKindId.Int32Keyword;
+					readonly int64: TSKindId.Int64Keyword;
+					readonly uint: TSKindId.UintKeyword;
+					readonly uint8: TSKindId.Uint8Keyword;
+					readonly uint16: TSKindId.Uint16Keyword;
+					readonly uint32: TSKindId.Uint32Keyword;
+					readonly uint64: TSKindId.Uint64Keyword;
+					readonly uintptr: TSKindId.UintptrKeyword;
+					readonly float32: TSKindId.Float32Keyword;
+					readonly float64: TSKindId.Float64Keyword;
+					readonly rune: TSKindId.RuneKeyword;
+				};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.PointerType]: {
+			readonly type: {
+				readonly texts: {
+					readonly bool: TSKindId.BoolKeyword;
+					readonly string: TSKindId.StringKeyword;
+					readonly int: TSKindId.IntKeyword;
+					readonly int8: TSKindId.Int8Keyword;
+					readonly int16: TSKindId.Int16Keyword;
+					readonly int32: TSKindId.Int32Keyword;
+					readonly int64: TSKindId.Int64Keyword;
+					readonly uint: TSKindId.UintKeyword;
+					readonly uint8: TSKindId.Uint8Keyword;
+					readonly uint16: TSKindId.Uint16Keyword;
+					readonly uint32: TSKindId.Uint32Keyword;
+					readonly uint64: TSKindId.Uint64Keyword;
+					readonly uintptr: TSKindId.UintptrKeyword;
+					readonly float32: TSKindId.Float32Keyword;
+					readonly float64: TSKindId.Float64Keyword;
+					readonly rune: TSKindId.RuneKeyword;
+				};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.ParameterListElements]: {
+			readonly items: {
+				readonly texts: {};
+				readonly leaf: ParameterDeclaration;
 			};
 		};
 	};
 }
 
 export interface SubBuilderRowKind {
+	assignmentStatement: TSKindId.AssignmentStatementPlain;
+	'assignmentStatement.compound': TSKindId.AssignmentStatementCompound;
+	'assignmentStatement.plain': TSKindId.AssignmentStatementPlain;
+	callExpression: TSKindId.CallExpressionCall;
+	'callExpression.allocation': TSKindId.CallExpressionAllocation;
+	'callExpression.call': TSKindId.CallExpressionCall;
+	channelType: TSKindId.ChannelTypeBidirectional;
 	'channelType.bidirectional': TSKindId.ChannelTypeBidirectional;
 	'channelType.receiveOnly': TSKindId.ChannelTypeReceiveOnly;
 	'channelType.sendOnly': TSKindId.ChannelTypeSendOnly;
-	comment: TSKindId.CommentArm1;
-	'comment.arm1': TSKindId.CommentArm1;
-	'comment.arm2': TSKindId.CommentArm2;
-	escapeSequence: TSKindId.EscapeSequenceArm1;
-	'escapeSequence.arm1': TSKindId.EscapeSequenceArm1;
-	'escapeSequence.arm2': TSKindId.EscapeSequenceArm2;
-	'escapeSequence.arm3': TSKindId.EscapeSequenceArm3;
-	'escapeSequence.arm4': TSKindId.EscapeSequenceArm4;
-	'escapeSequence.arm5': TSKindId.EscapeSequenceArm5;
-	floatLiteral: TSKindId.FloatLiteralArm2;
-	'floatLiteral.arm1': TSKindId.FloatLiteralArm1;
-	'floatLiteral.arm2': TSKindId.FloatLiteralArm2;
-	'floatLiteral.arm3': TSKindId.FloatLiteralArm3;
-	'floatLiteral.arm4': TSKindId.FloatLiteralArm4Arm2;
-	'floatLiteral.arm4.arm1': TSKindId.FloatLiteralArm4Arm1;
-	'floatLiteral.arm4.arm2': TSKindId.FloatLiteralArm4Arm2;
-	'floatLiteral.arm4.arm3': TSKindId.FloatLiteralArm4Arm3;
-	floatLiteralArm4: TSKindId.FloatLiteralArm4Arm2;
-	'floatLiteralArm4.arm1': TSKindId.FloatLiteralArm4Arm1;
-	'floatLiteralArm4.arm2': TSKindId.FloatLiteralArm4Arm2;
-	'floatLiteralArm4.arm3': TSKindId.FloatLiteralArm4Arm3;
-	imaginaryLiteral: TSKindId.ImaginaryLiteralArm1;
-	'imaginaryLiteral.arm1': TSKindId.ImaginaryLiteralArm1;
-	'imaginaryLiteral.arm2': TSKindId.ImaginaryLiteralArm2;
-	'imaginaryLiteral.arm3': TSKindId.ImaginaryLiteralArm3;
-	'imaginaryLiteral.arm4': TSKindId.ImaginaryLiteralArm4;
-	'imaginaryLiteral.arm5': TSKindId.ImaginaryLiteralArm5;
-	'imaginaryLiteral.arm6': TSKindId.ImaginaryLiteralArm6;
-	'imaginaryLiteral.arm7': TSKindId.ImaginaryLiteralArm7;
-	'imaginaryLiteral.arm8': TSKindId.ImaginaryLiteralArm8;
-	'imaginaryLiteral.arm9': TSKindId.ImaginaryLiteralArm9Arm2;
-	'imaginaryLiteral.arm9.arm1': TSKindId.ImaginaryLiteralArm9Arm1;
-	'imaginaryLiteral.arm9.arm2': TSKindId.ImaginaryLiteralArm9Arm2;
-	'imaginaryLiteral.arm9.arm3': TSKindId.ImaginaryLiteralArm9Arm3;
-	imaginaryLiteralArm9: TSKindId.ImaginaryLiteralArm9Arm2;
-	'imaginaryLiteralArm9.arm1': TSKindId.ImaginaryLiteralArm9Arm1;
-	'imaginaryLiteralArm9.arm2': TSKindId.ImaginaryLiteralArm9Arm2;
-	'imaginaryLiteralArm9.arm3': TSKindId.ImaginaryLiteralArm9Arm3;
-	intLiteral: TSKindId.IntLiteralArm3;
-	'intLiteral.arm1': TSKindId.IntLiteralArm1;
-	'intLiteral.arm2': TSKindId.IntLiteralArm2;
-	'intLiteral.arm3': TSKindId.IntLiteralArm3;
-	'intLiteral.arm4': TSKindId.IntLiteralArm4;
-	'intLiteral.arm5': TSKindId.IntLiteralArm5;
+	comment: TSKindId.CommentLine;
+	'comment.block': TSKindId.CommentBlock;
+	'comment.line': TSKindId.CommentLine;
+	constSpec: TSKindId.ConstSpecExplicit;
+	'constSpec.explicit': TSKindId.ConstSpecExplicit;
+	'constSpec.implicit': TSKindId.ConstSpecImplicit;
+	escapeSequence: TSKindId.EscapeSequenceSimple;
+	'escapeSequence.hex': TSKindId.EscapeSequenceHex;
+	'escapeSequence.octal': TSKindId.EscapeSequenceOctal;
+	'escapeSequence.simple': TSKindId.EscapeSequenceSimple;
+	'escapeSequence.unicodeFixed': TSKindId.EscapeSequenceUnicodeFixed;
+	'escapeSequence.unicodeWide': TSKindId.EscapeSequenceUnicodeWide;
+	fieldDeclaration: TSKindId.FieldDeclarationNamed;
+	'fieldDeclaration.embedded': TSKindId.FieldDeclarationEmbedded;
+	'fieldDeclaration.named': TSKindId.FieldDeclarationNamed;
+	floatLiteral: TSKindId.FloatLiteralPoint;
+	'floatLiteral.hex': TSKindId.FloatLiteralHex;
+	'floatLiteral.leadingPoint': TSKindId.FloatLiteralLeadingPoint;
+	'floatLiteral.point': TSKindId.FloatLiteralPoint;
+	'floatLiteral.scientific': TSKindId.FloatLiteralScientific;
+	forStatement: TSKindId.ForStatementBare;
+	'forStatement.bare': TSKindId.ForStatementBare;
+	'forStatement.clause': TSKindId.ForStatementClause;
+	'forStatement.condition': TSKindId.ForStatementCondition;
+	'forStatement.range': TSKindId.ForStatementRange;
+	imaginaryLiteral: TSKindId.ImaginaryLiteralDecimal;
+	'imaginaryLiteral.binary': TSKindId.ImaginaryLiteralBinary;
+	'imaginaryLiteral.decimal': TSKindId.ImaginaryLiteralDecimal;
+	'imaginaryLiteral.floatHex': TSKindId.ImaginaryLiteralFloatHex;
+	'imaginaryLiteral.floatLeadingPoint': TSKindId.ImaginaryLiteralFloatLeadingPoint;
+	'imaginaryLiteral.floatPoint': TSKindId.ImaginaryLiteralFloatPoint;
+	'imaginaryLiteral.floatScientific': TSKindId.ImaginaryLiteralFloatScientific;
+	'imaginaryLiteral.hex': TSKindId.ImaginaryLiteralHex;
+	'imaginaryLiteral.octal': TSKindId.ImaginaryLiteralOctal;
+	intLiteral: TSKindId.IntLiteralDecimal;
+	'intLiteral.binary': TSKindId.IntLiteralBinary;
+	'intLiteral.decimal': TSKindId.IntLiteralDecimal;
+	'intLiteral.hex': TSKindId.IntLiteralHex;
+	'intLiteral.octal': TSKindId.IntLiteralOctalPrefixed;
+	'intLiteral.octal.legacy': TSKindId.IntLiteralOctalLegacy;
+	'intLiteral.octal.prefixed': TSKindId.IntLiteralOctalPrefixed;
+	intLiteralOctal: TSKindId.IntLiteralOctalPrefixed;
+	'intLiteralOctal.legacy': TSKindId.IntLiteralOctalLegacy;
+	'intLiteralOctal.prefixed': TSKindId.IntLiteralOctalPrefixed;
+	rangeClause: TSKindId.RangeClauseBare;
+	'rangeClause.assign': TSKindId.RangeClauseAssign;
+	'rangeClause.bare': TSKindId.RangeClauseBare;
+	'rangeClause.define': TSKindId.RangeClauseDefine;
 	runeLiteral: TSKindId.RuneLiteralPlain;
-	'runeLiteral.escaped': TSKindId.RuneLiteralEscapedHexByte;
-	'runeLiteral.escaped.bigU': TSKindId.RuneLiteralEscapedBigU;
-	'runeLiteral.escaped.char': TSKindId.RuneLiteralEscapedChar;
-	'runeLiteral.escaped.hexByte': TSKindId.RuneLiteralEscapedHexByte;
-	'runeLiteral.escaped.littleU': TSKindId.RuneLiteralEscapedLittleU;
-	'runeLiteral.escaped.octalByte': TSKindId.RuneLiteralEscapedOctalByte;
+	'runeLiteral.escaped': TSKindId.RuneLiteralEscapedSimple;
+	'runeLiteral.escaped.hex': TSKindId.RuneLiteralEscapedHex;
+	'runeLiteral.escaped.octal': TSKindId.RuneLiteralEscapedOctal;
+	'runeLiteral.escaped.simple': TSKindId.RuneLiteralEscapedSimple;
+	'runeLiteral.escaped.unicodeFixed': TSKindId.RuneLiteralEscapedUnicodeFixed;
+	'runeLiteral.escaped.unicodeWide': TSKindId.RuneLiteralEscapedUnicodeWide;
 	'runeLiteral.plain': TSKindId.RuneLiteralPlain;
-	runeLiteralEscaped: TSKindId.RuneLiteralEscapedHexByte;
-	'runeLiteralEscaped.bigU': TSKindId.RuneLiteralEscapedBigU;
-	'runeLiteralEscaped.char': TSKindId.RuneLiteralEscapedChar;
-	'runeLiteralEscaped.hexByte': TSKindId.RuneLiteralEscapedHexByte;
-	'runeLiteralEscaped.littleU': TSKindId.RuneLiteralEscapedLittleU;
-	'runeLiteralEscaped.octalByte': TSKindId.RuneLiteralEscapedOctalByte;
-	'simpleStatement.assignment': TSKindId.AssignmentStatement;
+	runeLiteralEscaped: TSKindId.RuneLiteralEscapedSimple;
+	'runeLiteralEscaped.hex': TSKindId.RuneLiteralEscapedHex;
+	'runeLiteralEscaped.octal': TSKindId.RuneLiteralEscapedOctal;
+	'runeLiteralEscaped.simple': TSKindId.RuneLiteralEscapedSimple;
+	'runeLiteralEscaped.unicodeFixed': TSKindId.RuneLiteralEscapedUnicodeFixed;
+	'runeLiteralEscaped.unicodeWide': TSKindId.RuneLiteralEscapedUnicodeWide;
+	'simpleStatement.assignment': TSKindId.AssignmentStatementPlain;
+	'simpleStatement.assignment.compound': TSKindId.AssignmentStatementCompound;
+	'simpleStatement.assignment.plain': TSKindId.AssignmentStatementPlain;
 	'simpleStatement.dec': TSKindId.DecStatement;
 	'simpleStatement.expression': TSKindId.ExpressionStatement;
 	'simpleStatement.inc': TSKindId.IncStatement;
 	'simpleStatement.send': TSKindId.SendStatement;
 	'simpleStatement.shortVar': TSKindId.ShortVarDeclaration;
-	'simpleType.array': TSKindId.ArrayType;
-	'simpleType.channel.bidirectional': TSKindId.ChannelTypeBidirectional;
-	'simpleType.channel.receiveOnly': TSKindId.ChannelTypeReceiveOnly;
-	'simpleType.channel.sendOnly': TSKindId.ChannelTypeSendOnly;
-	'simpleType.function': TSKindId.FunctionType;
-	'simpleType.generic': TSKindId.GenericType;
-	'simpleType.identifier': TSKindId.Identifier;
-	'simpleType.interface': TSKindId.InterfaceType;
-	'simpleType.map': TSKindId.MapType;
-	'simpleType.negated': TSKindId.NegatedType;
-	'simpleType.pointer': TSKindId.PointerType;
-	'simpleType.qualified': TSKindId.QualifiedType;
-	'simpleType.slice': TSKindId.SliceType;
-	'simpleType.struct': TSKindId.StructType;
-	'type.parenthesized': TSKindId.ParenthesizedType;
-	'type.simple.array': TSKindId.ArrayType;
-	'type.simple.channel.bidirectional': TSKindId.ChannelTypeBidirectional;
-	'type.simple.channel.receiveOnly': TSKindId.ChannelTypeReceiveOnly;
-	'type.simple.channel.sendOnly': TSKindId.ChannelTypeSendOnly;
-	'type.simple.function': TSKindId.FunctionType;
-	'type.simple.generic': TSKindId.GenericType;
-	'type.simple.identifier': TSKindId.Identifier;
-	'type.simple.interface': TSKindId.InterfaceType;
-	'type.simple.map': TSKindId.MapType;
-	'type.simple.negated': TSKindId.NegatedType;
-	'type.simple.pointer': TSKindId.PointerType;
-	'type.simple.qualified': TSKindId.QualifiedType;
-	'type.simple.slice': TSKindId.SliceType;
-	'type.simple.struct': TSKindId.StructType;
+	sliceExpression: TSKindId.SliceExpressionSimple;
+	'sliceExpression.full': TSKindId.SliceExpressionFull;
+	'sliceExpression.simple': TSKindId.SliceExpressionSimple;
+	varSpec: TSKindId.VarSpecTyped;
+	'varSpec.inferred': TSKindId.VarSpecInferred;
+	'varSpec.typed': TSKindId.VarSpecTyped;
 }

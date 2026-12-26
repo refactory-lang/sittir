@@ -229,9 +229,9 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 		expect(JSON.stringify(unbound.rules.array)).toContain('"name":"_call_optional1"');
 		expect(JSON.stringify(bound.rules.call)).toContain('"name":"_call_optional1"');
 		expect(JSON.stringify(bound.rules._call_optional1)).toContain('"name":"first"');
-		expect(JSON.stringify(bound.rules.array)).toContain('"name":"array_group1"');
-		expect(JSON.stringify(bound.rules.array_group1)).not.toContain('"name":"first"');
-		expect(JSON.stringify(bound.rules.array_group1).replaceAll(/"id":"[^"]*"/g, '')).toBe(JSON.stringify(unbound.rules._call_optional1).replaceAll(/"id":"[^"]*"/g, ''));
+		expect(JSON.stringify(bound.rules.array)).toContain('"name":"_array_optional1"');
+		expect(JSON.stringify(bound.rules._array_optional1)).not.toContain('"name":"first"');
+		expect(JSON.stringify(bound.rules._array_optional1).replaceAll(/"id":"[^"]*"/g, '')).toBe(JSON.stringify(unbound.rules._call_optional1).replaceAll(/"id":"[^"]*"/g, ''));
 	}, 120_000);
 
 	it('refuses an alias whose target its base already names, as a blocking diagnostic of the layer', async () => {

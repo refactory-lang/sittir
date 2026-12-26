@@ -15,6 +15,6 @@ describe.each(['object', 'arena'] as const)('requiresModuleDirective.modifiers, 
 	});
 
 	it('refuses the member given by its spelling, naming the slot', async () => {
-		await expect(render({ modifiers: ['static'] })).rejects.toThrow(/RequiresModuleDirective\.modifiers: an enum member is given by its kind id/);
+		await expect(render({ modifiers: ['static'] })).rejects.toThrow(/^RequiresModuleDirective\.modifiers: takes one of kinds\..*, not "static"$/);
 	});
 });

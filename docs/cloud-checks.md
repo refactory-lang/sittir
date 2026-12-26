@@ -23,7 +23,7 @@ A scheduled task that runs once, in the repository's cloud environment, on `clau
 
 - Push nothing, open or comment on nothing, change no product file, start no subagent, send no push notification.
 - Start every shell call with `source /opt/nvm/nvm.sh; nvm use 26`.
-- `gh auth status` says that the token is invalid. It works for reading and for the download.
+- `gh auth status` says that the token is invalid. It works for reading and for the download. GitHub's GraphQL, and so `gh pr view`, is refused there: `gh api repos/…` works.
 - Report the findings first, in messages of at most 1,500 characters. Say what was not run.
 
 ```bash
@@ -34,7 +34,7 @@ repo=refactory-lang/sittir; what="$1"; got=$(mktemp -d)
 source /opt/nvm/nvm.sh; nvm install 26 >/dev/null; nvm use 26 >/dev/null
 npm i -g pnpm@10.32.1 >/dev/null 2>&1
 if [[ "$what" =~ ^[0-9]{1,6}$ ]]; then
-  head=$(gh pr view "$what" -R $repo --json headRefOid -q .headRefOid)
+  head=$(gh api "repos/$repo/pulls/$what" -q .head.sha)
   git fetch -q origin "refs/pull/$what/merge"; commit=$(git rev-parse FETCH_HEAD)
   git cat-file -p "$commit" | grep -q "^parent $head" || { echo "GitHub's merge commit isn't of the head $head"; exit 1; }
 else

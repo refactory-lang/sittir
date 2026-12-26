@@ -1,7 +1,7 @@
 import type { TriviaSetter } from './core-types.ts';
 import type { NonEmptyArray, NonEmptyArgs, RefuseNumeric, TwoOrMoreArray, TwoOrMoreArgs } from './index.ts';
 import type { KeysOfUnion } from 'type-fest';
-import type { IsExactly, ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
+import type { IsExactly, IsKindConstant, ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 
 /** The member a parsed object holds its `TreeToken` under. Type-only: no value of it is exported. */
 export declare const TreeMember: unique symbol;
@@ -77,6 +77,11 @@ export interface ListSlotHint<Args extends readonly unknown[], Cleared extends b
 	readonly args: Args;
 	readonly cleared: Cleared;
 }
+export interface PlacedHint<Input, Alone extends number = never, Items extends number = never> {
+	readonly input: Input;
+	readonly alone: Alone;
+	readonly items: Items;
+}
 export interface FlatHint<
 	Slot extends string,
 	Group,
@@ -112,7 +117,7 @@ type HintsOf<Self> = Self extends { readonly __slotHints__?: infer H } ? NonNull
 export type ModifiersHintOf<Self> = Self extends { readonly __modifiers__?: infer F } ? NonNullable<F> : never;
 /** The vocabulary modifiers a slot test can read on each of a node type's slots (its `__slotModifiers__`), by slot accessor. */
 export type SlotModifiersHintOf<Self> = Self extends { readonly __slotModifiers__?: infer F } ? NonNullable<F> : never;
-export type SlotHintsOf<Self> = Remap<HintsOf<Self>, '$listView' | '$listSlots' | '$flat' | '$branch' | '$clears' | '$counted'>;
+export type SlotHintsOf<Self> = Remap<HintsOf<Self>, '$listView' | '$listSlots' | '$placed' | '$flat' | '$branch' | '$clears' | '$counted'>;
 /** Each slot of a node type that counts a repeated keyword, by its accessor, with the keyword's kind id. */
 export type CountedHintOf<Self> = HintsOf<Self> extends { readonly $counted: infer C } ? C : {};
 type ClearsOf<Self> = HintsOf<Self> extends { readonly $clears: infer C } ? C : {};
@@ -125,10 +130,22 @@ type FlatSeatSlots<F> = F extends FlatHint<infer S, unknown, { readonly [Name: s
 type FlatKeyNames<Self> = FlatNames<FlatOf<Self>>;
 export type ListViewOf<Self> = HintsOf<Self> extends { readonly $listView: infer L } ? L : never;
 type ListSlotsOf<Self> = HintsOf<Self> extends { readonly $listSlots: infer L } ? L : {};
+type AnyPlacedHint = PlacedHint<unknown, number, number>;
+type PlacedOf<Self, K> = HintsOf<Self> extends { readonly $placed: infer P } ? (K extends keyof P ? Extract<P[K], AnyPlacedHint> : never) : never;
+type NodeIn<V> = V extends NodeMarker & { readonly $type: number } ? V : never;
+type PlacedAt<Self, K> = NodeIn<PlacedOf<Self, K>['input']> | PlacedOf<Self, K>['alone'];
+type PlacedItemAt<Self, K> = NodeIn<Extract<PlacedOf<Self, K>['input'], readonly unknown[]>[number]> | PlacedOf<Self, K>['items'];
+type PlacedItems<Self, K> = PlacedOf<Self, K>['input'] extends infer Input ? (Input extends ListItems<infer List> ? { readonly [I in keyof List]: NodeIn<List[I]> | PlacedOf<Self, K>['items'] } : never) : never;
+type PlacedList<Self, K> = PlacedItems<Self, K> extends infer List extends readonly unknown[] ? SettingItems<Self, K, List> : never;
+type SettingItems<Self, K, List extends readonly unknown[]> = List extends unknown ? ([] extends List ? (ListSlotsOf<Self> extends { readonly [P in K & PropertyKey]: { readonly cleared: true } } ? readonly [List[number], ...List] : List) : List) : never;
+type SpreadRows<Rows> = Exclude<Rows, readonly [] | readonly [ListItems<readonly unknown[]>]>;
+type PlacedRows<Self, K, Rows> = PlacedList<Self, K> extends infer List extends readonly unknown[] ? readonly [ListItems<List>] | ([SpreadRows<Rows>] extends [never] ? never : List) : never;
 type SlotInput<Self, K extends keyof SlotHintsOf<Self>> =
 	SlotHintsOf<Self>[K] extends SlotHint<infer I, boolean, boolean, unknown> ? I : never;
 type SlotOptional<Self, K extends keyof SlotHintsOf<Self>> =
 	SlotHintsOf<Self>[K] extends SlotHint<unknown, infer O, boolean, unknown> ? O : false;
+type SetterInput<Self, K extends keyof SlotHintsOf<Self>> = ArraysAsItems<Admit<SlotInput<Self, K>>> | PlacedAt<Self, K>;
+type ArraysAsItems<V> = V extends { readonly $type: unknown } ? V : V extends readonly unknown[] ? ListItems<V extends readonly [] ? readonly never[] : V> : V;
 type SlotRest<Self, K extends keyof SlotHintsOf<Self>> =
 	SlotHintsOf<Self>[K] extends SlotHint<unknown, boolean, infer R, unknown> ? R : false;
 type SlotConfig<Self, K extends keyof SlotHintsOf<Self>> =
@@ -143,9 +160,10 @@ type NarrowedReads<R, K extends keyof R, ByKindId> = { readonly [P in K]: R[P] e
 type MembersOf<S, K extends PropertyKey> = S extends { readonly [P in K]: infer M } ? M : {};
 type NarrowedSetters<S, R, Reads> = {
 	readonly [P in keyof SlotHintsOf<S> & keyof MembersOf<S, '$with'>]: (SlotRest<S, P> extends true ? NarrowedItemsSetter<S, R, Reads, P> : NarrowedValueSetter<S, R, Reads, P>) &
-		(P extends keyof ListSlotsOf<S> ? (ListSlotsOf<S>[P] extends ListSlotHint<infer Args, infer Cleared> ? ClearingSetter<Cleared, SetNarrowed<S, R, Reads, P, undefined>> & NarrowedRowSetter<S, R, Reads, P, Args> : unknown) : unknown);
+		(P extends keyof ListSlotsOf<S> ? (ListSlotsOf<S>[P] extends ListSlotHint<infer Args, infer Cleared> ? ClearingSetter<Cleared, SetNarrowed<S, R, Reads, P, undefined>> & OpenItemsSetter<S, P, Cleared, SetNarrowed<S, R, Reads, P, unknown>> & NarrowedRowSetter<S, R, Reads, P, Args> & (<const A extends PlacedRows<S, P, Args>>(...args: A) => SetNarrowed<S, R, Reads, P, unknown>) : unknown) : unknown);
 };
-type NarrowedValueSetter<S, R, Reads, P extends keyof SlotHintsOf<S>> = (<V extends Admit<SlotInput<S, P>>>(value: V & RefuseUndeclared<V, RefusedWordsAt<S, P, ReadAt<Reads, P>>>) => SetNarrowed<S, R, Reads, P, V>) &
+type NarrowedValueSetter<S, R, Reads, P extends keyof SlotHintsOf<S>> = (<V extends Admit<SlotInput<S, P>>>(value: V & RefuseUndeclared<V, RefusedWordsAt<S, P, ReadAt<Reads, P>>> & RefuseOtherKinds<V, SlotInput<S, P>>) => SetNarrowed<S, R, Reads, P, V>) &
+	([PlacedAt<S, P>] extends [never] ? unknown : (placed: PlacedAt<S, P>) => SetNarrowed<S, R, Reads, P, unknown>) &
 	(SlotOptional<S, P> extends true ? () => SetNarrowed<S, R, Reads, P, undefined> : unknown);
 type NarrowedItemsSetter<S, R, Reads, P extends keyof SlotHintsOf<S>> = AdmittedItems<S, P> extends infer Items extends readonly unknown[]
 	? (<A extends Items>(...values: A & RefuseUndeclared<A, RefusedWordsAt<S, P, ItemOfRead<ReadAt<Reads, P>>>>) => SetNarrowed<S, R, Reads, P, A>) &
@@ -243,15 +261,15 @@ type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
  *
  * A node of a kind the slot holds reads as itself, a config as the node it builds, with the slots of a fold read the same
  * way, and text and scalars as the kinds they build. A list item that may be `undefined` reads as `undefined` too, which
- * no list of nodes takes. What the types can't tell reads as the slot does, `Read`: a node or config the slot reads
- * through its wrapper, or a config with no kind. A fold's config more than four configs down reads as the slot's node of
+ * no list of nodes takes. A wrapper the slot reads through reads as what its own accessor gives. What the types can't tell
+ * reads as the slot does, `Read`: a config of such a wrapper, or a config with no kind. A fold's config more than four configs down reads as the slot's node of
  * that fold; the builder's parameter has already refused one the slot doesn't hold. A value typed `any` reads as `any`,
  * which passes everywhere. An array of unknown length may be empty: where the slot may be absent it reads as absent or as
  * the slot's list, and elsewhere as an array of any length, which a slot that needs an item doesn't take. Text known only
  * at run time reads as the leaf text builds, though it may spell a keyword.
  *
  * @typeParam V - the value given.
- * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds.
+ * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds. `through` names, by kind id, the accessor of a wrapper the slot reads through.
  * @typeParam Read - what the slot reads: on any node of the fold, or on the node a config was given for where a config is nested.
  * @typeParam Facts - the grammar's nodes by kind id, its leaves' scalars, and its folds' slots.
  * @typeParam Depth - the configs of folds already opened on the way to this value.
@@ -259,8 +277,15 @@ type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
 export type FoldRead<V, Slot, Read, Facts extends FoldFacts, Depth extends FoldDepth = []> = 0 extends 1 & V
 	? V
 	: [ListIn<Read>] extends [never]
-		? FoldValue<V, Slot, Read, Facts, Read, Depth>
+		? V extends unknown
+			? FoldThrough<V, Slot, FoldValue<V, Slot, Read, Facts, Read, Depth>>
+			: never
 		: FoldList<V, Slot, Read, ListIn<Read>, Facts, Depth>;
+type FoldThrough<V, Slot, Otherwise> = Slot extends { readonly through: infer Through }
+	? V extends NodeMarker & { readonly $type: infer Id extends keyof Through }
+		? ReadAt<V, Through[Id] & PropertyKey>
+		: Otherwise
+	: Otherwise;
 type ListIn<Read> = Extract<Exclude<Read, { readonly $type: unknown }>, readonly unknown[]>;
 
 type FoldValue<V, Slot, Read, Facts extends FoldFacts, Otherwise, Depth extends FoldDepth> = V extends undefined
@@ -291,21 +316,27 @@ type FoldScalar<V extends number | bigint | boolean, Read, Scalars, Otherwise> =
 type ScalarKinds<V, Scalars> = { [K in keyof Scalars]: [V] extends [Scalars[K]] ? K | { readonly $type: K } : never }[keyof Scalars];
 
 type FoldList<V, Slot, Read, List extends readonly unknown[], Facts extends FoldFacts, Depth extends FoldDepth> = V extends undefined
-	? OrElse<Extract<Read, undefined>, Read>
+	? OrElse<Extract<Read, undefined>, [] extends List ? readonly [] : Read>
 	: V extends { readonly $type: unknown }
-		? FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>
-		: V extends readonly [infer First, ...infer Rest]
-			? readonly [FoldItem<First, Slot, List[number], Facts, Depth>, ...{ [I in keyof Rest]: FoldItem<Rest[I], Slot, List[number], Facts, Depth> }]
-			: V extends { readonly length: 0 }
-				? OrElse<Extract<Read, undefined>, readonly []>
-				: V extends readonly (infer Item)[]
-					? FoldArray<V, List, FoldItem<Item, Slot, List[number], Facts, Depth>, Extract<Read, undefined>>
-					: FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>;
+		? FoldThrough<V, Slot, FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>>
+		: V extends readonly [...infer Lead, infer Last]
+			? number extends Lead['length']
+				? FoldEnded<FoldItem<Lead[number], Slot, List[number], Facts, Depth>, FoldItem<Last, Slot, List[number], Facts, Depth>, EndedIn<List>>
+				: { readonly [I in keyof V]: FoldItem<V[I], Slot, List[number], Facts, Depth> }
+			: V extends readonly [infer First, ...infer Rest]
+				? readonly [FoldItem<First, Slot, List[number], Facts, Depth>, ...{ [I in keyof Rest]: FoldItem<Rest[I], Slot, List[number], Facts, Depth> }]
+				: V extends { readonly length: 0 }
+					? OrElse<Extract<Read, undefined>, readonly []>
+					: V extends readonly (infer Item)[]
+						? FoldArray<V, List, FoldItem<Item, Slot, List[number], Facts, Depth>, Extract<Read, undefined>>
+						: FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>;
+type EndedIn<List extends readonly unknown[]> = List extends readonly [unknown, ...unknown[]] ? never : [] extends List ? never : List;
+type FoldEnded<Each, Last, Ended> = [Ended] extends [never] ? readonly [Each | Last, ...(Each | Last)[]] : [Last] extends [Each] ? readonly [Each, ...Each[]] : readonly [...Each[], Last];
 type FoldItem<V, Slot, Each, Facts extends FoldFacts, Depth extends FoldDepth> = 0 extends 1 & V ? V : V extends undefined ? V : FoldValue<V, Slot, Each, Facts, Each, Depth>;
 type FoldArray<V, List extends readonly unknown[], Item, Absent> = [] extends V
 	? [Absent] extends [never]
 		? readonly Item[]
-		: (List extends readonly [unknown, ...unknown[]] ? readonly [Item, ...Item[]] : readonly Item[]) | Absent
+		: ([] extends List ? readonly Item[] : readonly [Item, ...Item[]]) | Absent
 	: readonly [Item, ...Item[]];
 type FoldLone<Item, Otherwise> = [Item] extends [never] ? Otherwise : readonly [Item];
 
@@ -313,12 +344,14 @@ type FoldLone<Item, Otherwise> = [Item] extends [never] ? Otherwise : readonly [
 export type FoldHoistedRead<V, Texts, Leaf, Read> = FoldRead<V, { readonly texts: Texts; readonly leaf: Leaf }, Read, FoldFacts>;
 
 type ItemArgument = { readonly $type: unknown } | string | number | bigint | boolean;
-type AfterOptions<A, Options extends boolean> = Options extends false
+type AfterOptions<A, Options extends boolean, Slot extends PropertyKey> = Options extends false
 	? A
 	: A extends readonly [infer Head, ...infer Rest]
 		? Head extends ItemArgument | readonly unknown[] | undefined
 			? readonly [Head, ...Rest]
-			: Rest
+			: Slot extends keyof Head
+				? readonly [Head, ...Rest]
+				: Rest
 		: A;
 type FoldArguments<A, Id, Slot extends PropertyKey, Keyed extends boolean, SelfHeld extends boolean> = A extends readonly [infer Only]
 	? Only extends { readonly $type: unknown }
@@ -346,7 +379,7 @@ type FoldSpread<A, Self> = A extends readonly unknown[]
 	: A;
 type FoldSelf<Id, SelfHeld extends boolean> = SelfHeld extends true ? { readonly $type: Id } & { readonly [K in keyof HoldsSource | keyof HoldsTree]?: never } : { readonly $type: Id };
 /** What the arguments of a fold builder over a list give, as a config of its one slot `Slot`: past a leading options object when `Options`, the arguments, one array of them, or a lone config holding them when `Keyed`. A lone node or config of the fold `Id` itself is given as it is; where the fold holds its own kind (`SelfHeld`), such a node is an item. */
-export type FoldItems<A, Id, Slot extends PropertyKey, Options extends boolean = false, Keyed extends boolean = false, SelfHeld extends boolean = false> = FoldArguments<AfterOptions<A, Options>, Id, Slot, Keyed, SelfHeld>;
+export type FoldItems<A, Id, Slot extends PropertyKey, Options extends boolean = false, Keyed extends boolean = false, SelfHeld extends boolean = false> = FoldArguments<AfterOptions<A, Options, Slot>, Id, Slot, Keyed, SelfHeld>;
 /** What the one value of a fold builder over one slot `Slot` gives, as a config of that slot. A config that holds the slot, and a node or config of the fold `Id` itself, are given as they are; where the fold holds its own kind (`SelfHeld`), such a node is the slot's value. */
 export type FoldGiven<I, Id, Slot extends PropertyKey, SelfHeld extends boolean = false> = I extends FoldSelf<Id, SelfHeld>
 	? I
@@ -424,10 +457,12 @@ export type Admit<V> = V extends unknown
 		: AdmitNode<V>
 	: never;
 
+export type AdmittedReads<V> = { readonly [P in NarrowedKeys<V, NarrowingMarkers>]: V[P] extends () => infer X ? () => Admit<X> : never };
+
 type AdmitNode<V> = V extends { readonly $type: infer Id extends number }
 	? [NarrowedKeys<V, NarrowingMarkers>] extends [never]
 		? { readonly $type: Id } & NodeMarker
-		: { readonly $type: Id } & NodeMarker & { readonly [P in NarrowedKeys<V, NarrowingMarkers>]: V[P] extends () => infer X ? () => Admit<X> : never }
+		: { readonly $type: Id } & NodeMarker & AdmittedReads<V>
 	: V extends readonly unknown[]
 		? { [I in keyof V]: Admit<V[I]> }
 		: V;
@@ -453,7 +488,7 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 			? WordRefusals<V, Declared, Path>
 			: OpenedRefusals<V, Declared, Signed, Depth, Path>
 	: V extends string | number | bigint | boolean
-		? NegativeRefusals<V, Declared, Signed, Path> | TextRefusals<V, Declared, Path>
+		? NegativeRefusals<V, Declared, Signed, Path> | TextRefusals<V, Declared, Path> | KindRefusals<V, Declared, Path>
 		: V extends object
 			? [keyof V] extends [never]
 				? never
@@ -587,6 +622,24 @@ type NegativeRefusals<V, Declared, Signed extends boolean, Path extends string> 
 					: `a negative number is a unary minus applied to a positive literal: ${Path}`
 				: never
 			: never;
+
+type KindRefusals<V, Declared, Path extends string> = [Shaped<Declared>] extends [never]
+	? never
+	: V extends number
+		? IsKindConstant<V> extends true
+			? V extends HeldKinds<Declared>
+				? never
+				: V extends KindsBesideNumbers<Declared>
+					? AtPath<'a kind this slot does not hold, where it takes a number', Path>
+					: never
+			: never
+		: never;
+
+type AtPath<Reason extends string, Path extends string> = Path extends '' ? Reason : `${Reason}: ${Path}`;
+
+type KindsBesideNumbers<Declared> = Declared extends number ? (0.5 extends Declared ? (Declared extends { readonly __besideKinds__?: infer Ids } ? Exclude<Ids, undefined> : never) : never) : never;
+
+type HeldKinds<Declared> = Declared extends number ? (0.5 extends Declared ? never : Declared) : never;
 
 type OpenedRefusals<V, Declared, Signed extends boolean, Depth extends readonly 0[], Path extends string> =
 	IsOneOf<V, Declared> extends true
@@ -827,7 +880,9 @@ export type RefusingConfig<Config, Slots, N = unknown> = (Config extends unknown
 	: never) &
 	RefuseUndeclared<Slots, { [K in keyof Slots]: RefusedWordsAt<N, K> }>;
 
-type AdmitsOne<Input, Result, Declared> = <V extends Input>(value: V & RefuseUndeclared<V, Declared>) => Result;
+type AdmitsOne<Input, Result, Declared> = <V extends Input>(value: V & RefuseUndeclared<V, Declared> & RefuseOtherKinds<V, Input>) => Result;
+type RefuseOtherKinds<V, Input> = [KindRefusals<V, Input, ''>] extends [never] ? unknown : { readonly refused: KindRefusals<V, Input, ''> };
+type AdmitsList<Inputs extends readonly unknown[], Result, Declared> = <const A extends Inputs>(values: A & RefuseUndeclared<A, Declared>) => Result;
 type AdmitsEach<Inputs extends readonly unknown[], Result, Declared> = <A extends Inputs>(...values: A & RefuseUndeclared<A, Declared>) => Result;
 
 type SetResult<Self, K extends PropertyKey, V, ByBound, Reflect extends boolean> = Reflect extends true
@@ -839,15 +894,15 @@ type RestItems<A extends readonly unknown[]> = A extends TwoOrMoreArray<infer E>
 type ValueSetter<Self, Of, K extends keyof SlotHintsOf<Of>, ByBound, Reflect extends boolean> =
 	SlotRest<Of, K> extends true
 		? SlotInput<Of, K> extends infer Rest extends readonly unknown[]
-			? Admit<WidenElements<Rest, SlotConfig<Of, K>>> extends infer Admitted extends readonly unknown[]
+			? Admit<WidenElements<Rest, SlotConfig<Of, K> | PlacedItemAt<Of, K>>> extends infer Admitted extends readonly unknown[]
 				? AdmitsEach<RestItems<Admitted>, SetResult<Self, K, Rest, ByBound, Reflect>, SetterWordsAt<Of, K>> &
-						AdmitsOne<ListItems<RestItems<Admitted>>, SetResult<Self, K, Rest, ByBound, Reflect>, SetterWordsAt<Of, K>>
+						AdmitsList<ListItems<RestItems<Admitted>>, SetResult<Self, K, Rest, ByBound, Reflect>, SetterWordsAt<Of, K>>
 				: never
 			: never
 		: SlotOptional<Of, K> extends true
-			? AdmitsOne<Admit<SlotInput<Of, K>>, SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>, SetterWordsAt<Of, K>> &
+			? AdmitsOne<SetterInput<Of, K>, SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>, SetterWordsAt<Of, K>> &
 					(() => SetResult<Self, K, undefined, ByBound, Reflect>)
-			: AdmitsOne<Admit<SlotInput<Of, K>>, SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>, SetterWordsAt<Of, K>>;
+			: AdmitsOne<SetterInput<Of, K>, SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>, SetterWordsAt<Of, K>>;
 
 export type ListOptions<O> = O & { readonly $type?: never };
 /**
@@ -858,7 +913,12 @@ export type ListOptions<O> = O & { readonly $type?: never };
  */
 export type ListItems<A extends readonly unknown[]> = Readonly<A> & { readonly $type?: never };
 
+/** The arguments among `Args` that are one array of a list's items. */
+export type ArrayArgs<Args extends readonly unknown[]> = Extract<Args, readonly [ListItems<readonly unknown[]>]>;
+
 type ClearingSetter<Cleared, Result> = Cleared extends true ? (items: readonly []) => Result : unknown;
+
+type OpenItemsSetter<Of, K, Cleared, Result> = Cleared extends true ? <const A extends ListItems<PlacedItems<Of, K>>>(items: [] extends A ? A : never) => Result : unknown;
 
 type ItemsSetter<Self, Of, K extends keyof SlotHintsOf<Of>, Args extends readonly unknown[], ByBound, Reflect extends boolean> = <const A extends Args>(
 	...args: RefusingInput<A, Args>
@@ -867,7 +927,7 @@ type ItemsSetter<Self, Of, K extends keyof SlotHintsOf<Of>, Args extends readonl
 type SlotSetterOf<Self, Of, K extends keyof SlotHintsOf<Of>, ByBound, Reflect extends boolean> =
 	K extends keyof ListSlotsOf<Of>
 		? ListSlotsOf<Of>[K] extends ListSlotHint<infer Args, infer Cleared>
-			? ValueSetter<Self, Of, K, ByBound, Reflect> & ClearingSetter<Cleared, SetResult<Self, K, undefined, ByBound, Reflect>> & ItemsSetter<Self, Of, K, Args, ByBound, Reflect>
+			? ValueSetter<Self, Of, K, ByBound, Reflect> & ClearingSetter<Cleared, SetResult<Self, K, undefined, ByBound, Reflect>> & OpenItemsSetter<Of, K, Cleared, SetResult<Self, K, SlotInput<Of, K> | undefined, ByBound, Reflect>> & ItemsSetter<Self, Of, K, Args | PlacedRows<Of, K, Args>, ByBound, Reflect>
 			: ValueSetter<Self, Of, K, ByBound, Reflect>
 		: ValueSetter<Self, Of, K, ByBound, Reflect>;
 
@@ -918,18 +978,20 @@ type FlatGetterNames<F> =
 		? keyof { [P in keyof Keys & string as G[Keys[P] & keyof G] extends () => unknown ? P : never]: 1 } & string
 		: never;
 
-type SeatInput<N, S extends string> = S extends keyof SlotHintsOf<N> ? Admit<NonNullable<SlotInput<N, S>>> : never;
+type SeatInput<N, S extends string> = S extends keyof SlotHintsOf<N> ? Admit<NonNullable<SlotInput<N, S>>> | PlacedAt<N, S> : never;
+
+type KeyInput<G, K extends keyof SlotHintsOf<G>> = SetterInput<G, K> | (K extends keyof ListSlotsOf<G> ? ListItems<PlacedList<G, K>> : never);
 
 type KeySetter<G, K, Result> = K extends keyof SlotHintsOf<G>
 	? SlotRest<G, K> extends true
 		? SlotInput<G, K> extends infer Rest extends readonly unknown[]
-			? Admit<Rest> extends infer Admitted extends readonly unknown[]
+			? Admit<WidenElements<Rest, PlacedItemAt<G, K>>> extends infer Admitted extends readonly unknown[]
 				? AdmitsEach<Admitted, Result, SetterWordsAt<G, K>>
 				: never
 			: never
 		: SlotOptional<G, K> extends true
-			? AdmitsOne<Admit<SlotInput<G, K>>, Result, SetterWordsAt<G, K>> & (() => Result)
-			: AdmitsOne<Admit<SlotInput<G, K>>, Result, SetterWordsAt<G, K>>
+			? AdmitsOne<KeyInput<G, K>, Result, SetterWordsAt<G, K>> & (() => Result)
+			: AdmitsOne<KeyInput<G, K>, Result, SetterWordsAt<G, K>>
 	: never;
 
 type RequiredFlatKeys<F> =
@@ -974,7 +1036,7 @@ type AbsentMembers<Surface, N, H, F, ByChild> =
 			} & {
 				readonly $with: {
 					[P in SoleKey<RequiredFlatKeys<F>>]: AdmitsOne<
-						Admit<SlotInput<G, Keys[P] & keyof SlotHintsOf<G>>>,
+						KeyInput<G, Keys[P] & keyof SlotHintsOf<G>>,
 						ShapeNode<Surface, N, H, F, true, ByChild>,
 						SetterWordsAt<G, Keys[P]>
 					>;
@@ -1024,7 +1086,7 @@ type BranchNode<Surface, N, B, ByChild, Present extends boolean> = Edited<Surfac
 	BranchMembers<Edited<Surface>, N, B, ByChild, Present>;
 
 type BranchSetter<Surface, N, B, ByChild, P extends string, Needed extends string> = AdmitsOne<
-	Admit<SlotInput<N, P & keyof SlotHintsOf<N>>>,
+	SetterInput<N, P & keyof SlotHintsOf<N>>,
 	BranchNode<Surface, N, B, ByChild, true>,
 	SetterWordsAt<N, P>
 > &
@@ -1041,7 +1103,7 @@ type BranchMembers<Surface, N, B, ByChild, Present extends boolean> =
 			} & {
 				readonly $with: Present extends true
 					? { [P in Names]: BranchSetter<Surface, N, B, ByChild, P, Needed> }
-					: { [P in SoleKey<Needed>]: AdmitsOne<Admit<SlotInput<N, P & keyof SlotHintsOf<N>>>, BranchNode<Surface, N, B, ByChild, true>, SetterWordsAt<N, P>> };
+					: { [P in SoleKey<Needed>]: AdmitsOne<SetterInput<N, P & keyof SlotHintsOf<N>>, BranchNode<Surface, N, B, ByChild, true>, SetterWordsAt<N, P>> };
 			}
 		: never;
 

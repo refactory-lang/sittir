@@ -1,6 +1,6 @@
 import type * as V from '../../src/vocabulary/index.ts';
 
-type PathOf<G extends V.GrammarMap> = keyof V.Paths<G> & string;
+type PathOf<G extends V.GrammarMap> = keyof V.Paths<G> & keyof G['nodes'] & string;
 
 type ArmsOf<G extends V.GrammarMap, P> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $arms: infer A } ? keyof A & string : never) : never;
 

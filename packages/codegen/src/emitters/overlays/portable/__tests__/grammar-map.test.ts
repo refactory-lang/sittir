@@ -34,6 +34,10 @@ describe('emitGrammarMap, rust', () => {
 		({ source: map, fits } = await portableMapOf('rust'));
 	}, SHARED_HOOK_MS);
 
+	it("reads a lexed pattern's text group as text", () => {
+		expect(armsAt(map, 'literal.number.float', 'suffix')).toContain('string');
+	});
+
 	it("types a modifier a container's own token sets on what it holds: an inner attribute item sets inner on its attribute", () => {
 		expect(flagsAt(map, 'attribute')).toBe('"inner"');
 	});
@@ -123,10 +127,6 @@ describe('emitGrammarMap, python', () => {
 		expect(doc.filter((arm) => /"(declaration|expression|statement)\./.test(arm))).toEqual([]);
 	});
 
-	it("reads a lexed pattern's text group as text", () => {
-		expect(armsAt(map, 'literal.number.float', 'imaginary')).toContain('string');
-	});
-
 	it('builds a path whose unnamed grammar slot holds its text from its $value, with no slot for it', () => {
 		expect(typeAt(map, 'literal.string.escape', '$forms')).toBe('V.Form<"$value">');
 		expect(entryOf(map, 'literal.string.escape')).not.toContain('content');
@@ -134,8 +134,24 @@ describe('emitGrammarMap, python', () => {
 
 	it('states the forms a path builds once, at the path, by the slots each form states and leaves out', () => {
 		expect(typeAt(map, 'declaration.constant', '$forms')).toBe(
-			'V.Form<"name" | "value", "type"> | V.Form<"name" | "type", "value"> | V.Form<"name" | "type" | "value">'
+			'V.Form<"name" | "type", "value"> | V.Form<"name" | "value">'
 		);
+	});
+
+	it('states that a slot whose build reads one item takes one item at most', () => {
+		expect(typeAt(map, 'declaration.type_parameter', '$forms')).toBe('V.Form<"name", never, {}, never, never, "bounds">');
+	});
+
+	it('names the path a bare text stands for at each slot that takes one, and leaves out a string with interpolations, which takes none', () => {
+		const bareTexts = map.slice(map.indexOf('\treadonly bareTexts: {\n'), map.indexOf('\n\t};\n', map.indexOf('\treadonly bareTexts: {\n')));
+		expect(bareTexts).toContain('\t\treadonly "literal.string": { readonly elements: "literal.string.text"; };');
+		expect(bareTexts).not.toContain('"literal.string.interpolated');
+	});
+
+	it('types a path made of text by its structure where its slot never reads a bare text', () => {
+		const elements = armsAt(map, 'literal.string.interpolated', 'elements');
+		expect(elements).toContain('V.Structure<PythonMap, "literal.string.text">');
+		expect(elements).not.toContain('V.Read<PythonMap, "literal.string.text">');
 	});
 
 	it('narrows a slot a form tests by kind to the reads of those kinds', () => {
@@ -192,6 +208,10 @@ describe('emitGrammarMap, typescript', () => {
 	beforeAll(async () => {
 		map = await mapOf('typescript');
 	}, SHARED_HOOK_MS);
+
+	it('states no form at a path whose builds are all told apart by a text, since no input of the path holds one', () => {
+		expect(typeAt(map, 'expression.meta', '$forms')).toBe('never');
+	});
 
 	it("reads a list's hole as null where its grammar list takes holes and the vocabulary's slot admits null", () => {
 		expect(armsAt(map, 'expression.collection.list', 'elements')).toContain('null');

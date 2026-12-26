@@ -36,8 +36,8 @@ describe.each(Object.entries(engines))('a creation writes its constructor type a
 		const creation = `new <B> @${first} @${second} D()`;
 		const built = build.unqualifiedObjectCreationExpression({
 			typeArguments: ['B'],
-			annotations: [build.markerAnnotation(first), build.markerAnnotation(second)],
-			type: 'D',
+			attributes: [build.markerAnnotation(first), build.markerAnnotation(second)],
+			callee: 'D',
 			arguments: build.argumentList()
 		});
 		const read = engine.parse(`class A { A() { ${creation}; } }`);

@@ -8,7 +8,7 @@ type Data = null | boolean | number | string | readonly Data[] | { readonly [key
 
 export function emitPortableQuery(builders: B, input: PortableQueryEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, call, str, num, obj, paren, ret, block, constant, objectOf, freeze, header, types, values } = codeKit(t, kinds);
+	const { id, call, str, num, obj, ret, block, constant, objectOf, freeze, header, types, values, switched } = codeKit(t, kinds);
 	const typed = (name: string, type: string, held: Expression) => t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, type: t.typeAnnotation(type), value: held })] });
 	const exported = (name: string, held: Expression, type: string) => t.exportStatementDefaultDeclaration({ content: typed(name, type, held) });
 	const parameter = (name: string) => t.requiredParameter({ name, type: t.typeAnnotation(name === 'kind' ? kinds.NumberKeyword : kinds.StringKeyword) });
@@ -40,14 +40,6 @@ export function emitPortableQuery(builders: B, input: PortableQueryEmitInput, pi
 		return id(name);
 	};
 
-	const switched = <K>(on: string, cases: readonly (readonly [labels: readonly K[], result: Statement])[], label: (key: K) => ReturnType<typeof str> | ReturnType<typeof num>, otherwise: Expression) =>
-		t.switchStatement({
-			value: paren(id(on)),
-			body: t.switchBody(
-				...cases.flatMap(([labels, result]) => labels.map((held, i) => t.switchCase({ labels: label(held), statements: i === labels.length - 1 ? [result] : [] }))),
-				t.switchDefault({ statements: [ret(otherwise)] })
-			)
-		});
 	const alike = <K, V>(entries: readonly (readonly [K, V])[]): readonly (readonly [readonly K[], V])[] => [...Map.groupBy(entries, ([, held]) => JSON.stringify(held)).values()].map((group) => [group.map(([key]) => key), group[0]![1]] as const);
 	const byKind = <V>(record: Readonly<Record<number, V>>): readonly (readonly [readonly number[], V])[] => alike(Object.entries(record).map(([kind, held]) => [Number(kind), held] as const));
 	const none = id('undefined');

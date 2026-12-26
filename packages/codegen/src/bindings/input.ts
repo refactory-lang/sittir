@@ -16,7 +16,7 @@ import { bindFacts, bindingsPath, type ModelNode, type SlotModel, VOCABULARY_DIR
 import { type ModelMount } from '@sittir/model/node-model-portable';
 import { readBindings } from './read.ts';
 import { expandHeldSlots, projectLeadFacts } from './lead-facts.ts';
-import type { GrammarInput, LayoutSlot } from './routes.ts';
+import { modelNode, type GrammarInput, type LayoutSlot } from './routes.ts';
 import { canonicalFacts, compositionOf, type Vocabulary, readVocabulary, resolveModifiers } from './vocabulary.ts';
 
 export type ResolvedModelNode = NodeModelNode & { readonly storageNode?: string };
@@ -28,7 +28,7 @@ export function resolvedModelNodes(entries: readonly NodeModelEntry[]): readonly
 		const storage = byKind.get(entry.storageNode);
 		if (storage === undefined) throw new Error(`node model: alias '${entry.kind}' names storage '${entry.storageNode}', which has no entry`);
 		const { modelType: _alias, ...identity } = entry;
-		return { ...storage, builderPath: undefined, builderPathAlternates: undefined, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
+		return { ...storage, builderPath: undefined, builderPathAlternates: undefined, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, coercer: undefined, ...identity };
 	});
 }
 
@@ -160,7 +160,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				...seatShapesOf(s),
 				...(s.chain === undefined ? {} : { chain: s.chain })
 			})),
-			subtypes: 'subtypes' in n ? n.subtypes : (n.foldedKinds?.filter((kind) => kind !== n.kind && !copiesIn(n).includes(kind)) ?? []),
+			subtypes: 'subtypes' in n ? n.subtypes : n.foldedKinds === undefined || n.foldedKinds.includes(n.kind) ? [] : n.foldedKinds.filter((kind) => !copiesIn(n).includes(kind)),
 			elementKinds: n.modelType === 'list' ? slotsOf(n).filter((s) => s.multiple).flatMap(slotKindsOf) : [],
 			enumMembers: 'members' in n ? n.members : [],
 			text: textOf(n),
@@ -221,8 +221,9 @@ export async function grammarInput(
 		{ rules: raw.rules ?? {}, supertypes: raw.supertypes ?? [] }
 	);
 	const storageOf = (kind: string): string => {
-		const storage = model.get(nameOf(kind))?.aliasStorage;
-		return storage == null ? kind : (renamedFrom[storage] ?? storage);
+		const node = modelNode(model, nameOf(kind));
+		const storage = node?.aliasStorage ?? node?.kind;
+		return storage === undefined ? kind : (renamedFrom[storage] ?? storage);
 	};
 	const facts = bindFacts(
 		await readBindings(readFileSync(scmPath, 'utf8')),

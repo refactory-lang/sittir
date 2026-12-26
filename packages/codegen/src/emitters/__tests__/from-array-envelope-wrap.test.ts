@@ -1,7 +1,7 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { CHOICE, FIELD, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
+import { looseModule } from '../../__tests__/helpers/loose-module.ts';
 import {
 	AssembledBranch,
 	AssembledList,
@@ -19,8 +19,7 @@ import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
  * (`type_arguments`) whose own sole slot is a separated list
  * (`type_arguments_elements`). An array handed to the outer slot names one
  * element per entry of the INNER list — the envelope itself is 'direct'
- * (its raw factory takes the built list positionally), so it never takes an
- * array as its own children, and `_wrapArray` hands the array to the
+ * (its raw factory takes the built list positionally), so the array goes to the
  * envelope's own coercer, which builds the list first
  * (rule 4, docs/factory-surface-issues.md).
  */
@@ -38,7 +37,8 @@ const KIND_ENTRIES: KindEnumEntry[] = [
 	{ id: 1, kind: 'type_arguments', member: 'TypeArguments' },
 	{ id: 2, kind: 'type_arguments_elements', member: 'TypeArgumentsElements' },
 	{ id: 3, kind: 'identifier', member: 'Identifier' },
-	{ id: 4, kind: 'comma', member: 'Comma', symbolName: ',', literalText: ',', anon: true }
+	{ id: 4, kind: 'comma', member: 'Comma', symbolName: ',', literalText: ',', anon: true },
+	{ id: 5, kind: 'holder', member: 'Holder' }
 ];
 const ID_TABLES = kindIdTablesOf(KIND_ENTRIES);
 
@@ -60,26 +60,25 @@ function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 	});
 	nodes.set('type_arguments', new AssembledBranch('type_arguments', envelopeRule, envelopeRule, { kindEntries }));
 	nodes.set('identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries }));
+	const holderRule = flatten({ type: SEQ, members: [{ type: STRING, value: 'use' }, { type: FIELD, name: 'arguments', content: { type: SYMBOL, name: 'type_arguments' } }] });
+	nodes.set('holder', new AssembledBranch('holder', holderRule, holderRule, { kindEntries }));
 	return makeNodeMapWith(nodes);
 }
 
-describe('_wrapArray builds a nested list envelope from an array (rule 4)', () => {
-	const emitted = emitFrom({ grammar: 'synth', nodeMap: withIdTables((kindEntries) => makeNodeMap(kindEntries), ID_TABLES).nodeMap, generatedIdTables: ID_TABLES });
+describe('an array given where an envelope of a list goes', () => {
+	const { loose } = looseModule({ grammar: 'synth', nodeMap: withIdTables((kindEntries) => makeNodeMap(kindEntries), ID_TABLES).nodeMap, generatedIdTables: ID_TABLES });
+	const word = (text: string) => ({ builder: 'buildIdentifier', args: [text] });
 
-	it('marks the envelope direct', () => {
-		expect(emitted).toContain('const _wrapDirectKinds: ReadonlySet<string> = new Set([');
-		expect(emitted).toContain("['type_arguments']");
+	it('builds the inner list of its items, inside the envelope', () => {
+		expect(loose.coerceToHolder!({ arguments: ['a', 'b'] })).toMatchObject({
+			builder: 'buildHolder',
+			args: [{ builder: 'buildTypeArguments', args: [{ builder: 'buildTypeArgumentsElements', args: [word('a'), word('b')] }] }]
+		});
 	});
 
-	it("reads the array with the envelope's own coercer, never collapsing it to one element", () => {
-		expect(emitted).toContain('function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {');
-		expect(emitted).toContain(
-			'return (_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)) as Admit<T>;'
-		);
-	});
-
-	it('routes the single-kind array branch through _wrapArray, not an inline duplicate', () => {
-		expect(emitted).toContain('return _wrapArray(kind, v) as Admit<T>;');
-		expect(emitted).not.toContain('const resolved = v.map(e => {');
+	it('of one item builds a list of one, never the item alone', () => {
+		expect(loose.coerceToHolder!({ arguments: ['a'] })).toMatchObject({
+			args: [{ builder: 'buildTypeArguments', args: [{ builder: 'buildTypeArgumentsElements', args: [word('a')] }] }]
+		});
 	});
 });

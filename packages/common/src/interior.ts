@@ -35,16 +35,6 @@ export function projectInterior(text: string, interior: TokenInterior, kind: str
 	return out;
 }
 
-export function lexedConfig(text: string, interior: TokenInterior, kind: string): Record<string, string | true> {
-	const projected = projectInterior(text, interior, kind);
-	const out: Record<string, string | true> = {};
-	for (const slot of interior.slots) {
-		const value = projected[slot.name];
-		if (value !== undefined && value !== false) out[slot.propertyName] = value === true ? true : value;
-	}
-	return out;
-}
-
 /**
  * A token's text spelled out in full: the interior between one of the
  * delimiters it may open with and one it may close with, and which of each it
@@ -95,15 +85,6 @@ export function unaffixed(text: string, open: string, close: string, kind: strin
 	const interior = spelledForm(text, [open], [close])?.interior;
 	if (interior === undefined) {
 		throw new Error(`${kind}: text given with its affixes must be ${JSON.stringify(open)}…${JSON.stringify(close)}, got ${JSON.stringify(text)}`);
-	}
-	return interior;
-}
-
-export function refuseSiblingLead(interior: string, siblings: readonly (readonly [lead: RegExp, builder: string])[]): string {
-	for (const [lead, builder] of siblings) {
-		if (lead.test(interior)) {
-			throw new Error(`${JSON.stringify(interior)} starts the way ${builder} does, so it would not read back as this arm; build it with ${builder}`);
-		}
 	}
 	return interior;
 }

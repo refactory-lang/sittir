@@ -14,30 +14,14 @@ describe('factory ergonomics', () => {
 		});
 	});
 
-	describe('Gap 3: array at wrapper position auto-wraps', () => {
-		it('emits _wrapWithChildren dispatch table', async () => {
-			const { readFileSync } = await import('node:fs');
-			const { resolve } = await import('node:path');
-			const content = readFileSync(resolve(import.meta.dirname, '../../../rust/src/factories/coerce.ts'), 'utf-8');
-			expect(content).toContain('function _wrapWithChildren');
-			// Container kind: dispatches with rest-params spread
-			expect(content).toMatch(/case ['"]parameters['"]:[\s\S]*?F\.buildParameters\(/);
-		});
-
-		it('_resolveOneBranch handles arrays by wrapping with children', async () => {
-			const { readFileSync } = await import('node:fs');
-			const { resolve } = await import('node:path');
-			const content = readFileSync(resolve(import.meta.dirname, '../../../rust/src/factories/coerce.ts'), 'utf-8');
-			expect(content).toMatch(/Array\.isArray\(v\).*_wrapWithChildren/s);
-		});
-	});
-
-	describe('Gap 4: single value at wrapper position auto-wraps', () => {
-		it('_resolveOneBranch wraps non-matching UntypedNode as single child', async () => {
-			const { readFileSync } = await import('node:fs');
-			const { resolve } = await import('node:path');
-			const content = readFileSync(resolve(import.meta.dirname, '../../../rust/src/factories/coerce.ts'), 'utf-8');
-			expect(content).toMatch(/isNodeValue\(v\).*\$type.*_wrapWithChildren/s);
+	describe('a slot that holds a list', () => {
+		it('takes the items in an array, and one item alone', async () => {
+			const rust = (await import('../../../rust/src/index.ts')).default;
+			using engine = await rust.createEngine();
+			const { build, kinds } = engine;
+			const [a, b] = [build.parameter({ name: 'a', type: kinds.I32Keyword }), build.parameter({ name: 'b', type: kinds.U8Keyword })];
+			expect(build.functionItem({ name: 'f', parameters: [a, b], body: {} }).$render()).toBe('fn f(a: i32, b: u8) {}');
+			expect(build.functionItem({ name: 'f', parameters: a, body: {} }).$render()).toBe('fn f(a: i32) {}');
 		});
 	});
 

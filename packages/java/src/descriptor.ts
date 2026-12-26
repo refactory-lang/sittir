@@ -19,6 +19,7 @@ export type * from './types.js';
 export type * from './options.js';
 export type { IsGuards } from './is.js';
 export type { JavaAPI } from './api.js';
+export type { JavaMap } from './portable/map.js';
 export type { CSTNode } from '@sittir/types';
 export type Engine<M extends ApiSurface = 'default'> = EngineOf<JavaAPI, M>;
 

@@ -2,7 +2,7 @@ import type { Rule } from '@sittir/model/rule';
 import { isChoiceType, isPrecWrapper, isSymbolType } from '../types/runtime-shapes.ts';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import { recordMintOwner, type EnrichCtx, type EnrichRuleOrigin } from './enrich-ctx.ts';
-import { mintedBodyPrecs, ruleKey, rulesEqual, separatedListBodyInfo, unwrapPrec, type SeparatedListBodyInfo } from './rule-patterns.ts';
+import { flattenedListBody, mintedBodyPrecs, ruleKey, rulesEqual, separatedListBodyInfo, unwrapPrec, type SeparatedListBodyInfo } from './rule-patterns.ts';
 
 type AutomaticGroupContext = Pick<
 	EnrichCtx,
@@ -85,6 +85,8 @@ export function collapseSingletonMintOrdinals(
 	for (const name of Object.keys(mergedRules)) rewrite(mergedRules[name]);
 }
 
+export const hiddenSubsequenceName = (parentKind: string, ordinal: number): string => `_${parentKind}_optional${ordinal}`;
+
 export function visibleGroupSynthName(
 	content: Rule,
 	parentKind: string,
@@ -127,7 +129,7 @@ export function visibleGroupSynthName(
 				base.endsWith('_elements') ? { name: base } : { name: `${base}_elements`, ownerSlot: 'elements' }
 			);
 		}
-		const flatBody = { ...content, members: listInfo.flatMembers } as Rule;
+		const flatBody = flattenedListBody(content, ctx.sourceSymbols);
 		const registeredFlat = underAmbientPrecs(flatBody);
 		for (const { name, ownerSlot } of candidates) {
 			if (!nameFree(name)) continue;

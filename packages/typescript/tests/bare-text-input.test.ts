@@ -16,7 +16,7 @@ describe('a text leaf slot takes a built node strictly and its text loosely', ()
 	});
 
 	it('throws when no text kind accepts the text', () => {
-		expect(() => ts.build.templateString('')).toThrow(/_resolveOne: "" matches none of \[_template_chars/);
+		expect(() => ts.build.templateString('')).toThrow(/^TemplateString\.elements: takes _template_chars, .*, not ""$/);
 	});
 	it('rejects bare text strictly in a node slot', () => {
 		// @ts-expect-error a strict node slot takes a built node, not text

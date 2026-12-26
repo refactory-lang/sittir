@@ -10,11 +10,11 @@ const escape = (value: string) => ({ $path: 'literal.string.escape', $value: val
 
 const runes: readonly (readonly [string, string, unknown])[] = [
 	["'a'", 'rune_literal_plain', 'a'],
-	["'\\x41'", 'rune_literal_escaped_hex_byte', escape('x41')],
-	["'\\101'", 'rune_literal_escaped_octal_byte', escape('101')],
-	["'\\u00e9'", 'rune_literal_escaped_little_u', escape('u00e9')],
-	["'\\U0001F600'", 'rune_literal_escaped_big_u', escape('U0001F600')],
-	["'\\n'", 'rune_literal_escaped_char', escape('n')]
+	["'\\x41'", 'rune_literal_escaped_hex', escape('x41')],
+	["'\\101'", 'rune_literal_escaped_octal', escape('101')],
+	["'\\u00e9'", 'rune_literal_escaped_unicode_fixed', escape('u00e9')],
+	["'\\U0001F600'", 'rune_literal_escaped_unicode_wide', escape('U0001F600')],
+	["'\\n'", 'rune_literal_escaped_simple', escape('n')]
 ];
 
 const runeOf = (source: string) => {

@@ -155,7 +155,7 @@ describe('the portable build through the strict table', () => {
 		expect(runtime.build({ $path: 'literal.boolean', $value: false })).toBe(rust.kinds.FalseKeyword);
 		using portable = await createEngine(rust, { api: 'portable' });
 		expect(portable.build.type.primitive('u8')).toBe(rust.kinds.U8Keyword);
-		expect(() => portable.build.type.primitive('u9' as 'u8')).toThrow('no rust form of type.primitive builds this structure (value "u9")');
+		expect(() => portable.build.type.primitive('u9' as 'u8')).toThrow('type.primitive takes no text "u9"');
 	});
 
 	it('refuses a path the language does not build, naming the path and the language', () => {

@@ -1,6 +1,6 @@
 import type { NonEmptyArray, TwoOrMoreArray } from '@sittir/types';
 
-export const literalValueIs = (value: unknown, literal: boolean | number): boolean =>
+export const literalValueIs = (value: unknown, literal: boolean | number | string): boolean =>
 	value === literal || (typeof value === 'bigint' && typeof literal === 'number' && Number.isInteger(literal) && value === BigInt(literal));
 
 export const partIs = (value: unknown, part: string): value is { readonly $path: string; readonly $value: string } =>

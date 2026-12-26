@@ -2,6 +2,7 @@ import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
+import { looseModule } from '../../__tests__/helpers/loose-module.ts';
 import {
 	AssembledPattern,
 	AssembledList,
@@ -35,9 +36,13 @@ const KIND_ENTRIES: KindEnumEntry[] = [
 ];
 const ID_TABLES = kindIdTablesOf(KIND_ENTRIES);
 
+const flat = (text: string): string => text.replace(/\s+/g, ' ');
+
 function emit(nodeMap: ReturnType<typeof makeMemberNodeMap>): string {
-	return emitFrom({ grammar: 'test', nodeMap, generatedIdTables: ID_TABLES });
+	return flat(emitFrom({ grammar: 'test', nodeMap, generatedIdTables: ID_TABLES }));
 }
+
+const looseOf = (nodeMap: ReturnType<typeof makeMemberNodeMap>) => looseModule({ grammar: 'test', nodeMap, generatedIdTables: ID_TABLES });
 
 function looseRow(nodeMap: ReturnType<typeof makeMemberNodeMap>): string {
 	const surface = builtTypeSurfaceOf(nodeMap.nodes.get('member_list')!, nodeMap, KIND_ENTRIES);
@@ -48,29 +53,28 @@ function looseRow(nodeMap: ReturnType<typeof makeMemberNodeMap>): string {
 const TAKES_ITS_ROW = [
 	'export function coerceToMemberList<const A extends T.MemberList.LooseArgs>(...args: RefusingInput<A, T.MemberList.LooseArgs>): ReturnType<typeof F.buildMemberList>;',
 	'export function coerceToMemberList(...input: T.MemberList.LooseArgs)'
-].join('\n');
+].join(' ');
 
 describe('from emitter — separatedList', () => {
-	it('coerceToMemberList returns a sole node of its own kind, with its options set through $with, and otherwise spreads the resolved elements after the options', () => {
+	it('gives a sole node of its own kind back, with the options set on it, and otherwise builds the items after the options', () => {
 		const rule: SeparatedListElementRule = {
 			type: SYMBOL,
 			name: 'member',
 			multiplicity: 'nonEmptyArray',
 			separator: { value: { type: STRING, value: ',' }, trailing: 'optional' }
 		};
-		const emitted = emit(withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap);
+		const { loose, node } = looseOf(withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap);
+		const list = node('MemberList');
+		const member = (text: string) => ({ builder: 'buildMember', args: [text] });
 
-		expect(emitted).toContain('export function coerceToMemberList<const A extends T.MemberList.LooseArgs>(');
-		expect(emitted).toContain(
-			'if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.MemberList)) return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildMemberList>;'
-		);
-		expect(emitted).not.toContain('children[0] as Parameters<typeof F.buildMemberList>[0]');
-		expect(emitted).toMatch(
-			/\(options, \.\.\.\(_listElements\(_elems, undefined, \(els\) => .*\) as unknown as NonEmptyArray<Admit<T\.Member>>\)\)/
-		);
+		expect(loose.coerceToMemberList!(list)).toBe(list);
+		const delimited = Object.assign(node('MemberList'), { $with: { delimiter: (delimiter: unknown) => ({ set: delimiter }) } });
+		expect(loose.coerceToMemberList!({ delimiter: 1 }, delimited)).toEqual({ set: 1 });
+		expect(loose.coerceToMemberList!('a', 'b')).toEqual({ builder: 'buildMemberList', args: [{}, member('a'), member('b')] });
+		expect(loose.coerceToMemberList!({ delimiter: 1 }, ['a'])).toEqual({ builder: 'buildMemberList', args: [{ delimiter: 1 }, member('a')] });
 	});
 
-	it('never reads a list node\'s stored separator or delimiter', () => {
+	it('never reads the separator or the delimiter a list node holds', () => {
 		const sepChoice: RenderRule = {
 			type: CHOICE,
 			members: [
@@ -84,29 +88,23 @@ describe('from emitter — separatedList', () => {
 			multiplicity: 'nonEmptyArray',
 			separator: { value: sepChoice, trailing: 'optional' }
 		};
-		const emitted = emit(withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: sepChoice }, kindEntries), ID_TABLES).nodeMap);
+		const { loose, node } = looseOf(withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: sepChoice }, kindEntries), ID_TABLES).nodeMap);
+		const unread = { get: () => expect.unreachable('a stored separator or delimiter was read') };
+		const list = Object.defineProperties(node('MemberList'), { _separator: unread, _delimiter: unread });
 
-		expect(emitted).toContain('withOptions(_rest[0], options)');
-		expect(emitted).not.toMatch(/_separator|_delimiter/);
-		expect(emitted).not.toContain('KIND_LITERAL_TEXT');
+		expect(loose.coerceToMemberList!(list)).toBe(list);
 	});
 
-	it('_wrapWithChildren dispatches separatedList kinds through their coercer, with the array as it is, never indexing', () => {
+	it('is built from a config that holds its items under their slot', () => {
 		const rule: SeparatedListElementRule = {
 			type: SYMBOL,
 			name: 'member',
 			multiplicity: 'nonEmptyArray',
 			separator: { value: { type: STRING, value: ',' }, trailing: 'optional' }
 		};
-		const emitted = emit(withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap);
+		const { loose, kinds } = looseOf(withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap);
 
-		expect(emitted).toContain('function _wrapWithChildren(');
-		expect(emitted).not.toContain('return F.buildMemberList(children[0]');
-		// A list kind is built through its own coercer, so the children resolve
-		// through the content slot exactly as a direct call would.
-		expect(emitted).toContain(
-			'case "member_list": return (coerceToMemberList as (...args: readonly unknown[]) => unknown)(...items);'
-		);
+		expect(loose.coerceToMemberList!({ $type: kinds.MemberList, members: ['a'] })).toEqual({ builder: 'buildMemberList', args: [{}, { builder: 'buildMember', args: ['a'] }] });
 	});
 
 	it('requires an element from a non-empty list, with the options object first when it has one', () => {

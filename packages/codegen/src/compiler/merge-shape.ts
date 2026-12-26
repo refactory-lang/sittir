@@ -65,6 +65,34 @@ export function foldDifference(shapes: readonly MergeShape[]): string | undefine
 	return undefined;
 }
 
+export interface HeldFoldShape {
+	readonly kind: string;
+	readonly held: ReadonlyMap<string, ReadonlyMap<string, ReadonlySet<string>>>;
+}
+
+export function heldFoldShape(kind: string, held: Iterable<{ readonly slot: string; readonly fold: string; readonly kind: string }>): HeldFoldShape {
+	const slots = new Map<string, Map<string, Set<string>>>();
+	for (const { slot, fold, kind: member } of held) {
+		const folds = slots.get(slot) ?? slots.set(slot, new Map()).get(slot)!;
+		(folds.get(fold) ?? folds.set(fold, new Set()).get(fold)!).add(member);
+	}
+	return { kind, held: slots };
+}
+
+export function heldFoldDifference(shapes: readonly HeldFoldShape[]): string | undefined {
+	const textOf = (kinds: ReadonlySet<string>): string => [...kinds].sort().join(', ');
+	for (const slot of new Set(shapes.flatMap(({ held }) => [...held.keys()]))) {
+		const folds = shapes.map(({ kind, held }) => [kind, held.get(slot) ?? new Map<string, ReadonlySet<string>>()] as const);
+		for (const fold of new Set(folds.flatMap(([, each]) => [...each.keys()]))) {
+			const holding = folds.flatMap(([kind, each]) => (each.has(fold) ? [[kind, textOf(each.get(fold)!)] as const] : []));
+			const [first] = holding;
+			const other = holding.find(([, kinds]) => kinds !== first![1]);
+			if (other !== undefined) return `${first![0]} holds ${first![1]} of ${fold} in ${slot} and ${other[0]} holds ${other[1]}, which the run-time check cannot tell apart: it places a node of ${fold} by its kind id alone`;
+		}
+	}
+	return undefined;
+}
+
 function leadDifference(first: MergeShape, other: MergeShape): string | undefined {
 	if (same(first.template, other.template)) return undefined;
 	const [led, bare] = leadOf(first) === 'mandatory' ? [first, other] : [other, first];

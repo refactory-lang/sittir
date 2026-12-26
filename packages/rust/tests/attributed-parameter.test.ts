@@ -70,7 +70,7 @@ describe("a parameter's attributes are a list, read and built through its attrib
 
 	it('refuses two attributes on one parameter, which tree-sitter-rust parses one of', () => {
 		expect(() => runtime.build(parameter([attribute('a'), attribute('b')]) as never)).toThrow(
-			'declaration.parameter.attributes holds one value, not a list'
+			'declaration.parameter.attributes holds one value, not 2'
 		);
 	});
 });

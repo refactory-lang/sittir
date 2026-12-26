@@ -7,8 +7,16 @@
  */
 
 import { ir as strictIr } from '../src/ir-strict.ts';
+import { ir } from '../src/ir.ts';
+import { TSKindId } from '../src/kinds.ts';
 
 export function nonEmptySlotTakesAtLeastOneChild(): void {
 	// @ts-expect-error zero children are refused
 	strictIr.alternation();
+}
+
+export function listOfTwoTakesNoWordAlone(): void {
+	ir.alternation({ terms: [TSKindId.AnyCharacter, TSKindId.StartAssertion] });
+	// @ts-expect-error an alternation has two terms at least
+	ir.alternation({ terms: TSKindId.AnyCharacter });
 }

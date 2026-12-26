@@ -14,9 +14,11 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly grouping: Builders['grouping$seated'];
 	readonly namedNodeGroupChildren: Builders['namedNodeGroupChildren$seated'];
 	readonly namedNodeGroupAnchoredLast: Builders['namedNodeGroupAnchoredLast$seated'];
-	readonly namedNodePlain$underscore: <const V extends OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'name'>>(
+	readonly namedNodePlain$underscore: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildNamedNodePlain']>[0]>, 'name'>
+	>(
 		...config: [config?: V, options?: OptionsArg<Builders['buildNamedNodePlain']>] &
-			RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'name'>>
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildNamedNodePlain']>[0]>, 'name'>>
 	) => ReturnType<Builders['buildNamedNodePlain']>;
 	readonly namedNodePlain$children: <
 		const V extends OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'namedNodeGroup'> &
@@ -43,10 +45,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		options?: OptionsArg<Builders['buildNamedNodePlain']>
 	) => ReturnType<Builders['buildNamedNodePlain']>;
 	readonly namedNodePlain$underscore$applied: <
-		const V extends OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'name'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildNamedNodePlain']>[0]>, 'name'>
 	>(
 		...config: [config?: V, options?: OptionsArg<Builders['buildNamedNodePlain']>] &
-			RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'name'>>
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildNamedNodePlain']>[0]>, 'name'>>
 	) => ReturnType<Builders['buildNamedNodePlain']>;
 	readonly namedNodePlain$underscorechildren: <
 		const V extends OmitEach<

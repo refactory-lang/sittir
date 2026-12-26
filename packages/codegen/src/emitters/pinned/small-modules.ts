@@ -169,6 +169,7 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 			everyType('./options.js'),
 			exportedTypes(['IsGuards'], './is.js'),
 			exportedTypes([api], './api.js'),
+			...(portable === undefined ? [] : [exportedTypes([portable.map.name], portable.map.module)]),
 			exportedTypes(['CSTNode'], '@sittir/types'),
 			exported(engineType),
 			constant('name', str(self)),

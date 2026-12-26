@@ -27,11 +27,12 @@ export const printParameter = (parameter: SignatureParameter): string => `${para
 export const printSignatureLine = (head: string, typeParameters: readonly TypeParameter[] | undefined, parameters: string, returnType: TypeExpression): string =>
 	`${head}${printTypeParameters(typeParameters)}(${parameters}): ${printTypeExpression(returnType)}`;
 
-const printSignature = (name: string, signature: SignatureInput): string =>
-	printSignatureLine(`export function ${name}`, signature.typeParameters, signature.parameters.map(printParameter).join(', '), signature.returnType);
+const printSignature = (name: string, signature: SignatureInput, exported: boolean): string =>
+	printSignatureLine(`${exported ? 'export ' : ''}function ${name}`, signature.typeParameters, signature.parameters.map(printParameter).join(', '), signature.returnType);
 
 function printFunction(item: FunctionItem): string {
-	return [...item.overloads.map((signature) => `${printSignature(item.name, signature)};`), `${printSignature(item.name, item.implementation)} {`, ...item.body, '}'].join('\n');
+	const exported = item.exported !== false;
+	return [...item.overloads.map((signature) => `${printSignature(item.name, signature, exported)};`), `${printSignature(item.name, item.implementation, exported)} {`, ...item.body, '}'].join('\n');
 }
 
 function printAlias(item: TypeAliasItem): string {

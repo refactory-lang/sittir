@@ -8,6 +8,7 @@ import type {
 	ListItems,
 	NonEmptyArgs,
 	TwoOrMoreArgs,
+	NumberBeside,
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig
@@ -56,6 +57,7 @@ import {
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
 import * as O from './objects.js';
+import { placeEach, place0, place1, place3, place4, place5, place6, place7, place8 } from './objects.js';
 
 import {
 	_leafRe_buildPatternCharacter,
@@ -156,7 +158,7 @@ function withAlternation(node: object, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'terms':
 			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.Term>>) =>
-				rebuilt(node, handle, () => buildAlternation$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildAlternation$patch(node, ...placeEach(restItems(vs), place0)))
 			);
 	}
 	throw new Error(`alternation has no $with.${setter}`);
@@ -209,7 +211,7 @@ function withTerm(node: object, setter: string, args: readonly unknown[]): unkno
 						node,
 						args,
 						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: buildTermGroup },
-						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm$patch(node, ...restItems(vs))
+						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm$patch(node, ...placeEach(restItems(vs), place1))
 					)
 				)
 			);
@@ -367,6 +369,7 @@ function withLookaheadAssertion(node: object, setter: string, args: readonly unk
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -376,7 +379,8 @@ function withLookaheadAssertion(node: object, setter: string, args: readonly unk
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`lookahead_assertion has no $with.${setter}`);
@@ -476,6 +480,7 @@ function withLookbehindAssertion(node: object, setter: string, args: readonly un
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -485,7 +490,8 @@ function withLookbehindAssertion(node: object, setter: string, args: readonly un
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`lookbehind_assertion has no $with.${setter}`);
@@ -683,7 +689,10 @@ function withCharacterClass(node: object, setter: string, args: readonly unknown
 							| T.ClassRange
 						)[]
 					>
-				) => rebuilt(node, handle, () => buildCharacterClass$set(node, 'classAtoms', { classAtoms: restItems(values) }))
+				) =>
+					rebuilt(node, handle, () =>
+						buildCharacterClass$set(node, 'classAtoms', { classAtoms: placeEach(restItems(values), place3) })
+					)
 			);
 		case 'trailing':
 			return applySetter(args, (value?: Admit<NonNullable<T.CharacterClass.Config>['trailing']>) =>
@@ -853,11 +862,11 @@ function withClassRange(node: object, setter: string, args: readonly unknown[]):
 	switch (setter) {
 		case 'start':
 			return applySetter(args, (value: Admit<NonNullable<T.ClassRange.Config>['start']>) =>
-				rebuilt(node, handle, () => buildClassRange$set(node, 'start', { start: value }))
+				rebuilt(node, handle, () => buildClassRange$set(node, 'start', { start: place4(value) }))
 			);
 		case 'end':
 			return applySetter(args, (value: Admit<NonNullable<T.ClassRange.Config>['end']>) =>
-				rebuilt(node, handle, () => buildClassRange$set(node, 'end', { end: value }))
+				rebuilt(node, handle, () => buildClassRange$set(node, 'end', { end: place4(value) }))
 			);
 	}
 	throw new Error(`class_range has no $with.${setter}`);
@@ -972,6 +981,7 @@ function withAnonymousCapturingGroup(node: object, setter: string, args: readonl
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -981,7 +991,8 @@ function withAnonymousCapturingGroup(node: object, setter: string, args: readonl
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`anonymous_capturing_group has no $with.${setter}`);
@@ -1108,6 +1119,7 @@ function withNamedCapturingGroup(node: object, setter: string, args: readonly un
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -1117,7 +1129,8 @@ function withNamedCapturingGroup(node: object, setter: string, args: readonly un
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`named_capturing_group has no $with.${setter}`);
@@ -1192,6 +1205,7 @@ function withNonCapturingGroup(node: object, setter: string, args: readonly unkn
 				'_pattern',
 				'content',
 				false,
+				false,
 				undefined,
 				handle,
 				args,
@@ -1201,7 +1215,8 @@ function withNonCapturingGroup(node: object, setter: string, args: readonly unkn
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`non_capturing_group has no $with.${setter}`);
@@ -1937,7 +1952,7 @@ function withUnicodePropertyValueExpression(node: object, setter: string, args: 
 			return applySetter(args, (value?: Admit<T.UnicodePropertyValueExpressionGroup>) =>
 				rebuilt(node, handle, () =>
 					buildUnicodePropertyValueExpression$set(node, 'unicodePropertyValueExpressionGroup', {
-						unicodePropertyValueExpressionGroup: value
+						unicodePropertyValueExpressionGroup: place5(value)
 					})
 				)
 			);
@@ -2168,10 +2183,12 @@ function leafGroupName(
 	return node;
 }
 
-export function buildDecimalDigits<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildDecimalDigits<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.DecimalDigits.Bound['$type']>;
-export function buildDecimalDigits(text: string | number | bigint): LeafLiteral<T.DecimalDigits.Bound['$type']> {
+export function buildDecimalDigits(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.DecimalDigits.Bound['$type']> {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`decimal_digits: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`decimal_digits: text must be non-empty`);
@@ -2293,7 +2310,7 @@ function withTermGroup(node: object, setter: string, args: readonly unknown[]): 
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.TermGroup.Config>['content']>) =>
-				rebuilt(node, handle, () => buildTermGroup$set(node, 'content', { content: value }))
+				rebuilt(node, handle, () => buildTermGroup$set(node, 'content', { content: place6(value) }))
 			);
 		case 'quantifier':
 			return applySetter(args, (value?: Admit<T.ZeroOrMore | T.OneOrMore | T.Optional | T.CountQuantifier>) =>
@@ -2448,7 +2465,7 @@ function withCountQuantifierArm(node: object, setter: string, args: readonly unk
 		case 'countQuantifierGroup':
 			return applySetter(args, (value?: Admit<T.CountQuantifierGroup>) =>
 				rebuilt(node, handle, () =>
-					buildCountQuantifierArm$set(node, 'countQuantifierGroup', { countQuantifierGroup: value })
+					buildCountQuantifierArm$set(node, 'countQuantifierGroup', { countQuantifierGroup: place7(value) })
 				)
 			);
 	}
@@ -2581,7 +2598,7 @@ function withCharacterClassEscapeArm(node: object, setter: string, args: readonl
 			return applySetter(args, (value: Admit<T.UnicodePropertyValueExpression>) =>
 				rebuilt(node, handle, () =>
 					buildCharacterClassEscapeArm$set(node, 'unicodePropertyValueExpression', {
-						unicodePropertyValueExpression: value
+						unicodePropertyValueExpression: place8(value)
 					})
 				)
 			);
@@ -2741,6 +2758,7 @@ function withInlineFlagsGroupEnable(node: object, setter: string, args: readonly
 				'_pattern',
 				'content',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -2750,7 +2768,8 @@ function withInlineFlagsGroupEnable(node: object, setter: string, args: readonly
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`inline_flags_group_enable has no $with.${setter}`);
@@ -2884,6 +2903,7 @@ function withInlineFlagsGroupToggle(node: object, setter: string, args: readonly
 				'_pattern',
 				'content',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -2893,7 +2913,8 @@ function withInlineFlagsGroupToggle(node: object, setter: string, args: readonly
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`inline_flags_group_toggle has no $with.${setter}`);
@@ -3003,6 +3024,7 @@ function withInlineFlagsGroupDisable(node: object, setter: string, args: readonl
 				'_pattern',
 				'content',
 				true,
+				false,
 				undefined,
 				handle,
 				args,
@@ -3012,7 +3034,8 @@ function withInlineFlagsGroupDisable(node: object, setter: string, args: readonl
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				TSKindId.Pattern
+				[TSKindId.Pattern],
+				[]
 			);
 	}
 	throw new Error(`inline_flags_group_disable has no $with.${setter}`);

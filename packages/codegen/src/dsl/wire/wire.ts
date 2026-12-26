@@ -35,7 +35,7 @@ import { applyPath, ApplyPathSkip, EVERY_ARM_KEY, parsePath } from '../transform
 import type { SitePaths } from '../transform/token-forms.ts';
 import { renameNameList, renameRule } from './symbol-renames.ts';
 import { assertNoRenamedExternal, liftRenames, resolveLiftNames, type LiftName } from './lift-names.ts';
-import { divergeSharedLifts } from './shared-lifts.ts';
+import { divergeSharedLifts, holdsLift, liftEditorsOf, liftHoldersOf, liftVersionFor, variantsOf } from './shared-lifts.ts';
 import { foldedDisplays } from './hidden-displays.ts';
 import { keywordRuleName, resolveKeywordNames, spelledKeywordRuleName } from './keyword-names.ts';
 import { aliasOf, isBlank, isComplexBody, isEmptyChoice, onlyAliasedSymbols, rulesEqual, splicedCounterparts, withBareSequencesSpliced, precedenceEntryOf, ruleOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
@@ -43,7 +43,7 @@ import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import { getEnrichElementSupertypes, getEnrichFieldBackings, getEnrichHiddenSubsequences, getEnrichMints, getEnrichRuleOrigins, getEnrichTextTokens, getEnrichVisibleSubsequenceSources, getEnrichWhitespace, nativeRuleFn, type AuthoredFieldSite, type GrammarResult } from '../enrich.ts';
 import type { WhitespaceCollision } from '../whitespace.ts';
-import { mintOwnersOf, withOwner } from '../enrich-ctx.ts';
+import { mintOwnersOf, withOwner, type LiftCopy } from '../enrich-ctx.ts';
 import {
 	externalAliasKey,
 	externalAliasSitesOf,
@@ -133,7 +133,7 @@ export interface WireContext {
 	readonly options?: OptionsConfig;
 	readonly layout?: LayoutConfig;
 	currentRuleKind: string | null;
-	currentLift: string | null;
+	enclosingLifts: readonly string[];
 	currentDollar: unknown;
 	readonly inlineWrites: WeakMap<object, string>;
 	applyingEntries: boolean;
@@ -159,9 +159,13 @@ export interface WireContext {
 	readonly symbols: () => SymbolSource | undefined;
 	readonly baseSupertypeNames: ReadonlySet<string>;
 	readonly liftBodies: Map<string, RuntimeRule>;
+	readonly liftHolders: ReadonlyMap<string, readonly string[]>;
+	readonly liftReads: Map<string, LiftRead>;
+	evaluating: string | null;
 	readonly liftClaims: Map<string, Set<string>>;
 	readonly renamedFields: Map<string, readonly FieldRename[]>;
-	readonly liftEditors: Map<string, Set<string>>;
+	readonly liftVersions: Map<string, ReadonlyMap<string, RuntimeRule>>;
+	readonly liftCopies: Map<string, LiftCopy>;
 	readonly elementSupertypes: ReadonlyMap<string, string>;
 	activePatchSites: readonly string[];
 	activeEntryPath: string | null;
@@ -177,6 +181,11 @@ export interface WireContext {
 	readonly pendingRules: Map<string, RuleFn>;
 	readonly ruleDiagnostics: Map<string, readonly GrammarDiagnostic[]>;
 	readonly layer: WireLayer | undefined;
+}
+
+export interface LiftRead {
+	readonly reader: string;
+	readonly body: RuntimeRule | undefined;
 }
 
 export interface WireEntryScope {
@@ -215,7 +224,7 @@ export const WIRE_ENTRY_ROLES = {
 	options: 'outside',
 	layout: 'outside',
 	currentRuleKind: 'scoped',
-	currentLift: 'scoped',
+	enclosingLifts: 'scoped',
 	currentDollar: 'scoped',
 	inlineWrites: 'unreached',
 	applyingEntries: 'scoped',
@@ -241,9 +250,13 @@ export const WIRE_ENTRY_ROLES = {
 	symbols: 'outside',
 	baseSupertypeNames: 'outside',
 	liftBodies: 'undone',
+	liftHolders: 'outside',
+	liftReads: 'undone',
+	evaluating: 'scoped',
 	liftClaims: 'undone',
 	renamedFields: 'undone',
-	liftEditors: 'undone',
+	liftVersions: 'undone',
+	liftCopies: 'outside',
 	elementSupertypes: 'outside',
 	activePatchSites: 'scoped',
 	activeEntryPath: 'scoped',
@@ -418,7 +431,8 @@ export function wireRenameLift(liftName: string, newName: string, hoisted: boole
 		throw new Error(`variant(): the shared lift '${liftName}' is named '${named.name}' by one owner and '${newName}' by another; one kind has one name`);
 	}
 	currentContext.liftNames.set(liftName, { name: newName, hoisted: hoisted || named?.hoisted === true });
-	if (hoisted) recordLiftEditor(currentContext, liftName);
+	const body = hoisted ? wireGetLiftBody(liftName) : undefined;
+	if (body !== undefined) recordLiftVersion(currentContext, liftName, body);
 	recordLiftClaim(liftName);
 }
 
@@ -714,18 +728,39 @@ function underCurrentNames(context: WireContext, body: RuntimeRule): RuntimeRule
 	return renameRefs(body, (name) => context.upstreamNames.get(name) ?? name) as RuntimeRule;
 }
 
-function sourceBodyOf(context: WireContext, source: string): RuntimeRule | undefined {
-	const deposit = context.liftBodies.get(source) ?? context.deposits.get(source);
+function currentBodyOf(context: WireContext, name: string): RuntimeRule | undefined {
+	const deposit = context.liftBodies.get(name) ?? context.deposits.get(name);
 	if (deposit !== undefined) return deposit;
-	if (context.editedMints.has(source)) return undefined;
-	const body = evaluateLayerRule(context, source, context.currentDollar, context.baseRuleBodies[source]);
-	return (body ?? context.baseRuleBodies[source]) as RuntimeRule | undefined;
+	if (context.editedMints.has(name)) return undefined;
+	const body = evaluateLayerRule(context, name, context.currentDollar, context.baseRuleBodies[name]);
+	return (body ?? context.baseRuleBodies[name]) as RuntimeRule | undefined;
+}
+
+function sourceBodyOf(context: WireContext, source: string): RuntimeRule | undefined {
+	const reader = context.currentRuleKind;
+	if (reader === null || !context.liftHolders.has(source)) return currentBodyOf(context, source);
+	runLiftHolders(context, source, context.currentDollar);
+	const body = currentBodyOf(context, source);
+	context.liftReads.set(source, { reader, body });
+	return body;
+}
+
+function runLiftHolders(context: WireContext, lift: string, $: unknown, seen: Set<string> = new Set()): void {
+	if (seen.has(lift) || !context.liftHolders.has(lift)) return;
+	seen.add(lift);
+	const run = (holder: string): void => {
+		runLiftHolders(context, holder, $, seen);
+		evaluateLayerRule(context, holder, $, context.baseRuleBodies[holder]);
+	};
+	context.liftHolders.get(lift)!.forEach(run);
+	for (const [holder, body] of context.deposits) if (context.pendingRules.has(holder) && holdsLift(body, lift)) run(holder);
 }
 
 function memoizeLayerRules(rules: Record<string, RuleFn>, context: WireContext): void {
 	for (const [name, fn] of Object.entries(rules)) {
 		context.pendingRules.set(name, fn);
 		rules[name] = function layerRule($, previous) {
+			runLiftHolders(context, name, $);
 			return evaluateLayerRule(context, name, $, previous);
 		} as RuleFn;
 	}
@@ -743,10 +778,17 @@ function grammarNames(context: WireContext, name: string): boolean {
 	return context.authoredRuleNames.has(name) || Object.hasOwn(context.baseRuleBodies, name);
 }
 
+function isRunning(context: WireContext, name: string): boolean {
+	return context.layer !== undefined && grammarNames(context, name) && !context.layerBodies.has(name) && !context.pendingRules.has(name);
+}
+
 function grammarRuleOf(context: WireContext, name: string, $: unknown): HeldRule | undefined {
 	if (!grammarNames(context, name)) return undefined;
-	const running = !context.layerBodies.has(name) && !context.pendingRules.has(name);
-	if (!running) evaluateLayerRule(context, name, $, context.baseRuleBodies[name]);
+	const running = isRunning(context, name);
+	if (!running) {
+		runLiftHolders(context, name, $);
+		evaluateLayerRule(context, name, $, context.baseRuleBodies[name]);
+	}
 	return { body: running || context.copies.has(name) ? undefined : sourceBodyOf(context, name) };
 }
 
@@ -759,19 +801,20 @@ function evaluateLayerRule(context: WireContext, name: string, $: unknown, previ
 	const evaluate = context.pendingRules.get(name);
 	if (evaluate === undefined) return undefined;
 	context.pendingRules.delete(name);
-	const { entry, applyingEntries, activePatchSites, activeEntryPath, editing, layer } = context;
+	const { entry, applyingEntries, activePatchSites, activeEntryPath, editing, evaluating, layer } = context;
 	const raisedBefore = layer?.diagnostics.length ?? 0;
 	context.entry = null;
 	context.applyingEntries = false;
 	context.activePatchSites = [];
 	context.activeEntryPath = null;
 	context.editing = [];
+	context.evaluating = name;
 	try {
 		const body = (evaluate as (d: unknown, p: unknown) => unknown)($, previous);
 		context.layerBodies.set(name, body);
 		return body;
 	} finally {
-		Object.assign(context, { entry, applyingEntries, activePatchSites, activeEntryPath, editing });
+		Object.assign(context, { entry, applyingEntries, activePatchSites, activeEntryPath, editing, evaluating });
 		context.ruleDiagnostics.set(name, layer?.diagnostics.slice(raisedBefore) ?? []);
 	}
 }
@@ -804,6 +847,15 @@ function freshCopyBody(context: WireContext, request: WireCopyRequest, name: str
 	const declared = context.authoredRuleNames.has(name) || context.groupRules.has(name);
 	if (Object.hasOwn(context.baseRuleBodies, name) || (declared && name !== owner) || context.deposits.has(name)) {
 		refuseCopyName(owner, request, name);
+		return undefined;
+	}
+	if (request.base !== true && request.source !== context.evaluating && isRunning(context, request.source)) {
+		wireRefuse({
+			code: 'edit-site-conflict',
+			ownerKind: owner,
+			message: `copy: '${owner}' copies '${request.source}', which is not written yet, since it needs '${context.evaluating}' first`,
+			details: { kind: owner, source: request.source, needs: context.evaluating }
+		});
 		return undefined;
 	}
 	const source = copySourceBody(context, request);
@@ -918,7 +970,7 @@ export function wireGetCurrentRuleKind(): string | null {
 }
 
 export function wireGetFieldOwner(): string | null {
-	return currentContext?.currentLift ?? currentContext?.currentRuleKind ?? null;
+	return currentContext?.enclosingLifts.at(-1) ?? currentContext?.currentRuleKind ?? null;
 }
 
 export function wireGetCurrentDollar(): unknown {
@@ -966,11 +1018,14 @@ export function wireIsExtraRule(name: string): boolean {
 }
 
 export function wireGetLiftBody(name: string): RuntimeRule | undefined {
-	return currentContext?.liftBodies.get(name) ?? currentContext?.baseRuleBodies[name];
+	const context = currentContext;
+	if (!context || !Object.hasOwn(context.baseRuleBodies, name)) return undefined;
+	const editor = liftEditorOf(context);
+	return liftVersionFor(context.liftVersions, name, editor === null ? context.enclosingLifts : [editor, ...context.enclosingLifts]) ?? currentBodyOf(context, name);
 }
 
 export function wireRuleBody(name: string): RuntimeRule | undefined {
-	return currentContext ? sourceBodyOf(currentContext, name) : undefined;
+	return currentContext ? currentBodyOf(currentContext, name) : undefined;
 }
 
 export function wireElementSlotOf(liftName: string): string | undefined {
@@ -981,27 +1036,49 @@ export function wireWithLiftScope<T>(liftName: string, fn: () => T): T {
 	const context = currentContext;
 	if (!context) return fn();
 	const owner = context.currentRuleKind;
-	const lift = context.currentLift;
-	context.currentLift = liftName;
+	const lifts = context.enclosingLifts;
+	context.enclosingLifts = [...lifts, liftName];
 	if (context.elementSupertypes.has(liftName)) context.currentRuleKind = liftName;
 	try {
 		return fn();
 	} finally {
 		context.currentRuleKind = owner;
-		context.currentLift = lift;
+		context.enclosingLifts = lifts;
 	}
 }
 
-export function wireSetLiftBody(name: string, body: RuntimeRule): void {
+export function wireSetLiftBody(name: string, body: RuntimeRule, edited?: RuntimeRule): void {
 	recordLiftClaim(name);
 	const context = currentContext;
 	if (!context) return;
+	const reader = earlierReaderOf(context, name, body);
+	if (reader !== undefined) {
+		throw new VerbRefusal('edit-site-conflict', `'${reader}' has already read '${name}' and would keep it without this edit, so the edit has to come first`, { rule: name, reader });
+	}
+	const current = wireGetLiftBody(name);
+	if (edited !== undefined && current !== edited) {
+		const editors = liftEditorsOf(context.liftVersions, name);
+		throw new VerbRefusal('edit-site-conflict', `what it writes makes ${editors.map((editor) => `'${editor}'`).join(', ')} change '${name}' too, and one of the two edits would be lost`, { rule: name, editors });
+	}
 	context.liftBodies.set(name, body);
-	recordLiftEditor(context, name);
+	context.layerBodies.set(name, body);
+	recordLiftVersion(context, name, body, current);
 }
 
-function recordLiftEditor(context: WireContext, name: string): void {
-	if (context.currentRuleKind !== null) (context.liftEditors.get(name) ?? context.liftEditors.set(name, new Set()).get(name)!).add(context.currentRuleKind);
+function recordLiftVersion(context: WireContext, lift: string, body: RuntimeRule, before: RuntimeRule = body): void {
+	const editor = liftEditorOf(context);
+	if (editor !== null) context.liftVersions.set(lift, new Map([...(context.liftVersions.get(lift) ?? [[lift, before] as const]), [editor, body]]));
+}
+
+function earlierReaderOf(context: WireContext, lift: string, body: RuntimeRule): string | undefined {
+	if (isRunning(context, lift)) return lift;
+	const read = context.liftReads.get(lift);
+	return read?.body === undefined || rulesEqual(read.body, body) ? undefined : read.reader;
+}
+
+function liftEditorOf(context: WireContext, rule: string | null = context.evaluating ?? context.currentRuleKind): string | null {
+	const parent = rule === null ? undefined : context.depositOwners.get(rule)?.find((owner) => variantsOf(context.layerBodies, owner).includes(rule));
+	return parent === undefined ? rule : liftEditorOf(context, parent);
 }
 
 function baseRuleBodiesOf(base: BaseArg | undefined): Readonly<Record<string, RuntimeRule>> {
@@ -1069,7 +1146,7 @@ export function withWireContext<T>(
 		externalAliases: new Map(),
 		options: undefined,
 		currentRuleKind: ruleKind,
-		currentLift: null,
+		enclosingLifts: [],
 		currentDollar: undefined,
 		inlineWrites: new WeakMap(),
 		applyingEntries: false,
@@ -1094,9 +1171,13 @@ export function withWireContext<T>(
 		symbols: baseSymbolSourceOf(base as BaseArg | undefined),
 		baseSupertypeNames: baseSupertypeNamesOf(base as BaseArg | undefined),
 		liftBodies: new Map(),
+		liftHolders: liftHoldersOf(baseRuleBodiesOf(base as BaseArg | undefined)),
+		liftReads: new Map(),
+		evaluating: null,
 		liftClaims: new Map(),
 		renamedFields: new Map(),
-		liftEditors: new Map(),
+		liftVersions: new Map(),
+		liftCopies: new Map(),
 		elementSupertypes: getEnrichElementSupertypes(base),
 		activePatchSites: [],
 		activeEntryPath: null,
@@ -1364,7 +1445,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		options: cfg.options,
 		layout: cfg.layout,
 		currentRuleKind: null,
-		currentLift: null,
+		enclosingLifts: [],
 		currentDollar: undefined,
 		inlineWrites: new WeakMap(),
 		applyingEntries: false,
@@ -1386,9 +1467,13 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		symbols: baseSymbolSourceOf(baseArg),
 		baseSupertypeNames: baseSupertypeNamesOf(baseArg),
 		liftBodies: new Map(),
+		liftHolders: liftHoldersOf(baseRuleBodiesOf(baseArg)),
+		liftReads: new Map(),
+		evaluating: null,
 		liftClaims: new Map(),
 		renamedFields: new Map(),
-		liftEditors: new Map(),
+		liftVersions: new Map(),
+		liftCopies: new Map(),
 		elementSupertypes: getEnrichElementSupertypes(base),
 		activePatchSites: [],
 		activeEntryPath: null,
@@ -1441,9 +1526,16 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 	};
 	const externals = evaluatingExternals(cfg, outRules, { base: baseArg, context }, settleVisibility, [
 		(bodies) =>
-			divergeSharedLifts(bodies, context.liftEditors, context.baseRuleBodies, context.symbols(), (name, holder) => {
-				recordDepositOwner(context, name, holder);
-				outRules[name] = evaluatedRuleOf(name, context);
+			divergeSharedLifts(bodies, context.liftVersions, {
+				symbols: context.symbols(),
+				hidden: getEnrichHiddenSubsequences(base),
+				declare: (name, copy) => {
+					context.liftCopies.set(name, copy);
+					recordDepositOwner(context, name, copy.holder);
+					if (context.syntheticInline.has(copy.lift)) context.syntheticInline.add(name);
+					outRules[name] = evaluatedRuleOf(name, context);
+				},
+				refuse: (lift, editors) => recordRefusal(context, cfg.name, sharedLiftRefusal(lift, editors))
 			}),
 		(bodies) => resolveLiftNames(bodies, context.liftNames, getEnrichMints(base), context.evaluatedExternals),
 		(bodies) => resolveKeywordNames(bodies, context),
@@ -1569,6 +1661,16 @@ export function layerSymbols(names?: ReadonlySet<string>): Record<string, unknow
 interface WireEntryCtx {
 	readonly base: BaseArg | undefined;
 	readonly context: WireContext;
+}
+
+function sharedLiftRefusal(lift: string, editors: readonly string[]): WireNotice {
+	const [first, second] = editors.map((editor) => `'${editor}'`);
+	return {
+		code: 'edit-site-conflict',
+		ownerKind: editors.at(-1)!,
+		message: `edits: ${first} and ${second} share '${lift}' and change it differently, so one would get the other's edit; write what both should have as an edit of '${lift}' itself`,
+		details: { rule: lift, editors }
+	};
 }
 
 function evaluatingExternals(
@@ -2309,17 +2411,17 @@ function wrapOneRuleFn(name: string, fn: RuleFn, context: WireContext): RuleFn {
 	return function wiredRuleFn($, previous) {
 		const prevContext = currentContext;
 		const prevKind = context.currentRuleKind;
-		const prevLift = context.currentLift;
+		const prevLifts = context.enclosingLifts;
 		const prevDollar = context.currentDollar;
 		currentContext = context;
 		context.currentRuleKind = name;
-		context.currentLift = null;
+		context.enclosingLifts = [];
 		context.currentDollar = $;
 		try {
 			return withDirectVariants(fn($, previous));
 		} finally {
 			context.currentRuleKind = prevKind;
-			context.currentLift = prevLift;
+			context.enclosingLifts = prevLifts;
 			context.currentDollar = prevDollar;
 			currentContext = prevContext;
 		}
@@ -2434,8 +2536,7 @@ function symbolizeRef(_$: unknown, name: string): unknown {
 }
 
 const passthroughBaseRuleFn: SittirRuleFn = function passthroughBaseRuleFn(_$, previous) {
-	const name = currentContext?.currentRuleKind;
-	return (name === null || name === undefined ? undefined : currentContext?.liftBodies.get(name)) ?? previous;
+	return previous;
 };
 
 interface WirePatternCandidate {

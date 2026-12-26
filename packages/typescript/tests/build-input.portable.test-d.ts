@@ -58,7 +58,7 @@ declare const constantRead: V.Read<TypeScriptMap, 'declaration.variable.constant
 export const variablePath: [Extract<V.Read<TypeScriptMap, 'declaration.variable'>, { readonly $path: 'declaration.variable' }>] extends [never] ? false : true = true;
 export const caseConstant: CaseStatements = [constantRead];
 // @ts-expect-error a case clause's own statements leave out using declarations, and a lexical declaration always reads as a constant or a reassignable declaration, so no case holds a bare variable declaration
-export const caseVariable: CaseStatements = [variableRead];
+export const caseVariable: CaseStatements = [{ $path: 'declaration.variable', declarators: [{ name: 'a', value: 'b' }] }];
 export const caseReadsNoVariable: [Extract<CaseStatementRead, { readonly $path: 'declaration.variable' }>] extends [never] ? true : false = true;
 export const blockVariable: V.BuildInput<TypeScriptMap, 'statement.block'>['statements'] = [variableRead];
 // @ts-expect-error a block holds a declaration, never one of its declarators alone
@@ -75,6 +75,7 @@ export const nullRead: V.Read<TypeScriptMap, 'argument'>['value'] = { $path: 'li
 // @ts-expect-error a fixed word reads as its structure, never as a bare kind id
 export const nullKindId: V.Read<TypeScriptMap, 'argument'>['value'] = TSKindId.Null;
 
+// @ts-expect-error a meta expression is one of two texts, which its path alone doesn't tell
 export const metaStructure: V.PathInput<TypeScriptMap, 'expression.meta'> = { $path: 'expression.meta' };
 // @ts-expect-error a path whose structure has no members takes no primitive at the root
 export const metaNumber: V.PathInput<TypeScriptMap, 'expression.meta'> = 12345;

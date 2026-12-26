@@ -281,6 +281,8 @@ export function pathChildren(paths: Iterable<string>): ReadonlyMap<string, Reado
 	return children;
 }
 
+export const takesLists = (slot: Pick<VocabularySlot, 'arity'> | undefined): boolean => slot?.arity === 'list' || slot?.arity === 'either';
+
 export const textKind = (vocabulary: Vocabulary, path: string): boolean => vocabulary.kinds.get(path)?.text === true;
 
 export const textValued = (vocabulary: Vocabulary, path: string): boolean =>

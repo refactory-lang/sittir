@@ -45,13 +45,14 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the small modules through the 
 	});
 
 	it("writes a bound grammar's descriptor, with its portable surface", async () => {
-		const text = await written('src/descriptor.ts', { grammar: 'rust', api: 'RustAPI', fileTypes: ['rs'], portable: { surface: './portable/index.js', is: './portable/is.js' } });
+		const text = await written('src/descriptor.ts', { grammar: 'rust', api: 'RustAPI', fileTypes: ['rs'], portable: { surface: './portable/index.js', is: './portable/is.js', map: { module: './portable/map.js', name: 'RustMap' } } });
 		for (const line of [
 			'\tPortableEngineOptions,\n\tPortableLanguage\n',
 			"import * as rust from './descriptor.js';",
 			"import type { PortableIs, PortableKinds } from './portable/index.js';",
 			"export type * from './types.js';",
 			"export type { IsGuards } from './is.js';",
+			"export type { RustMap } from './portable/map.js';",
 			"export type Engine<M extends ApiSurface = 'default'> = EngineOf<RustAPI, M>;",
 			"export const fileTypes: readonly string[] = Object.freeze(['rs']);",
 			'} = Object.freeze({ ...TSKindId, portable: portableKinds as PortableKinds });',

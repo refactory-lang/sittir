@@ -31,6 +31,8 @@ export interface EngineHandle {
 	readonly settle: <T>(node: T) => T;
 	readonly structure?: StructureTable;
 	readonly admit?: (kindId: unknown, args: readonly unknown[], declared?: readonly string[], keysOnly?: boolean) => void;
+	/** Checks that a node a loose builder of `kind` is given is one of that kind, for an engine verifying structure at run time. */
+	readonly admitOwn?: (kind: number, input: unknown) => void;
 	/** Checks the values a builder of `kind` stores before it writes them as a record, for an engine verifying structure at run time. */
 	readonly verifyStored?: (kind: number, stored: Readonly<Record<string, unknown>>) => void;
 	/** Checks the values a `$with` setter of hoisted slot `property` takes against the row of `kind`, for an engine verifying structure at run time. */

@@ -12,15 +12,15 @@ describe.each(Object.entries(engines))('%s construction', (_, { build, kinds }) 
 	const ir = build as unknown as Record<string, (...args: unknown[]) => { $render(): string }>;
 
 	it('a statement slot takes a `;` by its kind id', () => {
-		expect(ir.whileStatement!({ condition: 'x', body: kinds.Semi }).$render()).toMatch(/^while\s*\(\s*x\s*\)\s*;$/);
+		expect(ir.whileStatement!({ condition: 'x', body: kinds.EmptyStatement }).$render()).toMatch(/^while\s*\(\s*x\s*\)\s*;$/);
 	});
 
 	it('a statement list takes a `;` by its kind id', () => {
-		expect(ir.block!(kinds.Semi).$render()).toMatch(/^\{\s*;\s*\}$/);
+		expect(ir.block!(kinds.EmptyStatement).$render()).toMatch(/^\{\s*;\s*\}$/);
 	});
 
-	it('a statement slot refuses a bare `;`', () => {
-		expect(() => ir.whileStatement!({ condition: 'x', body: ';' })).toThrow(/bare string/);
+	it('a statement slot takes a bare `;`, the text of its empty statement', () => {
+		expect(ir.whileStatement!({ condition: 'x', body: ';' }).$render()).toMatch(/^while\s*\(\s*x\s*\)\s*;$/);
 	});
 
 	it('a slot with a number taker keeps the same value as a number', () => {

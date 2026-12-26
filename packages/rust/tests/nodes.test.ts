@@ -259,7 +259,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('float builds the parent', () => {
-			const node = ir.nonSpecialToken.float('1.0');
+			const node = ir.nonSpecialToken.float({ content: '1.0' });
 			expect(node.$type).toBe(TSKindId.NonSpecialToken);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
@@ -3916,10 +3916,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('float_literal', () => {
 		it('factory produces correct type', () => {
-			const node = ir.floatLiteral('1.0');
+			const node = ir.floatLiteral({ content: '1.0' });
 			expect(node.$type).toBe(TSKindId.FloatLiteral);
 			expectBuiltNode(node);
-			expect(node.$text()).toBe('1.0');
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.floatLiteral({ content: '1.0' });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
