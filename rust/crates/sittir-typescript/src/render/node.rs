@@ -6732,7 +6732,7 @@ impl ::sittir_core::view::KindOf for ImportStatementTerminatorNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::AutomaticSemicolon => [::sittir_core::types::KindId(170)].iter().any(|k| kinds.contains(k)),
-            Self::Semi => [::sittir_core::types::KindId(47)].iter().any(|k| kinds.contains(k)),
+            Self::Semi => [::sittir_core::types::KindId(48)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -6864,7 +6864,7 @@ impl ::sittir_core::view::KindOf for ImportAttributeOperatorNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::WithKeyword => [::sittir_core::types::KindId(41)].iter().any(|k| kinds.contains(k)),
-            Self::AssertKeyword => [::sittir_core::types::KindId(44)].iter().any(|k| kinds.contains(k)),
+            Self::AssertKeyword => [::sittir_core::types::KindId(45)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -9051,7 +9051,7 @@ impl ::sittir_core::view::KindOf for DoStatementTerminatorNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::AutomaticSemicolon => [::sittir_core::types::KindId(170)].iter().any(|k| kinds.contains(k)),
-            Self::Semi => [::sittir_core::types::KindId(47)].iter().any(|k| kinds.contains(k)),
+            Self::Semi => [::sittir_core::types::KindId(48)].iter().any(|k| kinds.contains(k)),
             Self::Blank => false,
         }
     }
@@ -14151,7 +14151,7 @@ impl ::sittir_core::view::KindOf for FunctionSignatureTerminatorNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::AutomaticSemicolon => [::sittir_core::types::KindId(170)].iter().any(|k| kinds.contains(k)),
-            Self::Semi => [::sittir_core::types::KindId(47)].iter().any(|k| kinds.contains(k)),
+            Self::Semi => [::sittir_core::types::KindId(48)].iter().any(|k| kinds.contains(k)),
             Self::FunctionSignatureAutomaticSemicolon => [::sittir_core::types::KindId(175)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -17529,7 +17529,7 @@ impl ::sittir_core::prepare::Prepare for ImportTypeAttributesTrailingCommaNodeSl
 impl ::sittir_core::view::KindOf for ImportTypeAttributesTrailingCommaNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::Comma => [::sittir_core::types::KindId(45)].iter().any(|k| kinds.contains(k)),
+            Self::Comma => [::sittir_core::types::KindId(46)].iter().any(|k| kinds.contains(k)),
             Self::Blank => false,
         }
     }
@@ -18604,7 +18604,7 @@ impl ::sittir_core::view::KindOf for ClassBodyMemberMethodSigTerminatorNodeSlot 
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::FunctionSignatureAutomaticSemicolon => [::sittir_core::types::KindId(175)].iter().any(|k| kinds.contains(k)),
-            Self::Comma => [::sittir_core::types::KindId(45)].iter().any(|k| kinds.contains(k)),
+            Self::Comma => [::sittir_core::types::KindId(46)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -18809,8 +18809,8 @@ impl ::sittir_core::view::KindOf for ClassBodyMemberDeclarationTerminatorNodeSlo
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::AutomaticSemicolon => [::sittir_core::types::KindId(170)].iter().any(|k| kinds.contains(k)),
-            Self::Semi => [::sittir_core::types::KindId(47)].iter().any(|k| kinds.contains(k)),
-            Self::Comma => [::sittir_core::types::KindId(45)].iter().any(|k| kinds.contains(k)),
+            Self::Semi => [::sittir_core::types::KindId(48)].iter().any(|k| kinds.contains(k)),
+            Self::Comma => [::sittir_core::types::KindId(46)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -42832,7 +42832,7 @@ pub enum TypeKeywordNode {
 
 impl ::sittir_core::view::KindOf for TypeKeywordNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(51)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(43)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -42894,7 +42894,7 @@ pub enum SemiNode {
 
 impl ::sittir_core::view::KindOf for SemiNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(47)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(48)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -42956,7 +42956,7 @@ pub enum AssertKeywordNode {
 
 impl ::sittir_core::view::KindOf for AssertKeywordNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(44)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(45)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -43266,7 +43266,7 @@ pub enum LparenNode {
 
 impl ::sittir_core::view::KindOf for LparenNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(46)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(47)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -43297,7 +43297,7 @@ pub enum RparenNode {
 
 impl ::sittir_core::view::KindOf for RparenNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(48)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(49)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -45312,7 +45312,7 @@ pub enum DeclareKeywordNode {
 
 impl ::sittir_core::view::KindOf for DeclareKeywordNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(49)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(50)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -45405,7 +45405,7 @@ pub enum NamespaceKeywordNode {
 
 impl ::sittir_core::view::KindOf for NamespaceKeywordNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(50)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(51)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -46087,7 +46087,7 @@ pub enum CommaNode {
 
 impl ::sittir_core::view::KindOf for CommaNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(45)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(46)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -46707,7 +46707,7 @@ pub enum FromKeywordNode {
 
 impl ::sittir_core::view::KindOf for FromKeywordNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(43)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(44)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -50607,7 +50607,7 @@ fn render_import_statement<N: ImportStatementFields + ?Sized>(node: &N, w: &mut 
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_module_specifier", ::sittir_core::types::ItemIndex(0), w, |w| module_specifier.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_attributes", ::sittir_core::types::ItemIndex(0), w, |w| attributes.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_IMPORT_STATEMENT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -50654,14 +50654,14 @@ fn render_import_attribute<N: ImportAttributeFields + ?Sized>(node: &N, w: &mut 
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(41)]) {
         w.site_at(options::SITE_IMPORT_ATTRIBUTE_WITH_KEYWORD_BEFORE);
     }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(44)]) {
+    if operator.kind_in(&*w, &[::sittir_core::types::KindId(45)]) {
         w.site_at(options::SITE_IMPORT_ATTRIBUTE_ASSERT_KEYWORD_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(41)]) {
         w.site_at(options::SITE_IMPORT_ATTRIBUTE_WITH_KEYWORD_AFTER);
     }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(44)]) {
+    if operator.kind_in(&*w, &[::sittir_core::types::KindId(45)]) {
         w.site_at(options::SITE_IMPORT_ATTRIBUTE_ASSERT_KEYWORD_AFTER);
     }
     w.site_at(options::SITE_IMPORT_ATTRIBUTE_LBRACE_BEFORE);
@@ -50680,7 +50680,7 @@ fn render_expression_statement<N: ExpressionStatementFields + ?Sized>(node: &N, 
     w.edge(::sittir_core::types::KindId(204), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_EXPRESSION_STATEMENT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -50707,7 +50707,7 @@ fn render_variable_declaration<N: VariableDeclarationFields + ?Sized>(node: &N, 
     w.text("var")?;
     w.site_at(options::SITE_VARIABLE_DECLARATION_VAR_KEYWORD_AFTER);
     declarators.render(w)?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_VARIABLE_DECLARATION_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -50741,7 +50741,7 @@ fn render_lexical_declaration<N: LexicalDeclarationFields + ?Sized>(node: &N, w:
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_kind", ::sittir_core::types::ItemIndex(0), w, |w| kind.render(w))?;
     w.site_at(options::SITE_LEXICAL_DECLARATION_KIND_AFTER);
     declarators.render(w)?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_LEXICAL_DECLARATION_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -50774,7 +50774,7 @@ fn render_using_declaration<N: UsingDeclarationFields + ?Sized>(node: &N, w: &mu
     w.text("using")?;
     w.site_at(options::SITE_USING_DECLARATION_DISPOSABLE_AFTER);
     declarators.render(w)?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_USING_DECLARATION_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -50863,11 +50863,11 @@ fn render_for_statement<N: ForStatementFields + ?Sized>(node: &N, w: &mut dyn ::
     w.text("(")?;
     w.site_at(options::SITE_FOR_STATEMENT_LPAREN_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
-    if initializer.kind_in(&*w, &[::sittir_core::types::KindId(47), ::sittir_core::types::KindId(225)]) {
+    if initializer.kind_in(&*w, &[::sittir_core::types::KindId(48), ::sittir_core::types::KindId(225)]) {
         w.site_at(options::SITE_FOR_STATEMENT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_initializer", ::sittir_core::types::ItemIndex(0), w, |w| initializer.render(w))?;
-    if initializer.kind_in(&*w, &[::sittir_core::types::KindId(47), ::sittir_core::types::KindId(225)]) {
+    if initializer.kind_in(&*w, &[::sittir_core::types::KindId(48), ::sittir_core::types::KindId(225)]) {
         w.site_at(options::SITE_FOR_STATEMENT_SEMI_AFTER);
     }
     if initializer.kind_in(
@@ -50939,11 +50939,11 @@ fn render_for_statement<N: ForStatementFields + ?Sized>(node: &N, w: &mut dyn ::
         w.site_at(options::SITE_FOR_STATEMENT_SEMI_AFTER);
     }
     w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
-    if condition.kind_in(&*w, &[::sittir_core::types::KindId(47), ::sittir_core::types::KindId(225)]) {
+    if condition.kind_in(&*w, &[::sittir_core::types::KindId(48), ::sittir_core::types::KindId(225)]) {
         w.site_at(options::SITE_FOR_STATEMENT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
-    if condition.kind_in(&*w, &[::sittir_core::types::KindId(47), ::sittir_core::types::KindId(225)]) {
+    if condition.kind_in(&*w, &[::sittir_core::types::KindId(48), ::sittir_core::types::KindId(225)]) {
         w.site_at(options::SITE_FOR_STATEMENT_SEMI_AFTER);
     }
     if condition.kind_in(
@@ -51081,7 +51081,7 @@ fn render_do_statement<N: DoStatementFields + ?Sized>(node: &N, w: &mut dyn ::si
     w.text("while")?;
     w.site_at(options::SITE_DO_STATEMENT_WHILE_KEYWORD_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_DO_STATEMENT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -51123,7 +51123,7 @@ fn render_break_statement<N: BreakStatementFields + ?Sized>(node: &N, w: &mut dy
     w.text("break")?;
     w.site_at(options::SITE_BREAK_STATEMENT_BREAK_KEYWORD_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_label", ::sittir_core::types::ItemIndex(0), w, |w| label.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_BREAK_STATEMENT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -51138,7 +51138,7 @@ fn render_continue_statement<N: ContinueStatementFields + ?Sized>(node: &N, w: &
     w.text("continue")?;
     w.site_at(options::SITE_CONTINUE_STATEMENT_CONTINUE_KEYWORD_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_label", ::sittir_core::types::ItemIndex(0), w, |w| label.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_CONTINUE_STATEMENT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -51151,7 +51151,7 @@ fn render_debugger_statement<N: DebuggerStatementFields + ?Sized>(node: &N, w: &
     w.edge(::sittir_core::types::KindId(222), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("debugger")?;
     w.site_at(options::SITE_DEBUGGER_STATEMENT_DEBUGGER_KEYWORD_AFTER);
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_DEBUGGER_STATEMENT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -51169,7 +51169,7 @@ fn render_return_statement<N: ReturnStatementFields + ?Sized>(node: &N, w: &mut 
         w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_RETURN_STATEMENT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -51185,7 +51185,7 @@ fn render_throw_statement<N: ThrowStatementFields + ?Sized>(node: &N, w: &mut dy
     w.site_at(options::SITE_THROW_STATEMENT_THROW_KEYWORD_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_THROW_STATEMENT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -52115,7 +52115,7 @@ fn render_function_signature<N: FunctionSignatureFields + ?Sized>(node: &N, w: &
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::sittir_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::sittir_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_return_type", ::sittir_core::types::ItemIndex(0), w, |w| return_type.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_FUNCTION_SIGNATURE_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -52403,7 +52403,7 @@ fn render_type_alias_declaration<N: TypeAliasDeclarationFields + ?Sized>(node: &
     w.text("=")?;
     w.site_at(options::SITE_TYPE_ALIAS_DECLARATION_EQ_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_TYPE_ALIAS_DECLARATION_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -53296,11 +53296,11 @@ fn render_import_type_attributes<N: ImportTypeAttributesFields + ?Sized>(node: &
     w.text("}")?;
     w.site_at(options::SITE_IMPORT_TYPE_ATTRIBUTES_RBRACE_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
-    if trailing_comma.kind_in(&*w, &[::sittir_core::types::KindId(45)]) {
+    if trailing_comma.kind_in(&*w, &[::sittir_core::types::KindId(46)]) {
         w.site_at(options::SITE_IMPORT_TYPE_ATTRIBUTES_COMMA_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_trailing_comma", ::sittir_core::types::ItemIndex(0), w, |w| trailing_comma.render(w))?;
-    if trailing_comma.kind_in(&*w, &[::sittir_core::types::KindId(45)]) {
+    if trailing_comma.kind_in(&*w, &[::sittir_core::types::KindId(46)]) {
         w.site_at(options::SITE_IMPORT_TYPE_ATTRIBUTES_COMMA_AFTER);
     }
     w.site_at(options::SITE_IMPORT_TYPE_ATTRIBUTES_RBRACE_BEFORE);
@@ -53412,11 +53412,11 @@ fn render_mapped_type<N: MappedTypeFields + ?Sized>(node: &N, w: &mut dyn ::sitt
     w.site_at(options::SITE_MAPPED_TYPE_RBRACK_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_question_token", ::sittir_core::types::ItemIndex(0), w, |w| question_token.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_MAPPED_TYPE_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_MAPPED_TYPE_SEMI_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_members", ::sittir_core::types::ItemIndex(0), w, |w| members.render(w))?;
@@ -53434,8 +53434,8 @@ fn render_for_binding<N: ForBindingFields + ?Sized>(node: &N, w: &mut dyn ::sitt
 
 fn render_object_type_content<N: ObjectTypeContentFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let item_separator: fn(KindId) -> &'static str = |kind| match kind {
-        KindId(45) => ",",
-        KindId(47) => ";",
+        KindId(46) => ",",
+        KindId(48) => ";",
         KindId(170) => "\n",
         _ => ";"
     };
@@ -53686,7 +53686,7 @@ fn render_class_body_member_method<N: ClassBodyMemberMethodFields + ?Sized>(node
     w.edge(::sittir_core::types::KindId(408), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     decorator.render(w)?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_method_definition", ::sittir_core::types::ItemIndex(0), w, |w| method_definition.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_CLASS_BODY_MEMBER_METHOD_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -53699,7 +53699,7 @@ fn render_class_body_member_method_sig<N: ClassBodyMemberMethodSigFields + ?Size
     let terminator = View::new(node.terminator(), "{}");
     w.edge(::sittir_core::types::KindId(409), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_method_signature", ::sittir_core::types::ItemIndex(0), w, |w| method_signature.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(45)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(46)]) {
         w.site_at(options::SITE_CLASS_BODY_MEMBER_METHOD_SIG_COMMA_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -53712,10 +53712,10 @@ fn render_class_body_member_declaration<N: ClassBodyMemberDeclarationFields + ?S
     let terminator = View::new(node.terminator(), "{}");
     w.edge(::sittir_core::types::KindId(410), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_member", ::sittir_core::types::ItemIndex(0), w, |w| member.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_CLASS_BODY_MEMBER_DECLARATION_SEMI_BEFORE);
     }
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(45)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(46)]) {
         w.site_at(options::SITE_CLASS_BODY_MEMBER_DECLARATION_COMMA_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -53805,7 +53805,7 @@ fn render_export_statement_assignment<N: ExportStatementAssignmentFields + ?Size
     w.site_at(options::SITE_EXPORT_STATEMENT_ASSIGNMENT_EQ_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_EXPORT_STATEMENT_ASSIGNMENT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -53826,7 +53826,7 @@ fn render_export_statement_namespace_export<N: ExportStatementNamespaceExportFie
     w.text("namespace")?;
     w.site_at(options::SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_NAMESPACE_KEYWORD_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -53994,7 +53994,7 @@ fn render_export_statement_default_from<N: ExportStatementDefaultFromFields + ?S
         w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_TYPE_ONLY_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -54084,7 +54084,7 @@ fn render_export_statement_default_declaration_default_value<N: ExportStatementD
     let value = node.value();
     w.edge(::sittir_core::types::KindId(436), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
-    if automatic_semicolon.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if automatic_semicolon.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_automatic_semicolon", ::sittir_core::types::ItemIndex(0), w, |w| automatic_semicolon.render(w))?;
@@ -54258,11 +54258,11 @@ fn render_setter_parameters<N: SetterParametersFields + ?Sized>(node: &N, w: &mu
     w.text("(")?;
     w.site_at(options::SITE_SETTER_PARAMETERS_LPAREN_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_parameter", ::sittir_core::types::ItemIndex(0), w, |w| parameter.render(w))?;
-    if trailing_comma.kind_in(&*w, &[::sittir_core::types::KindId(45)]) {
+    if trailing_comma.kind_in(&*w, &[::sittir_core::types::KindId(46)]) {
         w.site_at(options::SITE_SETTER_PARAMETERS_COMMA_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_trailing_comma", ::sittir_core::types::ItemIndex(0), w, |w| trailing_comma.render(w))?;
-    if trailing_comma.kind_in(&*w, &[::sittir_core::types::KindId(45)]) {
+    if trailing_comma.kind_in(&*w, &[::sittir_core::types::KindId(46)]) {
         w.site_at(options::SITE_SETTER_PARAMETERS_COMMA_AFTER);
     }
     w.site_at(options::SITE_SETTER_PARAMETERS_RPAREN_BEFORE);
@@ -54568,7 +54568,7 @@ fn render_import_alias_entity_name<N: ImportAliasEntityNameFields + ?Sized>(node
     w.text("=")?;
     w.site_at(options::SITE_IMPORT_ALIAS_ENTITY_NAME_EQ_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_path", ::sittir_core::types::ItemIndex(0), w, |w| path.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_IMPORT_ALIAS_ENTITY_NAME_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -54603,7 +54603,7 @@ fn render_import_alias_external_module_reference<N: ImportAliasExternalModuleRef
     w.site_at(options::SITE_IMPORT_ALIAS_EXTERNAL_MODULE_REFERENCE_RPAREN_BEFORE);
     w.text(")")?;
     w.site_at(options::SITE_IMPORT_ALIAS_EXTERNAL_MODULE_REFERENCE_RPAREN_AFTER);
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) {
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
         w.site_at(options::SITE_IMPORT_ALIAS_EXTERNAL_MODULE_REFERENCE_SEMI_BEFORE);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
@@ -55267,7 +55267,7 @@ fn render_rbrace(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core
 }
 
 fn render_type_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(51)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("type"))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(43)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("type"))
 }
 
 fn render_import_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -55275,7 +55275,7 @@ fn render_import_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sit
 }
 
 fn render_semi(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(47)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text(";"))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(48)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text(";"))
 }
 
 fn render_with_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -55283,7 +55283,7 @@ fn render_with_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sitti
 }
 
 fn render_assert_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(44)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("assert"))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(45)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("assert"))
 }
 
 fn render_var_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -55323,11 +55323,11 @@ fn render_for_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir
 }
 
 fn render_lparen(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(46)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("("))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(47)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("("))
 }
 
 fn render_rparen(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(48)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text(")"))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(49)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text(")"))
 }
 
 fn render_in_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -55587,7 +55587,7 @@ fn render_implements_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> :
 }
 
 fn render_declare_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(49)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("declare"))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(50)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("declare"))
 }
 
 fn render_abstract_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -55599,7 +55599,7 @@ fn render_module_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sit
 }
 
 fn render_namespace_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(50)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("namespace"))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(51)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("namespace"))
 }
 
 fn render_interface_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -55687,7 +55687,7 @@ fn render_bigint_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sit
 }
 
 fn render_comma(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(45)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text(","))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(46)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text(","))
 }
 
 fn render_amp_amp(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -55767,7 +55767,7 @@ fn render_global_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sit
 }
 
 fn render_from_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(43)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("from"))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(44)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("from"))
 }
 
 fn render_export_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -57167,11 +57167,11 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::DefaultKeyword => [::sittir_core::types::KindId(7)].iter().any(|k| kinds.contains(k)),
             Self::Lbrace => [::sittir_core::types::KindId(5)].iter().any(|k| kinds.contains(k)),
             Self::Rbrace => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
-            Self::TypeKeyword => [::sittir_core::types::KindId(51)].iter().any(|k| kinds.contains(k)),
+            Self::TypeKeyword => [::sittir_core::types::KindId(43)].iter().any(|k| kinds.contains(k)),
             Self::ImportKeyword => [::sittir_core::types::KindId(25)].iter().any(|k| kinds.contains(k)),
-            Self::Semi => [::sittir_core::types::KindId(47)].iter().any(|k| kinds.contains(k)),
+            Self::Semi => [::sittir_core::types::KindId(48)].iter().any(|k| kinds.contains(k)),
             Self::WithKeyword => [::sittir_core::types::KindId(41)].iter().any(|k| kinds.contains(k)),
-            Self::AssertKeyword => [::sittir_core::types::KindId(44)].iter().any(|k| kinds.contains(k)),
+            Self::AssertKeyword => [::sittir_core::types::KindId(45)].iter().any(|k| kinds.contains(k)),
             Self::VarKeyword => [::sittir_core::types::KindId(38)].iter().any(|k| kinds.contains(k)),
             Self::LetKeyword => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
             Self::ConstKeyword => [::sittir_core::types::KindId(12)].iter().any(|k| kinds.contains(k)),
@@ -57181,8 +57181,8 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::IfKeyword => [::sittir_core::types::KindId(24)].iter().any(|k| kinds.contains(k)),
             Self::SwitchKeyword => [::sittir_core::types::KindId(32)].iter().any(|k| kinds.contains(k)),
             Self::ForKeyword => [::sittir_core::types::KindId(22)].iter().any(|k| kinds.contains(k)),
-            Self::Lparen => [::sittir_core::types::KindId(46)].iter().any(|k| kinds.contains(k)),
-            Self::Rparen => [::sittir_core::types::KindId(48)].iter().any(|k| kinds.contains(k)),
+            Self::Lparen => [::sittir_core::types::KindId(47)].iter().any(|k| kinds.contains(k)),
+            Self::Rparen => [::sittir_core::types::KindId(49)].iter().any(|k| kinds.contains(k)),
             Self::InKeyword => [::sittir_core::types::KindId(26)].iter().any(|k| kinds.contains(k)),
             Self::OfKeyword => [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
             Self::WhileKeyword => [::sittir_core::types::KindId(40)].iter().any(|k| kinds.contains(k)),
@@ -57247,10 +57247,10 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::SatisfiesKeyword => [::sittir_core::types::KindId(117)].iter().any(|k| kinds.contains(k)),
             Self::ExtendsKeyword => [::sittir_core::types::KindId(19)].iter().any(|k| kinds.contains(k)),
             Self::ImplementsKeyword => [::sittir_core::types::KindId(118)].iter().any(|k| kinds.contains(k)),
-            Self::DeclareKeyword => [::sittir_core::types::KindId(49)].iter().any(|k| kinds.contains(k)),
+            Self::DeclareKeyword => [::sittir_core::types::KindId(50)].iter().any(|k| kinds.contains(k)),
             Self::AbstractKeyword => [::sittir_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::ModuleKeyword => [::sittir_core::types::KindId(57)].iter().any(|k| kinds.contains(k)),
-            Self::NamespaceKeyword => [::sittir_core::types::KindId(50)].iter().any(|k| kinds.contains(k)),
+            Self::NamespaceKeyword => [::sittir_core::types::KindId(51)].iter().any(|k| kinds.contains(k)),
             Self::InterfaceKeyword => [::sittir_core::types::KindId(119)].iter().any(|k| kinds.contains(k)),
             Self::EnumKeyword => [::sittir_core::types::KindId(42)].iter().any(|k| kinds.contains(k)),
             Self::PublicKeyword => [::sittir_core::types::KindId(52)].iter().any(|k| kinds.contains(k)),
@@ -57272,7 +57272,7 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::NeverKeyword => [::sittir_core::types::KindId(126)].iter().any(|k| kinds.contains(k)),
             Self::ObjectKeyword => [::sittir_core::types::KindId(63)].iter().any(|k| kinds.contains(k)),
             Self::BigintKeyword => [::sittir_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
-            Self::Comma => [::sittir_core::types::KindId(45)].iter().any(|k| kinds.contains(k)),
+            Self::Comma => [::sittir_core::types::KindId(46)].iter().any(|k| kinds.contains(k)),
             Self::AmpAmp => [::sittir_core::types::KindId(142)].iter().any(|k| kinds.contains(k)),
             Self::PipePipe => [::sittir_core::types::KindId(143)].iter().any(|k| kinds.contains(k)),
             Self::GtGt => [::sittir_core::types::KindId(144)].iter().any(|k| kinds.contains(k)),
@@ -57292,7 +57292,7 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::QmarkQmark => [::sittir_core::types::KindId(158)].iter().any(|k| kinds.contains(k)),
             Self::InstanceofKeyword => [::sittir_core::types::KindId(27)].iter().any(|k| kinds.contains(k)),
             Self::GlobalKeyword => [::sittir_core::types::KindId(159)].iter().any(|k| kinds.contains(k)),
-            Self::FromKeyword => [::sittir_core::types::KindId(43)].iter().any(|k| kinds.contains(k)),
+            Self::FromKeyword => [::sittir_core::types::KindId(44)].iter().any(|k| kinds.contains(k)),
             Self::ExportKeyword => [::sittir_core::types::KindId(18)].iter().any(|k| kinds.contains(k)),
             Self::Dquote => [::sittir_core::types::KindId(160)].iter().any(|k| kinds.contains(k)),
             Self::Squote => [::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
@@ -58014,11 +58014,11 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::DefaultKeyword => [::sittir_core::types::KindId(7)].iter().any(|k| kinds.contains(k)),
             Self::Lbrace => [::sittir_core::types::KindId(5)].iter().any(|k| kinds.contains(k)),
             Self::Rbrace => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
-            Self::TypeKeyword => [::sittir_core::types::KindId(51)].iter().any(|k| kinds.contains(k)),
+            Self::TypeKeyword => [::sittir_core::types::KindId(43)].iter().any(|k| kinds.contains(k)),
             Self::ImportKeyword => [::sittir_core::types::KindId(25)].iter().any(|k| kinds.contains(k)),
-            Self::Semi => [::sittir_core::types::KindId(47)].iter().any(|k| kinds.contains(k)),
+            Self::Semi => [::sittir_core::types::KindId(48)].iter().any(|k| kinds.contains(k)),
             Self::WithKeyword => [::sittir_core::types::KindId(41)].iter().any(|k| kinds.contains(k)),
-            Self::AssertKeyword => [::sittir_core::types::KindId(44)].iter().any(|k| kinds.contains(k)),
+            Self::AssertKeyword => [::sittir_core::types::KindId(45)].iter().any(|k| kinds.contains(k)),
             Self::VarKeyword => [::sittir_core::types::KindId(38)].iter().any(|k| kinds.contains(k)),
             Self::LetKeyword => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
             Self::ConstKeyword => [::sittir_core::types::KindId(12)].iter().any(|k| kinds.contains(k)),
@@ -58028,8 +58028,8 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::IfKeyword => [::sittir_core::types::KindId(24)].iter().any(|k| kinds.contains(k)),
             Self::SwitchKeyword => [::sittir_core::types::KindId(32)].iter().any(|k| kinds.contains(k)),
             Self::ForKeyword => [::sittir_core::types::KindId(22)].iter().any(|k| kinds.contains(k)),
-            Self::Lparen => [::sittir_core::types::KindId(46)].iter().any(|k| kinds.contains(k)),
-            Self::Rparen => [::sittir_core::types::KindId(48)].iter().any(|k| kinds.contains(k)),
+            Self::Lparen => [::sittir_core::types::KindId(47)].iter().any(|k| kinds.contains(k)),
+            Self::Rparen => [::sittir_core::types::KindId(49)].iter().any(|k| kinds.contains(k)),
             Self::InKeyword => [::sittir_core::types::KindId(26)].iter().any(|k| kinds.contains(k)),
             Self::OfKeyword => [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
             Self::WhileKeyword => [::sittir_core::types::KindId(40)].iter().any(|k| kinds.contains(k)),
@@ -58094,10 +58094,10 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::SatisfiesKeyword => [::sittir_core::types::KindId(117)].iter().any(|k| kinds.contains(k)),
             Self::ExtendsKeyword => [::sittir_core::types::KindId(19)].iter().any(|k| kinds.contains(k)),
             Self::ImplementsKeyword => [::sittir_core::types::KindId(118)].iter().any(|k| kinds.contains(k)),
-            Self::DeclareKeyword => [::sittir_core::types::KindId(49)].iter().any(|k| kinds.contains(k)),
+            Self::DeclareKeyword => [::sittir_core::types::KindId(50)].iter().any(|k| kinds.contains(k)),
             Self::AbstractKeyword => [::sittir_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::ModuleKeyword => [::sittir_core::types::KindId(57)].iter().any(|k| kinds.contains(k)),
-            Self::NamespaceKeyword => [::sittir_core::types::KindId(50)].iter().any(|k| kinds.contains(k)),
+            Self::NamespaceKeyword => [::sittir_core::types::KindId(51)].iter().any(|k| kinds.contains(k)),
             Self::InterfaceKeyword => [::sittir_core::types::KindId(119)].iter().any(|k| kinds.contains(k)),
             Self::EnumKeyword => [::sittir_core::types::KindId(42)].iter().any(|k| kinds.contains(k)),
             Self::PublicKeyword => [::sittir_core::types::KindId(52)].iter().any(|k| kinds.contains(k)),
@@ -58119,7 +58119,7 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::NeverKeyword => [::sittir_core::types::KindId(126)].iter().any(|k| kinds.contains(k)),
             Self::ObjectKeyword => [::sittir_core::types::KindId(63)].iter().any(|k| kinds.contains(k)),
             Self::BigintKeyword => [::sittir_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
-            Self::Comma => [::sittir_core::types::KindId(45)].iter().any(|k| kinds.contains(k)),
+            Self::Comma => [::sittir_core::types::KindId(46)].iter().any(|k| kinds.contains(k)),
             Self::AmpAmp => [::sittir_core::types::KindId(142)].iter().any(|k| kinds.contains(k)),
             Self::PipePipe => [::sittir_core::types::KindId(143)].iter().any(|k| kinds.contains(k)),
             Self::GtGt => [::sittir_core::types::KindId(144)].iter().any(|k| kinds.contains(k)),
@@ -58139,7 +58139,7 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::QmarkQmark => [::sittir_core::types::KindId(158)].iter().any(|k| kinds.contains(k)),
             Self::InstanceofKeyword => [::sittir_core::types::KindId(27)].iter().any(|k| kinds.contains(k)),
             Self::GlobalKeyword => [::sittir_core::types::KindId(159)].iter().any(|k| kinds.contains(k)),
-            Self::FromKeyword => [::sittir_core::types::KindId(43)].iter().any(|k| kinds.contains(k)),
+            Self::FromKeyword => [::sittir_core::types::KindId(44)].iter().any(|k| kinds.contains(k)),
             Self::ExportKeyword => [::sittir_core::types::KindId(18)].iter().any(|k| kinds.contains(k)),
             Self::Dquote => [::sittir_core::types::KindId(160)].iter().any(|k| kinds.contains(k)),
             Self::Squote => [::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),

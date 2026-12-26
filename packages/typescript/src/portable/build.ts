@@ -170428,7 +170428,7 @@ const clause_import_attributes_legacy$202 = (
 					clause_import_attributes_legacy$202_elements(elements$first),
 					...elements$rest.map(clause_import_attributes_legacy$202_elements)
 				),
-		operator: 44
+		operator: 45
 	});
 };
 const comment_block$129 = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {

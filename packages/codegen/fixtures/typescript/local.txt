@@ -1280,3 +1280,97 @@ x = y as bigint < 1;
           (identifier)
           (predefined_type))
         (number_decimal)))))
+
+================================================================================
+`type`, `as` and `from` as exported and imported names
+================================================================================
+
+export { type } from "m";
+export { type as x } from "m";
+export { type as as } from "m";
+export { type as as as } from "m";
+export { type, x } from "m";
+import { type as } from "m";
+import { type as as x } from "m";
+import type from from "m";
+import type = N.x;
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_statement_default_from
+    (export_statement_default_from_named
+      (export_clause
+        (export_specifiers
+          (export_specifier
+            (identifier))))
+      (string_double
+        (string_fragment))))
+  (export_statement_default_from
+    (export_statement_default_from_named
+      (export_clause
+        (export_specifiers
+          (export_specifier
+            (identifier)
+            (identifier))))
+      (string_double
+        (string_fragment))))
+  (export_statement_default_from
+    (export_statement_default_from_named
+      (export_clause
+        (export_specifiers
+          (export_specifier
+            (identifier)
+            (identifier))))
+      (string_double
+        (string_fragment))))
+  (export_statement_default_from
+    (export_statement_default_from_named
+      (export_clause
+        (export_specifiers
+          (export_specifier
+            (identifier)
+            (identifier))))
+      (string_double
+        (string_fragment))))
+  (export_statement_default_from
+    (export_statement_default_from_named
+      (export_clause
+        (export_specifiers
+          (export_specifier
+            (identifier))
+          (export_specifier
+            (identifier))))
+      (string_double
+        (string_fragment))))
+  (import_statement
+    (import_statement_clause
+      (import_clause
+        (named_imports
+          (import_specifiers
+            (import_specifier_name
+              (identifier)))))
+      (string_double
+        (string_fragment))))
+  (import_statement
+    (import_statement_clause
+      (import_clause
+        (named_imports
+          (import_specifiers
+            (import_specifier_renamed
+              (identifier)
+              (identifier)))))
+      (string_double
+        (string_fragment))))
+  (import_statement
+    (import_statement_clause
+      (import_clause
+        (import_clause_default_import
+          (identifier)))
+      (string_double
+        (string_fragment))))
+  (import_alias_entity_name
+    (identifier)
+    (qualified_identifier
+      (identifier)
+      (identifier))))

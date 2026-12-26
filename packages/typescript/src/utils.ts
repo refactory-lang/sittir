@@ -108,12 +108,12 @@ export const querySlots: QuerySlots = Object.freeze({
 	190: [['moduleExportName', 0, undefined, '_module_export_name']],
 	191: [['exportSpecifiers', 0, undefined, '_export_specifiers']],
 	192: [
-		['typeOnly', 0, 'type', '_type_only', 51],
+		['typeOnly', 0, 'type', '_type_only', 43],
 		['name', 1, undefined, '_name'],
 		['alias', 2, undefined, '_alias']
 	],
 	196: [
-		['typeOnly', 0, 'type', '_type_only', 51],
+		['typeOnly', 0, 'type', '_type_only', 43],
 		['moduleSpecifier', 1, undefined, '_module_specifier'],
 		['attributes', 2, undefined, '_attributes'],
 		['terminator', 3, undefined, '_terminator']
@@ -633,11 +633,11 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	413: [['expression', 0, undefined, '_expression']],
 	415: [
-		['typeOnly', 0, 'type', '_type_only', 51],
+		['typeOnly', 0, 'type', '_type_only', 43],
 		['name', 1, undefined, '_name']
 	],
 	416: [
-		['typeOnly', 0, 'type', '_type_only', 51],
+		['typeOnly', 0, 'type', '_type_only', 43],
 		['export', 1, undefined, '_export'],
 		['name', 2, undefined, '_name']
 	],
@@ -683,7 +683,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['importClauseGroup', 1, undefined, '_import_clause_group']
 	],
 	430: [
-		['typeOnly', 0, 'type', '_type_only', 51],
+		['typeOnly', 0, 'type', '_type_only', 43],
 		['content', 1, undefined, '_content'],
 		['terminator', 2, undefined, '_terminator']
 	],
@@ -829,7 +829,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['terminator', 2, undefined, '_terminator']
 	],
 	478: [
-		['typeOnly', 0, 'type', '_type_only', 51],
+		['typeOnly', 0, 'type', '_type_only', 43],
 		['name', 1, undefined, '_name'],
 		['module', 2, undefined, '_module'],
 		['terminator', 3, undefined, '_terminator']
@@ -858,7 +858,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	482: [
 		['attributes', 0, undefined, '_attributes'],
-		['ambient', 1, 'declare', '_ambient', 49],
+		['ambient', 1, 'declare', '_ambient', 50],
 		['accessibilityModifier', 2, undefined, '_accessibility_modifier'],
 		['static', 3, 'static', '_static', 68],
 		['abstract', 4, 'abstract', '_abstract', 70],
@@ -1115,7 +1115,7 @@ export const structure: StructureTable = Object.freeze({
 			['_attributes', 'ImportStatement.attributes', 'a built ImportAttribute', [202]]
 		],
 		booleans: [['_type_only', 'ImportStatement.typeOnly']],
-		kindIds: [['_terminator', 'ImportStatement.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'ImportStatement.terminator', [48, 170]]],
 		config: ['typeOnly', 'moduleSpecifier', 'attributes', 'terminator'],
 		options: ['terminator']
 	},
@@ -1155,7 +1155,7 @@ export const structure: StructureTable = Object.freeze({
 			['_elements', 'ImportAttribute.elements']
 		],
 		nodeOnly: [['_elements', 'ImportAttribute.elements', 'a built ImportAttributeElements', [385]]],
-		kindIds: [['_operator', 'ImportAttribute.operator', [41, 44]]],
+		kindIds: [['_operator', 'ImportAttribute.operator', [41, 45]]],
 		hoisted: [['elements', 'ImportAttribute.elements', 'a built ImportAttributeElements', [291, 385]]],
 		config: ['operator', 'elements']
 	},
@@ -1169,7 +1169,7 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [
 			['_expression', 'ExpressionStatement.expression', 'a built Expression / SequenceExpression', [233, 270]]
 		],
-		kindIds: [['_terminator', 'ExpressionStatement.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'ExpressionStatement.terminator', [48, 170]]],
 		config: ['expression', 'terminator'],
 		options: ['terminator']
 	},
@@ -1178,7 +1178,7 @@ export const structure: StructureTable = Object.freeze({
 		single: [['_terminator', 'VariableDeclaration.terminator']],
 		nonEmpty: [['_declarators', 'variable_declaration.children']],
 		nodeOnly: [['_declarators', 'VariableDeclaration.declarators', 'a built VariableDeclarator', [208]]],
-		kindIds: [['_terminator', 'VariableDeclaration.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'VariableDeclaration.terminator', [48, 170]]],
 		lists: [['declarators', false, 1]],
 		options: ['terminator']
 	},
@@ -1193,7 +1193,7 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [['_declarators', 'LexicalDeclaration.declarators', 'a built VariableDeclarator', [208]]],
 		kindIds: [
 			['_kind', 'LexicalDeclaration.kind', [12, 69]],
-			['_terminator', 'LexicalDeclaration.terminator', [47, 170]]
+			['_terminator', 'LexicalDeclaration.terminator', [48, 170]]
 		],
 		config: ['kind', 'declarators', 'terminator'],
 		lists: [['declarators', false, 'key']],
@@ -1208,7 +1208,7 @@ export const structure: StructureTable = Object.freeze({
 		nonEmpty: [['_declarators', 'using_declaration.declarators']],
 		nodeOnly: [['_declarators', 'UsingDeclaration.declarators', 'a built VariableDeclarator', [208]]],
 		booleans: [['_async', 'UsingDeclaration.async']],
-		kindIds: [['_terminator', 'UsingDeclaration.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'UsingDeclaration.terminator', [48, 170]]],
 		config: ['async', 'declarators', 'terminator'],
 		lists: [['declarators', false, 'key']],
 		options: ['terminator']
@@ -1398,7 +1398,7 @@ export const structure: StructureTable = Object.freeze({
 			],
 			['_condition', 'DoStatement.condition', 'a built ParenthesizedExpression', [232]]
 		],
-		kindIds: [['_terminator', 'DoStatement.terminator', [0, 47, 170]]],
+		kindIds: [['_terminator', 'DoStatement.terminator', [0, 48, 170]]],
 		hoisted: [['condition', 'DoStatement.condition', 'a built ParenthesizedExpression', [232, 233, 270]]],
 		config: ['body', 'condition', 'terminator'],
 		options: ['terminator']
@@ -1461,7 +1461,7 @@ export const structure: StructureTable = Object.freeze({
 			['_terminator', 'BreakStatement.terminator']
 		],
 		nodeOnly: [['_label', 'BreakStatement.label', 'buildIdentifier(\u2026)', [1]]],
-		kindIds: [['_terminator', 'BreakStatement.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'BreakStatement.terminator', [48, 170]]],
 		config: ['label', 'terminator'],
 		options: ['terminator']
 	},
@@ -1472,14 +1472,14 @@ export const structure: StructureTable = Object.freeze({
 			['_terminator', 'ContinueStatement.terminator']
 		],
 		nodeOnly: [['_label', 'ContinueStatement.label', 'buildIdentifier(\u2026)', [1]]],
-		kindIds: [['_terminator', 'ContinueStatement.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'ContinueStatement.terminator', [48, 170]]],
 		config: ['label', 'terminator'],
 		options: ['terminator']
 	},
 	222: {
 		kind: 'debugger_statement',
 		single: [['_terminator', 'DebuggerStatement.terminator']],
-		kindIds: [['_terminator', 'DebuggerStatement.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'DebuggerStatement.terminator', [48, 170]]],
 		config: ['terminator'],
 		options: ['terminator']
 	},
@@ -1490,7 +1490,7 @@ export const structure: StructureTable = Object.freeze({
 			['_terminator', 'ReturnStatement.terminator']
 		],
 		nodeOnly: [['_expression', 'ReturnStatement.expression', 'a built Expression / SequenceExpression', [233, 270]]],
-		kindIds: [['_terminator', 'ReturnStatement.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'ReturnStatement.terminator', [48, 170]]],
 		config: ['expression', 'terminator'],
 		options: ['terminator']
 	},
@@ -1502,7 +1502,7 @@ export const structure: StructureTable = Object.freeze({
 			['_terminator', 'ThrowStatement.terminator']
 		],
 		nodeOnly: [['_expression', 'ThrowStatement.expression', 'a built Expression / SequenceExpression', [233, 270]]],
-		kindIds: [['_terminator', 'ThrowStatement.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'ThrowStatement.terminator', [48, 170]]],
 		config: ['expression', 'terminator'],
 		options: ['terminator']
 	},
@@ -2304,7 +2304,7 @@ export const structure: StructureTable = Object.freeze({
 			]
 		],
 		booleans: [['_async', 'FunctionSignature.async']],
-		kindIds: [['_terminator', 'FunctionSignature.terminator', [47, 170, 175]]],
+		kindIds: [['_terminator', 'FunctionSignature.terminator', [48, 170, 175]]],
 		hoisted: [
 			['typeParameters', 'FunctionSignature.typeParameters', 'a built TypeParameters', [1, 358, 359, 378]],
 			[
@@ -2624,7 +2624,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_parameters', 'TypeAliasDeclaration.typeParameters', 'a built TypeParameters', [358]],
 			['_value', 'TypeAliasDeclaration.value', 'a built Type', [329]]
 		],
-		kindIds: [['_terminator', 'TypeAliasDeclaration.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'TypeAliasDeclaration.terminator', [48, 170]]],
 		hoisted: [['typeParameters', 'TypeAliasDeclaration.typeParameters', 'a built TypeParameters', [1, 358, 359, 378]]],
 		config: ['name', 'typeParameters', 'value', 'terminator'],
 		options: ['terminator']
@@ -3411,7 +3411,7 @@ export const structure: StructureTable = Object.freeze({
 			['_trailing_comma', 'ImportTypeAttributes.trailingComma']
 		],
 		nodeOnly: [['_elements', 'ImportTypeAttributes.elements', 'a built ImportAttributeElements', [385]]],
-		kindIds: [['_trailing_comma', 'ImportTypeAttributes.trailingComma', [0, 45]]],
+		kindIds: [['_trailing_comma', 'ImportTypeAttributes.trailingComma', [0, 46]]],
 		hoisted: [['elements', 'ImportTypeAttributes.elements', 'a built ImportAttributeElements', [291, 385]]],
 		config: ['elements', 'trailingComma'],
 		options: ['trailingComma']
@@ -3489,7 +3489,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'MappedType.type', 'a built TypeAnnotation', [326]],
 			['_members', 'MappedType.members', 'a built ObjectTypeContent', [401]]
 		],
-		kindIds: [['_terminator', 'MappedType.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'MappedType.terminator', [48, 170]]],
 		hoisted: [
 			[
 				'type',
@@ -3597,7 +3597,7 @@ export const structure: StructureTable = Object.freeze({
 				[493]
 			]
 		],
-		kindIds: [['_terminator', 'ClassBodyMemberMethod.terminator', [0, 47, 170]]],
+		kindIds: [['_terminator', 'ClassBodyMemberMethod.terminator', [0, 48, 170]]],
 		hoisted: [
 			[
 				'decorators',
@@ -3622,7 +3622,7 @@ export const structure: StructureTable = Object.freeze({
 			['_terminator', 'ClassBodyMemberMethodSig.terminator']
 		],
 		nodeOnly: [['_method_signature', 'ClassBodyMemberMethodSig.methodSignature', 'a built MethodSignature', [298]]],
-		kindIds: [['_terminator', 'ClassBodyMemberMethodSig.terminator', [45, 175]]],
+		kindIds: [['_terminator', 'ClassBodyMemberMethodSig.terminator', [46, 175]]],
 		config: ['methodSignature', 'terminator'],
 		options: ['terminator']
 	},
@@ -3641,7 +3641,7 @@ export const structure: StructureTable = Object.freeze({
 				[295, 298, 299, 363]
 			]
 		],
-		kindIds: [['_terminator', 'ClassBodyMemberDeclaration.terminator', [45, 47, 170]]],
+		kindIds: [['_terminator', 'ClassBodyMemberDeclaration.terminator', [46, 48, 170]]],
 		config: ['member', 'terminator'],
 		options: ['terminator']
 	},
@@ -3720,7 +3720,7 @@ export const structure: StructureTable = Object.freeze({
 			['_terminator', 'ExportStatementAssignment.terminator']
 		],
 		nodeOnly: [['_value', 'ExportStatementAssignment.value', 'a built Expression', [233]]],
-		kindIds: [['_terminator', 'ExportStatementAssignment.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'ExportStatementAssignment.terminator', [48, 170]]],
 		config: ['value', 'terminator'],
 		options: ['terminator']
 	},
@@ -3732,7 +3732,7 @@ export const structure: StructureTable = Object.freeze({
 			['_terminator', 'ExportStatementNamespaceExport.terminator']
 		],
 		nodeOnly: [['_name', 'ExportStatementNamespaceExport.name', 'buildIdentifier(\u2026)', [1]]],
-		kindIds: [['_terminator', 'ExportStatementNamespaceExport.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'ExportStatementNamespaceExport.terminator', [48, 170]]],
 		config: ['name', 'terminator'],
 		options: ['terminator']
 	},
@@ -3932,7 +3932,7 @@ export const structure: StructureTable = Object.freeze({
 			]
 		],
 		booleans: [['_type_only', 'ExportStatementDefaultFrom.typeOnly']],
-		kindIds: [['_terminator', 'ExportStatementDefaultFrom.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'ExportStatementDefaultFrom.terminator', [48, 170]]],
 		config: ['typeOnly', 'content', 'terminator'],
 		options: ['terminator']
 	},
@@ -4030,7 +4030,7 @@ export const structure: StructureTable = Object.freeze({
 			['_automatic_semicolon', 'ExportStatementDefaultDeclarationDefaultValue.automaticSemicolon']
 		],
 		nodeOnly: [['_value', 'ExportStatementDefaultDeclarationDefaultValue.value', 'a built Expression', [233]]],
-		kindIds: [['_automatic_semicolon', 'ExportStatementDefaultDeclarationDefaultValue.automaticSemicolon', [47, 170]]],
+		kindIds: [['_automatic_semicolon', 'ExportStatementDefaultDeclarationDefaultValue.automaticSemicolon', [48, 170]]],
 		config: ['value', 'automaticSemicolon'],
 		options: ['automaticSemicolon']
 	},
@@ -4199,7 +4199,7 @@ export const structure: StructureTable = Object.freeze({
 			['_trailing_comma', 'SetterParameters.trailingComma']
 		],
 		nodeOnly: [['_parameter', 'SetterParameters.parameter', 'a built SetterParameter', [454]]],
-		kindIds: [['_trailing_comma', 'SetterParameters.trailingComma', [0, 45]]],
+		kindIds: [['_trailing_comma', 'SetterParameters.trailingComma', [0, 46]]],
 		config: ['parameter', 'trailingComma'],
 		options: ['trailingComma']
 	},
@@ -4511,7 +4511,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'ImportAliasEntityName.name', 'buildIdentifier(\u2026)', [1]],
 			['_path', 'ImportAliasEntityName.path', 'buildIdentifier(\u2026)', [1, 242]]
 		],
-		kindIds: [['_terminator', 'ImportAliasEntityName.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'ImportAliasEntityName.terminator', [48, 170]]],
 		config: ['name', 'path', 'terminator'],
 		options: ['terminator']
 	},
@@ -4532,7 +4532,7 @@ export const structure: StructureTable = Object.freeze({
 			['_module', 'ImportAliasExternalModuleReference.module', 'a built String', [271]]
 		],
 		booleans: [['_type_only', 'ImportAliasExternalModuleReference.typeOnly']],
-		kindIds: [['_terminator', 'ImportAliasExternalModuleReference.terminator', [47, 170]]],
+		kindIds: [['_terminator', 'ImportAliasExternalModuleReference.terminator', [48, 170]]],
 		config: ['typeOnly', 'name', 'module', 'terminator'],
 		options: ['terminator']
 	},

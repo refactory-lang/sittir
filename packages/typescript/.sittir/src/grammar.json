@@ -517,6 +517,33 @@
             },
             "named": true,
             "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "type"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "as"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "from"
+            },
+            "named": true,
+            "value": "identifier"
           }
         ]
       },
@@ -7764,6 +7791,24 @@
           "content": {
             "type": "STRING",
             "value": "type"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "as"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "from"
           },
           "named": true,
           "value": "identifier"
@@ -15603,22 +15648,8 @@
               "type": "FIELD",
               "name": "export",
               "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "_module_export_name"
-                  },
-                  {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "STRING",
-                      "value": "type"
-                    },
-                    "named": true,
-                    "value": "identifier"
-                  }
-                ]
+                "type": "SYMBOL",
+                "name": "_module_export_name"
               },
               "annotations": {
                 "fieldSource": "override"
@@ -19884,7 +19915,7 @@
           "name": "name",
           "content": {
             "type": "SYMBOL",
-            "name": "identifier"
+            "name": "_import_identifier"
           },
           "annotations": {
             "fieldSource": "override"
@@ -19966,7 +19997,7 @@
           "name": "name",
           "content": {
             "type": "SYMBOL",
-            "name": "identifier"
+            "name": "_import_identifier"
           },
           "annotations": {
             "fieldSource": "override"
@@ -22750,6 +22781,11 @@
       "primary_type"
     ],
     [
+      "_module_export_name",
+      "import_specifier_name",
+      "import_specifier_renamed"
+    ],
+    [
       "_property_name",
       "object_properties",
       "object_pattern_properties"
@@ -22794,6 +22830,10 @@
       "_property_name"
     ],
     [
+      "export_specifier",
+      "_module_export_name"
+    ],
+    [
       "expression",
       "instantiation_expression",
       "call_expression_call"
@@ -22801,6 +22841,11 @@
     [
       "import",
       "import_type"
+    ],
+    [
+      "import_statement",
+      "_import_identifier",
+      "import_alias_external_module_reference"
     ],
     [
       "labeled_statement",

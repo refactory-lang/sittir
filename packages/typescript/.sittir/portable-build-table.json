@@ -2196,7 +2196,7 @@
 											"optional": true
 										}
 									],
-									"kind": 51,
+									"kind": 43,
 									"presence": true
 								}
 							]
@@ -2615,7 +2615,7 @@
 									"key": "operator"
 								}
 							],
-							"kind": 44
+							"kind": 45
 						}
 					],
 					"modifiers": {},
@@ -4725,7 +4725,7 @@
 											"optional": true
 										}
 									],
-									"kind": 51,
+									"kind": 43,
 									"presence": true
 								}
 							]
@@ -5040,7 +5040,7 @@
 											"optional": true
 										}
 									],
-									"kind": 51,
+									"kind": 43,
 									"presence": true
 								}
 							]
@@ -5141,7 +5141,7 @@
 											"optional": true
 										}
 									],
-									"kind": 51,
+									"kind": 43,
 									"presence": true
 								}
 							]
@@ -17437,7 +17437,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -17994,7 +17994,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -18560,7 +18560,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -19126,7 +19126,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -19692,7 +19692,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -20249,7 +20249,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -20815,7 +20815,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -21381,7 +21381,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -21947,7 +21947,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -22504,7 +22504,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -23061,7 +23061,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -23618,7 +23618,7 @@
 											"optional": true
 										}
 									],
-									"kind": 49,
+									"kind": 50,
 									"presence": true
 								}
 							]
@@ -79449,7 +79449,7 @@
 											"optional": true
 										}
 									],
-									"kind": 51,
+									"kind": 43,
 									"presence": true
 								}
 							]
@@ -79546,7 +79546,7 @@
 											"optional": true
 										}
 									],
-									"kind": 51,
+									"kind": 43,
 									"presence": true
 								}
 							]
@@ -81044,7 +81044,7 @@
 											"optional": true
 										}
 									],
-									"kind": 51,
+									"kind": 43,
 									"presence": true
 								}
 							]
@@ -93701,7 +93701,7 @@
 			"typeOnly": {
 				"number": 0,
 				"kinds": [
-					51
+					43
 				]
 			},
 			"name": {
@@ -93730,7 +93730,7 @@
 			"typeOnly": {
 				"number": 0,
 				"kinds": [
-					51
+					43
 				]
 			},
 			"moduleSpecifier": {
@@ -93750,7 +93750,7 @@
 			"terminator": {
 				"number": 3,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -93787,7 +93787,7 @@
 				"number": 0,
 				"kinds": [
 					41,
-					44
+					45
 				]
 			},
 			"elements": {
@@ -93861,7 +93861,7 @@
 			"terminator": {
 				"number": 1,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -93878,7 +93878,7 @@
 			"terminator": {
 				"number": 1,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -93902,7 +93902,7 @@
 			"terminator": {
 				"number": 2,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -93925,7 +93925,7 @@
 			"terminator": {
 				"number": 2,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -94472,7 +94472,7 @@
 			"terminator": {
 				"number": 2,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -94544,7 +94544,7 @@
 			"terminator": {
 				"number": 1,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -94559,7 +94559,7 @@
 			"terminator": {
 				"number": 1,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -94568,7 +94568,7 @@
 			"terminator": {
 				"number": 0,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -94636,7 +94636,7 @@
 			"terminator": {
 				"number": 1,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -94704,7 +94704,7 @@
 			"terminator": {
 				"number": 1,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -96933,7 +96933,7 @@
 			"terminator": {
 				"number": 5,
 				"kinds": [
-					47,
+					48,
 					170,
 					175
 				]
@@ -97713,7 +97713,7 @@
 			"terminator": {
 				"number": 3,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -99435,7 +99435,7 @@
 			"trailingComma": {
 				"number": 1,
 				"kinds": [
-					45
+					46
 				]
 			}
 		},
@@ -99600,7 +99600,7 @@
 			"terminator": {
 				"number": 5,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			},
@@ -99946,7 +99946,7 @@
 			"terminator": {
 				"number": 2,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -99963,7 +99963,7 @@
 			"terminator": {
 				"number": 1,
 				"kinds": [
-					45,
+					46,
 					175
 				]
 			}
@@ -99987,8 +99987,8 @@
 			"terminator": {
 				"number": 1,
 				"kinds": [
-					45,
-					47,
+					46,
+					48,
 					170
 				]
 			}
@@ -100081,7 +100081,7 @@
 			"typeOnly": {
 				"number": 0,
 				"kinds": [
-					51
+					43
 				]
 			},
 			"name": {
@@ -100095,7 +100095,7 @@
 			"typeOnly": {
 				"number": 0,
 				"kinds": [
-					51
+					43
 				]
 			},
 			"export": {
@@ -100177,7 +100177,7 @@
 			"terminator": {
 				"number": 1,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -100192,7 +100192,7 @@
 			"terminator": {
 				"number": 1,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -100557,7 +100557,7 @@
 			"typeOnly": {
 				"number": 0,
 				"kinds": [
-					51
+					43
 				]
 			},
 			"content": {
@@ -100571,7 +100571,7 @@
 			"terminator": {
 				"number": 2,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -100721,7 +100721,7 @@
 			"automaticSemicolon": {
 				"number": 1,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -101069,7 +101069,7 @@
 			"trailingComma": {
 				"number": 1,
 				"kinds": [
-					45
+					46
 				]
 			}
 		},
@@ -101657,7 +101657,7 @@
 			"terminator": {
 				"number": 2,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -101666,7 +101666,7 @@
 			"typeOnly": {
 				"number": 0,
 				"kinds": [
-					51
+					43
 				]
 			},
 			"name": {
@@ -101685,7 +101685,7 @@
 			"terminator": {
 				"number": 3,
 				"kinds": [
-					47,
+					48,
 					170
 				]
 			}
@@ -101861,7 +101861,7 @@
 			"ambient": {
 				"number": 1,
 				"kinds": [
-					49
+					50
 				]
 			},
 			"accessibilityModifier": {

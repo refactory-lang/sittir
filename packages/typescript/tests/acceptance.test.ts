@@ -267,3 +267,26 @@ describe('bigint', () => {
 		expect(errorsOf(source)).toEqual([]);
 	});
 });
+
+describe('names spelled type, as and from', () => {
+	it.each([['type-only default import and a missing name', 'import type T, from "m";\n']])(
+		'rejects the %s',
+		(_, source) => {
+			expect(errorsOf(source)).not.toEqual([]);
+		}
+	);
+
+	it.each([
+		['exported type', 'export { type } from "m";\n'],
+		['exported type under another name', 'export { type as x } from "m";\n'],
+		['exported type as as', 'export { type as as } from "m";\n'],
+		['type-only export of as', 'export { type as as as } from "m";\n'],
+		['type among other names', 'export { type, x } from "m";\n'],
+		['type-only import of as', 'import { type as } from "m";\n'],
+		['type-only import of as under a name', 'import { type as as x } from "m";\n'],
+		['type-only default import of from', 'import type from from "m";\n'],
+		['import alias named type', 'import type = N.x;\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

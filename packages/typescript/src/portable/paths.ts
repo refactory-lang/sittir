@@ -90,23 +90,23 @@ export const fixedText = (kind: number): any => {
 		case 42:
 			return 'enum';
 		case 43:
-			return 'from';
-		case 44:
-			return 'assert';
-		case 45:
-			return ',';
-		case 46:
-			return '(';
-		case 47:
-			return ';';
-		case 48:
-			return ')';
-		case 49:
-			return 'declare';
-		case 50:
-			return 'namespace';
-		case 51:
 			return 'type';
+		case 44:
+			return 'from';
+		case 45:
+			return 'assert';
+		case 46:
+			return ',';
+		case 47:
+			return '(';
+		case 48:
+			return ';';
+		case 49:
+			return ')';
+		case 50:
+			return 'declare';
+		case 51:
+			return 'namespace';
 		case 52:
 			return 'public';
 		case 53:

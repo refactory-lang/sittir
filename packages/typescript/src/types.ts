@@ -287,15 +287,15 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[40, 'while_keyword'],
 	[41, 'with_keyword'],
 	[42, 'enum_keyword'],
-	[43, 'from_keyword'],
-	[44, 'assert_keyword'],
-	[45, 'comma'],
-	[46, 'lparen'],
-	[47, 'semi'],
-	[48, 'rparen'],
-	[49, 'declare_keyword'],
-	[50, 'namespace_keyword'],
-	[51, 'type_keyword'],
+	[43, 'type_keyword'],
+	[44, 'from_keyword'],
+	[45, 'assert_keyword'],
+	[46, 'comma'],
+	[47, 'lparen'],
+	[48, 'semi'],
+	[49, 'rparen'],
+	[50, 'declare_keyword'],
+	[51, 'namespace_keyword'],
 	[52, 'public_keyword'],
 	[53, 'private_keyword'],
 	[54, 'protected_keyword'],
@@ -804,15 +804,15 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[40, 'while'],
 	[41, 'with'],
 	[42, 'enum'],
-	[43, 'from'],
-	[44, 'assert'],
-	[45, ','],
-	[46, '('],
-	[47, ';'],
-	[48, ')'],
-	[49, 'declare'],
-	[50, 'namespace'],
-	[51, 'type'],
+	[43, 'type'],
+	[44, 'from'],
+	[45, 'assert'],
+	[46, ','],
+	[47, '('],
+	[48, ';'],
+	[49, ')'],
+	[50, 'declare'],
+	[51, 'namespace'],
 	[52, 'public'],
 	[53, 'private'],
 	[54, 'protected'],
@@ -1279,8 +1279,8 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	number,
 	string
 > = new Map([
-	[45, ','],
-	[47, ';'],
+	[46, ','],
+	[48, ';'],
 	[170, '\n']
 ]);
 
@@ -1370,6 +1370,8 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.WithKeyword;
 		case 'enum_keyword':
 			return TSKindId.EnumKeyword;
+		case 'type_keyword':
+			return TSKindId.TypeKeyword;
 		case 'from_keyword':
 			return TSKindId.FromKeyword;
 		case 'assert_keyword':
@@ -1386,8 +1388,6 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.DeclareKeyword;
 		case 'namespace_keyword':
 			return TSKindId.NamespaceKeyword;
-		case 'type_keyword':
-			return TSKindId.TypeKeyword;
 		case 'public_keyword':
 			return TSKindId.PublicKeyword;
 		case 'private_keyword':

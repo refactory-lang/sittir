@@ -73,7 +73,19 @@ const MODULE_EXPORT_NAME_WITNESSES = [
 	{ text: 'export { a as class };\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier' },
 	{ text: 'export { class } from "m";\n', form: [{ symbol: 'identifier' }], kind: 'export_specifier' },
 	{ text: 'import { class as b } from "m";\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'import_specifier' },
-	{ text: 'export * as class from "m";\n', form: ['*', 'as', { symbol: 'identifier' }], kind: 'namespace_export' }
+	{ text: 'export * as class from "m";\n', form: ['*', 'as', { symbol: 'identifier' }], kind: 'namespace_export' },
+	{ text: 'export { type } from "m";\n', form: [{ symbol: 'identifier' }], kind: 'export_specifier' },
+	{ text: 'export { type as x } from "m";\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier' },
+	{ text: 'export { type as as } from "m";\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier' },
+	{ text: 'export type { type } from "m";\n', form: [{ symbol: 'identifier' }], kind: 'export_specifier' },
+	{ text: 'import { type as as x } from "m";\n', form: ['type', { symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'import_specifier' }
+] as const;
+
+const IMPORTED_NAME_WITNESSES = [
+	{ text: 'import { type as } from "m";\n', form: ['type', { symbol: 'identifier' }], kind: 'import_specifier' },
+	{ text: 'import { type as as as } from "m";\n', form: ['type', { symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'import_specifier' },
+	{ text: 'import type from from "m";\n', form: ['import', 'type', { symbol: 'import_clause' }, { symbol: '_from_clause' }, { symbol: '_semicolon' }], kind: 'import_statement' },
+	{ text: 'import type = N.x;\n', form: ['import', { symbol: 'identifier' }, '=', { symbol: 'nested_identifier' }, { symbol: '_semicolon' }], kind: 'import_alias' }
 ] as const;
 
 const METHOD_DEFINITION_WITNESSES = [
@@ -1204,16 +1216,17 @@ export default grammar(enrich(base), wire({
 		_module_export_name: reauthored('rejects-valid-syntax', MODULE_EXPORT_NAME_WITNESSES, (_$, original) =>
 			edit(original, {
 				'.': ($, names: ChoiceRule) =>
-					reserved('global', choice(...names.members, ...[...RESERVED_WORDS, 'enum'].filter((word) => word !== 'default').map((word) => alias(word, $.identifier))))
+					reserved('global', choice(...names.members, ...[...RESERVED_WORDS, 'enum', 'type', 'as', 'from'].filter((word) => word !== 'default').map((word) => alias(word, $.identifier))))
 			})
 		),
 
+		_import_identifier: reauthored('rejects-valid-syntax', IMPORTED_NAME_WITNESSES, ($, original) => choice(...original.members, alias('as', $.identifier), alias('from', $.identifier))),
 		import_alias: reauthored('rejects-valid-syntax', EXPORTED_IMPORT_REQUIRE_WITNESSES, ($, original) =>
 			choice(
-				variant('entity_name', edit(original, { 1: field('name'), 3: field('value', choice($.identifier, alias($._import_alias_nested_identifier, $.nested_identifier))), 4: field('terminator') })),
+				variant('entity_name', edit(original, { 1: field('name', $._import_identifier), 3: field('value', choice($.identifier, alias($._import_alias_nested_identifier, $.nested_identifier))), 4: field('terminator') })),
 				variant(
 					'external_module_reference',
-					seq('import', optional(field('type_keyword', 'type')), field('name', $.identifier), '=', 'require', '(', field('source', $.string), ')', field('terminator', $._semicolon))
+					seq('import', optional(field('type_keyword', 'type')), field('name', $._import_identifier), '=', 'require', '(', field('source', $.string), ')', field('terminator', $._semicolon))
 				)
 			)
 		),
@@ -1224,7 +1237,7 @@ export default grammar(enrich(base), wire({
 		import_attribute: reauthored('accepts-invalid-syntax', IMPORT_ATTRIBUTE_WITNESSES, ($, original) =>
 			edit(original, { 1: seq('{', optional(field('elements', alias($._import_attribute_elements, $.import_attribute_elements))), '}') })
 		),
-		import_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type' })),
+		import_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type', '1/1/name:': $._module_export_name })),
 		export_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type' })),
 		primary_type: reauthored(
 			[

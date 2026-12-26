@@ -1479,11 +1479,11 @@ const kindsOfText = (text: string | undefined): any => {
 		case "'":
 			return [162];
 		case '(':
-			return [46];
+			return [47];
 		case '()':
 			return [452];
 		case ')':
-			return [48];
+			return [49];
 		case '*':
 			return [3];
 		case '**':
@@ -1499,7 +1499,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case '+=':
 			return [83];
 		case ',':
-			return [45];
+			return [46];
 		case '-':
 			return [101];
 		case '--':
@@ -1517,7 +1517,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case ':':
 			return [74];
 		case ';':
-			return [47, 225, 407];
+			return [48, 225, 407];
 		case '<':
 			return [115];
 		case '<<':
@@ -1575,7 +1575,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'as':
 			return [4];
 		case 'assert':
-			return [44];
+			return [45];
 		case 'asserts':
 			return [169];
 		case 'async':
@@ -1603,7 +1603,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'debugger':
 			return [14];
 		case 'declare':
-			return [49];
+			return [50];
 		case 'default':
 			return [7, 406];
 		case 'delete':
@@ -1625,7 +1625,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'for':
 			return [22];
 		case 'from':
-			return [43];
+			return [44];
 		case 'function':
 			return [23];
 		case 'get':
@@ -1659,7 +1659,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'module':
 			return [57];
 		case 'namespace':
-			return [50];
+			return [51];
 		case 'never':
 			return [126];
 		case 'new':
@@ -1713,7 +1713,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'try':
 			return [36];
 		case 'type':
-			return [51];
+			return [43];
 		case 'typeof':
 			return [37];
 		case 'unique symbol':

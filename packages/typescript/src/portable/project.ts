@@ -9824,7 +9824,7 @@ const clause_export_specifier$192 = (
 	const name_seated = route12(node);
 	const alias_seated = route13(node);
 	const node_typeOnly = node.typeOnly();
-	const flags = keywordItems(node_typeOnly, 'type', 51).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_typeOnly, 'type', 43).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['typeOnly']
 		: [];
 	const structure0 = {
@@ -9939,7 +9939,7 @@ const clause_import_attributes_legacy$202 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 44)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 45)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.attributes.legacy', carried);
@@ -10173,7 +10173,7 @@ const declaration_import_alias$478 = (
 	const module_seated = route38(node);
 	const node_typeOnly = node.typeOnly();
 	const flags = [
-		...(keywordItems(node_typeOnly, 'type', 51).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_typeOnly, 'type', 43).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['typeOnly']
 			: []),
 		...(extra ?? [])
@@ -10242,7 +10242,7 @@ const declaration_import_specifier$415 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.import.specifier', carried);
 	const name_seated = route42(node);
 	const node_typeOnly = node.typeOnly();
-	const flags = keywordItems(node_typeOnly, 'type', 51).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_typeOnly, 'type', 43).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['typeOnly']
 		: [];
 	const structure0 = {
@@ -10267,7 +10267,7 @@ const declaration_import_specifier$416 = (
 	const export_seated = route43(node);
 	const name_seated = route44(node);
 	const node_typeOnly = node.typeOnly();
-	const flags = keywordItems(node_typeOnly, 'type', 51).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_typeOnly, 'type', 43).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['typeOnly']
 		: [];
 	const structure0 = {
@@ -11521,7 +11521,7 @@ const declaration_member_field$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -11593,7 +11593,7 @@ const declaration_member_field_definite$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -11667,7 +11667,7 @@ const declaration_member_field_definite_private$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -11738,7 +11738,7 @@ const declaration_member_field_definite_protected$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -11809,7 +11809,7 @@ const declaration_member_field_definite_public$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -11875,7 +11875,7 @@ const declaration_member_field_optional$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -11949,7 +11949,7 @@ const declaration_member_field_optional_private$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -12020,7 +12020,7 @@ const declaration_member_field_optional_protected$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -12091,7 +12091,7 @@ const declaration_member_field_optional_public$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -12157,7 +12157,7 @@ const declaration_member_field_private$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -12226,7 +12226,7 @@ const declaration_member_field_protected$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -12295,7 +12295,7 @@ const declaration_member_field_public$482 = (
 		...(keywordItems(node_readonly, 'readonly', 56).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(keywordItems(node_ambient, 'declare', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_ambient, 'declare', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['ambient']
 			: []),
 		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 112) ? ['privateName'] : []),
@@ -18596,7 +18596,7 @@ const statement_export$430 = (
 	const exportClause_seated = route271(node);
 	const module_seated = route272(node);
 	const node_typeOnly = node.typeOnly();
-	const flags = keywordItems(node_typeOnly, 'type', 51).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_typeOnly, 'type', 43).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['typeOnly']
 		: [];
 	const structure0 = {
@@ -18627,7 +18627,7 @@ const statement_export_all$430 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.export.all', carried);
 	const module_seated = route273(node);
 	const node_typeOnly = node.typeOnly();
-	const flags = keywordItems(node_typeOnly, 'type', 51).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_typeOnly, 'type', 43).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['typeOnly']
 		: [];
 	const structure0 = {
@@ -18701,7 +18701,7 @@ const statement_import$196 = (
 	const attributes_seated = route280(node);
 	const importClause_seated = route281(node);
 	const node_typeOnly = node.typeOnly();
-	const flags = keywordItems(node_typeOnly, 'type', 51).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_typeOnly, 'type', 43).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['typeOnly']
 		: [];
 	const structure0 = {
