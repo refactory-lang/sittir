@@ -135,3 +135,16 @@ describe('a line break after `return` ends the statement', () => {
 		expect(branch.tree).toContain('(return_statement (automatic_semicolon)) (expression_statement');
 	});
 });
+
+describe('a line break after `export` or `new`', () => {
+	it.each([
+		['export\nfunction f() {}', '(export_statement_default_declaration'],
+		['export /*\n*/ const x = 1;', '(export_statement_default_declaration'],
+		['x = new\nA();', '(new_expression']
+	])('leaves %j one statement', (text, read_as) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain(read_as);
+		expect(branch.tree).not.toContain('(automatic_semicolon) statements');
+	});
+});

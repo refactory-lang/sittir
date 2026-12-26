@@ -104728,39 +104728,39 @@
 		},
 		{
 			"site": "FunctionDeclaration.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "TypeAnnotation.type",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "GeneratorFunctionDeclaration.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ClassDeclaration.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ImplementsClause.types",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "AbstractClassDeclaration.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "InterfaceDeclaration.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ExtendsTypeClause.types",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "EnumDeclaration.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ComputedPropertyName.expression",
@@ -104772,11 +104772,11 @@
 		},
 		{
 			"site": "TypeAliasDeclaration.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "TypeAliasDeclaration.value",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "PublicFieldDefinitionPlain.value",
@@ -104788,7 +104788,7 @@
 		},
 		{
 			"site": "VariableDeclaratorPlain.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "VariableDeclaratorPlain.value",
@@ -104796,11 +104796,11 @@
 		},
 		{
 			"site": "VariableDeclaratorDefinite.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "LhsExpression.content",
-			"words": 2
+			"words": 1
 		},
 		{
 			"site": "RequiredParameter.value",
@@ -104816,27 +104816,27 @@
 		},
 		{
 			"site": "TypeParameter.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "DefaultType.type",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "Constraint.type",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "InternalModule.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "Module.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "FunctionSignature.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "IndexSignature.name",
@@ -104844,7 +104844,7 @@
 		},
 		{
 			"site": "IndexSignature.indexType",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ForStatement.initializer",
@@ -104864,7 +104864,7 @@
 		},
 		{
 			"site": "ForBinding.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ReturnStatement.expression",
@@ -104884,19 +104884,19 @@
 		},
 		{
 			"site": "ExportStatementNamespaceExport.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "BreakStatement.label",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ContinueStatement.label",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "CatchClauseGroup.parameter",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "SwitchCase.labels",
@@ -104904,47 +104904,47 @@
 		},
 		{
 			"site": "ImportClauseDefaultImport.identifier",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "NamespaceImport.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ImportSpecifierName.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ImportSpecifierRenamed.export",
-			"words": 3
+			"words": 2
 		},
 		{
 			"site": "ImportSpecifierRenamed.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ImportAliasEntityName.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ImportAliasEntityName.path",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ImportAliasExternalModuleReference.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "NamespaceExport.moduleExportName",
-			"words": 3
+			"words": 2
 		},
 		{
 			"site": "ExportSpecifier.name",
-			"words": 3
+			"words": 2
 		},
 		{
 			"site": "ExportSpecifier.alias",
-			"words": 3
+			"words": 2
 		},
 		{
 			"site": "SpreadElement.expression",
@@ -104956,23 +104956,23 @@
 		},
 		{
 			"site": "TupleParameter.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "OptionalTupleParameter.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "TemplateType.type",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "CallExpressionCall.callee",
-			"words": 4
+			"words": 3
 		},
 		{
 			"site": "Types.items",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "Arguments.elements",
@@ -105044,7 +105044,7 @@
 		},
 		{
 			"site": "MemberExpression.object",
-			"words": 4
+			"words": 3
 		},
 		{
 			"site": "SubscriptExpression.object",
@@ -105064,11 +105064,11 @@
 		},
 		{
 			"site": "FunctionExpression.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "GeneratorFunction.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "AwaitExpression.expression",
@@ -105096,7 +105096,7 @@
 		},
 		{
 			"site": "ObjectProperties.items",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "Array.elements",
@@ -105108,7 +105108,7 @@
 		},
 		{
 			"site": "AsExpression.type",
-			"words": 5
+			"words": 4
 		},
 		{
 			"site": "SatisfiesExpression.expression",
@@ -105116,7 +105116,7 @@
 		},
 		{
 			"site": "SatisfiesExpression.type",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "NonNullExpression.expression",
@@ -105124,7 +105124,7 @@
 		},
 		{
 			"site": "TypeAssertion.type",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "TypeAssertion.expression",
@@ -105136,15 +105136,15 @@
 		},
 		{
 			"site": "Class.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ObjectPatternProperties.items",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ObjectAssignmentPattern.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ObjectAssignmentPattern.default",
@@ -105152,7 +105152,7 @@
 		},
 		{
 			"site": "RestPattern.lhsExpression",
-			"words": 2
+			"words": 1
 		},
 		{
 			"site": "AssignmentPattern.default",
@@ -105160,147 +105160,147 @@
 		},
 		{
 			"site": "GenericType.type",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "UnionTypeList.types",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "UnionTypePrefix.types",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "IntersectionTypeList.types",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "IntersectionTypePrefix.types",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ArrayType.element",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "TupleTypeMembers.items",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "FunctionType.returnType",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ConstructorType.type",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "MappedType.nameType",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "MappedTypeTypeParameter.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "MappedTypeTypeParameter.bounds",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "LookupType.objectType",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "LookupType.indexType",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ConditionalType.checkType",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ConditionalType.extendsType",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ConditionalType.consequence",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "ConditionalType.alternative",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "InferType.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "InferType.bounds",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "TypeQuery.expression",
-			"words": 6
+			"words": 5
 		},
 		{
 			"site": "TypeQueryMemberExpression.object",
-			"words": 6
+			"words": 5
 		},
 		{
 			"site": "TypeQueryInstantiationExpression.function",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "TypePredicate.parameter",
-			"words": 7
-		},
-		{
-			"site": "TypePredicate.type",
-			"words": 1
-		},
-		{
-			"site": "ReadonlyType.type",
-			"words": 1
-		},
-		{
-			"site": "OptionalType.type",
-			"words": 1
-		},
-		{
-			"site": "RestType.type",
-			"words": 1
-		},
-		{
-			"site": "ParenthesizedType.type",
-			"words": 1
-		},
-		{
-			"site": "IndexTypeQuery.type",
-			"words": 1
-		},
-		{
-			"site": "Asserts.content",
 			"words": 6
 		},
 		{
+			"site": "TypePredicate.type",
+			"words": 0
+		},
+		{
+			"site": "ReadonlyType.type",
+			"words": 0
+		},
+		{
+			"site": "OptionalType.type",
+			"words": 0
+		},
+		{
+			"site": "RestType.type",
+			"words": 0
+		},
+		{
+			"site": "ParenthesizedType.type",
+			"words": 0
+		},
+		{
+			"site": "IndexTypeQuery.type",
+			"words": 0
+		},
+		{
+			"site": "Asserts.content",
+			"words": 5
+		},
+		{
 			"site": "NestedIdentifier.qualifier",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "NestedIdentifier.name",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "NestedTypeIdentifier.qualifier",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "Decorator.expression",
-			"words": 1
+			"words": 0
 		},
 		{
 			"site": "DecoratorCallExpression.function",
-			"words": 1
+			"words": 0
 		}
 	],
 	"slotWords": [
@@ -105316,6 +105316,7 @@
 			"delete": "is a reserved word",
 			"do": "is a reserved word",
 			"else": "is a reserved word",
+			"export": "is a reserved word",
 			"extends": "is a reserved word",
 			"false": "is a reserved word",
 			"finally": "is a reserved word",
@@ -105325,6 +105326,7 @@
 			"import": "is a reserved word",
 			"in": "is a reserved word",
 			"instanceof": "is a reserved word",
+			"new": "is a reserved word",
 			"null": "is a reserved word",
 			"return": "is a reserved word",
 			"super": "is a reserved word",
@@ -105376,42 +105378,6 @@
 			"void": "is a reserved word",
 			"while": "is a reserved word",
 			"with": "is a reserved word",
-			"enum": "is a reserved word"
-		},
-		{
-			"break": "is a reserved word",
-			"case": "is a reserved word",
-			"catch": "is a reserved word",
-			"class": "is a reserved word",
-			"const": "is a reserved word",
-			"continue": "is a reserved word",
-			"debugger": "is a reserved word",
-			"default": "is a reserved word",
-			"delete": "is a reserved word",
-			"do": "is a reserved word",
-			"else": "is a reserved word",
-			"extends": "is a reserved word",
-			"false": "is a reserved word",
-			"finally": "is a reserved word",
-			"for": "is a reserved word",
-			"function": "is a reserved word",
-			"if": "is a reserved word",
-			"import": "is a reserved word",
-			"in": "is a reserved word",
-			"instanceof": "is a reserved word",
-			"null": "is a reserved word",
-			"return": "is a reserved word",
-			"super": "is a reserved word",
-			"switch": "is a reserved word",
-			"this": "is a reserved word",
-			"throw": "is a reserved word",
-			"true": "is a reserved word",
-			"try": "is a reserved word",
-			"typeof": "is a reserved word",
-			"var": "is a reserved word",
-			"void": "is a reserved word",
-			"while": "is a reserved word",
-			"with": "is a reserved word",
 			"enum": "is a reserved word",
 			"undefined": 117
 		},
@@ -105430,6 +105396,7 @@
 			"delete": "is a reserved word",
 			"do": "is a reserved word",
 			"else": "is a reserved word",
+			"export": "is a reserved word",
 			"extends": "is a reserved word",
 			"false": "is a reserved word",
 			"finally": "is a reserved word",
@@ -105439,6 +105406,7 @@
 			"import": 199,
 			"in": "is a reserved word",
 			"instanceof": "is a reserved word",
+			"new": "is a reserved word",
 			"null": "is a reserved word",
 			"return": "is a reserved word",
 			"super": "is a reserved word",

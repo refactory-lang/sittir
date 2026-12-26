@@ -1937,12 +1937,7 @@
 					"body": [
 						{
 							"kind": "slot",
-							"name": "type_parameters",
-							"join": {
-								"previous": false,
-								"next": true,
-								"ends": "<"
-							}
+							"name": "type_parameters"
 						}
 					]
 				}
@@ -6549,12 +6544,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "callee",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "/"
-			}
+			"name": "callee"
 		},
 		{
 			"kind": "if",

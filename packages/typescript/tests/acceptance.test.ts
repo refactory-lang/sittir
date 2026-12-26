@@ -466,3 +466,30 @@ describe('a line break where none may be', () => {
 		expect(errorsOf(source)).toEqual([]);
 	});
 });
+
+describe('`export` and `new`, which name nothing', () => {
+	it.each([
+		['exports whose rest is on the next line', 'export\nfunction f() {}\nexport\n{ a };\nexport\ndefault 1;\n'],
+		['constructions whose name is on the next line', 'x = new\nA();\nnew\nA();\n'],
+		[
+			'properties with these names',
+			'x.export.new;\ny = { export: 1, new: 2 };\nclass A {\n  export() {}\n  new() {}\n}\n'
+		]
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([
+		['value `export`', 'x = export;\n'],
+		['value `new`', 'x = new;\n'],
+		['label `new`', 'new: x;\n'],
+		['label `export`', 'export: x;\n'],
+		['target `export`', '[export] = y;\n'],
+		['updated target `new`', 'new += 1;\n'],
+		['parameter `export`', 'x = export => 1;\n'],
+		['loop variable `new`', 'for (new of x) {}\n'],
+		['index parameter `export`', 'type T = { [export: string]: A };\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

@@ -175,43 +175,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between _lhs_expression, export_statement_assignment on '=' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_lhs_expression",
-          "export_statement_assignment"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_lhs_expression"
-        ],
-        [
-          "export_statement_assignment",
-          "export_statement"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'export'"
-        ],
-        "lookahead": "'='",
-        "interpretations": [
-          "_lhs_expression",
-          "export_statement_assignment"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between _lhs_expression, literal_type on ')' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -1128,11 +1091,65 @@
       "conflict": {
         "symbolSequence": [
           "'{'",
-          "'export'"
+          "'type'"
         ],
         "lookahead": "':'",
         "interpretations": [
           "labeled_statement",
+          "_property_name"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between new_expression, _property_name on '(' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "new_expression",
+          "_property_name"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "new_expression"
+        ],
+        [
+          "_property_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'{'",
+          "'new'"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
           "_property_name"
         ]
       }
@@ -1756,7 +1773,7 @@
       "conflict": {
         "symbolSequence": [
           "'('",
-          "'export'"
+          "'type'"
         ],
         "lookahead": "','",
         "interpretations": [
@@ -1999,7 +2016,7 @@
       "conflict": {
         "symbolSequence": [
           "'{'",
-          "'export'"
+          "'type'"
         ],
         "lookahead": "'('",
         "interpretations": [
@@ -2167,44 +2184,6 @@
         "interpretations": [
           "primary_expression",
           "await_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between primary_expression, constructor_type on '<' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "primary_expression",
-          "constructor_type"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "primary_expression"
-        ],
-        [
-          "constructor_type"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'<'",
-          "'('",
-          "'new'"
-        ],
-        "lookahead": "'<'",
-        "interpretations": [
-          "primary_expression",
-          "constructor_type"
         ]
       }
     }
@@ -2728,8 +2707,6 @@
           "index_signature",
           "index_signature",
           "index_signature",
-          "index_signature",
-          "index_signature",
           "mapped_type_readonly_token",
           "method_definition_plain",
           "method_definition_plain",
@@ -2784,8 +2761,6 @@
           "property_signature",
           "property_signature",
           "property_signature",
-          "index_signature",
-          "index_signature",
           "index_signature",
           "index_signature",
           "index_signature",

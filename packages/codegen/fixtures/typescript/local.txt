@@ -2252,3 +2252,92 @@ function f() {
           (regex_pattern)))
       (automatic_semicolon))
     (automatic_semicolon)))
+
+================================================================================
+Exports and constructions with a line break inside
+================================================================================
+
+export
+function f() {}
+export
+{ a };
+export
+default 1;
+x = new
+A();
+new
+A();
+x.export.new;
+y = { export: 1, new: 2 };
+class A {
+  export() {}
+  new() {}
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_statement_default_declaration
+    (function_declaration
+      (identifier)
+      (formal_parameters)
+      (statement_block
+        (automatic_semicolon))
+      (automatic_semicolon)))
+  (export_statement_default_from
+    (export_statement_default_from_named
+      (export_clause
+        (export_specifiers
+          (export_specifier
+            (identifier))))))
+  (export_statement_default_declaration
+    (export_statement_default_declaration_default
+      (export_statement_default_declaration_default_value
+        (number_decimal))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (new_expression
+        (identifier)
+        (arguments))))
+  (expression_statement
+    (new_expression
+      (identifier)
+      (arguments)))
+  (expression_statement
+    (member_expression
+      (member_expression
+        (identifier)
+        (identifier))
+      (identifier)))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (object
+        (object_properties
+          (pair
+            (identifier)
+            (number_decimal))
+          (pair
+            (identifier)
+            (number_decimal))))))
+  (class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_method
+        (method_definition_plain
+          (identifier)
+          (formal_parameters)
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon))
+      (class_body_member_method
+        (method_definition_plain
+          (identifier)
+          (formal_parameters)
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon)))
+    (automatic_semicolon)))

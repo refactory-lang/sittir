@@ -14,6 +14,7 @@ import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule
 import type { ChoiceRule, GrammarRule, SeqRule, SymbolRule } from '@sittir/model/grammar-json';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import type { PrecedenceEntry } from '../codegen/src/dsl/rule-patterns.ts';
+import type { WitnessFormItem } from '../codegen/src/dsl/primitives/rule-cause.ts';
 import {
 	arm,
 	field,
@@ -526,6 +527,8 @@ const THROW_LINE_BREAK_WITNESSES = [
 const RETURN_LINE_BREAK_WITNESSES = [
 	{ text: 'function f() {\n  return\n  +x;\n}\n', form: ['return', { symbol: '_expressions' }, ';'], kind: 'return_statement', nodeText: 'return\n  +x;' }
 ] as const;
+const RESERVED_NAMES = 'ECMAScript IdentifierReference, BindingIdentifier and LabelIdentifier: no ReservedWord, which `export` and `new` are (tsc TS1359, TS1109)';
+const reservedName = (kind: string, text: string, ...form: readonly WitnessFormItem[]) => ({ text, form, kind, production: RESERVED_NAMES });
 const TYPE_ARGUMENTS_COMPARED = 'TypeScript canFollowTypeArgumentsInExpression: no type arguments of an expression end before `<`, `>`, `+` or `-`, and `>=`, `>>` and `>>>` start with `>` (tsc TS1109, TS1005)';
 const INSTANTIATION_COMPARED = [
 	{ text: 'x = a<T> > b;\n', form: [operand, typeArguments], kind: 'instantiation_expression', production: TYPE_ARGUMENTS_COMPARED, counterpart: 'x = a<T>> b;\n' },
@@ -830,7 +833,6 @@ export default grammar(enrich(base), wire({
 		primary_expression: { 0: withContextualKeywords },
 		_lhs_expression: { 0: withContextualKeywords },
 		_augmented_assignment_lhs: { 0: withContextualKeywords },
-		index_signature: { '2/0/name:': withContextualKeywords },
 		arrow_function_parameter: { 'parameter:': withContextualKeywords },
 		tuple_parameter: { 'name:': withContextualKeywords },
 		optional_tuple_parameter: { 'name:': withContextualKeywords },
@@ -1170,16 +1172,24 @@ export default grammar(enrich(base), wire({
 		primary_expression: reauthored(
 			[
 				['rejects-valid-syntax', USING_IDENTIFIER_WITNESSES],
-				['accepts-invalid-syntax', ARROW_CONSTRUCTED]
+				['accepts-invalid-syntax', [...ARROW_CONSTRUCTED, reservedName('primary_expression', 'x = export;\n', 'export'), reservedName('primary_expression', 'x = new;\n', 'new')]]
 			],
 			($, original) => {
-				const [first, ...rest] = original.members;
+				const [first, ...rest] = withoutExportAndNewArms(original).members;
 				return choice(choice(...first.members.filter(isOther('arrow_function')), alias('using', $.identifier)), ...rest);
 			}
 		),
-		_lhs_expression: reauthored('rejects-valid-syntax', USING_IDENTIFIER_WITNESSES, ($, original) =>
-			choice(choice(...original.members[0].members, alias('using', $.identifier)), ...original.members.slice(1))
+		_lhs_expression: reauthored(
+			[
+				['rejects-valid-syntax', USING_IDENTIFIER_WITNESSES],
+				['accepts-invalid-syntax', [reservedName('_lhs_expression', '[export] = y;\n', 'export')]]
+			],
+			($, original) => {
+				const [first, ...rest] = withoutExportAndNewArms(original).members;
+				return choice(choice(...first.members, alias('using', $.identifier)), ...rest);
+			}
 		),
+		_augmented_assignment_lhs: reauthored('accepts-invalid-syntax', [reservedName('_augmented_assignment_lhs', 'new += 1;\n', 'new')], (_$, original) => withoutExportAndNewArms(original)),
 		assignment_expression: reauthored('accepts-invalid-syntax', USING_ASSIGNMENT_WITNESSES, ($) =>
 			prec.right('assign', seq(field('left', choice($.parenthesized_expression, alias($._lhs_expression, $.lhs_expression))), '=', field('right', $.expression)))
 		),
@@ -1212,10 +1222,10 @@ export default grammar(enrich(base), wire({
 		with_statement: reauthored('accepts-invalid-syntax', WITH_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
 		labeled_statement: reauthored(
 			[
-				['accepts-invalid-syntax', LABELLED_WITNESSES],
+				['accepts-invalid-syntax', [...LABELLED_WITNESSES, reservedName('labeled_statement', 'new: x;\n', 'new', ':', { symbol: 'statement' })]],
 				['misreads-valid-syntax', LABEL_MISREAD]
 			],
-			($, original) => prec.dynamic(1, edit(original.content, { '2/body:': $._statement_without_declaration }))
+			($, original) => prec.dynamic(1, edit(withoutExportAndNewArms(original.content), { '2/body:': $._statement_without_declaration }))
 		),
 		as_expression: reauthored('misreads-valid-syntax', ASSERTION_MISREADS.as, (_$, original) => prec.left('binary_relation', original.content)),
 		satisfies_expression: reauthored('misreads-valid-syntax', ASSERTION_MISREADS.satisfies, (_$, original) => prec.left('binary_relation', original.content)),
@@ -1339,8 +1349,8 @@ export default grammar(enrich(base), wire({
 				)
 			)
 		),
-		index_signature: reauthored('accepts-invalid-syntax', [...INDEX_SIGNATURE_WITNESSES, ...MAPPED_SEPARATOR_WITNESSES], ($, original) =>
-			edit(original, { 0: optional(field('readonly', 'readonly')), 2: narrow.except(match('mapped_type_clause')), 4: field('type', $.type_annotation) })
+		index_signature: reauthored('accepts-invalid-syntax', [...INDEX_SIGNATURE_WITNESSES, ...MAPPED_SEPARATOR_WITNESSES, reservedName('index_signature', 'type T = { [export: string]: A };\n', '[', 'export', ':', { symbol: 'type' }, ']', { symbol: 'type_annotation' })], ($, original) =>
+			edit(edit(original, { '2/0/name:': ($, name) => withContextualKeywords($, withoutExportAndNewArms(name)) }), { 0: optional(field('readonly', 'readonly')), 2: narrow.except(match('mapped_type_clause')), 4: field('type', $.type_annotation) })
 		),
 		mapped_type_type_parameter: vocabulary(($) => prec(1, seq(field('name', $._type_identifier), 'in', field('type', $.type)))),
 		_mapped_type_name_type: vocabulary(($) => seq('as', field('name_type', $.type))),
@@ -1469,8 +1479,8 @@ export default grammar(enrich(base), wire({
 		// the existing factory, and no per-parent form kind is minted for a
 		// body that has a name of its own. Positions are unchanged, so the
 		// `parameter` polymorph path above stays valid.
-		arrow_function: reauthored('accepts-invalid-syntax', [...ARROW_RECEIVER_WITNESSES, ...ARROW_LINE_BREAK_WITNESSES], ($, original) =>
-			edit(original, {
+		arrow_function: reauthored('accepts-invalid-syntax', [...ARROW_RECEIVER_WITNESSES, ...ARROW_LINE_BREAK_WITNESSES, reservedName('arrow_function', 'x = export => 1;\n', 'export', '=>', { symbol: 'expression' })], ($, original) =>
+			edit(withoutExportAndNewArms(original), {
 				'1/1': alias($._call_signature_without_receiver, $.call_signature),
 				2: seq(optional(seq($._line_break_before_arrow, $._refused)), '=>')
 			})

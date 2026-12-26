@@ -2375,25 +2375,7 @@
                   "type": "ALIAS",
                   "content": {
                     "type": "STRING",
-                    "value": "export"
-                  },
-                  "named": true,
-                  "value": "identifier"
-                },
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "STRING",
                     "value": "object"
-                  },
-                  "named": true,
-                  "value": "identifier"
-                },
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "STRING",
-                    "value": "new"
                   },
                   "named": true,
                   "value": "identifier"
@@ -2448,15 +2430,6 @@
                   "content": {
                     "type": "STRING",
                     "value": "static"
-                  },
-                  "named": true,
-                  "value": "identifier"
-                },
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "STRING",
-                    "value": "export"
                   },
                   "named": true,
                   "value": "identifier"
@@ -3036,25 +3009,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "STRING",
-                "value": "export"
-              },
-              "named": true,
-              "value": "identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "STRING",
                 "value": "object"
-              },
-              "named": true,
-              "value": "identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "STRING",
-                "value": "new"
               },
               "named": true,
               "value": "identifier"
@@ -3109,15 +3064,6 @@
               "content": {
                 "type": "STRING",
                 "value": "static"
-              },
-              "named": true,
-              "value": "identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "STRING",
-                "value": "export"
               },
               "named": true,
               "value": "identifier"
@@ -5550,25 +5496,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "STRING",
-                "value": "export"
-              },
-              "named": true,
-              "value": "identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "STRING",
                 "value": "object"
-              },
-              "named": true,
-              "value": "identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "STRING",
-                "value": "new"
               },
               "named": true,
               "value": "identifier"
@@ -5623,15 +5551,6 @@
               "content": {
                 "type": "STRING",
                 "value": "static"
-              },
-              "named": true,
-              "value": "identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "STRING",
-                "value": "export"
               },
               "named": true,
               "value": "identifier"
@@ -5906,25 +5825,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "STRING",
-                "value": "export"
-              },
-              "named": true,
-              "value": "identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "STRING",
                 "value": "object"
-              },
-              "named": true,
-              "value": "identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "STRING",
-                "value": "new"
               },
               "named": true,
               "value": "identifier"
@@ -5979,15 +5880,6 @@
               "content": {
                 "type": "STRING",
                 "value": "static"
-              },
-              "named": true,
-              "value": "identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "STRING",
-                "value": "export"
               },
               "named": true,
               "value": "identifier"
@@ -11597,25 +11489,7 @@
                     "type": "ALIAS",
                     "content": {
                       "type": "STRING",
-                      "value": "export"
-                    },
-                    "named": true,
-                    "value": "identifier"
-                  },
-                  {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "STRING",
                       "value": "object"
-                    },
-                    "named": true,
-                    "value": "identifier"
-                  },
-                  {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "STRING",
-                      "value": "new"
                     },
                     "named": true,
                     "value": "identifier"
@@ -11670,15 +11544,6 @@
                     "content": {
                       "type": "STRING",
                       "value": "static"
-                    },
-                    "named": true,
-                    "value": "identifier"
-                  },
-                  {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "STRING",
-                      "value": "export"
                     },
                     "named": true,
                     "value": "identifier"
@@ -16801,25 +16666,7 @@
             "type": "ALIAS",
             "content": {
               "type": "STRING",
-              "value": "export"
-            },
-            "named": true,
-            "value": "identifier"
-          },
-          {
-            "type": "ALIAS",
-            "content": {
-              "type": "STRING",
               "value": "object"
-            },
-            "named": true,
-            "value": "identifier"
-          },
-          {
-            "type": "ALIAS",
-            "content": {
-              "type": "STRING",
-              "value": "new"
             },
             "named": true,
             "value": "identifier"
@@ -16874,15 +16721,6 @@
             "content": {
               "type": "STRING",
               "value": "static"
-            },
-            "named": true,
-            "value": "identifier"
-          },
-          {
-            "type": "ALIAS",
-            "content": {
-              "type": "STRING",
-              "value": "export"
             },
             "named": true,
             "value": "identifier"
@@ -23294,10 +23132,6 @@
     ],
     [
       "_lhs_expression",
-      "export_statement_assignment"
-    ],
-    [
-      "_lhs_expression",
       "literal_type"
     ],
     [
@@ -23385,6 +23219,10 @@
     ],
     [
       "labeled_statement",
+      "_property_name"
+    ],
+    [
+      "new_expression",
       "_property_name"
     ],
     [
@@ -23486,10 +23324,6 @@
     [
       "primary_expression",
       "await_expression"
-    ],
-    [
-      "primary_expression",
-      "constructor_type"
     ],
     [
       "primary_expression",

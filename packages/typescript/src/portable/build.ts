@@ -35,14 +35,7 @@ import {
 	unbuilt,
 	unrouted
 } from '@sittir/common/portable/utils';
-import {
-	refusedWords0,
-	refusedWords1,
-	refusedWords2,
-	refusedWords3,
-	refusedWords4,
-	refusedWords5
-} from '../refused-words.js';
+import { refusedWords0, refusedWords1, refusedWords2, refusedWords3, refusedWords4 } from '../refused-words.js';
 import type { TypescriptNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is TypescriptNode => isAnyNode(value);
@@ -12665,8 +12658,8 @@ const attribute$287_path = (value: attribute$287_path$Item) => {
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression'));
-		return b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression'));
+			return b.identifier(admittedWord(value, refusedWords0, 'Decorator.expression'));
+		return b.identifier(admittedWord(value, refusedWords0, 'Decorator.expression'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('attribute.path', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -12678,7 +12671,7 @@ const attribute$287_path = (value: attribute$287_path$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('attribute.path', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Decorator.expression'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Decorator.expression'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('attribute.path', value);
 		case 'qualified':
@@ -12696,8 +12689,8 @@ const attribute$287_path$1 = (value: attribute$287_path$1$Item) => {
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'DecoratorCallExpression.function'));
-		return b.identifier(admittedWord(value, refusedWords1, 'DecoratorCallExpression.function'));
+			return b.identifier(admittedWord(value, refusedWords0, 'DecoratorCallExpression.function'));
+		return b.identifier(admittedWord(value, refusedWords0, 'DecoratorCallExpression.function'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('attribute.path', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -12709,7 +12702,7 @@ const attribute$287_path$1 = (value: attribute$287_path$1$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('attribute.path', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'DecoratorCallExpression.function'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'DecoratorCallExpression.function'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('attribute.path', value);
 		case 'qualified':
@@ -12755,8 +12748,8 @@ const attribute$287_typeArguments$item = (value: attribute$Slots['typeArguments'
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
-				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -12797,7 +12790,7 @@ const attribute$287_typeArguments$item = (value: attribute$Slots['typeArguments'
 	if (value === null || typeof value !== 'object') return unbuilt('attribute.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Types.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Types.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -14477,8 +14470,8 @@ const clause_catch$234_name = (value: clause_catch$Slots['name']) => {
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'CatchClauseGroup.parameter'));
-		return b.identifier(admittedWord(value, refusedWords1, 'CatchClauseGroup.parameter'));
+			return b.identifier(admittedWord(value, refusedWords0, 'CatchClauseGroup.parameter'));
+		return b.identifier(admittedWord(value, refusedWords0, 'CatchClauseGroup.parameter'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.catch.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -14490,7 +14483,7 @@ const clause_catch$234_name = (value: clause_catch$Slots['name']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('clause.catch.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'CatchClauseGroup.parameter'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'CatchClauseGroup.parameter'));
 		case 'list':
 		case 'pattern.expression.collection.list':
 			return pattern_expression_collection_list$245(value);
@@ -15172,8 +15165,8 @@ const clause_catch$234_type = (value: clause_catch$Slots['type']) => {
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -15218,7 +15211,7 @@ const clause_catch$234_type = (value: clause_catch$Slots['type']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('clause.catch.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -15539,8 +15532,8 @@ const clause_extends_type$320_types = (value: clause_extends_type$Slots['types']
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ExtendsTypeClause.types'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ExtendsTypeClause.types'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ExtendsTypeClause.types'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ExtendsTypeClause.types'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.extends.type.types', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -15552,7 +15545,7 @@ const clause_extends_type$320_types = (value: clause_extends_type$Slots['types']
 	if (value === null || typeof value !== 'object') return unbuilt('clause.extends.type.types', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ExtendsTypeClause.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ExtendsTypeClause.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -15599,8 +15592,8 @@ const clause_implements$311_types = (value: clause_implements$Slots['types']) =>
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -15641,7 +15634,7 @@ const clause_implements$311_types = (value: clause_implements$Slots['types']) =>
 	if (value === null || typeof value !== 'object') return unbuilt('clause.implements.types', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImplementsClause.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImplementsClause.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -15871,8 +15864,8 @@ const declaration_function$251_name = (value: declaration_function$251_name$Item
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'FunctionDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'FunctionDeclaration.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'FunctionDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'FunctionDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -15884,7 +15877,7 @@ const declaration_function$251_name = (value: declaration_function$251_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'FunctionDeclaration.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionDeclaration.name'));
 		default:
 			return unbuilt('declaration.function.name', value);
 	}
@@ -16055,8 +16048,8 @@ const declaration_function$251_returnType = (value: declaration_function$Slots['
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -16103,7 +16096,7 @@ const declaration_function$251_returnType = (value: declaration_function$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -16945,8 +16938,8 @@ const declaration_function$253_name = (value: declaration_function$253_name$Item
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'GeneratorFunctionDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'GeneratorFunctionDeclaration.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'GeneratorFunctionDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'GeneratorFunctionDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -16958,7 +16951,7 @@ const declaration_function$253_name = (value: declaration_function$253_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'GeneratorFunctionDeclaration.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'GeneratorFunctionDeclaration.name'));
 		default:
 			return unbuilt('declaration.function.name', value);
 	}
@@ -17129,8 +17122,8 @@ const declaration_function$253_returnType = (value: declaration_function$Slots['
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -17177,7 +17170,7 @@ const declaration_function$253_returnType = (value: declaration_function$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -18019,8 +18012,8 @@ const declaration_function_signature$304_name = (value: declaration_function_sig
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'FunctionSignature.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'FunctionSignature.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'FunctionSignature.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'FunctionSignature.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.signature.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18032,7 +18025,7 @@ const declaration_function_signature$304_name = (value: declaration_function_sig
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'FunctionSignature.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionSignature.name'));
 		default:
 			return unbuilt('declaration.function.signature.name', value);
 	}
@@ -18203,8 +18196,8 @@ const declaration_function_signature$304_returnType = (value: declaration_functi
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -18251,7 +18244,7 @@ const declaration_function_signature$304_returnType = (value: declaration_functi
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -18442,8 +18435,8 @@ const declaration_import_alias$493_name = (value: declaration_import_alias$493_n
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ImportAliasEntityName.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ImportAliasEntityName.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ImportAliasEntityName.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ImportAliasEntityName.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18455,7 +18448,7 @@ const declaration_import_alias$493_name = (value: declaration_import_alias$493_n
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.alias.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImportAliasEntityName.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImportAliasEntityName.name'));
 		default:
 			return unbuilt('declaration.import.alias.name', value);
 	}
@@ -18468,8 +18461,8 @@ const declaration_import_alias$493_path = (value: declaration_import_alias$493_p
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ImportAliasEntityName.path'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ImportAliasEntityName.path'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ImportAliasEntityName.path'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ImportAliasEntityName.path'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.alias.path', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18481,7 +18474,7 @@ const declaration_import_alias$493_path = (value: declaration_import_alias$493_p
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.alias.path', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImportAliasEntityName.path'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImportAliasEntityName.path'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.import.alias.path', value);
 		case 'qualified':
@@ -18523,8 +18516,8 @@ const declaration_import_alias$494_name = (value: declaration_import_alias$494_n
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ImportAliasExternalModuleReference.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ImportAliasExternalModuleReference.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ImportAliasExternalModuleReference.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ImportAliasExternalModuleReference.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18536,7 +18529,7 @@ const declaration_import_alias$494_name = (value: declaration_import_alias$494_n
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.alias.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImportAliasExternalModuleReference.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImportAliasExternalModuleReference.name'));
 		default:
 			return unbuilt('declaration.import.alias.name', value);
 	}
@@ -18549,8 +18542,8 @@ const declaration_import_clause$201_name = (value: declaration_import_clause$201
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ImportClauseDefaultImport.identifier'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ImportClauseDefaultImport.identifier'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ImportClauseDefaultImport.identifier'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ImportClauseDefaultImport.identifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.clause.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18562,7 +18555,7 @@ const declaration_import_clause$201_name = (value: declaration_import_clause$201
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.clause.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImportClauseDefaultImport.identifier'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImportClauseDefaultImport.identifier'));
 		default:
 			return unbuilt('declaration.import.clause.name', value);
 	}
@@ -18675,8 +18668,8 @@ const declaration_import_namespace$203_name = (value: declaration_import_namespa
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'NamespaceImport.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'NamespaceImport.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'NamespaceImport.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'NamespaceImport.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.namespace.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18688,7 +18681,7 @@ const declaration_import_namespace$203_name = (value: declaration_import_namespa
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.namespace.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'NamespaceImport.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'NamespaceImport.name'));
 		default:
 			return unbuilt('declaration.import.namespace.name', value);
 	}
@@ -18701,8 +18694,8 @@ const declaration_import_specifier$424_name = (value: declaration_import_specifi
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ImportSpecifierName.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ImportSpecifierName.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ImportSpecifierName.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ImportSpecifierName.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.specifier.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18714,7 +18707,7 @@ const declaration_import_specifier$424_name = (value: declaration_import_specifi
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.specifier.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImportSpecifierName.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImportSpecifierName.name'));
 		default:
 			return unbuilt('declaration.import.specifier.name', value);
 	}
@@ -18769,8 +18762,8 @@ const declaration_import_specifier$425_name = (value: declaration_import_specifi
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ImportSpecifierRenamed.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ImportSpecifierRenamed.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ImportSpecifierRenamed.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ImportSpecifierRenamed.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.specifier.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18782,7 +18775,7 @@ const declaration_import_specifier$425_name = (value: declaration_import_specifi
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.specifier.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImportSpecifierRenamed.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImportSpecifierRenamed.name'));
 		default:
 			return unbuilt('declaration.import.specifier.name', value);
 	}
@@ -19876,8 +19869,8 @@ const declaration_member_accessor_getter$487_type = (value: declaration_member_a
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -19924,7 +19917,7 @@ const declaration_member_accessor_getter$487_type = (value: declaration_member_a
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.accessor.getter.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -21173,8 +21166,8 @@ const declaration_member_accessor_getter_private$487_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -21222,7 +21215,7 @@ const declaration_member_accessor_getter_private$487_type = (
 		return unbuilt('declaration.member.accessor.getter.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -22471,8 +22464,8 @@ const declaration_member_accessor_getter_protected$487_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -22520,7 +22513,7 @@ const declaration_member_accessor_getter_protected$487_type = (
 		return unbuilt('declaration.member.accessor.getter.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -23769,8 +23762,8 @@ const declaration_member_accessor_getter_public$487_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -23818,7 +23811,7 @@ const declaration_member_accessor_getter_public$487_type = (
 		return unbuilt('declaration.member.accessor.getter.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -24401,8 +24394,8 @@ const declaration_member_accessor_getter_signature$490_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -24450,7 +24443,7 @@ const declaration_member_accessor_getter_signature$490_type = (
 		return unbuilt('declaration.member.accessor.getter.signature.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -25033,8 +25026,8 @@ const declaration_member_accessor_getter_signature_abstract$496_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -25082,7 +25075,7 @@ const declaration_member_accessor_getter_signature_abstract$496_type = (
 		return unbuilt('declaration.member.accessor.getter.signature.abstract.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -25665,8 +25658,8 @@ const declaration_member_accessor_getter_signature_abstract_private$496_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -25714,7 +25707,7 @@ const declaration_member_accessor_getter_signature_abstract_private$496_type = (
 		return unbuilt('declaration.member.accessor.getter.signature.abstract.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -26299,8 +26292,8 @@ const declaration_member_accessor_getter_signature_abstract_protected$496_type =
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -26348,7 +26341,7 @@ const declaration_member_accessor_getter_signature_abstract_protected$496_type =
 		return unbuilt('declaration.member.accessor.getter.signature.abstract.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -26931,8 +26924,8 @@ const declaration_member_accessor_getter_signature_abstract_public$496_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -26980,7 +26973,7 @@ const declaration_member_accessor_getter_signature_abstract_public$496_type = (
 		return unbuilt('declaration.member.accessor.getter.signature.abstract.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -27563,8 +27556,8 @@ const declaration_member_accessor_getter_signature_private$490_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -27612,7 +27605,7 @@ const declaration_member_accessor_getter_signature_private$490_type = (
 		return unbuilt('declaration.member.accessor.getter.signature.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -28195,8 +28188,8 @@ const declaration_member_accessor_getter_signature_protected$490_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -28244,7 +28237,7 @@ const declaration_member_accessor_getter_signature_protected$490_type = (
 		return unbuilt('declaration.member.accessor.getter.signature.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -28827,8 +28820,8 @@ const declaration_member_accessor_getter_signature_public$490_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -28876,7 +28869,7 @@ const declaration_member_accessor_getter_signature_public$490_type = (
 		return unbuilt('declaration.member.accessor.getter.signature.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -41543,8 +41536,8 @@ const declaration_member_field$498_type = (value: declaration_member_field$Slots
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -41589,7 +41582,7 @@ const declaration_member_field$498_type = (value: declaration_member_field$Slots
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -42541,8 +42534,8 @@ const declaration_member_field_definite$498_type = (value: declaration_member_fi
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -42587,7 +42580,7 @@ const declaration_member_field_definite$498_type = (value: declaration_member_fi
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.definite.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -43544,8 +43537,8 @@ const declaration_member_field_definite_private$498_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -43591,7 +43584,7 @@ const declaration_member_field_definite_private$498_type = (
 		return unbuilt('declaration.member.field.definite.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -44551,8 +44544,8 @@ const declaration_member_field_definite_protected$498_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -44598,7 +44591,7 @@ const declaration_member_field_definite_protected$498_type = (
 		return unbuilt('declaration.member.field.definite.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -45558,8 +45551,8 @@ const declaration_member_field_definite_public$498_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -45605,7 +45598,7 @@ const declaration_member_field_definite_public$498_type = (
 		return unbuilt('declaration.member.field.definite.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -46560,8 +46553,8 @@ const declaration_member_field_optional$498_type = (value: declaration_member_fi
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -46606,7 +46599,7 @@ const declaration_member_field_optional$498_type = (value: declaration_member_fi
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.optional.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -47563,8 +47556,8 @@ const declaration_member_field_optional_private$498_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -47610,7 +47603,7 @@ const declaration_member_field_optional_private$498_type = (
 		return unbuilt('declaration.member.field.optional.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -48570,8 +48563,8 @@ const declaration_member_field_optional_protected$498_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -48617,7 +48610,7 @@ const declaration_member_field_optional_protected$498_type = (
 		return unbuilt('declaration.member.field.optional.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -49577,8 +49570,8 @@ const declaration_member_field_optional_public$498_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -49624,7 +49617,7 @@ const declaration_member_field_optional_public$498_type = (
 		return unbuilt('declaration.member.field.optional.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -50575,8 +50568,8 @@ const declaration_member_field_private$498_type = (value: declaration_member_fie
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -50621,7 +50614,7 @@ const declaration_member_field_private$498_type = (value: declaration_member_fie
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -51573,8 +51566,8 @@ const declaration_member_field_protected$498_type = (value: declaration_member_f
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -51619,7 +51612,7 @@ const declaration_member_field_protected$498_type = (value: declaration_member_f
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -52565,8 +52558,8 @@ const declaration_member_field_public$498_type = (value: declaration_member_fiel
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -52611,7 +52604,7 @@ const declaration_member_field_public$498_type = (value: declaration_member_fiel
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -53535,8 +53528,8 @@ const declaration_member_field_signature$361_type = (value: declaration_member_f
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -53581,7 +53574,7 @@ const declaration_member_field_signature$361_type = (value: declaration_member_f
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.signature.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -54159,8 +54152,8 @@ const declaration_member_field_signature_private$361_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -54206,7 +54199,7 @@ const declaration_member_field_signature_private$361_type = (
 		return unbuilt('declaration.member.field.signature.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -54784,8 +54777,8 @@ const declaration_member_field_signature_protected$361_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -54831,7 +54824,7 @@ const declaration_member_field_signature_protected$361_type = (
 		return unbuilt('declaration.member.field.signature.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -55409,8 +55402,8 @@ const declaration_member_field_signature_public$361_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -55456,7 +55449,7 @@ const declaration_member_field_signature_public$361_type = (
 		return unbuilt('declaration.member.field.signature.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -56181,8 +56174,8 @@ const declaration_member_method$486_returnType = (value: declaration_member_meth
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -56229,7 +56222,7 @@ const declaration_member_method$486_returnType = (value: declaration_member_meth
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -57660,8 +57653,8 @@ const declaration_member_method_private$486_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -57709,7 +57702,7 @@ const declaration_member_method_private$486_returnType = (
 		return unbuilt('declaration.member.method.private.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -59159,8 +59152,8 @@ const declaration_member_method_protected$486_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -59208,7 +59201,7 @@ const declaration_member_method_protected$486_returnType = (
 		return unbuilt('declaration.member.method.protected.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -60640,8 +60633,8 @@ const declaration_member_method_public$486_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -60688,7 +60681,7 @@ const declaration_member_method_public$486_returnType = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -62109,8 +62102,8 @@ const declaration_member_method_signature$489_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -62158,7 +62151,7 @@ const declaration_member_method_signature$489_returnType = (
 		return unbuilt('declaration.member.method.signature.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -62917,8 +62910,8 @@ const declaration_member_method_signature_abstract$495_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -62966,7 +62959,7 @@ const declaration_member_method_signature_abstract$495_returnType = (
 		return unbuilt('declaration.member.method.signature.abstract.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -63725,8 +63718,8 @@ const declaration_member_method_signature_abstract_private$495_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -63774,7 +63767,7 @@ const declaration_member_method_signature_abstract_private$495_returnType = (
 		return unbuilt('declaration.member.method.signature.abstract.private.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -64535,8 +64528,8 @@ const declaration_member_method_signature_abstract_protected$495_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -64584,7 +64577,7 @@ const declaration_member_method_signature_abstract_protected$495_returnType = (
 		return unbuilt('declaration.member.method.signature.abstract.protected.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -65344,8 +65337,8 @@ const declaration_member_method_signature_abstract_public$495_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -65393,7 +65386,7 @@ const declaration_member_method_signature_abstract_public$495_returnType = (
 		return unbuilt('declaration.member.method.signature.abstract.public.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -66153,8 +66146,8 @@ const declaration_member_method_signature_private$489_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -66202,7 +66195,7 @@ const declaration_member_method_signature_private$489_returnType = (
 		return unbuilt('declaration.member.method.signature.private.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -66961,8 +66954,8 @@ const declaration_member_method_signature_protected$489_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -67010,7 +67003,7 @@ const declaration_member_method_signature_protected$489_returnType = (
 		return unbuilt('declaration.member.method.signature.protected.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -67769,8 +67762,8 @@ const declaration_member_method_signature_public$489_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -67818,7 +67811,7 @@ const declaration_member_method_signature_public$489_returnType = (
 		return unbuilt('declaration.member.method.signature.public.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -68577,8 +68570,8 @@ const declaration_member_method_signature_static$489_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -68626,7 +68619,7 @@ const declaration_member_method_signature_static$489_returnType = (
 		return unbuilt('declaration.member.method.signature.static.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -69385,8 +69378,8 @@ const declaration_member_method_signature_static_private$489_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -69434,7 +69427,7 @@ const declaration_member_method_signature_static_private$489_returnType = (
 		return unbuilt('declaration.member.method.signature.static.private.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -70194,8 +70187,8 @@ const declaration_member_method_signature_static_protected$489_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -70243,7 +70236,7 @@ const declaration_member_method_signature_static_protected$489_returnType = (
 		return unbuilt('declaration.member.method.signature.static.protected.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -71003,8 +70996,8 @@ const declaration_member_method_signature_static_public$489_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -71052,7 +71045,7 @@ const declaration_member_method_signature_static_public$489_returnType = (
 		return unbuilt('declaration.member.method.signature.static.public.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -71819,8 +71812,8 @@ const declaration_member_method_static$486_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -71867,7 +71860,7 @@ const declaration_member_method_static$486_returnType = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -73319,8 +73312,8 @@ const declaration_member_method_static_private$486_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -73368,7 +73361,7 @@ const declaration_member_method_static_private$486_returnType = (
 		return unbuilt('declaration.member.method.static.private.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -74821,8 +74814,8 @@ const declaration_member_method_static_protected$486_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -74870,7 +74863,7 @@ const declaration_member_method_static_protected$486_returnType = (
 		return unbuilt('declaration.member.method.static.protected.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -76323,8 +76316,8 @@ const declaration_member_method_static_public$486_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -76372,7 +76365,7 @@ const declaration_member_method_static_public$486_returnType = (
 		return unbuilt('declaration.member.method.static.public.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -77666,8 +77659,8 @@ const declaration_member_property$499_type = (value: declaration_member_property
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -77712,7 +77705,7 @@ const declaration_member_property$499_type = (value: declaration_member_property
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.property.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -78664,8 +78657,8 @@ const declaration_member_property_definite$500_type = (value: declaration_member
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -78710,7 +78703,7 @@ const declaration_member_property_definite$500_type = (value: declaration_member
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.property.definite.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -79316,8 +79309,8 @@ const declaration_member_property_definite_private$500_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -79363,7 +79356,7 @@ const declaration_member_property_definite_private$500_type = (
 		return unbuilt('declaration.member.property.definite.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -79969,8 +79962,8 @@ const declaration_member_property_definite_protected$500_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -80016,7 +80009,7 @@ const declaration_member_property_definite_protected$500_type = (
 		return unbuilt('declaration.member.property.definite.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -80622,8 +80615,8 @@ const declaration_member_property_definite_public$500_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -80669,7 +80662,7 @@ const declaration_member_property_definite_public$500_type = (
 		return unbuilt('declaration.member.property.definite.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -81270,8 +81263,8 @@ const declaration_member_property_private$499_type = (value: declaration_member_
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -81316,7 +81309,7 @@ const declaration_member_property_private$499_type = (value: declaration_member_
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.property.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -82268,8 +82261,8 @@ const declaration_member_property_protected$499_type = (value: declaration_membe
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -82314,7 +82307,7 @@ const declaration_member_property_protected$499_type = (value: declaration_membe
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.property.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -83268,8 +83261,8 @@ const declaration_member_property_public$499_type = (value: declaration_member_p
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -83314,7 +83307,7 @@ const declaration_member_property_public$499_type = (value: declaration_member_p
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.property.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -84271,8 +84264,8 @@ const declaration_member_property_signature_abstract$499_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -84318,7 +84311,7 @@ const declaration_member_property_signature_abstract$499_type = (
 		return unbuilt('declaration.member.property.signature.abstract.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -85002,8 +84995,8 @@ const declaration_member_signature_call$360_returnType = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -85051,7 +85044,7 @@ const declaration_member_signature_call$360_returnType = (
 		return unbuilt('declaration.member.signature.call.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -85332,8 +85325,8 @@ const declaration_member_signature_construct$366_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -85378,7 +85371,7 @@ const declaration_member_signature_construct$366_type = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.signature.construct.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -85594,8 +85587,8 @@ const declaration_member_signature_index$367_indexType = (
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'IndexSignature.indexType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'IndexSignature.indexType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'IndexSignature.indexType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'IndexSignature.indexType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -85637,7 +85630,7 @@ const declaration_member_signature_index$367_indexType = (
 		return unbuilt('declaration.member.signature.index.indexType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'IndexSignature.indexType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'IndexSignature.indexType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -85849,8 +85842,8 @@ const declaration_member_signature_index$367_type = (value: declaration_member_s
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -85895,7 +85888,7 @@ const declaration_member_signature_index$367_type = (value: declaration_member_s
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.signature.index.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -86688,8 +86681,8 @@ const declaration_module$315_name = (value: declaration_module$315_name$Item) =>
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'InternalModule.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'InternalModule.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'InternalModule.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'InternalModule.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -86701,7 +86694,7 @@ const declaration_module$315_name = (value: declaration_module$315_name$Item) =>
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'InternalModule.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'InternalModule.name'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$246(value);
@@ -87357,8 +87350,8 @@ const declaration_module_external$314_name = (value: declaration_module_external
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'Module.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'Module.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'Module.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'Module.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.external.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -87370,7 +87363,7 @@ const declaration_module_external$314_name = (value: declaration_module_external
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.external.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Module.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Module.name'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$246(value);
@@ -89117,8 +89110,8 @@ const declaration_parameter$327_type = (value: declaration_parameter$328_327_480
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -89163,7 +89156,7 @@ const declaration_parameter$327_type = (value: declaration_parameter$328_327_480
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -89777,8 +89770,8 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_327_480
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -89823,7 +89816,7 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_327_480
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -90088,8 +90081,8 @@ const declaration_parameter$463_type = (value: declaration_parameter$463$Slots['
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -90134,7 +90127,7 @@ const declaration_parameter$463_type = (value: declaration_parameter$463$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -90748,8 +90741,8 @@ const declaration_parameter$480_type = (value: declaration_parameter$328_327_480
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -90794,7 +90787,7 @@ const declaration_parameter$480_type = (value: declaration_parameter$328_327_480
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -91412,8 +91405,8 @@ const declaration_parameter_private$327_type = (value: declaration_parameter_pri
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -91458,7 +91451,7 @@ const declaration_parameter_private$327_type = (value: declaration_parameter_pri
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -92076,8 +92069,8 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -92122,7 +92115,7 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -92387,8 +92380,8 @@ const declaration_parameter_private$463_type = (value: declaration_parameter_pri
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -92433,7 +92426,7 @@ const declaration_parameter_private$463_type = (value: declaration_parameter_pri
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -93051,8 +93044,8 @@ const declaration_parameter_private$480_type = (value: declaration_parameter_pri
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -93097,7 +93090,7 @@ const declaration_parameter_private$480_type = (value: declaration_parameter_pri
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -93715,8 +93708,8 @@ const declaration_parameter_protected$327_type = (value: declaration_parameter_p
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -93761,7 +93754,7 @@ const declaration_parameter_protected$327_type = (value: declaration_parameter_p
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -94379,8 +94372,8 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -94425,7 +94418,7 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -94692,8 +94685,8 @@ const declaration_parameter_protected$463_type = (value: declaration_parameter_p
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -94738,7 +94731,7 @@ const declaration_parameter_protected$463_type = (value: declaration_parameter_p
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -95356,8 +95349,8 @@ const declaration_parameter_protected$480_type = (value: declaration_parameter_p
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -95402,7 +95395,7 @@ const declaration_parameter_protected$480_type = (value: declaration_parameter_p
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -96018,8 +96011,8 @@ const declaration_parameter_public$327_type = (value: declaration_parameter_publ
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -96064,7 +96057,7 @@ const declaration_parameter_public$327_type = (value: declaration_parameter_publ
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -96680,8 +96673,8 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -96726,7 +96719,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -96991,8 +96984,8 @@ const declaration_parameter_public$463_type = (value: declaration_parameter_publ
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -97037,7 +97030,7 @@ const declaration_parameter_public$463_type = (value: declaration_parameter_publ
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -97653,8 +97646,8 @@ const declaration_parameter_public$480_type = (value: declaration_parameter_publ
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -97699,7 +97692,7 @@ const declaration_parameter_public$480_type = (value: declaration_parameter_publ
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -98258,8 +98251,8 @@ const declaration_parameter_receiver$508_type = (value: declaration_parameter_re
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -98304,7 +98297,7 @@ const declaration_parameter_receiver$508_type = (value: declaration_parameter_re
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -98534,8 +98527,8 @@ const declaration_type_class$248_implements = (value: declaration_type_class$Slo
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -98576,7 +98569,7 @@ const declaration_type_class$248_implements = (value: declaration_type_class$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.implements', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImplementsClause.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImplementsClause.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -98762,8 +98755,8 @@ const declaration_type_class$248_implements$1 = (value: declaration_type_class$S
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -98804,7 +98797,7 @@ const declaration_type_class$248_implements$1 = (value: declaration_type_class$S
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.implements', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImplementsClause.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImplementsClause.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -99261,8 +99254,8 @@ const declaration_type_class$248_name = (value: declaration_type_class$248_name$
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ClassDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ClassDeclaration.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ClassDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ClassDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.class.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -99274,7 +99267,7 @@ const declaration_type_class$248_name = (value: declaration_type_class$248_name$
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ClassDeclaration.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ClassDeclaration.name'));
 		default:
 			return unbuilt('declaration.type.class.name', value);
 	}
@@ -99403,8 +99396,8 @@ const declaration_type_class$313_implements = (value: declaration_type_class$Slo
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -99445,7 +99438,7 @@ const declaration_type_class$313_implements = (value: declaration_type_class$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.implements', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImplementsClause.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImplementsClause.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -99631,8 +99624,8 @@ const declaration_type_class$313_implements$1 = (value: declaration_type_class$S
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -99673,7 +99666,7 @@ const declaration_type_class$313_implements$1 = (value: declaration_type_class$S
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.implements', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImplementsClause.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImplementsClause.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -100130,8 +100123,8 @@ const declaration_type_class$313_name = (value: declaration_type_class$313_name$
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'AbstractClassDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'AbstractClassDeclaration.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AbstractClassDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AbstractClassDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.class.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -100143,7 +100136,7 @@ const declaration_type_class$313_name = (value: declaration_type_class$313_name$
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'AbstractClassDeclaration.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AbstractClassDeclaration.name'));
 		default:
 			return unbuilt('declaration.type.class.name', value);
 	}
@@ -100223,8 +100216,8 @@ const declaration_type_enum$321_name = (value: declaration_type_enum$321_name$It
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'EnumDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'EnumDeclaration.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'EnumDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'EnumDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -100236,7 +100229,7 @@ const declaration_type_enum$321_name = (value: declaration_type_enum$321_name$It
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'EnumDeclaration.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'EnumDeclaration.name'));
 		default:
 			return unbuilt('declaration.type.enum.name', value);
 	}
@@ -100249,8 +100242,8 @@ const declaration_type_interface$319_extends = (value: declaration_type_interfac
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ExtendsTypeClause.types'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ExtendsTypeClause.types'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ExtendsTypeClause.types'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ExtendsTypeClause.types'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.interface.extends', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -100262,7 +100255,7 @@ const declaration_type_interface$319_extends = (value: declaration_type_interfac
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.extends', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ExtendsTypeClause.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ExtendsTypeClause.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -100368,8 +100361,8 @@ const declaration_type_interface$319_name = (value: declaration_type_interface$3
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'InterfaceDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'InterfaceDeclaration.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'InterfaceDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'InterfaceDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.interface.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -100381,7 +100374,7 @@ const declaration_type_interface$319_name = (value: declaration_type_interface$3
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'InterfaceDeclaration.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'InterfaceDeclaration.name'));
 		default:
 			return unbuilt('declaration.type.interface.name', value);
 	}
@@ -100446,8 +100439,8 @@ const declaration_type_parameter$363_bounds = (value: declaration_type_parameter
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'Constraint.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'Constraint.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'Constraint.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Constraint.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -100488,7 +100481,7 @@ const declaration_type_parameter$363_bounds = (value: declaration_type_parameter
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.bounds', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Constraint.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Constraint.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -100682,8 +100675,8 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'DefaultType.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'DefaultType.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'DefaultType.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'DefaultType.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -100724,7 +100717,7 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.default', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'DefaultType.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'DefaultType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -100882,8 +100875,8 @@ const declaration_type_parameter$363_name = (value: declaration_type_parameter$3
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'TypeParameter.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'TypeParameter.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'TypeParameter.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypeParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -100895,7 +100888,7 @@ const declaration_type_parameter$363_name = (value: declaration_type_parameter$3
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeParameter.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeParameter.name'));
 		default:
 			return unbuilt('declaration.type_parameter.name', value);
 	}
@@ -100908,8 +100901,8 @@ const declaration_type_type_alias$324_name = (value: declaration_type_type_alias
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'TypeAliasDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'TypeAliasDeclaration.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -100921,7 +100914,7 @@ const declaration_type_type_alias$324_name = (value: declaration_type_type_alias
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAliasDeclaration.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAliasDeclaration.name'));
 		default:
 			return unbuilt('declaration.type.type_alias.name', value);
 	}
@@ -100986,8 +100979,8 @@ const declaration_type_type_alias$324_value = (value: declaration_type_type_alia
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypeAliasDeclaration.value'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypeAliasDeclaration.value'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -101028,7 +101021,7 @@ const declaration_type_type_alias$324_value = (value: declaration_type_type_alia
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.value', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAliasDeclaration.value'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAliasDeclaration.value'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -101246,8 +101239,8 @@ const declaration_variable$409_name = (value: declaration_variable$409_name$Item
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ForBinding.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ForBinding.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ForBinding.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ForBinding.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -101259,7 +101252,7 @@ const declaration_variable$409_name = (value: declaration_variable$409_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ForBinding.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ForBinding.name'));
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -101272,8 +101265,8 @@ const declaration_variable$446_name = (value: declaration_variable$446_name$Item
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'VariableDeclaratorPlain.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'VariableDeclaratorPlain.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'VariableDeclaratorPlain.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'VariableDeclaratorPlain.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -101285,7 +101278,7 @@ const declaration_variable$446_name = (value: declaration_variable$446_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'VariableDeclaratorPlain.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'VariableDeclaratorPlain.name'));
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -101326,8 +101319,8 @@ const declaration_variable$446_type = (value: declaration_variable$447_446$Slots
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -101372,7 +101365,7 @@ const declaration_variable$446_type = (value: declaration_variable$447_446$Slots
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -101881,8 +101874,8 @@ const declaration_variable$447_name = (value: declaration_variable$447_name$Item
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'VariableDeclaratorDefinite.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'VariableDeclaratorDefinite.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'VariableDeclaratorDefinite.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'VariableDeclaratorDefinite.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -101894,7 +101887,7 @@ const declaration_variable$447_name = (value: declaration_variable$447_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'VariableDeclaratorDefinite.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'VariableDeclaratorDefinite.name'));
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -101935,8 +101928,8 @@ const declaration_variable$447_type = (value: declaration_variable$447_446$Slots
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -101981,7 +101974,7 @@ const declaration_variable$447_type = (value: declaration_variable$447_446$Slots
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -102433,8 +102426,8 @@ const declaration_variable_pattern$446_type = (value: declaration_variable_patte
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -102479,7 +102472,7 @@ const declaration_variable_pattern$446_type = (value: declaration_variable_patte
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.pattern.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -104727,8 +104720,8 @@ const element_template_substitution$341_type = (value: element_template_substitu
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TemplateType.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TemplateType.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TemplateType.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TemplateType.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -104769,7 +104762,7 @@ const element_template_substitution$341_type = (value: element_template_substitu
 	if (value === null || typeof value !== 'object') return unbuilt('element.template.substitution.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TemplateType.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TemplateType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -104927,8 +104920,8 @@ const element_tuple_member$334_name = (value: element_tuple_member$Slots['name']
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'TupleParameter.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'TupleParameter.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'TupleParameter.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TupleParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('element.tuple.member.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -104940,7 +104933,7 @@ const element_tuple_member$334_name = (value: element_tuple_member$Slots['name']
 	if (value === null || typeof value !== 'object') return unbuilt('element.tuple.member.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TupleParameter.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TupleParameter.name'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('element.tuple.member.name', value);
 		case 'spread':
@@ -104986,8 +104979,8 @@ const element_tuple_member$334_type = (value: element_tuple_member$Slots['type']
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -105032,7 +105025,7 @@ const element_tuple_member$334_type = (value: element_tuple_member$Slots['type']
 	if (value === null || typeof value !== 'object') return unbuilt('element.tuple.member.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -105190,8 +105183,8 @@ const element_tuple_member_optional$335_name = (value: element_tuple_member_opti
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'OptionalTupleParameter.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'OptionalTupleParameter.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'OptionalTupleParameter.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'OptionalTupleParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('element.tuple.member.optional.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -105203,7 +105196,7 @@ const element_tuple_member_optional$335_name = (value: element_tuple_member_opti
 	if (value === null || typeof value !== 'object') return unbuilt('element.tuple.member.optional.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'OptionalTupleParameter.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'OptionalTupleParameter.name'));
 		default:
 			return unbuilt('element.tuple.member.optional.name', value);
 	}
@@ -105244,8 +105237,8 @@ const element_tuple_member_optional$335_type = (value: element_tuple_member_opti
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -105290,7 +105283,7 @@ const element_tuple_member_optional$335_type = (value: element_tuple_member_opti
 	if (value === null || typeof value !== 'object') return unbuilt('element.tuple.member.optional.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -130455,10 +130448,10 @@ const expression_call$429_callee = (value: expression_call$Slots['callee']) => {
 					)
 				) {
 					if (value === 'import') return 199;
-					return b.identifier(admittedWord(value, refusedWords2, 'CallExpressionCall.callee'));
+					return b.identifier(admittedWord(value, refusedWords1, 'CallExpressionCall.callee'));
 				}
 				if (value === 'import') return 199;
-				return b.identifier(admittedWord(value, refusedWords2, 'CallExpressionCall.callee'));
+				return b.identifier(admittedWord(value, refusedWords1, 'CallExpressionCall.callee'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -130536,7 +130529,7 @@ const expression_call$429_callee = (value: expression_call$Slots['callee']) => {
 		case 'identifier':
 			return statesOnly(value, 'import')
 				? 199
-				: identifier$1(admittedStructure(value, refusedWords2, 'CallExpressionCall.callee'));
+				: identifier$1(admittedStructure(value, refusedWords1, 'CallExpressionCall.callee'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$284(value);
@@ -130644,8 +130637,8 @@ const expression_call$429_typeArguments$item = (value: expression_call$Slots['ty
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
-				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -130686,7 +130679,7 @@ const expression_call$429_typeArguments$item = (value: expression_call$Slots['ty
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Types.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Types.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -131745,8 +131738,8 @@ const expression_call$431_typeArguments$item = (value: expression_call$Slots['ty
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
-				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -131787,7 +131780,7 @@ const expression_call$431_typeArguments$item = (value: expression_call$Slots['ty
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Types.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Types.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -132497,8 +132490,8 @@ const expression_call_construct$259_typeArguments$item = (value: expression_call
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
-				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -132539,7 +132532,7 @@ const expression_call_construct$259_typeArguments$item = (value: expression_call
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.construct.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Types.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Types.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -132896,8 +132889,8 @@ const expression_call_construct_bare$259_typeArguments$item = (
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
-				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -132939,7 +132932,7 @@ const expression_call_construct_bare$259_typeArguments$item = (
 		return unbuilt('expression.call.construct.bare.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Types.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Types.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -133858,8 +133851,8 @@ const expression_call_member$429_typeArguments$item = (value: expression_call_me
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
-				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -133900,7 +133893,7 @@ const expression_call_member$429_typeArguments$item = (value: expression_call_me
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Types.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Types.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -134629,10 +134622,10 @@ const expression_cast_assertion$306_type = (value: expression_cast_assertion$Slo
 					)
 				) {
 					if (value === 'const') return 12;
-					return b.identifier(admittedWord(value, refusedWords3, 'AsExpression.type'));
+					return b.identifier(admittedWord(value, refusedWords2, 'AsExpression.type'));
 				}
 				if (value === 'const') return 12;
-				return b.identifier(admittedWord(value, refusedWords3, 'AsExpression.type'));
+				return b.identifier(admittedWord(value, refusedWords2, 'AsExpression.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -134675,7 +134668,7 @@ const expression_cast_assertion$306_type = (value: expression_cast_assertion$Slo
 		case 'identifier':
 			return statesOnly(value, 'const')
 				? 12
-				: identifier$1(admittedStructure(value, refusedWords3, 'AsExpression.type'));
+				: identifier$1(admittedStructure(value, refusedWords2, 'AsExpression.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -135217,8 +135210,8 @@ const expression_cast_assertion_angle_bracket$305_type = (
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypeAssertion.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypeAssertion.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAssertion.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAssertion.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -135260,7 +135253,7 @@ const expression_cast_assertion_angle_bracket$305_type = (
 		return unbuilt('expression.cast.assertion.angle_bracket.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAssertion.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAssertion.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -135970,8 +135963,8 @@ const expression_cast_satisfies$307_type = (value: expression_cast_satisfies$Slo
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'SatisfiesExpression.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'SatisfiesExpression.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'SatisfiesExpression.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'SatisfiesExpression.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -136012,7 +136005,7 @@ const expression_cast_satisfies$307_type = (value: expression_cast_satisfies$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('expression.cast.satisfies.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'SatisfiesExpression.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'SatisfiesExpression.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -136242,8 +136235,8 @@ const expression_class$247_implements = (value: expression_class$Slots['implemen
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -136284,7 +136277,7 @@ const expression_class$247_implements = (value: expression_class$Slots['implemen
 	if (value === null || typeof value !== 'object') return unbuilt('expression.class.implements', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImplementsClause.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImplementsClause.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -136470,8 +136463,8 @@ const expression_class$247_implements$1 = (value: expression_class$Slots['implem
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ImplementsClause.types'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -136512,7 +136505,7 @@ const expression_class$247_implements$1 = (value: expression_class$Slots['implem
 	if (value === null || typeof value !== 'object') return unbuilt('expression.class.implements', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ImplementsClause.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImplementsClause.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -136969,8 +136962,8 @@ const expression_class$247_name = (value: expression_class$247_name$Item) => {
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'Class.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'Class.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'Class.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'Class.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.class.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -136982,7 +136975,7 @@ const expression_class$247_name = (value: expression_class$247_name$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('expression.class.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Class.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Class.name'));
 		default:
 			return unbuilt('expression.class.name', value);
 	}
@@ -137372,8 +137365,8 @@ const expression_collection_object$240_properties = (value: expression_collectio
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ObjectProperties.items'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ObjectProperties.items'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ObjectProperties.items'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ObjectProperties.items'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.collection.object.properties', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -137471,7 +137464,7 @@ const expression_collection_object$240_properties = (value: expression_collectio
 		case 'element.spread':
 			return element_spread$269(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ObjectProperties.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ObjectProperties.items'));
 		default:
 			return unbuilt('expression.collection.object.properties', value);
 	}
@@ -138537,8 +138530,8 @@ const expression_function$250_name = (value: expression_function$250_name$Item) 
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'FunctionExpression.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'FunctionExpression.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'FunctionExpression.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'FunctionExpression.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.function.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -138550,7 +138543,7 @@ const expression_function$250_name = (value: expression_function$250_name$Item) 
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'FunctionExpression.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionExpression.name'));
 		default:
 			return unbuilt('expression.function.name', value);
 	}
@@ -138721,8 +138714,8 @@ const expression_function$250_returnType = (value: expression_function$Slots['re
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -138769,7 +138762,7 @@ const expression_function$250_returnType = (value: expression_function$Slots['re
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -139589,8 +139582,8 @@ const expression_function$252_name = (value: expression_function$252_name$Item) 
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'GeneratorFunction.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'GeneratorFunction.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'GeneratorFunction.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'GeneratorFunction.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.function.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -139602,7 +139595,7 @@ const expression_function$252_name = (value: expression_function$252_name$Item) 
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'GeneratorFunction.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'GeneratorFunction.name'));
 		default:
 			return unbuilt('expression.function.name', value);
 	}
@@ -139773,8 +139766,8 @@ const expression_function$252_returnType = (value: expression_function$Slots['re
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -139821,7 +139814,7 @@ const expression_function$252_returnType = (value: expression_function$Slots['re
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -140838,8 +140831,8 @@ const expression_instantiation$308_typeArguments$item = (value: expression_insta
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
-				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -140880,7 +140873,7 @@ const expression_instantiation$308_typeArguments$item = (value: expression_insta
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Types.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Types.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -141038,8 +141031,8 @@ const expression_instantiation$350_function = (value: expression_instantiation$3
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'TypeQueryInstantiationExpression.function'));
-		return b.identifier(admittedWord(value, refusedWords1, 'TypeQueryInstantiationExpression.function'));
+			return b.identifier(admittedWord(value, refusedWords0, 'TypeQueryInstantiationExpression.function'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypeQueryInstantiationExpression.function'));
 	}
 	if (typeof value === 'bigint') {
 		return unnumbered('expression.instantiation.function', 'bigint');
@@ -141057,7 +141050,7 @@ const expression_instantiation$350_function = (value: expression_instantiation$3
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.function', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeQueryInstantiationExpression.function'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeQueryInstantiationExpression.function'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$348(value);
@@ -141103,8 +141096,8 @@ const expression_instantiation$350_typeArguments$item = (
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
-				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -141145,7 +141138,7 @@ const expression_instantiation$350_typeArguments$item = (
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Types.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Types.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -142130,8 +142123,8 @@ const expression_lambda$254_returnType = (value: expression_lambda$Slots['return
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -142178,7 +142171,7 @@ const expression_lambda$254_returnType = (value: expression_lambda$Slots['return
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type')));
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$318(value));
@@ -143011,10 +143004,10 @@ const expression_member$261_object = (value: expression_member$Slots['object']) 
 					)
 				) {
 					if (value === 'import') return 199;
-					return b.identifier(admittedWord(value, refusedWords2, 'MemberExpression.object'));
+					return b.identifier(admittedWord(value, refusedWords1, 'MemberExpression.object'));
 				}
 				if (value === 'import') return 199;
-				return b.identifier(admittedWord(value, refusedWords2, 'MemberExpression.object'));
+				return b.identifier(admittedWord(value, refusedWords1, 'MemberExpression.object'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -143095,7 +143088,7 @@ const expression_member$261_object = (value: expression_member$Slots['object']) 
 		case 'identifier':
 			return statesOnly(value, 'import')
 				? 199
-				: identifier$1(admittedStructure(value, refusedWords2, 'MemberExpression.object'));
+				: identifier$1(admittedStructure(value, refusedWords1, 'MemberExpression.object'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$284(value);
@@ -149667,8 +149660,8 @@ const identifier_qualified$246_qualifier = (value: identifier_qualified$246_qual
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.qualifier'));
-		return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.qualifier'));
+			return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
+		return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -149680,7 +149673,7 @@ const identifier_qualified$246_qualifier = (value: identifier_qualified$246_qual
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'NestedIdentifier.qualifier'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'NestedIdentifier.qualifier'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
@@ -149724,8 +149717,8 @@ const identifier_qualified$318_qualifier = (value: identifier_qualified$318_qual
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'NestedTypeIdentifier.qualifier'));
-		return b.identifier(admittedWord(value, refusedWords1, 'NestedTypeIdentifier.qualifier'));
+			return b.identifier(admittedWord(value, refusedWords0, 'NestedTypeIdentifier.qualifier'));
+		return b.identifier(admittedWord(value, refusedWords0, 'NestedTypeIdentifier.qualifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -149737,7 +149730,7 @@ const identifier_qualified$318_qualifier = (value: identifier_qualified$318_qual
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'NestedTypeIdentifier.qualifier'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'NestedTypeIdentifier.qualifier'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
@@ -149786,10 +149779,10 @@ const identifier_qualified$348_qualifier = (value: identifier_qualified$348_qual
 					)
 				) {
 					if (value === 'this') return 281;
-					return b.identifier(admittedWord(value, refusedWords4, 'TypeQueryMemberExpression.object'));
+					return b.identifier(admittedWord(value, refusedWords3, 'TypeQueryMemberExpression.object'));
 				}
 				if (value === 'this') return 281;
-				return b.identifier(admittedWord(value, refusedWords4, 'TypeQueryMemberExpression.object'));
+				return b.identifier(admittedWord(value, refusedWords3, 'TypeQueryMemberExpression.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -149804,7 +149797,7 @@ const identifier_qualified$348_qualifier = (value: identifier_qualified$348_qual
 		case 'identifier':
 			return statesOnly(value, 'this')
 				? 281
-				: identifier$1(admittedStructure(value, refusedWords4, 'TypeQueryMemberExpression.object'));
+				: identifier$1(admittedStructure(value, refusedWords3, 'TypeQueryMemberExpression.object'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
@@ -149905,8 +149898,8 @@ const identifier_qualified$484_qualifier = (value: identifier_qualified$484_qual
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.qualifier'));
-		return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.qualifier'));
+			return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
+		return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -149918,7 +149911,7 @@ const identifier_qualified$484_qualifier = (value: identifier_qualified$484_qual
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'NestedIdentifier.qualifier'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'NestedIdentifier.qualifier'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
@@ -149936,8 +149929,8 @@ const identifier_qualified$485_name = (value: identifier_qualified$485_name$Item
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -149949,7 +149942,7 @@ const identifier_qualified$485_name = (value: identifier_qualified$485_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'NestedIdentifier.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'NestedIdentifier.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -149962,8 +149955,8 @@ const identifier_qualified$485_qualifier = (value: identifier_qualified$485_qual
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.qualifier'));
-		return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.qualifier'));
+			return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
+		return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -149975,7 +149968,7 @@ const identifier_qualified$485_qualifier = (value: identifier_qualified$485_qual
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'NestedIdentifier.qualifier'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'NestedIdentifier.qualifier'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
@@ -151435,8 +151428,8 @@ const pattern_expression_assignment$243_name = (value: pattern_expression_assign
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ObjectAssignmentPattern.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ObjectAssignmentPattern.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ObjectAssignmentPattern.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ObjectAssignmentPattern.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.expression.assignment.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -151448,7 +151441,7 @@ const pattern_expression_assignment$243_name = (value: pattern_expression_assign
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.assignment.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ObjectAssignmentPattern.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ObjectAssignmentPattern.name'));
 		case 'list':
 		case 'pattern.expression.collection.list':
 			return pattern_expression_collection_list$245(value);
@@ -151530,8 +151523,8 @@ const pattern_expression_collection_object$241_properties = (
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ObjectPatternProperties.items'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ObjectPatternProperties.items'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ObjectPatternProperties.items'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ObjectPatternProperties.items'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -151547,7 +151540,7 @@ const pattern_expression_collection_object$241_properties = (
 		return unbuilt('pattern.expression.collection.object.properties', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ObjectPatternProperties.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ObjectPatternProperties.items'));
 		case 'pair':
 		case 'pattern.element.pair':
 			return pattern_element_pair$296(value);
@@ -152230,8 +152223,8 @@ const statement_break$224_label = (value: statement_break$224_label$Item) => {
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'BreakStatement.label'));
-		return b.identifier(admittedWord(value, refusedWords1, 'BreakStatement.label'));
+			return b.identifier(admittedWord(value, refusedWords0, 'BreakStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'BreakStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.break.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -152243,7 +152236,7 @@ const statement_break$224_label = (value: statement_break$224_label$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('statement.break.label', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'BreakStatement.label'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BreakStatement.label'));
 		default:
 			return unbuilt('statement.break.label', value);
 	}
@@ -152256,8 +152249,8 @@ const statement_continue$225_label = (value: statement_continue$225_label$Item) 
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ContinueStatement.label'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ContinueStatement.label'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ContinueStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ContinueStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.continue.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -152269,7 +152262,7 @@ const statement_continue$225_label = (value: statement_continue$225_label$Item) 
 	if (value === null || typeof value !== 'object') return unbuilt('statement.continue.label', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ContinueStatement.label'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ContinueStatement.label'));
 		default:
 			return unbuilt('statement.continue.label', value);
 	}
@@ -152633,8 +152626,8 @@ const statement_export$428_name = (value: statement_export$428_name$Item) => {
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'ExportStatementNamespaceExport.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'ExportStatementNamespaceExport.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ExportStatementNamespaceExport.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ExportStatementNamespaceExport.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.export.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -152646,7 +152639,7 @@ const statement_export$428_name = (value: statement_export$428_name$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('statement.export.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ExportStatementNamespaceExport.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ExportStatementNamespaceExport.name'));
 		default:
 			return unbuilt('statement.export.name', value);
 	}
@@ -163132,8 +163125,8 @@ const type_declaration_type_parameter$343_bounds = (value: type_declaration_type
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'InferType.bounds'));
-				return b.identifier(admittedWord(value, refusedWords1, 'InferType.bounds'));
+					return b.identifier(admittedWord(value, refusedWords0, 'InferType.bounds'));
+				return b.identifier(admittedWord(value, refusedWords0, 'InferType.bounds'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -163174,7 +163167,7 @@ const type_declaration_type_parameter$343_bounds = (value: type_declaration_type
 	if (value === null || typeof value !== 'object') return unbuilt('type.declaration.type_parameter.bounds', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'InferType.bounds'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'InferType.bounds'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -163332,8 +163325,8 @@ const type_declaration_type_parameter$343_name = (value: type_declaration_type_p
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'InferType.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'InferType.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'InferType.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'InferType.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.declaration.type_parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -163345,7 +163338,7 @@ const type_declaration_type_parameter$343_name = (value: type_declaration_type_p
 	if (value === null || typeof value !== 'object') return unbuilt('type.declaration.type_parameter.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'InferType.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'InferType.name'));
 		default:
 			return unbuilt('type.declaration.type_parameter.name', value);
 	}
@@ -163386,8 +163379,8 @@ const type_declaration_type_parameter$397_bounds = (value: type_declaration_type
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'MappedTypeTypeParameter.bounds'));
-				return b.identifier(admittedWord(value, refusedWords1, 'MappedTypeTypeParameter.bounds'));
+					return b.identifier(admittedWord(value, refusedWords0, 'MappedTypeTypeParameter.bounds'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MappedTypeTypeParameter.bounds'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -163428,7 +163421,7 @@ const type_declaration_type_parameter$397_bounds = (value: type_declaration_type
 	if (value === null || typeof value !== 'object') return unbuilt('type.declaration.type_parameter.bounds', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'MappedTypeTypeParameter.bounds'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MappedTypeTypeParameter.bounds'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -163586,8 +163579,8 @@ const type_declaration_type_parameter$397_name = (value: type_declaration_type_p
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'MappedTypeTypeParameter.name'));
-		return b.identifier(admittedWord(value, refusedWords1, 'MappedTypeTypeParameter.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'MappedTypeTypeParameter.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MappedTypeTypeParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.declaration.type_parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -163599,7 +163592,7 @@ const type_declaration_type_parameter$397_name = (value: type_declaration_type_p
 	if (value === null || typeof value !== 'object') return unbuilt('type.declaration.type_parameter.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'MappedTypeTypeParameter.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MappedTypeTypeParameter.name'));
 		default:
 			return unbuilt('type.declaration.type_parameter.name', value);
 	}
@@ -163640,8 +163633,8 @@ const type_expression_binary_logical_and$458_types = (value: type_expression_bin
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'IntersectionTypeList.types'));
-				return b.identifier(admittedWord(value, refusedWords1, 'IntersectionTypeList.types'));
+					return b.identifier(admittedWord(value, refusedWords0, 'IntersectionTypeList.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'IntersectionTypeList.types'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -163682,7 +163675,7 @@ const type_expression_binary_logical_and$458_types = (value: type_expression_bin
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.and.types', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'IntersectionTypeList.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'IntersectionTypeList.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -163853,8 +163846,8 @@ const type_expression_binary_logical_or$456_types = (value: type_expression_bina
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'UnionTypeList.types'));
-				return b.identifier(admittedWord(value, refusedWords1, 'UnionTypeList.types'));
+					return b.identifier(admittedWord(value, refusedWords0, 'UnionTypeList.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UnionTypeList.types'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -163895,7 +163888,7 @@ const type_expression_binary_logical_or$456_types = (value: type_expression_bina
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.or.types', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'UnionTypeList.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'UnionTypeList.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -164148,8 +164141,8 @@ const type_expression_call_import$396_typeArguments$item = (
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
-				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -164190,7 +164183,7 @@ const type_expression_call_import$396_typeArguments$item = (
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.call.import.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Types.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Types.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -164376,8 +164369,8 @@ const type_expression_collection_list$368_element = (value: type_expression_coll
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ArrayType.element'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ArrayType.element'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ArrayType.element'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ArrayType.element'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -164418,7 +164411,7 @@ const type_expression_collection_list$368_element = (value: type_expression_coll
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.collection.list.element', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ArrayType.element'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ArrayType.element'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -164672,8 +164665,8 @@ const type_expression_collection_tuple$369_elements = (value: type_expression_co
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TupleTypeMembers.items'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TupleTypeMembers.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TupleTypeMembers.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TupleTypeMembers.items'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -164720,7 +164713,7 @@ const type_expression_collection_tuple$369_elements = (value: type_expression_co
 		case 'element.tuple.member.optional':
 			return element_tuple_member_optional$335(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TupleTypeMembers.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TupleTypeMembers.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -164911,8 +164904,8 @@ const type_expression_conditional$344_alternative = (value: type_expression_cond
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.alternative'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.alternative'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ConditionalType.alternative'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ConditionalType.alternative'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -164953,7 +164946,7 @@ const type_expression_conditional$344_alternative = (value: type_expression_cond
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.conditional.alternative', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ConditionalType.alternative'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ConditionalType.alternative'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -165139,8 +165132,8 @@ const type_expression_conditional$344_checkType = (value: type_expression_condit
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.checkType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.checkType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ConditionalType.checkType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ConditionalType.checkType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -165181,7 +165174,7 @@ const type_expression_conditional$344_checkType = (value: type_expression_condit
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.conditional.checkType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ConditionalType.checkType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ConditionalType.checkType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -165367,8 +165360,8 @@ const type_expression_conditional$344_consequence = (value: type_expression_cond
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.consequence'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.consequence'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ConditionalType.consequence'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ConditionalType.consequence'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -165409,7 +165402,7 @@ const type_expression_conditional$344_consequence = (value: type_expression_cond
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.conditional.consequence', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ConditionalType.consequence'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ConditionalType.consequence'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -165595,8 +165588,8 @@ const type_expression_conditional$344_extendsType = (value: type_expression_cond
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.extendsType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.extendsType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ConditionalType.extendsType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ConditionalType.extendsType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -165637,7 +165630,7 @@ const type_expression_conditional$344_extendsType = (value: type_expression_cond
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.conditional.extendsType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ConditionalType.extendsType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ConditionalType.extendsType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -165953,8 +165946,8 @@ const type_expression_function$373_returnType = (value: type_expression_function
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'FunctionType.returnType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'FunctionType.returnType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'FunctionType.returnType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'FunctionType.returnType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -165995,7 +165988,7 @@ const type_expression_function$373_returnType = (value: type_expression_function
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'FunctionType.returnType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'FunctionType.returnType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -166268,8 +166261,8 @@ const type_expression_function_constructor$339_type = (value: type_expression_fu
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ConstructorType.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ConstructorType.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ConstructorType.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ConstructorType.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -166310,7 +166303,7 @@ const type_expression_function_constructor$339_type = (value: type_expression_fu
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.constructor.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ConstructorType.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ConstructorType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -166496,8 +166489,8 @@ const type_expression_instantiation$345_type = (value: type_expression_instantia
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords1, 'GenericType.type'));
-		return b.identifier(admittedWord(value, refusedWords1, 'GenericType.type'));
+			return b.identifier(admittedWord(value, refusedWords0, 'GenericType.type'));
+		return b.identifier(admittedWord(value, refusedWords0, 'GenericType.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.instantiation.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -166509,7 +166502,7 @@ const type_expression_instantiation$345_type = (value: type_expression_instantia
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'GenericType.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'GenericType.type'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.type', value);
 		case 'qualified':
@@ -166557,8 +166550,8 @@ const type_expression_instantiation$345_typeArguments$item = (
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
-				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -166599,7 +166592,7 @@ const type_expression_instantiation$345_typeArguments$item = (
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'Types.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Types.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -166785,8 +166778,8 @@ const type_expression_parenthesized$356_type = (value: type_expression_parenthes
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ParenthesizedType.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ParenthesizedType.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ParenthesizedType.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ParenthesizedType.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -166827,7 +166820,7 @@ const type_expression_parenthesized$356_type = (value: type_expression_parenthes
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.parenthesized.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ParenthesizedType.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ParenthesizedType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -167013,8 +167006,8 @@ const type_expression_subscript$353_indexType = (value: type_expression_subscrip
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'LookupType.indexType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'LookupType.indexType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'LookupType.indexType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'LookupType.indexType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -167055,7 +167048,7 @@ const type_expression_subscript$353_indexType = (value: type_expression_subscrip
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.subscript.indexType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'LookupType.indexType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'LookupType.indexType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -167241,8 +167234,8 @@ const type_expression_subscript$353_objectType = (value: type_expression_subscri
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'LookupType.objectType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'LookupType.objectType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'LookupType.objectType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'LookupType.objectType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -167283,7 +167276,7 @@ const type_expression_subscript$353_objectType = (value: type_expression_subscri
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.subscript.objectType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'LookupType.objectType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'LookupType.objectType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -167448,8 +167441,8 @@ const type_expression_unary_keyof$352_type = (value: type_expression_unary_keyof
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'IndexTypeQuery.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'IndexTypeQuery.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'IndexTypeQuery.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'IndexTypeQuery.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -167490,7 +167483,7 @@ const type_expression_unary_keyof$352_type = (value: type_expression_unary_keyof
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.unary.keyof.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'IndexTypeQuery.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'IndexTypeQuery.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -167661,8 +167654,8 @@ const type_expression_unary_readonly$370_type = (value: type_expression_unary_re
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'ReadonlyType.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'ReadonlyType.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ReadonlyType.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ReadonlyType.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -167703,7 +167696,7 @@ const type_expression_unary_readonly$370_type = (value: type_expression_unary_re
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.unary.readonly.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'ReadonlyType.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ReadonlyType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -167851,10 +167844,10 @@ const type_expression_unary_typeof$351_expression = (value: type_expression_unar
 					)
 				) {
 					if (value === 'this') return 281;
-					return b.identifier(admittedWord(value, refusedWords4, 'TypeQuery.expression'));
+					return b.identifier(admittedWord(value, refusedWords3, 'TypeQuery.expression'));
 				}
 				if (value === 'this') return 281;
-				return b.identifier(admittedWord(value, refusedWords4, 'TypeQuery.expression'));
+				return b.identifier(admittedWord(value, refusedWords3, 'TypeQuery.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -167872,7 +167865,7 @@ const type_expression_unary_typeof$351_expression = (value: type_expression_unar
 		case 'identifier':
 			return statesOnly(value, 'this')
 				? 281
-				: identifier$1(admittedStructure(value, refusedWords4, 'TypeQuery.expression'));
+				: identifier$1(admittedStructure(value, refusedWords3, 'TypeQuery.expression'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$348(value);
@@ -167919,8 +167912,8 @@ const type_mapped$401_nameType = (value: type_mapped$Slots['nameType']) => {
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -167961,7 +167954,7 @@ const type_mapped$401_nameType = (value: type_mapped$Slots['nameType']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.nameType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'MappedType.nameType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MappedType.nameType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -168147,8 +168140,8 @@ const type_mapped$401_type = (value: type_mapped$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -168189,7 +168182,7 @@ const type_mapped$401_type = (value: type_mapped$Slots['type']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -168397,8 +168390,8 @@ const type_mapped_mutable$401_nameType = (value: type_mapped_mutable$Slots['name
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -168439,7 +168432,7 @@ const type_mapped_mutable$401_nameType = (value: type_mapped_mutable$Slots['name
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.mutable.nameType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'MappedType.nameType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MappedType.nameType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -168625,8 +168618,8 @@ const type_mapped_mutable$401_type = (value: type_mapped_mutable$Slots['type']) 
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -168667,7 +168660,7 @@ const type_mapped_mutable$401_type = (value: type_mapped_mutable$Slots['type']) 
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.mutable.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -168875,8 +168868,8 @@ const type_mapped_mutable_optional$401_nameType = (value: type_mapped_mutable_op
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -168917,7 +168910,7 @@ const type_mapped_mutable_optional$401_nameType = (value: type_mapped_mutable_op
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.mutable.optional.nameType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'MappedType.nameType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MappedType.nameType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -169103,8 +169096,8 @@ const type_mapped_mutable_optional$401_type = (value: type_mapped_mutable_option
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -169145,7 +169138,7 @@ const type_mapped_mutable_optional$401_type = (value: type_mapped_mutable_option
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.mutable.optional.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -169353,8 +169346,8 @@ const type_mapped_mutable_required$401_nameType = (value: type_mapped_mutable_re
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -169395,7 +169388,7 @@ const type_mapped_mutable_required$401_nameType = (value: type_mapped_mutable_re
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.mutable.required.nameType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'MappedType.nameType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MappedType.nameType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -169581,8 +169574,8 @@ const type_mapped_mutable_required$401_type = (value: type_mapped_mutable_requir
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -169623,7 +169616,7 @@ const type_mapped_mutable_required$401_type = (value: type_mapped_mutable_requir
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.mutable.required.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -169831,8 +169824,8 @@ const type_mapped_optional$401_nameType = (value: type_mapped_optional$Slots['na
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -169873,7 +169866,7 @@ const type_mapped_optional$401_nameType = (value: type_mapped_optional$Slots['na
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.optional.nameType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'MappedType.nameType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MappedType.nameType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -170059,8 +170052,8 @@ const type_mapped_optional$401_type = (value: type_mapped_optional$Slots['type']
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -170101,7 +170094,7 @@ const type_mapped_optional$401_type = (value: type_mapped_optional$Slots['type']
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.optional.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -170309,8 +170302,8 @@ const type_mapped_readonly$401_nameType = (value: type_mapped_readonly$Slots['na
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -170351,7 +170344,7 @@ const type_mapped_readonly$401_nameType = (value: type_mapped_readonly$Slots['na
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.readonly.nameType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'MappedType.nameType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MappedType.nameType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -170537,8 +170530,8 @@ const type_mapped_readonly$401_type = (value: type_mapped_readonly$Slots['type']
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -170579,7 +170572,7 @@ const type_mapped_readonly$401_type = (value: type_mapped_readonly$Slots['type']
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.readonly.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -170787,8 +170780,8 @@ const type_mapped_readonly_optional$401_nameType = (value: type_mapped_readonly_
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -170829,7 +170822,7 @@ const type_mapped_readonly_optional$401_nameType = (value: type_mapped_readonly_
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.readonly.optional.nameType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'MappedType.nameType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MappedType.nameType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -171015,8 +171008,8 @@ const type_mapped_readonly_optional$401_type = (value: type_mapped_readonly_opti
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -171057,7 +171050,7 @@ const type_mapped_readonly_optional$401_type = (value: type_mapped_readonly_opti
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.readonly.optional.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -171267,8 +171260,8 @@ const type_mapped_readonly_required$401_nameType = (value: type_mapped_readonly_
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -171309,7 +171302,7 @@ const type_mapped_readonly_required$401_nameType = (value: type_mapped_readonly_
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.readonly.required.nameType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'MappedType.nameType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MappedType.nameType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -171495,8 +171488,8 @@ const type_mapped_readonly_required$401_type = (value: type_mapped_readonly_requ
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -171537,7 +171530,7 @@ const type_mapped_readonly_required$401_type = (value: type_mapped_readonly_requ
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.readonly.required.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -171747,8 +171740,8 @@ const type_mapped_required$401_nameType = (value: type_mapped_required$Slots['na
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
-				return b.identifier(admittedWord(value, refusedWords1, 'MappedType.nameType'));
+					return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MappedType.nameType'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -171789,7 +171782,7 @@ const type_mapped_required$401_nameType = (value: type_mapped_required$Slots['na
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.required.nameType', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'MappedType.nameType'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MappedType.nameType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -171975,8 +171968,8 @@ const type_mapped_required$401_type = (value: type_mapped_required$Slots['type']
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -172017,7 +172010,7 @@ const type_mapped_required$401_type = (value: type_mapped_required$Slots['type']
 	if (value === null || typeof value !== 'object') return unbuilt('type.mapped.required.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypeAnnotation.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -172225,8 +172218,8 @@ const type_optional$336_type = (value: type_optional$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'OptionalType.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'OptionalType.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'OptionalType.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'OptionalType.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -172267,7 +172260,7 @@ const type_optional$336_type = (value: type_optional$Slots['type']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('type.optional.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'OptionalType.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'OptionalType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -172430,10 +172423,10 @@ const type_predicate$331_parameter = (value: type_predicate$331_parameter$Item) 
 					)
 				) {
 					if (value === 'this') return 281;
-					return b.identifier(admittedWord(value, refusedWords4, 'Asserts.content'));
+					return b.identifier(admittedWord(value, refusedWords3, 'Asserts.content'));
 				}
 				if (value === 'this') return 281;
-				return b.identifier(admittedWord(value, refusedWords4, 'Asserts.content'));
+				return b.identifier(admittedWord(value, refusedWords3, 'Asserts.content'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -172446,7 +172439,7 @@ const type_predicate$331_parameter = (value: type_predicate$331_parameter$Item) 
 	if (value === null || typeof value !== 'object') return unbuilt('type.predicate.parameter', value);
 	switch (value.$path) {
 		case 'identifier':
-			return statesOnly(value, 'this') ? 281 : identifier$1(admittedStructure(value, refusedWords4, 'Asserts.content'));
+			return statesOnly(value, 'this') ? 281 : identifier$1(admittedStructure(value, refusedWords3, 'Asserts.content'));
 		default:
 			return unbuilt('type.predicate.parameter', value);
 	}
@@ -172496,7 +172489,7 @@ const type_predicate$331_parameter$1 = (value: type_predicate$331_parameter$1$It
 					if (value === 'never') return 128;
 					if (value === 'object') return 63;
 					if (value === 'bigint') return 72;
-					return b.identifier(admittedWord(value, refusedWords5, 'TypePredicate.parameter'));
+					return b.identifier(admittedWord(value, refusedWords4, 'TypePredicate.parameter'));
 				}
 				if (value === 'this') return 281;
 				if (value === 'void') return 39;
@@ -172509,7 +172502,7 @@ const type_predicate$331_parameter$1 = (value: type_predicate$331_parameter$1$It
 				if (value === 'never') return 128;
 				if (value === 'object') return 63;
 				if (value === 'bigint') return 72;
-				return b.identifier(admittedWord(value, refusedWords5, 'TypePredicate.parameter'));
+				return b.identifier(admittedWord(value, refusedWords4, 'TypePredicate.parameter'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -172544,7 +172537,7 @@ const type_predicate$331_parameter$1 = (value: type_predicate$331_parameter$1$It
 													? 63
 													: statesOnly(value, 'bigint')
 														? 72
-														: identifier$1(admittedStructure(value, refusedWords5, 'TypePredicate.parameter'));
+														: identifier$1(admittedStructure(value, refusedWords4, 'TypePredicate.parameter'));
 		default:
 			return unbuilt('type.predicate.parameter', value);
 	}
@@ -172585,8 +172578,8 @@ const type_predicate$331_type = (value: type_predicate$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypePredicate.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypePredicate.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypePredicate.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypePredicate.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -172627,7 +172620,7 @@ const type_predicate$331_type = (value: type_predicate$Slots['type']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('type.predicate.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypePredicate.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypePredicate.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -172822,7 +172815,7 @@ const type_predicate$346_parameter = (value: type_predicate$346_parameter$Item) 
 					if (value === 'never') return 128;
 					if (value === 'object') return 63;
 					if (value === 'bigint') return 72;
-					return b.identifier(admittedWord(value, refusedWords5, 'TypePredicate.parameter'));
+					return b.identifier(admittedWord(value, refusedWords4, 'TypePredicate.parameter'));
 				}
 				if (value === 'this') return 281;
 				if (value === 'void') return 39;
@@ -172835,7 +172828,7 @@ const type_predicate$346_parameter = (value: type_predicate$346_parameter$Item) 
 				if (value === 'never') return 128;
 				if (value === 'object') return 63;
 				if (value === 'bigint') return 72;
-				return b.identifier(admittedWord(value, refusedWords5, 'TypePredicate.parameter'));
+				return b.identifier(admittedWord(value, refusedWords4, 'TypePredicate.parameter'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -172870,7 +172863,7 @@ const type_predicate$346_parameter = (value: type_predicate$346_parameter$Item) 
 													? 63
 													: statesOnly(value, 'bigint')
 														? 72
-														: identifier$1(admittedStructure(value, refusedWords5, 'TypePredicate.parameter'));
+														: identifier$1(admittedStructure(value, refusedWords4, 'TypePredicate.parameter'));
 		default:
 			return unbuilt('type.predicate.parameter', value);
 	}
@@ -172911,8 +172904,8 @@ const type_predicate$346_type = (value: type_predicate$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'TypePredicate.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'TypePredicate.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypePredicate.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypePredicate.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -172953,7 +172946,7 @@ const type_predicate$346_type = (value: type_predicate$Slots['type']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('type.predicate.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'TypePredicate.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypePredicate.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -173139,8 +173132,8 @@ const type_rest$337_type = (value: type_rest$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords1, 'RestType.type'));
-				return b.identifier(admittedWord(value, refusedWords1, 'RestType.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'RestType.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RestType.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -173181,7 +173174,7 @@ const type_rest$337_type = (value: type_rest$Slots['type']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('type.rest.type', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'RestType.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'RestType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
