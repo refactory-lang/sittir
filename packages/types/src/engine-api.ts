@@ -4,8 +4,8 @@ import type { Admit, HoldsSource, HoldsTree, Snapshot } from './node-surface.ts'
 import type { IsExactly } from './type-utils.ts';
 import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotModifiers, QuerySlots } from './query.ts';
 import type { PortableCarried, PortableModules, PortableSurface } from './portable.ts';
-import type { File } from './vocabulary/file.ts';
 import type { ReadOf } from './vocabulary/input.ts';
+import type { Read } from './vocabulary/map.ts';
 
 export interface TriviaFacts<Kind extends number = number> {
 	kindName(type: Kind): string | undefined;
@@ -669,7 +669,7 @@ export interface PortableEngine<API extends PortableLanguageAPI> extends EngineI
 	 * and the source did not parse cleanly. A plain `Error` when bytes are not valid UTF-8, whatever `options.errors` is. An ordinary engine's
 	 * `parse` returns the broken tree, and {@link project} reads the parts of it that did parse.
 	 */
-	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => File<API['portable']['map']>;
+	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => Read<API['portable']['map'], 'file'>;
 	/**
 	 * The structure of a node this engine built, or of one another engine of the same language parsed or built. A node the vocabulary can't
 	 * express comes back as itself.
