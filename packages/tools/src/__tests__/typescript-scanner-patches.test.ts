@@ -132,7 +132,7 @@ describe('a line break after `return` ends the statement', () => {
 		const text = `function f() {\n  return\n  ${next}\n}`;
 		const branch = read(ours, text);
 		expect(branch.hasError).toBe(false);
-		expect(branch.tree).toContain('(return_statement (automatic_semicolon)) (expression_statement');
+		expect(branch.tree).toContain('(return_statement terminator: (automatic_semicolon)) statements: (expression_statement');
 	});
 });
 

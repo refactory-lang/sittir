@@ -525,7 +525,7 @@ const THROW_LINE_BREAK_WITNESSES = [
 	{ text: 'throw\nx;\n', form: ['throw', { symbol: '_expressions' }, ';'], kind: 'throw_statement', production: 'ECMAScript ThrowStatement: `throw` [no LineTerminator here] Expression (tsc TS1142)', counterpart: 'throw x\n;\n' }
 ] as const;
 const RETURN_LINE_BREAK_WITNESSES = [
-	{ text: 'function f() {\n  return\n  +x;\n}\n', form: ['return', { symbol: '_expressions' }, ';'], kind: 'return_statement', nodeText: 'return\n  +x;' }
+	{ text: 'function f() {\n  return\n  +x;\n}\n', form: ['return'], kind: 'return_statement', nodeText: 'return' }
 ] as const;
 const RESERVED_NAMES = 'ECMAScript IdentifierReference, BindingIdentifier and LabelIdentifier: no ReservedWord, which `export` and `new` are (tsc TS1359, TS1109)';
 const reservedName = (kind: string, text: string, ...form: readonly WitnessFormItem[]) => ({ text, form, kind, production: RESERVED_NAMES });
@@ -1172,7 +1172,7 @@ export default grammar(enrich(base), wire({
 		primary_expression: reauthored(
 			[
 				['rejects-valid-syntax', USING_IDENTIFIER_WITNESSES],
-				['accepts-invalid-syntax', [...ARROW_CONSTRUCTED, reservedName('primary_expression', 'x = export;\n', 'export'), reservedName('primary_expression', 'x = new;\n', 'new')]]
+				['accepts-invalid-syntax', [...ARROW_CONSTRUCTED, reservedName('assignment_expression', 'x = export;\n', { symbol: 'identifier' }, '=', 'export'), reservedName('assignment_expression', 'x = new;\n', { symbol: 'identifier' }, '=', 'new')]]
 			],
 			($, original) => {
 				const [first, ...rest] = withoutExportAndNewArms(original).members;
@@ -1182,14 +1182,14 @@ export default grammar(enrich(base), wire({
 		_lhs_expression: reauthored(
 			[
 				['rejects-valid-syntax', USING_IDENTIFIER_WITNESSES],
-				['accepts-invalid-syntax', [reservedName('_lhs_expression', '[export] = y;\n', 'export')]]
+				['accepts-invalid-syntax', [reservedName('array_pattern', '[export] = y;\n', '[', 'export', ']')]]
 			],
 			($, original) => {
 				const [first, ...rest] = withoutExportAndNewArms(original).members;
 				return choice(choice(...first.members, alias('using', $.identifier)), ...rest);
 			}
 		),
-		_augmented_assignment_lhs: reauthored('accepts-invalid-syntax', [reservedName('_augmented_assignment_lhs', 'new += 1;\n', 'new')], (_$, original) => withoutExportAndNewArms(original)),
+		_augmented_assignment_lhs: reauthored('accepts-invalid-syntax', [reservedName('augmented_assignment_expression', 'new += 1;\n', 'new', '+=', { symbol: 'expression' })], (_$, original) => withoutExportAndNewArms(original)),
 		assignment_expression: reauthored('accepts-invalid-syntax', USING_ASSIGNMENT_WITNESSES, ($) =>
 			prec.right('assign', seq(field('left', choice($.parenthesized_expression, alias($._lhs_expression, $.lhs_expression))), '=', field('right', $.expression)))
 		),

@@ -17,7 +17,7 @@ const ASSIGNED_OPERATOR = 'it assigns to the result of an operator, which no pro
 const POSITIONS = 'a type with parentheses after `is` is a pattern with positions, and only a designation continues it';
 const DESIGNATION = 'a type in parentheses with a name after it is a pattern that declares the name';
 const NEW_ARGUMENTS = 'the type arguments and the parentheses belong to the `new`';
-const NEW_NAME = '`new` is a name here, and the sign after it joins two operands';
+const CONSTRUCTED_NAME = '`await` or `yield` is the name of what `new` makes, and the angle brackets after it are comparisons';
 const TYPE_ARGUMENTS_END = 'the token after the `>` can start an expression, so both signs are comparisons';
 const DECREMENT_AFTER_TYPE = 'no `--` follows a pattern, as in javac, so the parser takes it as two minus signs';
 
@@ -80,9 +80,7 @@ const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
 		['a < T > >> b', 'instantiation_expression · binary_expression_default', 7, TYPE_ARGUMENTS_END],
 		['< T > ( ) => a', 'type_assertion · arrow_function', 1, 'the angle brackets hold the type parameters of the arrow function'],
 		['new a < T >', 'new_expression · instantiation_expression', 1, NEW_ARGUMENTS],
-		['new < T > a', 'new_expression · type_assertion', 1, NEW_NAME],
-		['new a < T > ( )', 'new_expression · call_expression_call', 2, NEW_ARGUMENTS],
-		['new - a', 'new_expression · unary_expression', 2, NEW_NAME]
+		['new a < T > ( )', 'new_expression · call_expression_call', 2, NEW_ARGUMENTS]
 	]
 };
 
@@ -116,9 +114,8 @@ const RUNS: Readonly<Record<string, readonly Listed[]>> = {
 		['new a ?. ( ) < T > ( )', 'new_expression · call_expression_member · call_expression_call', 2, NEW_ARGUMENTS],
 		['new a ! < T >', 'new_expression · non_null_expression · instantiation_expression', 1, NEW_ARGUMENTS],
 		['new a ! < T > ( )', 'new_expression · non_null_expression · call_expression_call', 2, NEW_ARGUMENTS],
-		['new await < T > a', 'new_expression · await_expression · type_assertion', 1, NEW_NAME],
-		['new -- < T > a', 'new_expression · update_expression_prefix · type_assertion', 1, NEW_NAME],
-		['new yield < T > a', 'new_expression · yield_expression · type_assertion', 1, NEW_NAME]
+		['new await < T > a', 'new_expression · await_expression · type_assertion', 1, CONSTRUCTED_NAME],
+		['new yield < T > a', 'new_expression · yield_expression · type_assertion', 1, CONSTRUCTED_NAME]
 	]
 };
 

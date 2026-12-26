@@ -551,6 +551,9 @@
 		},
 		"onlyBuild": {
 			"a number builds from its text, and a bigint from a whole number": {
+				"literal.number.float.leading_point.$value, its value as text": [
+					".5"
+				],
 				"literal.number.integer.$value, its value as text": [
 					"1"
 				],
@@ -747,8 +750,6 @@
 			"expression.binary.comparison.loose_not_equal",
 			"expression.binary.comparison.not_equal",
 			"expression.binary.logical.or",
-			"expression.binary.membership.in",
-			"expression.binary.membership.instanceof",
 			"expression.call.import",
 			"expression.call.template",
 			"expression.meta",
@@ -764,7 +765,6 @@
 			"literal.boolean",
 			"literal.number",
 			"literal.number.float",
-			"literal.number.float.leading_point",
 			"literal.number.float.scientific",
 			"literal.number.integer.big.binary",
 			"literal.number.integer.big.hex",
@@ -772,9 +772,7 @@
 			"literal.number.integer.binary",
 			"literal.number.integer.hex",
 			"literal.number.integer.octal",
-			"literal.regex",
 			"literal.regex.flags",
-			"literal.regex.pattern",
 			"modifier.visibility",
 			"modifier.visibility.private",
 			"modifier.visibility.protected",

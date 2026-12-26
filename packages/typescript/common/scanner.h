@@ -292,12 +292,12 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
         skip(lexer);
     }
 
-    if (!scan_whitespace_and_comments(lexer, scanned_comment, &line_break)) {
-        return false;
-    }
-
+    bool at_token = scan_whitespace_and_comments(lexer, scanned_comment, &line_break);
     if (valid_symbols[NO_LINE_BREAK] && !valid_symbols[ERROR_RECOVERY]) {
         return true;
+    }
+    if (!at_token) {
+        return false;
     }
 
     // `let` followed by a binding on the next line is a declaration, so the
