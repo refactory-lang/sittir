@@ -28,6 +28,7 @@ describe.each(['arena', 'object'] as const)('a hoisted slot admits its items and
 		using opened = await open();
 		const { build } = opened.e;
 		// @ts-expect-error a suite is not a parameter or the parameters
-		build.functionDefinition({ name: 'f', parameters: build.suiteBlock(build.passStatement), body: build.suiteBlock(build.passStatement) });
+		const fn = build.functionDefinition({ name: 'f', parameters: build.suiteBlock(build.passStatement), body: build.suiteBlock(build.passStatement) });
+		expect(() => String(fn)).toThrow(/suite/);
 	});
 });

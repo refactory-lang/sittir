@@ -10,8 +10,14 @@ import { createEngine } from '@sittir/common';
 
 const { build } = await createEngine(typescript);
 
+enum Status {
+	Ok = 200
+}
+
 export function taken(): void {
 	build.returnStatement(1);
+	build.returnStatement(Status.Ok);
+	build.array(1, Status.Ok);
 	build.returnStatement(false);
 	build.array(1, 10n, true);
 	build.statementBlock(build.returnStatement(1));

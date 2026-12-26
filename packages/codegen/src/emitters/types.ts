@@ -9,7 +9,7 @@ import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDecla
 import { AbstractAssembledCompound, delimiterPreferenceOf, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { assertNever } from '../polymorph-variant.ts';
-import { numberInputTypeOf, numericLeafInputTypes } from './interior.ts';
+import { numberInputTypeOf, numericLeaves } from './interior.ts';
 import { bareInteriorText, kindNumberShape, numericLeafShape } from '../compiler/model/interior.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindRefOf, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef, kindIdType } from './kind-discriminant.ts';
 import { aliasIdsOf, collectKindEntries, findKindEntry, kindNamesById, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -126,11 +126,12 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		scalarEntries.set(scalars.boolean.trueKind, literalType(true));
 		scalarEntries.set(scalars.boolean.falseKind, literalType(false));
 	}
-	for (const [kind, input] of numericLeafInputTypes(nodeMap)) scalarEntries.set(kind, input);
+	const numberBeside = genericType('NumberBeside', typeIdentifier('TSKindId'));
+	for (const [kind, bigints] of numericLeaves(nodeMap)) scalarEntries.set(kind, bigints ? unionType([numberBeside, predefinedType('bigint')]) : numberBeside);
 	for (const kind of leafKinds) {
 		const node = nodeMap.nodes.get(kind);
 		const storage = node === undefined ? undefined : storageNodeOf(node);
-		if (storage?.modelType === 'enum' && storage.values.every((v) => /^\d+$/.test(v))) scalarEntries.set(kind, predefinedType('number'));
+		if (storage?.modelType === 'enum' && storage.values.every((v) => /^\d+$/.test(v))) scalarEntries.set(kind, numberBeside);
 	}
 	lines.item({ kind: 'typeAlias', name: 'LeafScalarMap', exported: true, type: objectType([...scalarEntries].map(([kind, type]) => ({ name: leafMapKey(kind), type }))) });
 
@@ -381,6 +382,7 @@ function internalModule(items: readonly DeclaredItem[], publicTypeNames: readonl
 }
 
 const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
+	'NumberBeside',
 	'AnyUntypedNode',
 	'ConfigOf',
 	'LooseConfigOf',

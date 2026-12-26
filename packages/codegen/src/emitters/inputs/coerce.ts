@@ -44,7 +44,7 @@ export interface SlotFunctionInput {
 	readonly absent: 'given' | 'undefined';
 	readonly emptyIsAbsent: boolean;
 	readonly place?: string;
-	readonly node: 'placed' | 'kindId';
+	readonly lone?: { readonly member: KindRefInput; readonly coercer: string };
 	readonly ids: readonly KindRefInput[];
 	readonly idsPlaced: boolean;
 	readonly number: ScalarResult;

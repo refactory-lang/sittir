@@ -264,7 +264,7 @@ function _resolve_identifier(v: unknown, where: string): any {
 
 function _resolve5(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v.$type;
+	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -292,7 +292,12 @@ function _resolve_predicate_type(v: unknown, where: string): any {
 
 function _resolve_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place5(v);
+	if (isNodeValue(v)) {
+		const placed = F.place5(v);
+		return placed === v && v.$type !== TSKindId.Parameters && !(Symbol.iterator in v)
+			? coerceToParameters(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':

@@ -2997,9 +2997,9 @@ The refusal a loose coercer applies to its input `I`: `NumericInput<I, bare, slo
 
 The runtime test, over the named value, that matches `numberInputType`: the guard a coercer uses to send a JavaScript value through `numberText` rather than treat it as a node or config.
 
-### `packages/codegen/src/emitters/interior.ts::numericLeafInputTypes`
+### `packages/codegen/src/emitters/interior.ts::numericLeaves`
 
-The `numberInputType` of each leaf a bare JavaScript number can resolve to (`numericLeafKinds`), keyed by kind: the entries `LeafScalarMap` types those leaves with.
+Each leaf a bare JavaScript number can resolve to (`numericLeafKinds`), and whether it takes a bigint too: every shape but a float does. `LeafScalarMap` has an entry for each.
 
 ### `packages/codegen/src/emitters/interior.ts::numericLeafKinds`
 
@@ -8846,7 +8846,7 @@ The kinds a slot takes as a tagged config although they have no public loose bui
 
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::slot`
 
-The function for one slot. `ids` are the ids a parse stores there (`slotStoredIds`) and those of the leaves that go inside a kind it holds; any other number is a number. A text goes to the first rule that takes it: a member's text, a leaf's text in lexical order, a keyword branch, then the branch that takes any text, and last the branches that take the text's leaf alone, by default or as a list's item. Where no rule takes a value, the function refuses it and names what the slot takes.
+The function for one slot. `ids` are the ids a parse stores there (`slotStoredIds`) and those of the leaves that go inside a kind it holds; any other number is a number. A text goes to the first rule that takes it: a member's text, a leaf's text in lexical order, a keyword branch, then the branch that takes any text, and last the branches that take the text's leaf alone, by default or as a list's item. Where no rule takes a value, the function refuses it and names what the slot takes; a hidden copy of a kind goes by the name of the kind it was split from. `wrapsLone` asks for `lone`, the wrapping of one node given where a list goes.
 
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::element`
 
@@ -8893,7 +8893,8 @@ One declaration the pinned emitter writes for the slots: a function, a pattern, 
 What one slot does with each type of value.
 
 - `absent`: what a missing value gives. `emptyIsAbsent`: an empty array counts as missing.
-- `place`: the placement function a node goes through. `node` is `kindId` where the slot stores only the node's id.
+- `place`: the placement function a node goes through.
+- `lone`: where the slot holds a wrapper around a list, the wrapper's kind and its loose builder. A node that `place` leaves as it was, and that is neither the wrapper nor a list, goes to that builder as one item. A node that is no item either then stands inside the wrapper, and the render names its kind.
 - `ids`: the kind ids it takes. `idsPlaced`: some of them go inside a kind the slot holds, so ids go through `place` too.
 - `number`, `bigint`, `boolean`: what those values become; `booleans` are the ids for `true` and `false`.
 - `fixed`: texts with an answer of their own. `patterns`: checks in the order they are asked. `text`: any other text.

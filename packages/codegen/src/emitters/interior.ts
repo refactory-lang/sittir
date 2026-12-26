@@ -268,6 +268,6 @@ export function looseRefusal(nodeMap: NodeMap): LooseRefusal {
 	return { signed: [...numericLeafShapes(nodeMap).values()].some((shape) => shape.signed) };
 }
 
-export function numericLeafInputTypes(nodeMap: NodeMap): ReadonlyMap<string, TypeExpression> {
-	return new Map([...numericLeafShapes(nodeMap)].map(([kind, shape]) => [kind, numberInputTypeOf(shape)]));
+export function numericLeaves(nodeMap: NodeMap): ReadonlyMap<string, boolean> {
+	return new Map([...numericLeafShapes(nodeMap)].map(([kind, shape]) => [kind, shape.base !== 'float']));
 }

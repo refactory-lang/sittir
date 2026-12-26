@@ -1,3 +1,4 @@
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { textCheckAccepts, type TextKindCheck } from '@sittir/model/from';
 import type { NodeMap } from '../compiler/types.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -115,7 +116,7 @@ export class SlotFunctions {
 		return this.#withoutCoercer;
 	}
 
-	slot(slot: AssembledNonterminal): SlotFunctionInput {
+	slot(slot: AssembledNonterminal, wrapsLone = false): SlotFunctionInput {
 		const { nodeMap } = this.#ctx;
 		const storage = resolveFieldStorageInfo(slot, nodeMap);
 		const enumerated = storage.kind === 'kindEnum' || storage.kind === 'mixedEnum' ? storage : undefined;
@@ -144,7 +145,7 @@ export class SlotFunctions {
 			absent: enumerated === undefined || (isMultiple(slot) && hasOptionalElements(slot)) ? 'given' : 'undefined',
 			emptyIsAbsent: emptyArrayIsAbsent(slot, this.#ctx, this.#kindEntries),
 			...(place === undefined ? {} : { place }),
-			node: enumOnly && enumerated.spelled === true ? 'kindId' : 'placed',
+			...(wrapsLone && branch !== undefined && this.#hasCoercer(branch) ? { lone: { member: kindRefOf(findKindEntry(this.#kindEntries, branch)!), coercer: this.#coercerOf(branch)! } } : {}),
 			ids: enumOnly ? [] : ids.map((id) => this.#ref(id)),
 			idsPlaced: placedIds.length > 0,
 			number: enumOnly ? 'given' : number,
@@ -157,7 +158,7 @@ export class SlotFunctions {
 			...this.#taggedOf(taken, words),
 			...(onlyBranch === undefined || this.#coercerOf(onlyBranch) === undefined ? {} : { config: this.#taggedResult(onlyBranch, undefined) }),
 			...this.#listOf(target),
-			takes: kinds.length > 0 && !enumOnly ? slotKindNames(slot).join(', ') : members.length > 0 ? `one of ${members.map((member) => (spelled.length > 0 ? asciiJson(member.text) : member.discriminant.replace(/^TSKindId\b/, 'kinds'))).join(', ')}` : 'text'
+			takes: kinds.length > 0 && !enumOnly ? [...new Set(slotKindNames(slot).map((kind) => this.#sourceOf(kind)))].join(', ') : members.length > 0 ? `one of ${members.map((member) => (spelled.length > 0 ? asciiJson(member.text) : member.discriminant.replace(/^TSKindId\b/, 'kinds'))).join(', ')}` : 'text'
 		});
 	}
 
@@ -273,9 +274,14 @@ export class SlotFunctions {
 		const node = kind === undefined ? undefined : this.#nodeMap.nodes.get(kind);
 		const named = node !== undefined && !isNamelessCopy(node);
 		const numbered = [...this.#slots.values()].filter(({ name }) => /^_resolve\d+$/.test(name)).length;
-		const result: SlotFunctionInput = { kind: 'slotFunction', name: this.#name(named ? `_resolve_${inFront(kind!)}` : `_resolve${numbered}`), ...input };
+		const result: SlotFunctionInput = { kind: 'slotFunction', name: this.#name(named ? `_resolve_${inFront(this.#sourceOf(kind!))}` : `_resolve${numbered}`), ...input };
 		this.#slots.set(key, result);
 		return result;
+	}
+
+	#sourceOf(kind: string): string {
+		const source = this.#nodeMap.nodes.get(kind)?.splitFrom;
+		return source === undefined || !isParserHiddenName(kind) ? kind : this.#sourceOf(source);
 	}
 
 	#hasCoercer(kind: string): boolean {

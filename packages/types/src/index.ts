@@ -829,7 +829,7 @@ type NumericLiteralOf<T extends number | bigint, Integer extends boolean> = `${T
 	? NumericRefusal<'a numeric builder takes a non-negative value', T>
 	: T extends number
 		? IsKindConstant<T> extends true
-			? NumericRefusal<'a numeric builder takes a number, not a kind', T>
+			? NumericRefusal<'a numeric builder takes a number, not an enum member', T>
 			: NumberLiteralOf<T, Integer>
 		: T;
 
@@ -842,7 +842,7 @@ type NumberLiteralOf<T extends number, Integer extends boolean> = Integer extend
 	: T;
 
 /**
- * The refusal an integer or float builder applies to a literal argument: `N & NumericLiteral<N, Integer>` is `N` for a text, for a bigint or number that is non-negative (and an integer, and a safe integer, when `Integer`), and for a non-literal `number` or `bigint`. A kind constant is no number. A literal the builder refuses at runtime becomes an object type carrying the reason as its key, so the call fails to type-check and the diagnostic names it.
+ * The refusal an integer or float builder applies to a literal argument: `N & NumericLiteral<N, Integer>` is `N` for a text, for a bigint or number that is non-negative (and an integer, and a safe integer, when `Integer`), and for a non-literal `number` or `bigint`. An enum member is no number: one of the kinds has the same value as a number, and the types can't ask here whose enum it is. A literal the builder refuses at runtime becomes an object type carrying the reason as its key, so the call fails to type-check and the diagnostic names it.
  */
 export type NumericLiteral<N extends string | number | bigint, Integer extends boolean> = N extends string
 	? N
@@ -1166,7 +1166,7 @@ type WidenLeafMembers<T, Scalars, Strings> = T extends {
 	readonly $type: infer K extends number;
 	$text(): string;
 }
-	? Admit<T> | (K extends keyof Strings ? Strings[K] : string) | (K extends keyof Scalars ? BesideKinds<Scalars[K]> : never)
+	? Admit<T> | (K extends keyof Strings ? Strings[K] : string) | (K extends keyof Scalars ? Scalars[K] : never)
 	: never;
 
 /** @internal — the structural node members of a slot union: `$type`-bearing
@@ -1203,6 +1203,7 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 	? never
 	:
 			| TagEachArm<T, Scalars, Strings, Depth, NsMap, Visited>
+			| WidenScalarKindId<KindsOf<T>, Scalars>
 			| (IsSingleType<T> extends true
 					? WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes, Scalars> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
 					: ExceptBagsAndArrays<WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes, Scalars>>);
@@ -1233,6 +1234,13 @@ type BareArmsHeld<T, Scalars, Strings, Depth extends number[], NsMap, Visited ex
  *  reads a bag by its tag alone, so one a neighbour's bare slot would take untagged never gets there; and it hands an
  *  array to the slot's default kind alone, whose arrays come with its {@link BareArray}. */
 type ExceptBagsAndArrays<V> = V extends string | number | bigint | boolean | null | undefined | { readonly $type: unknown } ? V : never;
+
+/**
+ * A number where a loose slot takes one, beside the kind ids `Ids` of its language. Any number fits, and so does a member
+ * of an enum of the caller's own. The language's kinds are named so that the types can refuse one the slot doesn't hold:
+ * at run time it can't be told from a number.
+ */
+export type NumberBeside<Ids extends number> = number & { readonly __besideKinds__?: Ids };
 
 /**
  * A bare array of the items of `T`, which its slot `Key` holds. Among the kinds of a slot it stands for the arrays the
@@ -1312,9 +1320,7 @@ type WidenKindId<I, NsMap> = I extends keyof NsMap ? (NsMap[I] extends { readonl
  *  false keyword kinds) also admits that scalar, the way a text leaf admits
  *  its scalar through `WidenLeafMembers`; the coercer resolves the scalar to
  *  the kind id the slot stores. */
-type WidenScalarKindId<I, Scalars> = I extends keyof Scalars ? BesideKinds<Scalars[I]> : never;
-type BesideKinds<S> = number extends S ? NumberBesideKinds | Exclude<S, number> : S;
-type NumberBesideKinds = number & {};
+type WidenScalarKindId<I, Scalars> = I extends keyof Scalars ? Scalars[I] : never;
 type WidenStringKindId<I, Strings> = I extends keyof Strings ? Strings[I] : never;
 
 // ---------------------------------------------------------------------------

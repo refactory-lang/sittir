@@ -110,7 +110,7 @@ describe.each(engines)("an array as an item that is a kind of one child ($nodeSt
 	const { build } = engine;
 
 	it('is refused, not cut short', () => {
-		expect(() => build.withClauseBare(['a', 'b'] as never, ['c'] as never)).toThrow('WithItem.value: takes _expression_without_named, not ["a","b"]');
-		expect(() => build.withClauseBare([['a', 'b']] as never)).toThrow('WithItem.value: takes _expression_without_named, not ["a","b"]');
+		expect(() => build.withClauseBare(['a', 'b'] as never, ['c'] as never)).toThrow('WithItem.value: takes expression, not ["a","b"]');
+		expect(() => build.withClauseBare([['a', 'b']] as never)).toThrow('WithItem.value: takes expression, not ["a","b"]');
 	});
 });

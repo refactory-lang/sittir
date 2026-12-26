@@ -151,7 +151,15 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 			[['v', unknownType], ['where', stringType]],
 			anyType,
 			when(binary(binary(v, '===', id('undefined')), '||', binary(v, '===', t.null)), ret(item.absent === 'given' ? v : id('undefined'))),
-			when(call(id('isNodeValue'), v), ret(item.node === 'kindId' ? dot(v, '$type') : placedBy(place, v))),
+			when(
+				call(id('isNodeValue'), v),
+				item.lone === undefined
+					? ret(placedBy(place, v))
+					: (block(
+							constant('placed', placedBy(place, v)),
+							ret(ternary(and([binary(id('placed'), '===', v), binary(dot(v, '$type'), '!==', refOf(item.lone.member) as never), t.unaryExpression({ operator: '!', argument: paren(t.binaryExpression.in({ left: dot(id('Symbol'), 'iterator') as never, right: v })) })])!, coerced({ coercer: item.lone.coercer }, v), id('placed')))
+						) as Consequence)
+			),
 			...(cases.length === 0 ? [] : [chosen(t.unaryExpression({ operator: 'typeof', argument: v }), cases)]),
 			ret(call(id('_refuse' satisfies CoerceHelper), v, where, str(item.takes)))
 		);

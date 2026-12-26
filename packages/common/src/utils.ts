@@ -857,6 +857,7 @@ export function isNode(v: unknown): v is AnyUntypedNode {
 
 export function describeValue(v: unknown): string {
 	if (typeof v === 'string') return v;
+	if (typeof v === 'bigint') return `${v}n`;
 	const kind = taggedKindName(v);
 	if (kind !== undefined) return kind;
 	try {

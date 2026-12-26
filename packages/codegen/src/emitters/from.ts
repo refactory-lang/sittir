@@ -50,13 +50,15 @@ export interface EmitFromConfig extends InnerSideCtx {
 const givenTwice = (owner: string, name: string, own: string, held: string): string =>
 	`if (${own} !== undefined && ${held} !== undefined) throw new TypeError(${asciiJson(`${owner}: ${name} given twice, in the options and in the config`)});`;
 
+const ownOr = (at: number, held: string): string => `_own${at} === undefined ? ${held} : _own${at}`;
+
 const heldOption = (name: string): string => (quoteKey(name) === name ? `options?.${name}` : `options?.[${asciiJson(name)}]`);
 
 function mergedOptions(owner: string, keys: readonly string[], indent: string): string[] {
 	const given = keys.map((_, at) => `_own${at} !== undefined`).join(' || ');
 	return [
 		...keys.map((name, at) => `${indent}${givenTwice(owner, name, `_own${at}`, heldOption(name))}`),
-		`${indent}if (${given}) options = { ${keys.map((name, at) => `${quoteKey(name)}: _own${at} ?? ${heldOption(name)}`).join(', ')} } as typeof options;`
+		`${indent}if (${given}) options = { ${keys.map((name, at) => `${quoteKey(name)}: ${ownOr(at, heldOption(name))}`).join(', ')} } as typeof options;`
 	];
 }
 
@@ -613,7 +615,7 @@ function listConfigReads(owner: string, key: string, keys: readonly string[], ow
 		`    ${reads}`,
 		`    if (${wraps}) {`,
 		...keys.map((name, at) => `      ${givenTwice(owner, name, `_own${at}`, optionOf(name))}`),
-		`      return ${again}({ ${keys.map((name, at) => `${quoteKey(name)}: _own${at} ?? ${optionOf(name)}`).join(', ')} }, _items === undefined ? [] : Array.isArray(_items) ? _items : [_items]);`,
+		`      return ${again}({ ${keys.map((name, at) => `${quoteKey(name)}: ${ownOr(at, optionOf(name))}`).join(', ')} }, _items === undefined ? [] : Array.isArray(_items) ? _items : [_items]);`,
 		'    }',
 		'  }'
 	];
@@ -908,12 +910,13 @@ function emitKeywordFrom(node: LeafFromNode): FunctionItem {
 interface ResolvedAs {
 	readonly many?: boolean;
 	readonly presence?: boolean;
+	readonly wrapsLone?: boolean;
 }
 
-function slotValue(value: string, slot: AssembledNonterminal, owner: string, functions: SlotFunctions, { many = isMultiple(slot), presence = true }: ResolvedAs = {}): string {
+function slotValue(value: string, slot: AssembledNonterminal, owner: string, functions: SlotFunctions, { many = isMultiple(slot), presence = true, wrapsLone = false }: ResolvedAs = {}): string {
 	const held = presence ? keywordPresenceKind(slot, functions.nodeMap) : null;
 	if (held !== null) return held === 'boolean' ? `(typeof ${value} === 'string' ? true : ${value})` : value;
-	const { name, absent } = functions.slot(slot);
+	const { name, absent } = functions.slot(slot, wrapsLone);
 	const where = asciiJson(`${owner}.${slot.propertyName}`);
 	if (!many) return `${name}(${value}, ${where})`;
 	const each = `_each(${value}, ${name}, ${where})`;
@@ -922,11 +925,11 @@ function slotValue(value: string, slot: AssembledNonterminal, owner: string, fun
 
 export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChildForFrom>, slot: AssembledNonterminal, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions): string {
 	const { nodeMap } = functions;
-	const body = slotValue(value, slot, owner.typeName, functions);
+	const listed = wrapperChainOfSlot(nodeMap, slot) === undefined ? undefined : hoistedListKind(owner, slot, nodeMap);
+	const body = slotValue(value, slot, owner.typeName, functions, { wrapsLone: listed !== undefined });
 	const emptyDefault = hoistedSlotDefault(slot, nodeMap, kindEntries);
 	const orDefault = (built: string): string => (emptyDefault ? `${built} ?? ${emptyDefault}` : built);
 	if (wrapperChainOfSlot(nodeMap, slot) !== undefined) {
-		const listed = hoistedListKind(owner, slot, nodeMap);
 		if (listed === undefined) return orDefault(body);
 		const list = listed.kind.fromFunctionName;
 		const givenWhole = nestsInArray(listed.kind, nodeMap) && !holdsOwnKind(listed.kind, nodeMap);

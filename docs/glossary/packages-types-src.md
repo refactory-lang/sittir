@@ -3622,6 +3622,10 @@ The generated types carry the ids per slot (`__placedIds__`), from the same deri
 
 The placed ids of the slot that a value given bare for a kind goes to. `BareArms` takes them out at a slot of several kinds unless the slot's own placements name them: the coercer places a word by the slot's placement function, which doesn't look into a kind for a word it doesn't list, so typescript's `arrowFunction({ content: kinds.Undefined })` would find no kind to go to.
 
+### `packages/types/src/index.ts::NumberBeside`
+
+`LeafScalarMap` types the numeric leaves with it. A kind id is a number, so a slot that takes any number would also take the id of a kind it doesn't hold and write it as a number. `KindRefusals` reads `Ids` back from the slot's type and refuses exactly those constants. An enum of the caller's own isn't among them, so its members pass as the numbers they are. The brand is optional and no value has it, so a plain number fits.
+
 ### `packages/types/src/index.ts::BareArray`
 
 Says that a slot of several kinds takes the arrays of one of them, and names the slot of that kind the items go to. The types can't find that kind by themselves: which kind an array builds is a fact of the slot, and an interface names only the kinds the slot holds. So the generator writes it, in `__looseHints__` and in the slot type of a list's arguments. It is a marker with one phantom field, and `WidenBareArrays` replaces it, so no value ever has it.

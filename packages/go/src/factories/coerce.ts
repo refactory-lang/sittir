@@ -341,7 +341,12 @@ function _resolve_var_spec(v: unknown, where: string): any {
 
 function _resolve_type_parameter_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place5(v);
+	if (isNodeValue(v)) {
+		const placed = F.place5(v);
+		return placed === v && v.$type !== TSKindId.TypeParameterList && !(Symbol.iterator in v)
+			? coerceToTypeParameterList(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -363,7 +368,12 @@ function _resolve_type_parameter_list(v: unknown, where: string): any {
 
 function _resolve_parameter_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place6(v);
+	if (isNodeValue(v)) {
+		const placed = F.place6(v);
+		return placed === v && v.$type !== TSKindId.ParameterList && !(Symbol.iterator in v)
+			? coerceToParameterList(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -457,7 +467,12 @@ function _resolve_type_parameter_declarations(v: unknown, where: string): any {
 
 function _resolve_type_constraint(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place10(v);
+	if (isNodeValue(v)) {
+		const placed = F.place10(v);
+		return placed === v && v.$type !== TSKindId.TypeConstraint && !(Symbol.iterator in v)
+			? coerceToTypeConstraint(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -608,7 +623,12 @@ function _resolve10(v: unknown, where: string): any {
 
 function _resolve_type_arguments(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place13(v);
+	if (isNodeValue(v)) {
+		const placed = F.place13(v);
+		return placed === v && v.$type !== TSKindId.TypeArguments && !(Symbol.iterator in v)
+			? coerceToTypeArguments(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -850,7 +870,12 @@ function _resolve_receive_statement_group(v: unknown, where: string): any {
 
 function _resolve_expression_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place21(v);
+	if (isNodeValue(v)) {
+		const placed = F.place21(v);
+		return placed === v && v.$type !== TSKindId.ExpressionList && !(Symbol.iterator in v)
+			? coerceToExpressionList(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -880,7 +905,7 @@ function _resolve_expression_list(v: unknown, where: string): any {
 
 function _resolve12(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v.$type;
+	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1219,6 +1244,42 @@ function _resolve15(v: unknown, where: string): any {
 	return _refuse(v, where, 'expression_case, default_case');
 }
 
+function _resolve_expression_list2(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) {
+		const placed = F.place21(v);
+		return placed === v && v.$type !== TSKindId.ExpressionList && !(Symbol.iterator in v)
+			? coerceToExpressionList(v as never)
+			: placed;
+	}
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.Nil:
+				case TSKindId.True:
+				case TSKindId.False:
+				case TSKindId.Iota:
+				case TSKindId.IntLiteralArm2:
+					return F.place21(v);
+			}
+			return coerceToExpressionList(v as never);
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToExpressionList(v as never);
+		case 'object':
+			if (Array.isArray(v) && v.length === 0) return undefined;
+			if (Array.isArray(v)) return coerceToExpressionList(_only(v) as never);
+			if ('$type' in v) {
+				const tagged = _tagged30(v, where);
+				if (tagged !== undefined) return F.place21(tagged);
+				break;
+			}
+			return coerceToExpressionList(v as never);
+	}
+	return _refuse(v, where, 'expression_list');
+}
+
 function _resolve16(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place25(v);
@@ -1437,7 +1498,10 @@ function _resolve20(v: unknown, where: string): any {
 
 function _resolve_types(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place30(v);
+	if (isNodeValue(v)) {
+		const placed = F.place30(v);
+		return placed === v && v.$type !== TSKindId.Types && !(Symbol.iterator in v) ? coerceToTypes(v as never) : placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -1481,7 +1545,12 @@ function _resolve21(v: unknown, where: string): any {
 
 function _resolve_literal_value(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place31(v);
+	if (isNodeValue(v)) {
+		const placed = F.place31(v);
+		return placed === v && v.$type !== TSKindId.LiteralValue && !(Symbol.iterator in v)
+			? coerceToLiteralValue(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -1596,7 +1665,12 @@ function _resolve22(v: unknown, where: string): any {
 
 function _resolve_literal_element(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place34(v);
+	if (isNodeValue(v)) {
+		const placed = F.place34(v);
+		return placed === v && v.$type !== TSKindId.LiteralElement && !(Symbol.iterator in v)
+			? coerceToLiteralElement(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -1626,7 +1700,7 @@ function _resolve_literal_element(v: unknown, where: string): any {
 
 function _resolve23(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v.$type;
+	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1654,7 +1728,7 @@ function _resolve23(v: unknown, where: string): any {
 
 function _resolve24(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v.$type;
+	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1912,7 +1986,12 @@ function _resolve_special_argument_list(v: unknown, where: string): any {
 
 function _resolve_type_arguments1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place13(v);
+	if (isNodeValue(v)) {
+		const placed = F.place13(v);
+		return placed === v && v.$type !== TSKindId.TypeArguments && !(Symbol.iterator in v)
+			? coerceToTypeArguments(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -1934,7 +2013,12 @@ function _resolve_type_arguments1(v: unknown, where: string): any {
 
 function _resolve_argument_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place39(v);
+	if (isNodeValue(v)) {
+		const placed = F.place39(v);
+		return placed === v && v.$type !== TSKindId.ArgumentList && !(Symbol.iterator in v)
+			? coerceToArgumentList(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -2069,7 +2153,12 @@ function _resolve32(v: unknown, where: string): any {
 
 function _resolve_import_specs(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place42(v);
+	if (isNodeValue(v)) {
+		const placed = F.place42(v);
+		return placed === v && v.$type !== TSKindId.ImportSpecs && !(Symbol.iterator in v)
+			? coerceToImportSpecs(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -2128,7 +2217,12 @@ function _resolve_const_spec(v: unknown, where: string): any {
 
 function _resolve_type_declaration_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place43(v);
+	if (isNodeValue(v)) {
+		const placed = F.place43(v);
+		return placed === v && v.$type !== TSKindId.TypeDeclarationElements && !(Symbol.iterator in v)
+			? coerceToTypeDeclarationElements(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -2171,7 +2265,12 @@ function _resolve_type_declaration_group(v: unknown, where: string): any {
 
 function _resolve_field_declarations(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place45(v);
+	if (isNodeValue(v)) {
+		const placed = F.place45(v);
+		return placed === v && v.$type !== TSKindId.FieldDeclarations && !(Symbol.iterator in v)
+			? coerceToFieldDeclarations(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -2211,7 +2310,12 @@ function _resolve33(v: unknown, where: string): any {
 
 function _resolve_interface_elems(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place46(v);
+	if (isNodeValue(v)) {
+		const placed = F.place46(v);
+		return placed === v && v.$type !== TSKindId.InterfaceElems && !(Symbol.iterator in v)
+			? coerceToInterfaceElems(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -2254,7 +2358,12 @@ function _resolve_empty_labeled_statement(v: unknown, where: string): any {
 
 function _resolve_statements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place48(v);
+	if (isNodeValue(v)) {
+		const placed = F.place48(v);
+		return placed === v && v.$type !== TSKindId.Statements && !(Symbol.iterator in v)
+			? coerceToStatements(v as never)
+			: placed;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -2314,7 +2423,7 @@ function _resolve_statement_list_group(v: unknown, where: string): any {
 
 function _resolve34(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v.$type;
+	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -4565,7 +4674,7 @@ export function coerceToVarSpecList(...input: T.VarSpecList.LooseArgs): ReturnTy
 			if (_own0 !== undefined && options.separator !== undefined)
 				throw new TypeError('var_spec_list: separator given twice, in the options and in the config');
 			return (coerceToVarSpecList as (...args: readonly unknown[]) => ReturnType<typeof F.buildVarSpecList>)(
-				{ separator: _own0 ?? options.separator },
+				{ separator: _own0 === undefined ? options.separator : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -5644,7 +5753,7 @@ export function coerceToTypeSwitchStatement(
 		alias:
 			Array.isArray(input.alias) && input.alias.length > 0
 				? coerceToExpressionList(...(input.alias as unknown as Parameters<typeof coerceToExpressionList>))
-				: _resolve_expression_list1(input.alias, 'TypeSwitchStatement.alias'),
+				: _resolve_expression_list2(input.alias, 'TypeSwitchStatement.alias'),
 		value: _resolve_expression(input.value, 'TypeSwitchStatement.value'),
 		elements: _each(input.elements, _resolve16, 'TypeSwitchStatement.elements')
 	});
@@ -5908,7 +6017,8 @@ export function coerceToTypeConversionExpression(
 		const { trailingComma: _own0 } = _config;
 		if (_own0 !== undefined && options?.trailingComma !== undefined)
 			throw new TypeError('type_conversion_expression: trailingComma given twice, in the options and in the config');
-		if (_own0 !== undefined) options = { trailingComma: _own0 ?? options?.trailingComma } as typeof options;
+		if (_own0 !== undefined)
+			options = { trailingComma: _own0 === undefined ? options?.trailingComma : _own0 } as typeof options;
 	}
 	if (!_isLooseConfig<T.TypeConversionExpression.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.TypeConversionExpression, input);
@@ -7017,7 +7127,7 @@ export function coerceToImportSpecs(...input: T.ImportSpecs.LooseArgs): ReturnTy
 			if (_own0 !== undefined && options.separator !== undefined)
 				throw new TypeError('import_specs: separator given twice, in the options and in the config');
 			return (coerceToImportSpecs as (...args: readonly unknown[]) => ReturnType<typeof F.buildImportSpecs>)(
-				{ separator: _own0 ?? options.separator },
+				{ separator: _own0 === undefined ? options.separator : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7058,7 +7168,7 @@ export function coerceToTypeParameterDeclarations(
 					...args: readonly unknown[]
 				) => ReturnType<typeof F.buildTypeParameterDeclarations>
 			)(
-				{ delimiter: _own0 ?? options.delimiter },
+				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7102,7 +7212,7 @@ export function coerceToParameterListElements(
 					...args: readonly unknown[]
 				) => ReturnType<typeof F.buildParameterListElements>
 			)(
-				{ delimiter: _own0 ?? options.delimiter },
+				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7143,7 +7253,7 @@ export function coerceToTypeDeclarationElements(
 					...args: readonly unknown[]
 				) => ReturnType<typeof F.buildTypeDeclarationElements>
 			)(
-				{ separator: _own0 ?? options.separator },
+				{ separator: _own0 === undefined ? options.separator : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7178,7 +7288,7 @@ export function coerceToTypeElems(...input: T.TypeElems.LooseArgs): ReturnType<t
 			if (_own0 !== undefined && options.delimiter !== undefined)
 				throw new TypeError('type_elems: delimiter given twice, in the options and in the config');
 			return (coerceToTypeElems as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypeElems>)(
-				{ delimiter: _own0 ?? options.delimiter },
+				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7217,7 +7327,7 @@ export function coerceToFieldDeclarations(
 			return (
 				coerceToFieldDeclarations as (...args: readonly unknown[]) => ReturnType<typeof F.buildFieldDeclarations>
 			)(
-				{ separator: _own0 ?? options.separator },
+				{ separator: _own0 === undefined ? options.separator : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7252,7 +7362,7 @@ export function coerceToInterfaceElems(...input: T.InterfaceElems.LooseArgs): Re
 			if (_own0 !== undefined && options.separator !== undefined)
 				throw new TypeError('interface_elems: separator given twice, in the options and in the config');
 			return (coerceToInterfaceElems as (...args: readonly unknown[]) => ReturnType<typeof F.buildInterfaceElems>)(
-				{ separator: _own0 ?? options.separator },
+				{ separator: _own0 === undefined ? options.separator : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7287,7 +7397,7 @@ export function coerceToStatements(...input: T.Statements.LooseArgs): ReturnType
 			if (_own0 !== undefined && options.separator !== undefined)
 				throw new TypeError('statements: separator given twice, in the options and in the config');
 			return (coerceToStatements as (...args: readonly unknown[]) => ReturnType<typeof F.buildStatements>)(
-				{ separator: _own0 ?? options.separator },
+				{ separator: _own0 === undefined ? options.separator : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7375,7 +7485,7 @@ export function coerceToArgumentListElements(
 			return (
 				coerceToArgumentListElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildArgumentListElements>
 			)(
-				{ delimiter: _own0 ?? options.delimiter },
+				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7410,7 +7520,7 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 			if (_own0 !== undefined && options.delimiter !== undefined)
 				throw new TypeError('types: delimiter given twice, in the options and in the config');
 			return (coerceToTypes as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypes>)(
-				{ delimiter: _own0 ?? options.delimiter },
+				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7449,7 +7559,7 @@ export function coerceToLiteralValueElements(
 			return (
 				coerceToLiteralValueElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildLiteralValueElements>
 			)(
-				{ delimiter: _own0 ?? options.delimiter },
+				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7525,7 +7635,7 @@ export function coerceToConstDeclarationArm(
 			return (
 				coerceToConstDeclarationArm as (...args: readonly unknown[]) => ReturnType<typeof F.buildConstDeclarationArm>
 			)(
-				{ separator: _own0 ?? options.separator },
+				{ separator: _own0 === undefined ? options.separator : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
@@ -7568,7 +7678,7 @@ export function coerceToVarSpecArm(input: T.VarSpecArm.Loose): ReturnType<typeof
 		value:
 			Array.isArray(input.value) && input.value.length > 0
 				? coerceToExpressionList(...(input.value as unknown as Parameters<typeof coerceToExpressionList>))
-				: _resolve_expression_list1(input.value, 'VarSpecArm.value')
+				: _resolve_expression_list2(input.value, 'VarSpecArm.value')
 	});
 }
 
@@ -7762,7 +7872,8 @@ export function coerceToSpecialArgumentListGroup(
 		const { trailingComma: _own0 } = _config;
 		if (_own0 !== undefined && options?.trailingComma !== undefined)
 			throw new TypeError('special_argument_list_group: trailingComma given twice, in the options and in the config');
-		if (_own0 !== undefined) options = { trailingComma: _own0 ?? options?.trailingComma } as typeof options;
+		if (_own0 !== undefined)
+			options = { trailingComma: _own0 === undefined ? options?.trailingComma : _own0 } as typeof options;
 	}
 	if (!_isLooseConfig<T.SpecialArgumentListGroup.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.SpecialArgumentListGroup, input);
