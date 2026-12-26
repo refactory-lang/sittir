@@ -14,6 +14,7 @@ import type {
 import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
+	recordBuilders,
 	admitChildren,
 	hoistedWith,
 	hoistRead,
@@ -61,6 +62,195 @@ export const _leafRe_buildStringContentText = /^(?:(?:[^"\\\n]+))$/u;
 export const _slotRe_buildEscapeSequence_content = /^(?:(?:[^\x0A]))$/u;
 export const _slotRe_buildComment_content = /^(?:(?:[^\x0A]*))$/u;
 
+export function placeEach<A extends readonly unknown[]>(items: A, place: (item: unknown) => unknown): A {
+	let placed: unknown[] | undefined;
+	for (let i = 0; i < items.length; i++) {
+		const item = place(items[i]);
+		if (item !== items[i]) (placed ??= [...items])[i] = item;
+	}
+	return (placed ?? items) as A;
+}
+
+export function placeDefinition<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.String:
+			return (
+				recordBuilders<{ readonly buildAnonymousNode: typeof buildAnonymousNode }>()?.buildAnonymousNode ??
+				buildAnonymousNode
+			)({ name: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place0<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StringContent:
+			return value;
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringContentText:
+			return (
+				recordBuilders<{ readonly buildStringContent: typeof buildStringContent }>()?.buildStringContent ??
+				buildStringContent
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place1<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImmediateIdentifier:
+			return (recordBuilders<{ readonly buildCapture: typeof buildCapture }>()?.buildCapture ?? buildCapture)(
+				value as never
+			) as T;
+		case TSKindId.StringContent:
+			return (recordBuilders<{ readonly buildString: typeof buildString }>()?.buildString ?? buildString)(
+				value as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeListElement<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Capture:
+		case TSKindId.ListElementQuantifier:
+			return value;
+		case TSKindId.ImmediateIdentifier:
+			return (recordBuilders<{ readonly buildCapture: typeof buildCapture }>()?.buildCapture ?? buildCapture)(
+				value as never
+			) as T;
+		case TSKindId.Star:
+		case TSKindId.Plus:
+		case TSKindId.Qmark:
+			return (
+				recordBuilders<{ readonly buildListElementQuantifier: typeof buildListElementQuantifier }>()
+					?.buildListElementQuantifier ?? buildListElementQuantifier
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place2<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.GroupingGroup:
+			return value;
+		case TSKindId.String:
+		case TSKindId.List:
+		case TSKindId.Grouping:
+		case TSKindId.MissingNode:
+		case TSKindId.AnonymousNode:
+		case TSKindId.FieldDefinition:
+		case TSKindId.Predicate:
+		case TSKindId.GroupExpressionArm:
+		case TSKindId.NamedNodePlain:
+		case TSKindId.NamedNodeSupertyped:
+			return (
+				recordBuilders<{ readonly buildGroupingGroup: typeof buildGroupingGroup }>()?.buildGroupingGroup ??
+				buildGroupingGroup
+			)({ groupExpression: place6(value) } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place3<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.String:
+			return value;
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringContentText:
+		case TSKindId.StringContent:
+			return (recordBuilders<{ readonly buildString: typeof buildString }>()?.buildString ?? buildString)(
+				place0(value) as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place4<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.String:
+			return value;
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringContentText:
+		case TSKindId.StringContent:
+			return (recordBuilders<{ readonly buildString: typeof buildString }>()?.buildString ?? buildString)(
+				place0(value) as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place5<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Parameters:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ImmediateIdentifier:
+		case TSKindId.Capture:
+		case TSKindId.String:
+		case TSKindId.StringContent:
+			return (
+				recordBuilders<{ readonly buildParameters: typeof buildParameters }>()?.buildParameters ?? buildParameters
+			)(place1(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place6<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.String:
+			return (
+				recordBuilders<{ readonly buildAnonymousNode: typeof buildAnonymousNode }>()?.buildAnonymousNode ??
+				buildAnonymousNode
+			)({ name: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place7<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.String:
+			return (
+				recordBuilders<{ readonly buildAnonymousNode: typeof buildAnonymousNode }>()?.buildAnonymousNode ??
+				buildAnonymousNode
+			)({ name: value } as never) as T;
+		case TSKindId.Identifier:
+			return (
+				recordBuilders<{ readonly buildNegatedField: typeof buildNegatedField }>()?.buildNegatedField ??
+				buildNegatedField
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place8<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImmediateIdentifier:
+		case TSKindId.ImmediateString:
+			return value;
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringContentText:
+		case TSKindId.StringContent:
+			return (
+				recordBuilders<{ readonly buildImmediateString: typeof buildImmediateString }>()?.buildImmediateString ??
+				buildImmediateString
+			)(place0(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
 export function buildProgram(): T.EmptyProgram;
 export function buildProgram<A extends Admit<T.Definition[]>>(...children: A & RefuseUndeclared<A>): T.Program.Bound;
 export function buildProgram<V extends ListItems<Admit<T.Definition[]>>>(
@@ -100,7 +290,7 @@ function buildProgram$with(node: Held, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'definitions':
 			return applySetter(args, (...vs: Admit<T.Definition>[]) =>
-				rebuilt(node, handle, () => buildProgram(...restItems(vs)))
+				rebuilt(node, handle, () => buildProgram(...placeEach(restItems(vs), placeDefinition)))
 			);
 	}
 	throw new Error(`program has no $with.${setter}`);
@@ -344,9 +534,10 @@ function buildString$with(node: Held, setter: string, args: readonly unknown[]):
 				'_string_content',
 				'contents',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -371,7 +562,8 @@ function buildString$with(node: Held, setter: string, args: readonly unknown[]):
 							? undefined
 							: (buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.StringContent
+				[TSKindId.StringContent],
+				[TSKindId.StringContent]
 			);
 	}
 	throw new Error(`string has no $with.${setter}`);
@@ -455,9 +647,10 @@ function buildImmediateString$with(node: Held, setter: string, args: readonly un
 				'_string_content',
 				'contents',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -482,7 +675,8 @@ function buildImmediateString$with(node: Held, setter: string, args: readonly un
 							? undefined
 							: (buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.StringContent
+				[TSKindId.StringContent],
+				[TSKindId.StringContent]
 			);
 	}
 	throw new Error(`immediate_string has no $with.${setter}`);
@@ -617,7 +811,7 @@ function buildParameters$with(node: Held, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>) =>
-				rebuilt(node, handle, () => buildParameters(...restItems(vs)))
+				rebuilt(node, handle, () => buildParameters(...placeEach(restItems(vs), place1)))
 			);
 	}
 	throw new Error(`parameters has no $with.${setter}`);
@@ -720,11 +914,13 @@ function buildList$with(node: Held, setter: string, args: readonly unknown[]): u
 	switch (setter) {
 		case 'definitions':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Definition>>) =>
-				rebuilt(node, handle, () => buildList({ ...config, definitions: restItems(values) }))
+				rebuilt(node, handle, () =>
+					buildList({ ...config, definitions: placeEach(restItems(values), placeDefinition) })
+				)
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildList({ ...config, elements: restItems(values) }))
+				rebuilt(node, handle, () => buildList({ ...config, elements: placeEach(restItems(values), placeListElement) }))
 			);
 	}
 	throw new Error(`list has no $with.${setter}`);
@@ -795,13 +991,15 @@ function buildGrouping$with(node: Held, setter: string, args: readonly unknown[]
 						args,
 						{ slot: 'groupingGroups', keys: ['groupExpression', 'anchor'], make: buildGroupingGroup },
 						(...values: Admit<NonEmptyArray<T.GroupingGroup>>) =>
-							buildGrouping({ ...config, groupingGroups: restItems(values) })
+							buildGrouping({ ...config, groupingGroups: placeEach(restItems(values), place2) })
 					)
 				)
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildGrouping({ ...config, elements: restItems(values) }))
+				rebuilt(node, handle, () =>
+					buildGrouping({ ...config, elements: placeEach(restItems(values), placeListElement) })
+				)
 			);
 	}
 	throw new Error(`grouping has no $with.${setter}`);
@@ -862,12 +1060,31 @@ function buildMissingNode$with(node: Held, setter: string, args: readonly unknow
 	const config = node[INPUT] as T.MissingNode.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value?: Admit<T.Identifier | T.String>) =>
-				rebuilt(node, handle, () => buildMissingNode({ ...config, name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.String as const,
+							items: 'stringContent',
+							optional: true,
+							empty: () => buildString(),
+							make: buildString,
+							arrays: true,
+							inner: TSKindId.StringContent,
+							alone: [TSKindId.StringContent]
+						},
+						(value?: Admit<T.Identifier | T.String>) => buildMissingNode({ ...config, name: place3(value) })
+					)
+				)
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildMissingNode({ ...config, elements: restItems(values) }))
+				rebuilt(node, handle, () =>
+					buildMissingNode({ ...config, elements: placeEach(restItems(values), placeListElement) })
+				)
 			);
 	}
 	throw new Error(`missing_node has no $with.${setter}`);
@@ -925,12 +1142,31 @@ function buildAnonymousNode$with(node: Held, setter: string, args: readonly unkn
 	const config = node[INPUT] as T.AnonymousNode.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.AnonymousNode.Config>['name']>) =>
-				rebuilt(node, handle, () => buildAnonymousNode({ ...config, name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.String as const,
+							items: 'stringContent',
+							optional: false,
+							make: buildString,
+							arrays: true,
+							inner: TSKindId.StringContent,
+							alone: [TSKindId.StringContent]
+						},
+						(value: Admit<NonNullable<T.AnonymousNode.Config>['name']>) =>
+							buildAnonymousNode({ ...config, name: place4(value) })
+					)
+				)
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildAnonymousNode({ ...config, elements: restItems(values) }))
+				rebuilt(node, handle, () =>
+					buildAnonymousNode({ ...config, elements: placeEach(restItems(values), placeListElement) })
+				)
 			);
 	}
 	throw new Error(`anonymous_node has no $with.${setter}`);
@@ -999,7 +1235,7 @@ function buildFieldDefinition$with(node: Held, setter: string, args: readonly un
 			);
 		case 'definition':
 			return applySetter(args, (value: Admit<T.Definition>) =>
-				rebuilt(node, handle, () => buildFieldDefinition({ ...config, definition: value }))
+				rebuilt(node, handle, () => buildFieldDefinition({ ...config, definition: placeDefinition(value) }))
 			);
 	}
 	throw new Error(`field_definition has no $with.${setter}`);
@@ -1135,9 +1371,10 @@ function buildPredicate$with(node: Held, setter: string, args: readonly unknown[
 				'_parameters',
 				'elements',
 				true,
+				true,
 				undefined,
 				handle,
-				restItems(args),
+				args,
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1149,7 +1386,8 @@ function buildPredicate$with(node: Held, setter: string, args: readonly unknown[
 									kind: TSKindId.Parameters as const,
 									items: 'elements',
 									optional: true,
-									make: buildParameters
+									make: (...items: never[]) =>
+										(buildParameters as unknown as (...items: never[]) => never)(...placeEach(items, place1))
 								},
 								(value?: Admit<NonNullable<T.Predicate.Config>['parameters']>) =>
 									buildPredicate({ ...config, parameters: value })
@@ -1161,9 +1399,12 @@ function buildPredicate$with(node: Held, setter: string, args: readonly unknown[
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildParameters as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (buildParameters as unknown as (...items: never[]) => never)(...(placeEach(v, place1) as never[])))(
+						args
+					)
 				],
-				TSKindId.Parameters
+				[TSKindId.Parameters],
+				[TSKindId.Parameters]
 			);
 	}
 	throw new Error(`predicate has no $with.${setter}`);
@@ -1289,11 +1530,11 @@ function buildGroupExpressionArm$with(node: Held, setter: string, args: readonly
 	switch (setter) {
 		case 'left':
 			return applySetter(args, (value: Admit<T.Definition | T.GroupExpressionArm>) =>
-				rebuilt(node, handle, () => buildGroupExpressionArm({ ...config, left: value }))
+				rebuilt(node, handle, () => buildGroupExpressionArm({ ...config, left: place6(value) }))
 			);
 		case 'right':
 			return applySetter(args, (value: Admit<T.Definition | T.GroupExpressionArm>) =>
-				rebuilt(node, handle, () => buildGroupExpressionArm({ ...config, right: value }))
+				rebuilt(node, handle, () => buildGroupExpressionArm({ ...config, right: place6(value) }))
 			);
 	}
 	throw new Error(`group_expression_arm has no $with.${setter}`);
@@ -1358,11 +1599,11 @@ function buildNamedNodeExpressionArm$with(node: Held, setter: string, args: read
 	switch (setter) {
 		case 'left':
 			return applySetter(args, (value: Admit<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>) =>
-				rebuilt(node, handle, () => buildNamedNodeExpressionArm({ ...config, left: value }))
+				rebuilt(node, handle, () => buildNamedNodeExpressionArm({ ...config, left: place7(value) }))
 			);
 		case 'right':
 			return applySetter(args, (value: Admit<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>) =>
-				rebuilt(node, handle, () => buildNamedNodeExpressionArm({ ...config, right: value }))
+				rebuilt(node, handle, () => buildNamedNodeExpressionArm({ ...config, right: place7(value) }))
 			);
 	}
 	throw new Error(`named_node_expression_arm has no $with.${setter}`);
@@ -1425,7 +1666,7 @@ function buildGroupingGroup$with(node: Held, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'groupExpression':
 			return applySetter(args, (value: Admit<T.Definition | T.GroupExpressionArm>) =>
-				rebuilt(node, handle, () => buildGroupingGroup({ ...config, groupExpression: value }))
+				rebuilt(node, handle, () => buildGroupingGroup({ ...config, groupExpression: place6(value) }))
 			);
 		case 'anchor':
 			return applySetter(args, (value?: Admit<NonNullable<T.GroupingGroup.Config>['anchor']>) =>
@@ -1513,7 +1754,9 @@ function buildNamedNodePlain$with(node: Held, setter: string, args: readonly unk
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildNamedNodePlain({ ...config, elements: restItems(values) }))
+				rebuilt(node, handle, () =>
+					buildNamedNodePlain({ ...config, elements: placeEach(restItems(values), placeListElement) })
+				)
 			);
 	}
 	throw new Error(`named_node_plain has no $with.${setter}`);
@@ -1606,8 +1849,25 @@ function buildNamedNodeSupertyped$with(node: Held, setter: string, args: readonl
 				rebuilt(node, handle, () => buildNamedNodeSupertyped({ ...config, supertype: value }))
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.ImmediateIdentifier | T.ImmediateString>) =>
-				rebuilt(node, handle, () => buildNamedNodeSupertyped({ ...config, name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.ImmediateString as const,
+							items: 'stringContent',
+							optional: false,
+							make: buildImmediateString,
+							arrays: true,
+							inner: TSKindId.StringContent,
+							alone: [TSKindId.StringContent]
+						},
+						(value: Admit<T.ImmediateIdentifier | T.ImmediateString>) =>
+							buildNamedNodeSupertyped({ ...config, name: place8(value) })
+					)
+				)
 			);
 		case 'namedNodeGroup':
 			return applySetter(args, (value?: Admit<T.NamedNodeGroup>) =>
@@ -1615,7 +1875,9 @@ function buildNamedNodeSupertyped$with(node: Held, setter: string, args: readonl
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildNamedNodeSupertyped({ ...config, elements: restItems(values) }))
+				rebuilt(node, handle, () =>
+					buildNamedNodeSupertyped({ ...config, elements: placeEach(restItems(values), placeListElement) })
+				)
 			);
 	}
 	throw new Error(`named_node_supertyped has no $with.${setter}`);
@@ -1707,7 +1969,7 @@ function buildNamedNodeGroupChildren$with(node: Held, setter: string, args: read
 						args,
 						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
 						(...values: Admit<NonEmptyArray<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>>) =>
-							buildNamedNodeGroupChildren({ ...config, namedNodeExpressions: restItems(values) })
+							buildNamedNodeGroupChildren({ ...config, namedNodeExpressions: placeEach(restItems(values), place7) })
 					)
 				)
 			);
@@ -1802,13 +2064,13 @@ function buildNamedNodeGroupAnchoredLast$with(node: Held, setter: string, args: 
 						args,
 						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
 						(...values: Admit<(T.Definition | T.NegatedField | T.NamedNodeExpressionArm)[]>) =>
-							buildNamedNodeGroupAnchoredLast({ ...config, namedNodeExpressions: restItems(values) })
+							buildNamedNodeGroupAnchoredLast({ ...config, namedNodeExpressions: placeEach(restItems(values), place7) })
 					)
 				)
 			);
 		case 'last':
 			return applySetter(args, (value: Admit<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>) =>
-				rebuilt(node, handle, () => buildNamedNodeGroupAnchoredLast({ ...config, last: value }))
+				rebuilt(node, handle, () => buildNamedNodeGroupAnchoredLast({ ...config, last: place7(value) }))
 			);
 	}
 	throw new Error(`named_node_group_anchored_last has no $with.${setter}`);

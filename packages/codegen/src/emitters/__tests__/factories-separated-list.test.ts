@@ -14,7 +14,6 @@ import { stampConfigFacts } from '../../compiler/model/node-map.ts';
  * name (`_member`, via `canonicalSeparatedListField`, shared.ts).
  */
 
-import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
@@ -229,24 +228,20 @@ describe('factories emitter — separatedList', () => {
 			multiplicity: 'nonEmptyArray',
 			separator: { value: { type: STRING, value: ',' }, trailing: 'optional', leading: 'optional' }
 		};
-		const nodeMap = withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap;
-		const listNode = nodeMap.nodes.get('member_list')!;
-		const forwardingSlot = new AssembledNonterminal({
-			values: [{ node: listNode, multiplicity: 'single' }],
-			hasTrailingDelimiter: false,
-			hasLeadingDelimiter: false,
-			sourceRuleIds: []
-		});
 		const generatedIdTables = kindIdTablesOf([...KIND_ENTRIES, { id: 5, kind: 'wrapper' }]);
-		nodeMap.nodes.set(
-			'wrapper',
-			new AssembledBranch('wrapper', MEMBER_ELEMENT_SIMPLIFIED_RULE, MEMBER_ELEMENT_RENDER_RULE, {
-				kindEntries: collectGeneratedKindEntries(generatedIdTables),
-				slots: [forwardingSlot]
-			})
-		);
-		nodeMap.normalizedRules['wrapper'] = MEMBER_ELEMENT_RENDER_RULE;
-		stampConfigFacts(nodeMap.nodes.values());
+		const { nodeMap } = withIdTables((kindEntries) => {
+			const members = makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries);
+			const forwardingSlot = new AssembledNonterminal({
+				values: [{ node: members.nodes.get('member_list')!, multiplicity: 'single' }],
+				hasTrailingDelimiter: false,
+				hasLeadingDelimiter: false,
+				sourceRuleIds: []
+			});
+			members.nodes.set('wrapper', new AssembledBranch('wrapper', MEMBER_ELEMENT_SIMPLIFIED_RULE, MEMBER_ELEMENT_RENDER_RULE, { kindEntries, slots: [forwardingSlot] }));
+			members.normalizedRules['wrapper'] = MEMBER_ELEMENT_RENDER_RULE;
+			stampConfigFacts(members.nodes.values());
+			return members;
+		}, generatedIdTables);
 		const emitted = emitFactories({ grammar: 'test', nodeMap, generatedIdTables });
 
 		const wrapperOverloads = [...emitted.matchAll(/^export function buildWrapper(<[^\n]*>)?\(([^\n]*)\): ReturnType<typeof _buildWrapper>;$/gm)].map(

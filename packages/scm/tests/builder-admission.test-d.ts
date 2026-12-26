@@ -42,3 +42,12 @@ export function storageShapeRefused(storage: T.List): void {
 	// @ts-expect-error a storage-shaped literal is not a node
 	field.$with.definition({ $type: q.kinds.List });
 }
+
+export function emptyListOfGroupsRefused(): void {
+	const word = q.build.anonymousNode({ name: 'it' });
+	q.build.grouping({ groupingGroups: [word] });
+	// @ts-expect-error a grouping holds at least one group
+	q.build.grouping({ groupingGroups: [] });
+	// @ts-expect-error a grouping holds at least one group
+	qStrict.build.grouping({ groupingGroups: [] });
+}

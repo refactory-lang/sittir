@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { readFileSync } from 'node:fs';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
+import { constructorHolderOf } from '../../compiler/model/factories.ts';
 import { elementConfigsOf, groupSeatHints, itemsElementConfigOf, listSlotHints, wrappedItemLists } from '../factories.ts';
 
 const read = (grammar: string, file: string): string => readFileSync(`packages/${grammar}/src/${file}`, 'utf8');
@@ -117,8 +118,8 @@ describe('an elements seat sets the element config objects its config surface ta
 		it(`${grammar}: every slot that holds a list carries its held kind's element config`, () => {
 			const nodeMap = nodeMaps[grammar]!;
 			const carried = [...nodeMap.nodes.values()]
-				.flatMap((node) => listSlotHints(node, { nodeMap }))
-				.filter((hint) => itemsElementConfigOf(hint.kind, nodeMap) !== undefined);
+				.flatMap((node) => listSlotHints(node, { nodeMap }, kindEntriesOf[grammar]!))
+				.filter((hint) => itemsElementConfigOf(constructorHolderOf(hint.arrays?.holder ?? hint.holder, hint.arrays?.kind ?? hint.kind, nodeMap).kind, nodeMap) !== undefined);
 			for (const file of ['wrap.ts', 'factories/objects.ts']) {
 				const specs = [...read(grammar, file).matchAll(/element:\s*\{\s*keys:/g)];
 				expect(specs).toHaveLength(carried.length);

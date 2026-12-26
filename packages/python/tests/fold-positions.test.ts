@@ -121,20 +121,12 @@ const calls = ({ build: ir, kinds }: Engine, names: T.Identifier.Bound[]) => ({
 });
 type Calls = ReturnType<typeof calls>;
 
-const HAS_AN_ITEM: { readonly [C in keyof Calls]: [ReturnType<Calls[C]>] extends [T.BareTuplePattern.Bound] ? true : false } = {
-	'names, a word': true,
-	'names, a list pattern': true,
-	'an array of names and a word': true,
-	'a word, names, a config': true,
-	'an array of names': false,
-	'names, an empty array': false,
-	'an empty array, names': false,
-	'names, no options': false
-};
+type Taken = { [C in keyof Calls]: [ReturnType<Calls[C]>] extends [T.BareTuplePattern.Bound] ? C : never }[keyof Calls];
+const TAKEN: readonly Taken[] = ['names, a word', 'names, a list pattern', 'an array of names and a word', 'a word, names, a config'];
 
 describe.each(engines)('a tuple built with no names has an item exactly where the types say so ($nodeStorage storage)', ({ engine }) => {
 	it.each(Object.entries(calls(engine, [])))('%s', (name, make) => {
-		if (HAS_AN_ITEM[name as keyof Calls]) expect(make().elements().length).toBeGreaterThan(0);
+		if (TAKEN.includes(name as Taken)) expect(make().elements().length).toBeGreaterThan(0);
 		else expect(make).toThrow(/requires at least one element/);
 	});
 });

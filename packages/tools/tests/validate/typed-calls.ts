@@ -1,9 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { parseTypeCheckDiagnostics, tsrsOutput } from '../../../codegen/src/typecheck.ts';
 
 export const GRAMMARS = ['python', 'rust', 'typescript', 'go', 'java', 'csharp', 'scm'] as const;
 
@@ -16,6 +15,30 @@ export const slotsOf = (node: Node): readonly (readonly [key: string, value: unk
 		const value = typeof node[key] === 'function' ? (node[key] as () => unknown)() : undefined;
 		return value === undefined ? [] : [[key, value] as const];
 	});
+
+const slotOf = (node: unknown, slot: string): unknown => (isNode(node) && typeof node[slot] === 'function' ? (node[slot] as () => unknown)() : undefined);
+
+const sameValue = (one: unknown, other: unknown): boolean =>
+	Array.isArray(one) && Array.isArray(other)
+		? one.length === other.length && one.every((item, index) => sameValue(item, other[index]))
+		: one !== undefined && (one === other || (isNode(one) && isNode(other) && one.$type === other.$type && String(one) === String(other)));
+
+/** The slots of `filled` to name in one config with the slot `key`. A config names a group or the keys inside it, so a group that holds `key` is left out, and so is each key inside a group that stays. */
+export function slotsBeside(filled: readonly (readonly [key: string, value: unknown])[], key: string): readonly (readonly [key: string, value: unknown])[] {
+	const holds = (group: unknown, name: string, value: unknown): boolean => sameValue(slotOf(group, name), value);
+	const own = filled.find(([name]) => name === key)?.[1];
+	const kept = filled.filter(([name, value]) => name === key || !holds(value, key, own));
+	return kept.filter(([name, value]) => name === key || !kept.some(([group, held]) => group !== name && holds(held, name, value)));
+}
+
+/** The items of the list `value` holds, itself or through kinds with one filled slot each. */
+export function itemsWithin(value: unknown): readonly Node[] | undefined {
+	if (!isNode(value)) return undefined;
+	const slots = slotsOf(value);
+	if (slots.length !== 1) return undefined;
+	const [[, held]] = slots as readonly [readonly [string, unknown]];
+	return Array.isArray(held) ? (held.length > 0 && held.every(isNode) ? held : undefined) : itemsWithin(held);
+}
 
 /** What `print` writes, without its spacing, or the error it throws. */
 export function outcomeOf(print: () => unknown): string {
@@ -40,6 +63,8 @@ const HEAD = [
 	"import { createEngine } from '@sittir/common';",
 	'type Item<V> = V extends readonly unknown[] ? { [I in keyof V]: NonNullable<V[I]> } : NonNullable<V>;',
 	'type Slot<N, K extends keyof N> = N[K] extends (...args: never[]) => infer R ? Item<NonNullable<R>> : never;',
+	'type Taken<V, S> = V extends S ? V : never;',
+	'type At<C, K extends PropertyKey> = C extends unknown ? (K extends keyof C ? C[K] : never) : never;',
 	"const { build, kinds } = await createEngine(lang, { verifyStructure: 'runtime' });"
 ];
 
@@ -61,10 +86,10 @@ export function refusals(grammar: string, calls: readonly Call[]): ReadonlySet<C
 		writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: ['calls.ts'] }));
 		writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
 		writeFileSync(join(dir, 'calls.ts'), `${[...HEAD, ...calls.map(({ text }) => text)].join('\n')}\n`);
-		const tsc = join(dirname(createRequire(import.meta.url).resolve('typescript/package.json')), 'bin/tsc');
-		const { stdout } = spawnSync(process.execPath, [tsc, '-p', dir, '--pretty', 'false'], { encoding: 'utf8', cwd: REPO_ROOT, maxBuffer: 1 << 28 });
-		const lines = [...stdout.matchAll(/calls\.ts\((\d+),\d+\): error/g)].map(([, line]) => Number(line) - HEAD.length - 1);
-		if (lines.some((line) => line < 0)) throw new Error(`the prelude does not compile: ${stdout.slice(0, 500)}`);
+		const errors = parseTypeCheckDiagnostics(tsrsOutput(['-p', dir], REPO_ROOT)).filter(({ file }) => file?.endsWith('/calls.ts') === true);
+		const lines = errors.map(({ line }) => line! - HEAD.length - 1);
+		const inPrelude = lines.findIndex((line) => line < 0);
+		if (inPrelude >= 0) throw new Error(`the prelude does not compile: ${errors[inPrelude]!.head}`);
 		return new Set(lines.map((line) => calls[line]!));
 	} finally {
 		rmSync(dir, { recursive: true, force: true });

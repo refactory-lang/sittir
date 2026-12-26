@@ -26,6 +26,8 @@ export const newValue = (callee: ValueExpression, ...args: ValueExpression[]): V
 
 export const arrowValue = (parameters: readonly ArrowParameter[], body: ValueExpression): ValueExpression => ({ kind: 'arrowValue', parameters, body });
 
+export const kindTestValue = (kinds: readonly ValueExpression[]): ValueExpression => ({ kind: 'kindTestValue', kinds });
+
 export const sequenceValue = (expressions: readonly ValueExpression[]): ValueExpression => ({ kind: 'sequenceValue', expressions });
 
 export const memberValuesOf = (member: ObjectValueMember): readonly ValueExpression[] => ('spread' in member ? [member.spread] : 'computed' in member ? [member.computed, member.value] : [member.value]);
@@ -75,6 +77,8 @@ export function verbatimValueTexts(value: ValueExpression): string[] {
 			return [...verbatimValueTexts(value.callee), ...value.arguments.flatMap(verbatimValueTexts)];
 		case 'arrayValue':
 			return value.elements.flatMap(verbatimValueTexts);
+		case 'kindTestValue':
+			return value.kinds.flatMap(verbatimValueTexts);
 		case 'sequenceValue':
 			return value.expressions.flatMap(verbatimValueTexts);
 		case 'arrowValue':
@@ -109,6 +113,8 @@ export function referencedValueNames(value: ValueExpression): string[] {
 			return [...referencedValueNames(value.callee), ...value.arguments.flatMap(referencedValueNames)];
 		case 'arrayValue':
 			return value.elements.flatMap(referencedValueNames);
+		case 'kindTestValue':
+			return value.kinds.flatMap(referencedValueNames);
 		case 'sequenceValue':
 			return value.expressions.flatMap(referencedValueNames);
 		case 'subscriptValue':
@@ -136,7 +142,7 @@ export function needsReceiverParentheses(receiver: ValueExpression): boolean {
 }
 
 export function needsAssertedParentheses(asserted: ValueExpression): boolean {
-	return asserted.kind === 'nullishValue' || asserted.kind === 'arrowValue';
+	return asserted.kind === 'nullishValue' || asserted.kind === 'arrowValue' || asserted.kind === 'kindTestValue';
 }
 
 const grouped = (value: ValueExpression, needs: (value: ValueExpression) => boolean): string => (needs(value) ? `(${printValueExpression(value)})` : printValueExpression(value));
@@ -173,6 +179,8 @@ export function printValueExpression(value: ValueExpression): string {
 			return String(value.value);
 		case 'arrowValue':
 			return `(${value.parameters.map((parameter) => (parameter.type === undefined ? parameter.name : `${parameter.name}: ${parameter.type}`)).join(', ')}) => ${printValueExpression(value.body)}`;
+		case 'kindTestValue':
+			return `(kind: number) => { switch (kind) { ${value.kinds.map((kind) => `case ${printValueExpression(kind)}:`).join(' ')} return true; default: return false; } }`;
 		case 'stringValue':
 			return printStringValue(value.value);
 		case 'verbatimValue':
