@@ -9750,13 +9750,8 @@
           "type": "FIELD",
           "name": "item",
           "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_attributed_parameter"
-            },
-            "named": true,
-            "value": "attributed_parameter"
+            "type": "SYMBOL",
+            "name": "attributed_parameter"
           },
           "annotations": {
             "fieldSource": "enriched"
@@ -9775,13 +9770,8 @@
                 "type": "FIELD",
                 "name": "item",
                 "content": {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_attributed_parameter"
-                  },
-                  "named": true,
-                  "value": "attributed_parameter"
+                  "type": "SYMBOL",
+                  "name": "attributed_parameter"
                 },
                 "annotations": {
                   "fieldSource": "enriched"
@@ -11752,6 +11742,56 @@
           ]
         }
       ]
+    },
+    "attributed_parameter": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "attributes",
+          "content": {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "attribute_item"
+            }
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "content",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "parameter"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "variadic_parameter"
+              },
+              {
+                "type": "STRING",
+                "value": "_"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_type"
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
     },
     "_impl_item_unsafe_marker": {
       "type": "STRING",
@@ -14971,66 +15011,6 @@
         "hoisted": true
       }
     },
-    "_attributed_parameter": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "attribute_item"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "parameter",
-              "annotations": {
-                "variant": "parameter",
-                "variantOf": "parameters_elements",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "variadic_parameter",
-              "annotations": {
-                "variant": "variadic_parameter",
-                "variantOf": "parameters_elements",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "STRING",
-              "value": "_",
-              "annotations": {
-                "variantOf": "parameters_elements",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_type",
-              "annotations": {
-                "variant": "type",
-                "variantOf": "parameters_elements",
-                "definedBy": "enrich"
-              }
-            }
-          ]
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "_argument": {
       "type": "SEQ",
       "members": [
@@ -17447,44 +17427,43 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
+          "type": "FIELD",
+          "name": "attributes",
+          "content": {
+            "type": "REPEAT",
+            "content": {
               "type": "SYMBOL",
               "name": "attribute_item"
-            },
-            {
-              "type": "BLANK"
             }
-          ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_parameter_receiver",
-                "annotations": {
-                  "variant": "receiver_parameter_declaration",
-                  "variantOf": "parameters",
-                  "definedBy": "enrich"
-                }
+          "type": "FIELD",
+          "name": "content",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_parameter_receiver"
+                },
+                "named": true,
+                "value": "receiver_parameter_declaration"
               },
-              "named": true,
-              "value": "receiver_parameter_declaration"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "self_parameter",
-              "annotations": {
-                "variant": "self_parameter",
-                "variantOf": "parameters_elements",
-                "definedBy": "enrich"
+              {
+                "type": "SYMBOL",
+                "name": "self_parameter"
               }
-            }
-          ]
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
         }
       ],
       "annotations": {
@@ -17581,10 +17560,6 @@
       "_abstract_type_elements"
     ],
     [
-      "_attributed_parameter",
-      "_wildcard_pattern"
-    ],
-    [
       "_dynamic_type_elements"
     ],
     [
@@ -17624,6 +17599,10 @@
       "_type",
       "mut_pattern",
       "_pattern_without_range"
+    ],
+    [
+      "attributed_parameter",
+      "_wildcard_pattern"
     ],
     [
       "captured_pattern",

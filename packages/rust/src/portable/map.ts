@@ -14691,9 +14691,9 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms:
 				| V.Form<'name', 'attributes' | 'type'>
 				| V.Form<'name' | 'type'>
-				| V.Form<'attributes' | 'type', 'name', {}, never, never, 'attributes'>;
+				| V.Form<'attributes' | 'type', 'name'>;
 			readonly $arms: {
-				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name', {}, never, never, 'attributes'>;
+				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name'>;
 				readonly closure_parameter: V.Form<'name', 'attributes' | 'type'>;
 				readonly parameter: V.Form<
 					'name',

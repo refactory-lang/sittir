@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'df8f17c85ec7a58a0fe361b2d144dcd8e9d49c16a30c78f96c68e7191298b70f';
+export const hash = '75b56a5778a09e0ca49aa3bebc294859c7500e88869214a817e6d06e853b40b9';
 
 export const renames = {
 	source_file: 'file',
@@ -118,6 +118,7 @@ export default grammar(
 		generated: true,
 		edits: {
 			attributed_element: { '0': field('attributes') },
+			attributed_parameter: { '0': field('attributes') },
 			const_parameter: { '4/0/1': field('default') },
 			delim_token_tree_brace: { '1': field('tokens') },
 			delim_token_tree_bracket: { '1': field('tokens') },
@@ -183,10 +184,12 @@ export default grammar(
 				'.': lead(
 					'attributed_parameter',
 					'receiver',
-					match('attributed_parameter', [
-						match('self_parameter'),
-						match('parameter', { name: [match('self')] }, 'receiver_parameter_declaration')
-					])
+					match('attributed_parameter', {
+						content: [
+							match('self_parameter'),
+							match('parameter', { name: [match('self')] }, 'receiver_parameter_declaration')
+						]
+					})
 				)
 			},
 			trait_item: {

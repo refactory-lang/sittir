@@ -787,3 +787,150 @@ fn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }
           (wildcard_pattern)
           (identifier)
           (block))))))
+
+================================================================================
+Several attributes on a parameter
+================================================================================
+
+fn f(#[cfg(all())] #[allow(unused)] x: u8) {}
+impl S { fn f(#[cfg(all())] #[allow(unused)] &self) {} }
+impl S { fn f(#[cfg(all())] #[allow(unused)] self: &Self) {} }
+type F = fn(#[cfg(all())] #[allow(unused)] u8, u8);
+unsafe extern "C" { fn p(x: u8, #[cfg(all())] #[allow(unused)] ...); }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters
+      (parameters_elements
+        (attributed_parameter
+          (attribute_item
+            (attribute
+              (identifier)
+              (attribute_input
+                (delim_token_tree_paren
+                  (non_special_token
+                    (identifier))
+                  (delim_token_tree_paren)))))
+          (attribute_item
+            (attribute
+              (identifier)
+              (attribute_input
+                (delim_token_tree_paren
+                  (non_special_token
+                    (identifier))))))
+          (parameter
+            (identifier)
+            (primitive_type)))))
+    (block))
+  (impl_item
+    (identifier)
+    (extension_declaration_body
+      (method_declaration
+        (identifier)
+        (parameters
+          (parameters_elements_receiver
+            (attributed_parameter_receiver
+              (attribute_item
+                (attribute
+                  (identifier)
+                  (attribute_input
+                    (delim_token_tree_paren
+                      (non_special_token
+                        (identifier))
+                      (delim_token_tree_paren)))))
+              (attribute_item
+                (attribute
+                  (identifier)
+                  (attribute_input
+                    (delim_token_tree_paren
+                      (non_special_token
+                        (identifier))))))
+              (self_parameter
+                (self)))))
+        (block))))
+  (impl_item
+    (identifier)
+    (extension_declaration_body
+      (method_declaration
+        (identifier)
+        (parameters
+          (parameters_elements_receiver
+            (attributed_parameter_receiver
+              (attribute_item
+                (attribute
+                  (identifier)
+                  (attribute_input
+                    (delim_token_tree_paren
+                      (non_special_token
+                        (identifier))
+                      (delim_token_tree_paren)))))
+              (attribute_item
+                (attribute
+                  (identifier)
+                  (attribute_input
+                    (delim_token_tree_paren
+                      (non_special_token
+                        (identifier))))))
+              (receiver_parameter_declaration
+                (self)
+                (reference_type
+                  (identifier))))))
+        (block))))
+  (type_item
+    (identifier)
+    (function_type_pointer
+      (parameters
+        (parameters_elements
+          (attributed_parameter
+            (attribute_item
+              (attribute
+                (identifier)
+                (attribute_input
+                  (delim_token_tree_paren
+                    (non_special_token
+                      (identifier))
+                    (delim_token_tree_paren)))))
+            (attribute_item
+              (attribute
+                (identifier)
+                (attribute_input
+                  (delim_token_tree_paren
+                    (non_special_token
+                      (identifier))))))
+            (primitive_type))
+          (attributed_parameter
+            (primitive_type))))))
+  (foreign_mod_item
+    (extern_modifier
+      (string_literal
+        (string_open)
+        (string_content)))
+    (declaration_list
+      (function_signature_item
+        (identifier)
+        (parameters
+          (parameters_elements
+            (attributed_parameter
+              (parameter
+                (identifier)
+                (primitive_type)))
+            (attributed_parameter
+              (attribute_item
+                (attribute
+                  (identifier)
+                  (attribute_input
+                    (delim_token_tree_paren
+                      (non_special_token
+                        (identifier))
+                      (delim_token_tree_paren)))))
+              (attribute_item
+                (attribute
+                  (identifier)
+                  (attribute_input
+                    (delim_token_tree_paren
+                      (non_special_token
+                        (identifier))))))
+              (variadic_parameter))))))))

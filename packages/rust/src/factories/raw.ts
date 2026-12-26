@@ -354,6 +354,9 @@ export const buildArrayExpressionListElements = /* @__PURE__ */ dispatched(
 export const buildTupleExpressionElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildTupleExpressionElements ?? O.buildTupleExpressionElements
 );
+export const buildAttributedParameter = /* @__PURE__ */ dispatched(
+	() => records()?.buildAttributedParameter ?? O.buildAttributedParameter
+);
 export const buildIntegerLiteralDecimal = /* @__PURE__ */ dispatched(
 	() => records()?.buildIntegerLiteralDecimal ?? O.buildIntegerLiteralDecimal
 );
@@ -536,9 +539,6 @@ export const buildAttributedFieldDeclaration = /* @__PURE__ */ dispatched(
 );
 export const buildAttributedEnumVariant = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedEnumVariant ?? O.buildAttributedEnumVariant
-);
-export const buildAttributedParameter = /* @__PURE__ */ dispatched(
-	() => records()?.buildAttributedParameter ?? O.buildAttributedParameter
 );
 export const buildArgument = /* @__PURE__ */ dispatched(() => records()?.buildArgument ?? O.buildArgument);
 export const buildAttributedOrderedField = /* @__PURE__ */ dispatched(
@@ -819,6 +819,7 @@ export const _factoryMap = {
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
+	attributed_parameter: buildAttributedParameter,
 	integer_literal_decimal: buildIntegerLiteralDecimal,
 	integer_literal_hex: buildIntegerLiteralHex,
 	integer_literal_binary: buildIntegerLiteralBinary,
@@ -880,7 +881,6 @@ export const _factoryMap = {
 	range_pattern_lower_bounded: buildRangePatternLowerBounded,
 	attributed_field_declaration: buildAttributedFieldDeclaration,
 	attributed_enum_variant: buildAttributedEnumVariant,
-	attributed_parameter: buildAttributedParameter,
 	argument: buildArgument,
 	attributed_ordered_field: buildAttributedOrderedField,
 	type_argument: buildTypeArgument,

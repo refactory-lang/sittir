@@ -236,7 +236,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 		);
 		const parametersOf = ({ statements }: { readonly statements: readonly Read[] }) => (statements[0]!.value as Read).parameters;
 		const whole = await readsOf('rust', project, 'type F = fn(#[a] KindId, #[b] u16, #[c] x::Y, u8, #[d] z: u8);\n');
-		expect(whole.carries).toEqual(['#[a] KindId', '#[b] u16', '#[c] x::Y'].map((text) => ({ text, carry: { reason: 'unread', slot: 'attributeItem' } })));
+		expect(whole.carries).toEqual(['#[a] KindId', '#[b] u16', '#[c] x::Y'].map((text) => ({ text, carry: { reason: 'unread', slot: 'attributes' } })));
 		expect((parametersOf(whole) as readonly unknown[]).slice(3)).toMatchObject(['u8', { $path: 'declaration.parameter', name: 'z', attributes: [{ $path: 'attribute', path: 'd' }] }]);
 		expect(parametersOf(await readsOf('rust', project, 'type F = fn(KindId, u16, x::Y);\n'))).toEqual(['KindId', 'u16', { $path: 'identifier.qualified', qualifier: 'x', name: 'Y' }]);
 	});

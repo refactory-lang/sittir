@@ -19,6 +19,7 @@ import {
 	variant,
 	arm,
 	flatten,
+	group,
 	regex,
 	prec,
 	token,
@@ -457,6 +458,11 @@ const BLOCK_LABEL_WITNESSES = [
 	labelledBody("fn f() { let Some(x) = y else 'a: { return; }; }\n", 'Rust reference LetStatement: OuterAttribute* `let` PatternNoTopAlt ( `:` Type )? ( `=` Expression | `=` Expression `else` BlockExpressionNoInnerAttributes )? `;`')
 ] as const;
 
+const PARAMETER_ATTRIBUTES_WITNESSES = [
+	{ text: 'fn f(#[a] #[b] x: u8) {}\n', form: ['(', { symbol: 'attribute_item' }, { symbol: 'attribute_item' }, { symbol: 'parameter' }, ')'], kind: 'parameters' },
+	{ text: 'impl S { fn f(#[a] #[b] &self) {} }\n', form: ['(', { symbol: 'attribute_item' }, { symbol: 'attribute_item' }, { symbol: 'self_parameter' }, ')'], kind: 'parameters' }
+] as const;
+
 const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe', 'safe')));
 
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
@@ -493,9 +499,6 @@ export default grammar(enrich(base), wire({
 		attributed_field_declaration: ($) => seq(repeat($.attribute_item), $.field_declaration),
 
 		attributed_enum_variant: ($) => seq(repeat($.attribute_item), $.enum_variant),
-
-		attributed_parameter: ($) =>
-			seq(optional($.attribute_item), choice($.parameter, $.self_parameter, $.variadic_parameter, '_', $._type)),
 
 		attributed_type_parameter: ($) =>
 			seq(
@@ -673,6 +676,7 @@ export default grammar(enrich(base), wire({
 			'attributed_enum_variant/attribute_item:/separator': 'gap/separator',
 			'attributed_field_declaration/attribute_item:/separator': 'gap/separator',
 			'attributed_ordered_field/attribute_item:/separator': 'gap/separator',
+			'attributed_parameter/attribute_item:/separator': 'gap/separator',
 			'attributed_type_parameter/attribute_item:/separator': 'gap/separator',
 			'block/statements:/separator': 'gap/separator',
 			'declaration_list/declarations:/separator': 'gap/separator',
@@ -689,6 +693,7 @@ export default grammar(enrich(base), wire({
 	edits: {
 		comment: { 0: arm.default },
 		else_clause: { 1: field('body') },
+		attributed_parameter: { '.': group() },
 		generic_pattern: [{ 0: orKeyword('safe') }, { 0: field('name') }],
 		integer_literal: {
 			0: variant('decimal', { default: true }),
@@ -1433,6 +1438,8 @@ export default grammar(enrich(base), wire({
 			edit(original, { '4/2': ($$) => seq(optional($$.where_clause), ';') }, { '4/0': variant('named'), '4/1': variant('tuple'), '4/2': variant('unit') })
 		),
 		type_arguments: reauthored('rejects-valid-syntax', EMPTY_TYPE_ARGUMENTS_WITNESSES, ($, original) => edit(original, { 1: optional(original.members[1]) })),
+		attributed_parameter: vocabulary(($) => seq(repeat($.attribute_item), field('content', choice($.parameter, $.self_parameter, $.variadic_parameter, '_', $._type)))),
+		parameters: reauthored('rejects-valid-syntax', PARAMETER_ATTRIBUTES_WITNESSES, ($, original) => edit(original, { 'elements:/item:': $.attributed_parameter })),
 		type_parameters: reauthored('accepts-invalid-syntax', TYPE_PARAMETER_METAVARIABLE_WITNESSES, ($, original) =>
 			edit(original, { 'elements:/item:': narrow.except(match('attributed_type_parameter', [match('metavariable')])) })
 		),

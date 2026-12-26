@@ -1327,7 +1327,7 @@ export const parametersElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItem', 'content']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributes', 'content']);
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1505,7 +1505,7 @@ export const parametersElementsReceiverGroup$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItem', 'content']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributes', 'content']);
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1518,7 +1518,7 @@ export const parametersElementsReceiver$flatten$receiver =
 		const inner: Record<string, unknown> = {};
 		let seated = false;
 		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'attributeItem' || key === 'content') {
+			if (key === 'attributes' || key === 'content') {
 				inner[key] = value;
 				seated = seated || value !== undefined;
 			} else rest[key] = value;

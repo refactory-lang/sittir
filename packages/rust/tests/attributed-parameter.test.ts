@@ -68,9 +68,9 @@ describe("a parameter's attributes are a list, read and built through its attrib
 		expect(taking({ $path: 'declaration.parameter', type: 'u8', attributes: [] })).toThrow('no rust form of declaration.parameter builds this structure');
 	});
 
-	it('refuses two attributes on one parameter, which tree-sitter-rust parses one of', () => {
-		expect(() => runtime.build(parameter([attribute('a'), attribute('b')]) as never)).toThrow(
-			'declaration.parameter.attributes holds one value, not 2'
-		);
+	it('reads and builds several attributes on one parameter', () => {
+		const source = 'fn g(#[a] #[b] y: u8) {}\n';
+		expect((readOf(source) as { readonly statements: unknown }).statements).toMatchObject([parameter([attribute('a'), attribute('b')])]);
+		expect(rebuilt(source)).toBe(source);
 	});
 });

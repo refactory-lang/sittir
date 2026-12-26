@@ -87,48 +87,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _attributed_parameter, _wildcard_pattern on ')' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_attributed_parameter",
-          "_wildcard_pattern"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_attributed_parameter"
-        ],
-        [
-          "_wildcard_pattern",
-          "_pattern"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'impl'",
-          "'safe'",
-          "'('",
-          "'safe'",
-          "'('",
-          "'_'"
-        ],
-        "lookahead": "')'",
-        "interpretations": [
-          "_attributed_parameter",
-          "_wildcard_pattern"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
     "message": "conflict between _dynamic_type_elements on '+' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -542,6 +500,48 @@
           "_type",
           "_pattern_without_range",
           "mut_pattern"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between attributed_parameter, _wildcard_pattern on ')' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "attributed_parameter",
+          "_wildcard_pattern"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "attributed_parameter"
+        ],
+        [
+          "_wildcard_pattern",
+          "_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'impl'",
+          "'safe'",
+          "'('",
+          "'safe'",
+          "'('",
+          "'_'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "attributed_parameter",
+          "_wildcard_pattern"
         ]
       }
     }

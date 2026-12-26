@@ -6062,6 +6062,9 @@ declare module '../types.js' {
 			readonly items: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
+	interface AttributedParameter {
+		readonly __slotModifiers__?: { readonly content: 'exclusive' | 'mutable' | 'unsafe' | 'unsigned' | 'writable' };
+	}
 	interface AttributeInput {
 		readonly __slotModifiers__?: {
 			readonly value: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
@@ -6150,9 +6153,6 @@ declare module '../types.js' {
 	}
 	interface RangePatternLowerBounded {
 		readonly __slotModifiers__?: { readonly start: 'byte' };
-	}
-	interface AttributedParameter {
-		readonly __slotModifiers__?: { readonly content: 'exclusive' | 'mutable' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface Argument {
 		readonly __slotModifiers__?: {

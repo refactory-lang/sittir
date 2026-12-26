@@ -639,6 +639,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never,
 				body: { $type: TSKindId.Block, statements: [] } as never
@@ -651,6 +652,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never,
 				body: { $type: TSKindId.Block, statements: [] } as never
@@ -666,6 +668,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never
 			});
@@ -677,6 +680,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never
 			});
@@ -2658,14 +2662,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('parameters_elements', () => {
 		it('factory produces correct type', () => {
 			const node = ir.parametersElements(
-				...[{ $type: TSKindId.AttributedParameter, content: TSKindId.UnitType as never } as never]
+				...[{ $type: TSKindId.AttributedParameter, attributes: [], content: TSKindId.UnitType as never } as never]
 			);
 			expect(node.$type).toBe(TSKindId.ParametersElements);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.parametersElements(
-				...[{ $type: TSKindId.AttributedParameter, content: TSKindId.UnitType as never } as never]
+				...[{ $type: TSKindId.AttributedParameter, attributes: [], content: TSKindId.UnitType as never } as never]
 			);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
@@ -3234,6 +3238,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				trait: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never
 			});
@@ -3245,6 +3250,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				trait: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never
 			});
@@ -3258,6 +3264,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.functionTypePointer({
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never
 			});
@@ -3268,6 +3275,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.functionTypePointer({
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never
 			});
@@ -4036,6 +4044,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.parametersElementsReceiver({
 				receiver: {
 					$type: TSKindId.AttributedParameterReceiver,
+					attributes: [],
 					content: { $type: TSKindId.ReceiverParameterDeclaration, type: TSKindId.UnitType as never } as never
 				} as never
 			});
@@ -4046,6 +4055,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.parametersElementsReceiver({
 				receiver: {
 					$type: TSKindId.AttributedParameterReceiver,
+					attributes: [],
 					content: { $type: TSKindId.ReceiverParameterDeclaration, type: TSKindId.UnitType as never } as never
 				} as never
 			});
@@ -4181,6 +4191,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never,
 				body: { $type: TSKindId.Block, statements: [] } as never
@@ -4193,6 +4204,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never,
 				body: { $type: TSKindId.Block, statements: [] } as never
@@ -4208,6 +4220,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never
 			});
@@ -4219,6 +4232,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.parametersElements({
 					$type: TSKindId.AttributedParameter,
+					attributes: [],
 					content: TSKindId.UnitType as never
 				} as never) as never
 			});

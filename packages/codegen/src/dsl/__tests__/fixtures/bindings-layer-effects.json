@@ -178,7 +178,7 @@
 				{
 					"kind": "attributed_parameter",
 					"within": {
-						"field": null,
+						"field": "content",
 						"admits": [
 							{
 								"kind": "self_parameter"
@@ -211,7 +211,7 @@
 			},
 			{
 				"copy": "_attributed_parameter_receiver",
-				"source": "_attributed_parameter",
+				"source": "attributed_parameter",
 				"part": ".",
 				"context": "receiver",
 				"display": "attributed_parameter_receiver",
@@ -292,7 +292,7 @@
 			"splitFrom": {},
 			"leadFrom": {
 				"_parameter_receiver": "parameter",
-				"_attributed_parameter_receiver": "_attributed_parameter",
+				"_attributed_parameter_receiver": "attributed_parameter",
 				"_parameters_elements_receiver": "parameters_elements"
 			},
 			"bindingEffects": [
@@ -473,7 +473,7 @@
 						{
 							"kind": "attributed_parameter",
 							"within": {
-								"field": null,
+								"field": "content",
 								"admits": [
 									{
 										"kind": "self_parameter"

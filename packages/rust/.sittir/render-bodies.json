@@ -639,18 +639,8 @@
 			"field": "attributed_parameter_before"
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "attribute_item",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "attribute_item"
-						}
-					]
-				}
-			]
+			"kind": "slot",
+			"name": "attributes"
 		},
 		{
 			"kind": "slot",
@@ -667,18 +657,8 @@
 			"field": "attributed_parameter_receiver_before"
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "attribute_item",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "attribute_item"
-						}
-					]
-				}
-			]
+			"kind": "slot",
+			"name": "attributes"
 		},
 		{
 			"kind": "slot",

@@ -156,3 +156,22 @@ describe('the label of a block', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 });
+
+describe('the attributes of a parameter', () => {
+	it.each([
+		['two on a parameter', 'fn f(#[cfg(all())] #[allow(unused)] x: u8) {}\n'],
+		['two on a receiver', 'impl S { fn f(#[cfg(all())] #[allow(unused)] &self) {} }\n'],
+		['two on a typed receiver', 'impl S { fn f(#[cfg(all())] #[allow(unused)] self: &Self) {} }\n'],
+		['two in a function type', 'type F = fn(#[cfg(all())] #[allow(unused)] u8, u8);\n'],
+		['two on a variadic parameter', 'unsafe extern "C" { fn p(x: u8, #[cfg(all())] #[allow(unused)] ...); }\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([
+		['attribute without a parameter', 'fn f(#[cfg(all())]) {}\n'],
+		['attribute after the name', 'fn f(x #[cfg(all())] : u8) {}\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});
