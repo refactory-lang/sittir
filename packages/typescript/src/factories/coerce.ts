@@ -4293,8 +4293,8 @@ function _resolve_mapped_type_question_token(v: unknown, where: string): any {
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
-				case TSKindId.Dash:
 				case TSKindId.Plus:
+				case TSKindId.Dash:
 					return F.place66(v);
 			}
 			return coerceToMappedTypeQuestionToken(v as never);
@@ -6095,7 +6095,7 @@ function _tagged30(
 			return coerceToSubscriptExpression(v as never);
 		case TSKindId.LhsExpression:
 			return coerceToLhsExpression(v as never);
-		case 534:
+		case 535:
 			return coerceToLhsExpression(v as never);
 		case TSKindId.RestPattern:
 			return coerceToRestPattern(v as never);
@@ -6566,7 +6566,7 @@ function _tagged51(
 			return coerceToParenthesizedExpression(v as never);
 		case TSKindId.LhsExpression:
 			return coerceToLhsExpression(v as never);
-		case 534:
+		case 535:
 			return coerceToLhsExpression(v as never);
 		default:
 			return _tagged29(v, where);

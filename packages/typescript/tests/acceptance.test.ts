@@ -334,3 +334,37 @@ describe('global in a declared module', () => {
 		expect(errorsOf(source)).toEqual([]);
 	});
 });
+
+describe('type arguments before an operator', () => {
+	it.each([
+		['greater than', 'a<T> > b;\n'],
+		['at least', 'a<T> >= b;\n'],
+		['shift', 'a<T> >> b;\n'],
+		['unsigned shift', 'a<T> >>> b;\n'],
+		['less than', 'a<T> < b;\n'],
+		['greater than after new', 'new A<T> > b;\n'],
+		['greater than on the next line', 'a<T>\n> b;\n'],
+		['greater than after a member', 'a.b<T> > c;\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		['equality', 'a<T> == b;\n'],
+		['logical and', 'a<T> && b;\n'],
+		['addition', 'a<T> + b;\n'],
+		['at most', 'a<T> <= b;\n'],
+		['left shift', 'a<T> << b;\n'],
+		['call', 'a<T>(b);\n'],
+		['end of the statement', 'x = a<T>;\n'],
+		['parentheses', '(a<T>) > b;\n'],
+		['arguments', 'new A<T>() > b;\n'],
+		['comparison with a shift', 'a<T>> b;\nnew A<T>>> b;\n'],
+		['nested type arguments', 'x = a<b<c>>;\n'],
+		['loop bound', 'for (let i = 0; i < n >> 1; i++) {}\n'],
+		['two comparisons as arguments', 'f(a < b, c > d);\n'],
+		['assertion', 'x as B<T> > c;\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

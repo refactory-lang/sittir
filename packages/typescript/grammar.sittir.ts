@@ -497,6 +497,18 @@ const ASSERTION_MISREADS = {
 const NON_NULL_MISREAD = [{ text: 'x = a - b!;\n', form: [operand, '!'], kind: 'non_null_expression', nodeText: 'b!' }] as const;
 const GENERIC_CALL_MISREAD = [{ text: 'x = !f<T>();\n', form: [operand, typeArguments, { symbol: 'arguments' }], kind: 'unary_expression', nodeText: '!f<T>()' }] as const;
 const INSTANTIATION_MISREAD = [{ text: 'x = !f<T>;\n', form: [operand, typeArguments], kind: 'instantiation_expression', nodeText: 'f<T>' }] as const;
+const TYPE_ARGUMENTS_COMPARED = 'TypeScript canFollowTypeArgumentsInExpression: no type arguments of an expression end before `<`, `>`, `+` or `-`, and `>=`, `>>` and `>>>` start with `>` (tsc TS1109, TS1005)';
+const INSTANTIATION_COMPARED = [
+	{ text: 'x = a<T> > b;\n', form: [operand, typeArguments], kind: 'instantiation_expression', production: TYPE_ARGUMENTS_COMPARED, counterpart: 'x = a<T>> b;\n' },
+	{ text: 'x = a<T> >> b;\n', form: [operand, typeArguments], kind: 'instantiation_expression', production: TYPE_ARGUMENTS_COMPARED, counterpart: 'x = a<T>>> b;\n' }
+] as const;
+const NEW_BEFORE_COMPARISON_MISREAD = [
+	{ text: 'x = new A < T >> b;\n', form: ['new', { symbol: 'primary_expression' }], kind: 'new_expression', nodeText: 'new A' },
+	{ text: 'x = new A < T > +b;\n', form: ['new', { symbol: 'primary_expression' }], kind: 'new_expression', nodeText: 'new A' }
+] as const;
+const NEW_INSTANTIATION_COMPARED = [
+	{ text: 'x = new A<T> > b;\n', form: ['new', { symbol: 'primary_expression' }, typeArguments], kind: 'new_expression', production: TYPE_ARGUMENTS_COMPARED, counterpart: 'x = new A<T>> b;\n' }
+] as const;
 const QUALIFIED_ASSERTION_MISREAD = [{ text: 'x = a as T.A.B;\n', form: [operand, '.', { symbol: 'property_identifier' }], kind: 'as_expression', nodeText: 'a as T.A.B' }] as const;
 const INDEXED_ASSERTION_MISREAD = [{ text: 'x = a as const[0];\n', form: [operand, '[', operand, ']'], kind: 'as_expression', nodeText: 'a as const[0]' }] as const;
 const ARROW_CONSTRUCTED = [
@@ -507,6 +519,9 @@ const NEW_COMPARED = [{ text: 'x = new A < c && d;\n', form: [{ symbol: 'new_exp
 const AWAIT_CALL_MISREAD = [{ text: 'await (f)(x);\n', form: ['await', operand], kind: 'await_expression', nodeText: 'await (f)(x)' }] as const;
 const ASSERTED_UPDATE_MISREAD = [{ text: 'x = <T>a++;\n', form: ['<', { symbol: 'type' }, '>', operand], kind: 'type_assertion', nodeText: '<T>a++' }] as const;
 const LABEL_MISREAD = [{ text: 'x = () => { k: 1 };\n', form: [{ symbol: 'identifier' }, ':', { symbol: 'statement' }], kind: 'labeled_statement', nodeText: 'k: 1' }] as const;
+
+const uncomparedTypeArguments = ($: Readonly<Record<string, SymbolRule<string>>>) =>
+	choice($.type_arguments, prec('type_arguments', seq($.type_arguments, choice('<', '>', '>=', '>>', '>>>', '+', '-'), $._operator_after_type_arguments)));
 
 const isOther = (name: string) => (member: GrammarRule) => !(member.type === 'SYMBOL' && member.name === name);
 const leftHandSide = ($: Readonly<Record<string, SymbolRule<string>>>, ...more: readonly SymbolRule<string>[]) => choice($.primary_expression, $.new_expression, ...more);
@@ -568,7 +583,7 @@ export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'typescript',
 	layout: { newline: 'lists' },
-	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon, role($._after_member_name, 'sentinel'), $._out_modifier]),
+	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon, role($._after_member_name, 'sentinel'), $._out_modifier, role($._operator_after_type_arguments, 'sentinel')]),
 	options: {
 		indent: preference('  '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -1176,8 +1191,12 @@ export default grammar(enrich(base), wire({
 		non_null_expression: reauthored('misreads-valid-syntax', NON_NULL_MISREAD, ($, original) =>
 			prec.left('member', edit(original.content, { 'expression:': leftHandSide($, $.instantiation_expression) }))
 		),
-		instantiation_expression: reauthored('misreads-valid-syntax', INSTANTIATION_MISREAD, ($, original) =>
-			prec('instantiation', prec.dynamic(-1, edit(original.content, { 'expression:': leftHandSide($) })))
+		instantiation_expression: reauthored(
+			[
+				['misreads-valid-syntax', INSTANTIATION_MISREAD],
+				['accepts-invalid-syntax', INSTANTIATION_COMPARED]
+			],
+			($, original) => prec('instantiation', prec.dynamic(-1, edit(original.content, { 'expression:': leftHandSide($), 'type_arguments:': uncomparedTypeArguments($) })))
 		),
 		call_expression: reauthored('misreads-valid-syntax', GENERIC_CALL_MISREAD, ($, original) =>
 			choice(
@@ -1193,15 +1212,16 @@ export default grammar(enrich(base), wire({
 		),
 		new_expression: reauthored(
 			[
-				['misreads-valid-syntax', NEW_OF_NEW_MISREAD],
-				['rejects-valid-syntax', NEW_COMPARED]
+				['misreads-valid-syntax', [...NEW_OF_NEW_MISREAD, ...NEW_BEFORE_COMPARISON_MISREAD]],
+				['rejects-valid-syntax', NEW_COMPARED],
+				['accepts-invalid-syntax', NEW_INSTANTIATION_COMPARED]
 			],
 			($) =>
 				prec.right(
 					'new_callee',
 					seq(
 						'new',
-						prec('type_arguments', seq(field('constructor', leftHandSide($)), field('type_arguments', optional(prec.dynamic(2, $.type_arguments))))),
+						prec('type_arguments', seq(field('constructor', leftHandSide($)), field('type_arguments', optional(prec.dynamic(2, uncomparedTypeArguments($)))))),
 						field('arguments', optional(prec('new', $.arguments)))
 					)
 				)

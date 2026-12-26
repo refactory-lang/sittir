@@ -3414,8 +3414,8 @@ export function place66<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.MappedTypeQuestionToken:
 			return value;
-		case TSKindId.Dash:
 		case TSKindId.Plus:
+		case TSKindId.Dash:
 			return (
 				recordBuilders<{ readonly buildMappedTypeQuestionToken: typeof buildMappedTypeQuestionToken }>()
 					?.buildMappedTypeQuestionToken ?? buildMappedTypeQuestionToken

@@ -1550,3 +1550,161 @@ declare global { let x: number; }
             (type_annotation
               (predefined_type))))
         (automatic_semicolon)))))
+
+================================================================================
+Type arguments before an operator
+================================================================================
+
+a<T> == b;
+a<T> && b;
+a<T> + b;
+a<T> <= b;
+a<T> << b;
+a<T>(b);
+x = a<T>;
+(a<T>) > b;
+new A<T>() > b;
+a<T>> b;
+new A<T>>> b;
+x = a<b<c>>;
+for (let i = 0; i < n >> 1; i++) {}
+f(a < b, c > d);
+x as B<T> > c;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (binary_expression_default
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier))))
+      (identifier)))
+  (expression_statement
+    (binary_expression_default
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier))))
+      (identifier)))
+  (expression_statement
+    (binary_expression_default
+      (binary_expression_default
+        (identifier)
+        (identifier))
+      (unary_expression
+        (identifier))))
+  (expression_statement
+    (binary_expression_default
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier))))
+      (identifier)))
+  (expression_statement
+    (binary_expression_default
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier))))
+      (identifier)))
+  (expression_statement
+    (call_expression_call
+      (identifier)
+      (type_arguments
+        (types
+          (identifier)))
+      (arguments
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier))))))
+  (expression_statement
+    (binary_expression_default
+      (parenthesized_expression
+        (instantiation_expression
+          (identifier)
+          (type_arguments
+            (types
+              (identifier)))))
+      (identifier)))
+  (expression_statement
+    (binary_expression_default
+      (new_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier)))
+        (arguments))
+      (identifier)))
+  (expression_statement
+    (binary_expression_default
+      (identifier)
+      (binary_expression_default
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (binary_expression_default
+      (new_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (generic_type
+              (identifier)
+              (type_arguments
+                (types
+                  (identifier)))))))))
+  (for_statement
+    (for_initializer_block_scoped
+      (variable_declarator_plain
+        (identifier)
+        (number_decimal)))
+    (binary_expression_default
+      (identifier)
+      (binary_expression_default
+        (identifier)
+        (number_decimal)))
+    (update_expression_postfix
+      (identifier))
+    (statement_block
+      (automatic_semicolon)))
+  (expression_statement
+    (call_expression_call
+      (identifier)
+      (arguments
+        (binary_expression_default
+          (identifier)
+          (identifier))
+        (binary_expression_default
+          (identifier)
+          (identifier)))))
+  (expression_statement
+    (binary_expression_default
+      (as_expression
+        (identifier)
+        (generic_type
+          (identifier)
+          (type_arguments
+            (types
+              (identifier)))))
+      (identifier))))

@@ -76,6 +76,9 @@ enum TokenType {
     AFTER_MEMBER_NAME,
     // `out` before a type parameter's name.
     OUT_MODIFIER,
+    // Never emitted: no parse goes on after an expression's type arguments and
+    // one of '<', '>', '>=', '>>', '>>>', '+' and '-'.
+    OPERATOR_AFTER_TYPE_ARGUMENTS,
 };
 
 static void advance(TSLexer *lexer) { lexer->advance(lexer, false); }

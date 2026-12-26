@@ -918,6 +918,13 @@
         "interpretations": [
           "expression",
           "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
           "call_expression_call"
         ]
       }
@@ -1087,7 +1094,28 @@
         "lookahead": "'<'",
         "interpretations": [
           "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
+          "instantiation_expression",
           "call_expression_call",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
+          "new_expression",
           "new_expression",
           "new_expression",
           "new_expression"
