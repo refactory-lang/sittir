@@ -93,9 +93,9 @@ export const records = {
 	ComplexPatternNode: {
 		words: 6,
 		negative: { word: 2, bit: 0 },
-		real: { word: 3 },
+		left: { word: 3 },
 		operator: { word: 4 },
-		imaginary: { word: 5 }
+		right: { word: 5 }
 	},
 	ParametersElementsNode: { words: 3, item: { word: 2, run: true } },
 	PatternsNode: { words: 3, item: { word: 2, run: true } },

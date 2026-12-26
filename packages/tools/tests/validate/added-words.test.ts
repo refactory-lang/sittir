@@ -15,8 +15,8 @@ interface Given {
 const CASES: readonly Given[] = [
 	{ grammar: 'java', source: 'import a.b;', text: 'a.b', name: 'parenthesizedExpression', input: (node) => node, slotWrites: '(a.b)', adds: 'this' },
 	{ grammar: 'java', source: 'import a.b;', text: 'a.b', name: 'variableDeclarator', input: (value) => ({ name: 'x', value }), slotWrites: 'x=a.b', adds: 'this' },
-	{ grammar: 'go', source: 'package p\nvar x interface{}', text: 'interface{}', name: 'fieldDeclarationArm', input: (type) => ({ type }), slotWrites: 'interface{}', adds: '*' },
-	{ grammar: 'go', source: 'package p\nvar x []int', text: '[]int', name: 'fieldDeclarationArm', input: (type) => ({ type }), slotWrites: '[]int', adds: '*' },
+	{ grammar: 'go', source: 'package p\nvar x interface{}', text: 'interface{}', name: 'fieldDeclarationEmbedded', input: (type) => ({ type }), slotWrites: 'interface{}', adds: '*' },
+	{ grammar: 'go', source: 'package p\nvar x []int', text: '[]int', name: 'fieldDeclarationEmbedded', input: (type) => ({ type }), slotWrites: '[]int', adds: '*' },
 	{ grammar: 'python', source: 'a.b', text: 'a.b', name: 'caseClause', input: (pattern) => ({ pattern, body: ['pass'] }), slotWrites: 'casea.b:pass', adds: ',' }
 ];
 

@@ -34,6 +34,10 @@ describe('emitGrammarMap, rust', () => {
 		({ source: map, fits } = await portableMapOf('rust'));
 	}, SHARED_HOOK_MS);
 
+	it("reads a lexed pattern's text group as text", () => {
+		expect(armsAt(map, 'literal.number.float', 'suffix')).toContain('string');
+	});
+
 	it("types a modifier a container's own token sets on what it holds: an inner attribute item sets inner on its attribute", () => {
 		expect(flagsAt(map, 'attribute')).toBe('"inner"');
 	});
@@ -121,10 +125,6 @@ describe('emitGrammarMap, python', () => {
 		const doc = armsAt(map, 'declaration.type.class', 'doc');
 		expect(doc.some((arm) => arm.includes('"literal.string'))).toBe(true);
 		expect(doc.filter((arm) => /"(declaration|expression|statement)\./.test(arm))).toEqual([]);
-	});
-
-	it("reads a lexed pattern's text group as text", () => {
-		expect(armsAt(map, 'literal.number.float', 'imaginary')).toContain('string');
 	});
 
 	it('builds a path whose unnamed grammar slot holds its text from its $value, with no slot for it', () => {

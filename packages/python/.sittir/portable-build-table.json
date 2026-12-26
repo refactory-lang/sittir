@@ -1391,9 +1391,7 @@
 										298,
 										"content"
 									],
-									"kinds": [
-										296
-									]
+									"kinds": []
 								},
 								{
 									"at": [
@@ -2678,7 +2676,12 @@
 										303,
 										"type"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -2859,7 +2862,12 @@
 										304,
 										"type"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -3203,7 +3211,12 @@
 										327,
 										"returnType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -3667,86 +3680,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						}
 					],
 					"readOnly": [
@@ -4136,7 +4076,12 @@
 										170,
 										"returnType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -4600,86 +4545,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						}
 					],
 					"readOnly": [
@@ -5044,7 +4916,12 @@
 										373,
 										"returnType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -5508,86 +5385,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						}
 					],
 					"readOnly": [
@@ -6095,7 +5899,12 @@
 										373,
 										"returnType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -6559,86 +6368,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						}
 					],
 					"readOnly": [
@@ -6833,7 +6569,8 @@
 									"optional": true
 								},
 								{
-									"key": "items"
+									"key": "items",
+									"many": true
 								}
 							],
 							"text": "self",
@@ -7015,7 +6752,12 @@
 										373,
 										"returnType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -7479,86 +7221,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						},
 						{
 							"name": "parameter",
@@ -7807,7 +7476,8 @@
 									"optional": true
 								},
 								{
-									"key": "items"
+									"key": "items",
+									"many": true
 								}
 							],
 							"text": "self",
@@ -7965,7 +7635,12 @@
 										327,
 										"returnType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -8429,86 +8104,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						},
 						{
 							"name": "parameters",
@@ -8757,7 +8359,8 @@
 									"optional": true
 								},
 								{
-									"key": "items"
+									"key": "items",
+									"many": true
 								}
 							],
 							"text": "self",
@@ -8895,7 +8498,12 @@
 										373,
 										"returnType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -9359,86 +8967,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						},
 						{
 							"name": "parameters",
@@ -9688,7 +9223,8 @@
 									"optional": true
 								},
 								{
-									"key": "items"
+									"key": "items",
+									"many": true
 								}
 							],
 							"text": "self",
@@ -9868,7 +9404,12 @@
 										373,
 										"returnType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -10332,86 +9873,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						},
 						{
 							"name": "parameters",
@@ -10660,7 +10128,8 @@
 									"optional": true
 								},
 								{
-									"key": "items"
+									"key": "items",
+									"many": true
 								}
 							],
 							"text": "cls",
@@ -10908,7 +10377,12 @@
 										373,
 										"returnType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -11372,86 +10846,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						}
 					],
 					"readOnly": [
@@ -11789,7 +11190,12 @@
 										373,
 										"returnType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -12253,86 +11659,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						},
 						{
 							"name": "parameters",
@@ -12581,7 +11914,8 @@
 									"optional": true
 								},
 								{
-									"key": "items"
+									"key": "items",
+									"many": true
 								}
 							],
 							"text": "self",
@@ -12823,7 +12157,12 @@
 										373,
 										"returnType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -13287,86 +12626,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						}
 					],
 					"readOnly": [
@@ -13683,7 +12949,12 @@
 										229,
 										"type"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -13976,7 +13247,12 @@
 										204,
 										"type"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -14736,86 +14012,13 @@
 										"content"
 									],
 									"kinds": [
-										1,
-										63,
-										68,
-										69,
-										70,
-										90,
-										91,
-										92,
-										93,
-										94,
-										95,
-										96,
-										97,
-										98,
-										99,
-										100,
-										101,
-										102,
-										103,
-										148,
-										209,
-										210,
-										211,
-										212,
-										213,
-										214,
-										217,
-										218,
-										220,
-										221,
-										224,
-										225,
-										226,
-										228,
-										237,
-										238,
-										239,
-										240,
-										242,
-										243,
-										244,
-										245,
-										246,
-										250,
-										251,
-										252,
-										259,
-										260,
-										261,
-										290,
-										291,
-										292,
-										293,
-										294,
-										302,
-										303,
-										304,
-										305
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 1,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
+										252
+									]
 								}
 							],
 							"reads": [
 								252
-							],
-							"takers": {
-								"integer": "literal.number.integer",
-								"float": "literal.number.float",
-								"bigint": "literal.number.integer.big",
-								"true": "literal.boolean.true",
-								"false": "literal.boolean.false"
-							}
+							]
 						}
 					],
 					"readOnly": [
@@ -15109,7 +14312,12 @@
 										178,
 										"value"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -15268,7 +14476,12 @@
 										321,
 										"bounds"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -15703,7 +14916,12 @@
 										303,
 										"type"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -15877,7 +15095,12 @@
 										304,
 										"type"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -30946,35 +30169,23 @@
 						"exponentSign": "exponentSign",
 						"exponent": "exponent"
 					},
-					"slots": [
-						{
-							"name": "imaginary",
-							"steps": [
+					"slots": [],
+					"presets": [],
+					"modifiers": {
+						"imaginary": {
+							"presets": [
 								{
-									"key": "imaginary",
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										101,
-										"imaginary"
+									"steps": [
+										{
+											"key": "imaginary",
+											"optional": true
+										}
 									],
-									"kinds": [],
-									"text": true,
-									"pattern": {
-										"source": "^(?:(?:[jJ]))$",
-										"flags": "u"
-									}
+									"text": "j"
 								}
 							]
 						}
-					],
-					"presets": [],
-					"modifiers": {},
+					},
 					"scalar": "float",
 					"when": [
 						{
@@ -30992,7 +30203,10 @@
 			"builds": {
 				"float": 101
 			},
-			"scalar": true
+			"scalar": true,
+			"modifiers": [
+				"imaginary"
+			]
 		},
 		"literal.number.float.leading_point": {
 			"root": true,
@@ -31006,35 +30220,23 @@
 						"exponentSign": "exponentSign",
 						"exponent": "exponent"
 					},
-					"slots": [
-						{
-							"name": "imaginary",
-							"steps": [
+					"slots": [],
+					"presets": [],
+					"modifiers": {
+						"imaginary": {
+							"presets": [
 								{
-									"key": "imaginary",
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										102,
-										"imaginary"
+									"steps": [
+										{
+											"key": "imaginary",
+											"optional": true
+										}
 									],
-									"kinds": [],
-									"text": true,
-									"pattern": {
-										"source": "^(?:(?:[jJ]))$",
-										"flags": "u"
-									}
+									"text": "j"
 								}
 							]
 						}
-					],
-					"presets": [],
-					"modifiers": {},
+					},
 					"scalar": "float",
 					"when": [
 						{
@@ -31052,7 +30254,10 @@
 			"builds": {
 				"float": 102
 			},
-			"scalar": true
+			"scalar": true,
+			"modifiers": [
+				"imaginary"
+			]
 		},
 		"literal.number.float.scientific": {
 			"root": true,
@@ -31066,35 +30271,23 @@
 						"exponent": "exponent"
 					},
 					"scientific": true,
-					"slots": [
-						{
-							"name": "imaginary",
-							"steps": [
+					"slots": [],
+					"presets": [],
+					"modifiers": {
+						"imaginary": {
+							"presets": [
 								{
-									"key": "imaginary",
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										103,
-										"imaginary"
+									"steps": [
+										{
+											"key": "imaginary",
+											"optional": true
+										}
 									],
-									"kinds": [],
-									"text": true,
-									"pattern": {
-										"source": "^(?:(?:[jJ]))$",
-										"flags": "u"
-									}
+									"text": "j"
 								}
 							]
 						}
-					],
-					"presets": [],
-					"modifiers": {},
+					},
 					"scalar": "float",
 					"when": [
 						{
@@ -31112,7 +30305,10 @@
 			"builds": {
 				"float": 103
 			},
-			"scalar": true
+			"scalar": true,
+			"modifiers": [
+				"imaginary"
+			]
 		},
 		"literal.number.integer": {
 			"root": true,
@@ -34329,10 +33525,10 @@
 					"builder": "complexPattern",
 					"slots": [
 						{
-							"name": "real",
+							"name": "left",
 							"steps": [
 								{
-									"key": "real"
+									"key": "left"
 								}
 							],
 							"multiple": false,
@@ -34341,7 +33537,7 @@
 								{
 									"at": [
 										196,
-										"real"
+										"left"
 									],
 									"kinds": [
 										90,
@@ -34375,10 +33571,10 @@
 							}
 						},
 						{
-							"name": "imaginary",
+							"name": "right",
 							"steps": [
 								{
-									"key": "imaginary"
+									"key": "right"
 								}
 							],
 							"multiple": false,
@@ -34387,7 +33583,7 @@
 								{
 									"at": [
 										196,
-										"imaginary"
+										"right"
 									],
 									"kinds": [
 										90,
@@ -34451,8 +33647,8 @@
 						{
 							"absent": [],
 							"required": [
-								"imaginary",
-								"real"
+								"left",
+								"right"
 							]
 						}
 					],
@@ -34471,10 +33667,10 @@
 					"builder": "complexPattern",
 					"slots": [
 						{
-							"name": "real",
+							"name": "left",
 							"steps": [
 								{
-									"key": "real"
+									"key": "left"
 								}
 							],
 							"multiple": false,
@@ -34483,7 +33679,7 @@
 								{
 									"at": [
 										196,
-										"real"
+										"left"
 									],
 									"kinds": [
 										90,
@@ -34517,10 +33713,10 @@
 							}
 						},
 						{
-							"name": "imaginary",
+							"name": "right",
 							"steps": [
 								{
-									"key": "imaginary"
+									"key": "right"
 								}
 							],
 							"multiple": false,
@@ -34529,7 +33725,7 @@
 								{
 									"at": [
 										196,
-										"imaginary"
+										"right"
 									],
 									"kinds": [
 										90,
@@ -34593,8 +33789,8 @@
 						{
 							"absent": [],
 							"required": [
-								"imaginary",
-								"real"
+								"left",
+								"right"
 							]
 						}
 					],
@@ -34733,7 +33929,8 @@
 									"optional": true
 								},
 								{
-									"key": "items"
+									"key": "items",
+									"optional": true
 								}
 							],
 							"multiple": false,
@@ -34879,7 +34076,8 @@
 									"optional": true
 								},
 								{
-									"key": "items"
+									"key": "items",
+									"optional": true
 								}
 							],
 							"multiple": false,
@@ -35644,7 +34842,7 @@
 			]
 		},
 		"pattern.expression.collection.tuple.bare": {
-			"root": false,
+			"root": true,
 			"arms": [
 				{
 					"kind": 222,
@@ -35717,52 +34915,6 @@
 								"elements"
 							]
 						}
-					],
-					"holders": [
-						[
-							162,
-							"target"
-						],
-						[
-							221,
-							"left"
-						],
-						[
-							221,
-							"right"
-						],
-						[
-							248,
-							"target"
-						],
-						[
-							254,
-							"expression"
-						],
-						[
-							302,
-							"name"
-						],
-						[
-							302,
-							"value"
-						],
-						[
-							303,
-							"name"
-						],
-						[
-							304,
-							"name"
-						],
-						[
-							304,
-							"value"
-						],
-						[
-							372,
-							"expression"
-						]
 					],
 					"valueless": true
 				},
@@ -35933,12 +35085,6 @@
 							]
 						}
 					],
-					"holders": [
-						[
-							161,
-							"pattern"
-						]
-					],
 					"valueless": true
 				}
 			],
@@ -35947,7 +35093,7 @@
 			]
 		},
 		"pattern.expression.parenthesized": {
-			"root": false,
+			"root": true,
 			"arms": [
 				{
 					"kind": 325,
@@ -36009,48 +35155,6 @@
 								"pattern"
 							]
 						}
-					],
-					"holders": [
-						[
-							162,
-							"target"
-						],
-						[
-							198,
-							"items"
-						],
-						[
-							221,
-							"left"
-						],
-						[
-							222,
-							"elements"
-						],
-						[
-							248,
-							"target"
-						],
-						[
-							279,
-							"items"
-						],
-						[
-							302,
-							"name"
-						],
-						[
-							303,
-							"name"
-						],
-						[
-							304,
-							"name"
-						],
-						[
-							325,
-							"pattern"
-						]
 					],
 					"valueless": true
 				},
@@ -36211,20 +35315,6 @@
 								"pattern"
 							]
 						}
-					],
-					"holders": [
-						[
-							189,
-							"content"
-						],
-						[
-							191,
-							"patterns"
-						],
-						[
-							194,
-							"pattern"
-						]
 					],
 					"valueless": true
 				}
@@ -45838,7 +44928,12 @@
 										234,
 										"baseType"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -45943,7 +45038,12 @@
 										234,
 										"constraint"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -46220,7 +45320,12 @@
 										266,
 										"items"
 									],
-									"kinds": [],
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									],
 									"within": [
 										{
 											"builder": "types",
@@ -46357,7 +45462,8 @@
 									"builder": "types"
 								},
 								{
-									"key": "items"
+									"key": "items",
+									"stored": "_item"
 								}
 							],
 							"multiple": false,
@@ -46368,7 +45474,12 @@
 										266,
 										"items"
 									],
-									"kinds": []
+									"kinds": [
+										230
+									],
+									"refined": [
+										230
+									]
 								},
 								{
 									"at": [
@@ -46472,7 +45583,9 @@
 									"builder": "types"
 								},
 								{
-									"key": "items"
+									"key": "items",
+									"stored": "_item",
+									"many": true
 								}
 							],
 							"builder": "type"
@@ -46496,6 +45609,109 @@
 							]
 						}
 					],
+					"valueless": true
+				}
+			]
+		},
+		"type.primitive.boolean": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 230,
+					"builder": "type",
+					"text": "bool",
+					"slots": [],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "content"
+								}
+							],
+							"text": "bool",
+							"builder": "identifier"
+						}
+					],
+					"modifiers": {},
+					"when": [],
+					"valueless": true
+				}
+			]
+		},
+		"type.primitive.floating.float64": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 230,
+					"builder": "type",
+					"text": "float",
+					"slots": [],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "content"
+								}
+							],
+							"text": "float",
+							"builder": "identifier"
+						}
+					],
+					"modifiers": {},
+					"when": [],
+					"valueless": true
+				}
+			]
+		},
+		"type.primitive.integral": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 230,
+					"builder": "type",
+					"text": "int",
+					"slots": [],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "content"
+								}
+							],
+							"text": "int",
+							"builder": "identifier"
+						}
+					],
+					"modifiers": {},
+					"when": [],
+					"valueless": true
+				}
+			],
+			"modifiers": [
+				"unsigned"
+			]
+		},
+		"type.primitive.string": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 230,
+					"builder": "type",
+					"text": "str",
+					"slots": [],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "content"
+								}
+							],
+							"text": "str",
+							"builder": "identifier"
+						}
+					],
+					"modifiers": {},
+					"when": [],
 					"valueless": true
 				}
 			]
@@ -46752,6 +45968,9 @@
 		"ParamSpecs",
 		"ParametricPolymorphism",
 		"PatternMatching",
+		"PrimitiveIntegerTypes",
+		"PrimitiveStringTypes",
+		"PrimitiveTypes",
 		"PrintStatements",
 		"PythonDeclarations",
 		"PythonDestructuring",
@@ -48947,7 +48166,7 @@
 					49
 				]
 			},
-			"real": {
+			"left": {
 				"number": 1,
 				"kinds": [
 					90,
@@ -48973,7 +48192,7 @@
 					49
 				]
 			},
-			"imaginary": {
+			"right": {
 				"number": 3,
 				"kinds": [
 					90,

@@ -66,6 +66,7 @@ export interface ClaimFact {
 	readonly template?: TemplateFact;
 	readonly match?: LeadMatch;
 	readonly value?: boolean | number;
+	readonly exact?: true;
 	readonly part?: string;
 	readonly token?: string;
 }
@@ -79,7 +80,7 @@ export type SlotFact = SlotRouteFact & { readonly claims?: readonly number[]; re
 
 type SlotRouteFact =
 	| ({ readonly route: 'rename'; readonly owner: string; readonly name: string; readonly token?: string } & SlotSelector)
-	| ({ readonly route: 'dropped'; readonly owner: string; readonly token?: string } & SlotSelector)
+	| ({ readonly route: 'dropped'; readonly owner: string; readonly token?: string; readonly home?: string } & SlotSelector)
 	| {
 			readonly route: 'presence';
 			readonly owner: string;

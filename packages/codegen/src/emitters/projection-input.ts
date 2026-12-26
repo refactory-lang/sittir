@@ -12,7 +12,7 @@ import { resolvedModelNodes } from '../bindings/input.ts';
 import type { PathsEmitInput, PortableReadInput, ProjectionEmitInput } from './inputs/portable-project.ts';
 import type { PortableIsEmitInput } from './inputs/portable-is.ts';
 import type { PortableQueryEmitInput } from './inputs/portable-query.ts';
-import { guardedPathsOf, textKindsOf } from './overlays/portable/guarded-paths.ts';
+import { claimedTextsOf, guardedPathsOf, textKindsOf } from './overlays/portable/guarded-paths.ts';
 import { idPathOf } from './overlays/portable/id-paths.ts';
 
 const distinct = <T>(items: readonly T[]): T[] => [...new Map(items.map((item) => [JSON.stringify(item), item] as const)).values()];
@@ -32,6 +32,8 @@ const readTogether = (arms: readonly PortableBuildArm[]): PortableBuildArm => {
 		...(arms.every((arm) => arm.carriesNode === true) ? { carriesNode: true as const } : {})
 	};
 };
+
+const readForm = (arm: PortableBuildArm): PortableBuildArm => ({ ...arm, slots: arm.slots.map((slot) => (slot.readsAsList === true ? { ...slot, list: true } : slot)) });
 
 const slotNumbersIn = (value: unknown, kind: number): ReadonlySet<number> => {
 	const found = new Set<number>();
@@ -61,7 +63,7 @@ const testedSlots = ({ entries: claims, modifiers }: PortableReadTable, querySlo
 
 const armsOf = (read: PortableReadTable, querySlots: QuerySlots, table: PortableBuildTable): ProjectionEmitInput['arms'] => {
 	return Object.entries(table.paths).flatMap(([path, { arms: found, heldSlots = [] }]) => {
-		const arms = [...Map.groupBy(found, (arm) => JSON.stringify([arm.kind, textPickOf(arm) ?? null])).values()].map(readTogether);
+		const arms = [...Map.groupBy(found, (arm) => JSON.stringify([arm.kind, textPickOf(arm) ?? null])).values()].map(readTogether).map(readForm);
 		return arms.map((arm) => ({
 			path,
 			kind: arm.kind,
@@ -140,7 +142,7 @@ export const portableModuleInputsOf = async (grammar: string, outDir: string, si
 			return path === undefined ? [] : [[Number(kind), path] as const];
 		})
 	);
-	const paths = guardedPathsOf(read);
+	const paths = guardedPathsOf(read, claimedTextsOf(build));
 	return {
 		paths: { ...slots, imports: { values: GUARD_VALUES_MODULE }, fixedText, entries },
 		is: { imports: { values: GUARD_VALUES_MODULE, paths: imports.paths }, paths, texts: textKindsOf(read) },
@@ -149,11 +151,12 @@ export const portableModuleInputsOf = async (grammar: string, outDir: string, si
 	};
 };
 
-const tableInput = (read: PortableReadTable, querySlots: QuerySlots, table: PortableBuildTable): Pick<ProjectionEmitInput, 'arms' | 'containers' | 'folds' | 'meaning' | 'tokens' | 'readOnly' | 'contentTokens'> => ({
+const tableInput = (read: PortableReadTable, querySlots: QuerySlots, table: PortableBuildTable): Pick<ProjectionEmitInput, 'admitsOnlyWhitespace' | 'arms' | 'containers' | 'folds' | 'meaning' | 'tokens' | 'readOnly' | 'contentTokens'> => ({
 	arms: armsOf(read, querySlots, table),
 	containers: containersOf(querySlots, table),
 	folds: table.folds ?? {},
 	meaning: Object.fromEntries(Object.entries(table.delimiters ?? {}).flatMap(([kind, held]) => (held.meaning === undefined ? [] : [[Number(kind), held.meaning]]))),
+	admitsOnlyWhitespace: table.admitsOnlyWhitespace ?? [],
 	tokens: table.tokens ?? {},
 	readOnly: Object.fromEntries(Object.entries(table.delimiters ?? {}).flatMap(([kind, held]) => (held.readOnly === undefined ? [] : [[Number(kind), Object.entries(held.readOnly).map(([facet, slots]) => ({ facet, slots, ...(held.spellings?.[facet] === undefined ? {} : { spellings: held.spellings[facet] }) }))]]))),
 	contentTokens: Object.fromEntries(Object.entries(table.delimiters ?? {}).flatMap(([kind, held]) => (held.content === undefined ? [] : [[Number(kind), held.content]])))

@@ -103,7 +103,7 @@ fn a_comment_before_a_separator_trails_the_item_before_it() {
 #[test]
 fn a_comment_before_a_separator_the_parse_gives_a_node_trails_the_item_before_it() {
     let case = Case::new(go(), "package p\n\nfunc f() {\n\ta() /* t\n m */ /* c */\n\n\tb()\n}\n");
-    let comments = ["/* t\n m */", "/* c */"].map(|comment| Assigned::Extra(case.at("comment_arm2", comment)));
+    let comments = ["/* t\n m */", "/* c */"].map(|comment| Assigned::Extra(case.at("comment_block", comment)));
     assert_eq!(case.entries(case.at("expression_statement", "a()"), Trailing), comments);
     assert_eq!(case.table.unowned(), []);
 }

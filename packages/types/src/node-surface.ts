@@ -261,15 +261,15 @@ type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
  *
  * A node of a kind the slot holds reads as itself, a config as the node it builds, with the slots of a fold read the same
  * way, and text and scalars as the kinds they build. A list item that may be `undefined` reads as `undefined` too, which
- * no list of nodes takes. What the types can't tell reads as the slot does, `Read`: a node or config the slot reads
- * through its wrapper, or a config with no kind. A fold's config more than four configs down reads as the slot's node of
+ * no list of nodes takes. A wrapper the slot reads through reads as what its own accessor gives. What the types can't tell
+ * reads as the slot does, `Read`: a config of such a wrapper, or a config with no kind. A fold's config more than four configs down reads as the slot's node of
  * that fold; the builder's parameter has already refused one the slot doesn't hold. A value typed `any` reads as `any`,
  * which passes everywhere. An array of unknown length may be empty: where the slot may be absent it reads as absent or as
  * the slot's list, and elsewhere as an array of any length, which a slot that needs an item doesn't take. Text known only
  * at run time reads as the leaf text builds, though it may spell a keyword.
  *
  * @typeParam V - the value given.
- * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds.
+ * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds. `through` names, by kind id, the accessor of a wrapper the slot reads through.
  * @typeParam Read - what the slot reads: on any node of the fold, or on the node a config was given for where a config is nested.
  * @typeParam Facts - the grammar's nodes by kind id, its leaves' scalars, and its folds' slots.
  * @typeParam Depth - the configs of folds already opened on the way to this value.
@@ -277,8 +277,15 @@ type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
 export type FoldRead<V, Slot, Read, Facts extends FoldFacts, Depth extends FoldDepth = []> = 0 extends 1 & V
 	? V
 	: [ListIn<Read>] extends [never]
-		? FoldValue<V, Slot, Read, Facts, Read, Depth>
+		? V extends unknown
+			? FoldThrough<V, Slot, FoldValue<V, Slot, Read, Facts, Read, Depth>>
+			: never
 		: FoldList<V, Slot, Read, ListIn<Read>, Facts, Depth>;
+type FoldThrough<V, Slot, Otherwise> = Slot extends { readonly through: infer Through }
+	? V extends NodeMarker & { readonly $type: infer Id extends keyof Through }
+		? ReadAt<V, Through[Id] & PropertyKey>
+		: Otherwise
+	: Otherwise;
 type ListIn<Read> = Extract<Exclude<Read, { readonly $type: unknown }>, readonly unknown[]>;
 
 type FoldValue<V, Slot, Read, Facts extends FoldFacts, Otherwise, Depth extends FoldDepth> = V extends undefined
@@ -309,21 +316,27 @@ type FoldScalar<V extends number | bigint | boolean, Read, Scalars, Otherwise> =
 type ScalarKinds<V, Scalars> = { [K in keyof Scalars]: [V] extends [Scalars[K]] ? K | { readonly $type: K } : never }[keyof Scalars];
 
 type FoldList<V, Slot, Read, List extends readonly unknown[], Facts extends FoldFacts, Depth extends FoldDepth> = V extends undefined
-	? OrElse<Extract<Read, undefined>, Read>
+	? OrElse<Extract<Read, undefined>, [] extends List ? readonly [] : Read>
 	: V extends { readonly $type: unknown }
-		? FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>
-		: V extends readonly [infer First, ...infer Rest]
-			? readonly [FoldItem<First, Slot, List[number], Facts, Depth>, ...{ [I in keyof Rest]: FoldItem<Rest[I], Slot, List[number], Facts, Depth> }]
-			: V extends { readonly length: 0 }
-				? OrElse<Extract<Read, undefined>, readonly []>
-				: V extends readonly (infer Item)[]
-					? FoldArray<V, List, FoldItem<Item, Slot, List[number], Facts, Depth>, Extract<Read, undefined>>
-					: FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>;
+		? FoldThrough<V, Slot, FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>>
+		: V extends readonly [...infer Lead, infer Last]
+			? number extends Lead['length']
+				? FoldEnded<FoldItem<Lead[number], Slot, List[number], Facts, Depth>, FoldItem<Last, Slot, List[number], Facts, Depth>, EndedIn<List>>
+				: { readonly [I in keyof V]: FoldItem<V[I], Slot, List[number], Facts, Depth> }
+			: V extends readonly [infer First, ...infer Rest]
+				? readonly [FoldItem<First, Slot, List[number], Facts, Depth>, ...{ [I in keyof Rest]: FoldItem<Rest[I], Slot, List[number], Facts, Depth> }]
+				: V extends { readonly length: 0 }
+					? OrElse<Extract<Read, undefined>, readonly []>
+					: V extends readonly (infer Item)[]
+						? FoldArray<V, List, FoldItem<Item, Slot, List[number], Facts, Depth>, Extract<Read, undefined>>
+						: FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>;
+type EndedIn<List extends readonly unknown[]> = List extends readonly [unknown, ...unknown[]] ? never : [] extends List ? never : List;
+type FoldEnded<Each, Last, Ended> = [Ended] extends [never] ? readonly [Each | Last, ...(Each | Last)[]] : [Last] extends [Each] ? readonly [Each, ...Each[]] : readonly [...Each[], Last];
 type FoldItem<V, Slot, Each, Facts extends FoldFacts, Depth extends FoldDepth> = 0 extends 1 & V ? V : V extends undefined ? V : FoldValue<V, Slot, Each, Facts, Each, Depth>;
 type FoldArray<V, List extends readonly unknown[], Item, Absent> = [] extends V
 	? [Absent] extends [never]
 		? readonly Item[]
-		: (List extends readonly [unknown, ...unknown[]] ? readonly [Item, ...Item[]] : readonly Item[]) | Absent
+		: ([] extends List ? readonly Item[] : readonly [Item, ...Item[]]) | Absent
 	: readonly [Item, ...Item[]];
 type FoldLone<Item, Otherwise> = [Item] extends [never] ? Otherwise : readonly [Item];
 

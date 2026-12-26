@@ -11,6 +11,7 @@ export interface GuardedPath {
 	readonly kinds: readonly number[];
 	readonly tested: readonly GuardedKind[];
 	readonly test?: string;
+	readonly texts?: readonly string[];
 }
 
 export interface PortableIsEmitInput {

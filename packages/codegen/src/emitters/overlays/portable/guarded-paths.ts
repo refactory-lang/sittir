@@ -1,4 +1,5 @@
 import type { PortableReadTable } from '@sittir/model/portable-read-table';
+import type { PortableBuildTable } from '@sittir/model/portable-table';
 import { portableRowHasFacts, readableEntries } from '../../../bindings/read-entries.ts';
 import type { GuardedKind, GuardedPath, PortableIsEmitInput } from '../../inputs/portable-is.ts';
 import { idPathOf } from './id-paths.ts';
@@ -8,7 +9,15 @@ const readsOf = (table: PortableReadTable, kind: number): readonly (string | nul
 	return [...new Set([...readable.map(({ path }) => path), ...(readable.some(({ test }) => test.length === 0) ? [] : [null])])];
 };
 
-export function guardedPathsOf(table: PortableReadTable): readonly GuardedPath[] {
+export type ClaimedText = readonly [text: string, path: string];
+
+export const claimedTextsOf = ({ paths }: Pick<PortableBuildTable, 'paths'>): readonly ClaimedText[] =>
+	Object.entries(paths).flatMap(([path, { arms }]) => arms.flatMap(({ text }) => (text === undefined ? [] : [[text, path] as const])));
+
+export const textsClaimedAt = (claimed: readonly ClaimedText[], path: string, targets: readonly string[] | undefined): readonly string[] =>
+	[...new Set(claimed.flatMap(([text, read]) => (portableRowHasFacts(path, targets, read) ? [text] : [])))].sort();
+
+export function guardedPathsOf(table: PortableReadTable, claimed: readonly ClaimedText[]): readonly GuardedPath[] {
 	const tests = new Map<string, string>();
 	const testOf = (kinds: readonly number[], tested: readonly GuardedKind[]): string => {
 		const key = JSON.stringify([kinds, tested]);
@@ -25,7 +34,8 @@ export function guardedPathsOf(table: PortableReadTable): readonly GuardedPath[]
 			if (fails.length === 0 && holds.length > 0) kinds.push(kind);
 			else if (holds.length > 0) tested.push({ kind, byId: portableRowHasFacts(path, targets, idPathOf(table, kind)), holds, fails });
 		}
-		return { path, namespace: namespace === true, kinds, tested, ...(tested.length === 0 ? {} : { test: testOf(kinds, tested) }) };
+		const texts = textsClaimedAt(claimed, path, targets);
+		return { path, namespace: namespace === true, kinds, tested, ...(tested.length === 0 ? {} : { test: testOf(kinds, tested) }), ...(texts.length === 0 ? {} : { texts }) };
 	});
 }
 

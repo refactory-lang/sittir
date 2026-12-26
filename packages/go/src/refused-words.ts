@@ -66,3 +66,53 @@ export const refusedWords1 = (text: string): string | undefined => {
 			return undefined;
 	}
 };
+
+export const refusedWords2 = (text: string): string | undefined => {
+	switch (text) {
+		case 'bool':
+		case 'float32':
+		case 'float64':
+		case 'int':
+		case 'int16':
+		case 'int32':
+		case 'int64':
+		case 'int8':
+		case 'rune':
+		case 'string':
+		case 'uint':
+		case 'uint16':
+		case 'uint32':
+		case 'uint64':
+		case 'uint8':
+		case 'uintptr':
+			return "is this slot's keyword";
+		case 'break':
+		case 'case':
+		case 'chan':
+		case 'const':
+		case 'continue':
+		case 'default':
+		case 'defer':
+		case 'else':
+		case 'fallthrough':
+		case 'for':
+		case 'func':
+		case 'go':
+		case 'goto':
+		case 'if':
+		case 'import':
+		case 'interface':
+		case 'map':
+		case 'package':
+		case 'range':
+		case 'return':
+		case 'select':
+		case 'struct':
+		case 'switch':
+		case 'type':
+		case 'var':
+			return 'is a reserved word';
+		default:
+			return undefined;
+	}
+};

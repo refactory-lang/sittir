@@ -64,6 +64,11 @@ function takenByTypes(grammar: string, { slots }: Corpus, offers: readonly Offer
 	return single.length === 0 ? [] : [...refusals(grammar, single)].map(({ what }) => what);
 }
 
+/** Slots that take the item itself, but only in a narrower form than the one offered: a go result without parentheses is a parameter declaration without names, so one with names stands only in the list an array builds. */
+const TAKEN_NARROWER: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readonly string[] } = {
+	go: ['FunctionDeclaration', 'MethodDeclaration', 'FunctionType', 'FuncLiteral', 'MethodElem'].map((name) => `${name}.results: ParameterDeclaration`)
+};
+
 describe.each(GRAMMARS)('a node alone in a slot (%s)', (grammar) => {
 	it('is the only item of the list an array of it builds, unless the slot takes the node itself', async () => {
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
@@ -80,7 +85,7 @@ describe.each(GRAMMARS)('a node alone in a slot (%s)', (grammar) => {
 			}
 		}
 		expect(taken).toBeGreaterThan(0);
-		expect(takenByTypes(grammar, corpus, refusedAlone)).toEqual([]);
+		expect(takenByTypes(grammar, corpus, refusedAlone).map((what) => what.split(' throws: ')[0])).toEqual(TAKEN_NARROWER[grammar] ?? []);
 	}, 240_000);
 
 	it('is refused by the types where the structure check refuses it', async () => {

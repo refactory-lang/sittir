@@ -5,6 +5,6 @@ export namespace Expression {
 	export interface Cast<G extends GrammarMap, K extends Under<'expression.cast'> = 'expression.cast'> extends SubKindOf<V.Expression<G, K>> {
 		readonly $path: K;
 		readonly expression?: Slot<G, K, 'expression', V.Expression.Any<G>>;
-		// t only
+		readonly type?: Slot<G, K, 'type', V.Type.Any<G>>;
 	}
 }

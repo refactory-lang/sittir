@@ -267,7 +267,7 @@ export function wrapperChainOfSlot(nodeMap: NodeMap, slot: AssembledNonterminal)
 	return chainTablesOf(nodeMap).bySlot.get(slot);
 }
 
-function isListHop(nodeMap: NodeMap, chain: WrapperChain, hop: number): boolean {
+export function isListHop(nodeMap: NodeMap, chain: WrapperChain, hop: number): boolean {
 	return storageNodeOf(nodeMap.nodes.get(chain.storage[hop]!)) instanceof AssembledList || isMultiple(chain.slots[hop]!);
 }
 
@@ -310,13 +310,4 @@ export function hoistedCardinality(chain: WrapperChain, slot: AssembledNontermin
 	const multiple = isMultiple(slot) || chain.storage.some((_, hop) => isListHop(nodeMap, chain, hop));
 	const last = chain.slots[chain.slots.length - 1]!;
 	return { required: isRequired(slot) && chain.slots.every(isRequired), multiple, nonEmpty: isMultiple(slot) ? isNonEmpty(slot) : isNonEmpty(last) };
-}
-
-export function chainReadsAsList(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): boolean {
-	const last = chain.slots[chain.slots.length - 1]!;
-	return (
-		isMultiple(slot) ||
-		kindsOf(last).some((name) => storageNodeOf(nodeMap.nodes.get(name)) instanceof AssembledList) ||
-		chain.storage.some((_, hop) => isListHop(nodeMap, chain, hop))
-	);
 }

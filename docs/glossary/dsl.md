@@ -4000,7 +4000,9 @@ grammar's parser keeps the spelling its upstream wrote:
 `flatMembers` is the body's members as written.
 
 A `tail` list may instead end in a required last position that takes a kind
-of its own, with an optional separator after it (`final`).
+of its own, with an optional separator after it (`final`). A `head` list may end
+in an optional run whose separator may bring one last element of such a kind,
+`optional(seq(sep, optional(last)))`; that kind is its `final` position's too.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::element`
 
@@ -4057,16 +4059,16 @@ are only partly fielded is still the form. The suffix spelling's middle
 repetition must be a `repeat`, zero or more: with `repeat1` the parser demands
 a second element, and lifting that to one `repeat1` would offer a one-element
 list the parser refuses. Enrich reads it through
-`separatedListBodyInfo` and `mapTerminatedListElements`; link reads it through
+`separatedListBodyInfo` and `mapListElements`; link reads it through
 `separatedListBodyInfo`, so the stamp `terminated` on the lifted repeat and the
 decisions enrich takes about the same body come from one test.
 
-### `packages/codegen/src/dsl/rule-patterns.ts::mapTerminatedListElements`
+### `packages/codegen/src/dsl/rule-patterns.ts::mapListElements`
 
-Rebuilds a `terminated` list body with `fn` applied to each element position
-and everything else kept; `null` when the body is not that form. Enrich fields
-the elements with it, which is why element fielding needs no window matcher of
-its own for this form.
+Rebuilds a list body with `fn` applied to each of its `elementSites` and
+everything else kept; `null` when the reading names none, as for a `tail` list
+or a plain `head` list. Enrich fields the elements with it, which is why
+element fielding needs no window matcher of its own for these forms.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::sameElementRule`
 
@@ -4130,7 +4132,12 @@ element does not, `[repeat(seq(elem, sep)), choice(elem, …), optional(sep)?]`,
 carries that last position as `final` and the kinds only it takes as
 `finalKinds` (`finalKindsOf`). A choice of a terminated list and elements
 written alone, `choice(<terminated>, $.rest)`, is that terminated list with
-`singleElementNoTrailingKinds` naming them (`terminatedBesideLoneElements`).
+`singleElementNoTrailingKinds` naming them (`listBesideLoneElements`).
+
+A `head` list may also bring its added kind behind the last separator,
+`[elem, repeat(seq(sep, elem)), optional(seq(sep, optional(last)))]`, as a Go
+statement list ends in a label. `last` joins the element's kinds as `final`, and
+`lastElementNoTrailingKinds` says that no separator follows it.
 
 #### body
 
@@ -5101,10 +5108,11 @@ Each arm, through precedence, must be an alias or a symbol that is not a text to
  * declared-but-unreferenced field (one fact, two derivations). */
 ```
 
-### `packages/codegen/src/dsl/enrich.ts::fieldTerminatedListElements`
+### `packages/codegen/src/dsl/enrich.ts::fieldListPositions`
 
-Fields every element of a `terminated` list body with one name, taking the
-element positions from `mapTerminatedListElements`. When some element is
+Fields every element of a list body whose reading names its element positions
+(a `terminated` list, or one with a last element of a kind of its own) with one name, taking the
+element positions from `mapListElements`. When some element is
 already fielded (an earlier pass or an authored patch fielded it), the others
 take that name, so all positions agree and link's lift sees one element; when
 none is, the name is `elementSlotName` of the element, reserved in the rule's
@@ -8788,7 +8796,7 @@ Enriches an upstream grammar with the config's enrich inputs: the `groups:` bodi
 
 ### `packages/codegen/src/dsl/layer.ts::enrichedUpstreamOf`
 
-The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the rule-cause diagnostics read as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`). A layer above the first reads the snapshot its inherited record carries (`LayerRecord::enrichedUpstream`), which every first layer records, one that only declares `groups:` included, so no later layer reads a layered body as upstream's. The record keeps it in upstream's names; wire is handed it under the names the inherited layers' renames gave (`WireLayer::enrichedUpstream`).
+The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the rule-cause diagnostics read as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`), without the field and variant sites of the redefined tokens, which name parts of the new bodies. A layer above the first reads the snapshot its inherited record carries (`LayerRecord::enrichedUpstream`), which every first layer records, one that only declares `groups:` included, so no later layer reads a layered body as upstream's. The record keeps it in upstream's names; wire is handed it under the names the inherited layers' renames gave (`WireLayer::enrichedUpstream`).
 
 ### `packages/codegen/src/dsl/layer.ts::LayerCtx::enrichedUpstream`
 
@@ -9243,7 +9251,7 @@ The nested form `ruleKey` serializes: type, name, value, named flag, separator f
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::final`
 
-The last position of a `tail` list when it is required and takes a kind the repeated element does not: `[repeat(seq(elem, sep)), choice(elem, …), optional(sep)?]`, python's `{"k": v, **rest}`. Link lowers the list's element as this rule, so any element reads as any kind the list holds, and stamps the kinds only it takes (`finalKinds`) for the element slot's final seat.
+The last position of a list when it takes a kind the repeated element does not: the required last member of a `tail` list, `[repeat(seq(elem, sep)), choice(elem, …), optional(sep)?]`, python's `{"k": v, **rest}`, or the one element a `head` list's last separator may bring (`addedLastElementOf`), a label at the end of a Go block. Link lowers the list's element as this rule, so any element reads as any kind the list holds, and stamps the kinds only it takes (`finalKinds`) for the element slot's final seat.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::finalKinds`
 
@@ -9252,6 +9260,14 @@ The kinds only the `final` position takes: each of its arms that is not the repe
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::singleElementNoTrailingKinds`
 
 The kinds a `terminated` list writes alone with no separator after them: the body is a choice of the terminated list and those arms, each a visible symbol the list's element admits (`admitsSymbol`), as rust's `choice(<tuple form>, $.remaining_field_pattern)` makes `(..)` a one-element tuple. A choice whose other arm is no element kind is not a list. Link stamps it on the list's separator.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::lastElementNoTrailingKinds`
+
+The kinds that end a `head` list with no separator after them, because the grammar writes them behind its last separator: `optional(seq(sep, optional(last)))`. The source may write that separator after any other last element. Link stamps it on the list's separator.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::elementSites`
+
+The path from the body to each position an element stands in, for the forms whose elements enrich fields through `mapListElements`: a `terminated` list, a `head` list with a last element of a kind of its own, and either beside elements written alone.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::visibleSymbolOf`
 
@@ -9265,9 +9281,21 @@ Whether a list element admits the visible symbol `name`: through fields, precede
 
 The kinds a last position adds to a list's repeated element: the last position is a choice holding the element (each of the element's arms, when the element is a choice), and every other arm is a visible symbol (`visibleSymbolOf`). Undefined when it adds none or adds anything else.
 
-### `packages/codegen/src/dsl/rule-patterns.ts::terminatedBesideLoneElements`
+### `packages/codegen/src/dsl/rule-patterns.ts::AddedLastElement`
 
-Reads a choice of one terminated list (`terminatedListOf`) and elements written alone as that list: its own reading, with `singleElementNoTrailingKinds` naming the other arms. Each other arm must be a visible symbol the list's element admits; otherwise the choice is no list. `separatedListBodyInfo` tries it first, so enrich and link read the choice the same way.
+The element a list's last separator may bring: its rule, its kind, and the path to it from the member that holds the separator.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::addedLastElementOf`
+
+Reads the last member of a `head` list as `optional(seq(sep, optional(last)))`, where `last` is a visible symbol the repeated element does not admit. A last element the list takes anyway is no such position, and the body is read as it was before.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::withAddedArm`
+
+A list's element with one more arm, inside the element's field if it has one: the `final` position of a list whose last separator brings the added kind.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::listBesideLoneElements`
+
+Reads a choice of one list that names its element positions (`elementSites`) and elements written alone as that list: its own reading, with the lone arms among its element positions. For a `terminated` list the lone kinds are its `singleElementNoTrailingKinds`; any other list writes one element without a separator anyway. Each other arm must be a visible symbol the list's element, or its `final` position, admits; otherwise the choice is no list. `separatedListBodyInfo` tries it first, so enrich and link read the choice the same way.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::choicesAreListPositions`
 
@@ -9393,6 +9421,10 @@ A rule writer: returns the rule without a label naming `kind` as its own variant
 ### `packages/codegen/src/dsl/annotations.ts::withEmptyChoicesWithin`
 
 A rule with empty-choice records added at given nodes within it: `records` maps a node of the rule (by identity) to the records it gains (`withEmptyChoices`). Only the path from the root to each such node is copied; every other node is shared with the input. It is the counterpart of `clearedEmptyChoicesWithin`, and `wire/wire.ts::wireRegisterMintedRule` uses it to place a second mint's records on the nodes of the kept rule that match theirs.
+
+### `packages/codegen/src/dsl/shared-numbers.ts::decimalExponent`
+
+The exponent of a decimal float as the grammars that write one spell it: `marker` (`e` or `E`), an optional `exponent_sign`, and `exponent`, the digits the grammar passes, since the languages differ only in where a digit separator may stand. The three field names are what lets a build write the number's parts.
 
 ### `packages/codegen/src/dsl/shared-punctuation.ts::sharedPunctuation`
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ModelSlot } from '@sittir/model/node-model-portable';
-import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, unenteredForms, unreadClaims, vocabularyDiagnostics } from '../index.ts';
+import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, uncapturedKinds, unreadTokens, unenteredForms, unreadClaims, vocabularyDiagnostics } from '../index.ts';
 import { type ReadEntry, guardedOf, guaranteedBy } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
 import { modifierSegment } from '../vocabulary.ts';
@@ -101,6 +101,9 @@ const MODEL = [
 	node('_quoted_text', [], { modelType: 'pattern', shownAs: ['text_fragment'] }),
 	node('text_fragment', [], { modelType: 'pattern' }),
 	node('_chained', [slot('left', ['identifier'])], { shownAs: ['chained'] }),
+	node('_nested_copy', [slot('inner', ['binary'])], { shownAs: ['nested_shown'] }),
+	node('entry_x', [slot('key', ['identifier', 'binary'])]),
+	node('_entry_copy', [slot('key', ['identifier'])], { shownAs: ['entry_x'] }),
 	node('dotted', [], { modelType: 'pattern', shownAs: ['qualified'] }),
 	node('member_ty', [], { modelType: 'pattern', shownAs: ['qualified'] }),
 	node('shown_outer', [slot('mid', ['_mid_copy'])]),
@@ -680,6 +683,21 @@ describe('guaranteedBy', () => {
 		expect(base.present).toEqual([]);
 	});
 
+	it('guarantees a slot present where an entry read earlier tests the same and negates it', async () => {
+		const names = { public: '^[A-Z]', private: '^[a-z_]' };
+		const facets = (more: string, path: string): string[] => Object.entries(names).map(([name, pattern]) => `((function_definition name: (_) @_n${more}) @${path}.${name} (#match? @_n "${pattern}"))`);
+		const claims = ['(function_definition) @declaration.function', '(function_definition !modifiers) @declaration.function.plain', ...facets(' !modifiers', 'declaration.function.plain'), ...facets('', 'declaration.function')];
+		const entries = resolveRoutes(await grammar(claims.join('\n'))).readEntries.get('function_definition') ?? [];
+		expect(Object.fromEntries(entries.map(({ vocab, present }) => [vocab, present]))).toEqual({
+			'declaration.function': ['modifiers'],
+			'declaration.function.public': ['modifiers'],
+			'declaration.function.private': ['modifiers'],
+			'declaration.function.plain': [],
+			'declaration.function.plain.public': [],
+			'declaration.function.plain.private': []
+		});
+	});
+
 	it('implies neither slot present on the refined entry when the negating refinement negates two slots, since the base holds whenever one is present', async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
 		model.set('pair_opt', node('pair_opt', [slot('a', ['identifier'], { required: false }), slot('b', ['identifier'], { required: false })]));
@@ -1183,6 +1201,23 @@ describe("keptKinds over a supertype the slot holds", () => {
 		);
 	});
 
+	it.each<readonly [string, string, readonly ModelSlot[], boolean]>([
+		['a list where the container it sits in is always written and may hold nothing', '(pair_x body: (parens_x inner: (init_list item: (_) @elements)))', [slot('body', ['parens_x'])], true],
+		['open where the container itself may be missing', '(pair_x body: (parens_x inner: (init_list item: (_) @elements)))', [slot('body', ['parens_x'], { required: false })], false],
+		['a list where two slots of the node fill it together', '(pair_x head: (_) @elements)\n(pair_x rest: (_)* @elements)', [slot('head', ['short_init']), slot('rest', ['full_init'], { required: false, multiple: true })], true],
+		['open where the grammar slot holds one node or a list', '(pair_x body: (short_init) @elements)\n(pair_x body: (init_list item: (_) @elements))', [slot('body', ['short_init', 'init_list'])], false]
+	])('reads a slot its path declares as one value or a list as %s', async (_, captures, slots, listed) => {
+		const elements: VocabularySlot = { optional: true, modifier: false, arity: 'either' };
+		const input: GrammarInput = {
+			...(await grammar(`(pair_x) @expression.tuple\n${captures}`)),
+			model: new Map([...MODEL, node('parens_x', [slot('inner', ['init_list'], { required: false })]), node('pair_x', slots)].map((n) => [n.kind, n])),
+			vocabulary: { ...EMPTY_VOCABULARY, slots: () => new Map([['elements', elements]]) }
+		};
+		const routes = resolveRoutes(input).slots.get('pair_x')!.filter((route) => route.name === 'elements');
+		expect(routes.map((route) => route.readsAsList)).toEqual(routes.map(() => (listed ? true : undefined)));
+		expect(routes.every((route) => route.list === undefined)).toBe(true);
+	});
+
 	it("names a grammar slot by a claim's capture only for the paths that inherit the claim or declare the slot", async () => {
 		const declaring: Vocabulary = {
 			...EMPTY_VOCABULARY,
@@ -1388,6 +1423,31 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect(statements?.[1]).not.toHaveProperty('readOnly');
 	});
 
+	it.each([
+		['is a supertype', '_param', '_param', ['identifier', 'mut_pattern']],
+		['is held as a copy that shows it', '_dual_copy', 'dual_shown', ['_dual_copy']]
+	])("builds the one node a slot holds beside its list where the kind its capture names %s, and splits off no route with nothing left to read", async (_, held, captured, kinds) => {
+		const model = new Map([...MODEL, node('decl_x', [slot('body', [held, 'init_list'])])].map((n) => [n.kind, n]));
+		const input = { ...(await grammar(`(decl_x) @expression.tuple\n(decl_x body: (${captured}) @elements)\n(decl_x body: (init_list item: (_) @elements))`)), model };
+		const routes = resolveRoutes(input).slots.get('decl_x');
+		expect(routes).toEqual([
+			expect.objectContaining({ route: 'slot', name: 'elements', kinds, except: ['init_list'], path: [{ owner: 'decl_x', slot: 'body' }] }),
+			expect.objectContaining({ route: 'nested', name: 'elements', path: [{ owner: 'decl_x', slot: 'body' }, { owner: 'init_list', slot: 'item' }] })
+		]);
+		expect(routes?.[0]).not.toHaveProperty('readOnly');
+	});
+
+	it('reads the items of the one kind a slot holds, where the slot is captured under the same name to give its grammar slot that name', async () => {
+		const items = '(init_holder body: (init_list item: (_) @elements))';
+		const routes = resolveRoutes(await grammar(`(init_holder) @expression.tuple\n(init_holder body: (_) @elements)\n${items}`));
+		expect(routes.slots.get('init_holder')).toEqual([
+			expect.objectContaining({ name: 'elements', path: [{ owner: 'init_holder', slot: 'body' }, { owner: 'init_list', slot: 'item' }] })
+		]);
+		await expect(grammar(`(init_holder) @expression.tuple\n(init_holder body: (_) @clause)\n${items}`).then(resolveRoutes)).rejects.toThrow(
+			/init_holder's capture @clause reaches no slot of its path: its body slot is the path of a deeper slot/
+		);
+	});
+
 	it("routes a slot nested in a container as it routes the container's own slot: the block's statements and the named if build, and any other statement reads only, excluding its siblings' kinds", async () => {
 		const routes = resolveRoutes(
 			await grammar(
@@ -1410,6 +1470,26 @@ describe("keptKinds over a supertype the slot holds", () => {
 			expect.objectContaining({ route: 'nested', except: ['block_x', 'if_x'], readOnly: true, path: body })
 		]);
 		expect(statements?.slice(0, 2).some((m) => m.readOnly === true)).toBe(false);
+	});
+
+	it('leaves the kind a nested capture names to that capture, whatever name the capture of any kind beside it gives the rest', async () => {
+		const routes = resolveRoutes(await grammar(['(cond_x) @expression.tuple', '(cond_x alt: (else_x body: (if_x) @statements))', '(cond_x alt: (else_x body: (_) @clause))'].join('\n')));
+		const body = [
+			{ owner: 'cond_x', slot: 'alt' },
+			{ owner: 'else_x', slot: 'body' }
+		];
+		expect(routes.slots.get('cond_x')).toEqual([
+			expect.objectContaining({ route: 'nested', name: 'statements', selector: expect.objectContaining({ kind: 'if_x' }), path: body }),
+			expect.objectContaining({ route: 'nested', name: 'clause', except: ['if_x'], path: body })
+		]);
+	});
+
+	it('leaves the kind to the capture of any kind where the nested capture that names it takes only the nodes that hold one of the kinds it tests', async () => {
+		const routes = resolveRoutes(await grammar('(init_holder) @expression.tuple\n(init_holder body: (init_list item: (_) @arguments item: (full_init (expr)) @fields))'));
+		expect(routes.slots.get('init_holder')?.map((route) => [route.name, 'except' in route ? route.except : undefined])).toEqual([
+			['arguments', ['expr']],
+			['fields', undefined]
+		]);
 	});
 
 	it("keeps every form that holds a list building, a list held through its slot's wrapper included, so the build picks among them by what the items fit, beside a grammar slot the bindings drop", async () => {
@@ -1441,6 +1521,13 @@ describe("keptKinds over a supertype the slot holds", () => {
 	it("takes a form out of a grammar slot only for routes of the same slot: a route of another slot through it leaves the grammar slot reading it", async () => {
 		const routes = resolveRoutes(await grammar('(suite_holder_x) @expression.tuple\n(suite_holder_x body: (suite_blk_x statements: (_) @statements))'));
 		expect(routes.slots.get('suite_holder_x')?.find((m) => m.name === 'body')).toEqual(expect.objectContaining({ route: 'slot', slot: expect.objectContaining({ kinds: ['_suite_x'] }) }));
+	});
+
+	it('leaves out a supertype slot whose one kind the claim itself names and a deeper capture passes through', async () => {
+		const held = 'body: (suite_blk_x statements: (_) @statements)';
+		const routes = resolveRoutes(await grammar(`(suite_holder_x) @expression.collection\n(suite_holder_x ${held}) @expression.tuple`));
+		const slots = Object.fromEntries((routes.readEntries.get('suite_holder_x') ?? []).map((entry) => [entry.vocab, entry.slots.map((route) => route.name)]));
+		expect(slots).toEqual({ 'expression.tuple': ['statements'], 'expression.collection': ['body'] });
 	});
 
 	it('reads the kinds an alternation captures in one slot as one route, so the items keep their order', async () => {
@@ -1644,6 +1731,14 @@ describe("keptKinds over a supertype the slot holds", () => {
 		}
 	});
 
+	it("carries nested captures written apart from a supertype's claim to each form that holds their path, and to no other", async () => {
+		const routes = resolveRoutes(await grammar(['(_arm) @clause.case', '(_arm match: (arm_pattern pattern: (_) @pattern))', '(_arm value: (block statements: (_) @body))'].join('\n')));
+		const nestedIn = (form: string) => routes.slots.get(form)?.flatMap((r) => (r.route === 'nested' ? [[r.name, r.path]] : []));
+		const pattern = (form: string) => ['pattern', [{ owner: form, slot: 'match' }, { owner: 'arm_pattern', slot: 'pattern' }]];
+		expect(nestedIn('arm_comma')).toEqual([pattern('arm_comma')]);
+		expect(nestedIn('arm_block')).toEqual([pattern('arm_block'), ['body', [{ owner: 'arm_block', slot: 'value' }, { owner: 'block', slot: 'statements' }]]]);
+	});
+
 	it("carries a supertype claim's field renames to a form with claims of its own", async () => {
 		const routes = resolveRoutes(
 			await grammar(
@@ -1671,6 +1766,22 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect([...routes.readEntries.keys()].filter((k) => routes.readEntries.get(k)?.some((e) => e.vocab === 'identifier.qualified')).sort()).toEqual(shown);
 		expect(routes.vocabOf.get(name)).toBe('identifier.qualified');
 		expect(unenteredForms(await grammar(`(${name}) @identifier.qualified`), routes)).toEqual([]);
+	});
+
+	it.each([
+		['nested_shown', ['_nested_copy']],
+		['mid_shown', ['_mid_copy', 'mid_shown']]
+	])('routes what a claim on a shown name (%s) captures on every kind shown by it, whichever depth it sits at', async (name, shown) => {
+		const deep = resolveRoutes(await grammar(`(${name} (binary left: (_) @lhs)) @expression.outer`));
+		for (const kind of shown) expect(deep.slots.get(kind)?.map((r) => [r.name, r.route === 'nested' ? r.path : undefined])).toEqual([['lhs', [{ owner: kind, slot: 'inner' }, { owner: 'binary', slot: 'left' }]]]);
+		const direct = resolveRoutes(await grammar(`(${name} inner: (_) @operation) @expression.outer`));
+		for (const kind of shown) expect(direct.slots.get(kind)?.map((r) => r.name)).toEqual(['operation']);
+	});
+
+	it('routes the presence of a kind only where the slot can hold that kind, so not on a copy whose slot leaves it out', async () => {
+		const routes = resolveRoutes(await grammar(['(entry_x) @element.pair', '(entry_x key: (binary) @key @computed)'].join('\n')));
+		expect(routes.slots.get('entry_x')?.map((r) => r.name)).toEqual(['key', 'computed']);
+		expect(routes.slots.get('_entry_copy')?.map((r) => r.name)).toEqual(['key']);
 	});
 
 	it("enters a claim pinning an enum kind's token only on the member that is that token", async () => {
@@ -1809,6 +1920,42 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect(routes.slots.get('loop_x')?.filter((m) => m.name === 'body')).toEqual([
 			expect.objectContaining({ route: 'slot', slot: expect.objectContaining({ name: 'body', kinds: ['expr_x', 'if_x'] }), except: ['block_x'], path: [{ owner: 'loop_x', slot: 'body' }] })
 		]);
+	});
+
+	const readUnder = async (bindings: string, kind: string): Promise<unknown> =>
+		(resolveRoutes(await grammar(bindings)).slots.get(kind) ?? []).map((route) => ({ name: route.name, kinds: route.route === 'slot' ? route.slot.kinds : [], except: 'except' in route ? route.except : [] }));
+
+	it.each([
+		{ order: 'before', captures: ['(loop_x body: (if_x) @statements)', '(loop_x body: (_) @clause)'] },
+		{ order: 'after', captures: ['(loop_x body: (_) @clause)', '(loop_x body: (if_x) @statements)'] }
+	])('reads the kind a capture names under that name, and every other kind of the slot under the name of the capture that takes any, stated $order it', async ({ captures }) => {
+		expect(await readUnder(['(loop_x) @expression.tuple', ...captures].join('\n'), 'loop_x')).toEqual([
+			{ name: 'clause', kinds: ['block_x', 'expr_x'], except: ['if_x'] },
+			{ name: 'statements', kinds: ['if_x'], except: ['block_x', 'expr_x'] }
+		]);
+	});
+
+	it('reads each kind of a slot under the capture that names it, where every capture names a kind', async () => {
+		expect(await readUnder('(entry_x) @expression.tuple\n(entry_x (identifier) @name)\n(entry_x (binary) @value)', 'entry_x')).toEqual([
+			{ name: 'value', kinds: ['binary'], except: ['identifier'] },
+			{ name: 'name', kinds: ['identifier'], except: ['binary'] }
+		]);
+	});
+
+	it("reads every kind of a slot under the name its own claim's capture of any kind gives it, whatever a kind-wide capture names", async () => {
+		expect(await readUnder('(loop_x body: (_) @clause) @expression.tuple\n(loop_x body: (if_x) @statements)', 'loop_x')).toEqual([
+			{ name: 'clause', kinds: ['_stmt_x'], except: [] }
+		]);
+	});
+
+	it('reads the kind a capture names where the slot is dropped under any other', async () => {
+		expect(await readUnder('(loop_x) @expression.tuple\n(loop_x body: (if_x) @statements)\n(loop_x body: (_) @dropped)', 'loop_x')).toEqual([
+			{ name: 'statements', kinds: ['if_x'], except: ['block_x', 'expr_x'] }
+		]);
+	});
+
+	it('refuses a capture of any kind where captures of another name take every kind of the slot', async () => {
+		await expect(readUnder('(loop_x) @expression.tuple\n(loop_x body: (_stmt_x) @statements)\n(loop_x body: (_) @clause)', 'loop_x')).rejects.toThrow(/loop_x's capture @clause reaches no slot of its path/);
 	});
 
 	it('drops the whole slot where the kind a @dropped capture names covers every form the slot holds', async () => {
@@ -2083,6 +2230,8 @@ describe('modifier captures', () => {
 		node('static_item', [slot('ref', [], { required: false, terminals: ['ref', 'mut'] }), slot('name', ['identifier'])]),
 		node('fn_item', [slot('mods', ['mods'], { required: false }), slot('name', ['identifier'])]),
 		node('mods', [slot('modifier', [], { multiple: true, terminals: ['async', 'const'] })]),
+		node('import_item', [slot('words', ['import_word'], { required: false, multiple: true }), slot('name', ['identifier'])]),
+		node('import_word', [], { modelType: 'enum', enumMembers: [{ kind: 'async_keyword', text: 'async' }, { kind: 'static_keyword', text: 'static' }] }),
 		node('ref_expr', [], { modelType: 'supertype' }),
 		node('ref_expr_raw', [slot('value', ['identifier'])], { variantOf: 'ref_expr' }),
 		node('ref_expr_mut', [slot('value', ['identifier'])], { variantOf: 'ref_expr' }),
@@ -2147,6 +2296,12 @@ describe('modifier captures', () => {
 			modifier: true
 		});
 		expect(slots?.find((r) => r.name === 'name')).not.toHaveProperty('modifier');
+	});
+
+	it("routes a modifier captured on a word of an enum to the presence of that word's kind, in the slot that holds the enum", async () => {
+		const slots = await slotsOf(['(import_item) @declaration.function', '(import_item words: (import_word "async" @async))'].join('\n'), 'import_item');
+		expect(slots?.find((r) => r.name === 'async')).toEqual({ route: 'kind', name: 'async', kind: 'async_keyword', path: [{ owner: 'import_item', slot: 'words' }], modifier: true });
+		expect(slots?.map((r) => r.name)).toEqual(['name', 'async']);
 	});
 
 	it('marks a modifier captured on a form of a claimed supertype as the supertype\'s modifier', async () => {
@@ -2563,6 +2718,171 @@ describe('unreadClaims', () => {
 
 	it('leave out a claim an item of its container tells, and one that stands on its own', async () => {
 		expect(await unreadIn('((outer_item (value) @_v (inner_item) @declaration.function.public) (#eq? @_v "x"))\n(inner_item (value)) @declaration.function')).toEqual([]);
+	});
+});
+
+describe('unreadTokens', () => {
+	const fixed = (kind: string, text: string) => node(kind, [], { modelType: 'keyword', unit: true, text });
+	const words = ['public', 'private', 'static', 'transient'];
+	const model = new Map(
+		[
+			node('constant', [slot('modifiers', ['modifiers'], { required: false }), slot('type', ['type_name'], { required: false, terminals: ['int'] })]),
+			node('record', [slot('modifiers', ['modifiers'], { required: false }), slot('name', ['type_name'])]),
+			node('modifiers', [slot('elements', ['annotation', 'native_modifier'], { multiple: true, terminals: words })]),
+			node('flagged', [slot('sign', [], { required: false, terminals: ['+', '-'] }), slot('name', ['type_name'])]),
+			node('annotation', [slot('name', ['type_name'])]),
+			fixed('native_modifier', 'native'),
+			node('type_name')
+		].map((n) => [n.kind, n])
+	);
+	const inputOf = async (claims: readonly string[]) => ({ ...(await grammar(claims.join('\n'))), model });
+	const unreadIn = async (...claims: readonly string[]) => {
+		const input = await inputOf(claims);
+		return unreadTokens(input, resolveRoutes(input)).flatMap(({ kind, path, at, tokens, routed }) => (routed ? [] : [[kind, path, at.map((step) => step.slot).join('.'), tokens]])).sort(([, a], [, b]) => String(a).localeCompare(String(b)));
+	};
+	const CONSTANT = ['(constant) @declaration.constant', '(constant type: (_) @type)', '(constant (modifiers (annotation) @attributes))'];
+
+	it('are the keywords of a slot that also holds content, where no capture, flag, test or @dropped tells them', async () => {
+		expect(await unreadIn(...CONSTANT)).toEqual([['constant', 'declaration.constant', 'modifiers.elements', ['native', 'private', 'public', 'static', 'transient']]]);
+		expect(await unreadIn(...CONSTANT, '(constant (modifiers "transient" @transient))', '(constant (modifiers "static" @dropped))')).toEqual([
+			['constant', 'declaration.constant', 'modifiers.elements', ['native', 'private', 'public']]
+		]);
+	});
+
+	it('are told for a slot of the claimed node that a route takes whole too, since an arm may leave that route out', async () => {
+		const input = await inputOf(['(constant) @declaration.constant', '(constant modifiers: (_) @modifiers)']);
+		expect(unreadTokens(input, resolveRoutes(input)).map(({ at, tokens, routed }) => [at.map((step) => step.slot), tokens, routed])).toEqual([[['type'], ['int'], true]]);
+	});
+
+	it('are none in a slot of one value whose kind the claim tests', async () => {
+		expect((await unreadIn(...CONSTANT, '((constant type: (type_name)) @declaration.constant.public)')).filter(([, path, at]) => path === 'declaration.constant.public' && at === 'type')).toEqual([]);
+	});
+
+	it('leave out what the claim tests, and what a claim that adds only that test reads in its place', async () => {
+		expect(await unreadIn(...CONSTANT, '((constant (modifiers "public")) @declaration.constant.public)')).toEqual([
+			['constant', 'declaration.constant', 'modifiers.elements', ['native', 'private', 'static', 'transient']],
+			['constant', 'declaration.constant.public', 'modifiers.elements', ['native', 'private', 'static', 'transient']]
+		]);
+	});
+
+	it('count a keyword dropped on one kind as unread on another', async () => {
+		const claims = [...CONSTANT, '(record) @declaration.type.class.record', '(record (modifiers (annotation) @attributes))', '(record (modifiers "static" @dropped))'];
+		expect((await unreadIn(...claims)).map(([kind, , , tokens]) => [kind, (tokens as readonly string[]).includes('static')])).toEqual([
+			['constant', true],
+			['record', false]
+		]);
+	});
+
+	it('are none in a slot that holds keywords alone, which is an option or a flag', async () => {
+		expect(await unreadIn('(flagged) @declaration.variable', '(flagged name: (_) @name)')).toEqual([]);
+	});
+});
+
+describe('a capture on a list kind', () => {
+	const model = new Map(
+		[
+			node('source_file', [slot('statement', ['package_clause', 'identifier'], { multiple: true })], { modelType: 'list', elementKinds: ['package_clause', 'identifier'] }),
+			node('package_clause', [slot('name', ['identifier'])]),
+			node('identifier')
+		].map((n) => [n.kind, n])
+	);
+	const routesIn = async (...claims: readonly string[]) => {
+		const input = { ...(await grammar(['(source_file) @file', ...claims].join('\n'))), model };
+		return (resolveRoutes(input).slots.get('source_file') ?? []).map((route) => route.name);
+	};
+
+	it('names the list\'s items', async () => {
+		expect(await routesIn('(source_file statement: (_) @statements)')).toEqual(['statements']);
+	});
+
+	it('is refused, with the claim\'s line, where it names a slot of one item', async () => {
+		await expect(routesIn('(source_file . (package_clause name: (_) @package))')).rejects.toThrow(
+			"bindings: source_file's capture @package reaches no slot of its path: source_file (claimed at bindings.scm line 1) is a list, which reads its items and its separator alone; capture a grammar slot a route reads, or mark it @dropped"
+		);
+	});
+
+	it('is refused where it names the items a second time', async () => {
+		await expect(routesIn('(source_file statement: (_) @statements)', '(source_file (package_clause) @package)')).rejects.toThrow(/capture @(package|statements) reaches no slot of its path/);
+	});
+});
+
+describe('uncapturedKinds', () => {
+	const fixed = (kind: string) => node(kind, [], { modelType: 'keyword', text: kind });
+	const model = new Map(
+		[
+			node('define', [slot('left', ['names'])]),
+			node('names', [slot('name', ['_operand'], { multiple: true })]),
+			node('_operand', [], { modelType: 'supertype', subtypes: ['identifier', 'iota', 'call'] }),
+			node('identifier'),
+			fixed('iota'),
+			node('call', [slot('callee', ['identifier'])]),
+			node('single', [slot('part', ['identifier', 'call'])]),
+			node('marked', [slot('parts', ['parts'])]),
+			node('parts', [slot('part', ['identifier', 'call'], { multiple: true, terminals: ['static'] })]),
+			node('requires', [slot('modifier', ['requires_modifier'], { required: false }), slot('name', ['identifier'])]),
+			node('requires_modifier', [], { modelType: 'enum', enumMembers: [{ kind: 'static_keyword', text: 'static' }, { kind: 'open_keyword', text: 'open' }] }),
+			node('method', [slot('body', ['filled', 'blank'])]),
+			node('filled', [slot('statements', ['call', 'identifier'], { multiple: true })]),
+			node('blank', [slot('newline', ['line_end'])]),
+			node('line_end', [], { layout: true })
+		].map((n) => [n.kind, n])
+	);
+	const uncapturedIn = async (text: string) => {
+		const input = { ...(await grammar(text)), model };
+		return uncapturedKinds(input, resolveRoutes(input)).map(({ entry, names, holder, slot: held, kinds }) => [entry.vocab, entry.claim.line, names, holder, held, kinds]);
+	};
+
+	it('are the kinds a captured slot also holds, below the claimed node, with the claim\'s line', async () => {
+		expect(await uncapturedIn('(call) @expression.call\n(define) @declaration.variable\n(define left: (names name: (identifier) @names))')).toEqual([
+			['declaration.variable', 2, ['names'], 'names', 'name', ['call', 'iota']]
+		]);
+	});
+
+	it('are the kinds a slot of the claimed node itself also holds', async () => {
+		expect(await uncapturedIn('(single) @declaration.variable\n(single (identifier) @name)')).toEqual([['declaration.variable', 1, ['name'], 'single', 'part', ['call']]]);
+	});
+
+	it('are not excused by a token dropped in the same slot', async () => {
+		expect(await uncapturedIn('(marked) @declaration.variable\n(marked (parts (identifier) @names))\n(marked (parts "static" @dropped))')).toEqual([['declaration.variable', 1, ['names'], 'parts', 'part', ['call']]]);
+	});
+
+	it('are none where the slot no capture names whole still reads the rest under its own name', async () => {
+		const claims = '(single) @declaration.variable\n(single (call callee: (identifier) @name))';
+		const input = { ...(await grammar(claims)), model };
+		expect((resolveRoutes(input).slots.get('single') ?? []).map((route) => [route.name, route.path?.map((step) => step.owner)])).toEqual([['part', ['single']], ['name', ['single', 'call']]]);
+		expect(await uncapturedIn(claims)).toEqual([]);
+	});
+
+	it('are none where the capture takes any kind, or other captures take the rest', async () => {
+		expect(await uncapturedIn('(define) @declaration.variable\n(define left: (names name: (_) @names))')).toEqual([]);
+		expect(await uncapturedIn('(define) @declaration.variable\n(define left: (names name: (identifier) @names))\n(define left: (names name: (iota) @names))\n(define left: (names name: (call) @names))')).toEqual([]);
+	});
+
+	it('are none where the rest is marked @dropped, or barred by the claim', async () => {
+		expect(await uncapturedIn('(single) @declaration.variable\n(single part: (identifier) @name)\n(single part: (call) @dropped)')).toEqual([]);
+		expect(await uncapturedIn('((single _ @name) @declaration.variable (#not-kind-eq? @name "call"))')).toEqual([]);
+	});
+
+	it('are none where the claim tests the kind its slot holds', async () => {
+		expect(await uncapturedIn('(single part: (identifier) @name) @declaration.variable\n(single part: (call) @callee) @declaration.variable.private')).toEqual([]);
+	});
+
+	it('are none where another capture takes the whole node above', async () => {
+		expect(await uncapturedIn('(method) @declaration.function\n(method body: (filled statements: (_) @statements))\n(method body: (filled . statements: (call callee: (identifier) @lead)))')).toEqual([]);
+	});
+
+	it('are none where the kind left out holds layout alone', async () => {
+		expect(await uncapturedIn('(method) @declaration.function\n(method body: (filled statements: (_) @statements))')).toEqual([]);
+	});
+
+	it('are none where the captured tokens are all a kind can be spelled as, marked as modifiers or not', async () => {
+		const claims = '(requires) @clause.module.requires\n(requires modifier: (requires_modifier "static" @static))\n(requires modifier: (requires_modifier "open" @open))';
+		expect(await uncapturedIn(claims)).toEqual([]);
+		const input = { ...(await grammar(claims)), model };
+		const marked = { ...input, bindings: resolveModifiers(input.bindings, modifierVocabulary('static', 'open'), model) };
+		const routes = resolveRoutes(marked);
+		expect((routes.slots.get('requires') ?? []).filter((route) => route.modifier === true).map((route) => route.route)).toEqual(['kind', 'kind']);
+		expect(uncapturedKinds(marked, routes)).toEqual([]);
 	});
 });
 

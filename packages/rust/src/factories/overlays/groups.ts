@@ -94,14 +94,14 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly rawString: Overlay.Routes<Builders>['rawStringLiteral'];
 		readonly char: Overlay.Routes<Builders>['charLiteral'];
 		readonly integer: Overlay.Routes<Builders>['integerLiteral'];
-		readonly float: typeof F.buildFloatLiteral;
+		readonly float: Builders['buildFloatLiteral'];
 	};
 	readonly literalPattern: {
 		readonly string: Builders['buildStringLiteral'];
 		readonly rawString: Overlay.Routes<Builders>['rawStringLiteral'];
 		readonly char: Overlay.Routes<Builders>['charLiteral'];
 		readonly integer: Overlay.Routes<Builders>['integerLiteral'];
-		readonly float: typeof F.buildFloatLiteral;
+		readonly float: Builders['buildFloatLiteral'];
 		readonly negative: Builders['buildNegativeLiteral'];
 	};
 	readonly patternNoTopAlt: {

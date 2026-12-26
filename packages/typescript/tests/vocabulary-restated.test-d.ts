@@ -436,6 +436,7 @@ export declare namespace Expression.Cast.Assertion {
 	type Parent = V.Expression.Cast<TypeScriptMap, 'expression.cast.assertion'>;
 	interface Restated {
 		readonly expression: Fit<Child['expression'], Parent['expression']>;
+		readonly type: Fit<Child['type'], Parent['type']>;
 	}
 }
 
@@ -452,6 +453,7 @@ export declare namespace Expression.Cast.Satisfies {
 	type Parent = V.Expression.Cast<TypeScriptMap, 'expression.cast.satisfies'>;
 	interface Restated {
 		readonly expression: Fit<Child['expression'], Parent['expression']>;
+		readonly type: Fit<Child['type'], Parent['type']>;
 	}
 }
 

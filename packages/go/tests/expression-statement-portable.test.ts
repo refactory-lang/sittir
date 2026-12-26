@@ -10,14 +10,14 @@ const engines = {
 
 describe.each(Object.entries(engines))('an expression statement in %s storage', (_, engine) => {
 	it.each([
-		['<-c', 'expression.unary', 'go builds no expression.unary'],
-		['a + b', 'expression.binary', 'go builds no expression.binary.arithmetic.add']
-	])('%s reads as its expression, which no builder builds yet', async (statement, path, refusal) => {
+		['<-c', 'expression.unary.receive'],
+		['a + b', 'expression.binary.arithmetic.add']
+	])('%s reads as its expression, and builds back', async (statement, path) => {
 		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`package p\nfunc f() {\n${statement}\n}\n`);
 		const holder = [...parsed.$query().$descendants.ofType(engine.kinds.ExpressionStatement)][0]!;
 		const read = runtime.read(holder) as { readonly $path: string };
-		expect(read.$path.startsWith(path)).toBe(true);
-		expect(runtime.rebuilt(read)).toBe(refusal);
+		expect(read.$path).toBe(path);
+		expect(runtime.rebuilt(read)).toBe(statement);
 	});
 });

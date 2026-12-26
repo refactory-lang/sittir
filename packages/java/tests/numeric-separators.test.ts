@@ -9,16 +9,19 @@ import { interiorPattern, type TokenInterior } from '@sittir/common/utils';
 const e = await sharedEngine(() => createEngine(java));
 
 interface Fields {
-	readonly prefix?: string;
+	readonly radixPrefix?: string;
 	readonly content?: string;
-	readonly content2?: string;
-	readonly content3?: string;
+	readonly integer?: string;
+	readonly fraction?: string;
+	readonly marker?: string;
+	readonly exponentSign?: string;
+	readonly exponent?: string;
 	readonly suffix?: string;
 }
 
 type Literal = { $verbatim?: string; $render(): string; $with: Record<string, (value: string) => { $render(): string }> } & Record<string, unknown>;
 
-const FIELDS = ['prefix', 'content', 'content2', 'content3', 'suffix'] as const;
+const FIELDS = ['radixPrefix', 'content', 'integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'suffix'] as const;
 
 const kindIds = java.kinds as unknown as Record<string, number>;
 
@@ -38,21 +41,23 @@ function fieldsOf(node: Literal): Fields {
 }
 
 const SEPARATED: readonly (readonly [string, string, Fields])[] = [
-	['0b1_0', 'BinaryIntegerLiteral', { prefix: '0b', content: '1_0' }],
-	['07_1', 'OctalIntegerLiteral', { prefix: '0', content: '7_1' }],
-	['1_2.3', 'DecimalFloatingPointLiteralArm1', { content: '1_2', content2: '3' }],
-	['0e1_2', 'DecimalFloatingPointLiteralArm3Arm1', { content: '0e', content2: '1_2' }],
-	['1e1_2', 'DecimalFloatingPointLiteralArm3Arm2', { content: '1e', content2: '1_2' }],
-	['1_2.3_4e5_6', 'DecimalFloatingPointLiteralArm1', { content: '1_2', content2: '3_4e5_6' }],
-	['1.2e1_2', 'DecimalFloatingPointLiteralArm1', { content: '1', content2: '2e1_2' }],
-	['0x1_0.0p1', 'HexFloatingPointLiteralArm2', { prefix: '0x', content: '1_0', content3: '0p1' }],
-	['0x1_0.0_0p1', 'HexFloatingPointLiteralArm2', { prefix: '0x', content: '1_0', content3: '0_0p1' }]
+	['0b1_0', 'BinaryIntegerLiteral', { radixPrefix: '0b', content: '1_0' }],
+	['0b1__0', 'BinaryIntegerLiteral', { radixPrefix: '0b', content: '1__0' }],
+	['07_1', 'OctalIntegerLiteral', { content: '7_1' }],
+	['07__1', 'OctalIntegerLiteral', { content: '7__1' }],
+	['1_2.3', 'DecimalFloatingPointLiteralPoint', { integer: '1_2', fraction: '3' }],
+	['0e1_2', 'DecimalFloatingPointLiteralScientific', { integer: '0', marker: 'e', exponent: '1_2' }],
+	['1e1_2', 'DecimalFloatingPointLiteralScientific', { integer: '1', marker: 'e', exponent: '1_2' }],
+	['1_2.3_4e5_6', 'DecimalFloatingPointLiteralPoint', { integer: '1_2', fraction: '3_4', marker: 'e', exponent: '5_6' }],
+	['1.2e-1_2', 'DecimalFloatingPointLiteralPoint', { integer: '1', fraction: '2', marker: 'e', exponentSign: '-', exponent: '1_2' }],
+	['0x1_0.0p1', 'HexFloatingPointLiteral', { content: '0x1_0.0p1' }],
+	['0x1_0.0_0p1f', 'HexFloatingPointLiteral', { content: '0x1_0.0_0p1', suffix: 'f' }]
 ];
 
 const CONTROLS: readonly (readonly [string, string, Fields])[] = [
-	['0b10', 'BinaryIntegerLiteral', { prefix: '0b', content: '10' }],
-	['.1_5', 'DecimalFloatingPointLiteralArm2', { content: '1_5' }],
-	['12.5', 'DecimalFloatingPointLiteralArm1', { content: '12', content2: '5' }]
+	['0b10', 'BinaryIntegerLiteral', { radixPrefix: '0b', content: '10' }],
+	['.1_5', 'DecimalFloatingPointLiteralLeadingPoint', { fraction: '1_5' }],
+	['12.5', 'DecimalFloatingPointLiteralPoint', { integer: '12', fraction: '5' }]
 ];
 
 describe('a Java numeric literal with separators', () => {
@@ -83,12 +88,12 @@ describe('a Java numeric literal with separators', () => {
 
 describe('the matcher of each literal form refuses a separator where the grammar rule has none', () => {
 	const REFUSED: readonly (readonly [string, readonly string[]])[] = [
-		['binary_integer_literal', ['0b_1', '0b1_', '0b1__0', '0b_']],
-		['octal_integer_literal', ['07_', '07__1']],
-		['decimal_floating_point_literal_arm1', ['_1.5', '1_.5', '1._5', '1_2._3', '1.5_']],
-		['decimal_floating_point_literal_arm2', ['._1', '.1_']],
-		['decimal_floating_point_literal_arm3_arm1', ['0e_1', '0e1_']],
-		['hex_floating_point_literal_arm2', ['0x_1.0p1', '0x1_.0p1', '0x1.0_p1']]
+		['binary_integer_literal', ['0b_1', '0b1_', '0b_']],
+		['octal_integer_literal', ['07_', '08']],
+		['decimal_floating_point_literal_point', ['_1.5', '1_.5', '1._5', '1_2._3', '1.5_']],
+		['decimal_floating_point_literal_leading_point', ['._1', '.1_']],
+		['decimal_floating_point_literal_scientific', ['0e_1', '0e1_']],
+		['hex_floating_point_literal', ['0x_1.0p1', '0x1_.0p1', '0x1.0_p1']]
 	];
 
 	it.each(REFUSED.flatMap(([kind, texts]) => texts.map((text) => [kind, text] as const)))('%s refuses %s', (kind, text) => {

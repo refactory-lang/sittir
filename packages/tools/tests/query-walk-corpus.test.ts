@@ -42,7 +42,7 @@ const tokensOf = (root: TSNode, source: string): readonly Token[] => {
 		const kinds = [node.typeId, node.grammarId];
 		tokens.push({ kinds, spells, named: node.isNamed, start: byteLength(source.slice(0, node.startIndex)), end: byteLength(source.slice(0, node.endIndex)) });
 		const children = node.children.filter((child) => child !== null);
-		const isSpelled = node.isNamed && children.every((child) => !child.isNamed && child.typeId === children[0]!.typeId);
+		const isSpelled = node.isNamed && !node.isError && children.every((child) => !child.isNamed && child.typeId === children[0]!.typeId);
 		for (const child of children) visit(child, isSpelled ? kinds : []);
 	};
 	visit(root, []);

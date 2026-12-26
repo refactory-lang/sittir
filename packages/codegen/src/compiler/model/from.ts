@@ -258,7 +258,7 @@ function takerOf(kind: string, arms: ResolvedArms, nodeMap: NodeMap, entered: Re
 	const inAnyForm = (branch: string, test: (form: string) => boolean): boolean => (forms.get(branch) ?? [branch]).some(test);
 	const alone = branchKinds.filter((branch) => inAnyForm(branch, (form) => takesAlone(form, kind, nodeMap, entered)));
 	const takers = alone.length > 0 ? alone : branchKinds.filter((branch) => inAnyForm(branch, (form) => kindsTakenBare(form, nodeMap).has(kind)));
-	if (takers.length === 1) return takers[0];
+	if (takers.length === 1) return defaultArm !== undefined && givesWay(takers[0]!, defaultArm, nodeMap) ? undefined : takers[0];
 	const holdsOne = defaultArm !== undefined && !holdsList(nodeMap.nodes.get(defaultArm)!, nodeMap);
 	if (holdsOne && (alone.includes(defaultArm) || inAnyForm(defaultArm, (form) => kindsTakenBare(form, nodeMap).has(kind)))) return defaultArm;
 	return list !== undefined && inAnyForm(list, (form) => placesNode(form, kind, nodeMap, entered)) ? list : undefined;
@@ -276,6 +276,20 @@ export function kindsTakenBare(kind: string, nodeMap: NodeMap): ReadonlySet<stri
 	const taken = known.get(kind) ?? acceptedBy(kind, nodeMap, new Set());
 	known.set(kind, taken);
 	return taken;
+}
+
+const givesWayByNodeMap = new WeakMap<NodeMap, Map<string, boolean>>();
+
+function givesWay(branch: string, defaultArm: string, nodeMap: NodeMap): boolean {
+	const known = givesWayByNodeMap.get(nodeMap) ?? new Map<string, boolean>();
+	givesWayByNodeMap.set(nodeMap, known);
+	const key = `${branch} ${defaultArm}`;
+	const held = known.get(key);
+	if (held !== undefined) return held;
+	const byDefault = new Set(branch === defaultArm || addsNoText(branch, nodeMap) || holdsList(nodeMap.nodes.get(defaultArm)!, nodeMap) ? [] : bareSlotKinds(defaultArm, nodeMap));
+	const answer = byDefault.size > 0 && bareSlotKinds(branch, nodeMap)?.some((kind) => byDefault.has(kind)) === true;
+	known.set(key, answer);
+	return answer;
 }
 
 export function kindsTakenByDefault(kind: string, nodeMap: NodeMap): ReadonlySet<string> {
@@ -347,7 +361,7 @@ export function kindsTakenAlone(nodeMap: NodeMap): ReadonlyMap<string, ReadonlyS
 const ruleWalker = new RuleWalker<RenderRule>();
 const addsNoTextByNodeMap = new WeakMap<NodeMap, Map<string, boolean>>();
 
-function addsNoText(kind: string, nodeMap: NodeMap): boolean {
+export function addsNoText(kind: string, nodeMap: NodeMap): boolean {
 	const known = addsNoTextByNodeMap.get(nodeMap) ?? new Map<string, boolean>();
 	addsNoTextByNodeMap.set(nodeMap, known);
 	const held = known.get(kind);

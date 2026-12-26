@@ -8,8 +8,8 @@
 
 import type * as T from '../src/types.ts';
 
-type CastValue = T.CastExpression.Config['value'];
-type PostfixOperand = T.UpdateExpressionPostfix.Config['expression'];
+type CastValue = T.CastExpression.Config['expression'];
+type PostfixOperand = T.UpdateExpressionPostfix.Config['argument'];
 
 declare const sum: T.BinaryExpression.Parsed;
 declare const choice: T.TernaryExpression.Parsed;

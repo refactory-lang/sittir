@@ -143,28 +143,44 @@ export const javaEnrichedShape = {
 			]
 		},
 		decimal_integer_literal: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'decimal_integer_literal_arm1',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm1',
-						variantOf: 'decimal_integer_literal'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'PATTERN',
+						value: '0|[1-9][0-9]*(_+[0-9]+)*'
+					},
+					{
+						type: 'FIELD',
+						name: 'suffix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'STRING',
+											value: 'l'
+										},
+										{
+											type: 'STRING',
+											value: 'L'
+										}
+									]
+								},
+								{
+									type: 'BLANK'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'decimal_integer_literal_arm2',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm2',
-						variantOf: 'decimal_integer_literal',
-						default: true
-					}
-				}
-			]
+				]
+			}
 		},
 		hex_integer_literal: {
 			type: 'TOKEN',
@@ -172,66 +188,56 @@ export const javaEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: '0x'
-							},
-							{
-								type: 'STRING',
-								value: '0X'
-							}
-						]
-					},
-					{
-						type: 'TOKEN',
+						type: 'FIELD',
+						name: 'radix_prefix',
 						content: {
-							type: 'SEQ',
+							type: 'CHOICE',
 							members: [
 								{
-									type: 'PATTERN',
-									value: '[A-Fa-f0-9]+'
+									type: 'STRING',
+									value: '0x'
 								},
 								{
-									type: 'REPEAT',
-									content: {
-										type: 'SEQ',
-										members: [
-											{
-												type: 'STRING',
-												value: '_'
-											},
-											{
-												type: 'PATTERN',
-												value: '[A-Fa-f0-9]+'
-											}
-										]
-									}
+									type: 'STRING',
+									value: '0X'
 								}
 							]
+						},
+						annotations: {
+							fieldSource: 'override'
 						}
 					},
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'l'
-									},
-									{
-										type: 'STRING',
-										value: 'L'
-									}
-								]
-							},
-							{
-								type: 'BLANK'
-							}
-						]
+						type: 'PATTERN',
+						value: '[0-9a-fA-F]+(_+[0-9a-fA-F]+)*'
+					},
+					{
+						type: 'FIELD',
+						name: 'suffix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'STRING',
+											value: 'l'
+										},
+										{
+											type: 'STRING',
+											value: 'L'
+										}
+									]
+								},
+								{
+									type: 'BLANK'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					}
 				]
 			}
@@ -242,67 +248,40 @@ export const javaEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: '0o'
-							},
-							{
-								type: 'STRING',
-								value: '0O'
-							},
-							{
-								type: 'STRING',
-								value: '0'
-							}
-						]
+						type: 'STRING',
+						value: '0'
 					},
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[0-7]+'
-							},
-							{
-								type: 'REPEAT',
-								content: {
-									type: 'SEQ',
+						type: 'PATTERN',
+						value: '_*[0-7]+(_+[0-7]+)*'
+					},
+					{
+						type: 'FIELD',
+						name: 'suffix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'CHOICE',
 									members: [
 										{
 											type: 'STRING',
-											value: '_'
+											value: 'l'
 										},
 										{
-											type: 'PATTERN',
-											value: '[0-7]+'
+											type: 'STRING',
+											value: 'L'
 										}
 									]
+								},
+								{
+									type: 'BLANK'
 								}
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'l'
-									},
-									{
-										type: 'STRING',
-										value: 'L'
-									}
-								]
-							},
-							{
-								type: 'BLANK'
-							}
-						]
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					}
 				]
 			}
@@ -313,63 +292,56 @@ export const javaEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: '0b'
-							},
-							{
-								type: 'STRING',
-								value: '0B'
-							}
-						]
+						type: 'FIELD',
+						name: 'radix_prefix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'STRING',
+									value: '0b'
+								},
+								{
+									type: 'STRING',
+									value: '0B'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					},
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[01]+'
-							},
-							{
-								type: 'REPEAT',
-								content: {
-									type: 'SEQ',
+						type: 'PATTERN',
+						value: '[01]+(_+[01]+)*'
+					},
+					{
+						type: 'FIELD',
+						name: 'suffix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'CHOICE',
 									members: [
 										{
 											type: 'STRING',
-											value: '_'
+											value: 'l'
 										},
 										{
-											type: 'PATTERN',
-											value: '[01]+'
+											type: 'STRING',
+											value: 'L'
 										}
 									]
+								},
+								{
+									type: 'BLANK'
 								}
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'l'
-									},
-									{
-										type: 'STRING',
-										value: 'L'
-									}
-								]
-							},
-							{
-								type: 'BLANK'
-							}
-						]
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					}
 				]
 			}
@@ -392,8 +364,7 @@ export const javaEnrichedShape = {
 					annotations: {
 						symbolSource: 'group-lift',
 						variant: 'arm2',
-						variantOf: 'decimal_floating_point_literal',
-						default: true
+						variantOf: 'decimal_floating_point_literal'
 					}
 				},
 				{
@@ -411,34 +382,60 @@ export const javaEnrichedShape = {
 					annotations: {
 						symbolSource: 'group-lift',
 						variant: 'arm4',
-						variantOf: 'decimal_floating_point_literal'
+						variantOf: 'decimal_floating_point_literal',
+						default: true
 					}
 				}
 			]
 		},
 		hex_floating_point_literal: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'hex_floating_point_literal_arm1',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm1',
-						variantOf: 'hex_floating_point_literal',
-						default: true
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'PATTERN',
+						value:
+							'0[xX]([0-9a-fA-F]+(_+[0-9a-fA-F]+)*\\.?|([0-9a-fA-F]+(_+[0-9a-fA-F]+)*)?\\.[0-9a-fA-F]+(_+[0-9a-fA-F]+)*)[pP][+-]?[0-9]+(_+[0-9]+)*'
+					},
+					{
+						type: 'FIELD',
+						name: 'suffix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'STRING',
+											value: 'f'
+										},
+										{
+											type: 'STRING',
+											value: 'F'
+										},
+										{
+											type: 'STRING',
+											value: 'd'
+										},
+										{
+											type: 'STRING',
+											value: 'D'
+										}
+									]
+								},
+								{
+									type: 'BLANK'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'hex_floating_point_literal_arm2',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm2',
-						variantOf: 'hex_floating_point_literal'
-					}
-				}
-			]
+				]
+			}
 		},
 		true: {
 			type: 'STRING',
@@ -449,40 +446,28 @@ export const javaEnrichedShape = {
 			value: 'false'
 		},
 		character_literal: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: "'"
-					},
-					{
-						type: 'REPEAT1',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'PATTERN',
-									value: "[^\\\\'\\n]"
-								},
-								{
-									type: 'PATTERN',
-									value: '\\\\.'
-								},
-								{
-									type: 'PATTERN',
-									value: '\\\\\\n'
-								}
-							]
-						}
-					},
-					{
-						type: 'STRING',
-						value: "'"
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'character_literal_arm1',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm1',
+						variantOf: 'character_literal',
+						default: true
 					}
-				]
-			}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'character_literal_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm2',
+						variantOf: 'character_literal'
+					}
+				}
+			]
 		},
 		string_literal: {
 			type: 'CHOICE',
@@ -747,15 +732,6 @@ export const javaEnrichedShape = {
 					annotations: {
 						symbolSource: 'group-lift',
 						variant: 'arm4',
-						variantOf: 'escape_sequence'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'escape_sequence_arm5',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm5',
 						variantOf: 'escape_sequence'
 					}
 				}
@@ -7832,172 +7808,20 @@ export const javaEnrichedShape = {
 			type: 'STRING',
 			value: 'static'
 		},
-		decimal_integer_literal_arm1: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'TOKEN',
-						content: {
-							type: 'STRING',
-							value: '0'
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'l'
-									},
-									{
-										type: 'STRING',
-										value: 'L'
-									}
-								]
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		decimal_integer_literal_arm2: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'TOKEN',
-						content: {
-							type: 'SEQ',
-							members: [
-								{
-									type: 'PATTERN',
-									value: '[1-9]'
-								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'SEQ',
-													members: [
-														{
-															type: 'PATTERN',
-															value: '[0-9]+'
-														},
-														{
-															type: 'REPEAT',
-															content: {
-																type: 'SEQ',
-																members: [
-																	{
-																		type: 'PATTERN',
-																		value: '_+'
-																	},
-																	{
-																		type: 'PATTERN',
-																		value: '[0-9]+'
-																	}
-																]
-															}
-														}
-													]
-												}
-											]
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
-							]
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'l'
-									},
-									{
-										type: 'STRING',
-										value: 'L'
-									}
-								]
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
 		decimal_floating_point_literal_arm1: {
 			type: 'TOKEN',
 			content: {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'TOKEN',
+						type: 'FIELD',
+						name: 'integer',
 						content: {
-							type: 'SEQ',
-							members: [
-								{
-									type: 'PATTERN',
-									value: '[0-9]+'
-								},
-								{
-									type: 'REPEAT',
-									content: {
-										type: 'SEQ',
-										members: [
-											{
-												type: 'STRING',
-												value: '_'
-											},
-											{
-												type: 'PATTERN',
-												value: '[0-9]+'
-											}
-										]
-									}
-								}
-							]
+							type: 'PATTERN',
+							value: '[0-9]+(_+[0-9]+)*'
+						},
+						annotations: {
+							fieldSource: 'override'
 						}
 					},
 					{
@@ -8005,40 +7829,23 @@ export const javaEnrichedShape = {
 						value: '.'
 					},
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'TOKEN',
-								content: {
-									type: 'SEQ',
-									members: [
-										{
-											type: 'PATTERN',
-											value: '[0-9]+'
-										},
-										{
-											type: 'REPEAT',
-											content: {
-												type: 'SEQ',
-												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9]+'
-													}
-												]
-											}
-										}
-									]
+						type: 'FIELD',
+						name: 'fraction',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'PATTERN',
+									value: '[0-9]+(_+[0-9]+)*'
+								},
+								{
+									type: 'BLANK'
 								}
-							},
-							{
-								type: 'BLANK'
-							}
-						]
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					},
 					{
 						type: 'CHOICE',
@@ -8047,56 +7854,62 @@ export const javaEnrichedShape = {
 								type: 'SEQ',
 								members: [
 									{
-										type: 'PATTERN',
-										value: '[eE]'
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '-'
-													},
-													{
-														type: 'STRING',
-														value: '+'
-													}
-												]
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'TOKEN',
+										type: 'FIELD',
+										name: 'marker',
 										content: {
-											type: 'SEQ',
+											type: 'CHOICE',
 											members: [
 												{
-													type: 'PATTERN',
-													value: '[0-9]+'
+													type: 'STRING',
+													value: 'e'
 												},
 												{
-													type: 'REPEAT',
-													content: {
-														type: 'SEQ',
-														members: [
-															{
-																type: 'STRING',
-																value: '_'
-															},
-															{
-																type: 'PATTERN',
-																value: '[0-9]+'
-															}
-														]
-													}
+													type: 'STRING',
+													value: 'E'
 												}
 											]
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
+									},
+									{
+										type: 'FIELD',
+										name: 'exponent_sign',
+										content: {
+											type: 'CHOICE',
+											members: [
+												{
+													type: 'CHOICE',
+													members: [
+														{
+															type: 'STRING',
+															value: '-'
+														},
+														{
+															type: 'STRING',
+															value: '+'
+														}
+													]
+												},
+												{
+													type: 'BLANK'
+												}
+											]
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
+									},
+									{
+										type: 'FIELD',
+										name: 'exponent',
+										content: {
+											type: 'PATTERN',
+											value: '[0-9]+(_+[0-9]+)*'
+										},
+										annotations: {
+											fieldSource: 'override'
 										}
 									}
 								]
@@ -8107,16 +7920,40 @@ export const javaEnrichedShape = {
 						]
 					},
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[fFdD]'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
+						type: 'FIELD',
+						name: 'suffix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'STRING',
+											value: 'f'
+										},
+										{
+											type: 'STRING',
+											value: 'F'
+										},
+										{
+											type: 'STRING',
+											value: 'd'
+										},
+										{
+											type: 'STRING',
+											value: 'D'
+										}
+									]
+								},
+								{
+									type: 'BLANK'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					}
 				]
 			},
@@ -8135,31 +7972,14 @@ export const javaEnrichedShape = {
 						value: '.'
 					},
 					{
-						type: 'TOKEN',
+						type: 'FIELD',
+						name: 'fraction',
 						content: {
-							type: 'SEQ',
-							members: [
-								{
-									type: 'PATTERN',
-									value: '[0-9]+'
-								},
-								{
-									type: 'REPEAT',
-									content: {
-										type: 'SEQ',
-										members: [
-											{
-												type: 'STRING',
-												value: '_'
-											},
-											{
-												type: 'PATTERN',
-												value: '[0-9]+'
-											}
-										]
-									}
-								}
-							]
+							type: 'PATTERN',
+							value: '[0-9]+(_+[0-9]+)*'
+						},
+						annotations: {
+							fieldSource: 'override'
 						}
 					},
 					{
@@ -8169,56 +7989,62 @@ export const javaEnrichedShape = {
 								type: 'SEQ',
 								members: [
 									{
-										type: 'PATTERN',
-										value: '[eE]'
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '-'
-													},
-													{
-														type: 'STRING',
-														value: '+'
-													}
-												]
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'TOKEN',
+										type: 'FIELD',
+										name: 'marker',
 										content: {
-											type: 'SEQ',
+											type: 'CHOICE',
 											members: [
 												{
-													type: 'PATTERN',
-													value: '[0-9]+'
+													type: 'STRING',
+													value: 'e'
 												},
 												{
-													type: 'REPEAT',
-													content: {
-														type: 'SEQ',
-														members: [
-															{
-																type: 'STRING',
-																value: '_'
-															},
-															{
-																type: 'PATTERN',
-																value: '[0-9]+'
-															}
-														]
-													}
+													type: 'STRING',
+													value: 'E'
 												}
 											]
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
+									},
+									{
+										type: 'FIELD',
+										name: 'exponent_sign',
+										content: {
+											type: 'CHOICE',
+											members: [
+												{
+													type: 'CHOICE',
+													members: [
+														{
+															type: 'STRING',
+															value: '-'
+														},
+														{
+															type: 'STRING',
+															value: '+'
+														}
+													]
+												},
+												{
+													type: 'BLANK'
+												}
+											]
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
+									},
+									{
+										type: 'FIELD',
+										name: 'exponent',
+										content: {
+											type: 'PATTERN',
+											value: '[0-9]+(_+[0-9]+)*'
+										},
+										annotations: {
+											fieldSource: 'override'
 										}
 									}
 								]
@@ -8229,16 +8055,40 @@ export const javaEnrichedShape = {
 						]
 					},
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[fFdD]'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
+						type: 'FIELD',
+						name: 'suffix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'STRING',
+											value: 'f'
+										},
+										{
+											type: 'STRING',
+											value: 'F'
+										},
+										{
+											type: 'STRING',
+											value: 'd'
+										},
+										{
+											type: 'STRING',
+											value: 'D'
+										}
+									]
+								},
+								{
+									type: 'BLANK'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					}
 				]
 			},
@@ -8248,172 +8098,60 @@ export const javaEnrichedShape = {
 			}
 		},
 		decimal_floating_point_literal_arm3: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'decimal_floating_point_literal_arm3_arm1',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm1',
-						variantOf: 'decimal_floating_point_literal_arm3',
-						default: true
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'decimal_floating_point_literal_arm3_arm2',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm2',
-						variantOf: 'decimal_floating_point_literal_arm3'
-					}
-				}
-			],
-			annotations: {
-				tokenForm: true
-			}
-		},
-		decimal_floating_point_literal_arm3_arm1: {
 			type: 'TOKEN',
 			content: {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'TOKEN',
+						type: 'FIELD',
+						name: 'integer',
 						content: {
-							type: 'STRING',
-							value: '0'
+							type: 'PATTERN',
+							value: '[0-9]+(_+[0-9]+)*'
+						},
+						annotations: {
+							fieldSource: 'override'
 						}
 					},
 					{
-						type: 'PATTERN',
-						value: '[eE]'
-					},
-					{
-						type: 'CHOICE',
+						type: 'SEQ',
 						members: [
 							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '-'
-									},
-									{
-										type: 'STRING',
-										value: '+'
-									}
-								]
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'TOKEN',
-						content: {
-							type: 'SEQ',
-							members: [
-								{
-									type: 'PATTERN',
-									value: '[0-9]+'
-								},
-								{
-									type: 'REPEAT',
-									content: {
-										type: 'SEQ',
-										members: [
-											{
-												type: 'STRING',
-												value: '_'
-											},
-											{
-												type: 'PATTERN',
-												value: '[0-9]+'
-											}
-										]
-									}
-								}
-							]
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[fFdD]'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		decimal_floating_point_literal_arm3_arm2: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'TOKEN',
-						content: {
-							type: 'SEQ',
-							members: [
-								{
-									type: 'PATTERN',
-									value: '[1-9]'
-								},
-								{
+								type: 'FIELD',
+								name: 'marker',
+								content: {
 									type: 'CHOICE',
 									members: [
 										{
-											type: 'SEQ',
+											type: 'STRING',
+											value: 'e'
+										},
+										{
+											type: 'STRING',
+											value: 'E'
+										}
+									]
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
+							},
+							{
+								type: 'FIELD',
+								name: 'exponent_sign',
+								content: {
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'CHOICE',
 											members: [
 												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
+													type: 'STRING',
+													value: '-'
 												},
 												{
-													type: 'SEQ',
-													members: [
-														{
-															type: 'PATTERN',
-															value: '[0-9]+'
-														},
-														{
-															type: 'REPEAT',
-															content: {
-																type: 'SEQ',
-																members: [
-																	{
-																		type: 'PATTERN',
-																		value: '_+'
-																	},
-																	{
-																		type: 'PATTERN',
-																		value: '[0-9]+'
-																	}
-																]
-															}
-														}
-													]
+													type: 'STRING',
+													value: '+'
 												}
 											]
 										},
@@ -8421,74 +8159,59 @@ export const javaEnrichedShape = {
 											type: 'BLANK'
 										}
 									]
+								},
+								annotations: {
+									fieldSource: 'override'
 								}
-							]
-						}
-					},
-					{
-						type: 'PATTERN',
-						value: '[eE]'
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '-'
-									},
-									{
-										type: 'STRING',
-										value: '+'
-									}
-								]
 							},
 							{
-								type: 'BLANK'
+								type: 'FIELD',
+								name: 'exponent',
+								content: {
+									type: 'PATTERN',
+									value: '[0-9]+(_+[0-9]+)*'
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
 							}
 						]
 					},
 					{
-						type: 'TOKEN',
+						type: 'FIELD',
+						name: 'suffix',
 						content: {
-							type: 'SEQ',
+							type: 'CHOICE',
 							members: [
 								{
-									type: 'PATTERN',
-									value: '[0-9]+'
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'STRING',
+											value: 'f'
+										},
+										{
+											type: 'STRING',
+											value: 'F'
+										},
+										{
+											type: 'STRING',
+											value: 'd'
+										},
+										{
+											type: 'STRING',
+											value: 'D'
+										}
+									]
 								},
 								{
-									type: 'REPEAT',
-									content: {
-										type: 'SEQ',
-										members: [
-											{
-												type: 'STRING',
-												value: '_'
-											},
-											{
-												type: 'PATTERN',
-												value: '[0-9]+'
-											}
-										]
-									}
+									type: 'BLANK'
 								}
 							]
+						},
+						annotations: {
+							fieldSource: 'override'
 						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[fFdD]'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
 					}
 				]
 			},
@@ -8498,25 +8221,102 @@ export const javaEnrichedShape = {
 			}
 		},
 		decimal_floating_point_literal_arm4: {
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'PATTERN',
+						value: '[0-9]+(_+[0-9]+)*'
+					},
+					{
+						type: 'FIELD',
+						name: 'suffix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'STRING',
+									value: 'f'
+								},
+								{
+									type: 'STRING',
+									value: 'F'
+								},
+								{
+									type: 'STRING',
+									value: 'd'
+								},
+								{
+									type: 'STRING',
+									value: 'D'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
+		},
+		character_literal_arm1: {
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: "'"
+					},
+					{
+						type: 'PATTERN',
+						value: "[^\\\\'\\r\\n]"
+					},
+					{
+						type: 'STRING',
+						value: "'"
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
+		},
+		character_literal_arm2: {
 			type: 'CHOICE',
 			members: [
 				{
 					type: 'SYMBOL',
-					name: 'decimal_floating_point_literal_arm4_arm1',
+					name: 'character_literal_arm2_arm1',
 					annotations: {
 						symbolSource: 'group-lift',
 						variant: 'arm1',
-						variantOf: 'decimal_floating_point_literal_arm4',
+						variantOf: 'character_literal_arm2',
 						default: true
 					}
 				},
 				{
 					type: 'SYMBOL',
-					name: 'decimal_floating_point_literal_arm4_arm2',
+					name: 'character_literal_arm2_arm2',
 					annotations: {
 						symbolSource: 'group-lift',
-						variant: 'arm2',
-						variantOf: 'decimal_floating_point_literal_arm4'
+						variant: 'character_literal_arm2_arm2',
+						variantOf: 'character_literal_arm2'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'character_literal_arm2_arm3',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm3',
+						variantOf: 'character_literal_arm2'
 					}
 				}
 			],
@@ -8524,231 +8324,38 @@ export const javaEnrichedShape = {
 				tokenForm: true
 			}
 		},
-		decimal_floating_point_literal_arm4_arm1: {
+		character_literal_arm2_arm1: {
 			type: 'TOKEN',
 			content: {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'TOKEN',
-						content: {
-							type: 'STRING',
-							value: '0'
-						}
+						type: 'STRING',
+						value: "'"
 					},
 					{
-						type: 'CHOICE',
+						type: 'SEQ',
 						members: [
 							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[eE]'
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '-'
-													},
-													{
-														type: 'STRING',
-														value: '+'
-													}
-												]
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'TOKEN',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'PATTERN',
-													value: '[0-9]+'
-												},
-												{
-													type: 'REPEAT',
-													content: {
-														type: 'SEQ',
-														members: [
-															{
-																type: 'STRING',
-																value: '_'
-															},
-															{
-																type: 'PATTERN',
-																value: '[0-9]+'
-															}
-														]
-													}
-												}
-											]
-										}
-									}
-								]
+								type: 'STRING',
+								value: '\\'
 							},
 							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'PATTERN',
-						value: '[fFdD]'
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		decimal_floating_point_literal_arm4_arm2: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'TOKEN',
-						content: {
-							type: 'SEQ',
-							members: [
-								{
+								type: 'FIELD',
+								name: 'content',
+								content: {
 									type: 'PATTERN',
-									value: '[1-9]'
+									value: '[bstnfr"\'\\\\]'
 								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'SEQ',
-													members: [
-														{
-															type: 'PATTERN',
-															value: '[0-9]+'
-														},
-														{
-															type: 'REPEAT',
-															content: {
-																type: 'SEQ',
-																members: [
-																	{
-																		type: 'PATTERN',
-																		value: '_+'
-																	},
-																	{
-																		type: 'PATTERN',
-																		value: '[0-9]+'
-																	}
-																]
-															}
-														}
-													]
-												}
-											]
-										},
-										{
-											type: 'BLANK'
-										}
-									]
+								annotations: {
+									fieldSource: 'override'
 								}
-							]
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[eE]'
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '-'
-													},
-													{
-														type: 'STRING',
-														value: '+'
-													}
-												]
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'TOKEN',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'PATTERN',
-													value: '[0-9]+'
-												},
-												{
-													type: 'REPEAT',
-													content: {
-														type: 'SEQ',
-														members: [
-															{
-																type: 'STRING',
-																value: '_'
-															},
-															{
-																type: 'PATTERN',
-																value: '[0-9]+'
-															}
-														]
-													}
-												}
-											]
-										}
-									}
-								]
-							},
-							{
-								type: 'BLANK'
 							}
 						]
 					},
 					{
-						type: 'PATTERN',
-						value: '[fFdD]'
+						type: 'STRING',
+						value: "'"
 					}
 				]
 			},
@@ -8757,138 +8364,38 @@ export const javaEnrichedShape = {
 				hoisted: true
 			}
 		},
-		hex_floating_point_literal_arm1: {
+		character_literal_arm2_arm2: {
 			type: 'TOKEN',
 			content: {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: '0x'
-							},
-							{
-								type: 'STRING',
-								value: '0X'
-							}
-						]
+						type: 'STRING',
+						value: "'"
 					},
 					{
 						type: 'SEQ',
 						members: [
 							{
-								type: 'TOKEN',
-								content: {
-									type: 'SEQ',
-									members: [
-										{
-											type: 'PATTERN',
-											value: '[A-Fa-f0-9]+'
-										},
-										{
-											type: 'REPEAT',
-											content: {
-												type: 'SEQ',
-												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'PATTERN',
-														value: '[A-Fa-f0-9]+'
-													}
-												]
-											}
-										}
-									]
-								}
+								type: 'STRING',
+								value: '\\'
 							},
 							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '.'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
+								type: 'FIELD',
+								name: 'content',
+								content: {
+									type: 'PATTERN',
+									value: '[0-3][0-7]{0,2}|[4-7][0-7]?'
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
 							}
 						]
 					},
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[pP]'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: '-'
-											},
-											{
-												type: 'STRING',
-												value: '+'
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'TOKEN',
-								content: {
-									type: 'SEQ',
-									members: [
-										{
-											type: 'PATTERN',
-											value: '[0-9]+'
-										},
-										{
-											type: 'REPEAT',
-											content: {
-												type: 'SEQ',
-												members: [
-													{
-														type: 'PATTERN',
-														value: '_+'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9]+'
-													}
-												]
-											}
-										}
-									]
-								}
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[fFdD]'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
-						]
+						type: 'STRING',
+						value: "'"
 					}
 				]
 			},
@@ -8897,166 +8404,38 @@ export const javaEnrichedShape = {
 				hoisted: true
 			}
 		},
-		hex_floating_point_literal_arm2: {
+		character_literal_arm2_arm3: {
 			type: 'TOKEN',
 			content: {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: '0x'
-							},
-							{
-								type: 'STRING',
-								value: '0X'
-							}
-						]
+						type: 'STRING',
+						value: "'"
 					},
 					{
 						type: 'SEQ',
 						members: [
 							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'TOKEN',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'PATTERN',
-													value: '[A-Fa-f0-9]+'
-												},
-												{
-													type: 'REPEAT',
-													content: {
-														type: 'SEQ',
-														members: [
-															{
-																type: 'STRING',
-																value: '_'
-															},
-															{
-																type: 'PATTERN',
-																value: '[A-Fa-f0-9]+'
-															}
-														]
-													}
-												}
-											]
-										}
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
 								type: 'STRING',
-								value: '.'
+								value: '\\'
 							},
 							{
-								type: 'TOKEN',
+								type: 'FIELD',
+								name: 'content',
 								content: {
-									type: 'SEQ',
-									members: [
-										{
-											type: 'PATTERN',
-											value: '[A-Fa-f0-9]+'
-										},
-										{
-											type: 'REPEAT',
-											content: {
-												type: 'SEQ',
-												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'PATTERN',
-														value: '[A-Fa-f0-9]+'
-													}
-												]
-											}
-										}
-									]
+									type: 'PATTERN',
+									value: 'u+[0-9a-fA-F]{4}'
+								},
+								annotations: {
+									fieldSource: 'override'
 								}
 							}
 						]
 					},
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[pP]'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: '-'
-											},
-											{
-												type: 'STRING',
-												value: '+'
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'TOKEN',
-								content: {
-									type: 'SEQ',
-									members: [
-										{
-											type: 'PATTERN',
-											value: '[0-9]+'
-										},
-										{
-											type: 'REPEAT',
-											content: {
-												type: 'SEQ',
-												members: [
-													{
-														type: 'PATTERN',
-														value: '_+'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9]+'
-													}
-												]
-											}
-										}
-									]
-								}
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[fFdD]'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
-						]
+						type: 'STRING',
+						value: "'"
 					}
 				]
 			},
@@ -9076,7 +8455,7 @@ export const javaEnrichedShape = {
 					},
 					{
 						type: 'PATTERN',
-						value: '[^xu0-7]'
+						value: '[bstnfr"\'\\\\]'
 					}
 				]
 			},
@@ -9096,7 +8475,7 @@ export const javaEnrichedShape = {
 					},
 					{
 						type: 'PATTERN',
-						value: '[0-7]{1,3}'
+						value: '[0-3][0-7]{0,2}|[4-7][0-7]?'
 					}
 				]
 			},
@@ -9116,7 +8495,7 @@ export const javaEnrichedShape = {
 					},
 					{
 						type: 'PATTERN',
-						value: 'x[0-9a-fA-F]{2}'
+						value: 'u+[0-9a-fA-F]{4}'
 					}
 				]
 			},
@@ -9136,27 +8515,7 @@ export const javaEnrichedShape = {
 					},
 					{
 						type: 'PATTERN',
-						value: 'u[0-9a-fA-F]{4}'
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		escape_sequence_arm5: {
-			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '\\'
-					},
-					{
-						type: 'PATTERN',
-						value: 'u\\{[0-9a-fA-F]+\\}'
+						value: '\\r?\\n|\\r'
 					}
 				]
 			},

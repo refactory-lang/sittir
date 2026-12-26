@@ -12,32 +12,32 @@ type List = Iterable<unknown> & { $with: { items(...items: unknown[]): { $render
 
 describe.each(['object', 'arena'] as const)('a Go statement list rebuilt with its own items (%s storage)', (nodeStorage) => {
 	it.each([
-		['a() /* t\n m */ /* c */\n\n\tb()', 'a() /* t\n m */ /* c */\n\nb()'],
-		['a()\n\n\t// c\n\tb()', 'a()\n\n// c\nb()'],
-		['a()\n\tb()', 'a()\nb()']
+		['a() /* t\n m */ /* c */\n\n\tb()', 'a() /* t\n m */ /* c */\n\nb()\n'],
+		['a()\n\n\t// c\n\tb()', 'a()\n\n// c\nb()\n'],
+		['a()\n\tb()', 'a()\nb()\n']
 	])('keeps its comments and blank lines: %j', async (statements, expected) => {
 		using separate = await createEngine(go, { nodeStorage });
-		const [list] = separate.parse(`package p\n\nfunc f() {\n\t${statements}\n}\n`).$query().$descendants.ofType(kinds.Statements) as Iterable<List>;
+		const [list] = separate.parse(`package p\n\nfunc f() {\n\t${statements}\n}\n`).$query().$descendants.ofType(kinds.StatementList) as Iterable<List>;
 		expect(list!.$with.items(...list!).$render()).toBe(expected);
 	});
 });
 
 describe('a Go statement list', () => {
 	it('built, writes one newline between statements', () => {
-		expect(ir.statements(statement('a'), statement('b')).$render!()).toBe('a\nb');
+		expect(ir.statementList(statement('a'), statement('b')).$render!()).toBe('a\nb');
 	});
 
 	it('built with the line-break terminator as its separator, writes one newline, not the kind name', () => {
-		expect(ir.statements({ separator: kinds.SourceFileText }, statement('a'), statement('b')).$render!()).toBe('a\nb');
+		expect(ir.statementList({ separator: kinds.SourceFileText }, statement('a'), statement('b')).$render!()).toBe('a\nb');
 	});
 
 	it.each([
-		['package p\n\nfunc f() {\n\ta()\n\tb()\n}\n', 'a()\nb()'],
-		['package p\n\nfunc f() {\n\ta()\n\n\tb()\n}\n', 'a()\n\nb()']
-	])('parsed, keeps its source: %j', (source, statements) => {
+		['package p\n\nfunc f() {\n\ta()\n\tb()\n}\n', 'a()\nb()\n'],
+		['package p\n\nfunc f() {\n\ta()\n\n\tb()\n}\n', 'a()\n\nb()\n']
+	])('parsed, keeps its source, the line break after its last statement included: %j', (source, statements) => {
 		const tree = engine.parse(source);
 		expect(tree.$render!()).toBe(source);
-		const [list] = [...tree.$query().$descendants.ofType(kinds.Statements)];
+		const [list] = [...tree.$query().$descendants.ofType(kinds.StatementList)];
 		expect(list!.$render!()).toBe(statements);
 	});
 });

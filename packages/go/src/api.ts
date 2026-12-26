@@ -13,8 +13,8 @@ import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, GoNode, GoTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
 import { querySlots, structure, triviaFacts } from './utils.js';
-import { buildCommentArm1, buildCommentArm2 } from './factories/raw.js';
-import { coerceToCommentArm1 } from './factories/coerce.js';
+import { buildCommentBlock, buildCommentLine } from './factories/raw.js';
+import { coerceToCommentLine } from './factories/coerce.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type SourceFileRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type SourceFileTree } from './wrap.js';
@@ -56,13 +56,13 @@ export const hooks: LanguageHooks<GoAPI> = Object.freeze<LanguageHooks<GoAPI>>({
 	records: () => import('./factories/records.js'),
 	trivia: Object.freeze({
 		...triviaFacts,
-		comment: coerceToCommentArm1,
+		comment: coerceToCommentLine,
 		spelled: Object.freeze([
-			{ open: '//', close: '', build: (text: string) => buildCommentArm1(text as `//${string}`, false) },
-			{ open: '/*', close: '/', build: (text: string) => buildCommentArm2(text as `/*${string}/`, false) }
+			{ open: '/*', close: '/', build: (text: string) => buildCommentBlock(text as `/*${string}/`, false) },
+			{ open: '//', close: '', build: (text: string) => buildCommentLine(text as `//${string}`, false) }
 		])
 	}),
-	rootKinds: Object.freeze([133]),
+	rootKinds: Object.freeze([145]),
 	querySlots,
 	nativeSlots,
 	structure,

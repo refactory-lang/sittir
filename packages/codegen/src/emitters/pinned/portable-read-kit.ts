@@ -470,7 +470,8 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 	type Member = Parameters<typeof objectOf>[0][number];
 	const object = (...members: Member[]) => objectOf(members);
 	const pair = (name: string, held: Expression) => t.pair({ key: /^[A-Za-z_$][\w$]*$/.test(name) ? name : str(name), value: held });
-	const optional = (name: string, held: string, value_: Expression) => spread(paren(ternary(binary(id(held), '===', id('undefined')), object(), object(pair(name, value_)))));
+	const heldOrEmpty = (name: string, held: string, value_: Expression) => ternary(binary(id(held), '===', id('undefined')), object(), object(pair(name, value_)));
+	const optional = (name: string, held: string, value_: Expression) => spread(paren(heldOrEmpty(name, held, value_)));
 
 	const itemKind = () => dot(id('item'), '$type');
 
@@ -491,6 +492,6 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 	};
 	return {
 		t, id, dot, call, str, num, binary, paren, ternary, ret, block, when, constant, constantOf, lambda, not, or, and, some, value, fromPaths, fixed, kindIn, kindTest, valueKind, valueIn, bind, kindSetFunctions, kindsReading, rowOf, slotFacts, single, directRead, scoped,
-		readingList, slotRead, itemsIn, listOf, textOf, anchored, planOf, reachedBy, reachedFrom, rootFactsOf, spread, strings, numbers, object, pair, optional, itemKind, moduleOf
+		readingList, slotRead, itemsIn, listOf, textOf, anchored, planOf, reachedBy, reachedFrom, rootFactsOf, spread, strings, numbers, object, pair, heldOrEmpty, optional, itemKind, moduleOf
 	};
 }

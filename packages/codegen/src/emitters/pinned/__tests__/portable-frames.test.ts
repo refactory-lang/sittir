@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PortableCallShape, PortableSlotStep } from '@sittir/model/portable-table';
-import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFrame, type FrameCode, type Given, type Part } from '../portable-frames.ts';
+import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFlat, writeFrame, type FrameCode, type Given, type Part } from '../portable-frames.ts';
 
 const SHAPES: Readonly<Record<string, PortableCallShape>> = {
 	arm: 'config',
@@ -88,6 +88,13 @@ describe('the tree of an arm, walked by one step after another', () => {
 		expect(writeFrame(code, seated)).toBe('arm({ group: [...xs] })');
 	});
 
+	it('writes what a frame holds as one config, for an arm that is given as its input', () => {
+		const arm = new Frame<string, string>(undefined);
+		place(arm, 'left', { value: 'l' });
+		place(arm, 'right', { value: 'r', presence: { absent: 'r === undefined' } });
+		expect(writeFlat(code, arm)).toBe('{ left: l, right: (r === undefined ? undefined : r) }');
+	});
+
 	it('gives a step whose kind has no builder its value as it is', () => {
 		const arm = armOf();
 		put(arm, [{ key: 'at' }, { key: 'inner' }], { value: 'x' });
@@ -106,6 +113,40 @@ describe('a list, by how its builder takes it', () => {
 		const arm = armOf(builder);
 		place(arm, 'items', { items });
 		expect(writeFrame(code, arm)).toBe(written);
+	});
+
+	it('joins the items several modifiers add to one key, and refuses two modifiers that each state the value there', () => {
+		const arm = armOf();
+		place(arm, 'items', { items: ['x'], from: 'modifier', presence: { stated: 'a' } });
+		place(arm, 'items', { items: ['y'], from: 'modifier', presence: { stated: 'b' } });
+		expect(writeFrame(code, arm)).toBe('arm({ items: [...(a ? [x] as const : []), ...(b ? [y] as const : [])] })');
+		const one = armOf();
+		place(one, 'item', { value: 'x', from: 'modifier', presence: { stated: 'a' } });
+		place(one, 'item', { value: 'y', from: 'modifier', presence: { stated: 'b' } });
+		expect(() => writeFrame(code, one)).toThrow('item is filled twice');
+	});
+
+	it('writes the items several sources put into one list in the order each states, and by source where one states none', () => {
+		const parts: readonly Part<string, string>[] = [
+			{ items: ['final'], from: 'modifier', presence: { stated: 'f' }, order: 3 },
+			{ items: ['public'], from: 'preset', order: 1 },
+			{ items: [{ spread: 'marks' }], order: 0 },
+			{ items: ['native'], presence: { absent: 'n' }, order: 5 }
+		];
+		const ordered = armOf('spread');
+		for (const part of parts) place(ordered, 'items', part);
+		expect(writeFrame(code, ordered)).toBe('spread(...filled(items, [...marks, public, ...(f ? [final] as const : []), ...(n ? [] : [native])]))');
+		const bySource = armOf('spread');
+		for (const { order: _, ...part } of parts) place(bySource, 'items', part);
+		expect(writeFrame(code, bySource)).toBe('spread(public, ...(f ? [final] as const : []), ...marks, ...(n ? [] : [native]))');
+	});
+
+	it('keeps the order in which the slots come, whatever order each states', () => {
+		const arm = armOf('spread');
+		place(arm, 'items', { items: ['public'], from: 'preset', order: 1 });
+		place(arm, 'items', { items: ['native'], order: 5 });
+		place(arm, 'items', { items: [{ spread: 'marks' }], order: 0 });
+		expect(writeFrame(code, arm)).toBe('spread(public, native, ...marks)');
 	});
 
 	it('writes a holder that is one item of a list as an item, and as a list of one where the builder takes the list whole', () => {
@@ -289,6 +330,14 @@ describe('a mount that may be left out', () => {
 		put(arm, [pub, { key: 'name' }], { value: 'n' });
 		put(arm, [pub, { key: 'scope', builder: 'holder.pub.as', optional: true, mounted: { call: 'keyed', key: 'scope', seats: 'direct' } }, { key: 'items' }], { items: ['x', { spread: 'xs' }], presence: { absent: 'x === undefined' } });
 		expect(writeFrame(code, arm)).toBe('(x === undefined ? holder.pub({ name: n }) : holder.pub.as({ name: n, scope: [x, ...xs] }))');
+	});
+
+	it('leaves out of a list the part it knows is absent, where two lists share the one place the mount fills', () => {
+		const items: PortableSlotStep = { key: 'items', builder: 'holder.pub', optional: true, mounted: { call: 'child', key: 'items' } };
+		const arm = new Frame<string, string>('holder');
+		put(arm, [items, { key: 'elements' }], { items: ['x', { spread: 'xs' }], presence: { absent: 'noX' }, slot: 'xs' });
+		put(arm, [items, { key: 'elements' }], { items: ['y', { spread: 'ys' }], presence: { absent: 'noY' }, slot: 'ys' });
+		expect(writeFrame(code, arm)).toBe('(noX ? (noY ? holder({}) : holder.pub({ elements: [y, ...ys] })) : holder.pub({ elements: [x, ...xs, ...(noY ? [] : [y, ...ys])] }))');
 	});
 
 	it('is a flattened group too, which fills its keys in the holder or leaves them all out', () => {

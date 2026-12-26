@@ -8,6 +8,9 @@ export * from './objects.js';
 const records = recordBuilders<typeof O>;
 
 export const buildProgram = /* @__PURE__ */ dispatched(() => records()?.buildProgram ?? O.buildProgram);
+export const buildDecimalIntegerLiteral = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecimalIntegerLiteral ?? O.buildDecimalIntegerLiteral
+);
 export const buildHexIntegerLiteral = /* @__PURE__ */ dispatched(
 	() => records()?.buildHexIntegerLiteral ?? O.buildHexIntegerLiteral
 );
@@ -17,11 +20,11 @@ export const buildOctalIntegerLiteral = /* @__PURE__ */ dispatched(
 export const buildBinaryIntegerLiteral = /* @__PURE__ */ dispatched(
 	() => records()?.buildBinaryIntegerLiteral ?? O.buildBinaryIntegerLiteral
 );
+export const buildHexFloatingPointLiteral = /* @__PURE__ */ dispatched(
+	() => records()?.buildHexFloatingPointLiteral ?? O.buildHexFloatingPointLiteral
+);
 export const buildTrue = O.buildTrue;
 export const buildFalse = O.buildFalse;
-export const buildCharacterLiteral = /* @__PURE__ */ dispatched(
-	() => records()?.buildCharacterLiteral ?? O.buildCharacterLiteral
-);
 export const buildStringFragment = /* @__PURE__ */ dispatched(
 	() => records()?.buildStringFragment ?? O.buildStringFragment
 );
@@ -30,12 +33,6 @@ export const buildMultilineStringFragment = /* @__PURE__ */ dispatched(
 );
 export const buildStringInterpolation = /* @__PURE__ */ dispatched(
 	() => records()?.buildStringInterpolation ?? O.buildStringInterpolation
-);
-export const buildMultilineStringLiteralArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildMultilineStringLiteralArm1 ?? O.buildMultilineStringLiteralArm1
-);
-export const buildEscapeSequenceText = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceText ?? O.buildEscapeSequenceText
 );
 export const buildNullLiteral = O.buildNullLiteral;
 export const buildCastExpression = /* @__PURE__ */ dispatched(
@@ -61,9 +58,6 @@ export const buildTernaryExpression = /* @__PURE__ */ dispatched(
 );
 export const buildUnaryExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildUnaryExpression ?? O.buildUnaryExpression
-);
-export const buildArrayCreationExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildArrayCreationExpression ?? O.buildArrayCreationExpression
 );
 export const buildDimensionsExpr = /* @__PURE__ */ dispatched(
 	() => records()?.buildDimensionsExpr ?? O.buildDimensionsExpr
@@ -94,19 +88,13 @@ export const buildTypeArguments = /* @__PURE__ */ dispatched(
 	() => records()?.buildTypeArguments ?? O.buildTypeArguments
 );
 export const buildWildcard = /* @__PURE__ */ dispatched(() => records()?.buildWildcard ?? O.buildWildcard);
-export const buildWildcardBounds = /* @__PURE__ */ dispatched(
-	() => records()?.buildWildcardBounds ?? O.buildWildcardBounds
-);
 export const buildDimensions = /* @__PURE__ */ dispatched(() => records()?.buildDimensions ?? O.buildDimensions);
 export const buildSwitchExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildSwitchExpression ?? O.buildSwitchExpression
 );
-export const buildSwitchBlock = /* @__PURE__ */ dispatched(() => records()?.buildSwitchBlock ?? O.buildSwitchBlock);
 export const buildSwitchBlockStatementGroup = /* @__PURE__ */ dispatched(
 	() => records()?.buildSwitchBlockStatementGroup ?? O.buildSwitchBlockStatementGroup
 );
-export const buildSwitchRule = /* @__PURE__ */ dispatched(() => records()?.buildSwitchRule ?? O.buildSwitchRule);
-export const buildSwitchLabel = /* @__PURE__ */ dispatched(() => records()?.buildSwitchLabel ?? O.buildSwitchLabel);
 export const buildPattern = /* @__PURE__ */ dispatched(() => records()?.buildPattern ?? O.buildPattern);
 export const buildTypePattern = /* @__PURE__ */ dispatched(() => records()?.buildTypePattern ?? O.buildTypePattern);
 export const buildRecordPattern = /* @__PURE__ */ dispatched(
@@ -153,7 +141,6 @@ export const buildCatchClause = /* @__PURE__ */ dispatched(() => records()?.buil
 export const buildCatchFormalParameter = /* @__PURE__ */ dispatched(
 	() => records()?.buildCatchFormalParameter ?? O.buildCatchFormalParameter
 );
-export const buildCatchType = /* @__PURE__ */ dispatched(() => records()?.buildCatchType ?? O.buildCatchType);
 export const buildFinallyClause = /* @__PURE__ */ dispatched(
 	() => records()?.buildFinallyClause ?? O.buildFinallyClause
 );
@@ -246,9 +233,6 @@ export const buildConstructorDeclaration = /* @__PURE__ */ dispatched(
 export const buildConstructorBody = /* @__PURE__ */ dispatched(
 	() => records()?.buildConstructorBody ?? O.buildConstructorBody
 );
-export const buildExplicitConstructorInvocation = /* @__PURE__ */ dispatched(
-	() => records()?.buildExplicitConstructorInvocation ?? O.buildExplicitConstructorInvocation
-);
 export const buildScopedIdentifier = /* @__PURE__ */ dispatched(
 	() => records()?.buildScopedIdentifier ?? O.buildScopedIdentifier
 );
@@ -295,6 +279,9 @@ export const buildGenericType = /* @__PURE__ */ dispatched(() => records()?.buil
 export const buildArrayType = /* @__PURE__ */ dispatched(() => records()?.buildArrayType ?? O.buildArrayType);
 export const buildBooleanType = O.buildBooleanType;
 export const buildVoidType = O.buildVoidType;
+export const buildFormalParameters = /* @__PURE__ */ dispatched(
+	() => records()?.buildFormalParameters ?? O.buildFormalParameters
+);
 export const buildFormalParameter = /* @__PURE__ */ dispatched(
 	() => records()?.buildFormalParameter ?? O.buildFormalParameter
 );
@@ -322,57 +309,6 @@ export const buildIdentifier_unguarded = /* @__PURE__ */ dispatched(
 );
 export const buildLineComment = /* @__PURE__ */ dispatched(() => records()?.buildLineComment ?? O.buildLineComment);
 export const buildBlockComment = /* @__PURE__ */ dispatched(() => records()?.buildBlockComment ?? O.buildBlockComment);
-export const buildDecimalIntegerLiteralArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildDecimalIntegerLiteralArm1 ?? O.buildDecimalIntegerLiteralArm1
-);
-export const buildDecimalIntegerLiteralArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildDecimalIntegerLiteralArm2 ?? O.buildDecimalIntegerLiteralArm2
-);
-export const buildDecimalFloatingPointLiteralArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildDecimalFloatingPointLiteralArm1 ?? O.buildDecimalFloatingPointLiteralArm1
-);
-export const buildDecimalFloatingPointLiteralArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildDecimalFloatingPointLiteralArm2 ?? O.buildDecimalFloatingPointLiteralArm2
-);
-export const buildDecimalFloatingPointLiteralArm3Arm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildDecimalFloatingPointLiteralArm3Arm1 ?? O.buildDecimalFloatingPointLiteralArm3Arm1
-);
-export const buildDecimalFloatingPointLiteralArm3Arm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildDecimalFloatingPointLiteralArm3Arm2 ?? O.buildDecimalFloatingPointLiteralArm3Arm2
-);
-export const buildDecimalFloatingPointLiteralArm4Arm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildDecimalFloatingPointLiteralArm4Arm1 ?? O.buildDecimalFloatingPointLiteralArm4Arm1
-);
-export const buildDecimalFloatingPointLiteralArm4Arm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildDecimalFloatingPointLiteralArm4Arm2 ?? O.buildDecimalFloatingPointLiteralArm4Arm2
-);
-export const buildHexFloatingPointLiteralArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildHexFloatingPointLiteralArm1 ?? O.buildHexFloatingPointLiteralArm1
-);
-export const buildHexFloatingPointLiteralArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildHexFloatingPointLiteralArm2 ?? O.buildHexFloatingPointLiteralArm2
-);
-export const buildEscapeSequenceArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm1 ?? O.buildEscapeSequenceArm1
-);
-export const buildEscapeSequenceArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm2 ?? O.buildEscapeSequenceArm2
-);
-export const buildEscapeSequenceArm3 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm3 ?? O.buildEscapeSequenceArm3
-);
-export const buildEscapeSequenceArm4 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm4 ?? O.buildEscapeSequenceArm4
-);
-export const buildEscapeSequenceArm5 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm5 ?? O.buildEscapeSequenceArm5
-);
-export const buildArrayCreationExpressionArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildArrayCreationExpressionArm1 ?? O.buildArrayCreationExpressionArm1
-);
-export const buildArrayCreationExpressionArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildArrayCreationExpressionArm2 ?? O.buildArrayCreationExpressionArm2
-);
 export const buildResources = /* @__PURE__ */ dispatched(() => records()?.buildResources ?? O.buildResources);
 export const buildElementValues = /* @__PURE__ */ dispatched(
 	() => records()?.buildElementValues ?? O.buildElementValues
@@ -380,37 +316,35 @@ export const buildElementValues = /* @__PURE__ */ dispatched(
 export const buildEnumConstants = /* @__PURE__ */ dispatched(
 	() => records()?.buildEnumConstants ?? O.buildEnumConstants
 );
-export const buildExplicitConstructorInvocationArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildExplicitConstructorInvocationArm1 ?? O.buildExplicitConstructorInvocationArm1
-);
-export const buildExplicitConstructorInvocationArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildExplicitConstructorInvocationArm2 ?? O.buildExplicitConstructorInvocationArm2
-);
 export const buildVariableInitializers = /* @__PURE__ */ dispatched(
 	() => records()?.buildVariableInitializers ?? O.buildVariableInitializers
 );
-export const buildObjectCreationExpressionArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildObjectCreationExpressionArm ?? O.buildObjectCreationExpressionArm
+export const buildEmptyStatement = O.buildEmptyStatement;
+export const buildSwitchExpressionRule = /* @__PURE__ */ dispatched(
+	() => records()?.buildSwitchExpressionRule ?? O.buildSwitchExpressionRule
 );
-export const buildMethodInvocationArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildMethodInvocationArm ?? O.buildMethodInvocationArm
+export const buildSwitchStatementRule = /* @__PURE__ */ dispatched(
+	() => records()?.buildSwitchStatementRule ?? O.buildSwitchStatementRule
 );
-export const buildWildcardBoundsArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildWildcardBoundsArm ?? O.buildWildcardBoundsArm
+export const buildDefaultCaseLabel = O.buildDefaultCaseLabel;
+export const buildWildcardBound = /* @__PURE__ */ dispatched(
+	() => records()?.buildWildcardBound ?? O.buildWildcardBound
 );
-export const buildSwitchLabelArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildSwitchLabelArm ?? O.buildSwitchLabelArm
+export const buildNativeModifier = O.buildNativeModifier;
+export const buildQualifiedSuperConstructor = /* @__PURE__ */ dispatched(
+	() => records()?.buildQualifiedSuperConstructor ?? O.buildQualifiedSuperConstructor
 );
-export const buildRecordPatternComponentArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildRecordPatternComponentArm ?? O.buildRecordPatternComponentArm
+export const buildFormalParametersElements = /* @__PURE__ */ dispatched(
+	() => records()?.buildFormalParametersElements ?? O.buildFormalParametersElements
 );
-export const buildAssertStatementArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildAssertStatementArm ?? O.buildAssertStatementArm
+export const buildDimension = /* @__PURE__ */ dispatched(() => records()?.buildDimension ?? O.buildDimension);
+export const buildEnhancedForVariable = /* @__PURE__ */ dispatched(
+	() => records()?.buildEnhancedForVariable ?? O.buildEnhancedForVariable
 );
-export const buildResourceArm = /* @__PURE__ */ dispatched(() => records()?.buildResourceArm ?? O.buildResourceArm);
-export const buildForStatementArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildForStatementArm ?? O.buildForStatementArm
+export const buildIntersectionType = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntersectionType ?? O.buildIntersectionType
 );
+export const buildUnionType = /* @__PURE__ */ dispatched(() => records()?.buildUnionType ?? O.buildUnionType);
 export const buildQualifiedSuper = /* @__PURE__ */ dispatched(
 	() => records()?.buildQualifiedSuper ?? O.buildQualifiedSuper
 );
@@ -420,11 +354,71 @@ export const buildQualifiedThis = /* @__PURE__ */ dispatched(
 export const buildTextBlockWhiteSpace = /* @__PURE__ */ dispatched(
 	() => records()?.buildTextBlockWhiteSpace ?? O.buildTextBlockWhiteSpace
 );
-export const buildFormalParametersReceiver = /* @__PURE__ */ dispatched(
-	() => records()?.buildFormalParametersReceiver ?? O.buildFormalParametersReceiver
+export const buildArrayCreationExpressionSized = /* @__PURE__ */ dispatched(
+	() => records()?.buildArrayCreationExpressionSized ?? O.buildArrayCreationExpressionSized
 );
-export const buildFormalParametersList = /* @__PURE__ */ dispatched(
-	() => records()?.buildFormalParametersList ?? O.buildFormalParametersList
+export const buildArrayCreationExpressionInitialized = /* @__PURE__ */ dispatched(
+	() => records()?.buildArrayCreationExpressionInitialized ?? O.buildArrayCreationExpressionInitialized
+);
+export const buildCaseLabelConstant = /* @__PURE__ */ dispatched(
+	() => records()?.buildCaseLabelConstant ?? O.buildCaseLabelConstant
+);
+export const buildCaseLabelPattern = /* @__PURE__ */ dispatched(
+	() => records()?.buildCaseLabelPattern ?? O.buildCaseLabelPattern
+);
+export const buildCharacterLiteralPlain = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralPlain ?? O.buildCharacterLiteralPlain
+);
+export const buildCharacterLiteralEscapedSimple = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralEscapedSimple ?? O.buildCharacterLiteralEscapedSimple
+);
+export const buildCharacterLiteralEscapedOctal = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralEscapedOctal ?? O.buildCharacterLiteralEscapedOctal
+);
+export const buildCharacterLiteralEscapedUnicodeFixed = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralEscapedUnicodeFixed ?? O.buildCharacterLiteralEscapedUnicodeFixed
+);
+export const buildMethodInvocationMember = /* @__PURE__ */ dispatched(
+	() => records()?.buildMethodInvocationMember ?? O.buildMethodInvocationMember
+);
+export const buildExplicitConstructorInvocationUnqualified = /* @__PURE__ */ dispatched(
+	() => records()?.buildExplicitConstructorInvocationUnqualified ?? O.buildExplicitConstructorInvocationUnqualified
+);
+export const buildExplicitConstructorInvocationQualified = /* @__PURE__ */ dispatched(
+	() => records()?.buildExplicitConstructorInvocationQualified ?? O.buildExplicitConstructorInvocationQualified
+);
+export const buildDecimalFloatingPointLiteralPoint = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecimalFloatingPointLiteralPoint ?? O.buildDecimalFloatingPointLiteralPoint
+);
+export const buildDecimalFloatingPointLiteralLeadingPoint = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecimalFloatingPointLiteralLeadingPoint ?? O.buildDecimalFloatingPointLiteralLeadingPoint
+);
+export const buildDecimalFloatingPointLiteralScientific = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecimalFloatingPointLiteralScientific ?? O.buildDecimalFloatingPointLiteralScientific
+);
+export const buildDecimalFloatingPointLiteralSuffixed = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecimalFloatingPointLiteralSuffixed ?? O.buildDecimalFloatingPointLiteralSuffixed
+);
+export const buildEscapeSequenceSimple = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceSimple ?? O.buildEscapeSequenceSimple
+);
+export const buildEscapeSequenceOctal = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceOctal ?? O.buildEscapeSequenceOctal
+);
+export const buildEscapeSequenceUnicodeFixed = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceUnicodeFixed ?? O.buildEscapeSequenceUnicodeFixed
+);
+export const buildEscapeSequenceLineBreak = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceLineBreak ?? O.buildEscapeSequenceLineBreak
+);
+export const buildForStatementExpressions = /* @__PURE__ */ dispatched(
+	() => records()?.buildForStatementExpressions ?? O.buildForStatementExpressions
+);
+export const buildObjectCreationExpressionQualified = /* @__PURE__ */ dispatched(
+	() => records()?.buildObjectCreationExpressionQualified ?? O.buildObjectCreationExpressionQualified
+);
+export const buildResourceDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildResourceDeclaration ?? O.buildResourceDeclaration
 );
 export const buildStringLiteralLine = /* @__PURE__ */ dispatched(
 	() => records()?.buildStringLiteralLine ?? O.buildStringLiteralLine
@@ -444,6 +438,15 @@ export const buildUpdateExpressionPostfix = /* @__PURE__ */ dispatched(
 export const buildUpdateExpressionPrefix = /* @__PURE__ */ dispatched(
 	() => records()?.buildUpdateExpressionPrefix ?? O.buildUpdateExpressionPrefix
 );
+export const buildSwitchStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildSwitchStatement ?? O.buildSwitchStatement
+);
+export const buildSwitchExpressionBlock = /* @__PURE__ */ dispatched(
+	() => records()?.buildSwitchExpressionBlock ?? O.buildSwitchExpressionBlock
+);
+export const buildSwitchStatementBlock = /* @__PURE__ */ dispatched(
+	() => records()?.buildSwitchStatementBlock ?? O.buildSwitchStatementBlock
+);
 export const buildTight = O.buildTight;
 export const buildSpace = O.buildSpace;
 export const buildTab = O.buildTab;
@@ -452,20 +455,25 @@ export const buildBlankline = O.buildBlankline;
 export const buildDoubleBlankline = O.buildDoubleBlankline;
 export const buildIndent = O.buildIndent;
 export const buildDedent = O.buildDedent;
+export const buildFormalParametersElementsReceiver = /* @__PURE__ */ dispatched(
+	() => records()?.buildFormalParametersElementsReceiver ?? O.buildFormalParametersElementsReceiver
+);
+export const buildFormalParametersElementsReceiverGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildFormalParametersElementsReceiverGroup ?? O.buildFormalParametersElementsReceiverGroup
+);
 
 export const _factoryMap = {
 	program: buildProgram,
+	decimal_integer_literal: buildDecimalIntegerLiteral,
 	hex_integer_literal: buildHexIntegerLiteral,
 	octal_integer_literal: buildOctalIntegerLiteral,
 	binary_integer_literal: buildBinaryIntegerLiteral,
+	hex_floating_point_literal: buildHexFloatingPointLiteral,
 	true: buildTrue,
 	false: buildFalse,
-	character_literal: buildCharacterLiteral,
 	string_fragment: buildStringFragment,
 	multiline_string_fragment: buildMultilineStringFragment,
 	string_interpolation: buildStringInterpolation,
-	multiline_string_literal_arm1: buildMultilineStringLiteralArm1,
-	escape_sequence_text: buildEscapeSequenceText,
 	null_literal: buildNullLiteral,
 	cast_expression: buildCastExpression,
 	assignment_expression: buildAssignmentExpression,
@@ -475,7 +483,6 @@ export const _factoryMap = {
 	inferred_parameters: buildInferredParameters,
 	ternary_expression: buildTernaryExpression,
 	unary_expression: buildUnaryExpression,
-	array_creation_expression: buildArrayCreationExpression,
 	dimensions_expr: buildDimensionsExpr,
 	parenthesized_expression: buildParenthesizedExpression,
 	class_literal: buildClassLiteral,
@@ -489,13 +496,9 @@ export const _factoryMap = {
 	method_reference: buildMethodReference,
 	type_arguments: buildTypeArguments,
 	wildcard: buildWildcard,
-	wildcard_bounds: buildWildcardBounds,
 	dimensions: buildDimensions,
 	switch_expression: buildSwitchExpression,
-	switch_block: buildSwitchBlock,
 	switch_block_statement_group: buildSwitchBlockStatementGroup,
-	switch_rule: buildSwitchRule,
-	switch_label: buildSwitchLabel,
 	pattern: buildPattern,
 	type_pattern: buildTypePattern,
 	record_pattern: buildRecordPattern,
@@ -516,7 +519,6 @@ export const _factoryMap = {
 	throw_statement: buildThrowStatement,
 	catch_clause: buildCatchClause,
 	catch_formal_parameter: buildCatchFormalParameter,
-	catch_type: buildCatchType,
 	finally_clause: buildFinallyClause,
 	try_with_resources_statement: buildTryWithResourcesStatement,
 	resource_specification: buildResourceSpecification,
@@ -557,7 +559,6 @@ export const _factoryMap = {
 	static_initializer: buildStaticInitializer,
 	constructor_declaration: buildConstructorDeclaration,
 	constructor_body: buildConstructorBody,
-	explicit_constructor_invocation: buildExplicitConstructorInvocation,
 	scoped_identifier: buildScopedIdentifier,
 	field_declaration: buildFieldDeclaration,
 	record_declaration: buildRecordDeclaration,
@@ -576,6 +577,7 @@ export const _factoryMap = {
 	array_type: buildArrayType,
 	boolean_type: buildBooleanType,
 	void_type: buildVoidType,
+	formal_parameters: buildFormalParameters,
 	formal_parameter: buildFormalParameter,
 	receiver_parameter: buildReceiverParameter,
 	spread_parameter: buildSpreadParameter,
@@ -588,48 +590,56 @@ export const _factoryMap = {
 	identifier: buildIdentifier,
 	line_comment: buildLineComment,
 	block_comment: buildBlockComment,
-	decimal_integer_literal_arm1: buildDecimalIntegerLiteralArm1,
-	decimal_integer_literal_arm2: buildDecimalIntegerLiteralArm2,
-	decimal_floating_point_literal_arm1: buildDecimalFloatingPointLiteralArm1,
-	decimal_floating_point_literal_arm2: buildDecimalFloatingPointLiteralArm2,
-	decimal_floating_point_literal_arm3_arm1: buildDecimalFloatingPointLiteralArm3Arm1,
-	decimal_floating_point_literal_arm3_arm2: buildDecimalFloatingPointLiteralArm3Arm2,
-	decimal_floating_point_literal_arm4_arm1: buildDecimalFloatingPointLiteralArm4Arm1,
-	decimal_floating_point_literal_arm4_arm2: buildDecimalFloatingPointLiteralArm4Arm2,
-	hex_floating_point_literal_arm1: buildHexFloatingPointLiteralArm1,
-	hex_floating_point_literal_arm2: buildHexFloatingPointLiteralArm2,
-	escape_sequence_arm1: buildEscapeSequenceArm1,
-	escape_sequence_arm2: buildEscapeSequenceArm2,
-	escape_sequence_arm3: buildEscapeSequenceArm3,
-	escape_sequence_arm4: buildEscapeSequenceArm4,
-	escape_sequence_arm5: buildEscapeSequenceArm5,
-	array_creation_expression_arm1: buildArrayCreationExpressionArm1,
-	array_creation_expression_arm2: buildArrayCreationExpressionArm2,
 	resources: buildResources,
 	element_values: buildElementValues,
 	enum_constants: buildEnumConstants,
-	explicit_constructor_invocation_arm1: buildExplicitConstructorInvocationArm1,
-	explicit_constructor_invocation_arm2: buildExplicitConstructorInvocationArm2,
 	variable_initializers: buildVariableInitializers,
-	object_creation_expression_arm: buildObjectCreationExpressionArm,
-	method_invocation_arm: buildMethodInvocationArm,
-	wildcard_bounds_arm: buildWildcardBoundsArm,
-	switch_label_arm: buildSwitchLabelArm,
-	record_pattern_component_arm: buildRecordPatternComponentArm,
-	assert_statement_arm: buildAssertStatementArm,
-	resource_arm: buildResourceArm,
-	for_statement_arm: buildForStatementArm,
+	empty_statement: buildEmptyStatement,
+	switch_expression_rule: buildSwitchExpressionRule,
+	switch_statement_rule: buildSwitchStatementRule,
+	default_case_label: buildDefaultCaseLabel,
+	wildcard_bound: buildWildcardBound,
+	native_modifier: buildNativeModifier,
+	qualified_super_constructor: buildQualifiedSuperConstructor,
+	formal_parameters_elements: buildFormalParametersElements,
+	dimension: buildDimension,
+	enhanced_for_variable: buildEnhancedForVariable,
+	intersection_type: buildIntersectionType,
+	union_type: buildUnionType,
 	qualified_super: buildQualifiedSuper,
 	qualified_this: buildQualifiedThis,
 	text_block_white_space: buildTextBlockWhiteSpace,
-	formal_parameters_receiver: buildFormalParametersReceiver,
-	formal_parameters_list: buildFormalParametersList,
+	array_creation_expression_sized: buildArrayCreationExpressionSized,
+	array_creation_expression_initialized: buildArrayCreationExpressionInitialized,
+	case_label_constant: buildCaseLabelConstant,
+	case_label_pattern: buildCaseLabelPattern,
+	character_literal_plain: buildCharacterLiteralPlain,
+	character_literal_escaped_simple: buildCharacterLiteralEscapedSimple,
+	character_literal_escaped_octal: buildCharacterLiteralEscapedOctal,
+	character_literal_escaped_unicode_fixed: buildCharacterLiteralEscapedUnicodeFixed,
+	method_invocation_member: buildMethodInvocationMember,
+	explicit_constructor_invocation_unqualified: buildExplicitConstructorInvocationUnqualified,
+	explicit_constructor_invocation_qualified: buildExplicitConstructorInvocationQualified,
+	decimal_floating_point_literal_point: buildDecimalFloatingPointLiteralPoint,
+	decimal_floating_point_literal_leading_point: buildDecimalFloatingPointLiteralLeadingPoint,
+	decimal_floating_point_literal_scientific: buildDecimalFloatingPointLiteralScientific,
+	decimal_floating_point_literal_suffixed: buildDecimalFloatingPointLiteralSuffixed,
+	escape_sequence_simple: buildEscapeSequenceSimple,
+	escape_sequence_octal: buildEscapeSequenceOctal,
+	escape_sequence_unicode_fixed: buildEscapeSequenceUnicodeFixed,
+	escape_sequence_line_break: buildEscapeSequenceLineBreak,
+	for_statement_expressions: buildForStatementExpressions,
+	object_creation_expression_qualified: buildObjectCreationExpressionQualified,
+	resource_declaration: buildResourceDeclaration,
 	string_literal_line: buildStringLiteralLine,
 	string_literal_text_block: buildStringLiteralTextBlock,
 	try_statement_catches: buildTryStatementCatches,
 	try_statement_finally: buildTryStatementFinally,
 	update_expression_postfix: buildUpdateExpressionPostfix,
 	update_expression_prefix: buildUpdateExpressionPrefix,
+	switch_statement: buildSwitchStatement,
+	switch_expression_block: buildSwitchExpressionBlock,
+	switch_statement_block: buildSwitchStatementBlock,
 	_tight: buildTight,
 	_space: buildSpace,
 	_tab: buildTab,
@@ -637,6 +647,8 @@ export const _factoryMap = {
 	_blankline: buildBlankline,
 	_double_blankline: buildDoubleBlankline,
 	_indent: buildIndent,
-	_dedent: buildDedent
+	_dedent: buildDedent,
+	formal_parameters_elements_receiver: buildFormalParametersElementsReceiver,
+	formal_parameters_elements_receiver_group: buildFormalParametersElementsReceiverGroup
 } as const;
 export type _FactoryMap = typeof _factoryMap;

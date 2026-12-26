@@ -15,19 +15,24 @@ export function emitPortableIs(builders: B, input: PortableIsEmitInput, pin: str
 	const { t, id, call, str, num, binary, paren, ret, block, constant, lambda, or, and, value, fromPaths, kindIn, kindTest, kindSetFunctions, numbers, object, pair, moduleOf } = readKitOf(builders, NO_SLOTS, input.imports, pin, kinds);
 	const exported = (name: string, held: Expression) => t.exportStatementDefaultDeclaration({ content: constant(name, held) });
 
-	const pathSets = new Map<string, string>();
-	const pathSetFunctions: Statement[] = [];
-	const pathIn = (path: Expression, paths: readonly string[]): Operand => {
-		if (paths.length === 1) return binary(path, '===', str(paths[0]!));
-		const key = JSON.stringify(paths);
-		let name = pathSets.get(key);
-		if (name === undefined) {
-			name = `paths${pathSets.size}`;
-			pathSets.set(key, name);
-			pathSetFunctions.push(constant(name, lambda(or(paths.map((held) => binary(id('path'), '===', str(held)))), 'path')));
-		}
-		return call(id(name), path);
+	const namedTests = (base: string, parameter: string) => {
+		const names = new Map<string, string>();
+		const functions: Statement[] = [];
+		const testFor = (among: readonly string[]) => {
+			const key = JSON.stringify(among);
+			let name = names.get(key);
+			if (name === undefined) {
+				name = `${base}${names.size}`;
+				names.set(key, name);
+				functions.push(constant(name, lambda(or(among.map((held) => binary(id(parameter), '===', str(held)))), parameter)));
+			}
+			return id(name);
+		};
+		return { functions, testFor };
 	};
+	const pathTests = namedTests('paths', 'path');
+	const textTests = namedTests('texts', 'text');
+	const pathIn = (path: Expression, among: readonly string[]): Operand => (among.length === 1 ? binary(path, '===', str(among[0]!)) : call(pathTests.testFor(among), path));
 	const readsOf = ({ kinds: always, tested }: GuardedPath): Expression => {
 		const cases = tested.map(({ kind, byId, holds, fails }): Operand => {
 			const read = call(fromPaths(`pathOf${kind}`), id('node'));
@@ -48,8 +53,9 @@ export function emitPortableIs(builders: B, input: PortableIsEmitInput, pin: str
 	const nested = ({ children }: PathNode): Expression =>
 		object(
 			...[...children].map(([segment, node]) => {
-				const { path, namespace, kinds: always, test } = node.path!;
-				return pair(segment, call(id(namespace ? 'namespace' : 'path'), str(path), test === undefined ? kindTest(always) : id(test), ...(node.children.size === 0 ? [] : [nested(node)])));
+				const { path, namespace, kinds: always, test, texts } = node.path!;
+				const beneath = node.children.size === 0 && texts === undefined ? [] : [nested(node)];
+				return pair(segment, call(id(namespace ? 'namespace' : 'path'), str(path), test === undefined ? kindTest(always) : id(test), ...beneath, ...(texts === undefined ? [] : [textTests.testFor(texts)])));
 			})
 		);
 
@@ -69,5 +75,5 @@ export function emitPortableIs(builders: B, input: PortableIsEmitInput, pin: str
 	const tree = constant('tree', lambda(paren(nested(root)), 'path', 'namespace'));
 	const portableKinds = exported('portableKinds', call(value('pathKinds'), id('tree')));
 	const portableGuards = exported('portableGuards', lambda(call(value('pathGuards'), id('tree'), id('kindsOfText'), id('language')), 'language'));
-	return { root: moduleOf([...kindSetFunctions, ...pathSetFunctions, ...tests, kindsOfText, tree, portableKinds, portableGuards]), diagnostics: [] };
+	return { root: moduleOf([...kindSetFunctions, ...pathTests.functions, ...textTests.functions, ...tests, kindsOfText, tree, portableKinds, portableGuards]), diagnostics: [] };
 }

@@ -2,35 +2,1437 @@
 floating point literals, each hex one with its binary exponent
 ================================================================================
 
-4.23e9;
-4.23e-9;
-4.23e+9;
-40.3e6;
-40.3e-6;
-1.234;
-0.123456;
-.12345;
-1e4;
-0.2e-2;
-0.0e-4;
-.2e-2;
-0x5.4p0;
-0x5.4p-10;
+x = 4.23e9;
+x = 4.23e-9;
+x = 4.23e+9;
+x = 40.3e6;
+x = 40.3e-6;
+x = 1.234;
+x = 0.123456;
+x = .12345;
+x = 1e4;
+x = 0.2e-2;
+x = 0.0e-4;
+x = .2e-2;
+x = 5f;
+x = 1.;
+x = 0x5.4p0;
+x = 0x5.4p-10;
 
 --------------------------------------------------------------------------------
 
 (program
-  (expression_statement (decimal_floating_point_literal_arm1))
-  (expression_statement (decimal_floating_point_literal_arm1))
-  (expression_statement (decimal_floating_point_literal_arm1))
-  (expression_statement (decimal_floating_point_literal_arm1))
-  (expression_statement (decimal_floating_point_literal_arm1))
-  (expression_statement (decimal_floating_point_literal_arm1))
-  (expression_statement (decimal_floating_point_literal_arm1))
-  (expression_statement (decimal_floating_point_literal_arm2))
-  (expression_statement (decimal_floating_point_literal_arm3_arm2))
-  (expression_statement (decimal_floating_point_literal_arm1))
-  (expression_statement (decimal_floating_point_literal_arm1))
-  (expression_statement (decimal_floating_point_literal_arm2))
-  (expression_statement (hex_floating_point_literal_arm2))
-  (expression_statement (hex_floating_point_literal_arm2)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_leading_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_scientific)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_leading_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_suffixed)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (hex_floating_point_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (hex_floating_point_literal))))
+
+================================================================================
+Integer literals of every base
+================================================================================
+
+x = 123;
+x = 4l;
+x = 50L;
+x = 0xa_bcd_ef0;
+x = 0Xa_bcd_ef0;
+x = 0X8000L;
+x = 0x7e-0x21;
+x = 0123;
+x = 0_17L;
+x = 0b001;
+x = 0B001;
+x = 0b10;
+x = 0B1000;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (hex_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (hex_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (hex_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (hex_integer_literal)
+        (hex_integer_literal))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (octal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (octal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_integer_literal))))
+
+================================================================================
+Literals with several underscores in a row
+================================================================================
+
+x = 1__0;
+x = 0x1__F;
+x = 0b1__0;
+x = 0_7__1;
+x = 1__0.0__1;
+x = 1e1__0;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (hex_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (octal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_point)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_floating_point_literal_scientific))))
+
+================================================================================
+Boolean, null and class literals
+================================================================================
+
+x = true;
+x = false;
+x = null;
+x = String.class;
+x = int[].class;
+x = void.class;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (true)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (false)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (null_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (class_literal
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (class_literal
+        (array_type
+          (integral_type)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (class_literal
+        (void_type)))))
+
+================================================================================
+Character literals and their escapes
+================================================================================
+
+x = 'a';
+x = '%';
+x = '\u03a9';
+x = '\uFFFF';
+x = '\uu0041';
+x = '\177';
+x = '\7';
+x = '™';
+x = '\b';
+x = '\t';
+x = '\n';
+x = '\f';
+x = '\r';
+x = '\s';
+x = '\"';
+x = '\'';
+x = '\\' + 'a';
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (character_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (character_literal)
+        (character_literal)))))
+
+================================================================================
+String literals and their escapes
+================================================================================
+
+x = "";
+x = "\"";
+x = "This is a string";
+x = "'";
+x = "\n\b\fhi im a piece of text\t and im some more text \\\'\"";
+x = "\\u2122=\u2122";
+x = "\uu0041\0\s";
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_line)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_line
+        (escape_sequence_simple))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_line
+        (string_fragment))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_line
+        (string_fragment))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_line
+        (escape_sequence_simple)
+        (escape_sequence_simple)
+        (escape_sequence_simple)
+        (string_fragment)
+        (escape_sequence_simple)
+        (string_fragment)
+        (escape_sequence_simple)
+        (escape_sequence_simple)
+        (escape_sequence_simple))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_line
+        (escape_sequence_simple)
+        (string_fragment)
+        (escape_sequence_unicode_fixed))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_line
+        (escape_sequence_unicode_fixed)
+        (escape_sequence_octal)
+        (escape_sequence_simple)))))
+
+================================================================================
+Text blocks
+================================================================================
+
+x = """
+""";
+x = """
+Closing token
+at the same line""";
+x = """   
+Spaces after
+opening token""";
+x = """   
+Closing token
+at new line
+""";
+
+x = """
+{
+  "foo": 4
+}
+""";
+x = """
+"this is single double quotes"
+""this is double quotes""
+"" """;
+x = """
+"hi
+""";
+x = """
+\\
+""";
+x = """
+one \
+line
+""";
+
+x = """
+string="has a quote with an escaped end quote\"""";
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_text_block)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_text_block
+        (multiline_string_fragment
+          (multiline_string_fragment_text1)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_text_block
+        (text_block_white_space)
+        (multiline_string_fragment
+          (multiline_string_fragment_text1)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_text_block
+        (text_block_white_space)
+        (multiline_string_fragment
+          (multiline_string_fragment_text1)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_text_block
+        (multiline_string_fragment
+          (multiline_string_fragment_text1))
+        (multiline_string_fragment
+          (multiline_string_fragment_text2))
+        (multiline_string_fragment
+          (multiline_string_fragment_text2)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_text_block
+        (multiline_string_fragment
+          (multiline_string_fragment_text2))
+        (multiline_string_fragment
+          (multiline_string_fragment_text2))
+        (multiline_string_fragment
+          (multiline_string_fragment_text2))
+        (multiline_string_fragment
+          (multiline_string_fragment_text2))
+        (multiline_string_fragment
+          (multiline_string_fragment_text2))
+        (multiline_string_fragment
+          (multiline_string_fragment_text2))
+        (multiline_string_fragment
+          (multiline_string_fragment_text2))
+        (multiline_string_fragment
+          (multiline_string_fragment_text2)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_text_block
+        (multiline_string_fragment
+          (multiline_string_fragment_text2)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_text_block
+        (escape_sequence_simple)
+        (multiline_string_fragment
+          (multiline_string_fragment_text1)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_text_block
+        (multiline_string_fragment
+          (multiline_string_fragment_text1))
+        (escape_sequence_line_break)
+        (multiline_string_fragment
+          (multiline_string_fragment_text1)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (string_literal_text_block
+        (multiline_string_fragment
+          (multiline_string_fragment_text1))
+        (multiline_string_fragment
+          (multiline_string_fragment_text2))))))
+
+================================================================================
+Comments around the operands of a sum
+================================================================================
+
+// This is a comment
+/* This is also a comment */
+/* this comment /* // /** ends here: */
+/**/
+
+x = a /* dkjfhsdf + */ + b; /* ***** */
+
+--------------------------------------------------------------------------------
+
+(program
+  (line_comment)
+  (block_comment)
+  (block_comment)
+  (block_comment)
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (block_comment)
+        (identifier))))
+  (block_comment))
+
+================================================================================
+A comment after an assigned literal
+================================================================================
+
+x = 123;
+// comment
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_integer_literal)))
+  (line_comment))
+
+================================================================================
+Class with dollar-sign identifiers and a field it assigns
+================================================================================
+
+class A$B {
+  void func() {
+    $object.$property = 1;
+    $hello();
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters)
+        (block
+          (expression_statement
+            (assignment_expression
+              (field_access
+                (identifier)
+                (identifier))
+              (decimal_integer_literal)))
+          (expression_statement
+            (method_invocation
+              (identifier)
+              (argument_list))))))))
+
+================================================================================
+Binary expressions, each one assigned
+================================================================================
+
+x = a > b;
+x = a < b;
+x = a == b;
+x = a >= b;
+x = a <= b;
+x = a != b;
+x = a && b;
+x = a || b;
+x = a & b;
+x = a | b;
+x = a ^ b;
+x = a % b;
+x = a << b;
+x = a >> b;
+x = a >>> b;
+x = 3 + 2;
+x = 3 - 2;
+x = 3 * 2;
+x = 9 / 3;
+x = (a & b) + c;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (decimal_integer_literal)
+        (decimal_integer_literal))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (decimal_integer_literal)
+        (decimal_integer_literal))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (decimal_integer_literal)
+        (decimal_integer_literal))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (decimal_integer_literal)
+        (decimal_integer_literal))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (parenthesized_expression
+          (binary_expression
+            (identifier)
+            (identifier)))
+        (identifier)))))
+
+================================================================================
+Tests with instanceof, each one assigned
+================================================================================
+
+x = a instanceof C.D;
+x = a instanceof List<B>;
+x = c instanceof C[];
+x = c instanceof C foo;
+x = d instanceof final D bar;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (instanceof_expression
+        (identifier)
+        (scoped_type_identifier
+          (identifier)
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (instanceof_expression
+        (identifier)
+        (generic_type
+          (identifier)
+          (type_arguments
+            (identifier))))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (instanceof_expression
+        (identifier)
+        (array_type
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (instanceof_expression
+        (identifier)
+        (type_pattern
+          (identifier)
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (instanceof_expression
+        (identifier)
+        (type_pattern
+          (identifier)
+          (identifier))))))
+
+================================================================================
+If statements that hold a call
+================================================================================
+
+if (x)
+  y();
+if ((x))
+  y();
+if (x) {
+  y();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (if_statement
+    (parenthesized_expression
+      (identifier))
+    (expression_statement
+      (method_invocation
+        (identifier)
+        (argument_list))))
+  (if_statement
+    (parenthesized_expression
+      (parenthesized_expression
+        (identifier)))
+    (expression_statement
+      (method_invocation
+        (identifier)
+        (argument_list))))
+  (if_statement
+    (parenthesized_expression
+      (identifier))
+    (block
+      (expression_statement
+        (method_invocation
+          (identifier)
+          (argument_list))))))
+
+================================================================================
+Lambda expressions, each one assigned
+================================================================================
+
+class LambdaTest {
+  void singleton() {
+    f = version -> create;
+    f = (record, b) -> record + b;
+    f = (int x, int _) -> x + x;
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters)
+        (block
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (lambda_expression
+                (identifier)
+                (identifier))))
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (lambda_expression
+                (inferred_parameters
+                  (identifier)
+                  (identifier))
+                (binary_expression
+                  (identifier)
+                  (identifier)))))
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (lambda_expression
+                (formal_parameters
+                  (formal_parameters_elements
+                    (formal_parameter
+                      (integral_type)
+                      (identifier))
+                    (formal_parameter
+                      (integral_type)
+                      (underscore_pattern))))
+                (binary_expression
+                  (identifier)
+                  (identifier))))))))))
+
+================================================================================
+Switches whose cases match patterns
+================================================================================
+
+public class Switches {
+    static int switches() {
+        switch (s) {
+            case Rectangle r: return 2;
+        }
+        switch (pair) {
+          case MyPair(var f, var s) -> g();
+        }
+        if (bbs instanceof Box<String>(Box(var s))) {
+        }
+        return switch (s) {
+            case rectangle r -> 2;
+        };
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (modifiers)
+    (identifier)
+    (class_body
+      (method_declaration
+        (modifiers)
+        (integral_type)
+        (identifier)
+        (formal_parameters)
+        (block
+          (switch_statement
+            (parenthesized_expression
+              (identifier))
+            (switch_statement_block
+              (switch_block_statement_group
+                (case_label
+                  (pattern
+                    (type_pattern
+                      (identifier)
+                      (identifier))))
+                (return_statement
+                  (decimal_integer_literal)))))
+          (switch_statement
+            (parenthesized_expression
+              (identifier))
+            (switch_statement_block
+              (switch_statement_rule
+                (case_label
+                  (pattern
+                    (record_pattern
+                      (identifier)
+                      (record_pattern_body
+                        (record_pattern_component
+                          (type_pattern
+                            (identifier)
+                            (identifier)))
+                        (record_pattern_component
+                          (type_pattern
+                            (identifier)
+                            (identifier)))))))
+                (expression_statement
+                  (method_invocation
+                    (identifier)
+                    (argument_list))))))
+          (if_statement
+            (parenthesized_expression
+              (instanceof_expression
+                (identifier)
+                (record_pattern
+                  (generic_type
+                    (identifier)
+                    (type_arguments
+                      (identifier)))
+                  (record_pattern_body
+                    (record_pattern
+                      (identifier)
+                      (record_pattern_body
+                        (record_pattern_component
+                          (type_pattern
+                            (identifier)
+                            (identifier)))))))))
+            (block))
+          (return_statement
+            (switch_expression
+              (parenthesized_expression
+                (identifier))
+              (switch_expression_block
+                (switch_expression_rule
+                  (case_label
+                    (pattern
+                      (type_pattern
+                        (identifier)
+                        (identifier))))
+                  (decimal_integer_literal))))))))))
+
+================================================================================
+Switch labels with several patterns, and null with a default
+================================================================================
+
+class C {
+  int f(Object o) {
+    switch (o) {
+      case A a, B b when a == b: g();
+      case null, default:
+    }
+    return switch (o) {
+      case P(final int a, @A int b) -> a;
+      case null, default -> 2;
+    };
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (integral_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (formal_parameter
+              (identifier)
+              (identifier))))
+        (block
+          (switch_statement
+            (parenthesized_expression
+              (identifier))
+            (switch_statement_block
+              (switch_block_statement_group
+                (case_label
+                  (pattern
+                    (type_pattern
+                      (identifier)
+                      (identifier)))
+                  (pattern
+                    (type_pattern
+                      (identifier)
+                      (identifier)))
+                  (guard
+                    (binary_expression
+                      (identifier)
+                      (identifier))))
+                (expression_statement
+                  (method_invocation
+                    (identifier)
+                    (argument_list))))
+              (switch_block_statement_group
+                (case_label
+                  (null_literal)
+                  (default_case_label)))))
+          (return_statement
+            (switch_expression
+              (parenthesized_expression
+                (identifier))
+              (switch_expression_block
+                (switch_expression_rule
+                  (case_label
+                    (pattern
+                      (record_pattern
+                        (identifier)
+                        (record_pattern_body
+                          (record_pattern_component
+                            (type_pattern
+                              (integral_type)
+                              (identifier)))
+                          (record_pattern_component
+                            (type_pattern
+                              (annotated_type
+                                (marker_annotation
+                                  (identifier))
+                                (integral_type))
+                              (identifier)))))))
+                  (identifier))
+                (switch_expression_rule
+                  (case_label
+                    (null_literal)
+                    (default_case_label))
+                  (decimal_integer_literal))))))))))
+
+================================================================================
+Method references, each one assigned
+================================================================================
+
+action = bar::method;
+action = foo.bar::method;
+action = String[]::new;
+action = Foo<T>::apply;
+action = super::something;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (method_reference
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (method_reference
+        (field_access
+          (identifier)
+          (identifier))
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (method_reference
+        (array_type
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (method_reference
+        (generic_type
+          (identifier)
+          (type_arguments
+            (identifier)))
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (method_reference
+        (super)
+        (identifier)))))
+
+================================================================================
+Template expressions, each one assigned
+================================================================================
+
+x = STR."Hello There";
+x = STR."Hello \{x + y}";
+x = STR."We can have \{many(of)} \{them.in} a \{row}";
+compPass("""
+        StringTemplate result = RAW.\"""
+              \\{}
+              \""";
+         """);
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (template_expression
+        (identifier)
+        (string_literal_line
+          (string_fragment)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (template_expression
+        (identifier)
+        (string_literal_line
+          (string_fragment)
+          (string_interpolation
+            (binary_expression
+              (identifier)
+              (identifier)))))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (template_expression
+        (identifier)
+        (string_literal_line
+          (string_fragment)
+          (string_interpolation
+            (method_invocation
+              (identifier)
+              (argument_list
+                (identifier))))
+          (string_fragment)
+          (string_interpolation
+            (field_access
+              (identifier)
+              (identifier)))
+          (string_fragment)
+          (string_interpolation
+            (identifier))))))
+  (expression_statement
+    (method_invocation
+      (identifier)
+      (argument_list
+        (string_literal_text_block
+          (multiline_string_fragment
+            (multiline_string_fragment_text1))
+          (escape_sequence_simple)
+          (multiline_string_fragment
+            (multiline_string_fragment_text2))
+          (multiline_string_fragment
+            (multiline_string_fragment_text2))
+          (escape_sequence_simple)
+          (multiline_string_fragment
+            (multiline_string_fragment_text1))
+          (escape_sequence_simple)
+          (multiline_string_fragment
+            (multiline_string_fragment_text2))
+          (multiline_string_fragment
+            (multiline_string_fragment_text2)))))))
+
+================================================================================
+Names that are only an underscore
+================================================================================
+
+int _ = 2;
+
+try {
+} catch (NumberFormatException _) {
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (local_variable_declaration
+    (integral_type)
+    (variable_declarator
+      (underscore_pattern)
+      (decimal_integer_literal)))
+  (try_statement_catches
+    (block)
+    (catch_clause
+      (catch_formal_parameter
+        (identifier)
+        (underscore_pattern))
+      (block))))
+
+================================================================================
+Annotations before the ellipsis of a variadic parameter
+================================================================================
+
+void foo(int @Foo ... x) {
+}
+void bar(@A final String @B [] @C ... xs) {
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (method_declaration
+    (void_type)
+    (identifier)
+    (formal_parameters
+      (formal_parameters_elements
+        (spread_parameter
+          (integral_type)
+          (marker_annotation
+            (identifier))
+          (identifier))))
+    (block))
+  (method_declaration
+    (void_type)
+    (identifier)
+    (formal_parameters
+      (formal_parameters_elements
+        (spread_parameter
+          (modifiers
+            (marker_annotation
+              (identifier)))
+          (array_type
+            (identifier)
+            (marker_annotation
+              (identifier)))
+          (marker_annotation
+            (identifier))
+          (identifier))))
+    (block)))
+
+================================================================================
+Constructors with statements before the call of another
+================================================================================
+
+class C {
+  C(int x) {
+    int y = x;
+    this(y, 0);
+  }
+  C(A a) {
+    check(a);
+    a.super();
+    done();
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_declaration
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (formal_parameter
+              (integral_type)
+              (identifier))))
+        (constructor_body
+          (local_variable_declaration
+            (integral_type)
+            (variable_declarator
+              (identifier)
+              (identifier)))
+          (explicit_constructor_invocation_unqualified
+            (this)
+            (argument_list
+              (identifier)
+              (decimal_integer_literal)))))
+      (constructor_declaration
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (formal_parameter
+              (identifier)
+              (identifier))))
+        (constructor_body
+          (expression_statement
+            (method_invocation
+              (identifier)
+              (argument_list
+                (identifier))))
+          (explicit_constructor_invocation_qualified
+            (qualified_super_constructor
+              (identifier)
+              (super))
+            (argument_list))
+          (expression_statement
+            (method_invocation
+              (identifier)
+              (argument_list))))))))
+
+================================================================================
+Creations of arrays with annotated and with empty dimensions
+================================================================================
+
+x = new int[2][];
+x = new @A String @B [n] @C [];
+x = new int[][] {{1, 2}, {3}};
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (array_creation_expression_sized
+        (integral_type)
+        (dimensions_expr
+          (decimal_integer_literal))
+        (dimensions
+          (dimension)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (array_creation_expression_sized
+        (marker_annotation
+          (identifier))
+        (identifier)
+        (dimensions_expr
+          (marker_annotation
+            (identifier))
+          (identifier))
+        (dimensions
+          (dimension
+            (marker_annotation
+              (identifier)))))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (array_creation_expression_initialized
+        (integral_type)
+        (dimensions
+          (dimension)
+          (dimension))
+        (array_initializer
+          (variable_initializers
+            (array_initializer
+              (variable_initializers
+                (decimal_integer_literal)
+                (decimal_integer_literal)))
+            (array_initializer
+              (variable_initializers
+                (decimal_integer_literal)))))))))
+
+================================================================================
+Calls of constructors with type arguments
+================================================================================
+
+x = new <A> @B C<D>();
+x = a.new <A> B<C>();
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (object_creation_expression
+        (unqualified_object_creation_expression
+          (type_arguments
+            (identifier))
+          (marker_annotation
+            (identifier))
+          (generic_type
+            (identifier)
+            (type_arguments
+              (identifier)))
+          (argument_list)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (object_creation_expression
+        (object_creation_expression_qualified
+          (identifier)
+          (type_arguments
+            (identifier))
+          (generic_type
+            (identifier)
+            (type_arguments
+              (identifier)))
+          (argument_list))))))

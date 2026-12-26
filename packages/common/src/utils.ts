@@ -945,6 +945,14 @@ export function isWrapperConfig(
 	);
 }
 
+export function taggedContent(input: unknown, key: string, own: number, kind: number): unknown {
+	const wrapped = isWrapperConfig(input, key, own);
+	const content = wrapped ? input[key] : input;
+	if (content === null || typeof content !== 'object' || Array.isArray(content) || '$type' in content) return input;
+	const config = { $type: kind, ...content };
+	return wrapped ? { ...input, [key]: config } : config;
+}
+
 export function configArguments(config: Readonly<Record<string, unknown>>, key: string, optionKeys?: readonly string[], given?: object): readonly unknown[] {
 	const value = config[key];
 	const items = value === undefined ? [] : Array.isArray(value) ? value : [value];

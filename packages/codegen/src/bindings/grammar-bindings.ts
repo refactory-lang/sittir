@@ -1,4 +1,4 @@
-import { foldDifference, slotKindsInLayout, withSlotNames, type MergeShape } from '../compiler/merge-shape.ts';
+import { foldDifference, heldFoldDifference, heldFoldShape, slotKindsInLayout, withSlotNames, type HeldFoldShape, type MergeShape } from '../compiler/merge-shape.ts';
 import {
 	childFields,
 	fieldHoldsOnly,
@@ -328,7 +328,7 @@ function mergeShapeOf(model: SlotModel, kind: string, boundName: (slot: ModelSlo
 	};
 	return {
 		kind,
-		slots: node.slots.map((slot) => ({ name: boundName(slot)!, required: slot.required, multiple: slot.multiple, ...(slot.minimum === undefined ? {} : { minimum: slot.minimum }) })),
+		slots: node.slots.map((slot) => ({ name: boundName(slot)!, required: slot.required, multiple: slot.multiple || slot.chain?.list === true, ...(slot.minimum === undefined ? {} : { minimum: slot.minimum }) })),
 		template: withSlotNames(node.templateLayout, (name) => {
 			const slot = slotNamed(name);
 			return slot === undefined ? name : boundName(slot)!;
@@ -340,6 +340,23 @@ function mergeShapeOf(model: SlotModel, kind: string, boundName: (slot: ModelSlo
 function foldsInShape(kinds: readonly string[], model: SlotModel, boundName: (slot: ModelSlot) => string | undefined): boolean {
 	const shapes = kinds.flatMap((kind) => mergeShapeOf(model, kind, boundName) ?? []);
 	return shapes.length === kinds.length && foldDifference(shapes) === undefined;
+}
+
+function withoutHeldFoldDifferences(groups: ReadonlyMap<string, readonly string[]>, model: SlotModel, boundName: (slot: ModelSlot) => string | undefined): ReadonlyMap<string, readonly string[]> {
+	const settled = new Map(groups);
+	const foldOf = new Map([...groups].flatMap(([path, kinds]) => (kinds.length > 1 ? kinds.map((kind) => [kind, path] as const) : [])));
+	const shapeOf = (kind: string): HeldFoldShape =>
+		heldFoldShape(
+			kind,
+			(model.get(kind)?.slots ?? []).flatMap((slot) =>
+				slot.kinds.flatMap((held) => (foldOf.has(held) ? [{ slot: boundName(slot) ?? slot.name, fold: foldOf.get(held)!, kind: held }] : []))
+			)
+		);
+	for (const [path, kinds] of groups) {
+		const kept = kinds.reduce<readonly string[]>((group, kind) => (heldFoldDifference([...group, kind].map(shapeOf)) === undefined ? [...group, kind] : group), []);
+		if (kept.length < kinds.length) return withoutHeldFoldDifferences(settled.set(path, kept), model, boundName);
+	}
+	return settled;
 }
 
 function fieldRequestsOf(
@@ -635,8 +652,10 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	const boundNames = slotNamesOf(model, applied);
 	const split = splitSlotsOf(model, applied);
 	const boundName = (slot: ModelSlot): string | undefined => (split.has(slot) ? undefined : (boundNames.get(slot) ?? slot.name));
-	const mergedOfPath = new Map(
-		[...kindsOfPath].map(([path, kinds]) => [path, sameShapeAs(kinds, facts.slots, routes.slots, model, symbols, boundName)])
+	const mergedOfPath = withoutHeldFoldDifferences(
+		new Map([...kindsOfPath].map(([path, kinds]) => [path, sameShapeAs(kinds, facts.slots, routes.slots, model, symbols, boundName)])),
+		model,
+		boundName
 	);
 	const mergedByNameOfPath = new Map(
 		[...kindsOfPath].map(([path, kinds]) => [path, sameShapeAs(kinds, facts.slots, routes.slots, model, symbols)])

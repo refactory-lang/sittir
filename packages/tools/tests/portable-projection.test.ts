@@ -20,6 +20,9 @@ import { tableReader } from '../../common/tests/support/table-reader.ts';
 const GRAMMARS = ['python', 'typescript'] as const;
 const READ_GRAMMARS = (process.env.READ_GRAMMARS ?? 'python,typescript,rust,java,go').split(',');
 
+/** The kinds with a slot that only their holder reads, java's type arguments of a call's member: by itself such a node stays raw, since a read of it would lose the slot. */
+const READ_BY_THEIR_HOLDER: Readonly<Record<string, readonly string[]>> = { java: ['method_invocation_member'] };
+
 mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: true });
 const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/portable-projection-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -246,10 +249,11 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	it.each(READ_GRAMMARS)('reads every %s node a file read reaches, projected alone, as the file read did, in both storages', async (grammar) => {
 		const input = await projectionInputFor(grammar);
 		const tapped = (text: string) => `${text.replace('const readNode = (', 'const readNodeUntapped = (')}\nconst readNode = (...args: any[]): any => {\n  const result = (readNodeUntapped as any)(...args);\n  const tap = (globalThis as any).projectionTap;\n  if (tap !== undefined && !tap.has(args[0])) tap.set(args[0], { result, given: args[1] !== undefined || (args[2] !== undefined && args[2].length > 0) || args[4] === 2 || args[5] !== undefined || args[6] !== undefined });\n  return result;\n};\n`;
-		const { project } = (await import(emittedReader(dir, `${grammar}-subtree`, input, tapped))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		const { project } = (await import(emittedReader(dir, `${grammar}-subtree`, input, tapped))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: { readonly reason?: string }) => void) => unknown };
 		const unreached = new Map<string, number>();
 		const differing = new Map<string, number>();
 		const given = new Map<string, number>();
+		const keptAlone = new Set<string>();
 		let projected = 0;
 		for (const nodeStorage of ['object', 'arena'] as const) {
 			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
@@ -282,8 +286,16 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 						given.set(kind, (given.get(kind) ?? 0) + 1);
 						continue;
 					}
+					let kept = false;
+					const alone = project(node, (held, { reason }) => {
+						kept ||= held === node && reason === 'unread';
+					});
+					if (kept && !hasKind(reached.get(node)!.result)) {
+						keptAlone.add(kind);
+						continue;
+					}
 					projected += 1;
-					if (!sameRead(project(node), reached.get(node)!.result)) differing.set(kind, (differing.get(kind) ?? 0) + 1);
+					if (!sameRead(alone, reached.get(node)!.result)) differing.set(kind, (differing.get(kind) ?? 0) + 1);
 				}
 			}
 		}
@@ -291,6 +303,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		console.log(`SUBTREES ${grammar}: ${projected} nodes projected alone; ${listing.length} kinds no file read reaches (no parity claimed; go's top-level declarations stay unreached until the source_file arms are claimed): ${listing.slice(0, 12).join(', ')}`);
 		if (differing.size > 0) console.log(`DIFFERING ${grammar}: ${JSON.stringify([...differing])}`);
 		expect([...differing]).toEqual([]);
+		expect([...keptAlone]).toEqual(READ_BY_THEIR_HOLDER[grammar] ?? []);
 	}, 900_000);
 
 	it('answers for a recovered node projected on its own, and for its own read when a callback projects again', async () => {

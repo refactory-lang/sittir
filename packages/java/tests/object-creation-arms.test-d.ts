@@ -7,18 +7,18 @@
 
 import type * as T from '../src/types.ts';
 
-declare const primary: NonNullable<T.ObjectCreationExpressionArm.LooseConfig['primaryExpression']>;
-declare const typeArguments: NonNullable<T.ObjectCreationExpressionArm.LooseConfig['typeArguments']>;
-declare const type: NonNullable<T.ObjectCreationExpressionArm.LooseConfig['type']>;
-declare const args: NonNullable<T.ObjectCreationExpressionArm.LooseConfig['arguments']>;
-declare const body: NonNullable<T.ObjectCreationExpressionArm.LooseConfig['classBody']>;
+declare const object: NonNullable<T.ObjectCreationExpressionQualified.LooseConfig['object']>;
+declare const typeArguments: NonNullable<T.ObjectCreationExpressionQualified.LooseConfig['typeArguments']>;
+declare const callee: NonNullable<T.ObjectCreationExpressionQualified.LooseConfig['callee']>;
+declare const args: NonNullable<T.ObjectCreationExpressionQualified.LooseConfig['arguments']>;
+declare const body: NonNullable<T.ObjectCreationExpressionQualified.LooseConfig['body']>;
 
 export function eachArmTakesAClassBody(): void {
-	const withTypeArguments: T.ObjectCreationExpressionArm.LooseArgs = [
-		{ primaryExpression: primary, typeArguments, type, arguments: args, classBody: body }
+	const withTypeArguments: T.ObjectCreationExpressionQualified.LooseArgs = [
+		{ object, typeArguments, callee, arguments: args, body }
 	];
-	const withoutTypeArguments: T.ObjectCreationExpressionArm.LooseArgs = [
-		{ primaryExpression: primary, type, arguments: args, classBody: body }
+	const withoutTypeArguments: T.ObjectCreationExpressionQualified.LooseArgs = [
+		{ object, callee, arguments: args, body }
 	];
 	void withTypeArguments;
 	void withoutTypeArguments;

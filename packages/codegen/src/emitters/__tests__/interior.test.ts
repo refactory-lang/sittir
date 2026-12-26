@@ -1,11 +1,11 @@
 import { withGeneratedIdTablesNode } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { describe, it, expect } from 'vitest';
-import { AssembledLexedPattern } from '../../compiler/model/node-map.ts';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { AssembledLexedPattern, AssembledPattern } from '../../compiler/model/node-map.ts';
+import { CHOICE, FIELD, OPTIONAL, PATTERN, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import { flatten } from '../../compiler/flatten.ts';
 import { collidesWithEarlier, interiorTextForm, numberSlotsSpellValue, textFormsCollide } from '../interior.ts';
-import { assertUnambiguous, interiorEntryPattern, numberSlotsOf, type InteriorEntry } from '../../compiler/model/interior.ts';
+import { assertUnambiguous, interiorEntryPattern, kindNumberShape, numberSlotsOf, type InteriorEntry } from '../../compiler/model/interior.ts';
 
 describe('interiorEntryPattern', () => {
 	it('escapes literals and names slots, flags and enums', () => {
@@ -125,9 +125,36 @@ describe('the slots that spell a lexed number', () => {
 		expect(numberSlotsSpellValue(node, true)).toBe(true);
 	});
 
+	it('takes the digits after a fixed base prefix, with a suffix in a slot of its own', () => {
+		const suffix = { type: FIELD, name: 'suffix', content: { type: OPTIONAL, content: { type: CHOICE, members: [{ type: STRING, value: 'l' }, { type: STRING, value: 'L' }] } } };
+		const node = withGeneratedIdTablesNode((kindEntries) => lexed([{ type: STRING, value: '0' }, slot('content', '_*[0-7]+(_+[0-7]+)*'), suffix], kindEntries));
+		expect(numberSlotsOf(node, true).map((held) => held.name)).toEqual(['content']);
+		expect(numberSlotsSpellValue(node, true)).toBe(true);
+	});
+
+	it('spells a value from a hexadecimal float, with or without a suffix in a slot of its own', () => {
+		const spelled = '0[xX][0-9a-f]+(\\.[0-9a-f]*)?[pP][+-]?[0-9]+';
+		const suffix = { type: FIELD, name: 'suffix', content: { type: OPTIONAL, content: { type: CHOICE, members: [{ type: STRING, value: 'f' }, { type: STRING, value: 'd' }] } } };
+		const node = withGeneratedIdTablesNode((kindEntries) => lexed([slot('content', spelled), suffix], kindEntries));
+		expect(numberSlotsOf(node, true).map((held) => held.name)).toEqual(['content']);
+		expect(numberSlotsSpellValue(node, true)).toBe(true);
+		const leaf = withGeneratedIdTablesNode((kindEntries) => new AssembledPattern('shape', { type: PATTERN, value: spelled }, { kindEntries }));
+		expect(numberSlotsOf(leaf, false)).toEqual([]);
+		expect(numberSlotsSpellValue(leaf, false)).toBe(true);
+	});
+
 	it('spells a value from digits before a closing marker', () => {
 		const node = withGeneratedIdTablesNode((kindEntries) => lexed([slot('content', '[0-9]+'), { type: STRING, value: 'i' }], kindEntries));
 		expect(numberSlotsSpellValue(node, false)).toBe(true);
+	});
+
+	it('spells a value from decimal parts before a closing marker, which a bare number does not spell', () => {
+		const node = withGeneratedIdTablesNode((kindEntries) =>
+			lexed([slot('integer', '[0-9]+'), { type: STRING, value: '.' }, slot('fraction', '[0-9]+'), { type: STRING, value: 'i' }], kindEntries)
+		);
+		expect(numberSlotsOf(node, true).map((held) => held.name)).toEqual(['integer', 'fraction']);
+		expect(numberSlotsSpellValue(node, true)).toBe(true);
+		expect(kindNumberShape(node.kind, node)).toBeUndefined();
 	});
 
 	it('spells no value from the digits before a point, with the rest in an unnamed slot', () => {

@@ -26,11 +26,9 @@ export const buildImportSpecList = /* @__PURE__ */ dispatched(
 export const buildConstDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildConstDeclaration ?? O.buildConstDeclaration
 );
-export const buildConstSpec = /* @__PURE__ */ dispatched(() => records()?.buildConstSpec ?? O.buildConstSpec);
 export const buildVarDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildVarDeclaration ?? O.buildVarDeclaration
 );
-export const buildVarSpec = /* @__PURE__ */ dispatched(() => records()?.buildVarSpec ?? O.buildVarSpec);
 export const buildVarSpecList = /* @__PURE__ */ dispatched(() => records()?.buildVarSpecList ?? O.buildVarSpecList);
 export const buildFunctionDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildFunctionDeclaration ?? O.buildFunctionDeclaration
@@ -79,9 +77,6 @@ export const buildNegatedType = /* @__PURE__ */ dispatched(() => records()?.buil
 export const buildFieldDeclarationList = /* @__PURE__ */ dispatched(
 	() => records()?.buildFieldDeclarationList ?? O.buildFieldDeclarationList
 );
-export const buildFieldDeclaration = /* @__PURE__ */ dispatched(
-	() => records()?.buildFieldDeclaration ?? O.buildFieldDeclaration
-);
 export const buildInterfaceType = /* @__PURE__ */ dispatched(
 	() => records()?.buildInterfaceType ?? O.buildInterfaceType
 );
@@ -105,9 +100,6 @@ export const buildReceiveStatement = /* @__PURE__ */ dispatched(
 );
 export const buildIncStatement = /* @__PURE__ */ dispatched(() => records()?.buildIncStatement ?? O.buildIncStatement);
 export const buildDecStatement = /* @__PURE__ */ dispatched(() => records()?.buildDecStatement ?? O.buildDecStatement);
-export const buildAssignmentStatement = /* @__PURE__ */ dispatched(
-	() => records()?.buildAssignmentStatement ?? O.buildAssignmentStatement
-);
 export const buildShortVarDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildShortVarDeclaration ?? O.buildShortVarDeclaration
 );
@@ -135,9 +127,7 @@ export const buildDeferStatement = /* @__PURE__ */ dispatched(
 	() => records()?.buildDeferStatement ?? O.buildDeferStatement
 );
 export const buildIfStatement = /* @__PURE__ */ dispatched(() => records()?.buildIfStatement ?? O.buildIfStatement);
-export const buildForStatement = /* @__PURE__ */ dispatched(() => records()?.buildForStatement ?? O.buildForStatement);
 export const buildForClause = /* @__PURE__ */ dispatched(() => records()?.buildForClause ?? O.buildForClause);
-export const buildRangeClause = /* @__PURE__ */ dispatched(() => records()?.buildRangeClause ?? O.buildRangeClause);
 export const buildExpressionSwitchStatement = /* @__PURE__ */ dispatched(
 	() => records()?.buildExpressionSwitchStatement ?? O.buildExpressionSwitchStatement
 );
@@ -158,9 +148,6 @@ export const buildCommunicationCase = /* @__PURE__ */ dispatched(
 export const buildParenthesizedExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildParenthesizedExpression ?? O.buildParenthesizedExpression
 );
-export const buildCallExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildCallExpression ?? O.buildCallExpression
-);
 export const buildVariadicArgument = /* @__PURE__ */ dispatched(
 	() => records()?.buildVariadicArgument ?? O.buildVariadicArgument
 );
@@ -173,9 +160,6 @@ export const buildSelectorExpression = /* @__PURE__ */ dispatched(
 );
 export const buildIndexExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildIndexExpression ?? O.buildIndexExpression
-);
-export const buildSliceExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildSliceExpression ?? O.buildSliceExpression
 );
 export const buildTypeAssertionExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildTypeAssertionExpression ?? O.buildTypeAssertionExpression
@@ -224,102 +208,12 @@ export const buildRawStringLiteralContent = /* @__PURE__ */ dispatched(
 export const buildInterpretedStringLiteralContent = /* @__PURE__ */ dispatched(
 	() => records()?.buildInterpretedStringLiteralContent ?? O.buildInterpretedStringLiteralContent
 );
-export const buildEscapeSequenceArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm1 ?? O.buildEscapeSequenceArm1
-);
-export const buildEscapeSequenceArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm2 ?? O.buildEscapeSequenceArm2
-);
-export const buildEscapeSequenceArm3 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm3 ?? O.buildEscapeSequenceArm3
-);
-export const buildEscapeSequenceArm4 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm4 ?? O.buildEscapeSequenceArm4
-);
-export const buildEscapeSequenceArm5 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm5 ?? O.buildEscapeSequenceArm5
-);
-export const buildIntLiteralArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildIntLiteralArm1 ?? O.buildIntLiteralArm1
-);
-export const buildIntLiteralArm2 = O.buildIntLiteralArm2;
-export const buildIntLiteralArm3 = /* @__PURE__ */ dispatched(
-	() => records()?.buildIntLiteralArm3 ?? O.buildIntLiteralArm3
-);
-export const buildIntLiteralArm4 = /* @__PURE__ */ dispatched(
-	() => records()?.buildIntLiteralArm4 ?? O.buildIntLiteralArm4
-);
-export const buildIntLiteralArm5 = /* @__PURE__ */ dispatched(
-	() => records()?.buildIntLiteralArm5 ?? O.buildIntLiteralArm5
-);
-export const buildFloatLiteralArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildFloatLiteralArm1 ?? O.buildFloatLiteralArm1
-);
-export const buildFloatLiteralArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildFloatLiteralArm2 ?? O.buildFloatLiteralArm2
-);
-export const buildFloatLiteralArm3 = /* @__PURE__ */ dispatched(
-	() => records()?.buildFloatLiteralArm3 ?? O.buildFloatLiteralArm3
-);
-export const buildFloatLiteralArm4Arm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildFloatLiteralArm4Arm1 ?? O.buildFloatLiteralArm4Arm1
-);
-export const buildFloatLiteralArm4Arm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildFloatLiteralArm4Arm2 ?? O.buildFloatLiteralArm4Arm2
-);
-export const buildFloatLiteralArm4Arm3 = /* @__PURE__ */ dispatched(
-	() => records()?.buildFloatLiteralArm4Arm3 ?? O.buildFloatLiteralArm4Arm3
-);
-export const buildImaginaryLiteralArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildImaginaryLiteralArm1 ?? O.buildImaginaryLiteralArm1
-);
-export const buildImaginaryLiteralArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildImaginaryLiteralArm2 ?? O.buildImaginaryLiteralArm2
-);
-export const buildImaginaryLiteralArm3 = /* @__PURE__ */ dispatched(
-	() => records()?.buildImaginaryLiteralArm3 ?? O.buildImaginaryLiteralArm3
-);
-export const buildImaginaryLiteralArm4 = /* @__PURE__ */ dispatched(
-	() => records()?.buildImaginaryLiteralArm4 ?? O.buildImaginaryLiteralArm4
-);
-export const buildImaginaryLiteralArm5 = /* @__PURE__ */ dispatched(
-	() => records()?.buildImaginaryLiteralArm5 ?? O.buildImaginaryLiteralArm5
-);
-export const buildImaginaryLiteralArm6 = /* @__PURE__ */ dispatched(
-	() => records()?.buildImaginaryLiteralArm6 ?? O.buildImaginaryLiteralArm6
-);
-export const buildImaginaryLiteralArm7 = /* @__PURE__ */ dispatched(
-	() => records()?.buildImaginaryLiteralArm7 ?? O.buildImaginaryLiteralArm7
-);
-export const buildImaginaryLiteralArm8 = /* @__PURE__ */ dispatched(
-	() => records()?.buildImaginaryLiteralArm8 ?? O.buildImaginaryLiteralArm8
-);
-export const buildImaginaryLiteralArm9Arm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildImaginaryLiteralArm9Arm1 ?? O.buildImaginaryLiteralArm9Arm1
-);
-export const buildImaginaryLiteralArm9Arm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildImaginaryLiteralArm9Arm2 ?? O.buildImaginaryLiteralArm9Arm2
-);
-export const buildImaginaryLiteralArm9Arm3 = /* @__PURE__ */ dispatched(
-	() => records()?.buildImaginaryLiteralArm9Arm3 ?? O.buildImaginaryLiteralArm9Arm3
-);
-export const buildCommentArm1 = /* @__PURE__ */ dispatched(() => records()?.buildCommentArm1 ?? O.buildCommentArm1);
-export const buildCommentArm2 = /* @__PURE__ */ dispatched(() => records()?.buildCommentArm2 ?? O.buildCommentArm2);
-export const buildSourceFileArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildSourceFileArm1 ?? O.buildSourceFileArm1
-);
-export const buildSourceFileArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildSourceFileArm2 ?? O.buildSourceFileArm2
-);
 export const buildImportSpecs = /* @__PURE__ */ dispatched(() => records()?.buildImportSpecs ?? O.buildImportSpecs);
 export const buildTypeParameterDeclarations = /* @__PURE__ */ dispatched(
 	() => records()?.buildTypeParameterDeclarations ?? O.buildTypeParameterDeclarations
 );
 export const buildParameterListElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildParameterListElements ?? O.buildParameterListElements
-);
-export const buildTypeDeclarationElements = /* @__PURE__ */ dispatched(
-	() => records()?.buildTypeDeclarationElements ?? O.buildTypeDeclarationElements
 );
 export const buildTypeElems = /* @__PURE__ */ dispatched(() => records()?.buildTypeElems ?? O.buildTypeElems);
 export const buildFieldDeclarations = /* @__PURE__ */ dispatched(
@@ -328,13 +222,6 @@ export const buildFieldDeclarations = /* @__PURE__ */ dispatched(
 export const buildInterfaceElems = /* @__PURE__ */ dispatched(
 	() => records()?.buildInterfaceElems ?? O.buildInterfaceElems
 );
-export const buildStatements = /* @__PURE__ */ dispatched(() => records()?.buildStatements ?? O.buildStatements);
-export const buildCallExpressionArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildCallExpressionArm1 ?? O.buildCallExpressionArm1
-);
-export const buildCallExpressionArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildCallExpressionArm2 ?? O.buildCallExpressionArm2
-);
 export const buildArgumentListElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildArgumentListElements ?? O.buildArgumentListElements
 );
@@ -342,45 +229,34 @@ export const buildTypes = /* @__PURE__ */ dispatched(() => records()?.buildTypes
 export const buildLiteralValueElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildLiteralValueElements ?? O.buildLiteralValueElements
 );
-export const buildImportSpecListArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildImportSpecListArm ?? O.buildImportSpecListArm
-);
-export const buildImportSpecListGroup = /* @__PURE__ */ dispatched(
-	() => records()?.buildImportSpecListGroup ?? O.buildImportSpecListGroup
-);
-export const buildConstDeclarationArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildConstDeclarationArm ?? O.buildConstDeclarationArm
-);
-export const buildConstSpecGroup = /* @__PURE__ */ dispatched(
-	() => records()?.buildConstSpecGroup ?? O.buildConstSpecGroup
-);
-export const buildVarSpecArm = /* @__PURE__ */ dispatched(() => records()?.buildVarSpecArm ?? O.buildVarSpecArm);
-export const buildTypeDeclarationGroup = /* @__PURE__ */ dispatched(
-	() => records()?.buildTypeDeclarationGroup ?? O.buildTypeDeclarationGroup
-);
-export const buildTypeDeclarationArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildTypeDeclarationArm ?? O.buildTypeDeclarationArm
-);
-export const buildFieldDeclarationListGroup = /* @__PURE__ */ dispatched(
-	() => records()?.buildFieldDeclarationListGroup ?? O.buildFieldDeclarationListGroup
-);
-export const buildFieldDeclarationArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildFieldDeclarationArm ?? O.buildFieldDeclarationArm
-);
-export const buildInterfaceTypeGroup = /* @__PURE__ */ dispatched(
-	() => records()?.buildInterfaceTypeGroup ?? O.buildInterfaceTypeGroup
-);
-export const buildStatementListGroup = /* @__PURE__ */ dispatched(
-	() => records()?.buildStatementListGroup ?? O.buildStatementListGroup
-);
-export const buildStatementListArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildStatementListArm ?? O.buildStatementListArm
-);
-export const buildReceiveStatementGroup = /* @__PURE__ */ dispatched(
-	() => records()?.buildReceiveStatementGroup ?? O.buildReceiveStatementGroup
-);
 export const buildSpecialArgumentListGroup = /* @__PURE__ */ dispatched(
 	() => records()?.buildSpecialArgumentListGroup ?? O.buildSpecialArgumentListGroup
+);
+export const buildSourceFileStatements = /* @__PURE__ */ dispatched(
+	() => records()?.buildSourceFileStatements ?? O.buildSourceFileStatements
+);
+export const buildLineBreak = O.buildLineBreak;
+export const buildConstSpecList = /* @__PURE__ */ dispatched(
+	() => records()?.buildConstSpecList ?? O.buildConstSpecList
+);
+export const buildConstSpecs = /* @__PURE__ */ dispatched(() => records()?.buildConstSpecs ?? O.buildConstSpecs);
+export const buildVarSpecs = /* @__PURE__ */ dispatched(() => records()?.buildVarSpecs ?? O.buildVarSpecs);
+export const buildTypeSpecList = /* @__PURE__ */ dispatched(() => records()?.buildTypeSpecList ?? O.buildTypeSpecList);
+export const buildTypeSpecs = /* @__PURE__ */ dispatched(() => records()?.buildTypeSpecs ?? O.buildTypeSpecs);
+export const buildIdentifierList = /* @__PURE__ */ dispatched(
+	() => records()?.buildIdentifierList ?? O.buildIdentifierList
+);
+export const buildAssignmentStatementPlain = /* @__PURE__ */ dispatched(
+	() => records()?.buildAssignmentStatementPlain ?? O.buildAssignmentStatementPlain
+);
+export const buildAssignmentStatementCompound = /* @__PURE__ */ dispatched(
+	() => records()?.buildAssignmentStatementCompound ?? O.buildAssignmentStatementCompound
+);
+export const buildCallExpressionAllocation = /* @__PURE__ */ dispatched(
+	() => records()?.buildCallExpressionAllocation ?? O.buildCallExpressionAllocation
+);
+export const buildCallExpressionCall = /* @__PURE__ */ dispatched(
+	() => records()?.buildCallExpressionCall ?? O.buildCallExpressionCall
 );
 export const buildChannelTypeBidirectional = /* @__PURE__ */ dispatched(
 	() => records()?.buildChannelTypeBidirectional ?? O.buildChannelTypeBidirectional
@@ -391,23 +267,150 @@ export const buildChannelTypeSendOnly = /* @__PURE__ */ dispatched(
 export const buildChannelTypeReceiveOnly = /* @__PURE__ */ dispatched(
 	() => records()?.buildChannelTypeReceiveOnly ?? O.buildChannelTypeReceiveOnly
 );
+export const buildCommentLine = /* @__PURE__ */ dispatched(() => records()?.buildCommentLine ?? O.buildCommentLine);
+export const buildCommentBlock = /* @__PURE__ */ dispatched(() => records()?.buildCommentBlock ?? O.buildCommentBlock);
+export const buildConstSpecImplicit = /* @__PURE__ */ dispatched(
+	() => records()?.buildConstSpecImplicit ?? O.buildConstSpecImplicit
+);
+export const buildConstSpecExplicit = /* @__PURE__ */ dispatched(
+	() => records()?.buildConstSpecExplicit ?? O.buildConstSpecExplicit
+);
+export const buildDefaultCaseLabel = O.buildDefaultCaseLabel;
+export const buildEscapeSequenceSimple = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceSimple ?? O.buildEscapeSequenceSimple
+);
+export const buildEscapeSequenceOctal = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceOctal ?? O.buildEscapeSequenceOctal
+);
+export const buildEscapeSequenceHex = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceHex ?? O.buildEscapeSequenceHex
+);
+export const buildEscapeSequenceUnicodeFixed = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceUnicodeFixed ?? O.buildEscapeSequenceUnicodeFixed
+);
+export const buildEscapeSequenceUnicodeWide = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceUnicodeWide ?? O.buildEscapeSequenceUnicodeWide
+);
+export const buildFieldDeclarationNamed = /* @__PURE__ */ dispatched(
+	() => records()?.buildFieldDeclarationNamed ?? O.buildFieldDeclarationNamed
+);
+export const buildFieldDeclarationEmbedded = /* @__PURE__ */ dispatched(
+	() => records()?.buildFieldDeclarationEmbedded ?? O.buildFieldDeclarationEmbedded
+);
+export const buildFloatLiteralPoint = /* @__PURE__ */ dispatched(
+	() => records()?.buildFloatLiteralPoint ?? O.buildFloatLiteralPoint
+);
+export const buildFloatLiteralLeadingPoint = /* @__PURE__ */ dispatched(
+	() => records()?.buildFloatLiteralLeadingPoint ?? O.buildFloatLiteralLeadingPoint
+);
+export const buildFloatLiteralScientific = /* @__PURE__ */ dispatched(
+	() => records()?.buildFloatLiteralScientific ?? O.buildFloatLiteralScientific
+);
+export const buildFloatLiteralHex = /* @__PURE__ */ dispatched(
+	() => records()?.buildFloatLiteralHex ?? O.buildFloatLiteralHex
+);
+export const buildForStatementBare = /* @__PURE__ */ dispatched(
+	() => records()?.buildForStatementBare ?? O.buildForStatementBare
+);
+export const buildForStatementCondition = /* @__PURE__ */ dispatched(
+	() => records()?.buildForStatementCondition ?? O.buildForStatementCondition
+);
+export const buildForStatementClause = /* @__PURE__ */ dispatched(
+	() => records()?.buildForStatementClause ?? O.buildForStatementClause
+);
+export const buildForStatementRange = /* @__PURE__ */ dispatched(
+	() => records()?.buildForStatementRange ?? O.buildForStatementRange
+);
+export const buildImaginaryLiteralDecimal = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralDecimal ?? O.buildImaginaryLiteralDecimal
+);
+export const buildImaginaryLiteralBinary = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralBinary ?? O.buildImaginaryLiteralBinary
+);
+export const buildImaginaryLiteralOctal = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralOctal ?? O.buildImaginaryLiteralOctal
+);
+export const buildImaginaryLiteralHex = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralHex ?? O.buildImaginaryLiteralHex
+);
+export const buildImaginaryLiteralFloatPoint = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralFloatPoint ?? O.buildImaginaryLiteralFloatPoint
+);
+export const buildImaginaryLiteralFloatLeadingPoint = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralFloatLeadingPoint ?? O.buildImaginaryLiteralFloatLeadingPoint
+);
+export const buildImaginaryLiteralFloatScientific = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralFloatScientific ?? O.buildImaginaryLiteralFloatScientific
+);
+export const buildImaginaryLiteralFloatHex = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralFloatHex ?? O.buildImaginaryLiteralFloatHex
+);
+export const buildIntLiteralDecimal = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntLiteralDecimal ?? O.buildIntLiteralDecimal
+);
+export const buildIntLiteralBinary = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntLiteralBinary ?? O.buildIntLiteralBinary
+);
+export const buildIntLiteralHex = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntLiteralHex ?? O.buildIntLiteralHex
+);
+export const buildIntLiteralOctalPrefixed = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntLiteralOctalPrefixed ?? O.buildIntLiteralOctalPrefixed
+);
+export const buildIntLiteralOctalLegacy = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntLiteralOctalLegacy ?? O.buildIntLiteralOctalLegacy
+);
+export const buildRangeClauseBare = /* @__PURE__ */ dispatched(
+	() => records()?.buildRangeClauseBare ?? O.buildRangeClauseBare
+);
+export const buildRangeClauseAssign = /* @__PURE__ */ dispatched(
+	() => records()?.buildRangeClauseAssign ?? O.buildRangeClauseAssign
+);
+export const buildRangeClauseDefine = /* @__PURE__ */ dispatched(
+	() => records()?.buildRangeClauseDefine ?? O.buildRangeClauseDefine
+);
 export const buildRuneLiteralPlain = /* @__PURE__ */ dispatched(
 	() => records()?.buildRuneLiteralPlain ?? O.buildRuneLiteralPlain
 );
-export const buildRuneLiteralEscapedHexByte = /* @__PURE__ */ dispatched(
-	() => records()?.buildRuneLiteralEscapedHexByte ?? O.buildRuneLiteralEscapedHexByte
+export const buildRuneLiteralEscapedHex = /* @__PURE__ */ dispatched(
+	() => records()?.buildRuneLiteralEscapedHex ?? O.buildRuneLiteralEscapedHex
 );
-export const buildRuneLiteralEscapedOctalByte = /* @__PURE__ */ dispatched(
-	() => records()?.buildRuneLiteralEscapedOctalByte ?? O.buildRuneLiteralEscapedOctalByte
+export const buildRuneLiteralEscapedOctal = /* @__PURE__ */ dispatched(
+	() => records()?.buildRuneLiteralEscapedOctal ?? O.buildRuneLiteralEscapedOctal
 );
-export const buildRuneLiteralEscapedLittleU = /* @__PURE__ */ dispatched(
-	() => records()?.buildRuneLiteralEscapedLittleU ?? O.buildRuneLiteralEscapedLittleU
+export const buildRuneLiteralEscapedUnicodeFixed = /* @__PURE__ */ dispatched(
+	() => records()?.buildRuneLiteralEscapedUnicodeFixed ?? O.buildRuneLiteralEscapedUnicodeFixed
 );
-export const buildRuneLiteralEscapedBigU = /* @__PURE__ */ dispatched(
-	() => records()?.buildRuneLiteralEscapedBigU ?? O.buildRuneLiteralEscapedBigU
+export const buildRuneLiteralEscapedUnicodeWide = /* @__PURE__ */ dispatched(
+	() => records()?.buildRuneLiteralEscapedUnicodeWide ?? O.buildRuneLiteralEscapedUnicodeWide
 );
-export const buildRuneLiteralEscapedChar = /* @__PURE__ */ dispatched(
-	() => records()?.buildRuneLiteralEscapedChar ?? O.buildRuneLiteralEscapedChar
+export const buildRuneLiteralEscapedSimple = /* @__PURE__ */ dispatched(
+	() => records()?.buildRuneLiteralEscapedSimple ?? O.buildRuneLiteralEscapedSimple
+);
+export const buildSliceExpressionSimple = /* @__PURE__ */ dispatched(
+	() => records()?.buildSliceExpressionSimple ?? O.buildSliceExpressionSimple
+);
+export const buildSliceExpressionFull = /* @__PURE__ */ dispatched(
+	() => records()?.buildSliceExpressionFull ?? O.buildSliceExpressionFull
+);
+export const buildVarSpecTyped = /* @__PURE__ */ dispatched(() => records()?.buildVarSpecTyped ?? O.buildVarSpecTyped);
+export const buildVarSpecInferred = /* @__PURE__ */ dispatched(
+	() => records()?.buildVarSpecInferred ?? O.buildVarSpecInferred
+);
+export const buildElidedLiteralValue = /* @__PURE__ */ dispatched(
+	() => records()?.buildElidedLiteralValue ?? O.buildElidedLiteralValue
+);
+export const buildReceiveStatementAssign = /* @__PURE__ */ dispatched(
+	() => records()?.buildReceiveStatementAssign ?? O.buildReceiveStatementAssign
+);
+export const buildReceiveStatementDefine = /* @__PURE__ */ dispatched(
+	() => records()?.buildReceiveStatementDefine ?? O.buildReceiveStatementDefine
+);
+export const buildDefaultCommunicationCase = /* @__PURE__ */ dispatched(
+	() => records()?.buildDefaultCommunicationCase ?? O.buildDefaultCommunicationCase
+);
+export const buildTypeElemUnion = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeElemUnion ?? O.buildTypeElemUnion
 );
 export const buildTight = O.buildTight;
 export const buildSpace = O.buildSpace;
@@ -431,9 +434,7 @@ export const _factoryMap = {
 	blank_identifier: buildBlankIdentifier,
 	import_spec_list: buildImportSpecList,
 	const_declaration: buildConstDeclaration,
-	const_spec: buildConstSpec,
 	var_declaration: buildVarDeclaration,
-	var_spec: buildVarSpec,
 	var_spec_list: buildVarSpecList,
 	function_declaration: buildFunctionDeclaration,
 	method_declaration: buildMethodDeclaration,
@@ -456,7 +457,6 @@ export const _factoryMap = {
 	struct_type: buildStructType,
 	negated_type: buildNegatedType,
 	field_declaration_list: buildFieldDeclarationList,
-	field_declaration: buildFieldDeclaration,
 	interface_type: buildInterfaceType,
 	method_elem: buildMethodElem,
 	type_elem: buildTypeElem,
@@ -470,7 +470,6 @@ export const _factoryMap = {
 	receive_statement: buildReceiveStatement,
 	inc_statement: buildIncStatement,
 	dec_statement: buildDecStatement,
-	assignment_statement: buildAssignmentStatement,
 	short_var_declaration: buildShortVarDeclaration,
 	labeled_statement: buildLabeledStatement,
 	empty_labeled_statement: buildEmptyLabeledStatement,
@@ -482,9 +481,7 @@ export const _factoryMap = {
 	go_statement: buildGoStatement,
 	defer_statement: buildDeferStatement,
 	if_statement: buildIfStatement,
-	for_statement: buildForStatement,
 	for_clause: buildForClause,
-	range_clause: buildRangeClause,
 	expression_switch_statement: buildExpressionSwitchStatement,
 	expression_case: buildExpressionCase,
 	default_case: buildDefaultCase,
@@ -493,13 +490,11 @@ export const _factoryMap = {
 	select_statement: buildSelectStatement,
 	communication_case: buildCommunicationCase,
 	parenthesized_expression: buildParenthesizedExpression,
-	call_expression: buildCallExpression,
 	variadic_argument: buildVariadicArgument,
 	special_argument_list: buildSpecialArgumentList,
 	argument_list: buildArgumentList,
 	selector_expression: buildSelectorExpression,
 	index_expression: buildIndexExpression,
-	slice_expression: buildSliceExpression,
 	type_assertion_expression: buildTypeAssertionExpression,
 	type_conversion_expression: buildTypeConversionExpression,
 	type_instantiation_expression: buildTypeInstantiationExpression,
@@ -520,73 +515,82 @@ export const _factoryMap = {
 	iota: buildIota,
 	raw_string_literal_content: buildRawStringLiteralContent,
 	interpreted_string_literal_content: buildInterpretedStringLiteralContent,
-	escape_sequence_arm1: buildEscapeSequenceArm1,
-	escape_sequence_arm2: buildEscapeSequenceArm2,
-	escape_sequence_arm3: buildEscapeSequenceArm3,
-	escape_sequence_arm4: buildEscapeSequenceArm4,
-	escape_sequence_arm5: buildEscapeSequenceArm5,
-	int_literal_arm1: buildIntLiteralArm1,
-	int_literal_arm2: buildIntLiteralArm2,
-	int_literal_arm3: buildIntLiteralArm3,
-	int_literal_arm4: buildIntLiteralArm4,
-	int_literal_arm5: buildIntLiteralArm5,
-	float_literal_arm1: buildFloatLiteralArm1,
-	float_literal_arm2: buildFloatLiteralArm2,
-	float_literal_arm3: buildFloatLiteralArm3,
-	float_literal_arm4_arm1: buildFloatLiteralArm4Arm1,
-	float_literal_arm4_arm2: buildFloatLiteralArm4Arm2,
-	float_literal_arm4_arm3: buildFloatLiteralArm4Arm3,
-	imaginary_literal_arm1: buildImaginaryLiteralArm1,
-	imaginary_literal_arm2: buildImaginaryLiteralArm2,
-	imaginary_literal_arm3: buildImaginaryLiteralArm3,
-	imaginary_literal_arm4: buildImaginaryLiteralArm4,
-	imaginary_literal_arm5: buildImaginaryLiteralArm5,
-	imaginary_literal_arm6: buildImaginaryLiteralArm6,
-	imaginary_literal_arm7: buildImaginaryLiteralArm7,
-	imaginary_literal_arm8: buildImaginaryLiteralArm8,
-	imaginary_literal_arm9_arm1: buildImaginaryLiteralArm9Arm1,
-	imaginary_literal_arm9_arm2: buildImaginaryLiteralArm9Arm2,
-	imaginary_literal_arm9_arm3: buildImaginaryLiteralArm9Arm3,
-	comment_arm1: buildCommentArm1,
-	comment_arm2: buildCommentArm2,
-	source_file_arm1: buildSourceFileArm1,
-	source_file_arm2: buildSourceFileArm2,
 	import_specs: buildImportSpecs,
 	type_parameter_declarations: buildTypeParameterDeclarations,
 	parameter_list_elements: buildParameterListElements,
-	type_declaration_elements: buildTypeDeclarationElements,
 	type_elems: buildTypeElems,
 	field_declarations: buildFieldDeclarations,
 	interface_elems: buildInterfaceElems,
-	statements: buildStatements,
-	call_expression_arm1: buildCallExpressionArm1,
-	call_expression_arm2: buildCallExpressionArm2,
 	argument_list_elements: buildArgumentListElements,
 	types: buildTypes,
 	literal_value_elements: buildLiteralValueElements,
-	import_spec_list_arm: buildImportSpecListArm,
-	import_spec_list_group: buildImportSpecListGroup,
-	const_declaration_arm: buildConstDeclarationArm,
-	const_spec_group: buildConstSpecGroup,
-	var_spec_arm: buildVarSpecArm,
-	type_declaration_group: buildTypeDeclarationGroup,
-	type_declaration_arm: buildTypeDeclarationArm,
-	field_declaration_list_group: buildFieldDeclarationListGroup,
-	field_declaration_arm: buildFieldDeclarationArm,
-	interface_type_group: buildInterfaceTypeGroup,
-	statement_list_group: buildStatementListGroup,
-	statement_list_arm: buildStatementListArm,
-	receive_statement_group: buildReceiveStatementGroup,
 	special_argument_list_group: buildSpecialArgumentListGroup,
+	source_file_statements: buildSourceFileStatements,
+	line_break: buildLineBreak,
+	const_spec_list: buildConstSpecList,
+	const_specs: buildConstSpecs,
+	var_specs: buildVarSpecs,
+	type_spec_list: buildTypeSpecList,
+	type_specs: buildTypeSpecs,
+	identifier_list: buildIdentifierList,
+	assignment_statement_plain: buildAssignmentStatementPlain,
+	assignment_statement_compound: buildAssignmentStatementCompound,
+	call_expression_allocation: buildCallExpressionAllocation,
+	call_expression_call: buildCallExpressionCall,
 	channel_type_bidirectional: buildChannelTypeBidirectional,
 	channel_type_send_only: buildChannelTypeSendOnly,
 	channel_type_receive_only: buildChannelTypeReceiveOnly,
+	comment_line: buildCommentLine,
+	comment_block: buildCommentBlock,
+	const_spec_implicit: buildConstSpecImplicit,
+	const_spec_explicit: buildConstSpecExplicit,
+	default_case_label: buildDefaultCaseLabel,
+	escape_sequence_simple: buildEscapeSequenceSimple,
+	escape_sequence_octal: buildEscapeSequenceOctal,
+	escape_sequence_hex: buildEscapeSequenceHex,
+	escape_sequence_unicode_fixed: buildEscapeSequenceUnicodeFixed,
+	escape_sequence_unicode_wide: buildEscapeSequenceUnicodeWide,
+	field_declaration_named: buildFieldDeclarationNamed,
+	field_declaration_embedded: buildFieldDeclarationEmbedded,
+	float_literal_point: buildFloatLiteralPoint,
+	float_literal_leading_point: buildFloatLiteralLeadingPoint,
+	float_literal_scientific: buildFloatLiteralScientific,
+	float_literal_hex: buildFloatLiteralHex,
+	for_statement_bare: buildForStatementBare,
+	for_statement_condition: buildForStatementCondition,
+	for_statement_clause: buildForStatementClause,
+	for_statement_range: buildForStatementRange,
+	imaginary_literal_decimal: buildImaginaryLiteralDecimal,
+	imaginary_literal_binary: buildImaginaryLiteralBinary,
+	imaginary_literal_octal: buildImaginaryLiteralOctal,
+	imaginary_literal_hex: buildImaginaryLiteralHex,
+	imaginary_literal_float_point: buildImaginaryLiteralFloatPoint,
+	imaginary_literal_float_leading_point: buildImaginaryLiteralFloatLeadingPoint,
+	imaginary_literal_float_scientific: buildImaginaryLiteralFloatScientific,
+	imaginary_literal_float_hex: buildImaginaryLiteralFloatHex,
+	int_literal_decimal: buildIntLiteralDecimal,
+	int_literal_binary: buildIntLiteralBinary,
+	int_literal_hex: buildIntLiteralHex,
+	int_literal_octal_prefixed: buildIntLiteralOctalPrefixed,
+	int_literal_octal_legacy: buildIntLiteralOctalLegacy,
+	range_clause_bare: buildRangeClauseBare,
+	range_clause_assign: buildRangeClauseAssign,
+	range_clause_define: buildRangeClauseDefine,
 	rune_literal_plain: buildRuneLiteralPlain,
-	rune_literal_escaped_hex_byte: buildRuneLiteralEscapedHexByte,
-	rune_literal_escaped_octal_byte: buildRuneLiteralEscapedOctalByte,
-	rune_literal_escaped_little_u: buildRuneLiteralEscapedLittleU,
-	rune_literal_escaped_big_u: buildRuneLiteralEscapedBigU,
-	rune_literal_escaped_char: buildRuneLiteralEscapedChar,
+	rune_literal_escaped_hex: buildRuneLiteralEscapedHex,
+	rune_literal_escaped_octal: buildRuneLiteralEscapedOctal,
+	rune_literal_escaped_unicode_fixed: buildRuneLiteralEscapedUnicodeFixed,
+	rune_literal_escaped_unicode_wide: buildRuneLiteralEscapedUnicodeWide,
+	rune_literal_escaped_simple: buildRuneLiteralEscapedSimple,
+	slice_expression_simple: buildSliceExpressionSimple,
+	slice_expression_full: buildSliceExpressionFull,
+	var_spec_typed: buildVarSpecTyped,
+	var_spec_inferred: buildVarSpecInferred,
+	elided_literal_value: buildElidedLiteralValue,
+	receive_statement_assign: buildReceiveStatementAssign,
+	receive_statement_define: buildReceiveStatementDefine,
+	default_communication_case: buildDefaultCommunicationCase,
+	type_elem_union: buildTypeElemUnion,
 	_tight: buildTight,
 	_space: buildSpace,
 	_tab: buildTab,

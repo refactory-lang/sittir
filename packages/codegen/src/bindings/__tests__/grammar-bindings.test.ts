@@ -340,9 +340,11 @@ describe('deriveGrammarBindings', () => {
 
 		it('keeps both kinds under their own grammar names, neither renamed nor merged, when their slots differ only in requiredness or arity', () => {
 			const slot = (required: boolean, multiple: boolean): ModelSlot => ({ name: 'x', propertyName: 'x', required, multiple, storage: 'verbatim', kinds: [], terminals: [] });
+			const listed: ModelSlot = { ...slot(true, false), chain: { storage: ['items'], slots: ['item'], list: true } };
 			for (const [first, second] of [
 				[slot(false, false), slot(true, false)],
-				[slot(false, true), slot(true, false)]
+				[slot(false, true), slot(true, false)],
+				[listed, slot(true, false)]
 			] as const) {
 				const model: SlotModel = new Map([
 					['call', node('call', { slots: [first] })],
@@ -407,6 +409,50 @@ describe('deriveGrammarBindings', () => {
 			const routes = { slots: new Map(KINDS.map((kind) => [kind, named()] as const)), vocabOf: new Map(KINDS.map((kind) => [kind, 'expression.call'] as const)) };
 			const withNewItem: RawGrammar = { ...base, rules: { ...base.rules, new_item: base.rules.let_item! } };
 			expect(bind({ file: FILE, facts, base: withNewItem, vocabSlots: vocab, routes, model }).bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'] }]);
+		});
+
+		describe('and a slot of theirs holds kinds of a merge', () => {
+			type Held = Readonly<Record<string, readonly string[]>>;
+			const pair = (kind: string, held: Held) =>
+				node(kind, {
+					slots: Object.entries(held).map(([name, kinds]): ModelSlot => ({ name, propertyName: name, required: true, multiple: false, storage: 'verbatim', kinds, terminals: [] })),
+					templateLayout: { SEQ: Object.keys(held).map((slot) => ({ slot, multiplicity: 'one' })) }
+				});
+			const mergesOf = (paths: Readonly<Record<string, Readonly<Record<string, Held>>>>, supertypes: Held = {}) => {
+				const kinds = Object.entries(paths).flatMap(([path, held]) => Object.entries(held).map(([kind, slots]) => ({ path, kind, slots })));
+				const model: SlotModel = new Map([
+					...kinds.map(({ kind, slots }) => [kind, pair(kind, slots)] as const),
+					...Object.entries(supertypes).map(([kind, subtypes]) => [kind, node(kind, { modelType: 'supertype', hidden: true, subtypes })] as const),
+					['word', node('word', { modelType: 'pattern' })] as const
+				]);
+				const facts: BindingFacts = { ...FACTS, claims: kinds.map(({ path, kind }) => claim(path, kind)), slots: [] };
+				const routes = { slots: new Map(kinds.map(({ kind, slots }) => [kind, named(...Object.keys(slots))] as const)), vocabOf: new Map(kinds.map(({ kind, path }) => [kind, path] as const)) };
+				const rules = { ...base.rules, ...Object.fromEntries(kinds.map(({ kind }) => [kind, base.rules.let_item!])) };
+				const vocabSlots = new Map(Object.keys(paths).map((path) => [path, new Set<string>()] as const));
+				const { bindings } = bind({ file: FILE, facts, base: { ...base, rules }, vocabSlots, routes, model });
+				return bindings.merges.map(({ kinds: merged }) => merged);
+			};
+
+			it('keeps them apart when each holds itself there, since a node of the merge carries one kind id', () => {
+				expect(mergesOf({ 'expression.call': { name_path: { qualifier: ['word', 'name_path'], name: ['word'] }, type_path: { qualifier: ['word', 'type_path'], name: ['word'] } } })).toEqual([]);
+			});
+
+			it('merges them when both hold the same one there, or only one holds any', () => {
+				expect(mergesOf({ 'expression.call': { name_path: { qualifier: ['word', 'name_path'], name: ['word'] }, type_path: { qualifier: ['word', 'name_path'], name: ['word'] } } })).toEqual([['name_path', 'type_path']]);
+				expect(mergesOf({ 'expression.call': { name_path: { qualifier: ['word', 'name_path'], name: ['word'] }, type_path: { qualifier: ['word'], name: ['word'] } } })).toEqual([['name_path', 'type_path']]);
+			});
+
+			it('merges them when they reach different kinds of the merge through a supertype, as the generator does', () => {
+				const through = { 'expression.call': { name_path: { body: ['names'] }, type_path: { body: ['types'] } } };
+				const supertypes = { names: ['word', 'name_path'], types: ['word', 'type_path'] };
+				expect(mergesOf(through, supertypes)).toEqual([['name_path', 'type_path']]);
+			});
+
+			it('keeps apart what holds different kinds of another merge, and merges it once that merge has come apart itself', () => {
+				const outer = { outer_a: { item: ['inner_a'] }, outer_b: { item: ['inner_b'] } };
+				expect(mergesOf({ 'expression.call': outer, 'expression.member': { inner_a: { value: ['word'] }, inner_b: { value: ['word'] } } })).toEqual([['inner_a', 'inner_b']]);
+				expect(mergesOf({ 'expression.call': outer, 'expression.member': { inner_a: { value: ['word'] }, inner_b: { other: ['word'] } } })).toEqual([['outer_a', 'outer_b']]);
+			});
 		});
 
 		it('keeps apart kinds whose field edits split a slot, since no name the bound grammar gives says what the split slot holds', () => {

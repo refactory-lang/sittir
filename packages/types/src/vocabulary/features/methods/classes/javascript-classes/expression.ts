@@ -7,7 +7,7 @@ export namespace Expression {
 			// claimed by t
 			readonly $path: K;
 			readonly arguments?: Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>>[];
-			readonly callee: Slot<G, K, 'callee', V.Expression.Any<G>>;
+			readonly callee: Slot<G, K, 'callee', V.Expression.AnyWithType<G>>;
 		}
 		export namespace Construct {
 			export interface Bare<G extends GrammarMap, K extends Under<'expression.call.construct.bare'> = 'expression.call.construct.bare'> extends SubKindOf<V.Expression.Call.Construct<G, K>, 'arguments'> {

@@ -145,6 +145,7 @@ interface SeparatorFact {
 	readonly finalKinds?: readonly string[];
 	readonly singleElementNeedsLeading?: true;
 	readonly singleElementNoTrailingKinds?: readonly string[];
+	readonly lastElementNoTrailingKinds?: readonly string[];
 }
 
 function sameKinds(a: readonly string[] = [], b: readonly string[] = []): boolean {
@@ -160,6 +161,7 @@ export function separatorFactsEqual(a: SeparatorFact | undefined, b: SeparatorFa
 		a.singleElementNeedsLeading === b.singleElementNeedsLeading &&
 		sameKinds(a.finalKinds, b.finalKinds) &&
 		sameKinds(a.singleElementNoTrailingKinds, b.singleElementNoTrailingKinds) &&
+		sameKinds(a.lastElementNoTrailingKinds, b.lastElementNoTrailingKinds) &&
 		rulesEqual(a.value, b.value)
 	);
 }
@@ -1359,13 +1361,13 @@ function mapRuleAt<P extends PhaseName>(rule: Rule<P>, path: readonly RuleStep[]
 	return { ...rule, members } as Rule<P>;
 }
 
-export function mapTerminatedListElements<P extends PhaseName>(
+export function mapListElements<P extends PhaseName>(
 	body: Rule<P>,
 	symbols: SymbolSource,
 	fn: (element: Rule<P>) => Rule<P>
 ): Rule<P> | null {
-	const list = terminatedListOf(body, symbols);
-	return list === null ? null : list.elementSites.reduce((rule, site) => mapRuleAt(rule, site, fn), body);
+	const sites = separatedListBodyInfo(body, symbols)?.elementSites;
+	return sites === undefined ? null : sites.reduce((rule, site) => mapRuleAt(rule, site, fn), body);
 }
 
 export interface SeparatedListBodyInfo<P extends PhaseName = 'normalize'> {
@@ -1379,10 +1381,13 @@ export interface SeparatedListBodyInfo<P extends PhaseName = 'normalize'> {
 	repeat?: Rule<P>;
 	leading?: SeparatorFlank;
 	trailing?: SeparatorFlank;
+	flanks?: readonly Rule<P>[];
 	carrier?: Rule<P>;
 	final?: Rule<P>;
 	finalKinds?: readonly string[];
 	singleElementNoTrailingKinds?: readonly string[];
+	lastElementNoTrailingKinds?: readonly string[];
+	elementSites?: readonly (readonly RuleStep[])[];
 }
 
 export type SeparatorFlank = 'mandatory' | 'optional';
@@ -1418,19 +1423,51 @@ function finalKindsOf<P extends PhaseName>(last: Rule<P>, element: Rule<P>): rea
 	return kinds.length > 0 && kinds.every((kind) => kind !== undefined) ? (kinds as string[]) : undefined;
 }
 
-function terminatedBesideLoneElements<P extends PhaseName>(body: Rule<P>, symbols: SymbolSource): SeparatedListBodyInfo<P> | null {
+function listBesideLoneElements<P extends PhaseName>(body: Rule<P>, symbols: SymbolSource): SeparatedListBodyInfo<P> | null {
 	if (!isChoiceType((body as { type?: string }).type ?? '')) return null;
 	const arms = membersOf(body);
-	const listAt = arms.findIndex((arm) => terminatedListOf(arm, symbols) !== null);
+	const lists = arms.map((arm) => (isSeqType((arm as { type?: string }).type) ? separatedListBodyInfo(arm, symbols) : null));
+	const listAt = lists.findIndex((info) => info?.elementSites !== undefined);
 	if (listAt === -1 || arms.length < 2) return null;
-	const list = separatedListBodyInfo(arms[listAt]!, symbols)!;
+	const list = lists[listAt]!;
 	const lone = arms.filter((_, i) => i !== listAt).map((arm) => visibleSymbolOf(unfielded(arm)));
-	if (!lone.every((kind) => kind !== undefined && admitsSymbol(list.element as AnyRule, kind, symbols))) return null;
-	return { ...list, singleElementNoTrailingKinds: lone as string[] };
+	if (!lone.every((kind) => kind !== undefined && admitsSymbol((list.final ?? list.element) as AnyRule, kind, symbols))) return null;
+	return {
+		...list,
+		elementSites: arms.flatMap((_, i) => (i === listAt ? list.elementSites!.map((site) => [i, ...site]) : [[i]])),
+		...(list.form === 'terminated' ? { singleElementNoTrailingKinds: lone as string[] } : {})
+	};
+}
+
+interface AddedLastElement<P extends PhaseName> {
+	readonly element: Rule<P>;
+	readonly kind: string;
+	readonly site: readonly RuleStep[];
+}
+
+function addedLastElementOf<P extends PhaseName>(
+	flank: Rule<P>,
+	element: Rule<P>,
+	isSeparator: (rule: Rule<P> | undefined) => boolean,
+	symbols: SymbolSource
+): AddedLastElement<P> | undefined {
+	const run = optionalStepOf(flank);
+	if (run === undefined || !isSeqType((run.content as { type?: string }).type)) return undefined;
+	const members = membersOf(run.content);
+	const last = members.length === 2 && isSeparator(members[0]) ? optionalStepOf(members[1]!) : undefined;
+	const kind = last === undefined ? undefined : visibleSymbolOf(unfielded(last.content));
+	if (last === undefined || kind === undefined || admitsSymbol(element as AnyRule, kind, symbols)) return undefined;
+	return { element: last.content, kind, site: [run.step, 1, last.step] };
+}
+
+function withAddedArm<P extends PhaseName>(element: Rule<P>, added: Rule<P>): Rule<P> {
+	const held = unfielded(element);
+	const arms = { type: CHOICE, members: [...(choiceArmsOf(held) ?? [held]), unfielded(added)] };
+	return (fieldNameOf(element) === undefined ? arms : { ...element, content: arms }) as Rule<P>;
 }
 
 export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbols: SymbolSource): SeparatedListBodyInfo<P> | null {
-	const besideLone = terminatedBesideLoneElements(body, symbols);
+	const besideLone = listBesideLoneElements(body, symbols);
 	if (besideLone !== null) return besideLone;
 	if (!isSeqType((body as { type?: string }).type)) return null;
 	const members = (body as unknown as { members?: Rule<P>[] }).members;
@@ -1444,7 +1481,8 @@ export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbol
 			form: 'terminated' as const,
 			element: terminated.element,
 			separatorRule: terminated.separator,
-			flatMembers: members
+			flatMembers: members,
+			elementSites: terminated.elementSites
 		};
 	}
 
@@ -1466,7 +1504,13 @@ export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbol
 				...body,
 				members: [...members.slice(0, nestedIdx), ...headMembers, ...members.slice(nestedIdx + 1)]
 			} as Rule<P>, symbols);
-			return flattened === null ? null : { ...flattened, carrier: members[nestedIdx]! };
+			if (flattened === null) return null;
+			const elementSites = flattened.elementSites?.map(([at, ...rest]) => {
+				const within = (at as number) - nestedIdx;
+				if (within < 0) return [at!, ...rest];
+				return within < headMembers.length ? [nestedIdx, within, ...rest] : [nestedIdx + 1 + within - headMembers.length, ...rest];
+			});
+			return { ...flattened, carrier: members[nestedIdx]!, ...(elementSites === undefined ? {} : { elementSites }) };
 		}
 	}
 
@@ -1496,7 +1540,8 @@ export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbol
 				flatMembers: members,
 				repeat: members[0]!,
 				leading: 'mandatory' as const,
-				trailing: 'optional' as const
+				trailing: 'optional' as const,
+				flanks: [members[1]!]
 			};
 		}
 		const head = members[repeatIdx - 1]!;
@@ -1504,7 +1549,11 @@ export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbol
 		let flankCarrying = separatorIsChoice;
 		let leading: SeparatorFlank | undefined;
 		let trailing: SeparatorFlank | undefined;
+		let added: AddedLastElement<P> | undefined;
+		const pairAt = separatorPairOfRepeat(members[repeatIdx]!, symbols)?.elementStep ?? -1;
+		const flanks: Rule<P>[] = [];
 		const flank = (i: number, presence: SeparatorFlank): void => {
+			flanks.push(members[i]!);
 			if (i < repeatIdx) leading = presence;
 			else trailing = presence;
 		};
@@ -1520,7 +1569,10 @@ export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbol
 				flank(i, 'optional');
 				continue;
 			}
-			return null;
+			added = pairAt !== -1 && i === repeatIdx + 1 && i === members.length - 1 ? addedLastElementOf(m, detected.content as Rule<P>, isSeparator, symbols) : undefined;
+			if (added === undefined) return null;
+			flankCarrying = true;
+			flank(i, 'optional');
 		}
 		return {
 			elementName,
@@ -1532,7 +1584,16 @@ export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbol
 			flatMembers: members,
 			repeat: members[repeatIdx]!,
 			leading,
-			trailing
+			trailing,
+			flanks,
+			...(added === undefined
+				? {}
+				: {
+						final: withAddedArm(detected.content as Rule<P>, added.element),
+						finalKinds: [added.kind],
+						lastElementNoTrailingKinds: [added.kind],
+						elementSites: [[repeatIdx - 1], [repeatIdx, 'content' as const, pairAt], [repeatIdx + 1, ...added.site]]
+					})
 		};
 	}
 
@@ -1541,7 +1602,8 @@ export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbol
 	if (tail === undefined) {
 		const finalKinds = finalKindsOf(members[1]!, detected.content as Rule<P>);
 		const flank = members[2];
-		if (finalKinds === undefined || members.length > 3 || (flank !== undefined && !isSeparator(optionalContentOf(flank)))) return null;
+		if (finalKinds === undefined && !sameElementRule(members[1]!, detected.content as Rule<P>)) return null;
+		if (members.length > 3 || (flank !== undefined && !isSeparator(optionalContentOf(flank)))) return null;
 		return {
 			elementName,
 			flankCarrying: true,
@@ -1550,9 +1612,9 @@ export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbol
 			separatorRule: detected.separator as Rule<P>,
 			flatMembers: members,
 			repeat: members[0]!,
-			...(flank === undefined ? {} : { trailing: 'optional' as const }),
+			...(flank === undefined ? {} : { trailing: 'optional' as const, flanks: [flank] }),
 			final: members[1]!,
-			finalKinds
+			...(finalKinds === undefined ? {} : { finalKinds })
 		};
 	}
 	if (members.length !== 2 || !sameElementRule(tail, detected.content as Rule<P>)) return null;
@@ -1575,7 +1637,7 @@ export function choicesAreListPositions<P extends PhaseName>(info: SeparatedList
 
 export function fieldedHeadListOf<P extends PhaseName>(rule: Rule<P>, symbols: SymbolSource): (SeparatedListBodyInfo<P> & { readonly elementName: string }) | null {
 	const info = separatedListBodyInfo(unwrapPrec(rule) as Rule<P>, symbols);
-	return info?.form === 'head' && isFieldType(info.element.type) && info.elementName !== null ? { ...info, elementName: info.elementName } : null;
+	return info?.form === 'head' && info.final === undefined && isFieldType(info.element.type) && info.elementName !== null ? { ...info, elementName: info.elementName } : null;
 }
 
 export function flattenedListBody<R>(body: R, symbols: SymbolSource): R {

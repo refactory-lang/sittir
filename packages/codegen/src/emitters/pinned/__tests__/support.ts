@@ -7,6 +7,7 @@ import type { PortableReadTable } from '@sittir/model/portable-read-table';
 import type { QuerySlots } from '@sittir/types';
 import { readableEntries } from '../../../bindings/read-entries.ts';
 import { REPO_ROOT } from '../../../grammars.ts';
+import type { PortableSlotRoute } from '@sittir/model/portable-table';
 import type { EmitInputs, EmitModule, EmitOutput } from '../../inputs/index.ts';
 import type { PathsEmitInput } from '../../inputs/portable-project.ts';
 
@@ -50,6 +51,40 @@ process.stdout.write(${JSON.stringify(RESULT)} + JSON.stringify(output) + '\\n',
 `;
 
 export const emitThroughPin = <M extends EmitModule>(module: M, input: EmitInputs[M]): EmitOutput => runThroughPin(emitProbe(module, input));
+
+type ProjectionInput = EmitInputs['src/portable/project.ts'];
+
+export const readArm = (kind: number, slots: readonly PortableSlotRoute[]): ProjectionInput['arms'][number] => ({
+	path: 'file',
+	kind,
+	arm: { kind, builder: 'holder', when: [], slots, presets: [], modifiers: {} },
+	readable: [],
+	modifiers: {},
+	facts: [],
+	textBuilt: false,
+	heldSlots: [],
+	tested: { base: [], byModifier: {}, others: [] }
+});
+
+export const projectThroughPin = (input: Pick<ProjectionInput, 'root' | 'arms' | 'querySlots'> & Partial<ProjectionInput>): EmitOutput =>
+	emitThroughPin('src/portable/project.ts', {
+		grammar: 'python',
+		kindNames: {},
+		imports: { values: '@sittir/common/portable/utils', natives: '../wrap.js', paths: './paths.js' },
+		containers: [],
+		hoisted: {},
+		fixedText: {},
+		tokens: {},
+		readOnly: {},
+		meaning: {},
+		folds: {},
+		slots: {},
+		contentTokens: {},
+		admitsOnlyWhitespace: [],
+		entries: {},
+		idPaths: {},
+		...input
+	});
 
 export async function loadEmitted<M extends EmitModule>(module: M, input: EmitInputs[M]): Promise<Readonly<Record<string, unknown>>> {
 	const { text, diagnostics } = emitThroughPin(module, input);

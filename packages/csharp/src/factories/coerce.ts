@@ -10058,7 +10058,7 @@ export function coerceToArgument<const I extends T.Argument.Loose>(
 	input: I & RefuseUndeclared<I, T.Argument.Loose>
 ): FoldBuilt<I, TSKindId.Argument, T.FoldFacts>;
 
-export function coerceToArgument(input: T.Argument.Loose): ReturnType<typeof F.buildArgument> {
+export function coerceToArgument(input: T.Argument.Loose): T.Argument.Bound {
 	if (!_isLooseConfig<T.Argument.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.Argument, input);
 		return input as unknown as ReturnType<typeof F.buildArgument>;
@@ -13513,7 +13513,7 @@ export function coerceToRealLiteralArm1(input: T.RealLiteralArm1.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm1>;
 	}
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm1, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_arm1(numberText('float', '.0', input)) ??
 			_refuse(input, 'RealLiteralArm1', 'the text of its kind')
@@ -13557,7 +13557,7 @@ export function coerceToRealLiteralArm2(input: T.RealLiteralArm2.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm2>;
 	}
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm2, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_arm2(numberText('float', '', input)) ??
 			_refuse(input, 'RealLiteralArm2', 'the text of its kind')
@@ -13597,7 +13597,7 @@ export function coerceToRealLiteralArm3(input: T.RealLiteralArm3.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm3>;
 	}
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm3, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_arm3(numberText('float', 'e0', input)) ??
 			_refuse(input, 'RealLiteralArm3', 'the text of its kind')

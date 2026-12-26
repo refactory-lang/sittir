@@ -1,14 +1,14 @@
-import type { GrammarMap, Slot } from '../../map.ts';
+import type { GrammarMap, Slot, Text } from '../../map.ts';
 import type { SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Declaration {
 	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
-		readonly extern?: Slot<G, K, 'extern', V.Modifier.Extern<G>>;
+		readonly extern?: Slot<G, K, 'extern', V.Modifier.Extern<G> | Text<G, 'modifier.extern'>>;
 		// r only
 	}
 	export namespace Member {
 		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
-			readonly extern?: Slot<G, K, 'extern', V.Modifier.Extern<G>>;
+			readonly extern?: Slot<G, K, 'extern', V.Modifier.Extern<G> | Text<G, 'modifier.extern'>>;
 			// rt only
 		}
 	}
@@ -16,7 +16,7 @@ export namespace Declaration {
 		export interface Foreign<G extends GrammarMap, K extends Under<'declaration.module.foreign'> = 'declaration.module.foreign'> extends SubKindOf<V.Declaration.Module<G, K>> {
 			// claimed by r
 			readonly $path: K;
-			readonly extern: Slot<G, K, 'extern', V.Modifier.Extern<G>>;
+			readonly extern: Slot<G, K, 'extern', V.Modifier.Extern<G> | Text<G, 'modifier.extern'>>;
 		}
 	}
 	export namespace Parameter {

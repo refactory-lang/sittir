@@ -1,5 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
+import { configTupleKindAt } from '../compiler/model/sub-factories.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isRequired, type AssembledAlias, type AssembledList, type AssembledNonterminal, type AuthoredCompound } from '../compiler/model/node-map.ts';
@@ -104,8 +105,10 @@ export function withHoists(setters: readonly SetterEntry[], node: { readonly kin
 		const slot = slots.find((candidate) => candidate.propertyName === entry.name);
 		const chain = slot === undefined ? undefined : wrapperChainFor(nodeMap, node.kind, slot.name);
 		if (slot === undefined || chain === undefined) return entry;
-		const listed = hoistedListKind(nodeMap.nodes.get(node.kind)!, slot, nodeMap);
-		const alone = listed === undefined ? aloneInArray(nodeMap.nodes.get(chain.storage[0]!)!, nodeMap) : aloneInArray(listed.kind, nodeMap, true);
+		const holder = nodeMap.nodes.get(node.kind)!;
+		const listed = hoistedListKind(holder, slot, nodeMap);
+		const argumentsOf = listed?.wrappers.find((wrapper) => wrapper === configTupleKindAt(holder, slot, nodeMap));
+		const alone = listed === undefined ? aloneInArray(nodeMap.nodes.get(chain.storage[0]!)!, nodeMap) : aloneInArray(argumentsOf ?? listed.kind, nodeMap, true);
 		const wholeKinds = [chain.storage[0]!, ...[splicedDisplayOf(slot, nodeMap)].flatMap((envelope) => envelope?.kind ?? [])];
 		const exprsOf = (kinds: readonly string[]): readonly string[] => kinds.map((kind) => kindDiscriminantExpr(kind, nodeMap, kindEntries));
 		return { ...entry, hoist: { storage: slot.storageKey, slot: chain.slots[0]!.propertyName, optional: !isRequired(slot), multiple: hoistedCardinality(chain, slot, nodeMap).multiple, wrap: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot), ...(chain.storage.length > 1 && wrapperChainFor(nodeMap, chain.storage[0]!, chain.slots[0]!.name) === undefined ? { inner: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot, 1) } : {}), whole: exprsOf(wholeKinds), alone: exprsOf(alone), nests: nestsIn([chain.storage[0]!], slotKindNames(chain.slots.at(-1)!), nodeMap) } };

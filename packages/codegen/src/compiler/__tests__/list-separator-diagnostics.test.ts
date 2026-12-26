@@ -24,7 +24,7 @@ describe('list separator and flank shapes are blocking records', () => {
 			'field_declarations',
 			'import_specs',
 			'interface_elems',
-			'statements',
+			'statement_list',
 			'type_declaration_elements',
 			'var_spec_list'
 		]);
@@ -33,7 +33,7 @@ describe('list separator and flank shapes are blocking records', () => {
 			"special_argument_list's repeat has no uniform head (a _type precedes the repeated _expression) and is a plain repeat: it is not a separated list, so its optional(',') is no list flank"
 		).toEqual([]);
 		expect(records.every((d) => d.severity === 'error' && d.canProceed === false)).toBe(true);
-		const statements = nodeMap.nodes.get('statements');
+		const statements = nodeMap.nodes.get('statement_list');
 		const statementsStorage = statements === undefined ? undefined : storageNodeOf(statements);
 		expect(statementsStorage instanceof AssembledList ? statementsStorage.separatorCandidateKindNames : []).toEqual(['source_file_text', ';', '\0']);
 		expect(blockedRecords(records, {}), 'the seven undeclared separators; the headless repeat raises no flank record').toHaveLength(7);

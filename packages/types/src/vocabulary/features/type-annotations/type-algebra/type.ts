@@ -24,9 +24,9 @@ export namespace Type {
 			export interface Object<G extends GrammarMap, K extends Under<'type.expression.collection.object'> = 'type.expression.collection.object'> extends SubKindOf<V.Type.Expression<G, K>> {
 				// claimed by t
 				readonly $path: K;
-				readonly closing: Slot<G, K, 'closing', string>;
+				readonly closing?: Slot<G, K, 'closing', string>;
 				readonly members?: Slot<G, K, 'members', V.Declaration.Any<G> | V.Statement.Export.Any<G>>[];
-				readonly opening: Slot<G, K, 'opening', string>;
+				readonly opening?: Slot<G, K, 'opening', string>;
 			}
 		}
 		export interface Conditional<G extends GrammarMap, K extends Under<'type.expression.conditional'> = 'type.expression.conditional'> extends SubKindOf<V.Type.Expression<G, K>> {

@@ -35,4 +35,14 @@ describe('a rules: entry that reauthors a token rule', () => {
 		});
 		expect((raw.layerDiagnostics ?? []).map((diagnostic) => diagnostic.code)).not.toContain('layer-not-enrich-fixpoint');
 	}, 120_000);
+
+	it('names the arms of the refined body where the upstream token has none', async () => {
+		const plain = { extras: '/\\s/', rules: 'mark: () => token(seq("\'", repeat1(/[a-z]/), "\'"))' };
+		const cause = "[{ text: 'ab', form: ['ab'], kind: 'mark', production: 'one letter' }]";
+		const raw = await evaluateTempGrammar(
+			plain,
+			`rules: { mark: reauthored('accepts-invalid-syntax', ${cause}, () => token(seq("'", choice(/[a-z]/, seq('-', /[a-z]/)), "'"))) }, edits: { mark: { 0: variant('plain', { default: true }), 1: variant('dashed') } }`
+		);
+		expect(namesOf((raw.rules as unknown as Record<string, Rule>).mark)).toEqual(['mark_plain', 'mark_dashed']);
+	}, 120_000);
 });

@@ -547,7 +547,47 @@ const DIFFERENTIALS: readonly Differential[] = [
 			{ kind: 'field_access', in: 'field_access' },
 			{ kind: 'field_access', in: 'method_invocation', by: 'field_access' },
 			{ kind: 'scoped_identifier', in: 'qualified_this', by: 'field_access' },
-			{ kind: 'scoped_identifier', in: 'qualified_super', by: 'field_access' }
+			{ kind: 'scoped_identifier', in: 'qualified_super', by: 'field_access' },
+			{ kind: 'dimensions', in: 'array_type' },
+			{ kind: 'annotated_type', in: 'scoped_type_identifier' }
+		]
+	},
+	{
+		grammar: 'java',
+		conflict: ['modifiers', 'annotated_type', 'receiver_parameter'],
+		reads: [
+			'void f(@A final C x) { }', 'void f(@A C x) { }', 'void f(@A @B C x, int y) { }', 'void f(final @A C x) { }', 'void f(@A C... xs) { }', 'void f(@A int[] x) { }',
+			'void f(C this) { }'
+		].map(inClass),
+		reshapes: [
+			{ kind: 'variable_declarator', in: 'spread_parameter' },
+			{ kind: 'dimensions', in: 'array_type' }
+		],
+		corrected: [
+			{
+				text: inClass('void f(@A C this) { }'),
+				differs: [
+					'only ours reads receiver_parameter in formal_parameters_elements_receiver at 17-26',
+					'only ours reads this in receiver_parameter at 22-26',
+					'only upstream reads formal_parameter in formal_parameters at 17-26',
+					'only upstream reads identifier in formal_parameter at 22-26',
+					'only upstream reads modifiers in formal_parameter at 17-19'
+				],
+				by: 'formal_parameters'
+			}
+		]
+	},
+	{
+		grammar: 'java',
+		conflict: ['expression', 'statement'],
+		reads: [
+			'switch (x) { case 1: f(); }', 'switch (x) { case 1 -> f(); }', 'switch (x) { default -> { } }', 'int y = switch (x) { case 1 -> 2; default -> 3; };',
+			'f(switch (x) { case 1 -> 2; default -> 3; });', 'switch (x) { }'
+		].map(inMethod),
+		reshapes: [
+			{ kind: 'switch_expression', in: 'block', by: 'statement' },
+			{ kind: 'switch_label', in: 'switch_rule', by: 'switch_label' },
+			{ kind: 'expression_statement', in: 'switch_rule', by: 'switch_expression' }
 		]
 	},
 	{
@@ -621,23 +661,6 @@ const DIFFERENTIALS: readonly Differential[] = [
 			{ kind: 'function_modifiers', in: 'function_type' }
 		],
 		narrowed: ['extern "C" unsafe fn f() {}\n']
-	},
-	{
-		grammar: 'go',
-		conflict: ['_expression', '_simple_type', 'type_parameter_declaration'],
-		reads: ['package p\ntype T[P any] struct{}', 'package p\ntype T [N]int', 'package p\ntype T[P *C] int', 'package p\ntype T[P *C,] int', 'package p\ntype T [N * 2]int', 'package p\nvar x = a[b]', 'package p\nvar x = a[b](c)', 'package p\ntype T[P Q[int]] int', 'package p\nfunc f[P any](p P) {}', 'package p\ntype T [a.B]int'].map(line),
-		corrected: [
-			{
-				text: line('package p\nvar x = *a[b](c)'),
-				differs: [
-					'only ours reads type_conversion_expression in unary_expression at 19-26',
-					'only ours reads unary_expression in expression_list at 18-26',
-					'only upstream reads pointer_type in type_conversion_expression at 18-23',
-					'only upstream reads type_conversion_expression in expression_list at 18-26'
-				],
-				by: 'type_conversion_expression'
-			}
-		]
 	},
 	{
 		grammar: 'typescript',

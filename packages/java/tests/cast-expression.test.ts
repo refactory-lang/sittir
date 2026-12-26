@@ -13,21 +13,21 @@ const engines = {
 
 describe.each(Object.entries(engines))('a cast expression, in %s storage', (_, engine) => {
 	const build = engine.build.castExpression as unknown as Build;
-	const read = (cast: string): { types: readonly unknown[]; value: unknown } => {
+	const read = (cast: string): { type: { readonly $type: number }; expression: unknown } => {
 		const parsed = engine.parse(`class C { Object f() { return ${cast}; } }\n`);
 		const [found] = [...parsed.$query().$descendants.ofType(engine.kinds.CastExpression)] as unknown as Read[];
-		return { types: found!.types!() as readonly unknown[], value: found!.value!() };
+		return { type: found!.type!() as { readonly $type: number }, expression: found!.expression!() };
 	};
 
-	it.each(['(A) x', '(A & B) x', '(int) -x', '(A & B) !x', '(A) x++'])('holds its types and its value alike for one type and for several, and builds %s again', (source) => {
-		const { types, value } = read(source);
-		expect(types).toHaveLength(source.includes('&') ? 2 : 1);
-		expect(build({ types, value }).$render().replace(/\s+/g, '')).toBe(source.replace(/\s+/g, ''));
+	it.each(['(A) x', '(A & B) x', '(int) -x', '(A & B) !x', '(A) x++'])('holds one type, several of them as an intersection, and builds %s again', (source) => {
+		const { type, expression } = read(source);
+		expect(type.$type === engine.kinds.IntersectionType).toBe(source.includes('&'));
+		expect(build({ type, expression }).$render().replace(/\s+/g, '')).toBe(source.replace(/\s+/g, ''));
 	});
 
 	it("refuses a build without a type or without a value in 'runtime' mode", () => {
-		const { types, value } = read('(A) x');
-		expect(() => build({ types })).toThrow("Missing required slot 'value'");
-		expect(() => build({ value })).toThrow('cast_expression.types: requires at least');
+		const { type, expression } = read('(A) x');
+		expect(() => build({ type })).toThrow("Missing required slot 'expression'");
+		expect(() => build({ expression })).toThrow("Missing required slot 'type'");
 	});
 });

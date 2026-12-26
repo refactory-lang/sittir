@@ -52,6 +52,24 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the guards module', () => {
 		expect(text).toContain("expression: path('expression', reads1)");
 	});
 
+	it('writes a test for the texts a claim reads as a path, once for the paths that list the same texts, and none for any other path', () => {
+		const written = emitThroughPin('src/portable/is.ts', {
+			...input,
+			paths: [
+				{ path: 'type', namespace: true, kinds: [CALL], tested: [], texts: ['int', 'str'] },
+				{ path: 'type.primitive', namespace: true, kinds: [CALL], tested: [], texts: ['int', 'str'] },
+				{ path: 'type.primitive.string', namespace: false, kinds: [CALL], tested: [], texts: ['str'] },
+				{ path: 'type.reference', namespace: false, kinds: [CALL], tested: [] }
+			]
+		});
+		const claimed = laidOut(written.text!);
+		expect(claimed).toContain("const texts0 = (text: string | undefined) => text === 'str';");
+		expect(claimed).toContain("const texts1 = (text: string | undefined) => text === 'int' || text === 'str';");
+		expect(claimed).toContain("string: path('type.primitive.string', (kind: number) => kind === 1, {}, texts0)");
+		expect(claimed.match(/, texts1\)/g)).toHaveLength(2);
+		expect(claimed).toContain("reference: path('type.reference', (kind: number) => kind === 1)");
+	});
+
 	it('writes one test for the paths that share it, and one function for the kinds or the paths several tests list', () => {
 		const tested = [{ kind: CALL, byId: false, holds: ['a.b', 'a.c'], fails: ['d', null] }];
 		const written = emitThroughPin('src/portable/is.ts', {

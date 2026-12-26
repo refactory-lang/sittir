@@ -3216,6 +3216,7 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 	readonly nonEmpty: boolean;
 	readonly terminatedSeparator: boolean;
 	readonly singleElementNoTrailingKinds: readonly string[];
+	readonly lastElementNoTrailingKinds: readonly string[];
 	readonly separator: string | undefined;
 	resolvedDelimiterArm?: string;
 
@@ -3255,6 +3256,7 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 		this.nonEmpty = rule.multiplicity === 'nonEmptyArray';
 		this.terminatedSeparator = rule.separator?.terminated === true;
 		this.singleElementNoTrailingKinds = rule.separator?.singleElementNoTrailingKinds ?? [];
+		this.lastElementNoTrailingKinds = rule.separator?.lastElementNoTrailingKinds ?? [];
 		this.separator = canonicalSeparatedListField(this).separator;
 	}
 

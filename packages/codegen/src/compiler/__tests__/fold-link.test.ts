@@ -296,6 +296,13 @@ describe('a copy shown as its source', () => {
 		expect(heldBy(nodeMap, 'holder', 'pair')).toEqual([['pair', '_pair_holder']]);
 	});
 
+	it("lets a bare input reach the source only through the copy's slots", async () => {
+		const { nodeMap, kindEntries } = await assembledRowsWith("seq('h', field('pair', replace(copy($.pair), 'left:', $.word)))", "seq('(', field('left', choice($.word, $.other)), ')')");
+		const taken = bareAcceptClosure(nodeMap, kindEntries);
+		expect([...taken.get('pair')!].sort()).toEqual(['other', 'word']);
+		expect([...taken.get('holder')!].sort()).toEqual(['pair', 'word']);
+	});
+
 	it.each([
 		['admits a kind its source slot does not', "seq('h', field('pair', replace(copy($.pair), 'left:', choice($.word, $.num))))", /left admits num, which the source slot does not/],
 		[
@@ -310,6 +317,34 @@ describe('a copy shown as its source', () => {
 		const refusal = assembledWith(holder, NESTED_PAIR);
 		await expect(refusal).rejects.toThrow(/shown-copy-not-narrowing: _pair_holder is shown as pair but does not narrow it: /);
 		await expect(refusal).rejects.toThrow(reason);
+	});
+
+	it('folds into its source when it leaves out a slot its source may leave out', async () => {
+		const nodeMap = await assembledWith("seq('h', field('pair', edit(copy($.pair), { 2: blank() })))");
+		expect(nodeMap.nodes.get('_pair_holder')!.foldedInto).toBe(nodeMap.nodes.get('pair'));
+		expect(nodeMap.nodes.get('_pair_holder')!.foldsWhole).toBe(false);
+	});
+
+	it('is refused when it leaves out a slot its source requires', async () => {
+		await expect(assembledWith("seq('h', field('pair', edit(copy($.pair), { 1: blank() })))")).rejects.toThrow(
+			/shown-copy-not-narrowing: _pair_holder is shown as pair but does not narrow it: its shape is not the source shape: 'pair' has slot 'left' \(required, one\) where '_pair_holder' has slot 'right' \(optional, one\)/
+		);
+	});
+
+	describe('where only the last item of its source may be of a kind', () => {
+		const LAST_NUM = "seq(repeat(seq(field('item', $.word), ',')), field('item', choice($.word, $.num)), optional(','))";
+		const listHolding = (list: string) => assembledWith(`seq('h', field('pair', replace(copy($.pair), '.', seq(${list}))))`, LAST_NUM);
+
+		it('folds when it never takes that kind', async () => {
+			const nodeMap = await listHolding("repeat(seq(field('item', $.word), ',')), field('item', $.word), optional(',')");
+			expect(nodeMap.nodes.get('_pair_holder')!.foldedInto).toBe(nodeMap.nodes.get('pair'));
+		});
+
+		it('is refused when it takes that kind at every position', async () => {
+			await expect(listHolding("field('item', choice($.word, $.num)), repeat(seq(',', field('item', choice($.word, $.num)))), optional(',')")).rejects.toThrow(
+				/item holds num at every position, where the source slot holds it only at the last one/
+			);
+		});
 	});
 
 	const LIST = "seq(field('item', $.word), repeat1(seq('|', field('item', $.word))))";
@@ -946,14 +981,15 @@ describe('the copies the grammars show as their source', () => {
 		async () => {
 			const { nodeMap } = await emitReadyModel('go');
 			const pointer = nodeMap.nodes.get('pointer_type')!;
-			expect(pointer.foldedKinds?.map((kind) => kind.kind)).toEqual(['pointer_type', '_pointer_type_field_declaration_arm']);
-			const copy = nodeMap.nodes.get('_pointer_type_field_declaration_arm')!;
+			expect(pointer.foldedKinds?.map((kind) => kind.kind)).toEqual(['pointer_type', '_pointer_type_field_declaration_embedded']);
+			const copy = nodeMap.nodes.get('_pointer_type_field_declaration_embedded')!;
 			expect([copy.foldedInto, copy.irKey]).toEqual([pointer, undefined]);
-			expect(heldBy(nodeMap, 'field_declaration_arm', 'type')).toEqual([
-				['pointer_type', '_pointer_type_field_declaration_arm'],
+			expect(heldBy(nodeMap, 'field_declaration_embedded', 'type')).toEqual([
+				['pointer_type', '_pointer_type_field_declaration_embedded'],
 				['identifier', undefined],
 				['qualified_type', undefined],
-				['generic_type', undefined]
+				['generic_type', undefined],
+				['primitive_type', undefined]
 			]);
 		},
 		FULL_PIPELINE_TIMEOUT
@@ -966,15 +1002,6 @@ describe('the copies the grammars show as their source', () => {
 			const fold = nodeMap.nodes.get('lambda_expression')!;
 			const body = compoundStructureRow(fold as never, nodeMap, kindEntries)?.narrowings?.find(([name]) => name === 'lambda')?.[1].find(([accessor]) => accessor === 'body');
 			expect(body?.[3]).toEqual([[fold.kindId, ['lambda']]]);
-		},
-		FULL_PIPELINE_TIMEOUT
-	);
-
-	it(
-		"lets a bare input reach the folded source only through the copy's slots",
-		async () => {
-			const { nodeMap, kindEntries } = await emitReadyModel('go');
-			expect([...bareAcceptClosure(nodeMap, kindEntries).get('field_declaration_arm')!].sort()).toEqual(['generic_type', 'identifier', 'pointer_type', 'qualified_type']);
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

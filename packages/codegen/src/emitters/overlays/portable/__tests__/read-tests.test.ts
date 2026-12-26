@@ -307,8 +307,7 @@ describe('tableReadEntries', () => {
 describe('the form a refinement tests beyond its base path', () => {
 	const beyond = async (kind: string, refinement: string) => {
 		const entries = (await routesOf([`(${kind}) @declaration`, refinement].join('\n'))).readEntries.get(kind)!;
-		const [base, refining] = [entries.find((entry) => entry.vocab === 'declaration')!, entries.find((entry) => entry.vocab !== 'declaration')!];
-		return testedFormsOf(MODEL, makeMinimalNodeMap([])).formBeyond(kind, base, refining);
+		return testedFormsOf(MODEL, makeMinimalNodeMap([])).formsReadBefore(kind, entries.find((entry) => entry.vocab === 'declaration')!, entries)[0];
 	};
 
 	it('is the slot it tests and the kinds it takes there', async () => {

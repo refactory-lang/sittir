@@ -14,9 +14,7 @@ export {
 	buildBlankIdentifier,
 	buildImportSpecList,
 	buildConstDeclaration,
-	buildConstSpec,
 	buildVarDeclaration,
-	buildVarSpec,
 	buildVarSpecList,
 	buildFunctionDeclaration,
 	buildMethodDeclaration,
@@ -39,7 +37,6 @@ export {
 	buildStructType,
 	buildNegatedType,
 	buildFieldDeclarationList,
-	buildFieldDeclaration,
 	buildInterfaceType,
 	buildMethodElem,
 	buildTypeElem,
@@ -53,7 +50,6 @@ export {
 	buildReceiveStatement,
 	buildIncStatement,
 	buildDecStatement,
-	buildAssignmentStatement,
 	buildShortVarDeclaration,
 	buildLabeledStatement,
 	buildEmptyLabeledStatement,
@@ -65,9 +61,7 @@ export {
 	buildGoStatement,
 	buildDeferStatement,
 	buildIfStatement,
-	buildForStatement,
 	buildForClause,
-	buildRangeClause,
 	buildExpressionSwitchStatement,
 	buildExpressionCase,
 	buildDefaultCase,
@@ -76,13 +70,11 @@ export {
 	buildSelectStatement,
 	buildCommunicationCase,
 	buildParenthesizedExpression,
-	buildCallExpression,
 	buildVariadicArgument,
 	buildSpecialArgumentList,
 	buildArgumentList,
 	buildSelectorExpression,
 	buildIndexExpression,
-	buildSliceExpression,
 	buildTypeAssertionExpression,
 	buildTypeConversionExpression,
 	buildTypeInstantiationExpression,
@@ -103,73 +95,82 @@ export {
 	buildIota,
 	buildRawStringLiteralContent,
 	buildInterpretedStringLiteralContent,
-	buildEscapeSequenceArm1,
-	buildEscapeSequenceArm2,
-	buildEscapeSequenceArm3,
-	buildEscapeSequenceArm4,
-	buildEscapeSequenceArm5,
-	buildIntLiteralArm1,
-	buildIntLiteralArm2,
-	buildIntLiteralArm3,
-	buildIntLiteralArm4,
-	buildIntLiteralArm5,
-	buildFloatLiteralArm1,
-	buildFloatLiteralArm2,
-	buildFloatLiteralArm3,
-	buildFloatLiteralArm4Arm1,
-	buildFloatLiteralArm4Arm2,
-	buildFloatLiteralArm4Arm3,
-	buildImaginaryLiteralArm1,
-	buildImaginaryLiteralArm2,
-	buildImaginaryLiteralArm3,
-	buildImaginaryLiteralArm4,
-	buildImaginaryLiteralArm5,
-	buildImaginaryLiteralArm6,
-	buildImaginaryLiteralArm7,
-	buildImaginaryLiteralArm8,
-	buildImaginaryLiteralArm9Arm1,
-	buildImaginaryLiteralArm9Arm2,
-	buildImaginaryLiteralArm9Arm3,
-	buildCommentArm1,
-	buildCommentArm2,
-	buildSourceFileArm1,
-	buildSourceFileArm2,
 	buildImportSpecs,
 	buildTypeParameterDeclarations,
 	buildParameterListElements,
-	buildTypeDeclarationElements,
 	buildTypeElems,
 	buildFieldDeclarations,
 	buildInterfaceElems,
-	buildStatements,
-	buildCallExpressionArm1,
-	buildCallExpressionArm2,
 	buildArgumentListElements,
 	buildTypes,
 	buildLiteralValueElements,
-	buildImportSpecListArm,
-	buildImportSpecListGroup,
-	buildConstDeclarationArm,
-	buildConstSpecGroup,
-	buildVarSpecArm,
-	buildTypeDeclarationGroup,
-	buildTypeDeclarationArm,
-	buildFieldDeclarationListGroup,
-	buildFieldDeclarationArm,
-	buildInterfaceTypeGroup,
-	buildStatementListGroup,
-	buildStatementListArm,
-	buildReceiveStatementGroup,
 	buildSpecialArgumentListGroup,
+	buildSourceFileStatements,
+	buildLineBreak,
+	buildConstSpecList,
+	buildConstSpecs,
+	buildVarSpecs,
+	buildTypeSpecList,
+	buildTypeSpecs,
+	buildIdentifierList,
+	buildAssignmentStatementPlain,
+	buildAssignmentStatementCompound,
+	buildCallExpressionAllocation,
+	buildCallExpressionCall,
 	buildChannelTypeBidirectional,
 	buildChannelTypeSendOnly,
 	buildChannelTypeReceiveOnly,
+	buildCommentLine,
+	buildCommentBlock,
+	buildConstSpecImplicit,
+	buildConstSpecExplicit,
+	buildDefaultCaseLabel,
+	buildEscapeSequenceSimple,
+	buildEscapeSequenceOctal,
+	buildEscapeSequenceHex,
+	buildEscapeSequenceUnicodeFixed,
+	buildEscapeSequenceUnicodeWide,
+	buildFieldDeclarationNamed,
+	buildFieldDeclarationEmbedded,
+	buildFloatLiteralPoint,
+	buildFloatLiteralLeadingPoint,
+	buildFloatLiteralScientific,
+	buildFloatLiteralHex,
+	buildForStatementBare,
+	buildForStatementCondition,
+	buildForStatementClause,
+	buildForStatementRange,
+	buildImaginaryLiteralDecimal,
+	buildImaginaryLiteralBinary,
+	buildImaginaryLiteralOctal,
+	buildImaginaryLiteralHex,
+	buildImaginaryLiteralFloatPoint,
+	buildImaginaryLiteralFloatLeadingPoint,
+	buildImaginaryLiteralFloatScientific,
+	buildImaginaryLiteralFloatHex,
+	buildIntLiteralDecimal,
+	buildIntLiteralBinary,
+	buildIntLiteralHex,
+	buildIntLiteralOctalPrefixed,
+	buildIntLiteralOctalLegacy,
+	buildRangeClauseBare,
+	buildRangeClauseAssign,
+	buildRangeClauseDefine,
 	buildRuneLiteralPlain,
-	buildRuneLiteralEscapedHexByte,
-	buildRuneLiteralEscapedOctalByte,
-	buildRuneLiteralEscapedLittleU,
-	buildRuneLiteralEscapedBigU,
-	buildRuneLiteralEscapedChar,
+	buildRuneLiteralEscapedHex,
+	buildRuneLiteralEscapedOctal,
+	buildRuneLiteralEscapedUnicodeFixed,
+	buildRuneLiteralEscapedUnicodeWide,
+	buildRuneLiteralEscapedSimple,
+	buildSliceExpressionSimple,
+	buildSliceExpressionFull,
+	buildVarSpecTyped,
+	buildVarSpecInferred,
+	buildElidedLiteralValue,
+	buildReceiveStatementAssign,
+	buildReceiveStatementDefine,
+	buildDefaultCommunicationCase,
+	buildTypeElemUnion,
 	buildTight,
 	buildSpace,
 	buildTab,
@@ -180,58 +181,6 @@ export {
 	buildDedent,
 	buildTypeConstraint
 } from './raw.js';
-export const importSpecList$seated: EmptyForm<
-	T.EmptyImportSpecList,
-	Seat<T.ImportSpecList.BuildArgs, ReturnType<typeof F.buildImportSpecList>>
-> = withEmptyForm(K.importSpecList$flatten$importSpecListGroup(F.buildImportSpecList, F.buildImportSpecListGroup));
-
-export const sourceFile$seated: EmptyForm<
-	T.EmptySourceFile,
-	Seat<T.SourceFile.BuildArgs, ReturnType<typeof F.buildSourceFile>>
-> = withEmptyForm(
-	K.sourceFile$elements$SourceFileArm2(
-		K.sourceFile$elements$SourceFileArm1(F.buildSourceFile, F.buildSourceFileArm1),
-		F.buildSourceFileArm2
-	)
-);
-
-export const constSpec$seated: Seat<
-	T.ConstSpec.BuildArgs,
-	ReturnType<typeof F.buildConstSpec>
-> = K.constSpec$flatten$constSpecGroup(F.buildConstSpec, F.buildConstSpecGroup);
-
-export const typeDeclarationGroup$seated: Seat<
-	T.TypeDeclarationGroup.BuildArgs,
-	ReturnType<typeof F.buildTypeDeclarationGroup>
-> = K.typeDeclarationGroup$elements(F.buildTypeDeclarationGroup, F.buildTypeDeclarationElements);
-
-export const typeDeclarationArm$seated: EmptyForm<
-	T.EmptyTypeDeclarationArm,
-	Seat<T.TypeDeclarationArm.BuildArgs, ReturnType<typeof F.buildTypeDeclarationArm>>
-> = withEmptyForm(
-	K.typeDeclarationArm$flatten$typeDeclarationGroup(F.buildTypeDeclarationArm, typeDeclarationGroup$seated)
-);
-
-export const fieldDeclarationList$seated: EmptyForm<
-	T.EmptyFieldDeclarationList,
-	Seat<T.FieldDeclarationList.BuildArgs, ReturnType<typeof F.buildFieldDeclarationList>>
-> = withEmptyForm(
-	K.fieldDeclarationList$flatten$fieldDeclarationListGroup(
-		F.buildFieldDeclarationList,
-		F.buildFieldDeclarationListGroup
-	)
-);
-
-export const fieldDeclaration$seated: Seat<
-	T.FieldDeclaration.BuildArgs,
-	ReturnType<typeof F.buildFieldDeclaration>
-> = K.fieldDeclaration$branch(F.buildFieldDeclaration);
-
-export const interfaceType$seated: EmptyForm<
-	T.EmptyInterfaceType,
-	Seat<T.InterfaceType.BuildArgs, ReturnType<typeof F.buildInterfaceType>>
-> = withEmptyForm(K.interfaceType$flatten$interfaceTypeGroup(F.buildInterfaceType, F.buildInterfaceTypeGroup));
-
 export const specialArgumentList$seated: EmptyForm<
 	T.EmptySpecialArgumentList,
 	Seat<T.SpecialArgumentList.BuildArgs, ReturnType<typeof F.buildSpecialArgumentList>>
@@ -239,12 +188,43 @@ export const specialArgumentList$seated: EmptyForm<
 	K.specialArgumentList$flatten$specialArgumentListGroup(F.buildSpecialArgumentList, F.buildSpecialArgumentListGroup)
 );
 
-export const sliceExpression$seated: Seat<
-	T.SliceExpression.BuildArgs,
-	ReturnType<typeof F.buildSliceExpression>
-> = K.sliceExpression$branch(F.buildSliceExpression);
-
 export const typeInstantiationExpression$seated: Seat<
 	T.TypeInstantiationExpression.BuildArgs,
 	ReturnType<typeof F.buildTypeInstantiationExpression>
-> = K.typeInstantiationExpression$types(F.buildTypeInstantiationExpression, F.buildTypes);
+> = K.typeInstantiationExpression$typeArguments(F.buildTypeInstantiationExpression, F.buildTypes);
+
+export const floatLiteralPoint$seated: Seat<
+	T.FloatLiteralPoint.BuildArgs,
+	ReturnType<typeof F.buildFloatLiteralPoint>,
+	false,
+	undefined,
+	{ integer: true; fraction: true; exponent: true },
+	'exponent'
+> = K.floatLiteralPoint$branch(F.buildFloatLiteralPoint);
+
+export const floatLiteralLeadingPoint$seated: Seat<
+	T.FloatLiteralLeadingPoint.BuildArgs,
+	ReturnType<typeof F.buildFloatLiteralLeadingPoint>,
+	false,
+	undefined,
+	{ fraction: true; exponent: true },
+	'exponent'
+> = K.floatLiteralLeadingPoint$branch(F.buildFloatLiteralLeadingPoint);
+
+export const imaginaryLiteralFloatPoint$seated: Seat<
+	T.ImaginaryLiteralFloatPoint.BuildArgs,
+	ReturnType<typeof F.buildImaginaryLiteralFloatPoint>,
+	false,
+	undefined,
+	{ integer: true; fraction: true; exponent: true },
+	'exponent'
+> = K.imaginaryLiteralFloatPoint$branch(F.buildImaginaryLiteralFloatPoint);
+
+export const imaginaryLiteralFloatLeadingPoint$seated: Seat<
+	T.ImaginaryLiteralFloatLeadingPoint.BuildArgs,
+	ReturnType<typeof F.buildImaginaryLiteralFloatLeadingPoint>,
+	false,
+	undefined,
+	{ fraction: true; exponent: true },
+	'exponent'
+> = K.imaginaryLiteralFloatLeadingPoint$branch(F.buildImaginaryLiteralFloatLeadingPoint);

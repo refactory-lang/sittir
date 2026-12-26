@@ -13,6 +13,7 @@ import type * as annotatedConstants from './features/type-annotations/annotated-
 import type * as annotatedLambdas from './features/annotated-lambdas/index.ts';
 import type * as arbitraryPrecisionIntegers from './features/arbitrary-precision-integers/index.ts';
 import type * as arrayCreationExpressions from './features/array-creation-expressions/index.ts';
+import type * as arrayDimensions from './features/array-dimensions/index.ts';
 import type * as assertions from './features/assertions/index.ts';
 import type * as associatedTypes from './features/type-aliases/associated-types/index.ts';
 import type * as asyncAwait from './features/async-await/index.ts';
@@ -86,6 +87,7 @@ import type * as fieldDeclaratorLists from './features/declarator-lists/field-de
 import type * as fieldEncapsulation from './features/encapsulation/field-encapsulation/index.ts';
 import type * as fieldSignatures from './features/interfaces/field-signatures/index.ts';
 import type * as fieldsAndModifiers from './features/fields-and-modifiers/index.ts';
+import type * as fileAttributes from './features/attributes/file-attributes/index.ts';
 import type * as finalClasses from './features/methods/classes/final-classes/index.ts';
 import type * as forEachTargets from './features/for-each-targets/index.ts';
 import type * as foreignFunctionInterface from './features/foreign-function-interface/index.ts';
@@ -106,10 +108,12 @@ import type * as goExpressions from './features/go-expressions/index.ts';
 import type * as goStatements from './features/go-statements/index.ts';
 import type * as goTypes from './features/go-types/index.ts';
 import type * as gotoStatements from './features/goto-statements/index.ts';
+import type * as hexadecimalFloats from './features/hexadecimal-floats/index.ts';
 import type * as higherRankPolymorphism from './features/parametric-polymorphism/bounded-quantification/higher-rank-polymorphism/index.ts';
 import type * as htmlComments from './features/html-comments/index.ts';
 import type * as identityComparison from './features/identity-comparison/index.ts';
 import type * as ifAlternative from './features/if-alternative/index.ts';
+import type * as imaginaryIntegerRadixes from './features/complex-numbers/imaginary-integer-radixes/index.ts';
 import type * as implicitConcatenation from './features/implicit-concatenation/index.ts';
 import type * as importAliases from './features/modules/import-aliases/index.ts';
 import type * as importLists from './features/modules/namespace-imports/import-lists/index.ts';
@@ -117,6 +121,7 @@ import type * as importTrees from './features/modules/import-trees/index.ts';
 import type * as innerDocComments from './features/inner-doc-comments/index.ts';
 import type * as interfaceConformance from './features/interface-conformance/index.ts';
 import type * as interfaceExtends from './features/interfaces/interface-extends/index.ts';
+import type * as interfaceVisibility from './features/visibility/interface-visibility/index.ts';
 import type * as interfaces from './features/interfaces/index.ts';
 import type * as javaDeclarations from './features/java-declarations/index.ts';
 import type * as javaExpressions from './features/java-expressions/index.ts';
@@ -170,6 +175,7 @@ import type * as parametricPolymorphism from './features/parametric-polymorphism
 import type * as patternMatching from './features/pattern-matching/index.ts';
 import type * as postTestLoops from './features/post-test-loops/index.ts';
 import type * as primitiveCharacterTypes from './features/type-annotations/primitive-character-types/index.ts';
+import type * as primitiveIntegerTypes from './features/type-annotations/primitive-types/primitive-integer-types/index.ts';
 import type * as primitivePointerSizedIntegerTypes from './features/type-annotations/primitive-types/primitive-sized-number-types/primitive-pointer-sized-integer-types/index.ts';
 import type * as primitiveSizedNumberTypes from './features/type-annotations/primitive-types/primitive-sized-number-types/index.ts';
 import type * as primitiveStringTypes from './features/type-annotations/primitive-string-types/index.ts';
@@ -209,6 +215,7 @@ import type * as structLiterals from './features/struct-patterns/structs/struct-
 import type * as structPatterns from './features/struct-patterns/index.ts';
 import type * as structs from './features/struct-patterns/structs/index.ts';
 import type * as structuralConformance from './features/type-annotations/structural-conformance/index.ts';
+import type * as switchExpressions from './features/switch-expressions/index.ts';
 import type * as switchPatterns from './features/switch-patterns/index.ts';
 import type * as syntacticMetaprogramming from './features/syntactic-metaprogramming/index.ts';
 import type * as systemsTypes from './features/type-annotations/systems-types/index.ts';
@@ -220,7 +227,9 @@ import type * as tuples from './features/tuples/index.ts';
 import type * as typeAlgebra from './features/type-annotations/type-algebra/index.ts';
 import type * as typeAliases from './features/type-aliases/index.ts';
 import type * as typeAnnotations from './features/type-annotations/index.ts';
+import type * as typeAttributes from './features/attributes/type-attributes/index.ts';
 import type * as typeOnlyImports from './features/modules/type-only-imports/index.ts';
+import type * as typeVisibility from './features/visibility/type-visibility/index.ts';
 import type * as typeclasses from './features/open-type-extension/typeclasses/index.ts';
 import type * as typedReceivers from './features/explicit-receivers/typed-receivers/index.ts';
 import type * as typescriptTypes from './features/typescript-types/index.ts';
@@ -238,6 +247,7 @@ import type * as volatileFields from './features/volatile-fields/index.ts';
 import type * as whereClauses from './features/parametric-polymorphism/bounded-quantification/where-clauses/index.ts';
 import type * as wildcardImports from './features/modules/wildcard-imports/index.ts';
 import type * as wildcardPatterns from './features/destructuring/wildcard-patterns/index.ts';
+import type * as wildcardTypes from './features/parametric-polymorphism/wildcard-types/index.ts';
 
 declare module './argument.ts' {
 	interface Argument<G extends GrammarMap, K extends gate.Under<'argument'> = 'argument'> {
@@ -341,7 +351,10 @@ declare module './clause.ts' {
 				| Text<G, 'clause.case.label.default'>;
 		}
 		interface Catch<G extends GrammarMap, K extends gate.Under<'clause.catch'> = 'clause.catch'> extends exceptions
-			.Clause.Catch<G, K> {}
+			.Clause.Catch<G, K> {
+			readonly attributes?: gate.In<G, features.JavaStatements, javaStatements.Clause.Catch<G, K>['attributes']>;
+			readonly final?: gate.In<G, features.JavaStatements, javaStatements.Clause.Catch<G, K>['final']>;
+		}
 		interface Comprehension<
 			G extends GrammarMap,
 			K extends gate.Under<'clause.comprehension'> = 'clause.comprehension'
@@ -578,6 +591,11 @@ declare module './declaration.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'declaration.constant'> = 'declaration.constant'
 		> extends constants.Declaration.Constant<G, K> {
+			readonly attributes?: gate.In<
+				G,
+				features.JavaDeclarations,
+				javaDeclarations.Declaration.Constant<G, K>['attributes']
+			>;
 			readonly declarators?: gate.In<
 				G,
 				features.ConstantDeclaratorLists,
@@ -1262,6 +1280,11 @@ declare module './declaration.ts' {
 					features.ConstructorNames,
 					constructorNames.Declaration.Member.Constructor<G, K>['name']
 				>;
+				readonly receiver?: gate.In<
+					G,
+					features.JavaDeclarations,
+					javaDeclarations.Declaration.Member.Constructor<G, K>['receiver']
+				>;
 				readonly returnType?: gate.In<
 					G,
 					features.PythonTypeForms,
@@ -1283,6 +1306,28 @@ declare module './declaration.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.constructor.compact'> = 'declaration.member.constructor.compact'
 				> extends javaDeclarations.Declaration.Member.Constructor.Compact<G, K> {}
+				namespace Compact {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.constructor.compact.private'> =
+							'declaration.member.constructor.compact.private'
+					> extends javaDeclarations.Declaration.Member.Constructor.Compact.Private<G, K> {}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.constructor.compact.protected'> =
+							'declaration.member.constructor.compact.protected'
+					> extends javaDeclarations.Declaration.Member.Constructor.Compact.Protected<G, K> {}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.constructor.compact.public'> =
+							'declaration.member.constructor.compact.public'
+					> extends javaDeclarations.Declaration.Member.Constructor.Compact.Public<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Constructor.Compact<G>
+						| V.Declaration.Member.Constructor.Compact.Private<G>
+						| V.Declaration.Member.Constructor.Compact.Protected<G>
+						| V.Declaration.Member.Constructor.Compact.Public<G>;
+				}
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.constructor.private'> = 'declaration.member.constructor.private'
@@ -1298,6 +1343,9 @@ declare module './declaration.ts' {
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Constructor<G>
 					| V.Declaration.Member.Constructor.Compact<G>
+					| V.Declaration.Member.Constructor.Compact.Private<G>
+					| V.Declaration.Member.Constructor.Compact.Protected<G>
+					| V.Declaration.Member.Constructor.Compact.Public<G>
 					| V.Declaration.Member.Constructor.Private<G>
 					| V.Declaration.Member.Constructor.Protected<G>
 					| V.Declaration.Member.Constructor.Public<G>;
@@ -1711,8 +1759,8 @@ declare module './declaration.ts' {
 				>;
 				readonly dimensions?: gate.In<
 					G,
-					features.JavaDeclarations,
-					javaDeclarations.Declaration.Member.Method<G, K>['dimensions']
+					features.ArrayDimensions,
+					arrayDimensions.Declaration.Member.Method<G, K>['dimensions']
 				>;
 				readonly extern?: gate.In<
 					G,
@@ -1759,6 +1807,11 @@ declare module './declaration.ts' {
 					G,
 					features.TypeAnnotations,
 					typeAnnotations.Declaration.Member.Method<G, K>['returnType']
+				>;
+				readonly split?: gate.In<
+					G,
+					features.JavaDeclarations,
+					javaDeclarations.Declaration.Member.Method<G, K>['split']
 				>;
 				readonly strictfp?: gate.In<
 					G,
@@ -1838,6 +1891,11 @@ declare module './declaration.ts' {
 						G,
 						features.WhereClauses,
 						whereClauses.Declaration.Member.Method.Signature<G, K>['bounds']
+					>;
+					readonly defaultValue?: gate.In<
+						G,
+						features.JavaDeclarations,
+						javaDeclarations.Declaration.Member.Method.Signature<G, K>['defaultValue']
 					>;
 					readonly optional?: gate.In<
 						G,
@@ -2298,6 +2356,9 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Constant<G>
 				| V.Declaration.Member.Constructor<G>
 				| V.Declaration.Member.Constructor.Compact<G>
+				| V.Declaration.Member.Constructor.Compact.Private<G>
+				| V.Declaration.Member.Constructor.Compact.Protected<G>
+				| V.Declaration.Member.Constructor.Compact.Public<G>
 				| V.Declaration.Member.Constructor.Private<G>
 				| V.Declaration.Member.Constructor.Protected<G>
 				| V.Declaration.Member.Constructor.Public<G>
@@ -2400,6 +2461,11 @@ declare module './declaration.ts' {
 				features.AmbientDeclarations,
 				ambientDeclarations.Declaration.Module<G, K>['ambient']
 			>;
+			readonly attributes?: gate.In<
+				G,
+				features.JavaDeclarations,
+				javaDeclarations.Declaration.Module<G, K>['attributes']
+			>;
 			readonly reflective?: gate.In<G, features.OpenModules, openModules.Declaration.Module<G, K>['reflective']>;
 		}
 		namespace Module {
@@ -2464,8 +2530,8 @@ declare module './declaration.ts' {
 			readonly default?: gate.In<G, features.DefaultArguments, defaultArguments.Declaration.Parameter<G, K>['default']>;
 			readonly dimensions?: gate.In<
 				G,
-				features.JavaDeclarations,
-				javaDeclarations.Declaration.Parameter<G, K>['dimensions']
+				features.ArrayDimensions,
+				arrayDimensions.Declaration.Parameter<G, K>['dimensions']
 			>;
 			readonly mutable?: gate.In<G, features.RustDeclarations, rustDeclarations.Declaration.Parameter<G, K>['mutable']>;
 			readonly names?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Parameter<G, K>['names']>;
@@ -2524,6 +2590,20 @@ declare module './declaration.ts' {
 					features.RustDeclarations,
 					rustDeclarations.Declaration.Parameter.Variadic<G, K>['mutable']
 				>;
+				readonly split?: gate.In<
+					G,
+					features.JavaDeclarations,
+					javaDeclarations.Declaration.Parameter.Variadic<G, K>['split']
+				>;
+			}
+			namespace Variadic {
+				interface Constant<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.parameter.variadic.constant'> = 'declaration.parameter.variadic.constant'
+				> extends constantParameters.Declaration.Parameter.Variadic.Constant<G, K> {}
+				type Any<G extends GrammarMap> =
+					| V.Declaration.Parameter.Variadic<G>
+					| V.Declaration.Parameter.Variadic.Constant<G>;
 			}
 			type Any<G extends GrammarMap> =
 				| V.Declaration.Parameter<G>
@@ -2534,7 +2614,8 @@ declare module './declaration.ts' {
 				| V.Declaration.Parameter.Public<G>
 				| V.Declaration.Parameter.Receiver<G>
 				| V.Declaration.Parameter.Spread<G>
-				| V.Declaration.Parameter.Variadic<G>;
+				| V.Declaration.Parameter.Variadic<G>
+				| V.Declaration.Parameter.Variadic.Constant<G>;
 		}
 		namespace Type {
 			interface Class<
@@ -2592,6 +2673,11 @@ declare module './declaration.ts' {
 					features.JavaDeclarations,
 					javaDeclarations.Declaration.Type.Class<G, K>['sealed']
 				>;
+				readonly static?: gate.In<
+					G,
+					features.JavaDeclarations,
+					javaDeclarations.Declaration.Type.Class<G, K>['static']
+				>;
 				readonly strictfp?: gate.In<
 					G,
 					features.JavaDeclarations,
@@ -2604,16 +2690,69 @@ declare module './declaration.ts' {
 				>;
 			}
 			namespace Class {
+				interface Private<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.class.private'> = 'declaration.type.class.private'
+				> extends typeVisibility.Declaration.Type.Class.Private<G, K> {}
+				interface Protected<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.class.protected'> = 'declaration.type.class.protected'
+				> extends typeVisibility.Declaration.Type.Class.Protected<G, K> {}
+				interface Public<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.class.public'> = 'declaration.type.class.public'
+				> extends typeVisibility.Declaration.Type.Class.Public<G, K> {}
 				interface Record<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.class.record'> = 'declaration.type.class.record'
 				> extends records.Declaration.Type.Class.Record<G, K> {}
-				type Any<G extends GrammarMap> = V.Declaration.Type.Class<G> | V.Declaration.Type.Class.Record<G>;
+				namespace Record {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.class.record.private'> = 'declaration.type.class.record.private'
+					> extends typeVisibility.Declaration.Type.Class.Record.Private<G, K> {}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.class.record.protected'> = 'declaration.type.class.record.protected'
+					> extends typeVisibility.Declaration.Type.Class.Record.Protected<G, K> {}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.class.record.public'> = 'declaration.type.class.record.public'
+					> extends typeVisibility.Declaration.Type.Class.Record.Public<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Type.Class.Record<G>
+						| V.Declaration.Type.Class.Record.Private<G>
+						| V.Declaration.Type.Class.Record.Protected<G>
+						| V.Declaration.Type.Class.Record.Public<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Declaration.Type.Class<G>
+					| V.Declaration.Type.Class.Private<G>
+					| V.Declaration.Type.Class.Protected<G>
+					| V.Declaration.Type.Class.Public<G>
+					| V.Declaration.Type.Class.Record<G>
+					| V.Declaration.Type.Class.Record.Private<G>
+					| V.Declaration.Type.Class.Record.Protected<G>
+					| V.Declaration.Type.Class.Record.Public<G>;
 			}
 			interface Definition<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.type.definition'> = 'declaration.type.definition'
 			> extends goDeclarations.Declaration.Type.Definition<G, K> {}
+			namespace Definition {
+				interface Private<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.definition.private'> = 'declaration.type.definition.private'
+				> extends goDeclarations.Declaration.Type.Definition.Private<G, K> {}
+				interface Public<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.definition.public'> = 'declaration.type.definition.public'
+				> extends goDeclarations.Declaration.Type.Definition.Public<G, K> {}
+				type Any<G extends GrammarMap> =
+					| V.Declaration.Type.Definition<G>
+					| V.Declaration.Type.Definition.Private<G>
+					| V.Declaration.Type.Definition.Public<G>;
+			}
 			interface Enum<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.type.enum'> = 'declaration.type.enum'
@@ -2623,11 +2762,21 @@ declare module './declaration.ts' {
 					features.AmbientDeclarations,
 					ambientDeclarations.Declaration.Type.Enum<G, K>['ambient']
 				>;
+				readonly attributes?: gate.In<
+					G,
+					features.TypeAttributes,
+					typeAttributes.Declaration.Type.Enum<G, K>['attributes']
+				>;
 				readonly bounds?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Type.Enum<G, K>['bounds']>;
 				readonly implements?: gate.In<
 					G,
 					features.EnumConformance,
 					enumConformance.Declaration.Type.Enum<G, K>['implements']
+				>;
+				readonly strictfp?: gate.In<
+					G,
+					features.JavaDeclarations,
+					javaDeclarations.Declaration.Type.Enum<G, K>['strictfp']
 				>;
 				readonly typeParameters?: gate.In<
 					G,
@@ -2640,6 +2789,10 @@ declare module './declaration.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.enum.private'> = 'declaration.type.enum.private'
 				> extends moduleVisibility.Declaration.Type.Enum.Private<G, K> {}
+				interface Protected<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.enum.protected'> = 'declaration.type.enum.protected'
+				> extends typeVisibility.Declaration.Type.Enum.Protected<G, K> {}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.enum.public'> = 'declaration.type.enum.public'
@@ -2666,6 +2819,7 @@ declare module './declaration.ts' {
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Type.Enum<G>
 					| V.Declaration.Type.Enum.Private<G>
+					| V.Declaration.Type.Enum.Protected<G>
 					| V.Declaration.Type.Enum.Public<G>
 					| V.Declaration.Type.Enum.Public.Internal<G>
 					| V.Declaration.Type.Enum.Public.Parent<G>
@@ -2679,6 +2833,11 @@ declare module './declaration.ts' {
 					G,
 					features.AmbientDeclarations,
 					ambientDeclarations.Declaration.Type.Interface<G, K>['ambient']
+				>;
+				readonly attributes?: gate.In<
+					G,
+					features.TypeAttributes,
+					typeAttributes.Declaration.Type.Interface<G, K>['attributes']
 				>;
 				readonly nonSealed?: gate.In<
 					G,
@@ -2711,6 +2870,40 @@ declare module './declaration.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.interface.annotation'> = 'declaration.type.interface.annotation'
 				> extends javaDeclarations.Declaration.Type.Interface.Annotation<G, K> {}
+				namespace Annotation {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.interface.annotation.private'> =
+							'declaration.type.interface.annotation.private'
+					> extends javaDeclarations.Declaration.Type.Interface.Annotation.Private<G, K> {}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.interface.annotation.protected'> =
+							'declaration.type.interface.annotation.protected'
+					> extends javaDeclarations.Declaration.Type.Interface.Annotation.Protected<G, K> {}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.interface.annotation.public'> =
+							'declaration.type.interface.annotation.public'
+					> extends javaDeclarations.Declaration.Type.Interface.Annotation.Public<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Type.Interface.Annotation<G>
+						| V.Declaration.Type.Interface.Annotation.Private<G>
+						| V.Declaration.Type.Interface.Annotation.Protected<G>
+						| V.Declaration.Type.Interface.Annotation.Public<G>;
+				}
+				interface Private<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.interface.private'> = 'declaration.type.interface.private'
+				> extends interfaceVisibility.Declaration.Type.Interface.Private<G, K> {}
+				interface Protected<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.interface.protected'> = 'declaration.type.interface.protected'
+				> extends typeVisibility.Declaration.Type.Interface.Protected<G, K> {}
+				interface Public<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.interface.public'> = 'declaration.type.interface.public'
+				> extends interfaceVisibility.Declaration.Type.Interface.Public<G, K> {}
 				interface Trait<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.interface.trait'> = 'declaration.type.interface.trait'
@@ -2774,6 +2967,12 @@ declare module './declaration.ts' {
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Type.Interface<G>
 					| V.Declaration.Type.Interface.Annotation<G>
+					| V.Declaration.Type.Interface.Annotation.Private<G>
+					| V.Declaration.Type.Interface.Annotation.Protected<G>
+					| V.Declaration.Type.Interface.Annotation.Public<G>
+					| V.Declaration.Type.Interface.Private<G>
+					| V.Declaration.Type.Interface.Protected<G>
+					| V.Declaration.Type.Interface.Public<G>
 					| V.Declaration.Type.Interface.Trait<G>
 					| V.Declaration.Type.Interface.Trait.Private<G>
 					| V.Declaration.Type.Interface.Trait.Public<G>
@@ -3043,16 +3242,31 @@ declare module './declaration.ts' {
 			}
 			type Any<G extends GrammarMap> =
 				| V.Declaration.Type.Class<G>
+				| V.Declaration.Type.Class.Private<G>
+				| V.Declaration.Type.Class.Protected<G>
+				| V.Declaration.Type.Class.Public<G>
 				| V.Declaration.Type.Class.Record<G>
+				| V.Declaration.Type.Class.Record.Private<G>
+				| V.Declaration.Type.Class.Record.Protected<G>
+				| V.Declaration.Type.Class.Record.Public<G>
 				| V.Declaration.Type.Definition<G>
+				| V.Declaration.Type.Definition.Private<G>
+				| V.Declaration.Type.Definition.Public<G>
 				| V.Declaration.Type.Enum<G>
 				| V.Declaration.Type.Enum.Private<G>
+				| V.Declaration.Type.Enum.Protected<G>
 				| V.Declaration.Type.Enum.Public<G>
 				| V.Declaration.Type.Enum.Public.Internal<G>
 				| V.Declaration.Type.Enum.Public.Parent<G>
 				| V.Declaration.Type.Enum.Public.Restricted<G>
 				| V.Declaration.Type.Interface<G>
 				| V.Declaration.Type.Interface.Annotation<G>
+				| V.Declaration.Type.Interface.Annotation.Private<G>
+				| V.Declaration.Type.Interface.Annotation.Protected<G>
+				| V.Declaration.Type.Interface.Annotation.Public<G>
+				| V.Declaration.Type.Interface.Private<G>
+				| V.Declaration.Type.Interface.Protected<G>
+				| V.Declaration.Type.Interface.Public<G>
 				| V.Declaration.Type.Interface.Trait<G>
 				| V.Declaration.Type.Interface.Trait.Private<G>
 				| V.Declaration.Type.Interface.Trait.Public<G>
@@ -3167,6 +3381,11 @@ declare module './declaration.ts' {
 				features.DisposableDeclarations,
 				disposableDeclarations.Declaration.Variable<G, K>['async']
 			>;
+			readonly attributes?: gate.In<
+				G,
+				features.JavaDeclarations,
+				javaDeclarations.Declaration.Variable<G, K>['attributes']
+			>;
 			readonly byReference?: gate.In<G, features.References, references.Declaration.Variable<G, K>['byReference']>;
 			readonly declarators?: gate.In<
 				G,
@@ -3180,8 +3399,8 @@ declare module './declaration.ts' {
 			>;
 			readonly dimensions?: gate.In<
 				G,
-				features.JavaDeclarations,
-				javaDeclarations.Declaration.Variable<G, K>['dimensions']
+				features.ArrayDimensions,
+				arrayDimensions.Declaration.Variable<G, K>['dimensions']
 			>;
 			readonly disposable?: gate.In<
 				G,
@@ -3324,6 +3543,9 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Constant<G>
 			| V.Declaration.Member.Constructor<G>
 			| V.Declaration.Member.Constructor.Compact<G>
+			| V.Declaration.Member.Constructor.Compact.Private<G>
+			| V.Declaration.Member.Constructor.Compact.Protected<G>
+			| V.Declaration.Member.Constructor.Compact.Public<G>
 			| V.Declaration.Member.Constructor.Private<G>
 			| V.Declaration.Member.Constructor.Protected<G>
 			| V.Declaration.Member.Constructor.Public<G>
@@ -3434,17 +3656,33 @@ declare module './declaration.ts' {
 			| V.Declaration.Parameter.Receiver<G>
 			| V.Declaration.Parameter.Spread<G>
 			| V.Declaration.Parameter.Variadic<G>
+			| V.Declaration.Parameter.Variadic.Constant<G>
 			| V.Declaration.Type.Class<G>
+			| V.Declaration.Type.Class.Private<G>
+			| V.Declaration.Type.Class.Protected<G>
+			| V.Declaration.Type.Class.Public<G>
 			| V.Declaration.Type.Class.Record<G>
+			| V.Declaration.Type.Class.Record.Private<G>
+			| V.Declaration.Type.Class.Record.Protected<G>
+			| V.Declaration.Type.Class.Record.Public<G>
 			| V.Declaration.Type.Definition<G>
+			| V.Declaration.Type.Definition.Private<G>
+			| V.Declaration.Type.Definition.Public<G>
 			| V.Declaration.Type.Enum<G>
 			| V.Declaration.Type.Enum.Private<G>
+			| V.Declaration.Type.Enum.Protected<G>
 			| V.Declaration.Type.Enum.Public<G>
 			| V.Declaration.Type.Enum.Public.Internal<G>
 			| V.Declaration.Type.Enum.Public.Parent<G>
 			| V.Declaration.Type.Enum.Public.Restricted<G>
 			| V.Declaration.Type.Interface<G>
 			| V.Declaration.Type.Interface.Annotation<G>
+			| V.Declaration.Type.Interface.Annotation.Private<G>
+			| V.Declaration.Type.Interface.Annotation.Protected<G>
+			| V.Declaration.Type.Interface.Annotation.Public<G>
+			| V.Declaration.Type.Interface.Private<G>
+			| V.Declaration.Type.Interface.Protected<G>
+			| V.Declaration.Type.Interface.Public<G>
 			| V.Declaration.Type.Interface.Trait<G>
 			| V.Declaration.Type.Interface.Trait.Private<G>
 			| V.Declaration.Type.Interface.Trait.Public<G>
@@ -4026,6 +4264,11 @@ declare module './expression.ts' {
 					features.JavaExpressions,
 					javaExpressions.Expression.Call.Construct<G, K>['members']
 				>;
+				readonly object?: gate.In<
+					G,
+					features.JavaExpressions,
+					javaExpressions.Expression.Call.Construct<G, K>['object']
+				>;
 			}
 			namespace Construct {
 				interface Bare<
@@ -4128,6 +4371,16 @@ declare module './expression.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'expression.collection.list'> = 'expression.collection.list'
 			> {
+				readonly attributes?: gate.In<
+					G,
+					features.JavaExpressions,
+					javaExpressions.Expression.Collection.List<G, K>['attributes']
+				>;
+				readonly dimensions?: gate.In<
+					G,
+					features.ArrayDimensions,
+					arrayDimensions.Expression.Collection.List<G, K>['dimensions']
+				>;
 				readonly lengths?: gate.In<
 					G,
 					features.ArrayCreationExpressions,
@@ -4368,7 +4621,10 @@ declare module './expression.ts' {
 				optionalChaining.Expression.Subscript<G, K>['optionalChain']
 			>;
 		}
-		type Switch<G extends GrammarMap> = gate.In<G, features.SwitchExpressions, V.Statement.Switch.Any<G>>;
+		interface Switch<
+			G extends GrammarMap,
+			K extends gate.Under<'expression.switch'> = 'expression.switch'
+		> extends switchExpressions.Expression.Switch<G, K> {}
 		namespace Unary {
 			interface BitwiseNot<
 				G extends GrammarMap,
@@ -4581,6 +4837,7 @@ declare module './expression.ts' {
 
 declare module './file.ts' {
 	interface File<G extends GrammarMap, K extends gate.Under<'file'> = 'file'> {
+		readonly attributes?: gate.In<G, features.FileAttributes, fileAttributes.File<G, K>['attributes']>;
 		readonly package?: gate.In<G, features.PackageClauses, packageClauses.File<G, K>['package']>;
 	}
 	namespace File {
@@ -4642,8 +4899,19 @@ declare module './literal.ts' {
 					features.ComplexNumbers,
 					complexNumbers.Literal.Number.Float<G, K>['imaginary']
 				>;
+				readonly suffix?: gate.In<G, features.LiteralSuffixes, literalSuffixes.Literal.Number.Float<G, K>['suffix']>;
 			}
 			namespace Float {
+				interface Hex<
+					G extends GrammarMap,
+					K extends gate.Under<'literal.number.float.hex'> = 'literal.number.float.hex'
+				> extends hexadecimalFloats.Literal.Number.Float.Hex<G, K> {
+					readonly imaginary?: gate.In<
+						G,
+						features.ComplexNumbers,
+						complexNumbers.Literal.Number.Float.Hex<G, K>['imaginary']
+					>;
+				}
 				interface LeadingPoint<
 					G extends GrammarMap,
 					K extends gate.Under<'literal.number.float.leading_point'> = 'literal.number.float.leading_point'
@@ -4666,6 +4934,7 @@ declare module './literal.ts' {
 				}
 				type Any<G extends GrammarMap> =
 					| V.Literal.Number.Float<G>
+					| V.Literal.Number.Float.Hex<G>
 					| V.Literal.Number.Float.LeadingPoint<G>
 					| V.Literal.Number.Float.Scientific<G>;
 			}
@@ -4723,6 +4992,25 @@ declare module './literal.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'literal.number.integer.imaginary'> = 'literal.number.integer.imaginary'
 				> extends complexNumbers.Literal.Number.Integer.Imaginary<G, K> {}
+				namespace Imaginary {
+					interface Binary<
+						G extends GrammarMap,
+						K extends gate.Under<'literal.number.integer.imaginary.binary'> = 'literal.number.integer.imaginary.binary'
+					> extends imaginaryIntegerRadixes.Literal.Number.Integer.Imaginary.Binary<G, K> {}
+					interface Hex<
+						G extends GrammarMap,
+						K extends gate.Under<'literal.number.integer.imaginary.hex'> = 'literal.number.integer.imaginary.hex'
+					> extends imaginaryIntegerRadixes.Literal.Number.Integer.Imaginary.Hex<G, K> {}
+					interface Octal<
+						G extends GrammarMap,
+						K extends gate.Under<'literal.number.integer.imaginary.octal'> = 'literal.number.integer.imaginary.octal'
+					> extends imaginaryIntegerRadixes.Literal.Number.Integer.Imaginary.Octal<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Literal.Number.Integer.Imaginary<G>
+						| V.Literal.Number.Integer.Imaginary.Binary<G>
+						| V.Literal.Number.Integer.Imaginary.Hex<G>
+						| V.Literal.Number.Integer.Imaginary.Octal<G>;
+				}
 				interface Octal<
 					G extends GrammarMap,
 					K extends gate.Under<'literal.number.integer.octal'> = 'literal.number.integer.octal'
@@ -4742,11 +5030,15 @@ declare module './literal.ts' {
 					| V.Literal.Number.Integer.Binary<G>
 					| V.Literal.Number.Integer.Hex<G>
 					| V.Literal.Number.Integer.Imaginary<G>
+					| V.Literal.Number.Integer.Imaginary.Binary<G>
+					| V.Literal.Number.Integer.Imaginary.Hex<G>
+					| V.Literal.Number.Integer.Imaginary.Octal<G>
 					| V.Literal.Number.Integer.Octal<G>;
 			}
 			type Any<G extends GrammarMap> =
 				| V.Literal.Number<G>
 				| V.Literal.Number.Float<G>
+				| V.Literal.Number.Float.Hex<G>
 				| V.Literal.Number.Float.LeadingPoint<G>
 				| V.Literal.Number.Float.Scientific<G>
 				| V.Literal.Number.Integer<G>
@@ -4757,6 +5049,9 @@ declare module './literal.ts' {
 				| V.Literal.Number.Integer.Binary<G>
 				| V.Literal.Number.Integer.Hex<G>
 				| V.Literal.Number.Integer.Imaginary<G>
+				| V.Literal.Number.Integer.Imaginary.Binary<G>
+				| V.Literal.Number.Integer.Imaginary.Hex<G>
+				| V.Literal.Number.Integer.Imaginary.Octal<G>
 				| V.Literal.Number.Integer.Octal<G>
 				| V.Literal.Number.Negative<G>;
 		}
@@ -4934,6 +5229,7 @@ declare module './literal.ts' {
 			| V.Literal.Null.Undefined<G>
 			| V.Literal.Number<G>
 			| V.Literal.Number.Float<G>
+			| V.Literal.Number.Float.Hex<G>
 			| V.Literal.Number.Float.LeadingPoint<G>
 			| V.Literal.Number.Float.Scientific<G>
 			| V.Literal.Number.Integer<G>
@@ -4944,6 +5240,9 @@ declare module './literal.ts' {
 			| V.Literal.Number.Integer.Binary<G>
 			| V.Literal.Number.Integer.Hex<G>
 			| V.Literal.Number.Integer.Imaginary<G>
+			| V.Literal.Number.Integer.Imaginary.Binary<G>
+			| V.Literal.Number.Integer.Imaginary.Hex<G>
+			| V.Literal.Number.Integer.Imaginary.Octal<G>
 			| V.Literal.Number.Integer.Octal<G>
 			| V.Literal.Number.Negative<G>
 			| V.Literal.Regex<G>
@@ -5271,6 +5570,7 @@ declare module './modifier.ts' {
 			| V.Modifier.Visibility.Public.Internal<G>
 			| V.Modifier.Visibility.Public.Parent<G>
 			| V.Modifier.Visibility.Public.Restricted<G>
+			| Text<G, 'modifier.extern'>
 			| Text<G, 'modifier.visibility'>
 			| Text<G, 'modifier.visibility.private'>
 			| Text<G, 'modifier.visibility.protected'>
@@ -5644,10 +5944,7 @@ declare module './statement.ts' {
 				| V.Statement.Export.All<G>
 				| V.Statement.Export.Default<G>;
 		}
-		interface Fallthrough<
-			G extends GrammarMap,
-			K extends gate.Under<'statement.fallthrough'> = 'statement.fallthrough'
-		> extends explicitFallthrough.Statement.Fallthrough<G, K> {}
+		type Fallthrough<G extends GrammarMap> = explicitFallthrough.Statement.Fallthrough<G>;
 		interface Global<
 			G extends GrammarMap,
 			K extends gate.Under<'statement.global'> = 'statement.global'
@@ -5687,7 +5984,7 @@ declare module './statement.ts' {
 				javascriptModules.Statement.Import<G, K>['importClause']
 			>;
 			readonly module?: gate.In<G, features.NamedImports, namedImports.Statement.Import<G, K>['module']>;
-			readonly names?: gate.In<G, features.FromImports, fromImports.Statement.Import<G, K>['names']>;
+			readonly names?: gate.In<G, features.ImportLists, importLists.Statement.Import<G, K>['names']>;
 			readonly static?: gate.In<G, features.StaticImports, staticImports.Statement.Import<G, K>['static']>;
 			readonly typeOnly?: gate.In<G, features.TypeOnlyImports, typeOnlyImports.Statement.Import<G, K>['typeOnly']>;
 		}
@@ -5784,11 +6081,6 @@ declare module './statement.ts' {
 				>;
 				readonly async?: gate.In<G, features.AsyncIteration, asyncIteration.Statement.Loop.ForEach<G, K>['async']>;
 				readonly define?: gate.In<G, features.GoStatements, goStatements.Statement.Loop.ForEach<G, K>['define']>;
-				readonly iterable?: gate.In<
-					G,
-					features.ForEachTargets,
-					forEachTargets.Statement.Loop.ForEach<G, K>['iterable']
-				>;
 				readonly key?: gate.In<G, features.GoStatements, goStatements.Statement.Loop.ForEach<G, K>['key']>;
 				readonly label?: gate.In<G, features.LoopLabels, loopLabels.Statement.Loop.ForEach<G, K>['label']>;
 				readonly target?: gate.In<G, features.ForEachTargets, forEachTargets.Statement.Loop.ForEach<G, K>['target']>;
@@ -5984,7 +6276,17 @@ declare module './type.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'type.element.attributed'> = 'type.element.attributed'
 			> extends attributedTypes.Type.Element.Attributed<G, K> {}
-			type Any<G extends GrammarMap> = V.Type.Element.Attributed<G>;
+			interface Dimension<
+				G extends GrammarMap,
+				K extends gate.Under<'type.element.dimension'> = 'type.element.dimension'
+			> extends arrayDimensions.Type.Element.Dimension<G, K> {
+				readonly length?: gate.In<
+					G,
+					features.ArrayCreationExpressions,
+					arrayCreationExpressions.Type.Element.Dimension<G, K>['length']
+				>;
+			}
+			type Any<G extends GrammarMap> = V.Type.Element.Attributed<G> | V.Type.Element.Dimension<G>;
 		}
 		namespace Expression {
 			namespace Binary {
@@ -6020,7 +6322,13 @@ declare module './type.ts' {
 				interface List<
 					G extends GrammarMap,
 					K extends gate.Under<'type.expression.collection.list'> = 'type.expression.collection.list'
-				> extends staticTypes.Type.Expression.Collection.List<G, K> {}
+				> extends staticTypes.Type.Expression.Collection.List<G, K> {
+					readonly attributes?: gate.In<
+						G,
+						features.ArrayDimensions,
+						arrayDimensions.Type.Expression.Collection.List<G, K>['attributes']
+					>;
+				}
 				namespace List {
 					interface Sized<
 						G extends GrammarMap,
@@ -6284,7 +6592,7 @@ declare module './type.ts' {
 					| V.Type.Primitive.Floating.Float32<G>
 					| V.Type.Primitive.Floating.Float64<G>;
 			}
-			type Integral<G extends GrammarMap> = primitiveSizedNumberTypes.Type.Primitive.Integral<G>;
+			type Integral<G extends GrammarMap> = primitiveIntegerTypes.Type.Primitive.Integral<G>;
 			namespace Integral {
 				type Int128<G extends GrammarMap> = primitiveWideIntegerTypes.Type.Primitive.Integral.Int128<G>;
 				type Int16<G extends GrammarMap> = primitiveSizedNumberTypes.Type.Primitive.Integral.Int16<G>;
@@ -6344,6 +6652,10 @@ declare module './type.ts' {
 			K extends gate.Under<'type.template'> = 'type.template'
 		> extends typeAlgebra.Type.Template<G, K> {}
 		type Union<G extends GrammarMap> = gate.In<G, features.UnionTypes, V.Type.Expression.Binary.Logical.Or<G>>;
+		interface Wildcard<
+			G extends GrammarMap,
+			K extends gate.Under<'type.wildcard'> = 'type.wildcard'
+		> extends wildcardTypes.Type.Wildcard<G, K> {}
 		type Any<G extends GrammarMap> =
 			| V.Type<G>
 			| V.Type.Abstract<G>
@@ -6356,6 +6668,7 @@ declare module './type.ts' {
 			| V.Type.Dynamic<G>
 			| V.Type.Dynamic.Bare<G>
 			| V.Type.Element.Attributed<G>
+			| V.Type.Element.Dimension<G>
 			| V.Type.Expression<G>
 			| V.Type.Expression.Binary.Logical.And<G>
 			| V.Type.Expression.Binary.Logical.Or<G>
@@ -6421,7 +6734,8 @@ declare module './type.ts' {
 			| V.Type.Receiver<G>
 			| V.Type.Rest<G>
 			| V.Type.Template<G>
-			| V.Type.Union<G>;
+			| V.Type.Union<G>
+			| V.Type.Wildcard<G>;
 	}
 }
 
@@ -6710,6 +7024,21 @@ declare module './map.ts' {
 			G,
 			features.JavaDeclarations,
 			V.Declaration.Member.Constructor.Compact<G>
+		>;
+		readonly 'declaration.member.constructor.compact.private': gate.In<
+			G,
+			features.JavaDeclarations,
+			V.Declaration.Member.Constructor.Compact.Private<G>
+		>;
+		readonly 'declaration.member.constructor.compact.protected': gate.In<
+			G,
+			features.JavaDeclarations,
+			V.Declaration.Member.Constructor.Compact.Protected<G>
+		>;
+		readonly 'declaration.member.constructor.compact.public': gate.In<
+			G,
+			features.JavaDeclarations,
+			V.Declaration.Member.Constructor.Compact.Public<G>
 		>;
 		readonly 'declaration.member.constructor.private': gate.In<
 			G,
@@ -7172,11 +7501,53 @@ declare module './map.ts' {
 			features.ForeignFunctionInterface,
 			V.Declaration.Parameter.Variadic<G>
 		>;
+		readonly 'declaration.parameter.variadic.constant': gate.In<
+			G,
+			features.ConstantParameters,
+			V.Declaration.Parameter.Variadic.Constant<G>
+		>;
 		readonly 'declaration.type.class': gate.In<G, features.Classes, V.Declaration.Type.Class<G>>;
+		readonly 'declaration.type.class.private': gate.In<G, features.TypeVisibility, V.Declaration.Type.Class.Private<G>>;
+		readonly 'declaration.type.class.protected': gate.In<
+			G,
+			features.TypeVisibility,
+			V.Declaration.Type.Class.Protected<G>
+		>;
+		readonly 'declaration.type.class.public': gate.In<G, features.TypeVisibility, V.Declaration.Type.Class.Public<G>>;
 		readonly 'declaration.type.class.record': gate.In<G, features.Records, V.Declaration.Type.Class.Record<G>>;
+		readonly 'declaration.type.class.record.private': gate.In<
+			G,
+			features.TypeVisibility,
+			V.Declaration.Type.Class.Record.Private<G>
+		>;
+		readonly 'declaration.type.class.record.protected': gate.In<
+			G,
+			features.TypeVisibility,
+			V.Declaration.Type.Class.Record.Protected<G>
+		>;
+		readonly 'declaration.type.class.record.public': gate.In<
+			G,
+			features.TypeVisibility,
+			V.Declaration.Type.Class.Record.Public<G>
+		>;
 		readonly 'declaration.type.definition': gate.In<G, features.GoDeclarations, V.Declaration.Type.Definition<G>>;
+		readonly 'declaration.type.definition.private': gate.In<
+			G,
+			features.GoDeclarations,
+			V.Declaration.Type.Definition.Private<G>
+		>;
+		readonly 'declaration.type.definition.public': gate.In<
+			G,
+			features.GoDeclarations,
+			V.Declaration.Type.Definition.Public<G>
+		>;
 		readonly 'declaration.type.enum': gate.In<G, features.Enumerations, V.Declaration.Type.Enum<G>>;
 		readonly 'declaration.type.enum.private': gate.In<G, features.ModuleVisibility, V.Declaration.Type.Enum.Private<G>>;
+		readonly 'declaration.type.enum.protected': gate.In<
+			G,
+			features.TypeVisibility,
+			V.Declaration.Type.Enum.Protected<G>
+		>;
 		readonly 'declaration.type.enum.public': gate.In<G, features.ModuleVisibility, V.Declaration.Type.Enum.Public<G>>;
 		readonly 'declaration.type.enum.public.internal': gate.In<
 			G,
@@ -7198,6 +7569,36 @@ declare module './map.ts' {
 			G,
 			features.JavaDeclarations,
 			V.Declaration.Type.Interface.Annotation<G>
+		>;
+		readonly 'declaration.type.interface.annotation.private': gate.In<
+			G,
+			features.JavaDeclarations,
+			V.Declaration.Type.Interface.Annotation.Private<G>
+		>;
+		readonly 'declaration.type.interface.annotation.protected': gate.In<
+			G,
+			features.JavaDeclarations,
+			V.Declaration.Type.Interface.Annotation.Protected<G>
+		>;
+		readonly 'declaration.type.interface.annotation.public': gate.In<
+			G,
+			features.JavaDeclarations,
+			V.Declaration.Type.Interface.Annotation.Public<G>
+		>;
+		readonly 'declaration.type.interface.private': gate.In<
+			G,
+			features.InterfaceVisibility,
+			V.Declaration.Type.Interface.Private<G>
+		>;
+		readonly 'declaration.type.interface.protected': gate.In<
+			G,
+			features.TypeVisibility,
+			V.Declaration.Type.Interface.Protected<G>
+		>;
+		readonly 'declaration.type.interface.public': gate.In<
+			G,
+			features.InterfaceVisibility,
+			V.Declaration.Type.Interface.Public<G>
 		>;
 		readonly 'declaration.type.interface.trait': gate.In<G, features.Traits, V.Declaration.Type.Interface.Trait<G>>;
 		readonly 'declaration.type.interface.trait.private': gate.In<
@@ -7719,6 +8120,7 @@ declare module './map.ts' {
 		readonly 'expression.sequence': gate.In<G, features.JavaScriptExpressions, V.Expression.Sequence<G>>;
 		readonly 'expression.slice': gate.In<G, features.SliceExpressions, V.Expression.Slice<G>>;
 		readonly 'expression.subscript': V.Expression.Subscript<G>;
+		readonly 'expression.switch': gate.In<G, features.SwitchExpressions, V.Expression.Switch<G>>;
 		readonly 'expression.unary': V.Expression.Unary<G>;
 		readonly 'expression.unary.bitwise_not': gate.In<
 			G,
@@ -7757,6 +8159,7 @@ declare module './map.ts' {
 		readonly 'literal.null.undefined': gate.In<G, features.UndefinedValue, V.Literal.Null.Undefined<G>>;
 		readonly 'literal.number': V.Literal.Number<G>;
 		readonly 'literal.number.float': V.Literal.Number.Float<G>;
+		readonly 'literal.number.float.hex': gate.In<G, features.HexadecimalFloats, V.Literal.Number.Float.Hex<G>>;
 		readonly 'literal.number.float.leading_point': gate.In<
 			G,
 			features.LiteralFacets,
@@ -7794,6 +8197,21 @@ declare module './map.ts' {
 			G,
 			features.ComplexNumbers,
 			V.Literal.Number.Integer.Imaginary<G>
+		>;
+		readonly 'literal.number.integer.imaginary.binary': gate.In<
+			G,
+			features.ImaginaryIntegerRadixes,
+			V.Literal.Number.Integer.Imaginary.Binary<G>
+		>;
+		readonly 'literal.number.integer.imaginary.hex': gate.In<
+			G,
+			features.ImaginaryIntegerRadixes,
+			V.Literal.Number.Integer.Imaginary.Hex<G>
+		>;
+		readonly 'literal.number.integer.imaginary.octal': gate.In<
+			G,
+			features.ImaginaryIntegerRadixes,
+			V.Literal.Number.Integer.Imaginary.Octal<G>
 		>;
 		readonly 'literal.number.integer.octal': V.Literal.Number.Integer.Octal<G>;
 		readonly 'literal.number.negative': V.Literal.Number.Negative<G>;
@@ -8169,6 +8587,7 @@ declare module './map.ts' {
 		readonly 'type.dynamic': gate.In<G, features.SystemsTypes, V.Type.Dynamic<G>>;
 		readonly 'type.dynamic.bare': gate.In<G, features.BareTraitObjects, V.Type.Dynamic.Bare<G>>;
 		readonly 'type.element.attributed': gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>;
+		readonly 'type.element.dimension': gate.In<G, features.ArrayDimensions, V.Type.Element.Dimension<G>>;
 		readonly 'type.expression': V.Type.Expression<G>;
 		readonly 'type.expression.binary.logical.and': gate.In<
 			G,
@@ -8257,7 +8676,7 @@ declare module './map.ts' {
 			features.PrimitiveTypes,
 			V.Type.Primitive.Floating.Float64<G>
 		>;
-		readonly 'type.primitive.integral': gate.In<G, features.PrimitiveSizedNumberTypes, V.Type.Primitive.Integral<G>>;
+		readonly 'type.primitive.integral': gate.In<G, features.PrimitiveIntegerTypes, V.Type.Primitive.Integral<G>>;
 		readonly 'type.primitive.integral.int128': gate.In<
 			G,
 			features.PrimitiveWideIntegerTypes,
@@ -8299,13 +8718,14 @@ declare module './map.ts' {
 		readonly 'type.receiver': gate.In<G, features.TypedReceivers, V.Type.Receiver<G>>;
 		readonly 'type.rest': gate.In<G, features.UnionTypes, V.Type.Rest<G>>;
 		readonly 'type.template': gate.In<G, features.TypeAlgebra, V.Type.Template<G>>;
+		readonly 'type.wildcard': gate.In<G, features.WildcardTypes, V.Type.Wildcard<G>>;
 	}
 }
 
 declare module './utils.ts' {
 	interface FlagFeatures {
 		readonly attribute: { readonly inner: features.RustDeclarations };
-		readonly 'clause.catch': { readonly group: object };
+		readonly 'clause.catch': { readonly final: features.JavaStatements; readonly group: object };
 		readonly 'clause.comprehension.for': { readonly async: features.AsyncContexts; readonly trailingComma: object };
 		readonly 'clause.export.specifier': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'clause.module.requires': { readonly static: object; readonly transitive: object };
@@ -8557,6 +8977,9 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.constructor': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.compact': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.compact.private': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.compact.protected': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.compact.public': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.private': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.protected': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.public': { readonly async: features.AsyncContexts };
@@ -9425,12 +9848,46 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly readonly: features.ReadonlyMembers;
 		};
+		readonly 'declaration.parameter.variadic.constant': {
+			readonly mutable: features.RustDeclarations;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+		};
 		readonly 'declaration.type.class': {
 			readonly abstract: features.AbstractClasses;
 			readonly ambient: features.AmbientDeclarations;
 			readonly final: features.FinalClasses;
 			readonly nonSealed: features.JavaDeclarations;
 			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.class.private': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly final: features.FinalClasses;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.class.protected': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly final: features.FinalClasses;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.class.public': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly final: features.FinalClasses;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
 			readonly strictfp: features.JavaDeclarations;
 		};
 		readonly 'declaration.type.class.record': {
@@ -9439,25 +9896,70 @@ declare module './utils.ts' {
 			readonly final: features.FinalClasses;
 			readonly nonSealed: features.JavaDeclarations;
 			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
 			readonly strictfp: features.JavaDeclarations;
 		};
-		readonly 'declaration.type.enum': { readonly ambient: features.AmbientDeclarations; readonly const: object };
+		readonly 'declaration.type.class.record.private': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly final: features.FinalClasses;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.class.record.protected': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly final: features.FinalClasses;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.class.record.public': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly final: features.FinalClasses;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.enum': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly const: object;
+			readonly strictfp: features.JavaDeclarations;
+		};
 		readonly 'declaration.type.enum.private': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly const: object;
+			readonly strictfp: features.JavaDeclarations;
 		};
-		readonly 'declaration.type.enum.public': { readonly ambient: features.AmbientDeclarations; readonly const: object };
+		readonly 'declaration.type.enum.protected': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly const: object;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.enum.public': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly const: object;
+			readonly strictfp: features.JavaDeclarations;
+		};
 		readonly 'declaration.type.enum.public.internal': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly const: object;
+			readonly strictfp: features.JavaDeclarations;
 		};
 		readonly 'declaration.type.enum.public.parent': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly const: object;
+			readonly strictfp: features.JavaDeclarations;
 		};
 		readonly 'declaration.type.enum.public.restricted': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly const: object;
+			readonly strictfp: features.JavaDeclarations;
 		};
 		readonly 'declaration.type.interface': {
 			readonly ambient: features.AmbientDeclarations;
@@ -9466,6 +9968,42 @@ declare module './utils.ts' {
 			readonly strictfp: features.JavaDeclarations;
 		};
 		readonly 'declaration.type.interface.annotation': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.interface.annotation.private': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.interface.annotation.protected': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.interface.annotation.public': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.interface.private': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.interface.protected': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.interface.public': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly nonSealed: features.JavaDeclarations;
 			readonly sealed: features.JavaDeclarations;
@@ -9646,6 +10184,10 @@ declare module './utils.ts' {
 		readonly 'expression.update.decrement': { readonly prefix: object };
 		readonly 'expression.update.increment': { readonly prefix: object };
 		readonly 'literal.character': { readonly byte: object };
+		readonly 'literal.number.float': { readonly imaginary: features.ComplexNumbers };
+		readonly 'literal.number.float.hex': { readonly imaginary: features.ComplexNumbers };
+		readonly 'literal.number.float.leading_point': { readonly imaginary: features.ComplexNumbers };
+		readonly 'literal.number.float.scientific': { readonly imaginary: features.ComplexNumbers };
 		readonly 'pattern.declaration.variable': {
 			readonly byReference: features.RustDeclarations;
 			readonly exclusive: features.RustDeclarations;

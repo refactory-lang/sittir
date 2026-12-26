@@ -429,6 +429,28 @@ export const pathOf228 = (node: any): any => {
 	return 'expression.call';
 };
 
+export const pathOf230 = (node: any): any => {
+	const node_content = node.content();
+	const node_content_items = presentItems(node_content);
+	const held0 =
+		node_content_items.some((item0: any) => valueText(item0, fixedText) === 'str') &&
+		node_content_items.some((item0: any) => valueKind(item0) === 1);
+	if (held0) return 'type.primitive.string';
+	const held1 =
+		node_content_items.some((item0: any) => valueText(item0, fixedText) === 'bool') &&
+		node_content_items.some((item0: any) => valueKind(item0) === 1);
+	if (held1) return 'type.primitive.boolean';
+	const held2 =
+		node_content_items.some((item0: any) => valueText(item0, fixedText) === 'float') &&
+		node_content_items.some((item0: any) => valueKind(item0) === 1);
+	if (held2) return 'type.primitive.floating.float64';
+	const held3 =
+		node_content_items.some((item0: any) => valueText(item0, fixedText) === 'int') &&
+		node_content_items.some((item0: any) => valueKind(item0) === 1);
+	if (held3) return 'type.primitive.integral';
+	return undefined;
+};
+
 export const pathOf232 = (node: any): any => {
 	const node_type = node.type();
 	const node_type_items = presentItems(node_type);

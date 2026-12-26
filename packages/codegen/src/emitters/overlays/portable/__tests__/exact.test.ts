@@ -55,9 +55,8 @@ describe('exactSetsOf', () => {
 		expect(setAt('attribute', 'path').kinds).toEqual(['identifier', 'identifier.qualified']);
 	});
 
-	it('makes a kind with a modifier no arm builds a raw arm with reason modifiers, in the per-kind group', () => {
-		const arm = setAt('type.expression.collection.list.sized', 'length').raw.find((candidate) => candidate.kind === 'char_literal_plain');
-		expect(arm?.reasons).toContain('modifiers');
+	it('keeps a kind whose modifier its arm builds out of raw, and puts one whose modifier no arm builds in the per-kind group', () => {
+		expect(setAt('type.expression.collection.list.sized', 'length').raw.map((arm) => arm.kind)).not.toContain('char_literal_plain');
 		expect(rawGroupOf(['modifiers'])).toBe('kind');
 	});
 
@@ -97,6 +96,12 @@ describe('exactSetsOf', () => {
 		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
 		expect(setIn(python, 'declaration.variable', 'name').kinds).toContain('pattern.expression.collection.tuple');
 	});
+
+	it("keeps a capture to the kinds it names where the claim's test finds another kind in the same list: a native method's annotations", async () => {
+		const java = await exactOf('java');
+		expect(setIn(java, 'declaration.member.method', 'attributes').kinds).toEqual(['attribute']);
+		expect(setIn(java, 'declaration.member.method', 'extern').kinds).toEqual(['modifier.extern']);
+	}, FULL_PIPELINE_TIMEOUT);
 
 	it("takes no route its claim's own tests rule out on the way: a member call's callee is a member, a qualified call's a qualified name", () => {
 		expect(setAt('expression.call.member', 'callee').kinds).toEqual(['expression.member']);

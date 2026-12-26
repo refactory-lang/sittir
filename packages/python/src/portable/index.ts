@@ -866,6 +866,7 @@ export interface PortableIds {
 		| TSKindId.String
 		| TSKindId.StringFragment
 		| TSKindId.True
+		| TSKindId.Type
 		| TSKindId.UnionType;
 	'type.constrained': TSKindId.ConstrainedType;
 	'type.expression': TSKindId.GenericType | TSKindId.UnionType;
@@ -906,6 +907,12 @@ export interface PortableIds {
 		| TSKindId.String
 		| TSKindId.StringFragment
 		| TSKindId.True;
+	'type.primitive': TSKindId.Type;
+	'type.primitive.boolean': TSKindId.Type;
+	'type.primitive.floating': TSKindId.Type;
+	'type.primitive.floating.float64': TSKindId.Type;
+	'type.primitive.integral': TSKindId.Type;
+	'type.primitive.string': TSKindId.Type;
 	'type.rest': TSKindId.SplatType;
 	'type.union': TSKindId.UnionType;
 }
@@ -1152,7 +1159,7 @@ export interface PortableTexts {
 	'statement.return': never;
 	'statement.throw': never;
 	'statement.try': never;
-	type: never;
+	type: 'bool' | 'float' | 'int' | 'str';
 	'type.constrained': never;
 	'type.expression': never;
 	'type.expression.binary': never;
@@ -1162,6 +1169,12 @@ export interface PortableTexts {
 	'type.expression.instantiation.nullable': never;
 	'type.identifier': never;
 	'type.literal': never;
+	'type.primitive': 'bool' | 'float' | 'int' | 'str';
+	'type.primitive.boolean': 'bool';
+	'type.primitive.floating': 'float';
+	'type.primitive.floating.float64': 'float';
+	'type.primitive.integral': 'int';
+	'type.primitive.string': 'str';
 	'type.rest': never;
 	'type.union': never;
 }
@@ -1777,6 +1790,7 @@ export interface PortableKindsAt {
 		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
 		readonly literal: PortableKindsAt['type.literal'];
+		readonly primitive: PortableKindsAt['type.primitive'];
 		readonly rest: PortableKindsAt['type.rest'];
 		readonly union: PortableKindsAt['type.union'];
 	};
@@ -1802,6 +1816,21 @@ export interface PortableKindsAt {
 	'type.expression.instantiation.nullable': { readonly $path: 'type.expression.instantiation.nullable' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
 	'type.literal': { readonly $namespace: 'type.literal' };
+	'type.primitive': {
+		readonly $path: 'type.primitive';
+		readonly boolean: PortableKindsAt['type.primitive.boolean'];
+		readonly floating: PortableKindsAt['type.primitive.floating'];
+		readonly integral: PortableKindsAt['type.primitive.integral'];
+		readonly string: PortableKindsAt['type.primitive.string'];
+	};
+	'type.primitive.boolean': { readonly $path: 'type.primitive.boolean' };
+	'type.primitive.floating': {
+		readonly $path: 'type.primitive.floating';
+		readonly float64: PortableKindsAt['type.primitive.floating.float64'];
+	};
+	'type.primitive.floating.float64': { readonly $path: 'type.primitive.floating.float64' };
+	'type.primitive.integral': { readonly $path: 'type.primitive.integral' };
+	'type.primitive.string': { readonly $path: 'type.primitive.string' };
 	'type.rest': { readonly $path: 'type.rest' };
 	'type.union': { readonly $namespace: 'type.union' };
 }
@@ -3425,6 +3454,7 @@ export interface PortableIsAt {
 		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
 		readonly literal: PortableIsAt['type.literal'];
+		readonly primitive: PortableIsAt['type.primitive'];
 		readonly rest: PortableIsAt['type.rest'];
 		readonly union: PortableIsAt['type.union'];
 	};
@@ -3480,6 +3510,47 @@ export interface PortableIsAt {
 		PortableTexts['type.identifier']
 	> & {};
 	'type.literal': PortableGuard<PortableIds['type.literal'], PythonNode, TSKindId, PortableTexts['type.literal']> & {};
+	'type.primitive': PortableGuard<
+		PortableIds['type.primitive'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive']
+	> & {
+		readonly boolean: PortableIsAt['type.primitive.boolean'];
+		readonly floating: PortableIsAt['type.primitive.floating'];
+		readonly integral: PortableIsAt['type.primitive.integral'];
+		readonly string: PortableIsAt['type.primitive.string'];
+	};
+	'type.primitive.boolean': PortableGuard<
+		PortableIds['type.primitive.boolean'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive.boolean']
+	> & {};
+	'type.primitive.floating': PortableGuard<
+		PortableIds['type.primitive.floating'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive.floating']
+	> & { readonly float64: PortableIsAt['type.primitive.floating.float64'] };
+	'type.primitive.floating.float64': PortableGuard<
+		PortableIds['type.primitive.floating.float64'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive.floating.float64']
+	> & {};
+	'type.primitive.integral': PortableGuard<
+		PortableIds['type.primitive.integral'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral']
+	> & {};
+	'type.primitive.string': PortableGuard<
+		PortableIds['type.primitive.string'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive.string']
+	> & {};
 	'type.rest': PortableGuard<PortableIds['type.rest'], PythonNode, TSKindId, PortableTexts['type.rest']> & {};
 	'type.union': PortableGuard<PortableIds['type.union'], PythonNode, TSKindId, PortableTexts['type.union']> & {};
 }
@@ -3537,6 +3608,15 @@ declare module '../types.js' {
 	interface ExpressionStatementTuple {
 		readonly __modifiers__?: 'trailingComma';
 	}
+	interface FloatLeadingPoint {
+		readonly __modifiers__?: 'imaginary';
+	}
+	interface FloatPoint {
+		readonly __modifiers__?: 'imaginary';
+	}
+	interface FloatScientific {
+		readonly __modifiers__?: 'imaginary';
+	}
 	interface ForInClause {
 		readonly __modifiers__?: 'async' | 'trailingComma';
 	}
@@ -3574,91 +3654,103 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly content: 'suppressNewline' };
 	}
 	interface Chevron {
-		readonly __slotModifiers__?: { readonly expression: 'privateName' };
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
 	interface AssertStatement {
-		readonly __slotModifiers__?: { readonly condition: 'privateName'; readonly message: 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly condition: 'imaginary' | 'privateName';
+			readonly message: 'imaginary' | 'privateName';
+		};
 	}
 	interface ExpressionStatement {
-		readonly __slotModifiers__?: { readonly content: 'privateName' | 'trailingComma' };
+		readonly __slotModifiers__?: { readonly content: 'imaginary' | 'privateName' | 'trailingComma' };
 	}
 	interface NamedExpression {
-		readonly __slotModifiers__?: { readonly right: 'privateName' };
+		readonly __slotModifiers__?: { readonly right: 'imaginary' | 'privateName' };
 	}
 	interface ReturnStatement {
-		readonly __slotModifiers__?: { readonly expressions: 'privateName' | 'trailingComma' };
+		readonly __slotModifiers__?: { readonly expressions: 'imaginary' | 'privateName' | 'trailingComma' };
 	}
 	interface DeleteStatement {
-		readonly __slotModifiers__?: { readonly expressions: 'privateName' | 'trailingComma' };
+		readonly __slotModifiers__?: { readonly expressions: 'imaginary' | 'privateName' | 'trailingComma' };
 	}
 	interface RaiseStatement {
 		readonly __slotModifiers__?: {
-			readonly expressions: 'privateName' | 'trailingComma';
-			readonly cause: 'privateName';
+			readonly expressions: 'imaginary' | 'privateName' | 'trailingComma';
+			readonly cause: 'imaginary' | 'privateName';
 		};
 	}
 	interface IfStatement {
-		readonly __slotModifiers__?: { readonly condition: 'privateName' };
+		readonly __slotModifiers__?: { readonly condition: 'imaginary' | 'privateName' };
 	}
 	interface ElifClause {
-		readonly __slotModifiers__?: { readonly condition: 'privateName' };
+		readonly __slotModifiers__?: { readonly condition: 'imaginary' | 'privateName' };
 	}
 	interface MatchStatement {
-		readonly __slotModifiers__?: { readonly subject: 'privateName' | 'trailingComma' };
+		readonly __slotModifiers__?: { readonly subject: 'imaginary' | 'privateName' | 'trailingComma' };
 	}
 	interface ForStatement {
-		readonly __slotModifiers__?: { readonly target: 'privateName'; readonly iterable: 'privateName' | 'trailingComma' };
+		readonly __slotModifiers__?: {
+			readonly target: 'privateName';
+			readonly iterable: 'imaginary' | 'privateName' | 'trailingComma';
+		};
 	}
 	interface WhileStatement {
-		readonly __slotModifiers__?: { readonly condition: 'privateName' };
+		readonly __slotModifiers__?: { readonly condition: 'imaginary' | 'privateName' };
 	}
 	interface TryStatement {
 		readonly __slotModifiers__?: { readonly handlers: 'group' };
 	}
 	interface WithItem {
-		readonly __slotModifiers__?: { readonly value: 'privateName' };
+		readonly __slotModifiers__?: { readonly value: 'imaginary' | 'privateName' };
 	}
 	interface ListSplat {
-		readonly __slotModifiers__?: { readonly expression: 'privateName' };
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
 	interface DictionarySplat {
-		readonly __slotModifiers__?: { readonly expression: 'privateName' };
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
 	interface ExecStatement {
-		readonly __slotModifiers__?: { readonly globals: 'privateName'; readonly locals: 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly globals: 'imaginary' | 'privateName';
+			readonly locals: 'imaginary' | 'privateName';
+		};
 	}
 	interface DecoratedDefinition {
 		readonly __slotModifiers__?: { readonly definition: 'async' };
 	}
 	interface Decorator {
-		readonly __slotModifiers__?: { readonly expression: 'privateName' };
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
 	interface Block {
 		readonly __slotModifiers__?: { readonly statements: 'async' };
 	}
 	interface ExpressionList {
-		readonly __slotModifiers__?: { readonly elements: 'privateName' };
+		readonly __slotModifiers__?: { readonly elements: 'imaginary' | 'privateName' };
 	}
 	interface SimplePattern {
-		readonly __slotModifiers__?: { readonly content: 'negative' };
+		readonly __slotModifiers__?: { readonly content: 'imaginary' | 'negative' };
 	}
 	interface UnionPattern {
-		readonly __slotModifiers__?: { readonly patterns: 'negative' };
+		readonly __slotModifiers__?: { readonly patterns: 'imaginary' | 'negative' };
 	}
 	interface KeyValuePattern {
-		readonly __slotModifiers__?: { readonly key: 'negative' };
+		readonly __slotModifiers__?: { readonly key: 'imaginary' | 'negative' };
 	}
 	interface KeywordPattern {
-		readonly __slotModifiers__?: { readonly pattern: 'negative' };
+		readonly __slotModifiers__?: { readonly pattern: 'imaginary' | 'negative' };
+	}
+	interface ComplexPattern {
+		readonly __slotModifiers__?: { readonly left: 'imaginary'; readonly right: 'imaginary' };
 	}
 	interface Patterns {
 		readonly __slotModifiers__?: { readonly items: 'privateName' };
 	}
 	interface DefaultParameter {
-		readonly __slotModifiers__?: { readonly default: 'privateName' };
+		readonly __slotModifiers__?: { readonly default: 'imaginary' | 'privateName' };
 	}
 	interface TypedDefaultParameter {
-		readonly __slotModifiers__?: { readonly default: 'privateName' };
+		readonly __slotModifiers__?: { readonly default: 'imaginary' | 'privateName' };
 	}
 	interface SpreadPattern {
 		readonly __slotModifiers__?: { readonly pattern: 'privateName' };
@@ -3667,149 +3759,176 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly pattern: 'privateName' };
 	}
 	interface AsPattern {
-		readonly __slotModifiers__?: { readonly expression: 'privateName' };
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
 	interface NotOperator {
-		readonly __slotModifiers__?: { readonly argument: 'privateName' };
+		readonly __slotModifiers__?: { readonly argument: 'imaginary' | 'privateName' };
 	}
 	interface BooleanOperator {
-		readonly __slotModifiers__?: { readonly left: 'privateName'; readonly right: 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly left: 'imaginary' | 'privateName';
+			readonly right: 'imaginary' | 'privateName';
+		};
 	}
 	interface BinaryOperator {
-		readonly __slotModifiers__?: { readonly left: 'privateName'; readonly right: 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly left: 'imaginary' | 'privateName';
+			readonly right: 'imaginary' | 'privateName';
+		};
 	}
 	interface UnaryOperator {
-		readonly __slotModifiers__?: { readonly argument: 'privateName' };
+		readonly __slotModifiers__?: { readonly argument: 'imaginary' | 'privateName' };
 	}
 	interface ComparisonOperator {
-		readonly __slotModifiers__?: { readonly left: 'privateName' };
+		readonly __slotModifiers__?: { readonly left: 'imaginary' | 'privateName' };
 	}
 	interface LambdaExpression {
-		readonly __slotModifiers__?: { readonly body: 'privateName' };
+		readonly __slotModifiers__?: { readonly body: 'imaginary' | 'privateName' };
 	}
 	interface AugmentedAssignment {
-		readonly __slotModifiers__?: { readonly left: 'privateName'; readonly right: 'privateName' | 'trailingComma' };
+		readonly __slotModifiers__?: {
+			readonly left: 'privateName';
+			readonly right: 'imaginary' | 'privateName' | 'trailingComma';
+		};
 	}
 	interface BareTuplePattern {
 		readonly __slotModifiers__?: { readonly elements: 'privateName' };
 	}
 	interface Yield {
-		readonly __slotModifiers__?: { readonly content: 'privateName' | 'trailingComma' };
+		readonly __slotModifiers__?: { readonly content: 'imaginary' | 'privateName' | 'trailingComma' };
 	}
 	interface Attribute {
-		readonly __slotModifiers__?: { readonly object: 'privateName' };
+		readonly __slotModifiers__?: { readonly object: 'imaginary' | 'privateName' };
 	}
 	interface Subscript {
-		readonly __slotModifiers__?: { readonly object: 'privateName'; readonly index: 'trailingComma' };
+		readonly __slotModifiers__?: { readonly object: 'imaginary' | 'privateName'; readonly index: 'trailingComma' };
 	}
 	interface Slice {
-		readonly __slotModifiers__?: { readonly start: 'privateName'; readonly stop: 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly start: 'imaginary' | 'privateName';
+			readonly stop: 'imaginary' | 'privateName';
+		};
 	}
 	interface Call {
-		readonly __slotModifiers__?: { readonly callee: 'privateName' };
+		readonly __slotModifiers__?: { readonly callee: 'imaginary' | 'privateName' };
 	}
 	interface Type {
-		readonly __slotModifiers__?: { readonly content: 'privateName' };
+		readonly __slotModifiers__?: { readonly content: 'imaginary' | 'privateName' };
 	}
 	interface SplatType {
-		readonly __slotModifiers__?: { readonly type: 'privateName' };
+		readonly __slotModifiers__?: { readonly type: 'imaginary' | 'privateName' };
 	}
 	interface UnionType {
-		readonly __slotModifiers__?: { readonly types: 'privateName' };
+		readonly __slotModifiers__?: { readonly types: 'imaginary' | 'privateName' };
 	}
 	interface KeywordArgument {
-		readonly __slotModifiers__?: { readonly value: 'privateName' };
+		readonly __slotModifiers__?: { readonly value: 'imaginary' | 'privateName' };
 	}
 	interface Pair {
-		readonly __slotModifiers__?: { readonly key: 'privateName'; readonly value: 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly key: 'imaginary' | 'privateName';
+			readonly value: 'imaginary' | 'privateName';
+		};
 	}
 	interface ListComprehension {
-		readonly __slotModifiers__?: { readonly body: 'privateName' };
+		readonly __slotModifiers__?: { readonly body: 'imaginary' | 'privateName' };
 	}
 	interface SetComprehension {
-		readonly __slotModifiers__?: { readonly body: 'privateName' };
+		readonly __slotModifiers__?: { readonly body: 'imaginary' | 'privateName' };
 	}
 	interface GeneratorExpression {
-		readonly __slotModifiers__?: { readonly body: 'privateName' };
+		readonly __slotModifiers__?: { readonly body: 'imaginary' | 'privateName' };
 	}
 	interface ParenthesizedExpression {
-		readonly __slotModifiers__?: { readonly expression: 'privateName' };
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
 	interface CollectionElements {
-		readonly __slotModifiers__?: { readonly items: 'privateName' };
+		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
 	}
 	interface ForInClause {
-		readonly __slotModifiers__?: { readonly target: 'privateName'; readonly iterables: 'privateName' };
+		readonly __slotModifiers__?: { readonly target: 'privateName'; readonly iterables: 'imaginary' | 'privateName' };
 	}
 	interface IfClause {
-		readonly __slotModifiers__?: { readonly condition: 'privateName' };
+		readonly __slotModifiers__?: { readonly condition: 'imaginary' | 'privateName' };
 	}
 	interface ConditionalExpression {
 		readonly __slotModifiers__?: {
-			readonly consequence: 'privateName';
-			readonly condition: 'privateName';
-			readonly alternative: 'privateName';
+			readonly consequence: 'imaginary' | 'privateName';
+			readonly condition: 'imaginary' | 'privateName';
+			readonly alternative: 'imaginary' | 'privateName';
 		};
 	}
 	interface String {
 		readonly __slotModifiers__?: { readonly contents: 'debug' };
 	}
 	interface Interpolation {
-		readonly __slotModifiers__?: { readonly expression: 'privateName' | 'trailingComma' };
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' | 'trailingComma' };
 	}
 	interface FormatSpecifier {
 		readonly __slotModifiers__?: { readonly elements: 'debug' };
 	}
 	interface Await {
-		readonly __slotModifiers__?: { readonly expression: 'privateName' };
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
 	interface ArgumentListElements {
-		readonly __slotModifiers__?: { readonly items: 'privateName' };
+		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
 	}
 	interface Subscripts {
-		readonly __slotModifiers__?: { readonly elements: 'privateName' };
+		readonly __slotModifiers__?: { readonly elements: 'imaginary' | 'privateName' };
 	}
 	interface SliceGroup {
-		readonly __slotModifiers__?: { readonly expression: 'privateName' };
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
 	interface TuplePatternElements {
 		readonly __slotModifiers__?: { readonly items: 'privateName' };
 	}
 	interface TupleElements {
-		readonly __slotModifiers__?: { readonly items: 'privateName' };
+		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
 	}
 	interface PrintArguments {
-		readonly __slotModifiers__?: { readonly items: 'privateName' };
+		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
 	}
 	interface PrintChevronArguments {
-		readonly __slotModifiers__?: { readonly items: 'privateName' };
+		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
 	}
 	interface ComprehensionClauses {
 		readonly __slotModifiers__?: { readonly contents: 'async' | 'trailingComma' };
 	}
+	interface SimplePatternNegative {
+		readonly __slotModifiers__?: { readonly value: 'imaginary' };
+	}
 	interface ExceptClauseExceptionNamed {
-		readonly __slotModifiers__?: { readonly value: 'privateName'; readonly alias: 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly value: 'imaginary' | 'privateName';
+			readonly alias: 'imaginary' | 'privateName';
+		};
 	}
 	interface ExceptClauseExceptionList {
-		readonly __slotModifiers__?: { readonly values: 'privateName' };
+		readonly __slotModifiers__?: { readonly values: 'imaginary' | 'privateName' };
 	}
 	interface AssignmentUntyped {
-		readonly __slotModifiers__?: { readonly name: 'privateName'; readonly value: 'privateName' | 'trailingComma' };
+		readonly __slotModifiers__?: {
+			readonly name: 'privateName';
+			readonly value: 'imaginary' | 'privateName' | 'trailingComma';
+		};
 	}
 	interface AssignmentUninitialized {
 		readonly __slotModifiers__?: { readonly name: 'privateName' };
 	}
 	interface AssignmentTyped {
-		readonly __slotModifiers__?: { readonly name: 'privateName'; readonly value: 'privateName' | 'trailingComma' };
+		readonly __slotModifiers__?: {
+			readonly name: 'privateName';
+			readonly value: 'imaginary' | 'privateName' | 'trailingComma';
+		};
 	}
 	interface ExpressionStatementTuple {
-		readonly __slotModifiers__?: { readonly elements: 'privateName' };
+		readonly __slotModifiers__?: { readonly elements: 'imaginary' | 'privateName' };
 	}
 	interface ComparisonOperatorComparator {
-		readonly __slotModifiers__?: { readonly primaryExpression: 'privateName' };
+		readonly __slotModifiers__?: { readonly primaryExpression: 'imaginary' | 'privateName' };
 	}
 	interface YieldFromClause {
-		readonly __slotModifiers__?: { readonly expression: 'privateName' };
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
 	interface ParenthesizedPattern {
 		readonly __slotModifiers__?: { readonly pattern: 'privateName' };
@@ -3821,9 +3940,9 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly definition: 'async' | 'privateName' };
 	}
 	interface AsPatternTarget {
-		readonly __slotModifiers__?: { readonly content: 'privateName' };
+		readonly __slotModifiers__?: { readonly content: 'imaginary' | 'privateName' };
 	}
 	interface FormatExpression {
-		readonly __slotModifiers__?: { readonly expression: 'privateName' | 'trailingComma' };
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' | 'trailingComma' };
 	}
 }

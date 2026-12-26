@@ -19,16 +19,7 @@ export namespace Declaration {
 					// claimed by t
 					readonly $path: K;
 					readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
-					readonly parameters: Slot<
-						G,
-						K,
-						'parameters',
-						| V.Declaration.Parameter<G>
-						| V.Declaration.Parameter.Private<G>
-						| V.Declaration.Parameter.Protected<G>
-						| V.Declaration.Parameter.Public<G>
-						| V.Declaration.Parameter.Receiver<G>
-					>[];
+					readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.Any<G>>[];
 				}
 			}
 		}
