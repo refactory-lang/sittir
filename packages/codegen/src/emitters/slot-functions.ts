@@ -190,9 +190,11 @@ export class SlotFunctions {
 		const slots = functions.filter((item) => item.kind === 'slotFunction');
 		const tagged = functions.filter((item) => item.kind === 'taggedFunction');
 		const results = [...tagged.flatMap(({ cases }) => cases.map(({ becomes }) => becomes)), ...slots.flatMap(({ config }) => config ?? [])];
+		const verifies = slots.some(({ fixed }) => fixed.some(({ refusedVerifying }) => refusedVerifying !== undefined));
 		const used = new Set<CoerceHelper>([
 			...(slots.length > 0 || named.has('_refuse') ? ['_refuse' as const] : []),
-			...(slots.some(({ fixed }) => fixed.some(({ becomes }) => becomes.result === 'refused')) ? ['_member' as const] : []),
+			...(verifies || slots.some(({ fixed }) => fixed.some(({ becomes }) => becomes?.result === 'refused')) ? ['_member' as const] : []),
+			...(verifies ? ['_memberVerified' as const] : []),
 			...(this.#words.size === 0 ? [] : ['_word' as const]),
 			...(results.some(({ result }) => result === 'text' || result === 'textOrConfig') ? ['_text' as const] : []),
 			...(results.some(({ result }) => result === 'constant') ? ['_constant' as const] : []),
@@ -208,6 +210,7 @@ export class SlotFunctions {
 				'TSKindId',
 				'isNodeValue',
 				'describeValue',
+				...(verifies ? ['currentHandle'] : []),
 				...(functions.some((item) => item.kind === 'itemFunction') ? ['isNodeOfKind'] : []),
 				...(functions.some((item) => item.kind === 'numberFunction') ? ['numberRefusal'] : [])
 			]
@@ -422,8 +425,9 @@ export class SlotFunctions {
 			const refused = refusedWord || ('result' in becomes && becomes.result === 'refused');
 			const member = refusedMembers.get(candidate);
 			if (refused) return member === undefined ? [] : [{ text: candidate, becomes: { result: 'refused', member } }];
-			if (rule !== undefined && rule.check.values === undefined) return [];
-			return 'lexed' in becomes || becomes === text ? [] : [{ text: candidate, becomes }];
+			const own = (rule !== undefined && rule.check.values === undefined) || 'lexed' in becomes || becomes === text ? {} : { becomes };
+			if (member !== undefined) return [{ text: candidate, ...own, refusedVerifying: member }];
+			return 'becomes' in own ? [{ text: candidate, ...own }] : [];
 		});
 		const patterns = [...rules, ...later].flatMap(({ check, becomes }): PatternText[] => {
 			if (check.values !== undefined) return [];
