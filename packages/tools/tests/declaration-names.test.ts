@@ -6,23 +6,6 @@ import { allGrammars, REPO_ROOT } from '@sittir/codegen/grammars';
 import { parseTypeCheckDiagnostics, tsrsOutput } from '../../codegen/src/typecheck.ts';
 import { loadNodeModel } from '../src/validate/common.ts';
 
-/** The types a read has that its package doesn't export, so that a project's declaration file can't name them. */
-const UNNAMED: Readonly<Record<string, readonly string[]>> = {
-	python: ['CasePatternList', 'Lambda', 'ListSplatPattern', 'NarrowedReads', 'PatternList', 'SplatPatternDictionary', 'SplatPatternList'],
-	rust: [
-		'NarrowedReads',
-		'ScopedIdentifier',
-		'ScopedTypeIdentifier',
-		'ScopedTypeIdentifierInExpressionPosition',
-		'TokenTreeBrace',
-		'TokenTreeBracket',
-		'TokenTreeParen',
-		'TokenTreePatternBrace',
-		'TokenTreePatternBracket',
-		'TokenTreePatternParen'
-	]
-};
-
 const project = mkdtempSync(join(tmpdir(), 'declaration-names-'));
 afterAll(() => rmSync(project, { recursive: true, force: true }));
 mkdirSync(join(project, 'node_modules/@sittir'), { recursive: true });
@@ -42,15 +25,15 @@ async function readsOf(grammar: string): Promise<readonly string[]> {
 }
 
 describe.each(allGrammars())('a project that exports a read of every slot of %s', (grammar) => {
-	it('writes declarations for all of them, but for the types listed', async () => {
+	it('writes declarations for all of them, each type by a name its packages export', async () => {
 		const reads = await readsOf(grammar);
 		writeFileSync(join(project, `${grammar}.ts`), [`import ${grammar} from '@sittir/${grammar}';`, "import type {} from '@sittir/types';", ...reads, ''].join('\n'));
 		const compilerOptions = { strict: true, target: 'esnext', module: 'nodenext', skipLibCheck: true, declaration: true, emitDeclarationOnly: true, allowImportingTsExtensions: true, rootDir: '/', outDir: join(project, 'out'), types: [] };
 		writeFileSync(join(project, `${grammar}.json`), JSON.stringify({ compilerOptions, files: [`${grammar}.ts`] }));
 		const diagnostics = parseTypeCheckDiagnostics(tsrsOutput(['-p', join(project, `${grammar}.json`)], REPO_ROOT));
 		const unnamed = diagnostics.map(({ head, message }) => /(?:reference to|using name) '(\w+)'/.exec(message)?.[1] ?? head);
-		expect([...new Set(unnamed)].sort()).toEqual(UNNAMED[grammar] ?? []);
+		expect([...new Set(unnamed)].sort()).toEqual([]);
 		expect(reads.length).toBeGreaterThan(80);
-		if (diagnostics.length === 0) expect(readFileSync(join(project, 'out', project, `${grammar}.d.ts`), 'utf8')).not.toMatch(/\): any;/);
+		expect(readFileSync(join(project, 'out', project, `${grammar}.d.ts`), 'utf8')).not.toMatch(/\): any;/);
 	}, 120_000);
 });

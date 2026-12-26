@@ -6280,15 +6280,15 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_TypeParams_guard = _g(TSKindId.TypeParams);
 	const _kind_TypeParamsItems_guard = _g(TSKindId.TypeParamsItems);
 	const _kind_TuplePatternElements_guard = _g(TSKindId.TuplePatternElements);
-	const _kind_CasePatternList_guard = _g(TSKindId.CasePatternList);
+	const _kind_BareTuplePatternInCase_guard = _g(TSKindId.CasePatternList);
 	const _kind_TupleElements_guard = _g(TSKindId.TupleElements);
 	const _kind_CaseTuplePatternElements_guard = _g(TSKindId.CaseTuplePatternElements);
 	const _kind_PrintArguments_guard = _g(TSKindId.PrintArguments);
 	const _kind_PrintChevronArguments_guard = _g(TSKindId.PrintChevronArguments);
 	const _kind_ClassPatternArguments_guard = _g(TSKindId.ClassPatternArguments);
 	const _kind_ComprehensionClauses_guard = _g(TSKindId.ComprehensionClauses);
-	const _kind_SplatPatternList_guard = _g(TSKindId.SplatPatternList);
-	const _kind_SplatPatternDictionary_guard = _g(TSKindId.SplatPatternDictionary);
+	const _kind_SpreadPatternInCase_guard = _g(TSKindId.SplatPatternList);
+	const _kind_MapSpreadPatternInCase_guard = _g(TSKindId.SplatPatternDictionary);
 	const _kind_NamespaceImportDeclaration_guard = _g(TSKindId.NamespaceImportDeclaration);
 	const _kind_ComparisonOperatorComparator_guard = _g(TSKindId.ComparisonOperatorComparator);
 	const _kind_Names_guard = _g(TSKindId.Names);
@@ -6669,7 +6669,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		typeParams: _kind_TypeParams_guard,
 		typeParamsItems: _kind_TypeParamsItems_guard,
 		tuplePatternElements: _kind_TuplePatternElements_guard,
-		casePatternList: _kind_CasePatternList_guard,
+		casePatternList: _kind_BareTuplePatternInCase_guard,
 		tupleElements: _kind_TupleElements_guard,
 		caseTuplePatternElements: _kind_CaseTuplePatternElements_guard,
 		printArguments: _kind_PrintArguments_guard,
@@ -6703,8 +6703,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		exceptClauseExceptionList: _kind_ExceptClauseExceptionList_guard,
 		exceptClauseException: _kind_ExceptClauseException_guard,
 		parenthesizedImportList: _kind_ParenthesizedImportList_guard,
-		splatPatternList: _kind_SplatPatternList_guard,
-		splatPatternDictionary: _kind_SplatPatternDictionary_guard,
+		splatPatternList: _kind_SpreadPatternInCase_guard,
+		splatPatternDictionary: _kind_MapSpreadPatternInCase_guard,
 		assignmentUntyped: _kind_AssignmentUntyped_guard,
 		assignmentUninitialized: _kind_AssignmentUninitialized_guard,
 		assignmentTyped: _kind_AssignmentTyped_guard,

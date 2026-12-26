@@ -340,6 +340,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		references,
 		displayUnions: new Map([...displayUnions].filter(([display]) => !folds.has(display))),
 		folds: folds.size > 0 ? folds : undefined,
+		foldPlaces: foldPlacesOf(raw.bindingEffects),
 		topLevelAliasBodies,
 		leafTextPatterns,
 		displayLexemes: displayLexemes.size > 0 ? displayLexemes : undefined,
@@ -1388,7 +1389,16 @@ function collectDisplayUnions(rules: Record<string, Rule<'link'>>, ctx: StampKin
 }
 
 function foldsOf(effects: readonly { readonly kind: string }[] | undefined): ReadonlyMap<string, readonly string[]> {
-	return new Map((effects ?? []).flatMap((effect) => (effect.kind === 'merge' ? [[(effect as MergeEffect).name, (effect as MergeEffect).kinds] as const] : [])));
+	return new Map(mergeEffectsOf(effects).map(({ name, kinds }) => [name, kinds]));
+}
+
+function foldPlacesOf(effects: readonly { readonly kind: string }[] | undefined): ReadonlyMap<string, string> | undefined {
+	const places = new Map(mergeEffectsOf(effects).flatMap((merge) => Object.entries(merge.places ?? {})));
+	return places.size > 0 ? places : undefined;
+}
+
+function mergeEffectsOf(effects: readonly { readonly kind: string }[] | undefined): readonly MergeEffect[] {
+	return (effects ?? []).filter((effect): effect is MergeEffect => effect.kind === 'merge');
 }
 
 function mintDisplayUnionRules(

@@ -6568,6 +6568,8 @@ model-level builder decision.
  * Map a kind name to its `TSKindId.X` member name. Prefers the
  * AssembledNode's `typeName` when available (so `_function_item`
  * becomes `FunctionItem`), falls back to PascalCase of the raw kind.
+ * A kind whose type is named by its place under a fold falls back too:
+ * its id names the kind, not the type.
  *
  * For catalog kinds NOT in `nodeMap.nodes` (children-only named kinds
  * like `empty_statement`, anonymous tokens like `PLUS`), the PascalCase
@@ -6735,7 +6737,7 @@ The shape of a builder that takes the given config slots of a kind. `classifyFac
 
 ### `packages/codegen/src/compiler/model/kind-discriminant.ts::KindEnumEntry::member`
 
-The kind's generated enum member name, as `kindIdMemberName` derives it: the node map's `typeName` when set, else the kind's type name with its leading underscores kept as a prefix. Discriminant expressions name it as `TSKindId.<member>`.
+The kind's generated enum member name, as `kindIdMemberName` derives it: the node map's `typeName` when set, unless the kind's type is named by its place under a fold (`foldPlace`), else the kind's type name with its leading underscores kept as a prefix. Discriminant expressions name it as `TSKindId.<member>`.
 
 ### `packages/codegen/src/compiler/model/shared.ts::isTextLeaf`
 
@@ -8812,6 +8814,10 @@ The member texts a bare string at this slot reaches a wrapper kind with, each ma
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::foldsWhole`
 
 Whether this copy, folded into its source, admits just the kinds its source does, so only its words may be fewer. `compiler/alias-envelopes.ts::linkCopyFolds` stamps it from `wholeCopiesOf`. A place that holds such a copy holds the whole source (`foldedKindOf`), so the copy has no narrowing: no type, structure row or placement is written for it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::foldPlace`
+
+The place this `merge` member stands in, as its claim states it. `compiler/alias-envelopes.ts::linkFold` stamps it and names the member's type for the fold and the place (`QualifiedIdentifierInType`). The kind's id keeps the kind's own name.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storedFoldKindOf`
 

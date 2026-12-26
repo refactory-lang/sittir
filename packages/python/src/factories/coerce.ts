@@ -4073,7 +4073,7 @@ export function coerceToMatchBlock(...input: T.MatchBlock.LooseArgs): ReturnType
 }
 
 export function resolveCaseClause_pattern(value: T.CaseClause.LooseConfig['pattern']): Admit<T.CaseClause['_pattern']> {
-	return _resolveOne<T.CasePattern | T.CasePatternList>(
+	return _resolveOne<T.CasePattern | T.BareTuplePatternInCase>(
 		value,
 		_K0,
 		_K12,
@@ -4127,7 +4127,7 @@ export function resolveForStatement_async(value: T.ForStatement.LooseConfig['asy
 export function resolveForStatement_target(
 	value: T.ForStatement.LooseConfig['target']
 ): Admit<T.ForStatement['_target']> {
-	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14, undefined, _S0, 'ForStatement.target');
+	return _resolveOne<T.Pattern | T.BareTuplePatternInTarget>(value, _K13, _K14, undefined, _S0, 'ForStatement.target');
 }
 
 export function resolveForStatement_iterable(
@@ -6213,7 +6213,14 @@ export function coerceToComparisonOperator(
 export function resolveAugmentedAssignment_left(
 	value: T.AugmentedAssignment.LooseConfig['left']
 ): Admit<T.AugmentedAssignment['_left']> {
-	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14, undefined, _S0, 'AugmentedAssignment.left');
+	return _resolveOne<T.Pattern | T.BareTuplePatternInTarget>(
+		value,
+		_K13,
+		_K14,
+		undefined,
+		_S0,
+		'AugmentedAssignment.left'
+	);
 }
 
 export function resolveAugmentedAssignment_operator(
@@ -6264,7 +6271,7 @@ export function resolveAugmentedAssignment_right(
 ): Admit<T.AugmentedAssignment['_right']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(
+			_resolveOne<T.Expression | T.ExpressionList | T.BareTuplePatternInTarget | T.Yield>(
 				value,
 				_K7,
 				_K32,
@@ -6488,7 +6495,7 @@ export function coerceToCall(input: T.Call.Loose): ReturnType<typeof F.buildCall
 export function resolveTypedParameter_name(
 	value: T.TypedParameter.LooseConfig['name']
 ): Admit<T.TypedParameter['_name']> {
-	return _resolveOne<T.Identifier | T.ListSplatPattern | T.MapSpreadPattern>(
+	return _resolveOne<T.Identifier | T.SpreadPatternInTarget | T.MapSpreadPattern>(
 		value,
 		_K13,
 		_super_splat_pattern,
@@ -7235,7 +7242,7 @@ export function resolveForInClause_async(value: T.ForInClause.LooseConfig['async
 }
 
 export function resolveForInClause_target(value: T.ForInClause.LooseConfig['target']): Admit<T.ForInClause['_target']> {
-	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14, undefined, _S0, 'ForInClause.target');
+	return _resolveOne<T.Pattern | T.BareTuplePatternInTarget>(value, _K13, _K14, undefined, _S0, 'ForInClause.target');
 }
 
 export function resolveForInClause_iterables(
@@ -7471,7 +7478,7 @@ export function resolveInterpolation_expression(
 ): Admit<T.Interpolation['_expression']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(
+			_resolveOne<T.Expression | T.ExpressionList | T.BareTuplePatternInTarget | T.Yield>(
 				value,
 				_K7,
 				_K32,
@@ -7938,7 +7945,7 @@ export function coerceToListPatternCasePatterns(
 			_elems,
 			undefined,
 			(els) =>
-				_resolveMany<T.CasePattern | T.SplatPatternList>(
+				_resolveMany<T.CasePattern | T.SpreadPatternInCase>(
 					els,
 					_K0,
 					_K50,
@@ -7949,7 +7956,7 @@ export function coerceToListPatternCasePatterns(
 					RawBuilders.place47
 				),
 			['case_pattern', 'spread_pattern']
-		) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>)
+		) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>)
 	);
 }
 
@@ -7984,7 +7991,7 @@ export function coerceToDictPatternElements(
 			_elems,
 			undefined,
 			(els) =>
-				_resolveMany<T.KeyValuePattern | T.SplatPatternDictionary>(
+				_resolveMany<T.KeyValuePattern | T.MapSpreadPatternInCase>(
 					els,
 					_K0,
 					_K51,
@@ -7995,7 +8002,7 @@ export function coerceToDictPatternElements(
 					RawBuilders.place48
 				),
 			['key_value_pattern', 'map_spread_pattern']
-		) as unknown as NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>)
+		) as unknown as NonEmptyArray<Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>>)
 	);
 }
 
@@ -8419,7 +8426,7 @@ export function coerceToCaseTuplePatternElements(
 			_elems,
 			undefined,
 			(els) =>
-				_resolveMany<T.CasePattern | T.SplatPatternList>(
+				_resolveMany<T.CasePattern | T.SpreadPatternInCase>(
 					els,
 					_K0,
 					_K50,
@@ -8430,7 +8437,7 @@ export function coerceToCaseTuplePatternElements(
 					RawBuilders.place47
 				),
 			['case_pattern', 'spread_pattern']
-		) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>)
+		) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>)
 	);
 }
 
@@ -10718,7 +10725,14 @@ export function coerceToParenthesizedImportList(...args: unknown[]): ReturnType<
 export function resolveAssignmentUntyped_name(
 	value: T.AssignmentUntyped.LooseConfig['name']
 ): Admit<T.AssignmentUntyped['_name']> {
-	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14, undefined, _S0, 'AssignmentUntyped.name');
+	return _resolveOne<T.Pattern | T.BareTuplePatternInTarget>(
+		value,
+		_K13,
+		_K14,
+		undefined,
+		_S0,
+		'AssignmentUntyped.name'
+	);
 }
 
 export function resolveAssignmentUntyped_value(
@@ -10726,7 +10740,7 @@ export function resolveAssignmentUntyped_value(
 ): Admit<T.AssignmentUntyped['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield | T.Assignment>(
+			_resolveOne<T.Expression | T.ExpressionList | T.BareTuplePatternInTarget | T.Yield | T.Assignment>(
 				value,
 				_K7,
 				_K58,
@@ -10762,7 +10776,14 @@ export function coerceToAssignmentUntyped(
 export function resolveAssignmentUninitialized_name(
 	value: T.AssignmentUninitialized.LooseConfig['name']
 ): Admit<T.AssignmentUninitialized['_name']> {
-	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14, undefined, _S0, 'AssignmentUninitialized.name');
+	return _resolveOne<T.Pattern | T.BareTuplePatternInTarget>(
+		value,
+		_K13,
+		_K14,
+		undefined,
+		_S0,
+		'AssignmentUninitialized.name'
+	);
 }
 
 export function resolveAssignmentUninitialized_type(
@@ -10792,7 +10813,7 @@ export function coerceToAssignmentUninitialized(
 export function resolveAssignmentTyped_name(
 	value: T.AssignmentTyped.LooseConfig['name']
 ): Admit<T.AssignmentTyped['_name']> {
-	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14, undefined, _S0, 'AssignmentTyped.name');
+	return _resolveOne<T.Pattern | T.BareTuplePatternInTarget>(value, _K13, _K14, undefined, _S0, 'AssignmentTyped.name');
 }
 
 export function resolveAssignmentTyped_type(
@@ -10806,7 +10827,7 @@ export function resolveAssignmentTyped_value(
 ): Admit<T.AssignmentTyped['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(
+			_resolveOne<T.Expression | T.ExpressionList | T.BareTuplePatternInTarget | T.Yield>(
 				value,
 				_K7,
 				_K32,
@@ -11455,7 +11476,7 @@ export function coerceToTypeParamParamSpec(
 export function resolveParenthesizedPattern_pattern(
 	value: T.ParenthesizedPattern.LooseConfig['pattern']
 ): Admit<T.ParenthesizedPattern['_pattern']> {
-	return _resolveOne<Exclude<T.Pattern, T.ListSplatPattern>>(
+	return _resolveOne<Exclude<T.Pattern, T.SpreadPatternInTarget>>(
 		value,
 		_K13,
 		_K59,
@@ -11475,7 +11496,7 @@ export function coerceToParenthesizedPattern(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.ParenthesizedPattern))
 		currentHandle()?.admit?.(TSKindId.ParenthesizedPattern, [input], undefined, true);
 	return F.buildParenthesizedPattern(
-		_resolveOne<Exclude<T.Pattern, T.ListSplatPattern>>(
+		_resolveOne<Exclude<T.Pattern, T.SpreadPatternInTarget>>(
 			configFieldOr(input, 'pattern', () => input, TSKindId.ParenthesizedPattern),
 			_K13,
 			_K59,
@@ -11804,7 +11825,7 @@ export function coerceToBareTuplePattern(
 			_elems,
 			undefined,
 			(els) =>
-				_resolveMany<T.Pattern | T.CasePattern | T.SplatPatternList>(
+				_resolveMany<T.Pattern | T.CasePattern | T.SpreadPatternInCase>(
 					els,
 					_K13,
 					_K63,
@@ -11824,7 +11845,7 @@ export function coerceToBareTuplePattern(
 				'parenthesized_pattern',
 				'case_pattern'
 			]
-		) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>)
+		) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>)
 	);
 }
 
@@ -12002,7 +12023,7 @@ export function resolveFormatExpression_expression(
 ): Admit<T.FormatExpression['_expression']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(
+			_resolveOne<T.Expression | T.ExpressionList | T.BareTuplePatternInTarget | T.Yield>(
 				value,
 				_K7,
 				_K32,

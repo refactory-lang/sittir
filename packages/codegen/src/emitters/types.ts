@@ -8,6 +8,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isWordOrBuilderTextLeaf, nodeOfRef, slotMinimum, surfaceNodeOf, withoutMinimum, type NodeOrTerminal, type NodesCtx } from '../compiler/model/node-map.ts';
 import { AbstractAssembledCompound, delimiterPreferenceOf, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { assertNever } from '../polymorph-variant.ts';
 import { numberInputTypeOf, numericLeafInputTypes } from './interior.ts';
 import { bareInteriorText, kindNumberShape, numericLeafShape } from '../compiler/model/interior.ts';
@@ -344,7 +345,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 
 	const typeItems = lines.items();
 	const used = referencesOf(typeItems);
-	const internalNames = [...new Set([...emittedSupertypes.filter((st) => st.internal).map((st) => st.typeName), ...narrowingNames])].filter((name) => used.names.has(name));
+	const internalNames = [...new Set([...emittedSupertypes.filter((st) => st.internal && used.names.has(st.typeName)).map((st) => st.typeName), ...narrowingNames])];
 	const imports = usedImports(
 		[
 			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: vocabularySpecifiers },
@@ -352,6 +353,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 			{ kind: 'import', source: './kinds.js', typeOnly: false, specifiers: [{ name: 'TSKindId' }], reexport: true },
 			...(internalNames.length > 0 ? [{ kind: 'import' as const, source: './types-internal.js', typeOnly: true, specifiers: internalNames.map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }] : []),
 			{ kind: 'namespaceImport', source: './types-internal.js', name: 'T', typeOnly: true },
+			...(narrowingNames.length > 0 ? [{ kind: 'exportTypes' as const, names: narrowingNames as [string, ...string[]] }] : []),
 			{ kind: 'import', source: '@sittir/common/error-kind', typeOnly: true, specifiers: [{ name: 'ERROR_KIND_ID' }] },
 			{ kind: 'import', source: './is.js', typeOnly: true, specifiers: [{ name: 'KindMembers' }] },
 			{ kind: 'namespaceImport', source: './factories/raw.js', name: 'F$', typeOnly: true },
@@ -1085,6 +1087,26 @@ function emitFoldNarrowings(internalLines: TypesLines, nodeMap: NodeMap, generat
 		names.push(member.typeName);
 	}
 	return names;
+}
+
+export function foldPlaceDiagnostics(nodeMap: NodeMap, grammar: string, kindEntries: readonly KindEnumEntry[]): GrammarDiagnostic[] {
+	const narrowings = foldNarrowingsOf(nodeMap, kindEntries);
+	const failure = (member: AssembledNode, code: string, message: string): GrammarDiagnostic => ({
+		scope: 'grammar',
+		grammar,
+		code,
+		severity: 'fail',
+		canProceed: false,
+		ownerKind: member.kind,
+		message,
+		details: { kind: member.kind, fold: member.foldedInto!.kind }
+	});
+	return [...new Set(nodeMap.nodes.values())].flatMap((member) => {
+		if (member.foldedInto === undefined || isFoldedCopy(member) || narrowings.has(member) === (member.foldPlace !== undefined)) return [];
+		return member.foldPlace === undefined
+			? [failure(member, 'fold-place-missing', `'${member.kind}' shows as '${member.foldedInto.kind}' and reads narrower, so its type needs a name of its own; state its place on its claim with #set! place`)]
+			: [failure(member, 'fold-place-unused', `'${member.kind}' reads as '${member.foldedInto.kind}' does, so it has no type of its own; its place '${member.foldPlace}' names nothing`)];
+	});
 }
 
 function emitFoldFacts(internalLines: TypesLines, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): void {

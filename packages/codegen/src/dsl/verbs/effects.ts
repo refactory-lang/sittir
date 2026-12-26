@@ -1,5 +1,6 @@
 import type { LayerRecords } from '../layer-record.ts';
 import type { DisplayFamilies } from '../rule-transforms.ts';
+import type { MergeEntry } from '../primitives/merge.ts';
 import { isPreference } from '../primitives/preference.ts';
 import { formatPreferencePath, parsePreferencePath } from '../primitives/preference-path.ts';
 import { fieldThrough, refRule, subtypeNames, supertypesOf, transparentReach } from '../rule-patterns.ts';
@@ -55,10 +56,8 @@ export interface RenameEffect {
 	readonly to: string;
 }
 
-export interface MergeEffect {
+export interface MergeEffect extends MergeEntry {
 	readonly kind: 'merge';
-	readonly name: string;
-	readonly kinds: readonly string[];
 }
 
 export interface CopyEffect {

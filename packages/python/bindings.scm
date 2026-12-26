@@ -254,7 +254,7 @@
 (subscripts "," @trailingComma .)
 ((subscripts (_) @element) (#set! reason "a subscript list with a comma reads as a tuple; one subscript without one reads as itself"))
 (slice) @expression.slice
-(lambda) @expression.lambda
+((lambda) @expression.lambda (#set! place expression))
 (await (_)? @expression) @expression.await
 (yield) @expression.yield
 (yield (_) @expression)
@@ -282,14 +282,14 @@
 ; ── pattern ────────────────────────────────────────────────────────────────────
 (tuple_pattern) @pattern.expression.collection.tuple
 (parenthesized_pattern) @pattern.expression.parenthesized
-(pattern_list) @pattern.expression.collection.tuple.bare
+((pattern_list) @pattern.expression.collection.tuple.bare (#set! place target))
 (pattern_list item: (_) @elements)
 (pattern_list "," @trailingComma .)
-(case_pattern_list) @pattern.expression.collection.tuple.bare
+((case_pattern_list) @pattern.expression.collection.tuple.bare (#set! place case))
 (case_pattern_list item: (_) @elements)
 (case_pattern_list "," @trailingComma .)
 (list_pattern (patterns)? @elements) @pattern.expression.collection.list
-(list_splat_pattern) @pattern.element.splat
+((list_splat_pattern) @pattern.element.splat (#set! place target))
 (list_splat_pattern target: (_) @pattern)
 (dictionary_splat_pattern) @pattern.element.splat.dictionary
 (dictionary_splat_pattern target: (_) @pattern)
@@ -298,9 +298,9 @@
 (dict_pattern) @pattern.expression.collection.dict
 (key_value_pattern) @pattern.element.pair
 (key_value_pattern key: (_) @key value: (_) @value)
-(splat_pattern_list) @pattern.element.splat
+((splat_pattern_list) @pattern.element.splat (#set! place case))
 (splat_pattern_list name: (_) @pattern)
-(splat_pattern_dictionary) @pattern.element.splat.dictionary
+((splat_pattern_dictionary) @pattern.element.splat.dictionary (#set! place case))
 (splat_pattern_dictionary name: (_) @pattern)
 (class_pattern name: (_) @type) @pattern.expression.call.construct
 (class_pattern arguments: (class_pattern_arguments item: (_) @arguments item: (case_pattern (keyword_pattern)) @fields))

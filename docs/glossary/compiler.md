@@ -7521,6 +7521,14 @@ Stamps the grammar's render-as literals and blanks into the rule map. It takes t
 
 The grammar's folds from its layer effects: each `merge` effect's name with the kinds it folds. Link mints a fold's rule over its kinds, in the merge's order, where `mintDisplayUnionRules` would mint a display union over the kinds the parser shows by that name, and the linked grammar carries the folds and leaves them out of its display unions.
 
+### `packages/codegen/src/compiler/link.ts::foldPlacesOf`
+
+The place each kind under a fold stands in, by kind, from the `places` of the grammar's `merge` effects; undefined when none states one. `alias-envelopes.ts::linkFold` stamps it on the kind and names the kind's type by it.
+
+### `packages/codegen/src/compiler/link.ts::mergeEffectsOf`
+
+The `merge` effects among a grammar's layer effects.
+
 ### `packages/codegen/src/compiler/link.ts::literalReplacing`
 
 The literal that takes the place of the rules in `replaced`: wrapped in an immediate `TOKEN` when `immediate`, carrying `id` on the outermost rule, and absorbing the own ids of every replaced rule (`absorbIds`). A fact keyed by any of those ids, such as a join seam's tight record or join arm, then still finds the position after the lowering. `literalRuleForStamp` (a renderAs stamp) and `resolveRule` (an anonymous alias of a token) both lower through it, so the two lowerings cannot keep different ids.

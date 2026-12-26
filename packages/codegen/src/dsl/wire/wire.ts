@@ -19,10 +19,9 @@ import { isAliasPlaceholder } from '../primitives/alias.ts';
 import { isRulePlaceholder, type RulePlaceholder } from '../primitives/rule.ts';
 import type { LeadPlaceholder } from '../primitives/lead.ts';
 import type { NarrowPlaceholder } from '../primitives/narrow.ts';
-import type { MergePlaceholder } from '../primitives/merge.ts';
+import type { MergeEntry, MergePlaceholder } from '../primitives/merge.ts';
 import type { RenamePlaceholder } from '../primitives/rename.ts';
 import type { NarrowEntry } from '../verbs/narrow.ts';
-import type { MergeEntry } from '../verbs/merge.ts';
 import type { RenameEntry } from '../verbs/rename.ts';
 import {
 	ABSENT_VARIANT_NAME,
@@ -1790,7 +1789,7 @@ export function wireQueueRename(entry: RenamePlaceholder): void {
 export function wireQueueMerge(entry: MergePlaceholder): void {
 	if (currentContext?.layer === undefined)
 		throw new Error(`merge('${entry.name}'): a merge entry applies in a layer pass, as the '.' entry of a kind`);
-	currentContext.layer.merges.push({ name: entry.name, kinds: entry.kinds });
+	currentContext.layer.merges.push(entry);
 }
 
 export function wireQueueNarrow(entry: NarrowPlaceholder, path: string): void {

@@ -28,6 +28,9 @@ npm install @sittir/rust
 | `@sittir/regex`      | Regular expressions                        |
 | `@sittir/scm`        | tree-sitter queries (`.scm`)               |
 
+A TypeScript project that writes declaration files (`declaration: true`) also lists
+`@sittir/types` as a dependency: the type of a read or a built node can name types from it.
+
 Each package's own README covers its full surface:
 [rust](packages/rust/README.md), [typescript](packages/typescript/README.md),
 [python](packages/python/README.md), [regex](packages/regex/README.md) and

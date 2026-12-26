@@ -586,7 +586,7 @@ describe('bindingPatterns', () => {
 
 describe('a directive the bindings do not read', () => {
 	it('refuses it by name', async () => {
-		await expect(readBindings('((token_tree_paren) @macro.token_tree (#set! default))')).rejects.toThrow(/#set! default is not a bindings directive; the bindings read claim, part, reason and value/);
+		await expect(readBindings('((token_tree_paren) @macro.token_tree (#set! default))')).rejects.toThrow(/#set! default is not a bindings directive; the bindings read claim, part, place, reason and value/);
 	});
 });
 
@@ -612,6 +612,14 @@ describe('the value directive', () => {
 		const facts = await readBindings('((true) @literal.number.integer (#set! value 0))');
 		expect(facts.claims.map((c) => [c.vocab, c.value])).toEqual([['literal.number.integer', 0]]);
 	});
+	it('states the place a claimed kind stands in with #set! place, and refuses it without one word or on a pattern that claims no kind at its top', async () => {
+		const facts = await readBindings('((scoped_type_identifier) @identifier.scoped (#set! place type))');
+		expect(facts.claims.map((c) => [c.kind, c.place])).toEqual([['scoped_type_identifier', 'type']]);
+		await expect(readBindings('((scoped_type_identifier) @identifier.scoped (#set! place))')).rejects.toThrow(/#set! place names the place the claimed kind stands in, in one word/);
+		await expect(readBindings('((scoped_type_identifier) @identifier.scoped (#set! place "a type"))')).rejects.toThrow(/#set! place names the place the claimed kind stands in, in one word/);
+		await expect(readBindings('((scoped_type_identifier path: (_) @qualifier) (#set! place type))')).rejects.toThrow(/#set! place stands on a claim of a kind/);
+	});
+
 	it('refuses a value that is not true, false or a number', async () => {
 		await expect(readBindings('((true) @literal.boolean.true (#set! value yes))')).rejects.toThrow(/#set! value takes true, false or a number, not yes/);
 	});
