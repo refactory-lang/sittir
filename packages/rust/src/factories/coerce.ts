@@ -45,6 +45,10 @@ function _member(where: string, text: string, member: string): never {
 	throw new Error(`${where}: '${text}' is an enum member, given by its kind id: kinds.${member}`);
 }
 
+function _memberVerified(where: string, text: string, member: string): void {
+	if (currentHandle()?.admit !== undefined) _member(where, text, member);
+}
+
 function _word(text: string, refused: (text: string) => string | undefined, where: string): string {
 	const reason = refused(text);
 	if (reason !== undefined) throw new Error(`${where}: '${text}' ${reason}`);
@@ -980,6 +984,12 @@ function _resolve4(v: unknown, where: string): any {
 					return TSKindId.WhereKeyword;
 				case 'while':
 					return TSKindId.WhileKeyword;
+				case 'true':
+					_memberVerified(where, 'true', 'TrueKeyword');
+					break;
+				case 'false':
+					_memberVerified(where, 'false', 'FalseKeyword');
+					break;
 				case '+':
 					return _member(where, '+', 'Plus');
 				case '-':
@@ -1572,6 +1582,57 @@ function _resolve_type(v: unknown, where: string): any {
 					return TSKindId.NeverType;
 				case '()':
 					return TSKindId.UnitType;
+				case 'u8':
+					_memberVerified(where, 'u8', 'U8Keyword');
+					break;
+				case 'i8':
+					_memberVerified(where, 'i8', 'I8Keyword');
+					break;
+				case 'u16':
+					_memberVerified(where, 'u16', 'U16Keyword');
+					break;
+				case 'i16':
+					_memberVerified(where, 'i16', 'I16Keyword');
+					break;
+				case 'u32':
+					_memberVerified(where, 'u32', 'U32Keyword');
+					break;
+				case 'i32':
+					_memberVerified(where, 'i32', 'I32Keyword');
+					break;
+				case 'u64':
+					_memberVerified(where, 'u64', 'U64Keyword');
+					break;
+				case 'i64':
+					_memberVerified(where, 'i64', 'I64Keyword');
+					break;
+				case 'u128':
+					_memberVerified(where, 'u128', 'U128Keyword');
+					break;
+				case 'i128':
+					_memberVerified(where, 'i128', 'I128Keyword');
+					break;
+				case 'isize':
+					_memberVerified(where, 'isize', 'IsizeKeyword');
+					break;
+				case 'usize':
+					_memberVerified(where, 'usize', 'UsizeKeyword');
+					break;
+				case 'f32':
+					_memberVerified(where, 'f32', 'F32Keyword');
+					break;
+				case 'f64':
+					_memberVerified(where, 'f64', 'F64Keyword');
+					break;
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'str':
+					_memberVerified(where, 'str', 'StrKeyword');
+					break;
+				case 'char':
+					_memberVerified(where, 'char', 'CharKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -1937,6 +1998,57 @@ function _resolve9(v: unknown, where: string): any {
 					return TSKindId.NeverType;
 				case '()':
 					return TSKindId.UnitType;
+				case 'u8':
+					_memberVerified(where, 'u8', 'U8Keyword');
+					break;
+				case 'i8':
+					_memberVerified(where, 'i8', 'I8Keyword');
+					break;
+				case 'u16':
+					_memberVerified(where, 'u16', 'U16Keyword');
+					break;
+				case 'i16':
+					_memberVerified(where, 'i16', 'I16Keyword');
+					break;
+				case 'u32':
+					_memberVerified(where, 'u32', 'U32Keyword');
+					break;
+				case 'i32':
+					_memberVerified(where, 'i32', 'I32Keyword');
+					break;
+				case 'u64':
+					_memberVerified(where, 'u64', 'U64Keyword');
+					break;
+				case 'i64':
+					_memberVerified(where, 'i64', 'I64Keyword');
+					break;
+				case 'u128':
+					_memberVerified(where, 'u128', 'U128Keyword');
+					break;
+				case 'i128':
+					_memberVerified(where, 'i128', 'I128Keyword');
+					break;
+				case 'isize':
+					_memberVerified(where, 'isize', 'IsizeKeyword');
+					break;
+				case 'usize':
+					_memberVerified(where, 'usize', 'UsizeKeyword');
+					break;
+				case 'f32':
+					_memberVerified(where, 'f32', 'F32Keyword');
+					break;
+				case 'f64':
+					_memberVerified(where, 'f64', 'F64Keyword');
+					break;
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'str':
+					_memberVerified(where, 'str', 'StrKeyword');
+					break;
+				case 'char':
+					_memberVerified(where, 'char', 'CharKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -2029,6 +2141,57 @@ function _resolve11(v: unknown, where: string): any {
 					return TSKindId.NeverType;
 				case '()':
 					return TSKindId.UnitType;
+				case 'u8':
+					_memberVerified(where, 'u8', 'U8Keyword');
+					break;
+				case 'i8':
+					_memberVerified(where, 'i8', 'I8Keyword');
+					break;
+				case 'u16':
+					_memberVerified(where, 'u16', 'U16Keyword');
+					break;
+				case 'i16':
+					_memberVerified(where, 'i16', 'I16Keyword');
+					break;
+				case 'u32':
+					_memberVerified(where, 'u32', 'U32Keyword');
+					break;
+				case 'i32':
+					_memberVerified(where, 'i32', 'I32Keyword');
+					break;
+				case 'u64':
+					_memberVerified(where, 'u64', 'U64Keyword');
+					break;
+				case 'i64':
+					_memberVerified(where, 'i64', 'I64Keyword');
+					break;
+				case 'u128':
+					_memberVerified(where, 'u128', 'U128Keyword');
+					break;
+				case 'i128':
+					_memberVerified(where, 'i128', 'I128Keyword');
+					break;
+				case 'isize':
+					_memberVerified(where, 'isize', 'IsizeKeyword');
+					break;
+				case 'usize':
+					_memberVerified(where, 'usize', 'UsizeKeyword');
+					break;
+				case 'f32':
+					_memberVerified(where, 'f32', 'F32Keyword');
+					break;
+				case 'f64':
+					_memberVerified(where, 'f64', 'F64Keyword');
+					break;
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'str':
+					_memberVerified(where, 'str', 'StrKeyword');
+					break;
+				case 'char':
+					_memberVerified(where, 'char', 'CharKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -4300,6 +4463,57 @@ function _resolve39(v: unknown, where: string): any {
 					return TSKindId.NeverType;
 				case '()':
 					return TSKindId.UnitType;
+				case 'u8':
+					_memberVerified(where, 'u8', 'U8Keyword');
+					break;
+				case 'i8':
+					_memberVerified(where, 'i8', 'I8Keyword');
+					break;
+				case 'u16':
+					_memberVerified(where, 'u16', 'U16Keyword');
+					break;
+				case 'i16':
+					_memberVerified(where, 'i16', 'I16Keyword');
+					break;
+				case 'u32':
+					_memberVerified(where, 'u32', 'U32Keyword');
+					break;
+				case 'i32':
+					_memberVerified(where, 'i32', 'I32Keyword');
+					break;
+				case 'u64':
+					_memberVerified(where, 'u64', 'U64Keyword');
+					break;
+				case 'i64':
+					_memberVerified(where, 'i64', 'I64Keyword');
+					break;
+				case 'u128':
+					_memberVerified(where, 'u128', 'U128Keyword');
+					break;
+				case 'i128':
+					_memberVerified(where, 'i128', 'I128Keyword');
+					break;
+				case 'isize':
+					_memberVerified(where, 'isize', 'IsizeKeyword');
+					break;
+				case 'usize':
+					_memberVerified(where, 'usize', 'UsizeKeyword');
+					break;
+				case 'f32':
+					_memberVerified(where, 'f32', 'F32Keyword');
+					break;
+				case 'f64':
+					_memberVerified(where, 'f64', 'F64Keyword');
+					break;
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'str':
+					_memberVerified(where, 'str', 'StrKeyword');
+					break;
+				case 'char':
+					_memberVerified(where, 'char', 'CharKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -4373,6 +4587,57 @@ function _resolve41(v: unknown, where: string): any {
 					return TSKindId.NeverType;
 				case '()':
 					return TSKindId.UnitType;
+				case 'u8':
+					_memberVerified(where, 'u8', 'U8Keyword');
+					break;
+				case 'i8':
+					_memberVerified(where, 'i8', 'I8Keyword');
+					break;
+				case 'u16':
+					_memberVerified(where, 'u16', 'U16Keyword');
+					break;
+				case 'i16':
+					_memberVerified(where, 'i16', 'I16Keyword');
+					break;
+				case 'u32':
+					_memberVerified(where, 'u32', 'U32Keyword');
+					break;
+				case 'i32':
+					_memberVerified(where, 'i32', 'I32Keyword');
+					break;
+				case 'u64':
+					_memberVerified(where, 'u64', 'U64Keyword');
+					break;
+				case 'i64':
+					_memberVerified(where, 'i64', 'I64Keyword');
+					break;
+				case 'u128':
+					_memberVerified(where, 'u128', 'U128Keyword');
+					break;
+				case 'i128':
+					_memberVerified(where, 'i128', 'I128Keyword');
+					break;
+				case 'isize':
+					_memberVerified(where, 'isize', 'IsizeKeyword');
+					break;
+				case 'usize':
+					_memberVerified(where, 'usize', 'UsizeKeyword');
+					break;
+				case 'f32':
+					_memberVerified(where, 'f32', 'F32Keyword');
+					break;
+				case 'f64':
+					_memberVerified(where, 'f64', 'F64Keyword');
+					break;
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'str':
+					_memberVerified(where, 'str', 'StrKeyword');
+					break;
+				case 'char':
+					_memberVerified(where, 'char', 'CharKeyword');
+					break;
 				case 'true':
 					return _member(where, 'true', 'TrueKeyword');
 				case 'false':
