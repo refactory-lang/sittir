@@ -147,6 +147,11 @@ export interface PortableReadTexts {
 	readonly others: readonly (readonly PortableSlotText[])[];
 }
 
+export const leftOutWhenEmpty = ({ emptyContainer, steps }: Pick<PortableSlotRoute, 'emptyContainer' | 'steps'>): number | undefined => {
+	const at = steps.slice(0, -1).findLastIndex((step) => step.optional === true);
+	return emptyContainer === true && steps.slice(0, Math.max(at, 0)).some((step) => step.optional === true) ? at : undefined;
+};
+
 export interface PortableUnreadTokens {
 	readonly steps: readonly PortableSlotStep[];
 	readonly kinds: readonly number[];

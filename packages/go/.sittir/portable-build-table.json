@@ -28862,6 +28862,7 @@
 								}
 							],
 							"multiple": false,
+							"emptyContainer": true,
 							"list": true,
 							"seats": [
 								{
