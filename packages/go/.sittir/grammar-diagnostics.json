@@ -1213,16 +1213,18 @@
     "severity": "info",
     "grammar": "go",
     "ownerKind": "call_expression",
-    "message": "the authored 'call_expression' changes its dynamic precedence from [] upstream to [2]",
+    "message": "the authored 'call_expression' changes its dynamic precedence from [] upstream to [1, 2]",
     "canProceed": true,
     "details": {
       "rule": "call_expression",
       "upstream": [],
       "landed": [
+        1,
         2
       ],
       "landedIn": [
-        "call_expression"
+        "call_expression",
+        "call_expression_call"
       ]
     }
   },
@@ -1232,7 +1234,7 @@
     "severity": "info",
     "grammar": "go",
     "ownerKind": "type_conversion_expression",
-    "message": "the authored 'type_conversion_expression' changes its dynamic precedence from [-1] upstream to [-1, -1]",
+    "message": "the authored 'type_conversion_expression' changes its dynamic precedence from [-1] upstream to [-4, -1, -1]",
     "canProceed": true,
     "details": {
       "rule": "type_conversion_expression",
@@ -1240,6 +1242,7 @@
         -1
       ],
       "landed": [
+        -4,
         -1,
         -1
       ],

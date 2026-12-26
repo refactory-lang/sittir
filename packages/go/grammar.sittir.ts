@@ -17,6 +17,8 @@ const GENERIC_TYPE_MISREAD = [
 ] as const;
 
 const CONVERSION_MISREAD = [
+	{ text: 'package p\nvar q = errors.AsType[E](err)\n', form: [{ symbol: '_type' }, '(', { symbol: '_expression' }, ')'], kind: 'call_expression', read: 'type_conversion_expression' },
+	{ text: 'package p\nvar q = *a[b](c)\n', form: ['*', { symbol: '_type' }, '(', { symbol: '_expression' }, ')'], kind: 'unary_expression', nodeText: '*a[b](c)' },
 	{ text: 'package p\nvar q = *(*[]byte)(b)\n', form: ['*', { symbol: '_type' }, '(', { symbol: '_expression' }, ')'], kind: 'unary_expression', nodeText: '*(*[]byte)(b)' },
 	{ text: 'package p\nvar q = <-chan int(c)\n', form: ['<-', 'chan', { symbol: '_type' }, '(', { symbol: '_expression' }, ')'], kind: 'unary_expression', nodeText: '<-chan int(c)' }
 ] as const;
@@ -392,7 +394,7 @@ export default grammar(enrich(base), wire({
 			edit(original, {
 				'type:': choice(
 					prec.dynamic(-1, $._type_identifier),
-					$.generic_type,
+					prec.dynamic(-4, $.generic_type),
 					$.qualified_type,
 					$.struct_type,
 					$.interface_type,
@@ -410,7 +412,7 @@ export default grammar(enrich(base), wire({
 		call_expression: reauthored('rejects-valid-syntax', ALLOCATION_CALL_WITNESSES, ($) =>
 			choice(
 				prec.dynamic(2, seq(field('function', choice(alias('new', $.identifier), alias('make', $.identifier))), field('arguments', $.special_argument_list))),
-				prec(UPSTREAM_PRIMARY, seq(field('function', $._expression), field('type_arguments', optional($.type_arguments)), field('arguments', $.argument_list)))
+				prec(UPSTREAM_PRIMARY, seq(field('function', $._expression), field('type_arguments', optional(prec.dynamic(1, $.type_arguments))), field('arguments', $.argument_list)))
 			)
 		),
 		unary_expression: reauthored('accepts-invalid-syntax', SPLIT_PREFIX_WITNESSES, ($, original) =>
@@ -470,7 +472,7 @@ export default grammar(enrich(base), wire({
 		)
 	},
 	edits: {
-		_expression: { '.': orPredeclared },
+		_expression: { '.': ($, original) => choice(original as GrammarRule, ...PRIMITIVE_TYPES.map((word) => prec.dynamic(-3, alias(word, $.identifier)))) },
 		_simple_type: { '.': ($, original) => choice(original as GrammarRule, prec.dynamic(-1, $.primitive_type)) },
 		labeled_statement: { 'label:': orPredeclared },
 		empty_labeled_statement: { 'label:': orPredeclared },
