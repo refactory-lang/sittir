@@ -15,7 +15,7 @@ The maintainer's rulings this spec carries, quoted. A proposal starts from them 
 - **"Restore what was read (Recommended)"**, and on the record's name, **"Should it matter?"** (2026-11-07). See §2.1.
 - **"Merge: display as block"**, then **"block_statement everywhere (Recommended)"** (2026-11-06). See §6, Kinds, rule 2.
 - **"Rethink the slot rule"**, then **"It only has to look like a slot in the portable layer - the point is that slot should be projected down as a choice of a particular kind in the low level api"** (2026-11-08). See §1.
-- **"Approve both"**, then **"Keep it general (Recommended)"** (2026-11-08), on what a loose builder takes bare. See the loose contract, `docs/factory-surface-issues.md`, rule 5.
+- **"Approve both"**, then **"Keep it general (Recommended)"** (2026-11-08), on what a loose builder takes bare. See the builders spec, [what a kind may write around a node](2026-12-25-builders-design.md#what-a-kind-may-write-around-it).
 - **"Add 'error' (Recommended)"** and **"Add the holder (Recommended)"** (2026-11-08). See §9.
 - **"element.attributed path (Recommended)"** (2026-11-09). See §6, Kinds, rule 2.
 - **"Split into long/plain kinds (Recommended)"** (2026-11-12). See §3.3.
