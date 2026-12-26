@@ -75,6 +75,7 @@ describe('python dynamic precedence', () => {
 		expect(python.derivationRecords?.upstreamDynamicPrecedence).toEqual({ print_statement: [-1], type_alias_statement: [1], with_item: [1] });
 		expect(dynamicPrecedenceRecords(python)).toMatchObject([
 			{ code: 'conflict-dynamic-precedence-authored', details: { rule: '_right_hand_side', upstream: [], landed: [-1] } },
+			{ code: 'conflict-dynamic-precedence-authored', details: { rule: 'decorator', upstream: [], landed: [1, 1] } },
 			{ code: 'conflict-dynamic-precedence-authored', details: { rule: 'generic_type', upstream: [], landed: [1] } },
 			{ code: 'conflict-dynamic-precedence-authored', details: { rule: 'union_type', upstream: [], landed: [1] } }
 		]);

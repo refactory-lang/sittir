@@ -7397,6 +7397,8 @@ The shown copies that fold whole: each has its source's shape exactly, a slot it
 
 Every shown copy starts in the set, and while it is there it counts as its source wherever a slot holds it. A copy that then differs leaves the set, which may make a copy holding it differ, so the check repeats until none leaves. A copy that holds itself, or two that hold each other, so stay together when none of them admits fewer kinds.
 
+A copy that left the set and narrows its source on its own counts as its source where a copy still in the set holds it. So a copy that holds itself beside a narrower one folds whole: the two together admit what the source does. The first name of python's decorator path is such a pair, a dotted name or one contextual keyword.
+
 ### `packages/codegen/src/compiler/alias-envelopes.ts::comparedShapes`
 
 The shapes a copy and its source are compared by: each slot as `shapeOf` gives it, with the fewest and most items it holds (`node-map.ts::slotMinimum`, `slotMaximum`), and each template, left out where both are exactly the choice of their content slot's arms (`choosesContentArms`), since comparing the two rules (`wideningBetween`) compares those arms. Where the copy leaves optional slots of its source out, the source's shape is that of its rule without them (`heldSourceRule`); a slot the source requires stays in it, so a copy that lacks one differs.

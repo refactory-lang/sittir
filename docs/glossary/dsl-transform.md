@@ -60,6 +60,10 @@ elsewhere. It is what a literal segment matches against.
  */
 ```
 
+### `packages/codegen/src/dsl/transform/transform-path.ts::patchedUnderPrec`
+
+Applies a patch that lands at the prec wrapper itself, where no path segment is left. The patch gets the rule below every wrapper there, and the wrappers go back around the result, except one that sets what the result's own wrapper sets: a static precedence or associativity stands in place of the static one there, and a dynamic one in place of the dynamic one (`precedenceOf`). Tree-sitter reads only the outermost of two static wrappers around one rule, so a precedence written inside the old one would change nothing and say nothing about it. Python's decorator name is a copy of `dotted_name` that drops its precedence this way, since with it the parser would never read `@a.b[0]` as an expression.
+
 ### `packages/codegen/src/dsl/transform/transform-path.ts::isEnrichGroupLiftSymbol`
 
 True when `rule` is an enrich-synthesized group-lift symbol: a SYMBOL whose

@@ -524,6 +524,14 @@ describe('a copy shown as its source', () => {
 		expect([copy!.foldedInto, copy!.foldsWhole]).toEqual([outer, false]);
 	});
 
+	it('folds when it holds itself beside a copy that admits less, since the two admit what the source does', async () => {
+		const own = "replace(copy('dotted', { name: '_shown' }), 'object:', choice($.word, alias($._shown, $.dotted), alias($._short, $.dotted)))";
+		const rows = await dottedRowsWith(`holder: ($) => seq('h', field('name', alias($._shown, $.dotted))), _shown: ($) => ${own}, _short: ($) => replace(copy('dotted', { name: '_short' }), 'object:', $.word)`);
+		const [dotted, shown, short] = ['dotted', '_shown', '_short'].map((kind) => rows.nodeMap.nodes.get(kind)!);
+		expect([shown!.foldedInto, shown!.foldsWhole]).toEqual([dotted, true]);
+		expect([short!.foldedInto, short!.foldsWhole]).toEqual([dotted, false]);
+	});
+
 	it('folds when it holds itself through another copy, where neither admits fewer kinds', async () => {
 		const rows = await dottedRowsWith(`holder: ($) => seq('h', field('name', ${plainWords('$._inner')})), _inner: ($) => ${plainWords('$._outer')}, _outer: ($) => ${plainWords('$._inner')}`);
 		expect(rows.nodeMap.nodes.get('dotted')!.foldedKinds!.length).toBeGreaterThan(2);

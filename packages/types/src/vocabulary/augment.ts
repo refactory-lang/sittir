@@ -664,16 +664,16 @@ declare module './declaration.ts' {
 				ambientDeclarations.Declaration.Function<G, K>['ambient']
 			>;
 			readonly async?: gate.In<G, features.AsyncAwait, asyncAwait.Declaration.Function<G, K>['async']>;
+			readonly attributes?: gate.In<
+				G,
+				features.PythonDeclarations,
+				pythonDeclarations.Declaration.Function<G, K>['attributes']
+			>;
 			readonly bounds?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Function<G, K>['bounds']>;
 			readonly const?: gate.In<
 				G,
 				features.CompileTimeEvaluation,
 				compileTimeEvaluation.Declaration.Function<G, K>['const']
-			>;
-			readonly decorators?: gate.In<
-				G,
-				features.PythonDeclarations,
-				pythonDeclarations.Declaration.Function<G, K>['decorators']
 			>;
 			readonly default?: gate.In<G, features.Specialization, specialization.Declaration.Function<G, K>['default']>;
 			readonly doc?: gate.In<G, features.PythonDeclarations, pythonDeclarations.Declaration.Function<G, K>['doc']>;
@@ -964,11 +964,6 @@ declare module './declaration.ts' {
 						features.ComputedKeys,
 						computedKeys.Declaration.Member.Accessor.Getter<G, K>['computed']
 					>;
-					readonly decorators?: gate.In<
-						G,
-						features.PythonDeclarations,
-						pythonDeclarations.Declaration.Member.Accessor.Getter<G, K>['decorators']
-					>;
 					readonly doc?: gate.In<
 						G,
 						features.PythonDeclarations,
@@ -1101,11 +1096,6 @@ declare module './declaration.ts' {
 						G,
 						features.ComputedKeys,
 						computedKeys.Declaration.Member.Accessor.Setter<G, K>['computed']
-					>;
-					readonly decorators?: gate.In<
-						G,
-						features.PythonDeclarations,
-						pythonDeclarations.Declaration.Member.Accessor.Setter<G, K>['decorators']
 					>;
 					readonly doc?: gate.In<
 						G,
@@ -1268,11 +1258,6 @@ declare module './declaration.ts' {
 					G,
 					features.ClassAttributes,
 					classAttributes.Declaration.Member.Constructor<G, K>['attributes']
-				>;
-				readonly decorators?: gate.In<
-					G,
-					features.PythonDeclarations,
-					pythonDeclarations.Declaration.Member.Constructor<G, K>['decorators']
 				>;
 				readonly doc?: gate.In<
 					G,
@@ -1785,11 +1770,6 @@ declare module './declaration.ts' {
 					G,
 					features.CompileTimeEvaluation,
 					compileTimeEvaluation.Declaration.Member.Method<G, K>['const']
-				>;
-				readonly decorators?: gate.In<
-					G,
-					features.PythonDeclarations,
-					pythonDeclarations.Declaration.Member.Method<G, K>['decorators']
 				>;
 				readonly dimensions?: gate.In<
 					G,
@@ -2685,11 +2665,6 @@ declare module './declaration.ts' {
 					G,
 					features.MultipleInheritance,
 					multipleInheritance.Declaration.Type.Class<G, K>['bases']
-				>;
-				readonly decorators?: gate.In<
-					G,
-					features.PythonDeclarations,
-					pythonDeclarations.Declaration.Type.Class<G, K>['decorators']
 				>;
 				readonly doc?: gate.In<G, features.PythonDeclarations, pythonDeclarations.Declaration.Type.Class<G, K>['doc']>;
 				readonly extends?: gate.In<

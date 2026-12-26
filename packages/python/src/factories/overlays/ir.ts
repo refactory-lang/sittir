@@ -50,7 +50,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly parenthesizedListSplat: Builders['buildParenthesizedListSplat'];
 	readonly argumentList: Builders['buildArgumentList'];
 	readonly decoratedDefinition: Builders['buildDecoratedDefinition'];
-	readonly decorator: Builders['buildDecorator'];
 	readonly block: Builders['buildBlock'];
 	readonly expressionList: Builders['buildExpressionList'];
 	readonly dottedName: Builders['buildDottedName'];
@@ -154,6 +153,9 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly caseListPattern: Builders['buildCaseListPattern'];
 	readonly caseTuplePattern: Builders['buildCaseTuplePattern'];
 	readonly caseParenthesizedPattern: Builders['buildCaseParenthesizedPattern'];
+	readonly decoratorPlain: Builders['buildDecoratorPlain'];
+	readonly decoratorCall: Builders['buildDecoratorCall'];
+	readonly decoratorExpression: Builders['buildDecoratorExpression'];
 	readonly names: Builders['buildNames'];
 	readonly typeParamTypeVar: Builders['buildTypeParamTypeVar'];
 	readonly typeParamTypeVarTuple: Builders['buildTypeParamTypeVarTuple'];
@@ -171,6 +173,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly simpleStatement: Overlay.Routes<Builders>['simpleStatement'];
 	readonly compoundStatement: Overlay.Routes<Builders>['compoundStatement'];
 	readonly withClause: Overlay.Routes<Builders>['withClause'];
+	readonly decorator: Overlay.Routes<Builders>['decorator'];
 	readonly suite: Overlay.Routes<Builders>['suite'];
 	readonly splatPattern: Overlay.Routes<Builders>['splatPattern'];
 	readonly parameter: Overlay.Routes<Builders>['parameter'];
@@ -320,6 +323,24 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				}
 			}),
 			{ bare: $at('buildWithClauseBare'), parenthesized: $at('buildWithClauseParenthesized') } as const
+		)
+	);
+	const decorator: Overlay.Routes<Builders>['decorator'] = Object.freeze(
+		Object.assign(
+			choiceBuilder($at('buildDecoratorPlain'), $loose, (kind: number) => {
+				switch (kind) {
+					case TSKindId.DecoratorCall:
+					case TSKindId.DecoratorExpression:
+						return true;
+					default:
+						return false;
+				}
+			}),
+			{
+				plain: $at('buildDecoratorPlain'),
+				call: $at('buildDecoratorCall'),
+				expression: $at('buildDecoratorExpression')
+			} as const
 		)
 	);
 	const suite: Overlay.Routes<Builders>['suite'] = Object.freeze(
@@ -2442,7 +2463,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		parenthesizedListSplat: $at('buildParenthesizedListSplat'),
 		argumentList: $at('buildArgumentList'),
 		decoratedDefinition: $at('buildDecoratedDefinition'),
-		decorator: $at('buildDecorator'),
 		block: $at('buildBlock'),
 		expressionList: $at('buildExpressionList'),
 		dottedName: $at('buildDottedName'),
@@ -2546,6 +2566,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		caseListPattern: $at('buildCaseListPattern'),
 		caseTuplePattern: $at('buildCaseTuplePattern'),
 		caseParenthesizedPattern: $at('buildCaseParenthesizedPattern'),
+		decoratorPlain: $at('buildDecoratorPlain'),
+		decoratorCall: $at('buildDecoratorCall'),
+		decoratorExpression: $at('buildDecoratorExpression'),
 		names: $at('buildNames'),
 		typeParamTypeVar: $at('buildTypeParamTypeVar'),
 		typeParamTypeVarTuple: $at('buildTypeParamTypeVarTuple'),
@@ -2563,6 +2586,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		simpleStatement: simpleStatement,
 		compoundStatement: compoundStatement,
 		withClause: withClause,
+		decorator: decorator,
 		suite: suite,
 		splatPattern: splatPattern,
 		parameter: parameter,

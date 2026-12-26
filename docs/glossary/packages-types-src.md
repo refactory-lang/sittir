@@ -1502,10 +1502,6 @@ The string member of the unicode literal.
 
 The attribute node: an annotation on a declaration, read through its `content` slot.
 
-### `packages/types/src/vocabulary/attribute.ts::Attribute::AnyWithExpression`
-
-A union slots share: `Attribute.Any` and `Expression.Any`. It is ungated, as a level is, and the decorator slots, which typescript reads as attribute kinds and python as expressions, name it.
-
 ### `packages/types/src/vocabulary/comment.ts::Comment`
 
 The comment node: a comment in the source, read through its `content` slot.
@@ -1680,7 +1676,7 @@ The feature of an attribute whose content is an expression that is no name, whic
 
 ### `packages/types/src/vocabulary/features/decorators/attribute.ts::Attribute`
 
-An attribute's `expression`, held where the content is no name. A build writes typescript's parenthesized form.
+An attribute's `expression`, held where the content is no name. Typescript writes it in parentheses, and python as it stands.
 
 ### `packages/types/src/vocabulary/features/typescript-types/index.ts::TypeScriptTypes`
 
@@ -1696,11 +1692,11 @@ A method called on its class, which receives the class (`declaration.member.meth
 
 ### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Function`
 
-Python's function declaration: its `decorators` until its attributes take the shared shape, and its `doc`.
+Python's function declaration: its `attributes`, which python writes as decorators, and its `doc`.
 
 ### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Type`
 
-Python's class declaration: its `decorators` until its attributes take the shared shape.
+Python's class declaration: its `doc`. Its `attributes` are the class attributes feature's.
 
 ### `packages/types/src/vocabulary/features/block-comments/index.ts::BlockComments`
 

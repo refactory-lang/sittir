@@ -2877,7 +2877,7 @@ Set on a path some arm of which reads its `$value` as a number (`PortableBuildAr
 
 ### `packages/model/src/portable-table.ts::PortableBuildPath::heldSlots`
 
-The path's slots that a container of its node holds, not the node itself: rust's `attributes`, held by the node that wraps an attributed item, or python's `decorators`. A read adds what the container holds only to a path that states its slots (`withHeld`); any other path in such a container keeps the container whole when it holds something (`keptWhole`), so nothing written there is dropped without a report.
+The path's slots that a container of its node holds, not the node itself: rust's `attributes`, held by the node that wraps an attributed item, or python's decorators, read as `attributes`. A read adds what the container holds only to a path that states its slots (`withHeld`); any other path in such a container keeps the container whole when it holds something (`keptWhole`), so nothing written there is dropped without a report.
 
 ### `packages/model/src/portable-table.ts::PortableBuildPath::root`
 

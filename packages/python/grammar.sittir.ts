@@ -278,6 +278,14 @@ const AS_OUTSIDE_WITH_WITNESSES = [
 	{ text: 'f(a as b)\n', form: ['(', { symbol: 'as_pattern' }, ')'], kind: 'argument_list', production: AS_BINDING_PRODUCTION }
 ] as const;
 
+const DECORATOR_NAME_WITNESSES = [
+	{ text: '@a.b\ndef f(): pass\n', form: ['@', { symbol: 'dotted_name' }], kind: 'dotted_name', read: 'attribute' },
+	{ text: '@a.b(x)\ndef f(): pass\n', form: ['@', { symbol: 'dotted_name' }, { symbol: 'argument_list' }], kind: 'dotted_name', read: 'attribute' }
+] as const;
+
+const decoratorQualifier = ($: any) => seq(choice(alias($._decorator_qualifier, $.dotted_name), alias($._decorator_keyword, $.dotted_name)), '.');
+const decoratorName = (name: string, body: any) => replace(copy('dotted_name', { name }), '.', prec(0, body));
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'python',
@@ -347,7 +355,9 @@ export default grammar(enrich(base), wire({
 		yield_from_clause: ($) => seq('from', $.expression)
 	},
 	options: {
-		decorator: { '"@"/after': preference('tight') },
+		decorator_plain: { '"@"/after': preference('tight') },
+		decorator_call: { '"@"/after': preference('tight') },
+		decorator_expression: { '"@"/after': preference('tight') },
 		indent: preference('    '),
 		gap: { separator: preference('tight') },
 		string_start: { 'quote:': preference('"') },
@@ -424,7 +434,7 @@ export default grammar(enrich(base), wire({
 
 		_labels: {
 			'block/statements:/separator': 'gap/separator',
-			'decorated_definition/decorator:/separator': 'gap/separator',
+			'decorated_definition/decorators:/separator': 'gap/separator',
 			'match_block/alternative:/separator': 'gap/separator',
 			'try_statement/except_clauses:/separator': 'gap/separator'
 		}
@@ -557,9 +567,7 @@ export default grammar(enrich(base), wire({
 			2: field('constraint')
 		},
 
-		decorator: {
-			2: field('newline')
-		},
+		decorated_definition: { 0: field('decorators') },
 
 		dictionary: {
 			1: field('elements')
@@ -695,6 +703,21 @@ export default grammar(enrich(base), wire({
 		keyword_identifier: reauthored('accepts-invalid-syntax', ASYNC_AWAIT_WITNESSES, ($) =>
 			choice(prec(-3, choice(alias('print', $.identifier), alias('exec', $.identifier))), alias('type', $.identifier), alias('match', $.identifier), alias('lazy', $.identifier))
 		),
+		decorator: reauthored('misreads-valid-syntax', DECORATOR_NAME_WITNESSES, ($, original) => {
+			const [at, , newline] = original.members;
+			const path = field('path', choice($.identifier, $.keyword_identifier, alias($._decorator_dotted_name, $.dotted_name)));
+			const end = field('newline', alias(newline, $.newline));
+			return choice(
+				prec.dynamic(1, variant('plain', seq(at, path, end), { default: true })),
+				prec.dynamic(1, variant('call', seq(at, path, field('arguments', $.argument_list), end))),
+				variant('expression', seq(at, field('expression', $.expression), end))
+			);
+		}),
+		_decorator_dotted_name: vocabulary(($) => decoratorName('_decorator_dotted_name', seq(field('qualifier', decoratorQualifier($)), field('name', $.identifier)))),
+		_decorator_qualifier: vocabulary(($) =>
+			decoratorName('_decorator_qualifier', seq(field('qualifier', optional(decoratorQualifier($))), field('name', $.identifier)))
+		),
+		_decorator_keyword: vocabulary(($) => decoratorName('_decorator_keyword', field('name', $.keyword_identifier))),
 		import_statement: reauthored('rejects-valid-syntax', LAZY_IMPORT_WITNESSES.import, ($, original) => seq(field('lazy', optional('lazy')), ...original.members)),
 		import_from_statement: reauthored('rejects-valid-syntax', LAZY_IMPORT_WITNESSES.from, ($, original) => seq(field('lazy', optional('lazy')), ...original.members)),
 		_disjunction: vocabulary(() =>

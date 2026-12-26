@@ -333,6 +333,82 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
+    "message": "conflict between primary_expression, _decorator_keyword on '.' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "_decorator_keyword"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "_decorator_keyword",
+          "dotted_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'@'",
+          "'match'"
+        ],
+        "lookahead": "'.'",
+        "interpretations": [
+          "primary_expression",
+          "_decorator_keyword"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
+    "message": "conflict between primary_expression, _decorator_qualifier on '.' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "_decorator_qualifier"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "_decorator_qualifier",
+          "dotted_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'@'",
+          "identifier"
+        ],
+        "lookahead": "'.'",
+        "interpretations": [
+          "primary_expression",
+          "_decorator_qualifier"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
     "message": "conflict between primary_expression, _pattern_without_splat on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -362,6 +438,82 @@
         "interpretations": [
           "primary_expression",
           "_pattern_without_splat"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
+    "message": "conflict between primary_expression, decorator_call on '(' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "decorator_call"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "decorator_call",
+          "decorator"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'@'",
+          "'match'"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "primary_expression",
+          "decorator_call"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
+    "message": "conflict between primary_expression, decorator_plain on _newline resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "decorator_plain"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "decorator_plain",
+          "decorator"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'@'",
+          "'match'"
+        ],
+        "lookahead": "_newline",
+        "interpretations": [
+          "primary_expression",
+          "decorator_plain"
         ]
       }
     }
@@ -536,6 +688,26 @@
       ],
       "landedIn": [
         "_right_hand_side"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "python",
+    "ownerKind": "decorator",
+    "message": "the authored 'decorator' changes its dynamic precedence from [] upstream to [1, 1]",
+    "canProceed": true,
+    "details": {
+      "rule": "decorator",
+      "upstream": [],
+      "landed": [
+        1,
+        1
+      ],
+      "landedIn": [
+        "decorator"
       ]
     }
   },

@@ -178,7 +178,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 		const left = await readsOf('python', await generated('python', 'python-undeclared', withoutOverride), source);
 		expect(left.carries).toEqual([]);
 		const [member] = left.statements[0]!.members as readonly Read[];
-		expect(member).toMatchObject({ $path: METHOD, decorators: ['override'] });
+		expect(member).toMatchObject({ $path: METHOD, attributes: [{ $path: 'attribute', path: 'override' }] });
 		expect(member).not.toHaveProperty('$modifiers');
 		expect(member).not.toHaveProperty('$at');
 		const whole = await readsOf('python', await generated('python', 'python-unheld', through(withoutOverride, withoutContainerSlots)), source);

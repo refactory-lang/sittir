@@ -114,7 +114,6 @@ export const buildArgumentList = /* @__PURE__ */ dispatched(() => records()?.bui
 export const buildDecoratedDefinition = /* @__PURE__ */ dispatched(
 	() => records()?.buildDecoratedDefinition ?? O.buildDecoratedDefinition
 );
-export const buildDecorator = /* @__PURE__ */ dispatched(() => records()?.buildDecorator ?? O.buildDecorator);
 export const buildBlock = /* @__PURE__ */ dispatched(() => records()?.buildBlock ?? O.buildBlock);
 export const buildExpressionList = /* @__PURE__ */ dispatched(
 	() => records()?.buildExpressionList ?? O.buildExpressionList
@@ -419,6 +418,15 @@ export const buildCaseTuplePattern = /* @__PURE__ */ dispatched(
 export const buildCaseParenthesizedPattern = /* @__PURE__ */ dispatched(
 	() => records()?.buildCaseParenthesizedPattern ?? O.buildCaseParenthesizedPattern
 );
+export const buildDecoratorPlain = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecoratorPlain ?? O.buildDecoratorPlain
+);
+export const buildDecoratorCall = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecoratorCall ?? O.buildDecoratorCall
+);
+export const buildDecoratorExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecoratorExpression ?? O.buildDecoratorExpression
+);
 export const buildNames = /* @__PURE__ */ dispatched(() => records()?.buildNames ?? O.buildNames);
 export const buildTypeParamTypeVar = /* @__PURE__ */ dispatched(
 	() => records()?.buildTypeParamTypeVar ?? O.buildTypeParamTypeVar
@@ -529,7 +537,6 @@ export const _factoryMap = {
 	parenthesized_list_splat: buildParenthesizedListSplat,
 	argument_list: buildArgumentList,
 	decorated_definition: buildDecoratedDefinition,
-	decorator: buildDecorator,
 	block: buildBlock,
 	expression_list: buildExpressionList,
 	dotted_name: buildDottedName,
@@ -663,6 +670,9 @@ export const _factoryMap = {
 	case_list_pattern: buildCaseListPattern,
 	case_tuple_pattern: buildCaseTuplePattern,
 	case_parenthesized_pattern: buildCaseParenthesizedPattern,
+	decorator_plain: buildDecoratorPlain,
+	decorator_call: buildDecoratorCall,
+	decorator_expression: buildDecoratorExpression,
 	names: buildNames,
 	type_param_type_var: buildTypeParamTypeVar,
 	type_param_type_var_tuple: buildTypeParamTypeVarTuple,

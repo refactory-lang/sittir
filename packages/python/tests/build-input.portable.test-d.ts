@@ -71,9 +71,13 @@ export const fromImportNames: V.BuildInput<PythonMap, 'statement.import.from'>['
 export const fromImportContent: V.BuildInput<PythonMap, 'statement.import.from'>['content'] = [aliasRead];
 
 declare const memberRead: V.Read<PythonMap, 'expression.member'>;
-export const classDecorators: V.Read<PythonMap, 'declaration.type.class'>['decorators'] = ['cache', memberRead];
-// @ts-expect-error a decorator reads as its expression, so no path names the decorator
-export const decoratorPath: V.Read<PythonMap, 'attribute.decorator'> = { $path: 'attribute.decorator' };
+export const classAttributes: V.BuildInput<PythonMap, 'declaration.type.class'>['attributes'] = [
+	{ $path: 'attribute', path: 'cache' },
+	{ $path: 'attribute', path: 'cache', arguments: [memberRead] },
+	{ $path: 'attribute', expression: memberRead }
+];
+// @ts-expect-error a decorator is an attribute, not the expression it holds
+export const bareDecorator: V.BuildInput<PythonMap, 'declaration.type.class'>['attributes'] = [memberRead];
 
 export const annotation: V.BuildInput<PythonMap, 'declaration.variable'>['type'] = 'int';
 export const annotationMember: V.BuildInput<PythonMap, 'declaration.function'>['returnType'] = memberRead;

@@ -124,7 +124,7 @@ describe('deriveVocabulary', () => {
 		const fn = levelSlots(d, 'declaration.function');
 		expect(fn.get('name')?.optional).toBe(false);
 		expect(fn.get('parameters')?.optional).toBe(false);
-		expect(fn.get('decorators')?.optional).toBe(true);
+		expect(fn.get('attributes')?.optional).toBe(true);
 		const method = levelSlots(d, 'declaration.member.method');
 		expect(method.get('name')?.optional).toBe(false);
 		expect(method.get('parameters')?.optional).toBe(false);
@@ -139,8 +139,8 @@ describe('deriveVocabulary', () => {
 		expect([...(constant?.literals.values() ?? [])].flatMap((texts) => [...texts])).toEqual(['const']);
 	});
 	it('lands a container pattern capture only on the kinds its element slot names directly', () => {
-		expect(levelSlots(d, 'declaration.type.class').get('decorators')?.grammars.has('python')).toBe(true);
-		expect(levelSlots(d, 'declaration.function').get('decorators')?.grammars.has('python')).toBe(true);
+		expect(levelSlots(d, 'declaration.type.class').get('attributes')?.grammars.has('python')).toBe(true);
+		expect(levelSlots(d, 'declaration.function').get('attributes')?.grammars.has('python')).toBe(true);
 		expect(levelSlots(d, 'declaration.member.method').get('attributes')?.grammars.has('typescript')).toBe(true);
 		for (const v of [
 			'declaration.member.enum_member',

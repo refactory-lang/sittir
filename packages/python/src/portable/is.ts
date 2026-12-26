@@ -18,9 +18,9 @@ import {
 	pathOf304,
 	pathOf305,
 	pathOf312,
-	pathOf316,
-	pathOf329,
-	pathOf374
+	pathOf319,
+	pathOf335,
+	pathOf380
 } from './paths.js';
 const kinds0 = (kind: number): any => {
 	switch (kind) {
@@ -85,8 +85,11 @@ const kinds0 = (kind: number): any => {
 		case 257:
 		case 260:
 		case 295:
-		case 322:
-		case 373:
+		case 314:
+		case 315:
+		case 316:
+		case 325:
+		case 379:
 			return true;
 		default:
 			return false;
@@ -207,14 +210,17 @@ const kinds2 = (kind: number): any => {
 		case 308:
 		case 310:
 		case 311:
-		case 322:
+		case 314:
+		case 315:
+		case 316:
 		case 325:
-		case 326:
-		case 327:
-		case 329:
 		case 331:
-		case 373:
-		case 374:
+		case 332:
+		case 333:
+		case 335:
+		case 337:
+		case 379:
+		case 380:
 			return true;
 		default:
 			return false;
@@ -259,7 +265,10 @@ const kinds3 = (kind: number): any => {
 		case 250:
 		case 251:
 		case 295:
-		case 322:
+		case 314:
+		case 315:
+		case 316:
+		case 325:
 			return true;
 		default:
 			return false;
@@ -283,7 +292,10 @@ const kinds5 = (kind: number): any => {
 		case 1:
 		case 188:
 		case 234:
-		case 322:
+		case 314:
+		case 315:
+		case 316:
+		case 325:
 			return true;
 		default:
 			return false;
@@ -312,7 +324,10 @@ const kinds7 = (kind: number): any => {
 		case 234:
 		case 300:
 		case 301:
-		case 322:
+		case 314:
+		case 315:
+		case 316:
+		case 325:
 			return true;
 		default:
 			return false;
@@ -338,12 +353,15 @@ const kinds8 = (kind: number): any => {
 		case 303:
 		case 304:
 		case 311:
-		case 322:
+		case 314:
+		case 315:
+		case 316:
 		case 325:
-		case 326:
-		case 327:
-		case 329:
-		case 374:
+		case 331:
+		case 332:
+		case 333:
+		case 335:
+		case 380:
 			return true;
 		default:
 			return false;
@@ -378,7 +396,7 @@ const kinds11 = (kind: number): any => {
 		case 66:
 		case 253:
 		case 257:
-		case 373:
+		case 379:
 			return true;
 		default:
 			return false;
@@ -423,6 +441,19 @@ const kinds12 = (kind: number): any => {
 };
 const kinds13 = (kind: number): any => {
 	switch (kind) {
+		case 188:
+		case 234:
+		case 314:
+		case 315:
+		case 316:
+		case 325:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds14 = (kind: number): any => {
+	switch (kind) {
 		case 91:
 		case 93:
 		case 95:
@@ -433,7 +464,7 @@ const kinds13 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds14 = (kind: number): any => {
+const kinds15 = (kind: number): any => {
 	switch (kind) {
 		case 93:
 		case 94:
@@ -444,7 +475,7 @@ const kinds14 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds15 = (kind: number): any => {
+const kinds16 = (kind: number): any => {
 	switch (kind) {
 		case 91:
 		case 92:
@@ -462,7 +493,7 @@ const kinds15 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds16 = (kind: number): any => {
+const kinds17 = (kind: number): any => {
 	switch (kind) {
 		case 91:
 		case 92:
@@ -484,7 +515,7 @@ const kinds16 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds17 = (kind: number): any => {
+const kinds18 = (kind: number): any => {
 	switch (kind) {
 		case 105:
 		case 106:
@@ -499,7 +530,7 @@ const kinds17 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds18 = (kind: number): any => {
+const kinds19 = (kind: number): any => {
 	switch (kind) {
 		case 105:
 		case 106:
@@ -517,7 +548,7 @@ const kinds18 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds19 = (kind: number): any => {
+const kinds20 = (kind: number): any => {
 	switch (kind) {
 		case 194:
 		case 195:
@@ -530,32 +561,32 @@ const kinds19 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds20 = (kind: number): any => {
-	switch (kind) {
-		case 202:
-		case 221:
-		case 280:
-		case 319:
-			return true;
-		default:
-			return false;
-	}
-};
 const kinds21 = (kind: number): any => {
 	switch (kind) {
-		case 193:
 		case 202:
-		case 203:
 		case 221:
 		case 280:
-		case 318:
-		case 319:
+		case 322:
 			return true;
 		default:
 			return false;
 	}
 };
 const kinds22 = (kind: number): any => {
+	switch (kind) {
+		case 193:
+		case 202:
+		case 203:
+		case 221:
+		case 280:
+		case 321:
+		case 322:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds23 = (kind: number): any => {
 	switch (kind) {
 		case 192:
 		case 193:
@@ -565,16 +596,16 @@ const kinds22 = (kind: number): any => {
 		case 203:
 		case 221:
 		case 280:
-		case 318:
-		case 319:
-		case 320:
-		case 328:
+		case 321:
+		case 322:
+		case 323:
+		case 334:
 			return true;
 		default:
 			return false;
 	}
 };
-const kinds23 = (kind: number): any => {
+const kinds24 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 63:
@@ -625,22 +656,25 @@ const kinds23 = (kind: number): any => {
 		case 295:
 		case 300:
 		case 301:
-		case 318:
-		case 319:
-		case 320:
+		case 314:
+		case 315:
+		case 316:
+		case 321:
 		case 322:
-		case 328:
+		case 323:
+		case 325:
+		case 334:
 			return true;
 		default:
 			return false;
 	}
 };
-const kinds24 = (kind: number): any => {
+const kinds25 = (kind: number): any => {
 	switch (kind) {
 		case 186:
 		case 308:
 		case 310:
-		case 331:
+		case 337:
 			return true;
 		default:
 			return false;
@@ -762,8 +796,8 @@ export const reads0 = (kind: number, node: any) =>
 
 export const reads1 = (kind: number, node: any) =>
 	kind === 171 ||
-	(kind === 329 && (node === undefined || pathOf329(node) !== 'declaration.member.constructor')) ||
-	(kind === 374 && (node === undefined || pathOf374(node) === 'declaration.function'));
+	(kind === 335 && (node === undefined || pathOf335(node) !== 'declaration.member.constructor')) ||
+	(kind === 380 && (node === undefined || pathOf380(node) === 'declaration.function'));
 
 export const reads2 = (kind: number, node: any) =>
 	kind === 179 ||
@@ -771,17 +805,17 @@ export const reads2 = (kind: number, node: any) =>
 	(kind === 304 && node !== undefined && pathOf304(node) !== 'declaration.variable') ||
 	(kind === 303 && node !== undefined && pathOf303(node) !== 'declaration.variable') ||
 	(kind === 302 && node !== undefined && pathOf302(node) !== 'declaration.variable') ||
-	(kind === 329 && node !== undefined && pathOf329(node) !== 'declaration.function') ||
-	(kind === 374 && node !== undefined && pathOf374(node) !== 'declaration.function');
+	(kind === 335 && node !== undefined && pathOf335(node) !== 'declaration.function') ||
+	(kind === 380 && node !== undefined && pathOf380(node) !== 'declaration.function');
 
 export const reads3 = (kind: number, node: any) =>
-	(kind === 329 && node !== undefined && pathOf329(node) !== 'declaration.function') ||
-	(kind === 374 && node !== undefined && pathOf374(node) === 'declaration.member.constructor');
+	(kind === 335 && node !== undefined && pathOf335(node) !== 'declaration.function') ||
+	(kind === 380 && node !== undefined && pathOf380(node) === 'declaration.member.constructor');
 
-export const reads4 = (kind: number, node: any) => kind === 374 && node !== undefined && paths0(pathOf374(node));
+export const reads4 = (kind: number, node: any) => kind === 380 && node !== undefined && paths0(pathOf380(node));
 
 export const reads5 = (kind: number, node: any) =>
-	kind === 374 && node !== undefined && pathOf374(node) === 'declaration.member.method.special';
+	kind === 380 && node !== undefined && pathOf380(node) === 'declaration.member.method.special';
 
 export const reads6 = (kind: number, node: any) =>
 	(kind === 304 && (node === undefined || pathOf304(node) !== 'declaration.constant')) ||
@@ -1041,30 +1075,30 @@ export const reads94 = (kind: number, node: any) =>
 
 export const reads95 = (kind: number, node: any) =>
 	kinds3(kind) ||
-	(kind === 316 && node !== undefined && pathOf316(node) !== undefined) ||
+	(kind === 319 && node !== undefined && pathOf319(node) !== undefined) ||
 	(kind === 229 && node !== undefined && pathOf229(node) !== undefined);
 
 export const reads96 = (kind: number, node: any) =>
 	kind === 231 && node !== undefined && pathOf231(node) !== 'type.expression.instantiation';
 
 export const reads97 = (kind: number, node: any) =>
-	(kind === 316 && node !== undefined && pathOf316(node) !== undefined) ||
+	(kind === 319 && node !== undefined && pathOf319(node) !== undefined) ||
 	(kind === 229 && node !== undefined && pathOf229(node) !== undefined);
 
 export const reads98 = (kind: number, node: any) =>
-	(kind === 316 && node !== undefined && pathOf316(node) === 'type.primitive.boolean') ||
+	(kind === 319 && node !== undefined && pathOf319(node) === 'type.primitive.boolean') ||
 	(kind === 229 && node !== undefined && pathOf229(node) === 'type.primitive.boolean');
 
 export const reads99 = (kind: number, node: any) =>
-	(kind === 316 && node !== undefined && pathOf316(node) === 'type.primitive.floating.float64') ||
+	(kind === 319 && node !== undefined && pathOf319(node) === 'type.primitive.floating.float64') ||
 	(kind === 229 && node !== undefined && pathOf229(node) === 'type.primitive.floating.float64');
 
 export const reads100 = (kind: number, node: any) =>
-	(kind === 316 && node !== undefined && pathOf316(node) === 'type.primitive.integral') ||
+	(kind === 319 && node !== undefined && pathOf319(node) === 'type.primitive.integral') ||
 	(kind === 229 && node !== undefined && pathOf229(node) === 'type.primitive.integral');
 
 export const reads101 = (kind: number, node: any) =>
-	(kind === 316 && node !== undefined && pathOf316(node) === 'type.primitive.string') ||
+	(kind === 319 && node !== undefined && pathOf319(node) === 'type.primitive.string') ||
 	(kind === 229 && node !== undefined && pathOf229(node) === 'type.primitive.string');
 
 const kindsOfText = (text: string | undefined): any => {
@@ -1102,13 +1136,13 @@ const kindsOfText = (text: string | undefined): any => {
 		case '*=':
 			return [79];
 		case '+':
-			return [48];
+			return [47];
 		case '+=':
 			return [77];
 		case ',':
 			return [6];
 		case '-':
-			return [49];
+			return [48];
 		case '-=':
 			return [78];
 		case '->':
@@ -1150,7 +1184,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case '>>=':
 			return [85];
 		case '@':
-			return [44];
+			return [52];
 		case '@=':
 			return [81];
 		case '[':
@@ -1172,7 +1206,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case '__init__':
 			return [121];
 		case 'and':
-			return [51];
+			return [50];
 		case 'as':
 			return [7];
 		case 'assert':
@@ -1228,11 +1262,11 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'nonlocal':
 			return [37];
 		case 'not':
-			return [50];
+			return [49];
 		case 'not in':
 			return [215];
 		case 'or':
-			return [52];
+			return [51];
 		case 'pass':
 			return [15, 154];
 		case 'print':
@@ -1252,13 +1286,13 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'yield':
 			return [62];
 		case '{':
-			return [46];
-		case '|':
 			return [45];
+		case '|':
+			return [44];
 		case '|=':
 			return [89];
 		case '}':
-			return [47];
+			return [46];
 		case '~':
 			return [59];
 		default:
@@ -1269,6 +1303,7 @@ const tree = (path: any, namespace: any) => ({
 	argument: path('argument', (kind: number) => kind === 235, {
 		named: path('argument.named', (kind: number) => kind === 235)
 	}),
+	attribute: path('attribute', (kind: number) => kind === 326 || kind === 327 || kind === 328),
 	clause: path('clause', kinds4, {
 		case: path('clause.case', (kind: number) => kind === 162, {
 			match: path('clause.case.match', (kind: number) => kind === 162)
@@ -1315,9 +1350,9 @@ const tree = (path: any, namespace: any) => ({
 			class: path('declaration.type.class', (kind: number) => kind === 180),
 			type_alias: path('declaration.type.type_alias', (kind: number) => kind === 179)
 		}),
-		type_parameter: path('declaration.type_parameter', (kind: number) => kind === 325 || kind === 326 || kind === 327, {
-			parameters: path('declaration.type_parameter.parameters', (kind: number) => kind === 327),
-			variadic: path('declaration.type_parameter.variadic', (kind: number) => kind === 326)
+		type_parameter: path('declaration.type_parameter', (kind: number) => kind === 331 || kind === 332 || kind === 333, {
+			parameters: path('declaration.type_parameter.parameters', (kind: number) => kind === 333),
+			variadic: path('declaration.type_parameter.variadic', (kind: number) => kind === 332)
 		}),
 		variable: path('declaration.variable', reads6)
 	}),
@@ -1448,9 +1483,7 @@ const tree = (path: any, namespace: any) => ({
 		})
 	}),
 	file: path('file', (kind: number) => kind === 134),
-	identifier: path('identifier', kinds5, {
-		qualified: path('identifier.qualified', (kind: number) => kind === 188 || kind === 234 || kind === 322)
-	}),
+	identifier: path('identifier', kinds5, { qualified: path('identifier.qualified', kinds13) }),
 	literal: path('literal', kinds12, {
 		boolean: path('literal.boolean', (kind: number) => kind === 69 || kind === 70, {
 			false: path('literal.boolean.false', (kind: number) => kind === 70),
@@ -1458,13 +1491,13 @@ const tree = (path: any, namespace: any) => ({
 		}),
 		ellipsis: path('literal.ellipsis', (kind: number) => kind === 63),
 		null: path('literal.null', (kind: number) => kind === 71),
-		number: path('literal.number', kinds16, {
+		number: path('literal.number', kinds17, {
 			float: path('literal.number.float', (kind: number) => kind === 102 || kind === 103 || kind === 104, {
 				leading_point: path('literal.number.float.leading_point', (kind: number) => kind === 103),
 				scientific: path('literal.number.float.scientific', (kind: number) => kind === 104)
 			}),
-			integer: path('literal.number.integer', kinds15, {
-				big: path('literal.number.integer.big', kinds13, {
+			integer: path('literal.number.integer', kinds16, {
+				big: path('literal.number.integer.big', kinds14, {
 					binary: path('literal.number.integer.big.binary', (kind: number) => kind === 95),
 					hex: path('literal.number.integer.big.hex', (kind: number) => kind === 91),
 					octal: path('literal.number.integer.big.octal', (kind: number) => kind === 93 || kind === 97)
@@ -1472,11 +1505,11 @@ const tree = (path: any, namespace: any) => ({
 				binary: path('literal.number.integer.binary', (kind: number) => kind === 95 || kind === 96),
 				hex: path('literal.number.integer.hex', (kind: number) => kind === 91 || kind === 92),
 				imaginary: path('literal.number.integer.imaginary', (kind: number) => kind === 100),
-				octal: path('literal.number.integer.octal', kinds14)
+				octal: path('literal.number.integer.octal', kinds15)
 			}),
 			negative: path('literal.number.negative', (kind: number) => kind === 295)
 		}),
-		string: path('literal.string', kinds18, {
+		string: path('literal.string', kinds19, {
 			bytes: path('literal.string.bytes', reads76, {
 				multiline: path('literal.string.bytes.multiline', reads77),
 				raw: path('literal.string.bytes.raw', reads78, {
@@ -1484,7 +1517,7 @@ const tree = (path: any, namespace: any) => ({
 				})
 			}),
 			concatenated: path('literal.string.concatenated', (kind: number) => kind === 250),
-			escape: path('literal.string.escape', kinds17),
+			escape: path('literal.string.escape', kinds18),
 			interpolated: path('literal.string.interpolated', reads80, {
 				deferred: path('literal.string.interpolated.deferred', reads81, {
 					multiline: path('literal.string.interpolated.deferred.multiline', reads82),
@@ -1503,11 +1536,11 @@ const tree = (path: any, namespace: any) => ({
 			unicode: path('literal.string.unicode', reads91)
 		})
 	}),
-	pattern: path('pattern', kinds23, {
+	pattern: path('pattern', kinds24, {
 		declaration: namespace('pattern.declaration', (kind: number) => kind === 191, {
 			variable: path('pattern.declaration.variable', (kind: number) => kind === 191)
 		}),
-		element: namespace('pattern.element', kinds19, {
+		element: namespace('pattern.element', kinds20, {
 			pair: path('pattern.element.pair', (kind: number) => kind === 194),
 			spread: path('pattern.element.spread', kinds6, {
 				map: path('pattern.element.spread.map', (kind: number) => kind === 207 || kind === 301)
@@ -1516,7 +1549,7 @@ const tree = (path: any, namespace: any) => ({
 				field: path('pattern.element.struct.field', (kind: number) => kind === 195)
 			})
 		}),
-		expression: namespace('pattern.expression', kinds22, {
+		expression: namespace('pattern.expression', kinds23, {
 			binary: namespace('pattern.expression.binary', (kind: number) => kind === 192 || kind === 197, {
 				arithmetic: path('pattern.expression.binary.arithmetic', (kind: number) => kind === 197, {
 					add: path('pattern.expression.binary.arithmetic.add', reads92),
@@ -1529,14 +1562,14 @@ const tree = (path: any, namespace: any) => ({
 			call: namespace('pattern.expression.call', (kind: number) => kind === 196, {
 				construct: path('pattern.expression.call.construct', (kind: number) => kind === 196)
 			}),
-			collection: namespace('pattern.expression.collection', kinds21, {
-				list: path('pattern.expression.collection.list', (kind: number) => kind === 203 || kind === 318),
+			collection: namespace('pattern.expression.collection', kinds22, {
+				list: path('pattern.expression.collection.list', (kind: number) => kind === 203 || kind === 321),
 				map: path('pattern.expression.collection.map', (kind: number) => kind === 193),
-				tuple: path('pattern.expression.collection.tuple', kinds20, {
+				tuple: path('pattern.expression.collection.tuple', kinds21, {
 					bare: path('pattern.expression.collection.tuple.bare', (kind: number) => kind === 221 || kind === 280)
 				})
 			}),
-			parenthesized: path('pattern.expression.parenthesized', (kind: number) => kind === 320 || kind === 328)
+			parenthesized: path('pattern.expression.parenthesized', (kind: number) => kind === 323 || kind === 334)
 		}),
 		identifier: namespace('pattern.identifier', kinds5),
 		literal: namespace('pattern.literal', kinds12),
@@ -1545,7 +1578,7 @@ const tree = (path: any, namespace: any) => ({
 	}),
 	statement: path('statement', reads94, {
 		assert: path('statement.assert', (kind: number) => kind === 147),
-		block: path('statement.block', kinds24),
+		block: path('statement.block', kinds25),
 		break: path('statement.break', (kind: number) => kind === 155),
 		continue: path('statement.continue', (kind: number) => kind === 156),
 		declaration: namespace('statement.declaration', kinds8),

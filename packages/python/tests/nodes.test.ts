@@ -1397,7 +1397,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('decorated_definition', () => {
 		it('factory produces correct type', () => {
 			const node = ir.decoratedDefinition({
-				decorators: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				decorators: [
+					{ $type: TSKindId.DecoratorPlain, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				],
 				definition: {
 					$type: TSKindId.ClassDefinition,
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
@@ -1409,7 +1411,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.decoratedDefinition({
-				decorators: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				decorators: [
+					{ $type: TSKindId.DecoratorPlain, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				],
 				definition: {
 					$type: TSKindId.ClassDefinition,
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
@@ -1418,20 +1422,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('decorator', () => {
-		it('factory produces correct type', () => {
-			const node = ir.decorator({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.Decorator);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.decorator({ $type: TSKindId.Identifier, text: 'test' } as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
 		});
 	});
 
@@ -4470,6 +4460,53 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('decorator_plain', () => {
+		it('factory produces correct type', () => {
+			const node = ir.decoratorPlain({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.DecoratorPlain);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.decoratorPlain({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
+	describe('decorator_call', () => {
+		it('factory produces correct type', () => {
+			const node = ir.decoratorCall({
+				path: { $type: TSKindId.Identifier, text: 'test' } as never,
+				arguments: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+			});
+			expect(node.$type).toBe(TSKindId.DecoratorCall);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.decoratorCall({
+				path: { $type: TSKindId.Identifier, text: 'test' } as never,
+				arguments: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('decorator_expression', () => {
+		it('factory produces correct type', () => {
+			const node = ir.decoratorExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.DecoratorExpression);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.decoratorExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
 	describe('names', () => {
 		it('factory produces correct type', () => {
 			const node = ir.names(
@@ -4609,7 +4646,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('decorated_definition_class_declaration', () => {
 		it('factory produces correct type', () => {
 			const node = ir.decoratedDefinitionClassDeclaration({
-				decorators: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				decorators: [
+					{ $type: TSKindId.DecoratorPlain, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				],
 				definition: {
 					$type: TSKindId.ClassDefinition,
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
@@ -4621,7 +4660,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.decoratedDefinitionClassDeclaration({
-				decorators: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				decorators: [
+					{ $type: TSKindId.DecoratorPlain, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				],
 				definition: {
 					$type: TSKindId.ClassDefinition,
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,

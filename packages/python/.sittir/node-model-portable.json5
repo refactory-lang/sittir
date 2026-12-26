@@ -1,6 +1,111 @@
 {
   "grammar": "python",
   "kinds": {
+    "_decorator_dotted_name": {
+      "vocab": "identifier.qualified",
+      "read": [
+        {
+          "vocab": "identifier.qualified",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "qualifier",
+          "route": "slot",
+          "slot": "qualifier",
+          "path": [
+            {
+              "owner": "_decorator_dotted_name",
+              "slot": "qualifier"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "_decorator_dotted_name",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
+    },
+    "_decorator_keyword": {
+      "vocab": "identifier.qualified",
+      "read": [
+        {
+          "vocab": "identifier.qualified",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "_decorator_keyword",
+              "slot": "name"
+            }
+          ]
+        }
+      ],
+      "container": {
+        "slot": "name",
+        "kinds": [
+          "identifier"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "_decorator_qualifier": {
+      "vocab": "identifier.qualified",
+      "read": [
+        {
+          "vocab": "identifier.qualified",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "qualifier",
+          "route": "slot",
+          "slot": "qualifier",
+          "path": [
+            {
+              "owner": "_decorator_qualifier",
+              "slot": "qualifier"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "_decorator_qualifier",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
+    },
     "_dotted_name_key_value_pattern": {
       "vocab": "identifier.qualified",
       "read": [
@@ -117,7 +222,7 @@
                 "op": "eq",
                 "text": "str",
                 "slots": {
-                  "316": 0
+                  "319": 0
                 }
               }
             },
@@ -130,7 +235,7 @@
                   1
                 ],
                 "slots": {
-                  "316": 0
+                  "319": 0
                 }
               }
             }
@@ -149,7 +254,7 @@
                 "op": "eq",
                 "text": "bool",
                 "slots": {
-                  "316": 0
+                  "319": 0
                 }
               }
             },
@@ -162,7 +267,7 @@
                   1
                 ],
                 "slots": {
-                  "316": 0
+                  "319": 0
                 }
               }
             }
@@ -181,7 +286,7 @@
                 "op": "eq",
                 "text": "float",
                 "slots": {
-                  "316": 0
+                  "319": 0
                 }
               }
             },
@@ -194,7 +299,7 @@
                   1
                 ],
                 "slots": {
-                  "316": 0
+                  "319": 0
                 }
               }
             }
@@ -213,7 +318,7 @@
                 "op": "eq",
                 "text": "int",
                 "slots": {
-                  "316": 0
+                  "319": 0
                 }
               }
             },
@@ -226,7 +331,7 @@
                   1
                 ],
                 "slots": {
-                  "316": 0
+                  "319": 0
                 }
               }
             }
@@ -3274,7 +3379,7 @@
               "via": [
                 {
                   "slots": {
-                    "329": 2
+                    "335": 2
                   }
                 },
                 {
@@ -3300,7 +3405,7 @@
               "via": [
                 {
                   "slots": {
-                    "329": 2
+                    "335": 2
                   }
                 }
               ],
@@ -3319,7 +3424,7 @@
               "via": [
                 {
                   "slots": {
-                    "329": 2
+                    "335": 2
                   }
                 },
                 {
@@ -3594,9 +3699,9 @@
         "list": false,
         "slots": [
           {
-            "name": "decorators",
+            "name": "attributes",
             "slot": {
-              "name": "decorator",
+              "name": "decorators",
               "propertyName": "decorators",
               "required": true,
               "multiple": true,
@@ -3604,16 +3709,7 @@
               "kinds": [
                 "decorator"
               ],
-              "terminals": [],
-              "chain": {
-                "storage": [
-                  "decorator"
-                ],
-                "slots": [
-                  "expression"
-                ],
-                "list": true
-              }
+              "terminals": []
             },
             "list": true
           }
@@ -3632,9 +3728,9 @@
         "list": false,
         "slots": [
           {
-            "name": "decorators",
+            "name": "attributes",
             "slot": {
-              "name": "decorator",
+              "name": "decorators",
               "propertyName": "decorators",
               "required": true,
               "multiple": true,
@@ -3642,23 +3738,73 @@
               "kinds": [
                 "decorator"
               ],
-              "terminals": [],
-              "chain": {
-                "storage": [
-                  "decorator"
-                ],
-                "slots": [
-                  "expression"
-                ],
-                "list": true
-              }
+              "terminals": []
             },
             "list": true
           }
         ]
       }
     },
-    "decorator": {
+    "decorator_call": {
+      "vocab": "attribute",
+      "read": [
+        {
+          "vocab": "attribute",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "path",
+          "route": "slot",
+          "slot": "path",
+          "path": [
+            {
+              "owner": "decorator_call",
+              "slot": "path"
+            }
+          ]
+        },
+        {
+          "name": "arguments",
+          "route": "slot",
+          "slot": "arguments",
+          "path": [
+            {
+              "owner": "decorator_call",
+              "slot": "arguments"
+            }
+          ]
+        }
+      ]
+    },
+    "decorator_expression": {
+      "vocab": "attribute",
+      "read": [
+        {
+          "vocab": "attribute",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "expression",
+          "route": "slot",
+          "slot": "expression",
+          "path": [
+            {
+              "owner": "decorator_expression",
+              "slot": "expression"
+            }
+          ]
+        }
+      ],
       "container": {
         "slot": "expression",
         "kinds": [
@@ -3667,6 +3813,31 @@
         "terminals": [],
         "list": false
       }
+    },
+    "decorator_plain": {
+      "vocab": "attribute",
+      "read": [
+        {
+          "vocab": "attribute",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "path",
+          "route": "slot",
+          "slot": "path",
+          "path": [
+            {
+              "owner": "decorator_plain",
+              "slot": "path"
+            }
+          ]
+        }
+      ]
     },
     "default_parameter": {
       "vocab": "declaration.parameter",
@@ -6447,20 +6618,24 @@
               "via": [
                 {
                   "slots": {
-                    "333": 0
+                    "339": 0
                   }
                 },
                 {
                   "slots": {
-                    "185": 0
+                    "326": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "188": 0
                   }
                 }
               ],
               "plan": {
-                "op": "eq",
-                "text": "typing",
+                "op": "absent",
                 "slots": {
-                  "224": 0
+                  "188": 0
                 }
               }
             },
@@ -6469,12 +6644,39 @@
               "via": [
                 {
                   "slots": {
-                    "333": 0
+                    "339": 0
                   }
                 },
                 {
                   "slots": {
-                    "185": 0
+                    "326": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "188": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "typing",
+                "slots": {
+                  "188": 1
+                }
+              }
+            },
+            {
+              "up": 1,
+              "via": [
+                {
+                  "slots": {
+                    "339": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "326": 0
                   }
                 }
               ],
@@ -6482,7 +6684,7 @@
                 "op": "eq",
                 "text": "override",
                 "slots": {
-                  "224": 1
+                  "188": 1
                 }
               }
             },
@@ -6491,7 +6693,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -6527,7 +6729,7 @@
               "via": [
                 {
                   "slots": {
-                    "333": 0
+                    "339": 0
                   }
                 }
               ],
@@ -6535,7 +6737,7 @@
                 "op": "eq",
                 "text": "override",
                 "slots": {
-                  "185": 0
+                  "326": 0
                 }
               }
             },
@@ -6544,7 +6746,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -6580,7 +6782,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -6617,12 +6819,38 @@
               "via": [
                 {
                   "slots": {
-                    "333": 0
+                    "339": 0
                   }
                 },
                 {
                   "slots": {
-                    "185": 0
+                    "326": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "188": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "absent",
+                "slots": {
+                  "188": 0
+                }
+              }
+            },
+            {
+              "up": 1,
+              "via": [
+                {
+                  "slots": {
+                    "339": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "326": 0
                   }
                 }
               ],
@@ -6630,7 +6858,7 @@
                 "op": "eq",
                 "text": "setter",
                 "slots": {
-                  "224": 1
+                  "188": 1
                 }
               }
             },
@@ -6639,7 +6867,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -6665,7 +6893,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 }
               ],
@@ -6684,7 +6912,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -6712,7 +6940,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -6750,7 +6978,7 @@
               "via": [
                 {
                   "slots": {
-                    "333": 0
+                    "339": 0
                   }
                 }
               ],
@@ -6758,7 +6986,7 @@
                 "op": "eq",
                 "text": "property",
                 "slots": {
-                  "185": 0
+                  "326": 0
                 }
               }
             },
@@ -6767,7 +6995,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -6793,7 +7021,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 }
               ],
@@ -6812,7 +7040,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -6850,7 +7078,7 @@
               "via": [
                 {
                   "slots": {
-                    "333": 0
+                    "339": 0
                   }
                 }
               ],
@@ -6858,7 +7086,7 @@
                 "op": "eq",
                 "text": "classmethod",
                 "slots": {
-                  "185": 0
+                  "326": 0
                 }
               }
             },
@@ -6867,7 +7095,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -6893,7 +7121,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 }
               ],
@@ -6912,7 +7140,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -6950,7 +7178,7 @@
               "via": [
                 {
                   "slots": {
-                    "333": 0
+                    "339": 0
                   }
                 }
               ],
@@ -6958,7 +7186,7 @@
                 "op": "eq",
                 "text": "staticmethod",
                 "slots": {
-                  "185": 0
+                  "326": 0
                 }
               }
             }
@@ -6975,7 +7203,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -7001,7 +7229,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 }
               ],
@@ -7020,7 +7248,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -7058,7 +7286,7 @@
                 "op": "match",
                 "pattern": "^__(?<name>.*[^_]_?)$",
                 "slots": {
-                  "374": 1
+                  "380": 1
                 }
               }
             },
@@ -7067,7 +7295,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -7110,7 +7338,7 @@
                 "op": "match",
                 "pattern": "^__.*__$",
                 "slots": {
-                  "374": 1
+                  "380": 1
                 }
               }
             },
@@ -7119,7 +7347,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -7145,7 +7373,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 }
               ],
@@ -7164,7 +7392,7 @@
               "via": [
                 {
                   "slots": {
-                    "374": 3
+                    "380": 3
                   }
                 },
                 {
@@ -7202,7 +7430,7 @@
                 "op": "eq",
                 "text": "__new__",
                 "slots": {
-                  "374": 1
+                  "380": 1
                 }
               }
             }
@@ -7221,7 +7449,7 @@
                 "op": "eq",
                 "text": "__init_subclass__",
                 "slots": {
-                  "374": 1
+                  "380": 1
                 }
               }
             }
@@ -7240,7 +7468,7 @@
                 "op": "eq",
                 "text": "__class_getitem__",
                 "slots": {
-                  "374": 1
+                  "380": 1
                 }
               }
             }
@@ -7259,7 +7487,7 @@
                 "op": "eq",
                 "text": "__init__",
                 "slots": {
-                  "374": 1
+                  "380": 1
                 }
               }
             }
@@ -10622,14 +10850,14 @@
     "levels": [
       {
         "depth": 1,
-        "paths": 12,
-        "kinds": 2,
+        "paths": 13,
+        "kinds": 5,
         "refinements": 0
       },
       {
         "depth": 2,
         "paths": 65,
-        "kinds": 62,
+        "kinds": 65,
         "refinements": 1
       },
       {

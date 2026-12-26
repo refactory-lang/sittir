@@ -1843,8 +1843,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const parts = new Map<string, Arm[]>();
 			for (const arm of group) (parts.get(names(arm).join(',')) ?? parts.set(names(arm).join(','), []).get(names(arm).join(','))!).push(arm);
 			if (parts.size < 2) return undefined;
-			const required = (arm: Arm): string[] => [...arm.required].sort();
-			const sets = [...parts.values()].map((arms) => ({ own: names(arms[0]!), needs: required(arms[0]!), arms }));
+			const required = (arms: readonly Arm[]): string[] => [...arms[0]!.required].filter((name) => arms.every((arm) => arm.required.has(name))).sort();
+			const sets = [...parts.values()].map((arms) => ({ own: names(arms[0]!), needs: required(arms), arms }));
 			const passesBoth = (x: (typeof sets)[number], y: (typeof sets)[number]): boolean => {
 				const shared = x.own.filter((name) => y.own.includes(name));
 				return shared.length > 0 && x.needs.every((name) => shared.includes(name)) && y.needs.every((name) => shared.includes(name));
@@ -1867,10 +1867,12 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		},
 		(group) => {
 			const subset = (a: ReadonlySet<number>, b: ReadonlySet<number>): boolean => [...a].every((id) => b.has(id));
+			const has = (arm: Arm, name: string): boolean => builtSlots(arm.arm).some((m) => m.name === name);
 			const partsBy = (name: string): Arm[][] | undefined => {
-				if (group.some((arm) => (arm.slotKinds.get(name)?.size ?? 0) === 0)) return undefined;
+				const holding = group.filter((arm) => has(arm, name));
+				if (holding.some((arm) => (arm.slotKinds.get(name)?.size ?? 0) === 0)) return undefined;
 				const parts = new Map<string, Arm[]>();
-				for (const arm of group) {
+				for (const arm of holding) {
 					const key = sortedIds(arm.slotKinds.get(name)!).join(',');
 					(parts.get(key) ?? parts.set(key, []).get(key)!).push(arm);
 				}
@@ -1879,10 +1881,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 				const nested = sets.every((x, i) => sets.every((y, j) => i === j || disjoint([x, y]) || subset(x, y) || subset(y, x)));
 				return nested ? [...parts.values()].sort((x, y) => x[0]!.slotKinds.get(name)!.size - y[0]!.slotKinds.get(name)!.size) : undefined;
 			};
-			const slot = builtSlots(group[0]!.arm).map((m) => m.name).find((name) => partsBy(name) !== undefined);
-			return slot === undefined
-				? undefined
-				: partsBy(slot)!.map((arms): Part => [{ slot, kinds: sortedIds(arms[0]!.slotKinds.get(slot)!) }, arms]);
+			const slot = [...new Set(group.flatMap((arm) => builtSlots(arm.arm).map((m) => m.name)))].find((name) => partsBy(name) !== undefined);
+			if (slot === undefined) return undefined;
+			const without = group.filter((arm) => !has(arm, slot));
+			return [...partsBy(slot)!.map((arms): Part => [{ slot, kinds: sortedIds(arms[0]!.slotKinds.get(slot)!) }, arms]), ...(without.length === 0 ? [] : [[undefined, without] as Part])];
 		},
 		(group) => {
 			if (!group.every((arm) => arm.scalar !== undefined)) return undefined;

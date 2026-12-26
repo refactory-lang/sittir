@@ -162,6 +162,10 @@ export interface SubBuilderRowKind {
 	'compoundStatement.try': TSKindId.TryStatement;
 	'compoundStatement.while': TSKindId.WhileStatement;
 	'compoundStatement.with': TSKindId.WithStatement;
+	decorator: TSKindId.DecoratorPlain;
+	'decorator.call': TSKindId.DecoratorCall;
+	'decorator.expression': TSKindId.DecoratorExpression;
+	'decorator.plain': TSKindId.DecoratorPlain;
 	escapeSequence: TSKindId.EscapeSequenceSimple;
 	'escapeSequence.hex': TSKindId.EscapeSequenceHex;
 	'escapeSequence.lineBreak': TSKindId.EscapeSequenceLineBreak;

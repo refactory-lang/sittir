@@ -34,7 +34,7 @@
 			},
 			"the read holds the attributes or decorators its wrapper writes, and the path's own function builds no wrapper": {
 				"declaration.type.class, a read": [
-					"declaration.type.class has no slot decorators"
+					"declaration.type.class has no slot attributes"
 				]
 			}
 		},
@@ -515,12 +515,6 @@
 				]
 			},
 			"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
-				"declaration.module.global, a read": [
-					"portable build: declaration.module.global needs ambient in its $modifiers"
-				],
-				"declaration.module.global, only the path": [
-					"portable build: declaration.module.global needs ambient in its $modifiers"
-				],
 				"type.predicate.$modifiers, left out": [
 					"type.predicate.type is required"
 				],
@@ -638,6 +632,77 @@
 				"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
 					"clause.case.switch.statements, declaration.import.alias": [
 						"portable build: declaration.import.alias needs ambient in its $modifiers"
+					],
+					"clause.case.switch.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"clause.catch.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.function.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.constructor.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.private.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.public.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.static.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.static_block.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.module.global.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.module.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"expression.function.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"file.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.block.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.export.declaration, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.if.alternative, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.if.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.loop.counted.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.loop.do_while.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.loop.for_each.enumerate.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.try.finalizer, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.try.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					]
+				},
+				"the type names a path whose kind the slot's build has no route for": {
+					"expression.lambda.parameters, declaration.parameter.private": [
+						"expression.lambda.parameters takes no declaration.parameter.private"
 					]
 				},
 				"what one slot holds decides what another takes": {
@@ -650,10 +715,10 @@
 					"expression.lambda.typeParameters, declaration.type_parameter": [
 						"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters)"
 					],
-					"statement.loop.for_each.enumerate.target, declaration.variable.constant": [
-						"declaration.variable has no slot type"
+					"statement.export.exportClause, clause.export.namespace": [
+						"portable build: no typescript form of statement.export builds this structure (slots exportClause)"
 					],
-					"statement.loop.for_each.enumerate.target, declaration.variable.reassignable": [
+					"statement.loop.for_each.enumerate.target, declaration.variable.constant": [
 						"declaration.variable has no slot type"
 					]
 				}

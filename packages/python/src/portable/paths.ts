@@ -93,23 +93,23 @@ export const fixedText = (kind: number): any => {
 		case 43:
 			return ']';
 		case 44:
-			return '@';
-		case 45:
 			return '|';
-		case 46:
+		case 45:
 			return '{';
-		case 47:
+		case 46:
 			return '}';
-		case 48:
+		case 47:
 			return '+';
-		case 49:
+		case 48:
 			return '-';
-		case 50:
+		case 49:
 			return 'not';
-		case 51:
+		case 50:
 			return 'and';
-		case 52:
+		case 51:
 			return 'or';
+		case 52:
+			return '@';
 		case 53:
 			return '/';
 		case 54:
@@ -694,7 +694,7 @@ export const pathOf312 = (node: any): any => {
 	return 'element.comparator';
 };
 
-export const pathOf316 = (node: any): any => {
+export const pathOf319 = (node: any): any => {
 	const node_content = node.content();
 	const node_content_items = presentItems(node_content);
 	const held0 = holds2(node_content_items);
@@ -708,7 +708,7 @@ export const pathOf316 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf329 = (node: any): any => {
+export const pathOf335 = (node: any): any => {
 	const node_parameters = storedSlotRead(node, 'parameters', '_parameters');
 	const node_parameters_items = presentItems(node_parameters);
 	const held0 = holds7(node_parameters_items);
@@ -716,7 +716,7 @@ export const pathOf329 = (node: any): any => {
 	return 'declaration.function';
 };
 
-export const pathOf374 = (node: any): any => {
+export const pathOf380 = (node: any): any => {
 	const node_parameters = storedSlotRead(node, 'parameters', '_parameters');
 	const node_parameters_items = presentItems(node_parameters);
 	const held0 = holds7(node_parameters_items);

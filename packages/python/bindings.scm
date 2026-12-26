@@ -27,12 +27,12 @@
 (constructor_declaration) @declaration.function
 (constructor_declaration name: _ @name)
 ((class_definition body: (suite_block (block (decorated_definition definition: (function_definition parameters: (parameters (parameters_elements . (identifier) @_self (_)* @parameters))) @declaration.member.method)))) (#eq? @_self "self"))
-((decorated_definition_class_declaration (decorator (identifier) @_fact) definition: (method_declaration parameters: (parameters (parameters_elements . (identifier) @_self .)) return_type: (_) @type) @declaration.member.accessor.getter) (#eq? @_fact "property") (#eq? @_self "self"))
-((decorated_definition_class_declaration (decorator (attribute object: (identifier) @_object attribute: (identifier) @_fact)) definition: (method_declaration name: (identifier) @name parameters: (parameters (parameters_elements . (identifier) @_self . (_) @parameter .)) return_type: (_) @returnType) @declaration.member.accessor.setter) (#eq? @_object @name) (#eq? @_fact "setter") (#eq? @_self "self"))
-((decorated_definition_class_declaration (decorator (identifier) @_fact) definition: (method_declaration parameters: (parameters) @parameters) @declaration.member.method.static) (#eq? @_fact "staticmethod"))
-((decorated_definition_class_declaration (decorator (identifier) @_fact) definition: (method_declaration parameters: (parameters (parameters_elements . (identifier) @_cls (_)* @parameters))) @declaration.member.method.class) (#eq? @_fact "classmethod") (#eq? @_cls "cls"))
-((decorated_definition_class_declaration (decorator (identifier) @_fact) definition: (method_declaration) @declaration.member.method.override) (#eq? @_fact "override"))
-((decorated_definition_class_declaration (decorator (attribute object: (identifier) @_module attribute: (identifier) @_fact)) definition: (method_declaration) @declaration.member.method.override) (#eq? @_module "typing") (#eq? @_fact "override"))
+((decorated_definition_class_declaration (decorator_plain path: (identifier) @_fact) definition: (method_declaration parameters: (parameters (parameters_elements . (identifier) @_self .)) return_type: (_) @type) @declaration.member.accessor.getter) (#eq? @_fact "property") (#eq? @_self "self"))
+((decorated_definition_class_declaration (decorator_plain path: (dotted_name qualifier: (dotted_name !qualifier name: (identifier) @_object) name: (identifier) @_fact)) definition: (method_declaration name: (identifier) @name parameters: (parameters (parameters_elements . (identifier) @_self . (_) @parameter .)) return_type: (_) @returnType) @declaration.member.accessor.setter) (#eq? @_object @name) (#eq? @_fact "setter") (#eq? @_self "self"))
+((decorated_definition_class_declaration (decorator_plain path: (identifier) @_fact) definition: (method_declaration parameters: (parameters) @parameters) @declaration.member.method.static) (#eq? @_fact "staticmethod"))
+((decorated_definition_class_declaration (decorator_plain path: (identifier) @_fact) definition: (method_declaration parameters: (parameters (parameters_elements . (identifier) @_cls (_)* @parameters))) @declaration.member.method.class) (#eq? @_fact "classmethod") (#eq? @_cls "cls"))
+((decorated_definition_class_declaration (decorator_plain path: (identifier) @_fact) definition: (method_declaration) @declaration.member.method.override) (#eq? @_fact "override"))
+((decorated_definition_class_declaration (decorator_plain path: (dotted_name qualifier: (dotted_name !qualifier name: (identifier) @_module) name: (identifier) @_fact)) definition: (method_declaration) @declaration.member.method.override) (#eq? @_module "typing") (#eq? @_fact "override"))
 ((method_declaration name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "__init__"))
 ((constructor_declaration parameters: (parameters (parameters_elements . (identifier) @_self (_)* @parameters))) @declaration.member.constructor (#eq? @_self "self"))
 ((method_declaration name: (identifier) @name parameters: (parameters (parameters_elements . (identifier) @_self (_)* @parameters))) @declaration.member.method.special (#match? @name "^__.*__$") (#eq? @_self "self"))
@@ -40,7 +40,7 @@
 ((method_declaration name: (identifier) @name parameters: (parameters) @parameters) @declaration.member.method.special (#eq? @name "__init_subclass__"))
 ((method_declaration name: (identifier) @name parameters: (parameters) @parameters) @declaration.member.method.special (#eq? @name "__class_getitem__"))
 ((method_declaration name: (identifier) @name) @declaration.member.method.privateName (#match? @name "^__(?<name>.*[^_]_?)$"))
-(decorated_definition (decorator)* @decorators definition: (_) @element)
+(decorated_definition decorators: (_) @attributes definition: (_) @element)
 (typed_parameter) @declaration.parameter
 (default_parameter value: (_)? @default) @declaration.parameter
 (typed_default_parameter value: (_)? @default) @declaration.parameter
@@ -389,7 +389,13 @@
 ; none: Python's modifiers are `async` and `lazy` (members) and decorators (attributes)
 
 ; ── attribute ──────────────────────────────────────────────────────────────────
-(decorator expression: (_) @element)
+(decorator_plain) @attribute
+(decorator_plain path: (_) @path)
+(decorator_call) @attribute
+(decorator_call path: (_) @path)
+(decorator_call arguments: (argument_list (_) @arguments))
+(decorator_expression) @attribute
+(decorator_expression expression: (_) @expression)
 
 ; ── comment ────────────────────────────────────────────────────────────────────
 (comment) @comment.line

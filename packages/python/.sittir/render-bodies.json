@@ -1202,7 +1202,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "decorator"
+			"name": "decorators"
 		},
 		{
 			"kind": "slot",
@@ -1220,7 +1220,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "decorator"
+			"name": "decorators"
 		},
 		{
 			"kind": "slot",
@@ -1231,10 +1231,40 @@
 			"field": "decorated_definition_class_declaration_after"
 		}
 	],
-	"decorator": [
+	"decorator_call": [
 		{
 			"kind": "seam",
-			"field": "decorator_before"
+			"field": "decorator_call_before"
+		},
+		{
+			"kind": "text",
+			"text": "@"
+		},
+		{
+			"kind": "seam",
+			"field": "at_after"
+		},
+		{
+			"kind": "slot",
+			"name": "path"
+		},
+		{
+			"kind": "slot",
+			"name": "arguments"
+		},
+		{
+			"kind": "tokenSeam",
+			"text": "\n"
+		},
+		{
+			"kind": "seam",
+			"field": "decorator_call_after"
+		}
+	],
+	"decorator_expression": [
+		{
+			"kind": "seam",
+			"field": "decorator_expression_before"
 		},
 		{
 			"kind": "text",
@@ -1254,7 +1284,33 @@
 		},
 		{
 			"kind": "seam",
-			"field": "decorator_after"
+			"field": "decorator_expression_after"
+		}
+	],
+	"decorator_plain": [
+		{
+			"kind": "seam",
+			"field": "decorator_plain_before"
+		},
+		{
+			"kind": "text",
+			"text": "@"
+		},
+		{
+			"kind": "seam",
+			"field": "at_after"
+		},
+		{
+			"kind": "slot",
+			"name": "path"
+		},
+		{
+			"kind": "tokenSeam",
+			"text": "\n"
+		},
+		{
+			"kind": "seam",
+			"field": "decorator_plain_after"
 		}
 	],
 	"default_parameter": [

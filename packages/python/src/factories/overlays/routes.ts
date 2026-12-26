@@ -180,6 +180,11 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly bare: Builders['buildWithClauseBare'];
 		readonly parenthesized: Builders['buildWithClauseParenthesized'];
 	};
+	readonly decorator: Builders['buildDecoratorPlain'] & {
+		readonly plain: Builders['buildDecoratorPlain'];
+		readonly call: Builders['buildDecoratorCall'];
+		readonly expression: Builders['buildDecoratorExpression'];
+	};
 	readonly suite: Builders['buildSuiteBlock'] & {
 		readonly inline: Builders['buildSuiteInline'];
 		readonly block: Builders['buildSuiteBlock'];
